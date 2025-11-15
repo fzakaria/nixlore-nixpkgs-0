@@ -1,17 +1,15 @@
 From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdscript-formatter: 0.14.0 -> 0.17.0
-Date: Sat, 15 Nov 2025 13:31:52 +0000
-Message-ID: <461463.r3468075035@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 13:32:09 +0000
+Message-ID: <461463.c3536493755@nixpkgs.nixlore.dev>
 In-Reply-To: <461463@nixpkgs.nixlore.dev>
 References: <461463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461463#pullrequestreview-3468075035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461463#issuecomment-3536493755
 X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: squarepear <squarepear@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
