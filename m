@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audit: enable risc-v
-Date: Sat, 15 Nov 2025 05:31:05 +0000
-Message-ID: <461813.closed.1763184665@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 05:31:07 +0000
+Message-ID: <461813.reopened.1763184667@nixpkgs.nixlore.dev>
 In-Reply-To: <461813@nixpkgs.nixlore.dev>
 References: <461813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
