@@ -1,66 +1,32 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] bitwarden-desktop: backport electron_37 update
-Date: Sat, 15 Nov 2025 18:31:37 +0000
-Message-ID: <462001.patch.bdcde0630342@nixpkgs.nixlore.dev>
-In-Reply-To: <462001@nixpkgs.nixlore.dev>
-References: <462001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluetui: 0.7.2 -> 0.8.0
+Date: Sat, 15 Nov 2025 18:31:54 +0000
+Message-ID: <461992.c3536759423@nixpkgs.nixlore.dev>
+In-Reply-To: <461992@nixpkgs.nixlore.dev>
+References: <461992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462001/commits/bdcde0630342171754546c51d4d830528386c3f7
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461992#issuecomment-3536759423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As electron_36 is EOL and will soon be marked insecure.
+@matthiasbeyer wants to merge this PR.
 
-(cherry picked from commit b519c92933805d1265de43bdcbed52f79ae27fad)
----
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: matthiasbeyer is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index cd47ee912a7a..288fb4747ae7 100644
---- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -5,8 +5,9 @@
-   cargo,
-   copyDesktopItems,
-   darwin,
--  electron_36,
-+  electron_37,
-   fetchFromGitHub,
-+  fetchpatch2,
-   gnome-keyring,
-   jq,
-   llvmPackages_18,
-@@ -25,7 +26,7 @@
- let
-   description = "Secure and free password manager for all of your devices";
-   icon = "bitwarden";
--  electron = electron_36;
-+  electron = electron_37;
- 
-   # argon2 npm dependency is using `std::basic_string<uint8_t>`, which is no longer allowed in LLVM 19
-   buildNpmPackage' = buildNpmPackage.override {
-@@ -55,6 +56,11 @@ buildNpmPackage' rec {
-     ./skip-afterpack-and-aftersign.patch
-     # since out arch doesn't match upstream, we'll generate and use desktop_napi.node instead of desktop_napi.${platform}-${arch}.node
-     ./dont-use-platform-triple.patch
-+
-+    (fetchpatch2 {
-+      url = "https://github.com/bitwarden/clients/commit/cd56d01894c38cf046a7e44dcacc7e0ff2aa2a37.patch?full_index=1";
-+      hash = "sha256-NRZiM+Y/ifh77vS+8mldbiwv/vPDr1JUOJzSu2tFMS8=";
-+    })
-   ];
- 
-   postPatch = ''
-@@ -87,7 +93,7 @@ buildNpmPackage' rec {
-     "--ignore-scripts"
-   ];
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-EPYUGxXhJSwLF1fW5rWMlF6+RNjiVYxZvnT3zg7KW3A=";
-+  npmDepsHash = "sha256-Qhj8Lh25vNnJzbUm/M+mKIc6Fa5plSCiy53vjevs7Tc=";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit
+> [!TIP]
+> Maintainers eligible to merge are:
+> - donovanglover
+
+:x: Pull Request could not be merged (#305350)
