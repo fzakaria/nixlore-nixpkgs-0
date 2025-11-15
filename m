@@ -1,51 +1,57 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "raphiz" <raphiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathmod: fix build on darwin
-Date: Sat, 15 Nov 2025 12:33:51 +0000
-Message-ID: <461898.c3536448599@nixpkgs.nixlore.dev>
-In-Reply-To: <461898@nixpkgs.nixlore.dev>
-References: <461898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photonvision: Update wrong hash for aarch64
+Date: Sat, 15 Nov 2025 12:33:52 +0000
+Message-ID: <461902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461898#issuecomment-3536448599
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461902
+X-GitHub-Login: raphiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The corresponding [Hydra Build](https://hydra.nixos.org/job/nixpkgs/staging-next/photonvision.aarch64-linux) of this fails for quite a while. It seems that the hash for aarch64 was just wrong.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+#ZurichZHF
 
-Command: `nixpkgs-review pr 461898`
-Commit: [`0fda41922ccee0547b12ad7ac38f5769cfa9c50f`](https://github.com/NixOS/nixpkgs/commit/0fda41922ccee0547b12ad7ac38f5769cfa9c50f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fda41922ccee0547b12ad7ac38f5769cfa9c50f..pull/461898/head))
-Merge: [`565459057cd62b28236f05fbf623556911dfb287`](https://github.com/NixOS/nixpkgs/commit/565459057cd62b28236f05fbf623556911dfb287)
+## Things done
 
-Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/19389790789
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mathmod
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mathmod
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mathmod
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mathmod
+GitHub: https://github.com/NixOS/nixpkgs/pull/461902
+base-commit: 6c1ce9b341279502b48a95c91649f1a9d592b12e
