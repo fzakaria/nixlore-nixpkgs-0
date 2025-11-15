@@ -1,61 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 8.11.16 -> 8.11.18
-Date: Sat, 15 Nov 2025 18:52:37 +0000
-Message-ID: <462008.patch.7f49dfcf6730@nixpkgs.nixlore.dev>
-In-Reply-To: <462008@nixpkgs.nixlore.dev>
-References: <462008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.18.2 -> 1.19.0
+Date: Sat, 15 Nov 2025 18:53:12 +0000
+Message-ID: <461933.c3536774287@nixpkgs.nixlore.dev>
+In-Reply-To: <461933@nixpkgs.nixlore.dev>
+References: <461933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462008/commits/7f49dfcf6730a665196b5fabb0d1ecb510ce77a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461933#issuecomment-3536774287
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_1/_1password-gui/sources.json | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+I look at the diff for this and only `pkgs/development/python-modules/temporalio/default.nix` is changed. This file is not in `pkgs/by-name`, so no bug. We don't support merge-bot on python packages, yet, we never did, so far.
 
-diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
-index dff1ac361bb6..7f33f90e5602 100644
---- a/pkgs/by-name/_1/_1password-gui/sources.json
-+++ b/pkgs/by-name/_1/_1password-gui/sources.json
-@@ -1,28 +1,28 @@
- {
-   "stable": {
-     "linux": {
--      "version": "8.11.16",
-+      "version": "8.11.18",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.16.x64.tar.gz",
--          "hash": "sha256-LZ0V296GLLdeokj3mgD0LnQCHqlMHnMwPLHlwI5b1K0="
-+          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.18.x64.tar.gz",
-+          "hash": "sha256-0a3DfTuCfPH49Nanb825azgc3WglQCf44g8w3GPI68Q="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.16.arm64.tar.gz",
--          "hash": "sha256-itykcOtXCtODeJ7CtasN8M4Aq8DCV2pumpy646PADiE="
-+          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.18.arm64.tar.gz",
-+          "hash": "sha256-1fyQjPBQP6kYYh63bNQkggqGf8Pj+CEcDfLjweDrCrs="
-         }
-       }
-     },
-     "darwin": {
--      "version": "8.11.16",
-+      "version": "8.11.18",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.16-x86_64.zip",
--          "hash": "sha256-puVz4k5jSFgkExE78sdxawCtVJzAqtP9jEEc+H4geMY="
-+          "url": "https://downloads.1password.com/mac/1Password-8.11.18-x86_64.zip",
-+          "hash": "sha256-N9t4oIdI/xXE8YHVHAfPykbaSdob01liCZ4n4Ef/FYo="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.16-aarch64.zip",
--          "hash": "sha256-xuN6l5ejj7SZp1uGhAIaha+qMUfStZm2kTkPJU9pnos="
-+          "url": "https://downloads.1password.com/mac/1Password-8.11.18-aarch64.zip",
-+          "hash": "sha256-OoaZw8IfgQFaU8FtLIrVeQxR7iAMt+PWAZBb9TsWlDs="
-         }
-       }
-     }
+In terms of where to report this, there is a `@NixOS/nixpkgs-ci` team that can be pinged or a Nixpkgs CI matrix channel to ask in as well.
