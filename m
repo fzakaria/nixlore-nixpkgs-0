@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.libcst: 1.8.5 -> 1.8.6
-Date: Sat, 15 Nov 2025 03:48:15 +0000
-Message-ID: <460379.rc2529515924@nixpkgs.nixlore.dev>
-In-Reply-To: <460379.rc2515916071@nixpkgs.nixlore.dev>
-References: <460379@nixpkgs.nixlore.dev> <460379.rc2515916071@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 03:48:47 +0000
+Message-ID: <460379.rc2529516234@nixpkgs.nixlore.dev>
+In-Reply-To: <460379.patch.12aea66d5e2f@nixpkgs.nixlore.dev>
+References: <460379@nixpkgs.nixlore.dev> <460379.patch.12aea66d5e2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460379#discussion_r2529515924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460379#discussion_r2529516234
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,10 @@ Content-Transfer-Encoding: 8bit
 > +    "test_codegen_clean_matcher_classes"
 > +    "test_codegen_clean_return_types"
 
-Never mind, I forgot about passthru.tests.
+```suggestion
+  ];
+  
+  disabledTestPaths = [
+    # we'd need to run `python -m libcst.codegen.generate all` but shouldn't modify $out
+    "libcst/codegen/tests/test_codegen_clean.py"
+```
