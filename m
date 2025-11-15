@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apache-orc: 2.1.2 -> 2.2.1, arrow-cpp: 20.0.0 -> 22.0.0
-Date: Sat, 15 Nov 2025 16:01:57 +0000
-Message-ID: <461569.rc2529973802@nixpkgs.nixlore.dev>
-In-Reply-To: <461569.rc2529943504@nixpkgs.nixlore.dev>
-References: <461569@nixpkgs.nixlore.dev> <461569.rc2529943504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: 144.0.1 -> 145.0
+Date: Sat, 15 Nov 2025 16:02:52 +0000
+Message-ID: <461850.c3536624005@nixpkgs.nixlore.dev>
+In-Reply-To: <461850@nixpkgs.nixlore.dev>
+References: <461850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461569#discussion_r2529973802
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461850#issuecomment-3536624005
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-> @@ -188,55 +190,60 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    "-DARROW_MIMALLOC=ON"
-> -    "-DARROW_SUBSTRAIT=ON"
-> -    "-DARROW_FLIGHT=${if enableFlight then "ON" else "OFF"}"
-> -    "-DARROW_FLIGHT_TESTING=${if enableFlight then "ON" else "OFF"}"
-> -    "-DARROW_S3=${if enableS3 then "ON" else "OFF"}"
-> -    "-DARROW_GCS=${if enableGcs then "ON" else "OFF"}"
-> -    "-DARROW_ORC=ON"
-> +    (lib.cmakeBool "CMAKE_FIND_PACKAGE_PREFER_CONFIG" true)
-
-I was iterating on this PR to try to solve the issue as fast as possible.
-I have no issue with yours being merged. Feel free to close this one at any time.
+Seems to work for me.  I don't see why delay it.
