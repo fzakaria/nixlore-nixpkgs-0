@@ -1,38 +1,58 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "jakumule" <jakumule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.scx: add scx_beerland
-Date: Sat, 15 Nov 2025 18:21:38 +0000
-Message-ID: <461999.patch.8e14a2fa5377@nixpkgs.nixlore.dev>
-In-Reply-To: <461999@nixpkgs.nixlore.dev>
-References: <461999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monaspace: 1.200 -> 1.301
+Date: Sat, 15 Nov 2025 18:22:36 +0000
+Message-ID: <462000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461999/commits/8e14a2fa5377dc45d48a6a58286881951b782c46
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462000
+X-GitHub-Login: jakumule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/scx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Update monaspace font
 
-diff --git a/nixos/tests/scx/default.nix b/nixos/tests/scx/default.nix
-index d321314b4ef6..6865390737f8 100644
---- a/nixos/tests/scx/default.nix
-+++ b/nixos/tests/scx/default.nix
-@@ -11,6 +11,7 @@
-     services.scx.enable = true;
- 
-     specialisation = {
-+      beerland.configuration.services.scx.scheduler = "scx_beerland";
-       bpfland.configuration.services.scx.scheduler = "scx_bpfland";
-       cosmos.configuration.services.scx.scheduler = "scx_cosmos";
-       flash.configuration.services.scx.scheduler = "scx_flash";
-@@ -27,6 +28,7 @@
- 
-   testScript = ''
-     specialisation = [
-+      "beerland",
-       "bpfland",
-       "cosmos",
-       "flash",
+Changelog [here](https://github.com/githubnext/monaspace/releases)
+History [here](https://github.com/githubnext/monaspace/compare/v1.200...v1.301)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462000
+base-commit: e049d2c1ad1ada926897f929e9389d01a910167e
