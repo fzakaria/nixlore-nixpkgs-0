@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changelogen: add update script
-Date: Sat, 15 Nov 2025 02:21:39 +0000
-Message-ID: <461235.merged.1763173299@nixpkgs.nixlore.dev>
-In-Reply-To: <461235@nixpkgs.nixlore.dev>
-References: <461235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] amazon-q-cli: 1.18.1 -> 1.19.4
+Date: Sat, 15 Nov 2025 02:41:23 +0000
+Message-ID: <461503.c3535443592@nixpkgs.nixlore.dev>
+In-Reply-To: <461503@nixpkgs.nixlore.dev>
+References: <461503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461235
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461503#issuecomment-3535443592
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e52eddd446219e297f1ec8ff002e9c46052cc085.
+@jamesward is there anything you're waiting for? You should be able to auto-merge this PR.
