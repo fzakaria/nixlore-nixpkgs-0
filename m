@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SBCL: Please retain the version
-Date: Sat, 15 Nov 2025 10:04:17 +0000
-Message-ID: <461856.c3536276846@nixpkgs.nixlore.dev>
-In-Reply-To: <461856@nixpkgs.nixlore.dev>
-References: <461856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop-bin: 7.77.1 -> 7.79.0
+Date: Sat, 15 Nov 2025 10:05:24 +0000
+Message-ID: <461742.merged.1763201124@nixpkgs.nixlore.dev>
+In-Reply-To: <461742@nixpkgs.nixlore.dev>
+References: <461742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461856#issuecomment-3536276846
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461742
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I just check out `release-25.05`, this does not reproduce.
+Merged into master as b4d8308995dac95781b66ac77aec1f0f043f7153.
