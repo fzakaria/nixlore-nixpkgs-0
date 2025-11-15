@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: NVIDIA version 570.181
-Date: Tue, 11 Nov 2025 13:02:53 +0000
-Message-ID: <440006.closed.1762866173@nixpkgs.nixlore.dev>
-In-Reply-To: <440006@nixpkgs.nixlore.dev>
-References: <440006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin-mpv-shim: fix build on darwin
+Date: Sat, 15 Nov 2025 01:20:34 +0000
+Message-ID: <439766.r3467389555@nixpkgs.nixlore.dev>
+In-Reply-To: <439766@nixpkgs.nixlore.dev>
+References: <439766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440006
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439766#pullrequestreview-3467389555
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
