@@ -1,15 +1,15 @@
-From: "mradalbert" <mradalbert@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: Failed to install bootloader if /boot/loader/random-seed does not exist
-Date: Sat, 15 Nov 2025 08:55:33 +0000
-Message-ID: <461676.c3536223280@nixpkgs.nixlore.dev>
-In-Reply-To: <461676@nixpkgs.nixlore.dev>
-References: <461676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4{j{-{detect,scan,sniffer,vuln-scanner},check},shell-detector}: drop
+Date: Sat, 15 Nov 2025 08:57:05 +0000
+Message-ID: <461701.c3536224808@nixpkgs.nixlore.dev>
+In-Reply-To: <461701@nixpkgs.nixlore.dev>
+References: <461701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461676#issuecomment-3536223280
-X-GitHub-Login: mradalbert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461701#issuecomment-3536224808
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pjjonas For better context could you provide output of `SYSTEMD_LOG_LEVEL=debug bootctl status --no-pager; echo "Exit code: $?" `
+The problem is that GitHub logic is for drafts is something completely different.  Note that it normally requests reviews only after undrafting.
