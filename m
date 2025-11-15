@@ -1,47 +1,21 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] process-compose: 1.76.1 -> 1.78.0
-Date: Sat, 15 Nov 2025 22:55:27 +0000
-Message-ID: <462068.patch.822a0d457fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <462068@nixpkgs.nixlore.dev>
-References: <462068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.11.0 -> 24.11.1
+Date: Sat, 15 Nov 2025 22:59:00 +0000
+Message-ID: <462069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462068/commits/822a0d457fbd64ad33b420c9961e93c27c81fb94
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462069
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/process-compose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #460791.
 
-diff --git a/pkgs/by-name/pr/process-compose/package.nix b/pkgs/by-name/pr/process-compose/package.nix
-index 54d909645368..071e4a41d743 100644
---- a/pkgs/by-name/pr/process-compose/package.nix
-+++ b/pkgs/by-name/pr/process-compose/package.nix
-@@ -10,13 +10,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "process-compose";
--  version = "1.76.1";
-+  version = "1.78.0";
- 
-   src = fetchFromGitHub {
-     owner = "F1bonacc1";
-     repo = "process-compose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WdTvOBp9UiuCMNdi80jEWwkAhS4zoli4tf8JERPN3Nk=";
-+    hash = "sha256-phWrEqDdyXYvxWhToV8j01nDeX9ZV12DichiYDOPaLw=";
- 
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-@@ -46,7 +46,7 @@ buildGoModule (finalAttrs: {
-     installShellFiles
-   ];
- 
--  vendorHash = "sha256-AXmULIWtEsNhSZ764BH5AkXlh49HNKT1jZABzhPIzPQ=";
-+  vendorHash = "sha256-TsfZtq8L/FD0DsOW4T2i8BSYNq4jvqLJyOSPdrWGPq8=";
- 
-   doCheck = false;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462069
+base-commit: 72e437fa4664436b72f6bf47b8748cc685b2adb1
