@@ -1,31 +1,31 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] gnomeExtensions.gsconnect: fix GIRepository `prepend_search_path` call
-Date: Sat, 15 Nov 2025 01:31:42 +0000
-Message-ID: <461784.patch.d6c615f935be@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] gnomeExtensions.applications-menu: fix GIRepository `prepend_search_path` call
+Date: Sat, 15 Nov 2025 01:31:43 +0000
+Message-ID: <461784.patch.0136004fbb8b@nixpkgs.nixlore.dev>
 In-Reply-To: <461784@nixpkgs.nixlore.dev>
 References: <461784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461784/commits/d6c615f935be48f0774f51aa932056feac085f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461784/commits/0136004fbb8b8e09db3c57fa38f8a9c4c6d8eefd
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch | 2 +-
+ ...apps-menu_at_gnome-shell-extensions.gcampax.github.com.patch | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch b/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-index 2ab8f86cf672..cef649450e6f 100644
---- a/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-+++ b/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-@@ -18,7 +18,7 @@ index 00000000..d009dfd9
- +++ b/src/__nix-prepend-search-paths.js
- @@ -0,0 +1,2 @@
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/apps-menu_at_gnome-shell-extensions.gcampax.github.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/apps-menu_at_gnome-shell-extensions.gcampax.github.com.patch
+index 58f539d1525f..66f5ba3d7eba 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/apps-menu_at_gnome-shell-extensions.gcampax.github.com.patch
++++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/apps-menu_at_gnome-shell-extensions.gcampax.github.com.patch
+@@ -9,7 +9,7 @@ index c608441..2b25335 100644
+ -import GMenu from 'gi://GMenu';
+ +
  +import GIRepository from 'gi://GIRepository';
--+'@typelibPath@'.split(':').forEach(path => GIRepository.Repository.prepend_search_path(path));
-++'@typelibPath@'.split(':').forEach(path => GIRepository.Repository.dup_default().prepend_search_path(path));
- diff --git a/src/extension.js b/src/extension.js
- index 53ecd5fc..78782357 100644
- --- a/src/extension.js
+-+GIRepository.Repository.prepend_search_path('@gmenu_path@');
+++GIRepository.Repository.dup_default().prepend_search_path('@gmenu_path@');
+ +const {default: GMenu} = await import('gi://GMenu');
+ +
+  import GObject from 'gi://GObject';
