@@ -1,42 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xenicle" <xenicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zvm: 0.8.8 -> 0.8.10
-Date: Sat, 15 Nov 2025 03:21:54 +0000
-Message-ID: <461803.patch.913f8e323241@nixpkgs.nixlore.dev>
-In-Reply-To: <461803@nixpkgs.nixlore.dev>
-References: <461803@nixpkgs.nixlore.dev>
+Subject: Bitwig Studio: Fails to open desktop windows when exporting
+Date: Sat, 15 Nov 2025 03:23:47 +0000
+Message-ID: <461804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461803/commits/913f8e323241f039a8b1d535c00163b34de62c3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461804
+X-GitHub-Login: xenicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zv/zvm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/zv/zvm/package.nix b/pkgs/by-name/zv/zvm/package.nix
-index 88710b5a9cde..7afb0bf41a9f 100644
---- a/pkgs/by-name/zv/zvm/package.nix
-+++ b/pkgs/by-name/zv/zvm/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "zvm";
--  version = "0.8.8";
-+  version = "0.8.10";
- 
-   src = fetchFromGitHub {
-     owner = "tristanisham";
-     repo = "zvm";
-     tag = "v${version}";
--    hash = "sha256-M1xpE2Lq6XZgvH9J0c2Xj1BJNN+4TTGwp4iluVyVAJs=";
-+    hash = "sha256-n6V6fMfE7yBSta+RLkQbTFjQUOs4VuonEu6ecWQIFUc=";
-   };
- 
--  vendorHash = "sha256-wo+vA9AYXIjv6SGb7hNY6ZIVMyJ5enMd8gpQ6u3F7To=";
-+  vendorHash = "sha256-yk1n0mW4WIKHTg9xgr+1IKbUpZWIaBaYrA6FwNBjVKc=";
- 
-   doInstallCheck = true;
-   versionCheckProgramArg = "--version";
+- Unstable (25.11)
+
+### Describe the bug
+
+Since last update, on stable Nixos 25.05, unstable Bitwig Studio fail to open desktop windows (in my case Budgie) when trying to export it seems to be linked to pango version.
+
+### Steps to reproduce
+
+Update Nixos pkgs
+Create new project
+Try to export audio
+The desktop dialogue to select where to export doesn't open
+
+### Expected behaviour
+
+The desktop dialogue to select where to export open when exporting audio
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+/nix/store/akkmsnh6gr3wzhrxq2xigyjq5b3cmwzp-bitwig-studio-unwrapped-5.3.13/libexec/bin/show-file-dialog-gtk3: symbol lookup error: /nix/store/0fm6p8gpz61dns8g6s18wva6q3dhvsa9-pango-1.57.0/lib/libpangoft2-1.0.so.0: undefined symbol: FcConfigSetDefaultSubstitute
+```
+
+### Additional context
+
+I tried this to correct the problem but it steel there :
+```
+environment.systemPackages = with pkgs; [
+...
+  unstable.bitwig-studio
+  (unstable.bitwig-studio5-unwrapped.override { pango = pkgs.pango; })
+...
+```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.57, NixOS, 25.05 (Warbler), 25.05.20251113.3acb677`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"musnix, nixos-25.05, nixos-unstable"`
+ - nixpkgs: `/nix/store/zb9wscd33psnx104xs09qf5y0pn6ijah-source`
+
+
+### Notify maintainers
+
+@bfortz 
+@michalrus 
+@mrVanDalo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461804
