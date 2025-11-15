@@ -1,19 +1,15 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "fractal-l" <fractal-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: add fetchGitHashesScript
-Date: Sat, 15 Nov 2025 11:55:19 +0000
-Message-ID: <461421.r3468024064@nixpkgs.nixlore.dev>
-In-Reply-To: <461421@nixpkgs.nixlore.dev>
-References: <461421@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ayugram-desktop
+Date: Sat, 15 Nov 2025 12:21:26 +0000
+Message-ID: <461460.c3536440604@nixpkgs.nixlore.dev>
+In-Reply-To: <461460@nixpkgs.nixlore.dev>
+References: <461460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461421#pullrequestreview-3468024064
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461460#issuecomment-3536440604
+X-GitHub-Login: fractal-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: lonerOrz <lonerOrz@users.noreply.github.com>
+possible will be fixed by #459064
