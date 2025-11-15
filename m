@@ -1,76 +1,58 @@
-From: "marwing" <marwing@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: victoriametrics
-Date: Sat, 15 Nov 2025 04:11:36 +0000
-Message-ID: <461812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audit: enable risc-v
+Date: Sat, 15 Nov 2025 04:13:04 +0000
+Message-ID: <461813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461812
-X-GitHub-Login: marwing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461813
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+ASAN breaks the tests on RISC-V for audit, currently there's no way to disable it from `configure`.
 
-### Steps to reproduce
+See https://github.com/linux-audit/audit-userspace/issues/504 & https://github.com/linux-audit/audit-userspace/blob/4db9c700b0c8b24a8113bc00d98101228e7d0212/configure.ac#L304-L315
 
-`nix-build -A victoriametrics --argstr system aarch64-linux`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] riscv64-linux
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Can Hydra reproduce this build failure?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/313274963
-
-### Relevant log output
-
-```console
-/nix/store/ybh1p0f6sd3i7b66chf3gd8b1yy41p0c-go-1.25.3/share/go/pkg/tool/linux_arm64/link: running gcc failed: exit status 1
-/nix/store/hwbs2xmw7jpmcdxs3kjcla0iprv28bj9-gcc-wrapper-14.3.0/bin/gcc -s -Wl,-z,relro -pie -o $WORK/b001/exe/a.out -Wl,--export-dynamic-symbol=_cgo_panic -Wl,--export-dynamic-symbol=_cgo_topofstack -Wl,--export-dynamic-symbol=crosscall2 -Wl,--compress-debug-sections=zlib /build/go-link-1986605131/go.o /build/go-link-1986605131/000000.o /build/go-link-1986605131/000001.o /build/go-link-1986605131/000002.o /build/go-link-1986605131/000003.o /build/go-link-1986605131/000004.o /build/go-link-1986605131/000005.o /build/go-link-1986605131/000006.o /build/go-link-1986605131/000007.o /build/go-link-1986605131/000008.o /build/go-link-1986605131/000009.o /build/go-link-1986605131/000010.o /build/go-link-1986605131/000011.o /build/go-link-1986605131/000012.o /build/go-link-1986605131/000013.o /build/go-link-1986605131/000014.o /build/go-link-1986605131/000015.o /build/go-link-1986605131/000016.o /build/go-link-1986605131/000017.o /build/go-link-1986605131/000018.o /build/go-link-1986605131/000019.o /build/go-link-1986605131/000020.o /build/go-link-1986605131/000021.o /build/go-link-1986605131/000022.o /build/go-link-1986605131/000023.o /build/go-link-1986605131/000024.o /build/go-link-1986605131/000025.o /build/go-link-1986605131/000026.o /build/go-link-1986605131/000027.o /build/go-link-1986605131/000028.o -O2 -g -lresolv -O2 -g -lpthread -O2 -g /build/source/vendor/github.com/valyala/gozstd/libzstd_linux_arm64.a -O2 -g
-/nix/store/m4wy5f21055ninhpdq51mv7chjj2qk98-binutils-2.44/bin/ld: /build/source/vendor/github.com/valyala/gozstd/libzstd_linux_arm64.a(zdict.o): relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `stderr@@GLIBC_2.17' which may bind externally can not be used when making a shared object; recompile with -fPIC
-/nix/store/m4wy5f21055ninhpdq51mv7chjj2qk98-binutils-2.44/bin/ld: /build/source/vendor/github.com/valyala/gozstd/libzstd_linux_arm64.a(zdict.o)(.text+0x274): unresolvable R_AARCH64_ADR_PREL_PG_HI21 relocation against symbol `stderr@@GLIBC_2.17'
-/nix/store/m4wy5f21055ninhpdq51mv7chjj2qk98-binutils-2.44/bin/ld: final link failed: bad value
-collect2: error: ld returned 1 exit status
-```
-
-### Additional context
-
-Currently running a bisect. I already know it's part of the last staging-next (de21549a840be528ef4763dd7dca2006caf9c11f).
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.57, NixOS, 25.11 (Xantusia), 25.11.20251110.b549734`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/cb0iy8160z0s8dy06vmdp33pwdk1whh1-source`
-
-### Notify maintainers
-
-@yorickvP @ivan @leona-ya @Shawn8901 @ryan4yin
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/461812
+GitHub: https://github.com/NixOS/nixpkgs/pull/461813
+base-commit: 403bcb2e22c54d23a9045598f6610df188181063
