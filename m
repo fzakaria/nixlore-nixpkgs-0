@@ -1,46 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.sockjs: add patch for async-timeout
-Date: Sat, 15 Nov 2025 10:26:47 +0000
-Message-ID: <461868.patch.e62fe5dbd7d6@nixpkgs.nixlore.dev>
-In-Reply-To: <461868@nixpkgs.nixlore.dev>
-References: <461868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdl-sub: pin to ffmpeg 7 to fix build
+Date: Sat, 15 Nov 2025 10:27:41 +0000
+Message-ID: <461867.c3536298413@nixpkgs.nixlore.dev>
+In-Reply-To: <461867@nixpkgs.nixlore.dev>
+References: <461867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461868/commits/e62fe5dbd7d698cfc824b582670f04fa6ef6f075
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461867#issuecomment-3536298413
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sockjs/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sockjs/default.nix b/pkgs/development/python-modules/sockjs/default.nix
-index ceadfea7d037..b12dae9a2879 100644
---- a/pkgs/development/python-modules/sockjs/default.nix
-+++ b/pkgs/development/python-modules/sockjs/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  fetchpatch,
-   aiohttp,
-   setuptools,
- }:
-@@ -16,6 +17,15 @@ buildPythonPackage rec {
-     hash = "sha256-V+lZoj8gqNVRSdHl2ws7hwcm8rStgWbUG9z0EbNs33Y=";
-   };
- 
-+  patches = [
-+    # https://github.com/aio-libs/sockjs/pull/453
-+    (fetchpatch {
-+      name = "replace-async-timeout-with-asyncio.timeout.patch";
-+      url = "https://github.com/aio-libs/sockjs/commit/322cec1ddc4ba35d6409565fa170eb03dbaa405b.patch";
-+      hash = "sha256-DV+OFiFV/A7ts24xz7pbTYXVvy/NA5kzwayj0m9Kt3I=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [ aiohttp ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461867`
+Commit: `557ed833c8e32acd6d30ca507bc65a22be145af2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
