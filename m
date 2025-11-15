@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protobuf: 33.0 -> 33.1
-Date: Sat, 15 Nov 2025 09:22:18 +0000
-Message-ID: <461186.closed.1763198538@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 09:22:19 +0000
+Message-ID: <461186.reopened.1763198539@nixpkgs.nixlore.dev>
 In-Reply-To: <461186@nixpkgs.nixlore.dev>
 References: <461186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
