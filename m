@@ -1,19 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] shadps4: 0.11.0 -> 0.12.5, fix build
-Date: Sat, 15 Nov 2025 17:05:37 +0000
-Message-ID: <461972.r3468217409@nixpkgs.nixlore.dev>
-In-Reply-To: <461972@nixpkgs.nixlore.dev>
-References: <461972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pymupdf: 1.26.4 -> 1.26.6
+Date: Sat, 15 Nov 2025 17:08:27 +0000
+Message-ID: <461885.rc2530016398@nixpkgs.nixlore.dev>
+In-Reply-To: <461885.patch.20668929d983@nixpkgs.nixlore.dev>
+References: <461885@nixpkgs.nixlore.dev> <461885.patch.20668929d983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461972#pullrequestreview-3468217409
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461885#discussion_r2530016398
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+> @@ -45,31 +44,45 @@ let
+> [...]
+> +      --replace-fail "ret.append('swig')" "pass" \
+> +      --replace-fail "ret.append('swig==4.3.1')" "pass"
+>    '';
+>  
+> -  nativeBuildInputs = [
+> +  # `build_extension` passes arguments to `$LD` that are meant for `c++`.
+> +  # When `LD` is not set, `build_extension` falls back to using `c++` in `PATH`.
+> +  # See https://github.com/pymupdf/PyMuPDF/blob/1.26.5/pipcl.py#L2008 for details.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Could we remove `cpp=cpp` from https://github.com/pymupdf/PyMuPDF/blob/1.26.5/pipcl.py#L1768 instead?
