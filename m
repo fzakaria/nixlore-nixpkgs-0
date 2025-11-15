@@ -1,15 +1,17 @@
-From: "CaffeinatedOpe" <CaffeinatedOpe@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpi-imager: error: builder for '/nix/store/...-rpi-imager-1.9.4.drv' failed with exit code 1
-Date: Sat, 15 Nov 2025 16:05:53 +0000
-Message-ID: <461249.c3536626189@nixpkgs.nixlore.dev>
-In-Reply-To: <461249@nixpkgs.nixlore.dev>
-References: <461249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lance-namespace: 0.0.20 -> 0.0.21
+Date: Sat, 15 Nov 2025 16:31:25 +0000
+Message-ID: <461530.r3468194606@nixpkgs.nixlore.dev>
+In-Reply-To: <461530@nixpkgs.nixlore.dev>
+References: <461530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461249#issuecomment-3536626189
-X-GitHub-Login: CaffeinatedOpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461530#pullrequestreview-3468194606
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also able to run the program in a shell via `nix-shell -p rpi-imager -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz`, and it appears to be functioning as expected.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
