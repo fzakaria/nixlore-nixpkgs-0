@@ -1,21 +1,56 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.withPackages: python wrapper doesn't load generated env on x86_64-linux (emulated on darwin with rosetta)
-Date: Sat, 15 Nov 2025 16:53:31 +0000
-Message-ID: <461884.c3536669488@nixpkgs.nixlore.dev>
-In-Reply-To: <461884@nixpkgs.nixlore.dev>
-References: <461884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-orc: 2.1.2 -> 2.2.1
+Date: Sat, 15 Nov 2025 16:53:33 +0000
+Message-ID: <461975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461884#issuecomment-3536669488
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461975
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the source in nixpkgs, this line
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/dc55488e60c02e9125ea9f42e32235ff55b2f435/pkgs/build-support/writers/scripts.nix#L1202
+Diff: https://github.com/apache/orc/compare/v2.1.2...v2.2.1
+Changelog: https://github.com/apache/orc/releases/tag/v2.2.1
 
-looks suspicious to me. Wouldn't that always be true? To me this reads like if something is not this or not that. Likely not the reason for this bug, but strange none the less.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Introduced here: https://github.com/NixOS/nixpkgs/commit/f6e0ee5545889996bf926bd6c726084b72aca22e - sadly the commit comment doesn't make clear to my why this change was done.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461975
+base-commit: c30d8527b946183928689337fdce3700687c289c
