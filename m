@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyvo: 1.7.1 -> 1.8
-Date: Sat, 15 Nov 2025 04:52:27 +0000
-Message-ID: <461818.patch.f6b9610aac1e@nixpkgs.nixlore.dev>
-In-Reply-To: <461818@nixpkgs.nixlore.dev>
-References: <461818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.youtubeaio: 2.0.0 -> 2.1.0
+Date: Sat, 15 Nov 2025 04:54:34 +0000
+Message-ID: <461801.c3535960707@nixpkgs.nixlore.dev>
+In-Reply-To: <461801@nixpkgs.nixlore.dev>
+References: <461801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461818/commits/f6b9610aac1e153a5b602183f6eb72b9a6a0a6d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461801#issuecomment-3535960707
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyvo/default.nix b/pkgs/development/python-modules/pyvo/default.nix
-index 0014a6df1fe1..e5f42940abc7 100644
---- a/pkgs/development/python-modules/pyvo/default.nix
-+++ b/pkgs/development/python-modules/pyvo/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvo";
--  version = "1.7.1";
-+  version = "1.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8"; # according to setup.cfg
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Qd2PEZHdC9rTw1t25twOUDGYIcv3CQBThiZffxnfIf8=";
-+    hash = "sha256-ZvSIn9jjnd30b+SYYV02FW1JT2or7FOIa68cLFQyKGE=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461801`
+Commit: `661af4d58ca9a3e037c4d467c729ad838a3ed9c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.youtube
+- python312Packages.youtubeaio
+- python312Packages.youtubeaio.dist
+- python313Packages.youtubeaio
+- python313Packages.youtubeaio.dist
