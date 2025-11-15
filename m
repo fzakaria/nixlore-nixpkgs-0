@@ -1,47 +1,22 @@
-From: =?utf-8?q?Gabriel_N=C3=BCtzi?= <gabriel.nuetzi@sdsc.ethz.ch>
+From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tplay: fix build dependencies
-Date: Sat, 15 Nov 2025 15:56:10 +0000
-Message-ID: <461966.patch.76067f0d0294@nixpkgs.nixlore.dev>
-In-Reply-To: <461966@nixpkgs.nixlore.dev>
-References: <461966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yutto: fix build by applying unreleased patch
+Date: Sat, 15 Nov 2025 16:00:30 +0000
+Message-ID: <461886.rc2529973174@nixpkgs.nixlore.dev>
+In-Reply-To: <461886.rc2529967644@nixpkgs.nixlore.dev>
+References: <461886@nixpkgs.nixlore.dev> <461886.rc2529967644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461966/commits/76067f0d0294b7aa75013b971e37cc7dedb0b22c
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461886#discussion_r2529973174
+X-GitHub-Login: thomas-zahner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tplay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/yu/yutto/package.nix b/pkgs/by-name/yu/yutto/package.nix
+> @@ -1,5 +1,6 @@
+>  {
+>    lib,
+> +  pkgs,
 
-diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
-index 52d870d29a56..936064f3410f 100644
---- a/pkgs/by-name/tp/tplay/package.nix
-+++ b/pkgs/by-name/tp/tplay/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   pkg-config,
-   clang,
--  ffmpeg-headless,
-+  ffmpeg_6-headless,
-   openssl,
-   alsa-lib,
-   opencv,
-@@ -40,13 +40,13 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [
-     openssl.dev
-     alsa-lib.dev
--    ffmpeg-headless.dev
-+    ffmpeg_6-headless.dev
-     opencv
-   ];
- 
-   postFixup = ''
-     wrapProgram $out/bin/tplay \
--      --prefix PATH : "${lib.makeBinPath [ ffmpeg-headless ]}"
-+      --prefix PATH : "${lib.makeBinPath [ ffmpeg_6-headless ]}"
-   '';
- 
-   meta = {
+Makes a lot of sense, thanks :+1: 
+I squashed it into the single commit
