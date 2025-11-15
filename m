@@ -1,19 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] electron-{source,bin,chromedriver}: updates, electron-source_39: fix build
-Date: Sat, 15 Nov 2025 12:27:15 +0000
-Message-ID: <460922.r3468040106@nixpkgs.nixlore.dev>
-In-Reply-To: <460922@nixpkgs.nixlore.dev>
-References: <460922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adguardhome: 0.107.65 -> 0.107.69
+Date: Sat, 15 Nov 2025 12:48:30 +0000
+Message-ID: <461052.merged.1763210910@nixpkgs.nixlore.dev>
+In-Reply-To: <461052@nixpkgs.nixlore.dev>
+References: <461052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460922#pullrequestreview-3468040106
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461052
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`electron_37`, `electron_38`, `electron_39` now build fine on x86_64-linux.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as 0a96b860afc0bb485c7b05fc9ae6c52fa7e81669.
