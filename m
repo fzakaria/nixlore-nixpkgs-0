@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildah(-wrapped): fix build (on aarch64-darwin)
-Date: Sat, 15 Nov 2025 21:28:19 +0000
-Message-ID: <461705.r3468372798@nixpkgs.nixlore.dev>
-In-Reply-To: <461705@nixpkgs.nixlore.dev>
-References: <461705@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clipcat (unnecessary parentheses around closure body)
+Date: Sat, 15 Nov 2025 21:29:38 +0000
+Message-ID: <461906.c3536919012@nixpkgs.nixlore.dev>
+In-Reply-To: <461906@nixpkgs.nixlore.dev>
+References: <461906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461705#pullrequestreview-3468372798
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461906#issuecomment-3536919012
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-💯
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+cool. Added it to merge queue
