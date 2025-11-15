@@ -1,31 +1,19 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktlint: 1.7.1 -> 1.8.0
-Date: Sat, 15 Nov 2025 00:18:12 +0000
-Message-ID: <461349.r3467280097@nixpkgs.nixlore.dev>
-In-Reply-To: <461349@nixpkgs.nixlore.dev>
-References: <461349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_net: 0.19.7 -> 0.20.2
+Date: Sat, 15 Nov 2025 00:29:25 +0000
+Message-ID: <461244.c3535162017@nixpkgs.nixlore.dev>
+In-Reply-To: <461244@nixpkgs.nixlore.dev>
+References: <461244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461349#pullrequestreview-3467280097
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461244#issuecomment-3535162017
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@wolfgangwalther Which version of `clang` are you using? I'm unable to get that warning with `clang version 19.1.7`
 
-## `nixpkgs-review` result
+**Edit**: Nevermind, I managed to reproduce with clang 21.1.2.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 461349`
-Commit: `c6fc08652d9ea0aea3d7de559c72a4edd07354b1`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ktlint
-
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+**Edit**: Fixed on https://github.com/supabase/pg_net/releases/tag/v0.20.2
