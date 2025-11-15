@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl: remove sw_vers darwin patch
-Date: Sat, 15 Nov 2025 23:29:20 +0000
-Message-ID: <462080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl: remove sw_vers darwin patch
+Date: Sat, 15 Nov 2025 23:29:21 +0000
+Message-ID: <462080.patch.d35ac1297cb9@nixpkgs.nixlore.dev>
+In-Reply-To: <462080@nixpkgs.nixlore.dev>
+References: <462080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462080/commits/d35ac1297cb975857593a739d717ec901410c62f
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,44 @@ The patch fails to apply on 5.42.
 
 It's no longer needed since:
 https://github.com/Perl/perl5/commit/55b5890c26936402c07d7ae9e41b2b9842e36842
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/interpreters/perl/interpreter.nix |  5 +----
+ pkgs/development/interpreters/perl/sw_vers.patch   | 13 -------------
+ 2 files changed, 1 insertion(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/perl/sw_vers.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462080
-base-commit: bb3d5ec3554972ac4756aaccd7e8dc2c24b58505
+diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
+index 70368487e61b..8c78a5324736 100644
+--- a/pkgs/development/interpreters/perl/interpreter.nix
++++ b/pkgs/development/interpreters/perl/interpreter.nix
+@@ -37,10 +37,7 @@ let
+     ./no-sys-dirs.patch
+   ]
+   ++ lib.optional stdenv.hostPlatform.isSunOS ./ld-shared.patch
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    ./cpp-precomp.patch
+-    ./sw_vers.patch
+-  ]
++  ++ lib.optional stdenv.hostPlatform.isDarwin ./cpp-precomp.patch
+   ++ lib.optional crossCompiling ./cross.patch;
+ 
+   libc = if stdenv.cc.libc or null != null then stdenv.cc.libc else "/usr";
+diff --git a/pkgs/development/interpreters/perl/sw_vers.patch b/pkgs/development/interpreters/perl/sw_vers.patch
+deleted file mode 100644
+index 2e30dba92924..000000000000
+--- a/pkgs/development/interpreters/perl/sw_vers.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/hints/darwin.sh b/hints/darwin.sh
+-index afadf53..80b7533 100644
+---- a/hints/darwin.sh
+-+++ b/hints/darwin.sh
+-@@ -329,7 +329,7 @@ EOM
+-     # sw_vers output                 what we want
+-     # "ProductVersion:    10.10.5"   "10.10"
+-     # "ProductVersion:    10.11"     "10.11"
+--        prodvers=`sw_vers|awk '/^ProductVersion:/{print $2}'|awk -F. '{print $1"."$2}'`
+-+        prodvers="${MACOSX_DEPLOYMENT_TARGET:-10.12}"
+-     case "$prodvers" in
+-     10.*)
+-       add_macosx_version_min ccflags $prodvers
