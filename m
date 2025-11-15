@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "baileylu121" <baileylu121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sea-orm-cli: 1.1.17 -> 1.1.19
-Date: Sat, 15 Nov 2025 13:11:10 +0000
-Message-ID: <461917.patch.85037616cdd2@nixpkgs.nixlore.dev>
-In-Reply-To: <461917@nixpkgs.nixlore.dev>
-References: <461917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vast-cli: init at 0.5.0
+Date: Sat, 15 Nov 2025 13:13:36 +0000
+Message-ID: <461915.c3536479005@nixpkgs.nixlore.dev>
+In-Reply-To: <461915@nixpkgs.nixlore.dev>
+References: <461915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461917/commits/85037616cdd23327995ece1b21d54352621bd221
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461915#issuecomment-3536479005
+X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sea-orm-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/sea-orm-cli/package.nix b/pkgs/by-name/se/sea-orm-cli/package.nix
-index 18d89bda4ff6..72ef0b337104 100644
---- a/pkgs/by-name/se/sea-orm-cli/package.nix
-+++ b/pkgs/by-name/se/sea-orm-cli/package.nix
-@@ -9,18 +9,18 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sea-orm-cli";
--  version = "1.1.17";
-+  version = "1.1.19";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-qf0SPFOfp180j6IHds6aQ2y0oYcwQWq7VrO8iyi7LXo=";
-+    hash = "sha256-dsise5MDhR4pcD3ZWDUzTG0Q4Fg/VdKw2Q59/g6BabA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ openssl ];
- 
--  cargoHash = "sha256-AqrS+5y3bKuqAVvbmWDO3V0OBVSkW6212WQeY1hixsk=";
-+  cargoHash = "sha256-38KIJYwRvVmChGSJwaRRWbb/HPuuTp/qnvXpo3xjRpE=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461915`
+Commit: `d37eea6b6e1a2a8e8be76b7fd299ab030713a917`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vast-cli
+- vast-cli.dist
