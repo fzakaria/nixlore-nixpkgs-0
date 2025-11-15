@@ -1,37 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kallisto: fix failing build
-Date: Sat, 15 Nov 2025 13:25:17 +0000
-Message-ID: <461888.c3536488545@nixpkgs.nixlore.dev>
-In-Reply-To: <461888@nixpkgs.nixlore.dev>
-References: <461888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
+Date: Sat, 15 Nov 2025 13:26:44 +0000
+Message-ID: <461881.c3536489323@nixpkgs.nixlore.dev>
+In-Reply-To: <461881@nixpkgs.nixlore.dev>
+References: <461881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461888#issuecomment-3536488545
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#issuecomment-3536489323
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/user-attachments/assets/f86c1421-d6b9-4683-9443-d47bdd422e85
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 461888`
-Commit: [`b7fe69eefaf8e3fa7e53ebca56cf78db82ab9986`](https://github.com/NixOS/nixpkgs/commit/b7fe69eefaf8e3fa7e53ebca56cf78db82ab9986) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7fe69eefaf8e3fa7e53ebca56cf78db82ab9986..pull/461888/head))
-Merge: [`e356f1f12ac90e649d160c76248a1ecaca4f6ee8`](https://github.com/NixOS/nixpkgs/commit/e356f1f12ac90e649d160c76248a1ecaca4f6ee8)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19390413401
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kallisto
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kallisto
+Fixed it up so it works on NixOS. Upstream will require a change on `launcher/Application.cpp` and `launcher/minecraft/MinecraftInstance.cpp` with the correct paths for the SO for the rest of Linux distributions
