@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pymupdf: 1.26.4 -> 1.26.6
-Date: Sat, 15 Nov 2025 17:08:27 +0000
-Message-ID: <461885.rc2530016398@nixpkgs.nixlore.dev>
-In-Reply-To: <461885.patch.20668929d983@nixpkgs.nixlore.dev>
-References: <461885@nixpkgs.nixlore.dev> <461885.patch.20668929d983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iminuit: fix meta.changelog, use build-system
+Date: Sat, 15 Nov 2025 17:09:40 +0000
+Message-ID: <461955.merged.1763226580@nixpkgs.nixlore.dev>
+In-Reply-To: <461955@nixpkgs.nixlore.dev>
+References: <461955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461885#discussion_r2530016398
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461955
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-> @@ -45,31 +44,45 @@ let
-> [...]
-> +      --replace-fail "ret.append('swig')" "pass" \
-> +      --replace-fail "ret.append('swig==4.3.1')" "pass"
->    '';
->  
-> -  nativeBuildInputs = [
-> +  # `build_extension` passes arguments to `$LD` that are meant for `c++`.
-> +  # When `LD` is not set, `build_extension` falls back to using `c++` in `PATH`.
-> +  # See https://github.com/pymupdf/PyMuPDF/blob/1.26.5/pipcl.py#L2008 for details.
-
-Could we remove `cpp=cpp` from https://github.com/pymupdf/PyMuPDF/blob/1.26.5/pipcl.py#L1768 instead?
+Merged into master as 7c3eb88b649450a6beeee0e640875895004eb0df.
