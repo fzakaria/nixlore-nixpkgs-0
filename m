@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "aadcg" <aadcg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages: Frameworks 6.19 -> 6.20
-Date: Sat, 15 Nov 2025 09:52:47 +0000
-Message-ID: <461860.merged.1763200367@nixpkgs.nixlore.dev>
-In-Reply-To: <461860@nixpkgs.nixlore.dev>
-References: <461860@nixpkgs.nixlore.dev>
+Subject: Re: SBCL: Please retain the version
+Date: Sat, 15 Nov 2025 09:54:34 +0000
+Message-ID: <461856.c3536268757@nixpkgs.nixlore.dev>
+In-Reply-To: <461856@nixpkgs.nixlore.dev>
+References: <461856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461860
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461856#issuecomment-3536268757
+X-GitHub-Login: aadcg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1426f362541ef09cd26613c15c02fc33c6a67a42.
+> Also:
+> 
+> ```
+> $ nix run nixpkgs#sbcl -- --noinform --eval '(format t "~a~%" (lisp-implementation-version))' --quit
+> 2.5.9
+> ```
+> 
+> I think this is a non-issue for the release.
+
+That's the output from the unstable branch, correct? Why is it borked in version 25.05?
