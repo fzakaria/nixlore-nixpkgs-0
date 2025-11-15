@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.2.10 -> 1.2.13
-Date: Sat, 15 Nov 2025 16:30:43 +0000
-Message-ID: <461971.patch.5c27e6450f36@nixpkgs.nixlore.dev>
-In-Reply-To: <461971@nixpkgs.nixlore.dev>
-References: <461971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: 2025.11.1 -> 2025.11.2
+Date: Sat, 15 Nov 2025 16:33:26 +0000
+Message-ID: <461743.merged.1763224406@nixpkgs.nixlore.dev>
+In-Reply-To: <461743@nixpkgs.nixlore.dev>
+References: <461743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461971/commits/5c27e6450f369b19e7a463d616e3b2cb56112077
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461743
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index e97587d61cdd..3b0e73538034 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.2.10";
-+  version = "1.2.13";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M0UfdUw65PD3HuKAh6PbbuNzyHVbYUfMuQT8em6OnaM=";
-+    hash = "sha256-ZOkgBwph0BQVbDhKCTMd0/On2Hti2FleRVhDx1HlwVk=";
-   };
- 
--  cargoHash = "sha256-STvMAkCFrMjekz2wk2UtEi6nsEVFnuIhFinxWWbcIto=";
-+  cargoHash = "sha256-SocWijJA2Io7AzOyM2miUCFG5rD2zCfYJrON/Q7yTaw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Merged into master as 011a30e2ef7d0b102529c882790b41a3cf0bb503.
