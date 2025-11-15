@@ -1,23 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kscreen-console: fails because Qt platform plugin "xcb" cannot be loaded
-Date: Sun, 09 Nov 2025 00:18:47 +0000
-Message-ID: <431908.c3507222062@nixpkgs.nixlore.dev>
-In-Reply-To: <431908@nixpkgs.nixlore.dev>
-References: <431908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmonad-toggle: 10 -> 11
+Date: Sat, 15 Nov 2025 23:13:14 +0000
+Message-ID: <431731.c3537054070@nixpkgs.nixlore.dev>
+In-Reply-To: <431731@nixpkgs.nixlore.dev>
+References: <431731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431908#issuecomment-3507222062
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431731#issuecomment-3537054070
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @vaibhavsagar Have you tried to use `makeWrapper` with the following?
-```nix
-  postInstall = ''
-    wrapProgram $out/bin/kscreen-console \
-      --prefix QT_PLUGIN_PATH : ${with libsForQt5; "${qtbase}/${qtbase.qtPluginPrefix}"}
-  ''
-```
-
-This was the fix for a old qt package where i had a very similar issue. I hope this will help you
+The diff for the temporary merge commit a37188020fb58ed95e8317acf513b4773eaeed1a is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
