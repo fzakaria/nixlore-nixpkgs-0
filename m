@@ -1,40 +1,23 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iminuit: fix meta.changelog, use build-system
-Date: Sat, 15 Nov 2025 15:30:29 +0000
-Message-ID: <461955.patch.425e9e3fd454@nixpkgs.nixlore.dev>
-In-Reply-To: <461955@nixpkgs.nixlore.dev>
-References: <461955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] music-assistant: fix `pytestCheckPhase` by pinning to `ffmpeg_7`, 2.6.2 -> 2.6.3
+Date: Sat, 15 Nov 2025 15:31:14 +0000
+Message-ID: <461660.rc2529958321@nixpkgs.nixlore.dev>
+In-Reply-To: <461660.rc2528488736@nixpkgs.nixlore.dev>
+References: <461660@nixpkgs.nixlore.dev> <461660.rc2528488736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461955/commits/425e9e3fd454a435b3e172ecac4ebfd2f7268994
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461660#discussion_r2529958321
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iminuit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
+> @@ -150,6 +150,6 @@
+>          duration-parser
+>          yt-dlp
+>          ytmusicapi
+> -      ];
+> +      ]; # missing deno
 
-diff --git a/pkgs/development/python-modules/iminuit/default.nix b/pkgs/development/python-modules/iminuit/default.nix
-index 88f545992b0a..4261c2c24eca 100644
---- a/pkgs/development/python-modules/iminuit/default.nix
-+++ b/pkgs/development/python-modules/iminuit/default.nix
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     hash = "sha256-/7Oust4mxADQr/fit0V/ZM1gmklMRe5Xnv/ugbG8XXg=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cmake
-     scikit-build-core
-     pybind11
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/scikit-hep/iminuit";
--    changelog = "https://github.com/scikit-hep/iminuit/releases/tag/v{version}";
-+    changelog = "https://github.com/scikit-hep/iminuit/releases/tag/v${version}";
-     description = "Python interface for the Minuit2 C++ library";
-     license = with licenses; [
-       mit
+This is just a convenicene wrapper for people installing yt-dlp from pypi. Nothing we have to do in nixpkgs, because we wrap it into yt-dlp ourselves.
