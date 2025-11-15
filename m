@@ -1,56 +1,61 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipcat: fix build
-Date: Sat, 15 Nov 2025 13:14:20 +0000
-Message-ID: <461919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipcat: fix build
+Date: Sat, 15 Nov 2025 13:14:21 +0000
+Message-ID: <461919.patch.f492b0d4fdf1@nixpkgs.nixlore.dev>
+In-Reply-To: <461919@nixpkgs.nixlore.dev>
+References: <461919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461919/commits/f492b0d4fdf17c6482506f3e498d4ad4cfe1cb65
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://hydra.nixos.org/build/313309609/nixlog/2
-ZHF https://github.com/NixOS/nixpkgs/issues/457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/clipcat/package.nix           |  2 ++
+ .../remove_unnecessary_parenthesis.patch      | 22 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clipcat/remove_unnecessary_parenthesis.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461919
-base-commit: 2d3442c394a496b267b0b9027cbec3f85cb9f2a0
+diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
+index 3eaf2dfe1193..4cb922c4f8e2 100644
+--- a/pkgs/by-name/cl/clipcat/package.nix
++++ b/pkgs/by-name/cl/clipcat/package.nix
+@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage rec {
+     # Fix compilation errors caused by stricter restrictions on unused code in Rust 1.89.
+     # TODO: remove this patch after upstream fix it.
+     ./dummy.patch
++    # https://github.com/xrelkd/clipcat/pull/871
++    ./remove_unnecessary_parenthesis.patch
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/cl/clipcat/remove_unnecessary_parenthesis.patch b/pkgs/by-name/cl/clipcat/remove_unnecessary_parenthesis.patch
+new file mode 100644
+index 000000000000..54b8caa86c0c
+--- /dev/null
++++ b/pkgs/by-name/cl/clipcat/remove_unnecessary_parenthesis.patch
+@@ -0,0 +1,22 @@
++From 76e3ce46eb930dbc51c3e7aeb832a9db6194fd34 Mon Sep 17 00:00:00 2001
++From: sandroid <sandroid@posteo.net>
++Date: Sun, 9 Nov 2025 22:12:03 +0100
++Subject: [PATCH] fix(crates/server): remove unnecessary parentheses
++
++---
++ crates/server/src/snippets/mod.rs | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/crates/server/src/snippets/mod.rs b/crates/server/src/snippets/mod.rs
++index 00759b1e..8a43c326 100644
++--- a/crates/server/src/snippets/mod.rs
+++++ b/crates/server/src/snippets/mod.rs
++@@ -39,7 +39,7 @@ async fn load(config: &config::SnippetConfig) -> HashMap<ClipEntry, Option<PathB
++                 clipcat_base::utils::fs::read_dir_recursively_async(&path)
++                     .await
++                     .into_iter()
++-                    .map(|file| (async move { (tokio::fs::read(&file).await.ok(), file) })),
+++                    .map(|file| async move { (tokio::fs::read(&file).await.ok(), file) }),
++             )
++             .await
++             .into_iter()
