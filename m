@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.10.0 -> 1.10.1
-Date: Sat, 15 Nov 2025 10:51:07 +0000
-Message-ID: <461846.c3536329899@nixpkgs.nixlore.dev>
-In-Reply-To: <461846@nixpkgs.nixlore.dev>
-References: <461846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: gate NPU drivers on 64-bit targets only
+Date: Sat, 15 Nov 2025 10:51:59 +0000
+Message-ID: <461872.merged.1763203919@nixpkgs.nixlore.dev>
+In-Reply-To: <461872@nixpkgs.nixlore.dev>
+References: <461872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461846#issuecomment-3536329899
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461872
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as db158cde49d497215d8cfdb273d2163eb1454e9e.
