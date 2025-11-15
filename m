@@ -1,17 +1,29 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] elmPackages: migrate easily doable packages from internal nodePackages
-Date: Sat, 15 Nov 2025 17:30:16 +0000
-Message-ID: <461751.c3536702975@nixpkgs.nixlore.dev>
-In-Reply-To: <461751@nixpkgs.nixlore.dev>
-References: <461751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pymupdf: 1.26.4 -> 1.26.6
+Date: Sat, 15 Nov 2025 17:31:44 +0000
+Message-ID: <461885.rc2530029612@nixpkgs.nixlore.dev>
+In-Reply-To: <461885.rc2530016398@nixpkgs.nixlore.dev>
+References: <461885@nixpkgs.nixlore.dev> <461885.rc2530016398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751#issuecomment-3536702975
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461885#discussion_r2530029612
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many of these were added by some other contributors. I'm quite heavy elm user but I'm also rather conservative. From overall elm packages I'm thinking about deprecating few I have full context for but these are Haskell.
+> diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+> @@ -45,31 +44,45 @@ let
+> [...]
+> +      --replace-fail "ret.append('swig')" "pass" \
+> +      --replace-fail "ret.append('swig==4.3.1')" "pass"
+>    '';
+>  
+> -  nativeBuildInputs = [
+> +  # `build_extension` passes arguments to `$LD` that are meant for `c++`.
+> +  # When `LD` is not set, `build_extension` falls back to using `c++` in `PATH`.
+> +  # See https://github.com/pymupdf/PyMuPDF/blob/1.26.5/pipcl.py#L2008 for details.
 
-I would say this PR might be good as is. With the more problematic bits (packages which take more effort) we can try to do it one by one. I can't really predict if we upset someone downstream or not.
+I don't see how that would solve the problem. 🤔
+
+The `base_linker` call would still return `"$LD"`. Could you elaborate?
