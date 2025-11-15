@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tesla-wall-connector: replace async-timeout with asyncio.timeout
-Date: Sat, 15 Nov 2025 09:58:23 +0000
-Message-ID: <461832.r3467903859@nixpkgs.nixlore.dev>
-In-Reply-To: <461832@nixpkgs.nixlore.dev>
-References: <461832@nixpkgs.nixlore.dev>
+Subject: Re: SBCL: Please retain the version
+Date: Sat, 15 Nov 2025 09:59:02 +0000
+Message-ID: <461856.c3536272005@nixpkgs.nixlore.dev>
+In-Reply-To: <461856@nixpkgs.nixlore.dev>
+References: <461856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461832#pullrequestreview-3467903859
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461856#issuecomment-3536272005
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Speaking of unorthodox manner, we do slightly patch some of the pretty core stuff because we need e.g. freshness checks to know about readonly store with forced equal timestamps…
