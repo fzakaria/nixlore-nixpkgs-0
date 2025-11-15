@@ -1,44 +1,17 @@
-From: "Lee Bousfield" <ljbousfield@gmail.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbit: fix build
-Date: Sat, 15 Nov 2025 21:48:52 +0000
-Message-ID: <462050.patch.4bdee80b92a6@nixpkgs.nixlore.dev>
-In-Reply-To: <462050@nixpkgs.nixlore.dev>
-References: <462050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] treewide: remove obsolete instances of darwinMinVersionHook
+Date: Sat, 15 Nov 2025 21:50:37 +0000
+Message-ID: <462019.c3536941269@nixpkgs.nixlore.dev>
+In-Reply-To: <462019@nixpkgs.nixlore.dev>
+References: <462019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462050/commits/4bdee80b92a65ffb04b1828f8da1a33b56fe48d7
-X-GitHub-Login: PlasmaPower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462019#issuecomment-3536941269
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rabbit/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Note that I have left qt6 untouched in this PR as it causes a much larger rebuild, so that will have to be done in a separate staging PR.
 
-diff --git a/pkgs/by-name/ra/rabbit/package.nix b/pkgs/by-name/ra/rabbit/package.nix
-index 5ab6cf396bf4..17a4cabcb733 100644
---- a/pkgs/by-name/ra/rabbit/package.nix
-+++ b/pkgs/by-name/ra/rabbit/package.nix
-@@ -21,6 +21,13 @@ let
-             hash = "sha256-tCN+17P90KSIJ5LmjvJUXVuqUKyju0WqffRoE4rY+U0=";
-           };
- 
-+          # Preserve the postPatch for this scikit-learn version
-+          postPatch = ''
-+            substituteInPlace meson.build --replace-fail \
-+              "run_command('sklearn/_build_utils/version.py', check: true).stdout().strip()," \
-+              "'${version}',"
-+          '';
-+
-           # There are 2 tests that are failing, disabling the tests for now.
-           # - test_csr_polynomial_expansion_index_overflow[csr_array-False-True-2-65535]
-           # - test_csr_polynomial_expansion_index_overflow[csr_array-False-True-3-2344]
-@@ -50,6 +57,7 @@ python3'.pkgs.buildPythonApplication {
-   pythonRelaxDeps = [
-     "joblib"
-     "numpy"
-+    "pandas"
-     "requests"
-     "scikit-learn"
-     "scipy"
+https://github.com/NixOS/nixpkgs/blob/9c6fce2be676d6ac14de9fba424eb7acb31a46e3/pkgs/development/libraries/qt-6/default.nix#L41
