@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine-staging: 10.18 -> 10.19
-Date: Sat, 15 Nov 2025 12:53:33 +0000
-Message-ID: <461907.patch.5a8eefbddcc2@nixpkgs.nixlore.dev>
-In-Reply-To: <461907@nixpkgs.nixlore.dev>
-References: <461907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: pin to ffmpeg 7 to fix build
+Date: Sat, 15 Nov 2025 12:54:07 +0000
+Message-ID: <461905.c3536463073@nixpkgs.nixlore.dev>
+In-Reply-To: <461905@nixpkgs.nixlore.dev>
+References: <461905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461907/commits/5a8eefbddcc22456e5a6f159c086be214200b19c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461905#issuecomment-3536463073
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index 44eaf9aed9b5..86368dfb1225 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -133,9 +133,9 @@ rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the hash for staging as well.
--    version = "10.18";
-+    version = "10.19";
-     url = "https://dl.winehq.org/wine/source/10.x/wine-${version}.tar.xz";
--    hash = "sha256-Uftyc9ZdCd6gMsSl4hl7EnJLJ8o2DhpiKyNz0e5QrXs=";
-+    hash = "sha256-fOxYMjxvKq7nrKk1Fzecu/75biwsWAxo/4XdAAy73UY=";
- 
-     patches = [
-       # Also look for root certificates at $NIX_SSL_CERT_FILE
-@@ -145,7 +145,7 @@ rec {
-     # see https://gitlab.winehq.org/wine/wine-staging
-     staging = fetchFromGitLab {
-       inherit version;
--      hash = "sha256-vhIjeEbWLpcKtkBd/KeAeaLKOUZt7LAkH6GTebs3ROM=";
-+      hash = "sha256-GmHeqHZPnFZkntMOJJzRDUN9H+G1qXdacy/Al6T5eZU=";
-       domain = "gitlab.winehq.org";
-       owner = "wine";
-       repo = "wine-staging";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461905`
+Commit: `0e7d61818afd3d4ceaff015026896e098e26ef3a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cmus
