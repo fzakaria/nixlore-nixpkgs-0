@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: fix build by pinning to ffmpeg_7
-Date: Sat, 15 Nov 2025 00:34:47 +0000
-Message-ID: <461661.merged.1763166887@nixpkgs.nixlore.dev>
-In-Reply-To: <461661@nixpkgs.nixlore.dev>
-References: <461661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fava-dashboards: init at 1.2.0
+Date: Sat, 15 Nov 2025 00:35:22 +0000
+Message-ID: <461703.c3535178547@nixpkgs.nixlore.dev>
+In-Reply-To: <461703@nixpkgs.nixlore.dev>
+References: <461703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461661
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461703#issuecomment-3535178547
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3a79b6812975dfa4a0132ce3ed3bd43189dca66.
+I did it in the same PR to avoid the obvious "why is this being done" question that would have been asked.
