@@ -1,28 +1,60 @@
-From: "Bailey-Moir" <Bailey-Moir@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
-Date: Thu, 10 Dec 2026 21:33:04 +0000
-Message-ID: <600199.rc4879560635@nixpkgs.nixlore.dev>
-In-Reply-To: <600199.rc4874965175@nixpkgs.nixlore.dev>
-References: <600199@nixpkgs.nixlore.dev> <600199.rc4874965175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llama-cpp: remove git build dependency
+Date: Sat, 15 Nov 2025 22:07:57 +0000
+Message-ID: <462056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4879560635
-X-GitHub-Login: Bailey-Moir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462056
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210213304.OFr1wrlarwdkJ3VwxDA7koz2KPtkNkzKj24i3c_DHIY@z>
 
-> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +    OMP_NUM_THREADS = 1;
-> +    NUMEXPR_MAX_THREADS = 1;
-> +  };
-> +
-> +  buildInputs = [
-> +    openmpi
-> +    fftw'
-> +  ];
+`git` is used in upstream build system to determine the package version
+from git history depth. We are not running from a git checkout, so `git`
+is useless. (We handle version calculation during `src` preparation.)
 
-I still don't get how `openmpi` and `fftw` should be in `dependencies`, as they are not python dependencies, but I will add it anyway.
+Moreover, having `git` in the build scope results in versions captured
+in `cmake` files as `unknown` / `dirty`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462056
+base-commit: 9c6fce2be676d6ac14de9fba424eb7acb31a46e3
