@@ -1,49 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.types-awscrt: remove disabled
-Date: Sat, 15 Nov 2025 22:19:48 +0000
-Message-ID: <462060.patch.9aff82470503@nixpkgs.nixlore.dev>
-In-Reply-To: <462060@nixpkgs.nixlore.dev>
-References: <462060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supercollider: add wayland support to ide
+Date: Sat, 15 Nov 2025 22:21:07 +0000
+Message-ID: <462061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462060/commits/9aff82470503405104588e7ab5ab4fe4cb769dd4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462061
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-awscrt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+else we get the typical:
+```
+➜ ./result/bin/scide 
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
-index 69dbecefa95e..d4a9f4a9dc0f 100644
---- a/pkgs/development/python-modules/types-awscrt/default.nix
-+++ b/pkgs/development/python-modules/types-awscrt/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -11,8 +10,6 @@ buildPythonPackage rec {
-   version = "0.28.4";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchPypi {
-     pname = "types_awscrt";
-     inherit version;
-@@ -23,6 +20,9 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "awscrt-stubs" ];
- 
-+  # Module has no tests
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "Type annotations and code completion for awscrt";
-     homepage = "https://github.com/youtype/types-awscrt";
+Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462061
+base-commit: 9c6fce2be676d6ac14de9fba424eb7acb31a46e3
