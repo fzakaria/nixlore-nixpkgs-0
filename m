@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_nvidia-container-toolkit_1.17.9_=E2=86=92_1?= =?utf-8?q?.18.0?=
-Date: Sat, 15 Nov 2025 16:35:46 +0000
-Message-ID: <461210.closed.1763224546@nixpkgs.nixlore.dev>
-In-Reply-To: <461210@nixpkgs.nixlore.dev>
-References: <461210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lance-namespace: 0.0.20 -> 0.0.21
+Date: Sat, 15 Nov 2025 16:37:18 +0000
+Message-ID: <461530.merged.1763224638@nixpkgs.nixlore.dev>
+In-Reply-To: <461530@nixpkgs.nixlore.dev>
+References: <461530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461530
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e7c87569c4cbd3e2def3967007a2b61d04bf0e95.
