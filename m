@@ -1,17 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: broken after staging-next 2025-11-02 merge
-Date: Sat, 15 Nov 2025 20:52:17 +0000
-Message-ID: <461890.c3536878348@nixpkgs.nixlore.dev>
-In-Reply-To: <461890@nixpkgs.nixlore.dev>
-References: <461890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monaspace: 1.200 -> 1.301
+Date: Sat, 15 Nov 2025 20:53:46 +0000
+Message-ID: <462000.rc2530136316@nixpkgs.nixlore.dev>
+In-Reply-To: <462000.rc2530072202@nixpkgs.nixlore.dev>
+References: <462000@nixpkgs.nixlore.dev> <462000.rc2530072202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461890#issuecomment-3536878348
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462000#discussion_r2530136316
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were Darwin changes in staging-next. Did I botch removing the non-default SDK in https://github.com/NixOS/nixpkgs/commit/9d540d1b8c7764f09d57c76113d562f23d8f6845?
+> diff --git a/pkgs/by-name/mo/monaspace/package.nix b/pkgs/by-name/mo/monaspace/package.nix
+> @@ -20,16 +21,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -    install -Dm644 variable/*.ttf -t $out/share/fonts/truetype
+> -    install -Dm644 webfonts/*.woff -t $woff/share/fonts/woff
+> -    popd
+> -
+> -    runHook postInstall
+> +    install -Dm444 -t $out/share/fonts/truetype fonts/Frozen\ Fonts/*/*.ttf fonts/Variable\ Fonts/*/*.ttf
+> +    install -Dm444 -t $out/share/fonts/opentype fonts/Static\ Fonts/*/*.otf fonts/NerdFonts/*/*.otf
+> +    install -Dm644 -t $woff/share/fonts/woff fonts/Web\ Fonts/*/*/*.woff fonts/Web\ Fonts/*/*/*.woff2
 
-Edit: Yeah, I think I removed too much. `finalAttrs.buildInputs` needs to be appended to the list.
+Yes please, I found this extremely confusing.
