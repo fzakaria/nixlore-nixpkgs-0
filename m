@@ -1,47 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mooofin" <mooofin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rekor-cli: 1.4.2 -> 1.4.3
-Date: Sat, 15 Nov 2025 03:54:45 +0000
-Message-ID: <461811.patch.f35fb324fa5b@nixpkgs.nixlore.dev>
-In-Reply-To: <461811@nixpkgs.nixlore.dev>
-References: <461811@nixpkgs.nixlore.dev>
+Subject: Re: hyprlandPlugins.hy3: Will not load on unstable because it has not been built against 0.52.x of Hyprland
+Date: Sat, 15 Nov 2025 03:55:38 +0000
+Message-ID: <461697.c3535601718@nixpkgs.nixlore.dev>
+In-Reply-To: <461697@nixpkgs.nixlore.dev>
+References: <461697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461811/commits/f35fb324fa5b46db76d73ad520426ced893e22f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461697#issuecomment-3535601718
+X-GitHub-Login: mooofin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rekor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Plugin and Hyprland must share the same ABI tldr- must be compiled using the exact same Hyprland version they will run on
+  ```
+hyprland.url = "github:hyprwm/Hyprland/v0.52.1?submodules=1";
+    # where 0.52.1 is the hyprland release version
+    # or "github:hyprwm/Hyprland?submodules=1" to follow the development branch
 
-diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-index 7841745b93d6..46eeeb5a15c9 100644
---- a/pkgs/tools/security/rekor/default.nix
-+++ b/pkgs/tools/security/rekor/default.nix
-@@ -15,13 +15,13 @@ let
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "1.4.2";
-+      version = "1.4.3";
- 
-       src = fetchFromGitHub {
-         owner = "sigstore";
-         repo = "rekor";
-         rev = "v${version}";
--        hash = "sha256-ILHFITlcT/2szSOuPoQZkont8GRMYXCAmMwEqvMT/tE=";
-+        hash = "sha256-EdEYjim3FDkc04uBYWFA8iPNJArHfjjioyUPCh7iwgw=";
-         # populate values that require us to use git. By doing this in postFetch we
-         # can delete .git afterwards and maintain better reproducibility of the src.
-         leaveDotGit = true;
-@@ -34,7 +34,7 @@ let
-         '';
-       };
- 
--      vendorHash = "sha256-JOpqNwIR2SCuOAVQnSqX1PLaQW+Eh7YR1wK56byj94w=";
-+      vendorHash = "sha256-kw6i9BzVTy6dJsIm8d4FPt7QeI+6AOqCfq3KhdQFuQ4=";
- 
-       nativeBuildInputs = [ installShellFiles ];
- 
+    hy3 = {
+      url = "github:outfoxxed/hy3/hl0.51.0"; # where {version} is the hyprland release version
+      # or "github:outfoxxed/hy3" to follow the development branch.
+      # (you may encounter issues if you dont do the same for hyprland)
+      inputs.hyprland.follows = "hyprland";
+    };
+  };
+```
