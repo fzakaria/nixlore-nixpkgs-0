@@ -1,51 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvi: 1.81.6 -> 1.81.6-unstable-2024-12-28
-Date: Sat, 15 Nov 2025 16:52:33 +0000
-Message-ID: <461954.c3536668918@nixpkgs.nixlore.dev>
-In-Reply-To: <461954@nixpkgs.nixlore.dev>
-References: <461954@nixpkgs.nixlore.dev>
+Subject: Re: python3.withPackages: python wrapper doesn't load generated env on x86_64-linux (emulated on darwin with rosetta)
+Date: Sat, 15 Nov 2025 16:53:31 +0000
+Message-ID: <461884.c3536669488@nixpkgs.nixlore.dev>
+In-Reply-To: <461884@nixpkgs.nixlore.dev>
+References: <461884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461954#issuecomment-3536668918
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461884#issuecomment-3536669488
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Looking at the source in nixpkgs, this line
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/NixOS/nixpkgs/blob/dc55488e60c02e9125ea9f42e32235ff55b2f435/pkgs/build-support/writers/scripts.nix#L1202
 
-Command: `nixpkgs-review pr 461954`
-Commit: [`48b26af26dc2361957733996810ef072deba17e2`](https://github.com/NixOS/nixpkgs/commit/48b26af26dc2361957733996810ef072deba17e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48b26af26dc2361957733996810ef072deba17e2..pull/461954/head))
-Merge: [`a7b4d4307c70dc0fbed5df6afe075215b7741f95`](https://github.com/NixOS/nixpkgs/commit/a7b4d4307c70dc0fbed5df6afe075215b7741f95)
+looks suspicious to me. Wouldn't that always be true? To me this reads like if something is not this or not that. Likely not the reason for this bug, but strange none the less.
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19392649104
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nvi
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nvi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nvi
+Introduced here: https://github.com/NixOS/nixpkgs/commit/f6e0ee5545889996bf926bd6c726084b72aca22e - sadly the commit comment doesn't make clear to my why this change was done.
