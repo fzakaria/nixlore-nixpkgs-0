@@ -1,37 +1,55 @@
-From: "Lee Bousfield" <ljbousfield@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] roccat-tools: fix build
-Date: Sat, 15 Nov 2025 23:23:04 +0000
-Message-ID: <462076.patch.c6ccde4031c2@nixpkgs.nixlore.dev>
-In-Reply-To: <462076@nixpkgs.nixlore.dev>
-References: <462076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodehun: drop
+Date: Sat, 15 Nov 2025 23:24:41 +0000
+Message-ID: <462077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462076/commits/c6ccde4031c2e6b85a48de1b2c2b1f410e5237e5
-X-GitHub-Login: PlasmaPower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462077
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake 4 has new version requirements, and udev was complaining about
-bash substitutions it was trying to parse.
----
- pkgs/by-name/ro/roccat-tools/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Unused in nixpkgs and also doesn't provide end-user binaries. At least to me, this doesn't seem like a useful package to have, plus it has repeated build issues. I don't see a reason to keep this in nixpkgs personally, but maybe someone else has a reason to keep it around.
 
-diff --git a/pkgs/by-name/ro/roccat-tools/package.nix b/pkgs/by-name/ro/roccat-tools/package.nix
-index 35e2a6003faf..959637eff371 100644
---- a/pkgs/by-name/ro/roccat-tools/package.nix
-+++ b/pkgs/by-name/ro/roccat-tools/package.nix
-@@ -37,7 +37,11 @@ stdenv.mkDerivation rec {
-     substituteInPlace udev/90-roccat-kone.rules \
-       --replace "/bin/sh" "${runtimeShell}" \
-       --replace "/sbin/modprobe" "${kmod}/bin/modprobe" \
--      --replace "/bin/echo" "${coreutils}/bin/echo"
-+      --replace "/bin/echo" "${coreutils}/bin/echo" \
-+      --replace '$' '$$' # fix bash variables interpreted as udev substitutions
-+
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.8.12)" "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)"
-   '';
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462077
+base-commit: 490c4c30d9cead940fa9dc45c9ea860eb7232d73
