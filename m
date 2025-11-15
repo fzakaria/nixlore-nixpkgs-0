@@ -1,65 +1,102 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "aware70" <7832566+aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eternity: 4.02.00 -> 4.05.04
-Date: Sat, 15 Nov 2025 21:31:28 +0000
-Message-ID: <462047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eternity: 4.02.00 -> 4.05.04
+Date: Sat, 15 Nov 2025 21:31:29 +0000
+Message-ID: <462047.patch.4ed09e6ab400@nixpkgs.nixlore.dev>
+In-Reply-To: <462047@nixpkgs.nixlore.dev>
+References: <462047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462047/commits/4ed09e6ab4004091fb4b5f3bbfe7258bf30ce9fa
 X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `eternity` to 4.05.04: https://github.com/team-eternity/eternity/releases/tag/4.05.04
-
-Applies subsitutions for CMake 4 compatibility: #445447
-
-Fixes a built in path issue.
-
-Adds myself as maintainer, because a Doom port is cool!
-
-ZHF: #457852
-
-Current build failure: https://hydra.nixos.org/build/313146034/nixlog/2
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/et/eternity/package.nix | 49 ++++++++++++++++++++--------
+ 1 file changed, 36 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462047
-base-commit: 5b1f316fd6e11630dce199a527078272d9bfbc6a
+diff --git a/pkgs/by-name/et/eternity/package.nix b/pkgs/by-name/et/eternity/package.nix
+index 94f93d167746..03df7f493a34 100644
+--- a/pkgs/by-name/et/eternity/package.nix
++++ b/pkgs/by-name/et/eternity/package.nix
+@@ -8,43 +8,66 @@
+   SDL2_net,
+   fetchFromGitHub,
+   makeWrapper,
++  zlib,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "eternity-engine";
+-  version = "4.02.00";
++  version = "4.05.04";
+   src = fetchFromGitHub {
+     owner = "team-eternity";
+     repo = "eternity";
+-    tag = version;
+-    sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
++    tag = finalAttrs.version;
++    hash = "sha256-uUQYTI6qDMMtL0Zc82wr3hOPayvAj5kH8CuexAKFE6I=";
+     fetchSubmodules = true;
+   };
+ 
++  postPatch =
++    # CMake 4 compatibility
++    ''
++      substituteInPlace acsvm/CMakeLists.txt \
++        --replace-fail 'cmake_minimum_required(VERSION 2.6)' 'cmake_minimum_required(VERSION 3.10)'
++
++      substituteInPlace zlib/CMakeLists.txt \
++        --replace-fail 'cmake_minimum_required(VERSION 2.4.4)' 'cmake_minimum_required(VERSION 3.10)'
++
++      substituteInPlace snes_spc/CMakeLists.txt \
++        --replace-fail 'CMAKE_MINIMUM_REQUIRED (VERSION 2.4)' 'cmake_minimum_required(VERSION 3.10)'
++
++      substituteInPlace libpng/CMakeLists.txt \
++        --replace-fail 'cmake_minimum_required(VERSION 3.1)' 'cmake_minimum_required(VERSION 3.10)' \
++        --replace-fail 'cmake_policy(VERSION 3.1)' 'cmake_policy(VERSION 3.10)'
++
++      substituteInPlace adlmidi/libADLMIDI.pc.in \
++        --replace-fail 'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' 'libdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
++        --replace-fail 'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' 'libdir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
++    ''
++    +
++    # Find installed 'base' data directory
++    ''
++      substituteInPlace source/hal/i_directory.cpp \
++        --replace-fail '/usr/local/share/eternity/base' "$out/share/eternity/base"
++    '';
++
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+   ];
++
+   buildInputs = [
+     libGL
+     SDL2
+     SDL2_mixer
+     SDL2_net
++    zlib
+   ];
+ 
+-  installPhase = ''
+-    install -Dm755 eternity/eternity $out/lib/eternity/eternity
+-    cp -r $src/base $out/lib/eternity/base
+-    mkdir $out/bin
+-    makeWrapper $out/lib/eternity/eternity $out/bin/eternity
+-  '';
+-
+   meta = {
+     homepage = "https://doomworld.com/eternity";
+     description = "New school Doom port by James Haley";
+     mainProgram = "eternity";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ aware70 ];
+   };
+-}
++})
