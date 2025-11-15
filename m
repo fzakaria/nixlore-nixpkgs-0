@@ -1,22 +1,28 @@
-From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yutto: fix build by applying unreleased patch
-Date: Sat, 15 Nov 2025 16:00:30 +0000
-Message-ID: <461886.rc2529973174@nixpkgs.nixlore.dev>
-In-Reply-To: <461886.rc2529967644@nixpkgs.nixlore.dev>
-References: <461886@nixpkgs.nixlore.dev> <461886.rc2529967644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apache-orc: 2.1.2 -> 2.2.1, arrow-cpp: 20.0.0 -> 22.0.0
+Date: Sat, 15 Nov 2025 16:01:57 +0000
+Message-ID: <461569.rc2529973802@nixpkgs.nixlore.dev>
+In-Reply-To: <461569.rc2529943504@nixpkgs.nixlore.dev>
+References: <461569@nixpkgs.nixlore.dev> <461569.rc2529943504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461886#discussion_r2529973174
-X-GitHub-Login: thomas-zahner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461569#discussion_r2529973802
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yu/yutto/package.nix b/pkgs/by-name/yu/yutto/package.nix
-> @@ -1,5 +1,6 @@
->  {
->    lib,
-> +  pkgs,
+> diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+> @@ -188,55 +190,60 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "-DARROW_MIMALLOC=ON"
+> -    "-DARROW_SUBSTRAIT=ON"
+> -    "-DARROW_FLIGHT=${if enableFlight then "ON" else "OFF"}"
+> -    "-DARROW_FLIGHT_TESTING=${if enableFlight then "ON" else "OFF"}"
+> -    "-DARROW_S3=${if enableS3 then "ON" else "OFF"}"
+> -    "-DARROW_GCS=${if enableGcs then "ON" else "OFF"}"
+> -    "-DARROW_ORC=ON"
+> +    (lib.cmakeBool "CMAKE_FIND_PACKAGE_PREFER_CONFIG" true)
 
-Makes a lot of sense, thanks :+1: 
-I squashed it into the single commit
+I was iterating on this PR to try to solve the issue as fast as possible.
+I have no issue with yours being merged. Feel free to close this one at any time.
