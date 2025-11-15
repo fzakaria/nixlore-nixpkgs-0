@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.93.3 -> 0.93.8
-Date: Sat, 15 Nov 2025 12:13:04 +0000
-Message-ID: <461895.patch.9ea2a998fdac@nixpkgs.nixlore.dev>
-In-Reply-To: <461895@nixpkgs.nixlore.dev>
-References: <461895@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gnomeExtensions.space-bar_33_=E2=86=92_34?=
+Date: Sat, 15 Nov 2025 12:13:55 +0000
+Message-ID: <461896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461895/commits/9ea2a998fdac4c0b6f4b421cd1762086fec266f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461896
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index e5e98c426d8c..2db4ae45c337 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGo125Module (finalAttrs: {
-   pname = "terragrunt";
--  version = "0.93.3";
-+  version = "0.93.8";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "terragrunt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E+NV3snA02fHDVadjQACdt6RNndjWDAcxChGxf/+/M4=";
-+    hash = "sha256-kjGkazi9jjsdht7jvxI/HUXb4urBLpCQdkEfSaX0k+M=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.11)
+
+### Package name
+
+gnomeExtensions.space-bar
+
+### Upstream version
+
+34
+
+### Nixpkgs version
+
+33
+
+### Changelog
+
+https://github.com/christopher-l/space-bar/blob/main/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@honnip 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/461896
