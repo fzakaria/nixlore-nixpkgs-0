@@ -1,75 +1,28 @@
-From: "aleksana" <me@aleksana.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hieroglyphic: 2.1.0 -> 2.2.0
-Date: Sat, 15 Nov 2025 10:48:36 +0000
-Message-ID: <461876.patch.4b49e19b211b@nixpkgs.nixlore.dev>
-In-Reply-To: <461876@nixpkgs.nixlore.dev>
-References: <461876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv: 1.10.0 -> 1.10.1
+Date: Sat, 15 Nov 2025 10:51:07 +0000
+Message-ID: <461846.c3536329899@nixpkgs.nixlore.dev>
+In-Reply-To: <461846@nixpkgs.nixlore.dev>
+References: <461846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461876/commits/4b49e19b211b193d0f9929f05f1848add26dc587
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461846#issuecomment-3536329899
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hieroglyphic/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/hi/hieroglyphic/package.nix b/pkgs/by-name/hi/hieroglyphic/package.nix
-index ab495ec1235d..cb7fa2660ce4 100644
---- a/pkgs/by-name/hi/hieroglyphic/package.nix
-+++ b/pkgs/by-name/hi/hieroglyphic/package.nix
-@@ -13,24 +13,26 @@
-   glib,
-   gtk4,
-   libadwaita,
-+  openssl,
-   appstream,
-+  onnxruntime,
-   nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hieroglyphic";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "FineFindus";
-     repo = "Hieroglyphic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-021qmXZDgeGLpsrhlqMlXiVONltuKFCra0/mTT/Bul0=";
-+    hash = "sha256-mqoYdHpVnivDTblvoaACyCE7Y25cfLj1m0Q5D33zEfk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-PMHDHRkCMlcv3LrCYH3eU3YgmWR4KFNsIRqiXq9oIcA=";
-+    hash = "sha256-kArrsHW+cFZQQgIEL+7Os8ixKtuIZAByEr6D4XDmfRE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -49,8 +51,14 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     gtk4
-     libadwaita
-+    openssl
-   ];
- 
-+  env = {
-+    ORT_STRATEGY = "system";
-+    ORT_LIB_LOCATION = "${lib.getLib onnxruntime}/lib";
-+  };
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
-@@ -64,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ tomasajt ];
-     teams = [ lib.teams.gnome-circle ];
-     # Note: upstream currently has case-insensititvity issues on darwin
-+    # https://github.com/FineFindus/Hieroglyphic/issues/40
-     platforms = lib.platforms.linux;
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
