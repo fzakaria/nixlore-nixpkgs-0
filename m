@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theft: disable failing test
-Date: Sat, 15 Nov 2025 16:24:55 +0000
-Message-ID: <458217.merged.1763223895@nixpkgs.nixlore.dev>
-In-Reply-To: <458217@nixpkgs.nixlore.dev>
-References: <458217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level/impure*: use XDG_CONFIG_HOME instead of ~/.config
+Date: Sat, 15 Nov 2025 18:25:38 +0000
+Message-ID: <458378.c3536755108@nixpkgs.nixlore.dev>
+In-Reply-To: <458378@nixpkgs.nixlore.dev>
+References: <458378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458217
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458378#issuecomment-3536755108
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be85e8961a4b54ddef286ed3cbb66cc98fcd29ee.
+@ofborg test nixpkgs-xdg
