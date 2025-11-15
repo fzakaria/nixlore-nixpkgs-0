@@ -1,22 +1,30 @@
-From: "vimpostor" <vimpostor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcan: fix build for ffmpeg 8
-Date: Sat, 15 Nov 2025 11:25:36 +0000
-Message-ID: <461616.c3536388959@nixpkgs.nixlore.dev>
-In-Reply-To: <461616@nixpkgs.nixlore.dev>
-References: <461616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aiohwenergy: patch async_timeout
+Date: Sat, 15 Nov 2025 11:30:46 +0000
+Message-ID: <461875.c3536394419@nixpkgs.nixlore.dev>
+In-Reply-To: <461875@nixpkgs.nixlore.dev>
+References: <461875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461616#issuecomment-3536388959
-X-GitHub-Login: vimpostor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461875#issuecomment-3536394419
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Really? could you please paste the link to the patch?
+## `nixpkgs-review` result
 
-Here is the patch: https://chiselapp.com/user/letoram/repository/arcan/info/25bbde5eec7033d3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> https://github.com/letoram/arcan
+Command: `nixpkgs-review pr 461875`
+Commit: `f4cf313507c86bdc00c730988c699c40ef98018f`
 
-The Github mirror is no longer the canonical git mirror, [codeberg](https://codeberg.org/letoram/arcan) is, though the regular git export hasn't yet happened for the above commit.
-The real upstream is on [fossil](https://fossil.arcan-fe.com/), but since Fossil has been having a lot of downtimes lately, I would advise for using the Codeberg mirror though.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiohwenergy
+- python312Packages.aiohwenergy.dist
+- python313Packages.aiohwenergy
+- python313Packages.aiohwenergy.dist
