@@ -1,60 +1,39 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "Neil Mayhew" <nix@neil.mayhew.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guvcview: 2.2.1 -> 2.2.2
-Date: Sat, 15 Nov 2025 14:23:44 +0000
-Message-ID: <461936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guvcview: 2.2.1 -> 2.2.2
+Date: Sat, 15 Nov 2025 14:23:45 +0000
+Message-ID: <461936.patch.92a67c80cda6@nixpkgs.nixlore.dev>
+In-Reply-To: <461936@nixpkgs.nixlore.dev>
+References: <461936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461936/commits/92a67c80cda625a6b47f12a3978ee9faff2917c0
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a [build failure][hydra] with current nixpkgs.
-
-From the [changelog][changelog], the changes in `2.2.2` seem unlikely to cause problems.
+This fixes a [build failure][hydra] with current nixpkgs
 
 [hydra]: https://hydra.nixos.org/build/313329380
-[changelog]: https://sourceforge.net/p/guvcview/git-master/ci/master/tree/ChangeLog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/guvcview/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/461936
-base-commit: 0aeecc2e0dfd1f3b81170757dfc7d302862b853f
+diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
+index d5d16ff3066c..772b53f12436 100644
+--- a/pkgs/os-specific/linux/guvcview/default.nix
++++ b/pkgs/os-specific/linux/guvcview/default.nix
+@@ -29,11 +29,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "guvcview";
+-  version = "2.2.1";
++  version = "2.2.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/guvcview/source/guvcview-src-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-0q3HznYpYehTw+FrURutYVBEktEvPi634w2kovet5a8=";
++    hash = "sha256-ahsTSLmeedqVeg2eI3OVpUdXoJ234MCAn2wwZotp2js=";
+   };
+ 
+   nativeBuildInputs = [
