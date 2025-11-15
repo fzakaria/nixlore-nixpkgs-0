@@ -1,38 +1,61 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.withPackages: python wrapper doesn't load generated env on x86_64-linux (emulated on darwin with rosetta)
-Date: Sat, 15 Nov 2025 16:39:28 +0000
-Message-ID: <461884.c3536658292@nixpkgs.nixlore.dev>
-In-Reply-To: <461884@nixpkgs.nixlore.dev>
-References: <461884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] google-cloud-cpp: 2.38.0 -> 2.43.0, modernize
+Date: Sat, 15 Nov 2025 16:49:08 +0000
+Message-ID: <461974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461884#issuecomment-3536658292
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461974
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually adding in the correct environment variables makes it work, so it's probably 'just' a problem with the wrapper generator:
-```sh
-[nix-shell:~/nixpkgs]$ cat manual-wrapper.nix
-{ pkgs ? import ./. { system = "x86_64-linux"; } }:
+## Things done
 
-let
-  pyEnv = pkgs.python3.buildEnv.override {
-    extraLibs = [ pkgs.python3Packages.requests ];
-    ignoreCollisions = true;
-  };
-  sp = "${pyEnv}/${pkgs.python3.sitePackages}";
-in
-pkgs.writeShellScript "manual-py-env" ''
+- **google-cloud-cpp: 2.38.0 -> 2.43.0**
+- **google-cloud-cpp: modernize**
 
-  export NIX_PYTHONPATH="${sp}"
-  export NIX_PYTHONPREFIX="${pyEnv}"
+Diff: https://github.com/googleapis/google-cloud-cpp/compare/v2.38.0...v2.43.0
+Changelog: https://github.com/googleapis/google-cloud-cpp/blob/v2.43.0/CHANGELOG.md
 
-  ${pkgs.python3.interpreter} "$@"
-''
+cc @cpcloud
 
-[nix-shell:~/nixpkgs]$ nix-build manual-wrapper.nix; ./result -c "import requests; print(requests)"
-/nix/store/nxcxf8y1nk3502zkksyx4widkjd564a9-manual-py-env
-<module 'requests' from '/nix/store/2cdy906ya1hj6p6ywihzxgap94brkwng-python3-3.13.9-env/lib/python3.13/site-packages/requests/__init__.py'>
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/461974
+base-commit: 67499e4ee40bbaccaee8b321c3e87402880899b0
