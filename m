@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 33.0 -> 33.1
-Date: Sat, 15 Nov 2025 14:30:44 +0000
-Message-ID: <461186.merged.1763217044@nixpkgs.nixlore.dev>
-In-Reply-To: <461186@nixpkgs.nixlore.dev>
-References: <461186@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: frigate
+Date: Sat, 15 Nov 2025 14:32:49 +0000
+Message-ID: <461064.c3536541691@nixpkgs.nixlore.dev>
+In-Reply-To: <461064@nixpkgs.nixlore.dev>
+References: <461064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461186
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461064#issuecomment-3536541691
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0670d12fa92373e9ce3432098e31c24e134a4273.
+Yes, so the problem is that `google-cloud-cpp` is a dependency of `arrow-cpp` and it pulls in `protobuf-31`.
+
+(There are actually only two versions in the closure, I misread `6.32`, which is just the Python version and it uses 32 under the hood.)
