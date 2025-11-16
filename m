@@ -1,29 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swt: 4.34 -> 4.38M3
-Date: Sun, 16 Nov 2025 15:47:53 +0000
-Message-ID: <462225.rc2532041700@nixpkgs.nixlore.dev>
-In-Reply-To: <462225.rc2531982113@nixpkgs.nixlore.dev>
-References: <462225@nixpkgs.nixlore.dev> <462225.rc2531982113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: drop
+Date: Sun, 16 Nov 2025 15:48:08 +0000
+Message-ID: <462267.r3470264409@nixpkgs.nixlore.dev>
+In-Reply-To: <462267@nixpkgs.nixlore.dev>
+References: <462267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225#discussion_r2532041700
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462267#pullrequestreview-3470264409
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
-> @@ -9,29 +9,29 @@
-> [...]
-> -stdenv.mkDerivation (finalAttrs: {
-> +stdenv.mkDerivation (finalAttrs: rec {
->    pname = "swt";
-> -  version = "4.34";
-> -  fullVersion = "${finalAttrs.version}-202411201800";
-> -
-> +  version = "4.38M3";
-> +  # do not use `finalAttrs.version` below, as the URL would never exist
+Changes requested.
 
-If you override `version`, it will always result in an invalid URL.
-Which means you have to override `fullVersion` as well.
-Which means it makes no sense to make `fullVersion` depend on `finalAttrs` since you have to override `fullVersion` anyway.
+This is a rather large patch for this kind of fix, though considering that upstream (https://github.com/tremor-rs/tremor-runtime) hasn't seen any activity since ~10 months and https://github.com/tremor-rs/tremor-runtime/pull/2724 didn't even get a review, I'm doubtful it could get merged upstream in a reasonable timeframe.
+
+I'd like the maintainers @humancalico and @happysalada to weigh in on how to proceed, but my recommendation is to merge this after the below comment is addressed.
