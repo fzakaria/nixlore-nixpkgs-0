@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protontricks: migrate to by-name layout and modernize Python packaging
-Date: Sun, 16 Nov 2025 17:01:52 +0000
-Message-ID: <460697.c3538950507@nixpkgs.nixlore.dev>
-In-Reply-To: <460697@nixpkgs.nixlore.dev>
-References: <460697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: 20250812 -> 20251111
+Date: Sun, 16 Nov 2025 17:44:16 +0000
+Message-ID: <460731.c3539023530@nixpkgs.nixlore.dev>
+In-Reply-To: <460731@nixpkgs.nixlore.dev>
+References: <460731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460697#issuecomment-3538950507
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460731#issuecomment-3539023530
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I missed this PR earlier, the latest version bump PR addresses this: #462296, but also ensures we're using `steam-run-free` and not `steam-run`. (I also want to keep `src.tag` in the changelog url since it's more explicit than `version`).
+@NixOS/nixpkgs-merge-bot merge
