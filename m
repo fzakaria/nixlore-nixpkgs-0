@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mchar7" <mchar7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsm-client: 8.1.27.0 -> 8.1.27.1
-Date: Sat, 15 Nov 2025 23:40:26 +0000
-Message-ID: <459427.merged.1763250026@nixpkgs.nixlore.dev>
-In-Reply-To: <459427@nixpkgs.nixlore.dev>
-References: <459427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2025.7 -> 2025.13, fix update.sh
+Date: Sun, 16 Nov 2025 01:02:42 +0000
+Message-ID: <459265.c3537238999@nixpkgs.nixlore.dev>
+In-Reply-To: <459265@nixpkgs.nixlore.dev>
+References: <459265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459265#issuecomment-3537238999
+X-GitHub-Login: mchar7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff5f9af49e83ee4f5dff250d2a89b966d27c9051.
+Updated to 2025.13.
+
+@Br1ght0ne
+@ymarkus
