@@ -1,55 +1,58 @@
-From: "42LoCo42" <42LoCo42@users.noreply.github.com>
+From: "Leon Schumacher" <leonsch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-tuwunel: fix gcc & rustc leaking into closure
-Date: Sun, 16 Nov 2025 21:59:35 +0000
-Message-ID: <462394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-tuwunel: fix rustc leaking into closure
+Date: Sun, 16 Nov 2025 21:59:36 +0000
+Message-ID: <462394.patch.2d9f905dacbf@nixpkgs.nixlore.dev>
+In-Reply-To: <462394@nixpkgs.nixlore.dev>
+References: <462394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462394/commits/2d9f905dacbf4e4860e5022e82c9c86bbfd2f30f
 X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something in `matrix-tuwunel` causes Rust to write crate compilation commands into the `tuwunel` executable, leading to Nix picking up `rustc-unwrapped` as a runtime dependency. This bloats the closure by about 1.5GB. Simply replacing the path with an invalid one fixes this without affecting the functionality of tuwunel.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/matrix-tuwunel/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462394
-base-commit: aaed8bfd0140fbc02afd559983cbab272939f5bf
+diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+index c7f7d29978ed..95add6aec864 100644
+--- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
++++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   rustPlatform,
++  rustc-unwrapped,
+   fetchFromGitHub,
+   pkg-config,
+   libredirect,
+@@ -19,6 +20,7 @@
+   liburing,
+   nixosTests,
+   writeTextFile,
++  removeReferencesTo,
+ }:
+ let
+   rust-jemalloc-sys' = rust-jemalloc-sys.override {
+@@ -101,6 +103,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
++    removeReferencesTo
+   ];
+ 
+   buildInputs = [
+@@ -158,6 +161,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   doCheck = true;
+ 
++  postInstall = ''
++    # fix rustc leaking into the runtime closure (it writes crate compilation commands into the executable)
++    remove-references-to -t ${rustc-unwrapped} $out/bin/tuwunel
++  '';
++
+   passthru = {
+     rocksdb = rocksdb'; # make used rocksdb version available (e.g., for backup scripts)
+     updateScript = nix-update-script { };
