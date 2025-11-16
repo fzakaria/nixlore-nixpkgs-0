@@ -1,17 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: disable auto-update by default
-Date: Sun, 16 Nov 2025 16:10:13 +0000
-Message-ID: <462263.c3538907117@nixpkgs.nixlore.dev>
-In-Reply-To: <462263@nixpkgs.nixlore.dev>
-References: <462263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libamplsolver: fix build on aarch64-darwin
+Date: Sun, 16 Nov 2025 16:10:39 +0000
+Message-ID: <462284.c3538907451@nixpkgs.nixlore.dev>
+In-Reply-To: <462284@nixpkgs.nixlore.dev>
+References: <462284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462263#issuecomment-3538907117
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462284#issuecomment-3538907451
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That isn't a trivial sed command
-
-True, next time I'll avoid reviewing from phone 😅
+thanks for the fix - can you please ping someone who knows something about that platform? i apologize, i'm clueless!
