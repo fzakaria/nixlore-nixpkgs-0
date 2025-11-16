@@ -1,15 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manga-tui: 0.9.0 -> 0.10.0
-Date: Sun, 16 Nov 2025 22:26:23 +0000
-Message-ID: <462325.merged.1763331983@nixpkgs.nixlore.dev>
-In-Reply-To: <462325@nixpkgs.nixlore.dev>
-References: <462325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lms: 3.71.0 -> 3.72.0
+Date: Sun, 16 Nov 2025 22:28:21 +0000
+Message-ID: <462363.c3539427460@nixpkgs.nixlore.dev>
+In-Reply-To: <462363@nixpkgs.nixlore.dev>
+References: <462363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462325
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462363#issuecomment-3539427460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2197ba43dc67131b2cb24d48cc3d9bad397fe611.
+@mksafavi wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mksafavi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mksafavi is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
