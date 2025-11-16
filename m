@@ -1,17 +1,23 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "DashieTM" <DashieTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zl plugins: add version in settings screen
-Date: Sun, 16 Nov 2025 14:36:35 +0000
-Message-ID: <462066.c3538816772@nixpkgs.nixlore.dev>
-In-Reply-To: <462066@nixpkgs.nixlore.dev>
-References: <462066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nhentai: Bump urllib3 dependency
+Date: Sun, 16 Nov 2025 14:37:11 +0000
+Message-ID: <462239.rc2531997663@nixpkgs.nixlore.dev>
+In-Reply-To: <462239.rc2531994391@nixpkgs.nixlore.dev>
+References: <462239@nixpkgs.nixlore.dev> <462239.rc2531994391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462066#issuecomment-3538816772
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462239#discussion_r2531997663
+X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZL Splitter works but ZL Compressor fails with a hash mismatch.
+> diff --git a/pkgs/by-name/nh/nhentai/package.nix b/pkgs/by-name/nh/nhentai/package.nix
+> @@ -59,11 +52,15 @@ python.pkgs.buildPythonApplication rec {
+>      beautifulsoup4
+>      tabulate
+>      iso8601
+> -    urllib3
+> +    python313Packages.urllib3
 
-https://github.com/user-attachments/assets/12d52058-fa13-4bef-ac66-aff83a798141
+Wait that is a thing? Alright, sorry, did just that.
