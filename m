@@ -1,54 +1,61 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bottom: use `finalAttrs` pattern
-Date: Sun, 16 Nov 2025 16:42:15 +0000
-Message-ID: <462295.patch.2dc8f268eedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bottom: use `writableTmpDirAsHomeHook`
+Date: Sun, 16 Nov 2025 16:42:16 +0000
+Message-ID: <462295.patch.ed3a52e41ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <462295@nixpkgs.nixlore.dev>
 References: <462295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462295/commits/2dc8f268eedcd57135ad341b00c43924eef5600a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462295/commits/ed3a52e41ffd69758344093c4da445e797ef2c1a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bottom/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/bo/bottom/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index 9afdac3ebfdf..0fec463ee282 100644
+index 0fec463ee282..b649db34aa16 100644
 --- a/pkgs/by-name/bo/bottom/package.nix
 +++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -8,14 +8,14 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   autoAddDriverRunpath,
+   installShellFiles,
++  writableTmpDirAsHomeHook,
+   versionCheckHook,
    nix-update-script,
  }:
+@@ -26,6 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+   ];
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bottom";
-   version = "0.11.3";
++  env = {
++    BTM_GENERATE = true;
++  };
++
+   postInstall = ''
+     installManPage target/tmp/bottom/manpage/btm.1
+     installShellCompletion \
+@@ -35,17 +40,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -Dm444 desktop/bottom.desktop -t $out/share/applications
+   '';
  
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = "bottom";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-7rVvKAqK8hqICnSr/Ax9ndsIZAdTaUyOAoVZ13W5BJs=";
-   };
+-  preCheck = ''
+-    HOME=$(mktemp -d)
+-  '';
+-
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
++    writableTmpDirAsHomeHook
+   ];
+   versionCheckProgram = "${placeholder "out"}/bin/btm";
+-
+-  BTM_GENERATE = true;
++  versionCheckProgramArg = "--version";
  
-@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/ClementTsang/bottom/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ClementTsang/bottom/blob/${finalAttrs.version}/CHANGELOG.md";
-     description = "Cross-platform graphical process/system monitor with a customizable interface";
-     homepage = "https://github.com/ClementTsang/bottom";
-     license = lib.licenses.mit;
-@@ -62,4 +62,4 @@ rustPlatform.buildRustPackage rec {
-       gepbird
-     ];
-   };
--}
-+})
+   passthru = {
+     updateScript = nix-update-script { };
