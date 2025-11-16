@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] turnon: 2.7.4 -> 2.9.3
-Date: Sun, 16 Nov 2025 10:50:29 +0000
-Message-ID: <443407.closed.1763290229@nixpkgs.nixlore.dev>
+Date: Sun, 16 Nov 2025 10:50:30 +0000
+Message-ID: <443407.reopened.1763290230@nixpkgs.nixlore.dev>
 In-Reply-To: <443407@nixpkgs.nixlore.dev>
 References: <443407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
