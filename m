@@ -1,41 +1,69 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openloco: pin fmt version
-Date: Sun, 16 Nov 2025 19:31:26 +0000
-Message-ID: <462336.patch.73ebb186c4ba@nixpkgs.nixlore.dev>
-In-Reply-To: <462336@nixpkgs.nixlore.dev>
-References: <462336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-sqlalchemy-lite: 0.1.0 -> 0.2.0
+Date: Sun, 16 Nov 2025 19:33:58 +0000
+Message-ID: <462112.c3539185923@nixpkgs.nixlore.dev>
+In-Reply-To: <462112@nixpkgs.nixlore.dev>
+References: <462112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462336/commits/73ebb186c4ba8c9cb20a4bba2e83af7f151ceb0e
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462112#issuecomment-3539185923
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build with latest (fmt_12); pinning to fmt_11.
----
- pkgs/games/openloco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/games/openloco/default.nix b/pkgs/games/openloco/default.nix
-index c8a15981ff85..613ccd32269f 100644
---- a/pkgs/games/openloco/default.nix
-+++ b/pkgs/games/openloco/default.nix
-@@ -10,7 +10,7 @@
-   openal,
-   pkg-config,
-   yaml-cpp,
--  fmt,
-+  fmt_11,
-   xorg,
- }:
- let
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-     libzip
-     openal
-     yaml-cpp
--    fmt
-+    fmt_11
-     xorg.libX11
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462112`
+Commit: `81ee491a484b16ce3f5780c55b335b8753bfccca`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.flask-alembic
+- python312Packages.flask-alembic.dist
+
+  :white_check_mark: 12 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python312Packages.flask-security
+- python312Packages.flask-security.dist
+- python312Packages.flask-sqlalchemy-lite
+- python312Packages.flask-sqlalchemy-lite.dist
+- python313Packages.flask-security
+- python313Packages.flask-security.dist
+- python313Packages.flask-sqlalchemy-lite
+- python313Packages.flask-sqlalchemy-lite.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.flask-alembic
+<pre>
+/nix/store/sm1dyp7mlyhky4zd7q5g411y10qyp2ij-python3.12-alembic-1.16.4/lib/python3.12/site-packages/alembic/util/messaging.py:85: DeprecationWarning
+=========================== short test summary info ============================
+FAILED tests/test_extension.py::test_no_cli - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa.py::test_uses_binds - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa.py::test_missing_engine - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa.py::test_override_engines - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa_lite.py::test_metadata_required - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa_lite.py::test_uses_engines - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa_lite.py::test_engine_required - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa_lite.py::test_missing_engine - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_fsa_lite.py::test_override_engines - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_plain_sa.py::test_metadata_required - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_plain_sa.py::test_engine_required - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_plain_sa.py::test_valid_config - DeprecationWarning: No path_separator found in configuration; falling back ...
+FAILED tests/test_plain_sa.py::test_missing_engine - DeprecationWarning: No path_separator found in configuration; falling back ...
+ERROR tests/test_extension.py::test_default_config - DeprecationWarning: No path_separator found in configuration; falling back ...
+ERROR tests/test_extension.py::test_run_mkdir - DeprecationWarning: No path_separator found in configuration; falling back ...
+ERROR tests/test_extension.py::test_cli - DeprecationWarning: No path_separator found in configuration; falling back ...
+==================== 13 failed, 1 passed, 3 errors in 1.62s ====================</pre>
