@@ -1,53 +1,172 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.ppdeep: 20250625 -> 20251115
-Date: Sun, 16 Nov 2025 19:52:57 +0000
-Message-ID: <462343@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] sloc: repackage using buildNpmPackage
+Date: Sun, 16 Nov 2025 19:52:58 +0000
+Message-ID: <462340.patch.7de00d157b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <462340@nixpkgs.nixlore.dev>
+References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462343
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/7de00d157b7f2de5af4af217725a84e7401381ee
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sl/sloc/package.nix              | 69 +++++++++++++++++++
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ .../node-packages/node-packages.json          |  1 -
+ .../node-packages/node-packages.nix           | 26 -------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 70 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/by-name/sl/sloc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462343
-base-commit: ad52d81867d5b09c98dcd0700b3eaae60576bd3c
+diff --git a/pkgs/by-name/sl/sloc/package.nix b/pkgs/by-name/sl/sloc/package.nix
+new file mode 100644
+index 000000000000..674618d49259
+--- /dev/null
++++ b/pkgs/by-name/sl/sloc/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  fetchurl,
++  testers,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "sloc";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "flosse";
++    repo = "sloc";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-YDrJn/NSXa1LcFK1bxVQF5Qp/Ru38JTszZUMBiK3PPI=";
++  };
++
++  npmDepsHash = "sha256-cFUWwmsYy75qAfhkY6tc4Hxwjo8WJcC5urQC22UnnVU=";
++
++  postPatch =
++    let
++      lockfile = fetchurl {
++        url = "https://raw.githubusercontent.com/flosse/sloc/e26044011821c4e170859362f2de657d64118711/package-lock.json";
++        hash = "sha256-yWVErql5SWOSbbw2DZUlXBJp7zqZngkc8uAC5ZfnjX0=";
++      };
++    in
++    ''
++      if [ -e ./package-lock.json ]; then
++        echo "Remove postPatch!"
++        exit 1
++      else
++        cp ${lockfile} ./package-lock.json
++      fi
++    '';
++
++  npmBuildScript = "prepublish";
++
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preCheck
++
++    npm test
++
++    runHook postCheck
++  '';
++
++  passthru = {
++    tests = {
++      wrapped = testers.testVersion {
++        package = finalAttrs.finalPackage;
++      };
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Simple tool to count SLOC (source lines of code)";
++    homepage = "https://github.com/flosse/sloc";
++    changelog = "https://github.com/flosse/sloc/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ tomodachi94 ];
++    mainProgram = "sloc";
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 18898a87dadc..4adc8777608b 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -303,6 +303,7 @@ mapAliases {
+   inherit (pkgs) serve; # added 2025-08-27
+   inherit (pkgs) serverless; # Added 2023-11-29
+   shout = throw "shout was removed because it was deprecated upstream in favor of thelounge."; # Added 2024-10-19
++  inherit (pkgs) sloc; # Added 2025-11-28
+   smartdc = throw "'smartdc' was removed because it was unmaintained upstream"; # Added 2025-11-14
+   inherit (pkgs) snyk; # Added 2023-08-30
+   "socket.io" = throw "socket.io was removed because it provides no executable"; # added 2025-03-23
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 33960a75c2a9..a2e265514692 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -30,7 +30,6 @@
+ , "purs-tidy"
+ , "sass"
+ , "semver"
+-, "sloc"
+ , "vega-cli"
+ , "vercel"
+ , "wavedrom-cli"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index eacdbaf1633d..f00f8ff18403 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -22834,32 +22834,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  sloc = nodeEnv.buildNodePackage {
+-    name = "sloc";
+-    packageName = "sloc";
+-    version = "0.3.2";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/sloc/-/sloc-0.3.2.tgz";
+-      sha512 = "tnB+gi6TiFpt3qmCGfaV+78dfKwLiH5HRohkW+PnJYHNAcEdk408uxWG+F/3pu4w1eyCO2NC5CpZKuiyMac5GQ==";
+-    };
+-    dependencies = [
+-      sources."async-3.2.6"
+-      sources."cli-table-0.3.11"
+-      sources."colors-1.0.3"
+-      sources."commander-11.1.0"
+-      sources."picomatch-2.3.1"
+-      sources."readdirp-3.6.0"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "sloc is a simple tool to count SLOC (source lines of code)";
+-      homepage = "https://github.com/flosse/sloc#readme";
+-      license = "MIT";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   vega-cli = nodeEnv.buildNodePackage {
+     name = "vega-cli";
+     packageName = "vega-cli";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 594372aac537..caad498e1ff2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6712,8 +6712,6 @@ with pkgs;
+   # pandoc takes long to build and documentation isn't needed for just running the cli
+   shellcheck-minimal = haskell.lib.compose.justStaticExecutables shellcheck.unwrapped;
+ 
+-  sloc = nodePackages.sloc;
+-
+   speedtest-cli = with python3Packages; toPythonApplication speedtest-cli;
+ 
+   splint = callPackage ../development/tools/analysis/splint {
