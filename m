@@ -1,57 +1,44 @@
-From: "raphiz" <raphiz@users.noreply.github.com>
+From: "Raphael Zimmermann" <mail@raphael.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclipses.plugins.anyedittools: 2.7.2.202006062100 -> 2.7.3.202502241151
-Date: Sun, 16 Nov 2025 12:05:13 +0000
-Message-ID: <462210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclipses.plugins.anyedittools: 2.7.2.202006062100 -> 2.7.3.202502241151
+Date: Sun, 16 Nov 2025 12:05:14 +0000
+Message-ID: <462210.patch.df2ce5dc16e7@nixpkgs.nixlore.dev>
+In-Reply-To: <462210@nixpkgs.nixlore.dev>
+References: <462210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462210/commits/df2ce5dc16e7cbf166c7fc4c52b8d6dfb25da557
 X-GitHub-Login: raphiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://hydra.nixos.org/build/313145215
-
-#ZurichZHF
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/eclipse/plugins.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462210
-base-commit: 5569f61829f5c78851b7ad9a536046f35522a0cb
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index f662322c4ce6..406ac632097c 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -211,16 +211,16 @@ rec {
+ 
+   anyedittools = buildEclipsePlugin rec {
+     name = "anyedit-${version}";
+-    version = "2.7.2.202006062100";
++    version = "2.7.3.202502241151";
+ 
+     srcFeature = fetchurl {
+-      url = "https://github.com/iloveeclipse/plugins/blob/latest/features/AnyEditTools_${version}.jar";
+-      sha256 = "0dwwwvz8by10f5gnws1ahmg02g6v4xbaqcwc0cydvv1h52cyb40g";
++      url = "https://github.com/iloveeclipse/plugins/raw/refs/heads/latest/features/AnyEditTools_${version}.jar";
++      hash = "sha256-liEw+H8yTCrYQMe3gVQhJuxPXlSpEs4QwB2yv8n/CiE=";
+     };
+ 
+     srcPlugin = fetchurl {
+-      url = "https://github.com/iloveeclipse/plugins/blob/latest/plugins/de.loskutov.anyedit.AnyEditTools_${version}.jar";
+-      sha256 = "1ip8dk92ka7bczw1bkbs3zkclmwr28ds5q1wrzh525wb70x8v6fi";
++      url = "https://github.com/iloveeclipse/plugins/raw/refs/heads/latest/plugins/de.loskutov.anyedit.AnyEditTools_${version}.jar";
++      hash = "sha256-LrWCWJWZxsnMiBnTwXdWaXUoyXMYpLqXMUkHEOna2kk=";
+     };
+ 
+     meta = with lib; {
