@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawterm: 0-unstable-2025-10-11 -> 0-unstable-2025-12-27
-Date: Sun, 16 Nov 2025 20:46:50 +0000
-Message-ID: <462368.patch.eb1a284a421f@nixpkgs.nixlore.dev>
-In-Reply-To: <462368@nixpkgs.nixlore.dev>
-References: <462368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20251113 -> 1.0.2.20251115
+Date: Sun, 16 Nov 2025 20:48:12 +0000
+Message-ID: <462369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462368/commits/eb1a284a421fb940cc9802cf86f93b0eb3202920
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462369
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drawterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20251115-gha/CHANGES.md
 
-diff --git a/pkgs/by-name/dr/drawterm/package.nix b/pkgs/by-name/dr/drawterm/package.nix
-index 0e58264092d7..6a588d8ca82b 100644
---- a/pkgs/by-name/dr/drawterm/package.nix
-+++ b/pkgs/by-name/dr/drawterm/package.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "drawterm";
--  version = "0-unstable-2025-10-11";
-+  version = "0-unstable-2025-12-27";
- 
-   src = fetchFrom9Front {
-     owner = "plan9front";
-     repo = "drawterm";
--    rev = "48d53278a8273bb39ca295e8f163563ab04b3530";
--    hash = "sha256-SReZ6A5xEpi0vL2bchVszRl3Dvm4Rw8e/5TQa+8TPto=";
-+    rev = "ec862e9c8acd30ec73eb9e11b8e849ed5b711e76";
-+    hash = "sha256-nFWOJnZKT5mr/Bf1r228v1Oexvy35bL2VS2JLPvJHp0=";
-   };
- 
-   enableParallelBuilding = true;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462369
+base-commit: 52e7c77a1b49da595e797a7522877c1e83deb70c
