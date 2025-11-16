@@ -1,17 +1,15 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpipe: 18.7 -> 19.0.1
-Date: Sun, 16 Nov 2025 12:39:41 +0000
-Message-ID: <462217.r3470168800@nixpkgs.nixlore.dev>
-In-Reply-To: <462217@nixpkgs.nixlore.dev>
-References: <462217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.click: 8.2.1 -> 8.3.1
+Date: Sun, 16 Nov 2025 12:43:43 +0000
+Message-ID: <462185.c3538713682@nixpkgs.nixlore.dev>
+In-Reply-To: <462185@nixpkgs.nixlore.dev>
+References: <462185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462217#pullrequestreview-3470168800
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462185#issuecomment-3538713682
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: crschnick <crschnick@users.noreply.github.com>
+No worries!
