@@ -1,15 +1,23 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.rsamplr: add cargo and rust
-Date: Sun, 16 Nov 2025 22:20:54 +0000
-Message-ID: <457923.merged.1763331654@nixpkgs.nixlore.dev>
-In-Reply-To: <457923@nixpkgs.nixlore.dev>
-References: <457923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opensfm: fix build
+Date: Sun, 16 Nov 2025 23:11:01 +0000
+Message-ID: <457989.rc2532308402@nixpkgs.nixlore.dev>
+In-Reply-To: <457989.rc2487947121@nixpkgs.nixlore.dev>
+References: <457989@nixpkgs.nixlore.dev> <457989.rc2487947121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457923
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457989#discussion_r2532308402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 828432505b0abd5bd347c37291934c13dd6c171e.
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -57,6 +57,9 @@ buildPythonPackage rec {
+>    ];
+>  
+>    postPatch = ''
+> +    substituteInPlace opensfm/src/CMakeLists.txt \
+> +      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
+
+If you need another version of the package, why not add it to nixpkgs? That makes it easy for everyone to test for that, too and we do not step on each other shoes.
