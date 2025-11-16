@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.90.13 -> 3.91.0
-Date: Sun, 16 Nov 2025 18:57:22 +0000
-Message-ID: <462226.merged.1763319442@nixpkgs.nixlore.dev>
-In-Reply-To: <462226@nixpkgs.nixlore.dev>
-References: <462226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blahaj: update meta homepage url
+Date: Sun, 16 Nov 2025 18:59:29 +0000
+Message-ID: <462310.r3470405672@nixpkgs.nixlore.dev>
+In-Reply-To: <462310@nixpkgs.nixlore.dev>
+References: <462310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462226
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462310#pullrequestreview-3470405672
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f0d1b9d345c0d960b78bcd85fa12a61f7d6c828.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
