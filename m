@@ -1,15 +1,28 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lubelogger: 1.4.5 -> 1.5.4
-Date: Sun, 16 Nov 2025 01:16:05 +0000
-Message-ID: <453649.c3537269705@nixpkgs.nixlore.dev>
+Date: Sun, 16 Nov 2025 02:01:35 +0000
+Message-ID: <453649.c3537366569@nixpkgs.nixlore.dev>
 In-Reply-To: <453649@nixpkgs.nixlore.dev>
 References: <453649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453649#issuecomment-3537269705
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453649#issuecomment-3537366569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Lyndeno wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Lyndeno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Lyndeno is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
