@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-psx: 0-unstable-2025-10-17 -> 0-unstable-2025-11-14
-Date: Sun, 16 Nov 2025 19:52:09 +0000
-Message-ID: <462341.patch.ca3db2033b13@nixpkgs.nixlore.dev>
-In-Reply-To: <462341@nixpkgs.nixlore.dev>
-References: <462341@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nixos/nextcloud: Fix services.nextcloud.settings.mail_smtpstreamoptions option type
+Date: Sun, 16 Nov 2025 19:52:10 +0000
+Message-ID: <462340.patch.178b07716d29@nixpkgs.nixlore.dev>
+In-Reply-To: <462340@nixpkgs.nixlore.dev>
+References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462341/commits/ca3db2033b132697b8850bf0e33cab295a8aa95d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/178b07716d2928df24c575966e0d81ad7aab53ff
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The option is not a list, but an associative array: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/email_configuration.html#how-can-i-send-mail-using-self-signed-certificates-or-use-starttls-with-self-signed-certificates
 ---
- pkgs/applications/emulators/libretro/cores/beetle-psx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-index 5b120ac1db09..8a5c5666c972 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-psx" + lib.optionalString withHw "-hw";
--  version = "0-unstable-2025-10-17";
-+  version = "0-unstable-2025-11-14";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-psx-libretro";
--    rev = "6ac3c05aeddeb6dd5f28f448354d1f8e2e5d6810";
--    hash = "sha256-Y/ct+nDlbIZNRxRQJVsgaQs3mFODfuhToZdXairaesk=";
-+    rev = "d6383bff89a93e02aad10a586e804829861c3de1";
-+    hash = "sha256-90NhPleaA/YnkQ0EDbvjIGOVn49m+LFy1ovw7/scqlc=";
-   };
- 
-   extraBuildInputs = lib.optionals withHw [
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index c866f1b7c062..f5ffd2c46a81 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1100,8 +1100,8 @@ in
+             '';
+           };
+           mail_smtpstreamoptions = lib.mkOption {
+-            type = lib.types.listOf lib.types.str;
+-            default = [ ];
++            type = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
++            default = { };
+             description = ''
+               This depends on `mail_smtpmode`. Array of additional streams options that will be passed to underlying Swift mailer implementation.
+             '';
