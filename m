@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-140-unwrapped: 140.4.0esr -> 140.5.0esr
-Date: Sun, 16 Nov 2025 09:32:44 +0000
-Message-ID: <462173.patch.4acc5c4432cc@nixpkgs.nixlore.dev>
-In-Reply-To: <462173@nixpkgs.nixlore.dev>
-References: <462173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.text-icu: disable homebrew flag
+Date: Sun, 16 Nov 2025 09:33:24 +0000
+Message-ID: <462106.rc2531778289@nixpkgs.nixlore.dev>
+In-Reply-To: <462106.r3470004303@nixpkgs.nixlore.dev>
+References: <462106@nixpkgs.nixlore.dev> <462106.r3470004303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462173/commits/4acc5c4432cc4b89438ed0ddc4588d9706abdf30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462106#discussion_r2531778289
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1881,14 +1881,19 @@ with haskellLib;
+> [...]
+> +      testFlags = drv.testFlags or [ ] ++ [
+> +        "-t"
+> +        "!Test cases"
+> +      ];
+> +    }))
+> +    # Don't use homebrew icu on macOS
+> +    # https://github.com/NixOS/nixpkgs/issues/462046
+> +    (appendConfigureFlags [ "-f-homebrew" ])
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 2daec752a2ff..e4e7c2267966 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -100,8 +100,8 @@ rec {
-   thunderbird-140 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "140.4.0esr";
--    sha512 = "23a7c99f51a346f9df6e0da257040a78da0b9afd70966a0fd5c0f5a4dcd4806520f8d510a382cf5d76a099aa889219a5eec185b774a6a9b65c4ccdcb75662554";
-+    version = "140.5.0esr";
-+    sha512 = "ce0d0ab4715831656e6c841d75a69109db6d64b4151ab69ecc954f1d3a045abf64e641e0fa46113cc7f3149bfe237687d4c11de1c14d013ce76e55679cadb1c5";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-140";
+Just put this as a singular override in `configuration-darwin.nix`.
