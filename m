@@ -1,41 +1,33 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "Jappie3" <jappie3+git@jappie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] davmail: Use `nix-update-script` for package updates
-Date: Sun, 16 Nov 2025 19:52:45 +0000
-Message-ID: <462340.patch.9358219a8e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] libirc: fix build for cmake4
+Date: Sun, 16 Nov 2025 19:52:46 +0000
+Message-ID: <462340.patch.385979548c9b@nixpkgs.nixlore.dev>
 In-Reply-To: <462340@nixpkgs.nixlore.dev>
 References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/9358219a8e6aed7a8b0c67f8405e5fd132bc9db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/385979548c9b9c351137f8915ed5178676840f12
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the `nix-update-script` passthru script for package updates using
-the bot infrastructure.
 ---
- pkgs/by-name/da/davmail/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/libirc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
-index 5dd8ca419701..7c922069c831 100644
---- a/pkgs/by-name/da/davmail/package.nix
-+++ b/pkgs/by-name/da/davmail/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   fetchFromGitHub,
-   lib,
-+  nix-update-script,
-   makeWrapper,
-   glib,
-   gtk2,
-@@ -76,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+diff --git a/pkgs/development/libraries/libirc/default.nix b/pkgs/development/libraries/libirc/default.nix
+index d14179fd571a..69f934e9604a 100644
+--- a/pkgs/development/libraries/libirc/default.nix
++++ b/pkgs/development/libraries/libirc/default.nix
+@@ -19,6 +19,10 @@ stdenv.mkDerivation {
  
-+  passthru.updateScript = nix-update-script { };
+   nativeBuildInputs = [ cmake ];
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail 'cmake_minimum_required(VERSION 3.0)' 'cmake_minimum_required(VERSION 3.10)'
++  '';
 +
-   meta = with lib; {
-     description = "Java application which presents a Microsoft Exchange server as local CALDAV, IMAP and SMTP servers";
-     homepage = "https://davmail.sourceforge.net/";
+   cmakeFlags = [
+     "-DQT5_BUILD=1"
+     "-DQt5Core_DIR=${qtbase.dev}/lib/cmake/Qt5Core"
