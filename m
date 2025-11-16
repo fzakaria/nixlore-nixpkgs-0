@@ -1,21 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mushrowan" <mushrowan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pytask: 0.5.5 -> 0.5.6
-Date: Sun, 16 Nov 2025 15:30:48 +0000
-Message-ID: <461920.r3470255480@nixpkgs.nixlore.dev>
-In-Reply-To: <461920@nixpkgs.nixlore.dev>
-References: <461920@nixpkgs.nixlore.dev>
+Subject: Re: hyprlandPlugins.hy3: Will not load on unstable because it has not been built against 0.52.x of Hyprland
+Date: Sun, 16 Nov 2025 15:37:20 +0000
+Message-ID: <461697.c3538881206@nixpkgs.nixlore.dev>
+In-Reply-To: <461697@nixpkgs.nixlore.dev>
+References: <461697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461920#pullrequestreview-3470255480
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461697#issuecomment-3538881206
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Please make sure to adhere to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) going forward. I fixed it myself for now though :)
-
-Looking good, thanks for the PR!
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+weird, might take a look at this later today if someone else doesn't beat me to it
