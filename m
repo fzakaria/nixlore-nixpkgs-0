@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regolith: 1.5.2 -> 1.6.1
-Date: Sun, 16 Nov 2025 13:58:58 +0000
-Message-ID: <462240.patch.0688f00ecdb5@nixpkgs.nixlore.dev>
-In-Reply-To: <462240@nixpkgs.nixlore.dev>
-References: <462240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: fix IPv6 link-local DNS server support
+Date: Sun, 16 Nov 2025 13:59:09 +0000
+Message-ID: <462151.rc2531974959@nixpkgs.nixlore.dev>
+In-Reply-To: <462151.rc2531973753@nixpkgs.nixlore.dev>
+References: <462151@nixpkgs.nixlore.dev> <462151.rc2531973753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462240/commits/0688f00ecdb51ec79f7af3665b8a7406c4f3fbb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462151#discussion_r2531974959
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regolith/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
+> @@ -26,6 +26,11 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-fZNXkOmvCBwlxJX9E8LPzaR5KYNBjpY1jvbnMg7gY0Y=";
+>    };
+>  
+> +  patches = [
+> +    # Fix being unable to use Ipv6 link-local DNS servers. See: https://github.com/c-ares/c-ares/pull/997.
+> +    ./fix-link-local-dns-servers.patch
 
-diff --git a/pkgs/by-name/re/regolith/package.nix b/pkgs/by-name/re/regolith/package.nix
-index b40fda40d753..6d8576eb90ed 100644
---- a/pkgs/by-name/re/regolith/package.nix
-+++ b/pkgs/by-name/re/regolith/package.nix
-@@ -7,19 +7,19 @@
- }:
- buildGoModule rec {
-   pname = "regolith";
--  version = "1.5.2";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "Bedrock-OSS";
-     repo = "regolith";
-     tag = version;
--    hash = "sha256-ZAOQluoeE6c32ETtikBPoDppk1RpuSVjh9p42fT5W48=";
-+    hash = "sha256-4STEivb2nlIYE6X0vnO8L4UtFrtmaNS+rxtuE0SwKmA=";
-   };
- 
-   # Requires network access.
-   doCheck = false;
- 
--  vendorHash = "sha256-+4J4Z7lhbAphi6WUEJN9pzNXf6ROUKqN4NdKI2sQSW0=";
-+  vendorHash = "sha256-EWfc4VzVrg1D012dsPqdXoiGpBjpQRYiWNd0wrWlw34=";
- 
-   ldflags = [
-     "-X main.buildSource=nix"
+Per the comment at the top, c-ares is used for bootstrapping `fetchurl`. Patches have to be vendored.
