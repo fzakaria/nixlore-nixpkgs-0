@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pianobar
-Date: Sun, 16 Nov 2025 15:50:22 +0000
-Message-ID: <462099.c3538891241@nixpkgs.nixlore.dev>
-In-Reply-To: <462099@nixpkgs.nixlore.dev>
-References: <462099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.2.8 -> 3.2.9
+Date: Sun, 16 Nov 2025 15:50:37 +0000
+Message-ID: <462171.c3538891403@nixpkgs.nixlore.dev>
+In-Reply-To: <462171@nixpkgs.nixlore.dev>
+References: <462171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462099#issuecomment-3538891241
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462171#issuecomment-3538891403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are many packages pinning ffmpeg_7. They will be removed when ffmpeg_7 is, until then pinning is an acceptable solution.
+@Gliczy wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gliczy is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
