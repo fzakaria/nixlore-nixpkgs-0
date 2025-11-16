@@ -1,55 +1,43 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dxvk_1: update GCC 14 compatibility patch
-Date: Sun, 16 Nov 2025 01:10:59 +0000
-Message-ID: <462102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dxvk_1: update GCC 14 compatibility patch
+Date: Sun, 16 Nov 2025 01:11:00 +0000
+Message-ID: <462102.patch.3029ce65a73c@nixpkgs.nixlore.dev>
+In-Reply-To: <462102@nixpkgs.nixlore.dev>
+References: <462102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462102/commits/3029ce65a73c42be8f36278d6095a857a29955f9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes build failures on Darwin and Linux.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dx/dxvk_1/gcc14-compat.patch | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462102
-base-commit: 0645b1ef9224e53d1292d4a0e8ff9e503aeba4e6
+diff --git a/pkgs/by-name/dx/dxvk_1/gcc14-compat.patch b/pkgs/by-name/dx/dxvk_1/gcc14-compat.patch
+index 917f437fdcc3..ca7bb168b7cf 100644
+--- a/pkgs/by-name/dx/dxvk_1/gcc14-compat.patch
++++ b/pkgs/by-name/dx/dxvk_1/gcc14-compat.patch
+@@ -12,3 +12,19 @@ index aa028ab575..99f1dc4567 100644
+ -#else
+ -__CRT_UUID_DECL(ID3D10StateBlock, 0x0803425a,0x57f5,0x4dd6,0x94,0x65,0xa8,0x75,0x70,0x83,0x4a,0x08);
+ -#endif
++diff --git a/src/d3d9/d3d9_include.h b/src/d3d9/d3d9_include.h
++index 21dadb942d..ae06b15371 100644
++--- a/src/d3d9/d3d9_include.h
+++++ b/src/d3d9/d3d9_include.h
++@@ -80,11 +80,6 @@
++ 
++ // MinGW headers are broken. Who'dve guessed?
++ #ifndef _MSC_VER
++-typedef struct _D3DDEVINFO_RESOURCEMANAGER
++-{
++-  char dummy;
++-} D3DDEVINFO_RESOURCEMANAGER, * LPD3DDEVINFO_RESOURCEMANAGER;
++-
++ #ifndef __WINE__
++ extern "C" WINUSERAPI WINBOOL WINAPI SetProcessDPIAware(VOID);
++ #endif
