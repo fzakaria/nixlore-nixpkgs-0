@@ -1,55 +1,30 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/onlyoffice: add simple test
-Date: Sun, 16 Nov 2025 02:00:48 +0000
-Message-ID: <462114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/onlyoffice: wait for rabbitmq
+Date: Sun, 16 Nov 2025 02:00:49 +0000
+Message-ID: <462114.patch.8a1a9cd9329d@nixpkgs.nixlore.dev>
+In-Reply-To: <462114@nixpkgs.nixlore.dev>
+References: <462114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462114/commits/8a1a9cd9329dae849e14237812d1fa0ae00830dc
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-depends on #462100 and #418459
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/onlyoffice.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462114
-base-commit: bddebbcf42687afe3baaf7b0a62746d56fb72ba6
+diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+index 50b723c9f0f3..5ac94c0cefcc 100644
+--- a/nixos/modules/services/web-apps/onlyoffice.nix
++++ b/nixos/modules/services/web-apps/onlyoffice.nix
+@@ -330,6 +330,7 @@ in
+           after = [
+             "network.target"
+             "postgresql.target"
++            "rabbitmq.service"
+           ];
+           requires = [ "postgresql.target" ];
+           wantedBy = [ "multi-user.target" ];
