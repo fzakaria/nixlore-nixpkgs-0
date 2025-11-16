@@ -1,133 +1,32 @@
 From: "masrlinu" <5259918+masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cryptomator-cli: init at 0.6.2
-Date: Sun, 16 Nov 2025 02:23:27 +0000
-Message-ID: <462118.patch.46fb0c6a4b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cryptomator: ${pname} -> cryptomator
+Date: Sun, 16 Nov 2025 02:23:28 +0000
+Message-ID: <462118.patch.6ed523ac9931@nixpkgs.nixlore.dev>
 In-Reply-To: <462118@nixpkgs.nixlore.dev>
 References: <462118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462118/commits/46fb0c6a4b06ed87af48151163cb51d6058524ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462118/commits/6ed523ac9931155bbac27838135814f14c8c0cd9
 X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NixOS/nixpkgs/pull/462118#discussion_r2568457223
 ---
- pkgs/by-name/cr/cryptomator-cli/package.nix | 108 ++++++++++++++++++++
- 1 file changed, 108 insertions(+)
- create mode 100644 pkgs/by-name/cr/cryptomator-cli/package.nix
+ pkgs/by-name/cr/cryptomator/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cr/cryptomator-cli/package.nix b/pkgs/by-name/cr/cryptomator-cli/package.nix
-new file mode 100644
-index 000000000000..b98ee6ba9bed
---- /dev/null
-+++ b/pkgs/by-name/cr/cryptomator-cli/package.nix
-@@ -0,0 +1,108 @@
-+{
-+  fetchFromGitHub,
-+  fuse3,
-+  installShellFiles,
-+  zulu25,
-+  lib,
-+  makeShellWrapper,
-+  maven,
-+  nix-update-script,
-+  stdenv,
-+  versionCheckHook,
-+}:
-+
-+let
-+  jdk = zulu25;
-+in
-+maven.buildMavenPackage rec {
-+  pname = "cryptomator-cli";
-+  version = "0.6.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "cryptomator";
-+    repo = "cli";
-+    tag = version;
-+    hash = "sha256-rwARleKktGXmumIBmrPrfls4EywBqGBxOaB8/ka5ds0=";
-+  };
-+
-+  mvnJdk = jdk;
-+  mvnParameters = "-Dmaven.test.skip=true";
-+  mvnHash = "sha256-54DT4C+WzyUBPxayA9YnB9I/Igd19iZygByUh5of51I=";
-+
-+  env = {
-+    APP_VERSION = version;
-+    SEMVER_STR = version;
-+  };
-+
-+  nativeBuildInputs = [
-+    jdk
-+    makeShellWrapper
-+    installShellFiles
-+  ];
-+
-+  # Based on the build_linux.sh script and jpackage configuration
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin/ $out/share/cryptomator-cli/libs/ $out/share/cryptomator-cli/mods/
-+    mkdir -p $out/share/bash-completion/completions/
-+
-+    # Copy dependencies
-+    cp target/libs/* $out/share/cryptomator-cli/libs/
-+    cp target/mods/* target/cryptomator-cli-*.jar $out/share/cryptomator-cli/mods/
-+
-+    installShellCompletion --bash target/cryptomator-cli_completion.sh
-+
-+    # Determine native access package based on architecture
-+    NATIVE_ACCESS_PACKAGE=${
-+      if stdenv.hostPlatform.isx86_64 then
-+        "org.cryptomator.jfuse.linux.amd64"
-+      else if stdenv.hostPlatform.isAarch64 then
-+        "org.cryptomator.jfuse.linux.aarch64"
-+      else
-+        "no.native.access.available"
-+    }
-+
-+    # Create wrapper script
-+    makeShellWrapper ${jdk}/bin/java $out/bin/cryptomator-cli \
-+      --add-flags "--enable-native-access=$NATIVE_ACCESS_PACKAGE,org.fusesource.jansi" \
-+      --add-flags "--class-path '$out/share/cryptomator-cli/libs/*'" \
-+      --add-flags "--module-path '$out/share/cryptomator-cli/mods'" \
-+      --add-flags "-Dfile.encoding='utf-8'" \
-+      --add-flags "-Dorg.cryptomator.cli.version='${version}'" \
-+      --add-flags "-Xss5m" \
-+      --add-flags "-Xmx256m" \
-+      --add-flags "--module org.cryptomator.cli/org.cryptomator.cli.CryptomatorCli" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fuse3 ]}" \
-+      --set JAVA_HOME "${jdk.home}"
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Command line program to access encrypted Cryptomator vaults";
-+    homepage = "https://github.com/cryptomator/cli";
-+    changelog = "https://github.com/cryptomator/cli/releases/tag/${version}";
-+    license = lib.licenses.agpl3Plus;
-+    mainProgram = "cryptomator-cli";
-+    maintainers = with lib.maintainers; [
-+      masrlinu
-+    ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryBytecode # maven dependencies
-+    ];
-+  };
-+}
+diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
+index ce778d581e42..ef89315ca6cd 100644
+--- a/pkgs/by-name/cr/cryptomator/package.nix
++++ b/pkgs/by-name/cr/cryptomator/package.nix
+@@ -44,7 +44,7 @@ maven.buildMavenPackage rec {
+     cp target/libs/* $out/share/cryptomator/libs/
+     cp target/mods/* target/cryptomator-*.jar $out/share/cryptomator/mods/
+ 
+-    makeShellWrapper ${jdk}/bin/java $out/bin/${pname} \
++    makeShellWrapper ${jdk}/bin/java $out/bin/cryptomator \
+       --add-flags "--enable-preview" \
+       --add-flags "--enable-native-access=org.cryptomator.jfuse.linux.amd64,org.purejava.appindicator" \
+       --add-flags "--class-path '$out/share/cryptomator/libs/*'" \
