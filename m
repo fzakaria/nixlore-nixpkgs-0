@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyring: 25.6.0 -> 25.7.0
-Date: Sun, 16 Nov 2025 23:39:38 +0000
-Message-ID: <462411.reopened.1763336378@nixpkgs.nixlore.dev>
-In-Reply-To: <462411@nixpkgs.nixlore.dev>
-References: <462411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mslicer: 0.2.2 -> 0.3.0
+Date: Sun, 16 Nov 2025 23:40:04 +0000
+Message-ID: <462237.c3539483922@nixpkgs.nixlore.dev>
+In-Reply-To: <462237@nixpkgs.nixlore.dev>
+References: <462237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462411
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462237#issuecomment-3539483922
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+file -> load project / save project don't trigger the menus. seems that was broken already in 0.2.2 though, not caused by this update.
