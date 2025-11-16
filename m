@@ -1,46 +1,35 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "DashieTM" <fabio.lenherr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hotpatch: Fix minimum cmake requirement
-Date: Sun, 16 Nov 2025 12:54:03 +0000
-Message-ID: <462223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hotpatch: Fix minimum cmake requirement
+Date: Sun, 16 Nov 2025 12:54:04 +0000
+Message-ID: <462223.patch.74e3d6ced9fd@nixpkgs.nixlore.dev>
+In-Reply-To: <462223@nixpkgs.nixlore.dev>
+References: <462223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462223/commits/74e3d6ced9fdf66ae6229d1df7ce5b9c5a5140f6
 X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ho/hotpatch/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-#ZurichZHF
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462223
-base-commit: 5dec4550e8fe4d76ebd20b22f02a43384aa0437b
+diff --git a/pkgs/by-name/ho/hotpatch/package.nix b/pkgs/by-name/ho/hotpatch/package.nix
+index b1b2ae543716..79a195b575bf 100644
+--- a/pkgs/by-name/ho/hotpatch/package.nix
++++ b/pkgs/by-name/ho/hotpatch/package.nix
+@@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./no-loader-test.patch ];
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'cmake_minimum_required(VERSION 2.6 FATAL_ERROR)' \
++      'cmake_minimum_required(VERSION 4.0)'
++  '';
++
+   meta = with lib; {
+     description = "Hot patching executables on Linux using .so file injection";
+     mainProgram = "hotpatcher";
