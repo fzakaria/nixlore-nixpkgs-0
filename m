@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsidp: 0.0.4 -> 0.0.6, tsidp: add nix-update-script
-Date: Sun, 16 Nov 2025 19:30:12 +0000
-Message-ID: <457010.merged.1763321412@nixpkgs.nixlore.dev>
-In-Reply-To: <457010@nixpkgs.nixlore.dev>
-References: <457010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bencher, bencher-console: init at 0.5.8
+Date: Sun, 16 Nov 2025 20:27:00 +0000
+Message-ID: <456672.rc2532212522@nixpkgs.nixlore.dev>
+In-Reply-To: <456672.rc2514026321@nixpkgs.nixlore.dev>
+References: <456672@nixpkgs.nixlore.dev> <456672.rc2514026321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457010
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456672#discussion_r2532212522
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 256e2076ea1aac921f970927c58e1737072cf463.
+> diff --git a/pkgs/by-name/be/bencher-console/package.nix b/pkgs/by-name/be/bencher-console/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +
+> +    cd services/console
+> +
+> +    substituteInPlace astro.config.mjs \
+> +      --replace-fail '// import node from "@astrojs/node";' 'import node from "@astrojs/node";' \
+> +      --replace-fail 'adapter: undefined' 'adapter: node({mode: "standalone"})'
+> +
+> +    wasm-pack build ../../lib/bencher_valid --target web --release --no-default-features --features wasm
+
+This got fixed in 0.5.8.
