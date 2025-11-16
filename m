@@ -1,25 +1,27 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpsoffice-cn: WPS Spreadsheet (et) / Presentation (wpp) / PDF (wpspdf) cannot launch
-Date: Sun, 16 Nov 2025 04:04:20 +0000
-Message-ID: <459415.c3537652004@nixpkgs.nixlore.dev>
-In-Reply-To: <459415@nixpkgs.nixlore.dev>
-References: <459415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: mark as broken haskellPackages last successful Hydra build from 2015 to 2024
+Date: Sun, 16 Nov 2025 11:09:44 +0000
+Message-ID: <459465.rc2531828018@nixpkgs.nixlore.dev>
+In-Reply-To: <459465.rc2506988707@nixpkgs.nixlore.dev>
+References: <459465@nixpkgs.nixlore.dev> <459465.rc2506988707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459415#issuecomment-3537652004
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459465#discussion_r2531828018
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After downgrading the WPS package to `12.1.0.17900` from `nixos-25.05`, all executables can be launched without issues.
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -341,6 +341,33 @@ self: super:
+> [...]
+> +    error-codes = markBroken super.error-codes;
+> +    epub-metadata = markBroken super.epub-metadata;
+> +    HsHTSLib = markBroken super.HsHTSLib;
+> +    zlib-bytes = markBroken super.zlib-bytes;
+> +    # 2025-11-07: Broken since 2024 - https://github.com/NixOS/nixpkgs/pull/459465
+> +    bytestring-encoding = markBroken super.bytestring-encoding;
+> +    duckdb-haskell = markBroken super.duckdb-haskell;
+> +    freetype2 = markBroken super.freetype2;
 
-In version 12.1.0.17900, the default mode is multi-module mode, while in verion 12.1.2.22571, the default mode is all-in-one mode, this should be the reason for the difference.
-
-**What's more, for the newly generated configuration，since the `AppComponentMode` is not wrote into the configuration file unless changed the mode, `/nix/store/...-wpsoffice-cn/bin/{et/wpp/wpspdf}` cannot start properly in the default fusion mode in version 12.1.2.22571.**
-
----
-
-I can't think of a better solution at the moment. **Maybe we should pass `/prometheus` parameters in the scripts when there is no configuration or no `AppComponentMode` in the configuration**?
-
-/cc @Ninlives @Th0rgal @wineee @pokon548
+I see that the original issue is fixed, so I assume if this is not fixed already for aarch64-linux it will be fixed soon.
