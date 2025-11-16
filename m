@@ -1,28 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.4.17-31268 -> 4.1.5.11-31899 for darwin
-Date: Sun, 16 Nov 2025 02:01:38 +0000
-Message-ID: <461821.c3537366715@nixpkgs.nixlore.dev>
-In-Reply-To: <461821@nixpkgs.nixlore.dev>
-References: <461821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fava: move to python3Packages
+Date: Sun, 16 Nov 2025 02:02:18 +0000
+Message-ID: <461926.c3537368310@nixpkgs.nixlore.dev>
+In-Reply-To: <461926@nixpkgs.nixlore.dev>
+References: <461926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461821#issuecomment-3537366715
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461926#issuecomment-3537368310
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Prince213 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+Command: `nixpkgs-review pr 461926`
+Commit: [`365626ef3ffedae00a0e0153b9b63f67d1c83cfb`](https://github.com/NixOS/nixpkgs/commit/365626ef3ffedae00a0e0153b9b63f67d1c83cfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/365626ef3ffedae00a0e0153b9b63f67d1c83cfb..pull/461926/head))
+Merge: [`a671c6f3ea6f368f4531b0af9da302d97cdf1ab1`](https://github.com/NixOS/nixpkgs/commit/a671c6f3ea6f368f4531b0af9da302d97cdf1ab1)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/19398639941
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- fava (python313Packages.fava)
+- fava.dist (python313Packages.fava.dist)
+- python312Packages.fava
+- python312Packages.fava.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- fava (python313Packages.fava)
+- fava.dist (python313Packages.fava.dist)
+- python312Packages.fava
+- python312Packages.fava.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- fava (python313Packages.fava)
+- fava.dist (python313Packages.fava.dist)
+- python312Packages.fava
+- python312Packages.fava.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- fava (python313Packages.fava)
+- fava.dist (python313Packages.fava.dist)
+- python312Packages.fava
+- python312Packages.fava.dist
