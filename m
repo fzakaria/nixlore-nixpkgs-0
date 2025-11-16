@@ -1,15 +1,15 @@
-From: "mystreamer" <mystreamer@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.click: 8.2.1 -> 8.3.1
-Date: Sun, 16 Nov 2025 12:38:15 +0000
-Message-ID: <462185.c3538709504@nixpkgs.nixlore.dev>
-In-Reply-To: <462185@nixpkgs.nixlore.dev>
-References: <462185@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pianobar
+Date: Sun, 16 Nov 2025 12:39:16 +0000
+Message-ID: <462099.c3538710281@nixpkgs.nixlore.dev>
+In-Reply-To: <462099@nixpkgs.nixlore.dev>
+References: <462099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462185#issuecomment-3538709504
-X-GitHub-Login: mystreamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462099#issuecomment-3538710281
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I missed that : /
+Fails on hydra too: https://hydra.nixos.org/build/313209385/nixlog/2
