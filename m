@@ -1,15 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 95.0 -> 96.0
-Date: Sun, 16 Nov 2025 21:23:24 +0000
-Message-ID: <461774.merged.1763328204@nixpkgs.nixlore.dev>
-In-Reply-To: <461774@nixpkgs.nixlore.dev>
-References: <461774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: enable risc-v
+Date: Sun, 16 Nov 2025 21:27:07 +0000
+Message-ID: <461813.rc2532252823@nixpkgs.nixlore.dev>
+In-Reply-To: <461813.rc2531780579@nixpkgs.nixlore.dev>
+References: <461813@nixpkgs.nixlore.dev> <461813.rc2531780579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461774
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461813#discussion_r2532252823
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aab616ef8f7b91163b076a9c9d402d68048decbb.
+> diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
+> @@ -87,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "--disable-legacy-actions"
+>      "--with-arm"
+>      "--with-aarch64"
+> +    "--with-riscv64"
+
+Oh woops
