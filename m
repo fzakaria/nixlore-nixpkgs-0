@@ -1,37 +1,31 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] conventional-changelog-cli: fix update script
-Date: Sun, 16 Nov 2025 18:09:50 +0000
-Message-ID: <462313.patch.6714413928d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] elm-graphql: fix updateScript
+Date: Sun, 16 Nov 2025 18:09:51 +0000
+Message-ID: <462313.patch.3a7b362b125f@nixpkgs.nixlore.dev>
 In-Reply-To: <462313@nixpkgs.nixlore.dev>
 References: <462313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462313/commits/6714413928d723f1a3aa15d6b119445bb05594fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462313/commits/3a7b362b125f7c1c78ed2b6f9c2358294de5834b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/conventional-changelog-cli/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/elm/packages/elm-graphql/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/conventional-changelog-cli/package.nix b/pkgs/by-name/co/conventional-changelog-cli/package.nix
-index c3d264d6ec0f..f4620912cbb5 100644
---- a/pkgs/by-name/co/conventional-changelog-cli/package.nix
-+++ b/pkgs/by-name/co/conventional-changelog-cli/package.nix
-@@ -55,7 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-warn '"exports": "./src/index.ts"' '"exports": "./dist/index.js"'
-   '';
+diff --git a/pkgs/development/compilers/elm/packages/elm-graphql/update.sh b/pkgs/development/compilers/elm/packages/elm-graphql/update.sh
+index 0829cdfec07b..fa4796a52eaa 100755
+--- a/pkgs/development/compilers/elm/packages/elm-graphql/update.sh
++++ b/pkgs/development/compilers/elm/packages/elm-graphql/update.sh
+@@ -6,7 +6,7 @@ set -eu -o pipefail
+ PACKAGE_DIR=$(realpath "$(dirname "$0")")
  
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--use-github-releases"
-+      "--version-regex"
-+      "conventional-changelog-v(.*)"
-+    ];
-+  };
+ # Update version, src and npm deps
+-nix-update "$UPDATE_NIX_ATTR_PATH"
++nix-update "$UPDATE_NIX_ATTR_PATH" --version-regex "v(.*)"
  
-   meta = {
-     changelog = "https://github.com/conventional-changelog/conventional-changelog/releases/tag/conventional-changelog-v${finalAttrs.version}";
+ # Update elm deps
+ cp "$(nix-build -A "$UPDATE_NIX_ATTR_PATH".src)/generator/elm.json" elm.json
