@@ -1,15 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wivrn: 25.9 -> 25.11.1
-Date: Sun, 16 Nov 2025 21:32:36 +0000
-Message-ID: <461736.c3539385340@nixpkgs.nixlore.dev>
-In-Reply-To: <461736@nixpkgs.nixlore.dev>
-References: <461736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librashader: 0.9.1 -> 0.9.2
+Date: Sun, 16 Nov 2025 21:34:57 +0000
+Message-ID: <461891.c3539387130@nixpkgs.nixlore.dev>
+In-Reply-To: <461891@nixpkgs.nixlore.dev>
+References: <461891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461736#issuecomment-3539385340
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461891#issuecomment-3539387130
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can this get merged? It has approval.
+@NixOS/nixpkgs-merge-bot merge
