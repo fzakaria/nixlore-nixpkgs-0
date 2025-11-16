@@ -1,43 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.nox: 2025.10.16 -> 2025.11.12
-Date: Sun, 16 Nov 2025 01:13:37 +0000
-Message-ID: <462104.patch.c86c7c74b33c@nixpkgs.nixlore.dev>
-In-Reply-To: <462104@nixpkgs.nixlore.dev>
-References: <462104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.48.1 -> 4.48.2
+Date: Sun, 16 Nov 2025 01:14:18 +0000
+Message-ID: <462073.c3537263625@nixpkgs.nixlore.dev>
+In-Reply-To: <462073@nixpkgs.nixlore.dev>
+References: <462073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462104/commits/c86c7c74b33c8f322ae64c198ae1acbb05c34cdd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462073#issuecomment-3537263625
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wntrblm/nox/compare/2025.10.16...2025.11.12
+@Prince213 wants to merge this PR.
 
-Changelog: https://github.com/wntrblm/nox/blob/2025.11.12/CHANGELOG.md
----
- pkgs/development/python-modules/nox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Prince213 is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/python-modules/nox/default.nix b/pkgs/development/python-modules/nox/default.nix
-index 614c5717a237..e34ef6f7d9b1 100644
---- a/pkgs/development/python-modules/nox/default.nix
-+++ b/pkgs/development/python-modules/nox/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "nox";
--  version = "2025.10.16";
-+  version = "2025.11.12";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "wntrblm";
-     repo = "nox";
-     tag = version;
--    hash = "sha256-oRVDGHw/0HkHLtzcSZL2Aj1uxuRS/ms66cBPDQjJ17I=";
-+    hash = "sha256-GYVCM4AX18ryODx0GSm0hRwr1wdluqllsc+iEmLTl6U=";
-   };
- 
-   build-system = [ hatchling ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
