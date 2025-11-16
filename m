@@ -1,17 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_kanidm_1.6.4_=E2=86=92_1.7.3?=
-Date: Fri, 14 Nov 2025 23:19:57 +0000
-Message-ID: <439180.c3535021897@nixpkgs.nixlore.dev>
-In-Reply-To: <439180@nixpkgs.nixlore.dev>
-References: <439180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-re2: 1.1.20250722 -> 1.1.20250805
+Date: Sun, 16 Nov 2025 18:27:15 +0000
+Message-ID: <439292.merged.1763317635@nixpkgs.nixlore.dev>
+In-Reply-To: <439292@nixpkgs.nixlore.dev>
+References: <439292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439180#issuecomment-3535021897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439292
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> kanidm releases regularly contain changes that prevent a new kanidm version from starting when the database is not fixed before.
-
-We can't automate those changes in the NixOS module?
+Merged into master as e3a6cd548084e514366f8777e153851e9b8130c6.
