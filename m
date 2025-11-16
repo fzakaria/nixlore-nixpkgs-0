@@ -1,19 +1,15 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.354 -> 0.0.358
-Date: Sun, 16 Nov 2025 17:45:38 +0000
-Message-ID: <462306.r3470352450@nixpkgs.nixlore.dev>
-In-Reply-To: <462306@nixpkgs.nixlore.dev>
-References: <462306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tofu-ls: 0.1.1 -> 0.2.0
+Date: Sun, 16 Nov 2025 17:47:44 +0000
+Message-ID: <462292.merged.1763315264@nixpkgs.nixlore.dev>
+In-Reply-To: <462292@nixpkgs.nixlore.dev>
+References: <462292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462306#pullrequestreview-3470352450
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462292
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: dbreyfogle <dbreyfogle@users.noreply.github.com>
+Merged into master as d84d265293a4c34b0d327a27a7dddbddc6ab7305.
