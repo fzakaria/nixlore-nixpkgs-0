@@ -1,54 +1,63 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.shapely:_2.1.1_=E2=86=92_2.1.2?=
-Date: Sun, 16 Nov 2025 19:58:19 +0000
-Message-ID: <462347@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.shapely:_2.1.1_=E2=86=92_2.1.2?=
+Date: Sun, 16 Nov 2025 19:58:20 +0000
+Message-ID: <462347.patch.fcda626496be@nixpkgs.nixlore.dev>
+In-Reply-To: <462347@nixpkgs.nixlore.dev>
+References: <462347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462347/commits/fcda626496be7b661dabed666ba6d64bbc075705
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shapely/shapely/blob/2.1.2/CHANGES.txt
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/shapely/default.nix        | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462347
-base-commit: ad52d81867d5b09c98dcd0700b3eaae60576bd3c
+diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+index ecfe86b2e352..f7fdef8685ed 100644
+--- a/pkgs/development/python-modules/shapely/default.nix
++++ b/pkgs/development/python-modules/shapely/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   pytestCheckHook,
+   pythonOlder,
+ 
+@@ -17,29 +16,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "shapely";
+-  version = "2.1.1";
++  version = "2.1.2";
+   pyproject = true;
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "shapely";
+     repo = "shapely";
+     tag = version;
+-    hash = "sha256-qIITlPym92wfq0byqjRxofpmYYg7vohbi1qPVEu6hRg=";
++    hash = "sha256-tnnOJsAI3v52ngFOIUIkeDuRIu2JlZGuHreVv4W8LeE=";
+   };
+ 
+-  patches = [
+-    # Fix tests for GEOS 3.14
+-    (fetchpatch {
+-      url = "https://github.com/shapely/shapely/commit/a561132c4e13c1fde597f56a8a7133c3c09b9928.patch";
+-      hash = "sha256-a9gDfw2Dw+fd82T9f0BufYd/+gxE+ALvWyLm4vHygzU=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/shapely/shapely/commit/56e16e6eb27c54c6c24b9a251c12414e289fb7d0.patch";
+-      hash = "sha256-JyjPVcJswEozF4C73QotKsPou55H41Ct9oVgkxhDhbk=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cython
+     geos # for geos-config
