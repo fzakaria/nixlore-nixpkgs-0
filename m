@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.11.3 -> 0.11.4
-Date: Sun, 16 Nov 2025 06:39:08 +0000
-Message-ID: <462152.patch.15dd0b6bd4fc@nixpkgs.nixlore.dev>
-In-Reply-To: <462152@nixpkgs.nixlore.dev>
-References: <462152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-pull-request-github: 0.120.2 -> 0.122.0
+Date: Sun, 16 Nov 2025 06:42:14 +0000
+Message-ID: <462115.merged.1763275334@nixpkgs.nixlore.dev>
+In-Reply-To: <462115@nixpkgs.nixlore.dev>
+References: <462115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462152/commits/15dd0b6bd4fc97c6f9b226af7114edce1cf214e8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462115
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e2b511b2f385a0971603c2c979e8c4c4634c154)
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index 4688cbc353ea..068439c2091e 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS) wrapper plugin";
--  hash = "sha256-WEabcffl/sARrVc00Qr6QdEjFG4BZgHRrk3eeEfFV4g=";
-+  hash = "sha256-6UIeTsS5ovtH79gP4PGn0ePttqr4Vuo+RgXTk+jSZjE=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -16,6 +16,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.11.3.wasm";
--  version = "0.11.3";
-+  url = "https://plugins.dprint.dev/biome-0.11.4.wasm";
-+  version = "0.11.4";
- }
+Merged into master as 7622448dc0fdfe8faf0dd18dd48a6c4e50467611.
