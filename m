@@ -1,52 +1,66 @@
 From: "ritishDas" <ritishdas116@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] added astm description and finalAttrs:{}
-Date: Sun, 16 Nov 2025 05:30:06 +0000
-Message-ID: <462139.patch.1f5ee42f0292@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] add-astm
+Date: Sun, 16 Nov 2025 05:30:07 +0000
+Message-ID: <462139.patch.0c2e193fc31c@nixpkgs.nixlore.dev>
 In-Reply-To: <462139@nixpkgs.nixlore.dev>
 References: <462139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462139/commits/1f5ee42f0292d97b0cbfb28ea525e5eed28ff5d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462139/commits/0c2e193fc31c0d5296bde9b3c27f6f43a67b647a
 X-GitHub-Login: ritishDas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/astm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/as/astm/package.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/as/astm/package.nix b/pkgs/by-name/as/astm/package.nix
-index 4223b4ae1da0..ea651f41f79f 100644
+index ea651f41f79f..197c42663fb5 100644
 --- a/pkgs/by-name/as/astm/package.nix
 +++ b/pkgs/by-name/as/astm/package.nix
-@@ -5,14 +5,14 @@
+@@ -3,6 +3,7 @@
+   lib,
+   nlohmann_json,
    fetchFromGitHub,
++  installShellFiles,
  }:
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "astm";
-   version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ritishDas";
--    rev = "ff213b8e42f793ef67821ad9834c07293946c475";
-     repo = "astm";
-+    tag = "v${finalAttrs.version}";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -16,21 +17,27 @@ stdenv.mkDerivation (finalAttrs: {
      hash = "sha256-ZBg2MHAD5CVzaG4kwO447I78x/ZZKoJw/6ZFYp5EW9w=";
    };
  
-@@ -34,10 +34,10 @@ stdenv.mkDerivation {
+-  nativeBuildInputs = [ stdenv.cc ];
++  nativeBuildInputs = [
++    installShellFiles
++  ];
+   buildInputs = [ nlohmann_json ];
+ 
+   buildPhase = ''
+-      mkdir -p build
+-    $CXX -std=c++17 -O2 astm.cpp -o build/astm
++    runHook preBuild
++    $CXX -std=c++17 -O2 astm.cpp -o astm
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    install -m755 build/astm $out/bin/
++    runHook preInstall
+ 
+-    mkdir -p $out/share/bash-completion/completions
+-    install -m644 completions/astm.bash \
+-      $out/share/bash-completion/completions/astm
++    install -Dm755 astm $out/bin/astm
++
++    # recommended helper for completions
++    installShellCompletion \
++      --bash completions/astm.bash
++
++    runHook postInstall
    '';
  
    meta = {
--    description = "Asset Manager (astm)";
-+    description = "Asset Manager (astm) is a asset manager to store components in your device kinda like a mini personal shadcn/ui.";
-     homepage = "https://github.com/ritishDas/astm";
-     license = lib.licenses.mit; # or whatever applies
-     maintainers = with lib.maintainers; [ ritishDas ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
