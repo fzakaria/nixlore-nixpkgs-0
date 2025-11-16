@@ -1,10 +1,12 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lib.sources.sourceByGlobs: init function
-Date: Sun, 16 Nov 2025 15:38:19 +0000
-Message-ID: <462272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib.sources.sourceByGlobs: init function
+Date: Sun, 16 Nov 2025 15:38:20 +0000
+Message-ID: <462272.patch.59d55cbaa3f3@nixpkgs.nixlore.dev>
+In-Reply-To: <462272@nixpkgs.nixlore.dev>
+References: <462272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462272/commits/59d55cbaa3f3e323167a0ba8ee262b7218a709e2
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +19,7 @@ This has been in used in a few private repositories since the last ~6 months wit
 - Testing
 
 This was originally tested with the nix-unit testsuite:
-```nix
+```
 let
   inherit (import ./internal.nix) mkSourceFilter mkMatcher;
 in
@@ -127,6 +129,7 @@ It's hard to benchmark this against anything else meaningful except [globsset](h
       This is much faster in Nix than the doublestar algorithm.
 
 - Globset source
+
 ```json
 {
     "cpuTime": 0.8585879802703857,
@@ -172,7 +175,9 @@ It's hard to benchmark this against anything else meaningful except [globsset](h
     }
 }
 ```
+
 - Glob-filter source
+
 ```json
 {
     "cpuTime": 0.3904629945755005,
@@ -218,44 +223,169 @@ It's hard to benchmark this against anything else meaningful except [globsset](h
     }
 }
 ```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ lib/sources.nix      | 109 +++++++++++++++++++++++++++++++++++++++++++
+ lib/tests/sources.sh |  12 +++++
+ 2 files changed, 121 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462272
-base-commit: 60dd3b28f05f19695d6b2219d4cd9be2ec0bcd48
+diff --git a/lib/sources.nix b/lib/sources.nix
+index 43bc2ab2dbe3..81c5305842a1 100644
+--- a/lib/sources.nix
++++ b/lib/sources.nix
+@@ -7,12 +7,19 @@ let
+     match
+     split
+     storeDir
++    escapeRegex
++    removePrefix
+     ;
+   inherit (lib)
+     boolToString
+     filter
+     isString
+     readFile
++    concatStrings
++    length
++    elemAt
++    isList
++    any
+     ;
+   inherit (lib.filesystem)
+     pathIsRegularFile
+@@ -513,6 +520,107 @@ let
+     else
+       throw "repoRevToName: invalid kind";
+ 
++  /**
++    Filter sources by a list of double star glob patterns.
++
++    # Inputs
++
++    `src`
++
++    : 1\. Function argument
++
++    `patterns`
++
++    : 2\. Function argument
++
++    # Examples
++    :::{.example}
++    ## `sourceByGlobs` usage example
++
++    - Include all .py files recursively
++    ```nix
++    src = sourceByGlobs ./my-subproject ["**\/*.py" ]
++    ```
++
++    - Include all .py files in root directory only
++    ```nix
++    src = sourceByGlobs ./my-subproject ["*.py" ]
++    ```
++
++    :::
++  */
++  sourceByGlobs =
++    let
++      splitPath = path: filter isString (split "\/" path);
++      # Make component regex
++      mkRe =
++        s:
++        if s == "**" then
++          ".*" # Has special handling below
++        else
++          concatStrings (map (tok: if isList tok then "[^\/]*" else escapeRegex tok) (split "\\*+" s));
++
++      # Make a source filter function from pattern
++      mkMatcher =
++        pat:
++        let
++          globs = map mkRe (splitPath pat);
++          glen = length globs;
++        in
++        path: type:
++        let
++          path' = splitPath path;
++          plen = length path';
++
++          recurse =
++            gi: pi:
++            let
++              g = elemAt globs gi;
++              p = elemAt path' pi;
++              m = match g p != null;
++            in
++            if pi >= plen then # Reached end of path
++              gi >= glen || (type == "directory" || type == "symlink") # Only allow partial matches for directories
++            else if gi >= glen then # Reached end of globs
++              false
++            else if g == ".*" then # Special handling for **
++              (
++                # Lookahead for next glob match
++                if (gi + 1) == glen then
++                  true
++                else if (match (elemAt globs (gi + 1)) p != null) then
++                  recurse (gi + 1) pi
++                else if m then
++                  recurse gi (pi + 1)
++                else
++                  false
++              )
++            else if m then
++              recurse (gi + 1) (pi + 1)
++            else
++              false;
++
++        in
++        recurse 0 0;
++
++      mkSourceFilter =
++        root: patterns:
++        let
++          root' = "${toString root}/";
++          matchers = map mkMatcher patterns;
++        in
++        name: type:
++        let
++          name' = removePrefix root' name;
++        in
++        any (m: m name' type) matchers;
++
++    in
++    src: patterns:
++    lib.cleanSourceWith {
++      filter = mkSourceFilter src patterns;
++      inherit src;
++    };
+ in
+ {
+   inherit
+@@ -532,6 +640,7 @@ in
+ 
+     sourceByRegex
+     sourceFilesBySuffices
++    sourceByGlobs
+ 
+     trace
+     ;
+diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
+index 079c7eea5657..08315a303bc2 100755
+--- a/lib/tests/sources.sh
++++ b/lib/tests/sources.sh
+@@ -70,4 +70,16 @@ dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with im
+ EOF
+ ) || die "cleanSourceWith + cleanSource"
+ 
++
++dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with import <nixpkgs/lib>; "${
++  sources.sourceByGlobs '"$work"' [ "*.md" "**/*.o" ]
++}")' | crudeUnquoteJSON)"
++(cd "$dir"; find) | sort -f | diff -U10 - <(cat <<EOF
++.
++./module.o
++./README.md
++EOF
++) || die "sourceByGlobs 1"
++
++
+ echo >&2 tests ok
