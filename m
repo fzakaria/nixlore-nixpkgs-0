@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlrender: 0.10.0 -> 0.11.0
-Date: Sun, 16 Nov 2025 11:48:42 +0000
-Message-ID: <461928.c3538635507@nixpkgs.nixlore.dev>
-In-Reply-To: <461928@nixpkgs.nixlore.dev>
-References: <461928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fava: move to python3Packages
+Date: Sun, 16 Nov 2025 11:59:05 +0000
+Message-ID: <461926.merged.1763294345@nixpkgs.nixlore.dev>
+In-Reply-To: <461926@nixpkgs.nixlore.dev>
+References: <461926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461928#issuecomment-3538635507
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461926
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! `feather-tk` v0.5.0 should work on Darwin now, since grizzlypeak3d/feather-tk#1 has been closed
+Merged into master as 5569f61829f5c78851b7ad9a536046f35522a0cb.
