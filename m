@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.airtouch5py: 0.3.0 -> 0.4.0
-Date: Sun, 16 Nov 2025 10:59:15 +0000
-Message-ID: <462188.patch.152525dbcc28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.airtouch5py: modernize
+Date: Sun, 16 Nov 2025 10:59:16 +0000
+Message-ID: <462188.patch.6e9592364095@nixpkgs.nixlore.dev>
 In-Reply-To: <462188@nixpkgs.nixlore.dev>
 References: <462188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462188/commits/152525dbcc28e950bc1d842dbf7180feaee929d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462188/commits/6e9592364095ac417cbe41e917a004b77bd0b09f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/airtouch5py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/airtouch5py/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/airtouch5py/default.nix b/pkgs/development/python-modules/airtouch5py/default.nix
-index 52b85fdefa0e..63f7394286bb 100644
+index 63f7394286bb..ab6b3fa3507c 100644
 --- a/pkgs/development/python-modules/airtouch5py/default.nix
 +++ b/pkgs/development/python-modules/airtouch5py/default.nix
-@@ -17,7 +17,7 @@
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
  
- buildPythonPackage rec {
-   pname = "airtouch5py";
--  version = "0.3.0";
-+  version = "0.4.0";
+   # build-system
+@@ -20,8 +19,6 @@ buildPythonPackage rec {
+   version = "0.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
      owner = "danzel";
      repo = "airtouch5py";
-     tag = version;
--    hash = "sha256-St2FjyUXyTmy0shQfUzuB+lUSaadEyjdNJJkQA4aCxQ=";
-+    hash = "sha256-SJ6AVUbdEy0nvpLe39dH/Wc//fDTf0dIvrvVQDUl5eI=";
-   };
+@@ -46,7 +43,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "airtouch5py" ];
  
-   build-system = [ poetry-core ];
+   meta = with lib; {
+-    changelog = "https://github.com/danzel/airtouch5py/releases/tag/${version}";
++    changelog = "https://github.com/danzel/airtouch5py/releases/tag/${src.tag}";
+     description = "Python client for the airtouch 5";
+     homepage = "https://github.com/danzel/airtouch5py";
+     license = licenses.asl20;
