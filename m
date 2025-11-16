@@ -1,55 +1,44 @@
 From: "chemonke" <chemonke@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] added the scikit-learn postpatch from version 1.5.2 and removed the pandas==2.2.3 version constaint
-Date: Sun, 16 Nov 2025 11:00:03 +0000
-Message-ID: <462189.patch.d380a2318545@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] added a test that checks for successfull build by matching a string from the --help option
+Date: Sun, 16 Nov 2025 11:00:04 +0000
+Message-ID: <462189.patch.5a89cb658fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <462189@nixpkgs.nixlore.dev>
 References: <462189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462189/commits/d380a231854521aec05367807524bd40e64041bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462189/commits/5a89cb658fb519347ebc73db42ab69cc5c4e5171
 X-GitHub-Login: chemonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rabbit/package.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/by-name/ra/rabbit/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/ra/rabbit/package.nix b/pkgs/by-name/ra/rabbit/package.nix
-index 5ab6cf396bf4..1752f43cf636 100644
+index 1752f43cf636..7c4bde1c8241 100644
 --- a/pkgs/by-name/ra/rabbit/package.nix
 +++ b/pkgs/by-name/ra/rabbit/package.nix
-@@ -21,11 +21,17 @@ let
-             hash = "sha256-tCN+17P90KSIJ5LmjvJUXVuqUKyju0WqffRoE4rY+U0=";
-           };
+@@ -3,6 +3,8 @@
+   python3,
+   fetchFromGitHub,
+   fetchPypi,
++  testers,
++  rabbit,
+ }:
  
--          # There are 2 tests that are failing, disabling the tests for now.
--          # - test_csr_polynomial_expansion_index_overflow[csr_array-False-True-2-65535]
--          # - test_csr_polynomial_expansion_index_overflow[csr_array-False-True-3-2344]
-+          postPatch = ''
-+            substituteInPlace pyproject.toml \
-+              --replace-fail "numpy>=2" "numpy" 
-+
-+            substituteInPlace meson.build --replace-fail \
-+              "run_command('sklearn/_build_utils/version.py', check: true).stdout().strip()," \
-+              "'${version}',"
-+          '';
-           doCheck = false;
-         });
-+
-     };
-     self = python3;
-   };
-@@ -47,6 +53,11 @@ python3'.pkgs.buildPythonApplication {
-     hash = "sha256-icf42vqYPNH1v1wEv/MpqScqMUr/qDlcGoW9kPY2R6s=";
-   };
+ let
+@@ -86,6 +88,12 @@ python3'.pkgs.buildPythonApplication {
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "pandas==2.2.3" "pandas" 
-+  '';
+   pythonImportsCheck = [ "rabbit" ];
+ 
++  passthru.tests.version = testers.testVersion {
++    package = rabbit;
++    command = "rabbit --help";
++    version = "RABBIT is an Activity Based Bot Identification Tool";
++  };
 +
-   pythonRelaxDeps = [
-     "joblib"
-     "numpy"
+   meta = {
+     description = "Tool for identifying bot accounts based on their recent GitHub event history";
+     homepage = "https://github.com/natarajan-chidambaram/RABBIT";
