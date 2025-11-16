@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrow-cpp: 20.0.0 -> 22.0.0, python3Packages.pyarrow: 20.0.0 -> 22.0.0
-Date: Sun, 16 Nov 2025 16:34:13 +0000
-Message-ID: <426611.c3538927761@nixpkgs.nixlore.dev>
+Date: Sun, 16 Nov 2025 16:41:00 +0000
+Message-ID: <426611.c3538933362@nixpkgs.nixlore.dev>
 In-Reply-To: <426611@nixpkgs.nixlore.dev>
 References: <426611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426611#issuecomment-3538927761
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426611#issuecomment-3538933362
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 426611`
-Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
+Commit: `2d3d6b6fa93d327d9f42dab443d4a418bd2d6389`
 
 ---
 ### `x86_64-linux`
@@ -35,19 +35,44 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - tartube
 - tartube.dist
 
-  :x: 107 packages failed to build:
+  :x: 227 packages failed to build:
 
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+- apkleaks
+- apkleaks.dist
+- browsr
+- browsr.dist
 - dbx
 - dbx.dist
 - frigate
 - hydrus
 - hydrus.doc
+- jadx
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- mlflow-server
+- mlflow-server.dist
+- newelle
 - open-webui
 - open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
 - python312Packages.dm-sonnet
 - python312Packages.dm-sonnet.dist
 - python312Packages.docling-ibm-models
@@ -56,44 +81,106 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.gradio.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.langchain
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
 - python312Packages.langchain-experimental
 - python312Packages.langchain-experimental.dist
 - python312Packages.langchain-mongodb
 - python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langchain.dist
 - python312Packages.lerobot
 - python312Packages.lerobot.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
 - python312Packages.mmcv
 - python312Packages.mmcv.dist
 - python312Packages.mmengine
 - python312Packages.mmengine.dist
 - python312Packages.optuna-dashboard
 - python312Packages.optuna-dashboard.dist
+- python312Packages.paddleocr
+- python312Packages.paddleocr.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
 - python312Packages.psd-tools
 - python312Packages.psd-tools.dist
 - python312Packages.pyiceberg
 - python312Packages.pyiceberg.dist
 - python312Packages.rerun-sdk
 - python312Packages.rerun-sdk.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
 - python312Packages.shiny
 - python312Packages.shiny.dist
 - python312Packages.skops
 - python312Packages.skops.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
 - python312Packages.smolagents
 - python312Packages.smolagents.dist
 - python312Packages.st-pages
 - python312Packages.st-pages.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
 - python312Packages.streamlit
 - python312Packages.streamlit.dist
 - python312Packages.svgdigitizer
 - python312Packages.svgdigitizer.dist
-- python312Packages.syne-tune
-- python312Packages.syne-tune.dist
 - python312Packages.tensorflow-datasets
 - python312Packages.tensorflow-datasets.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.ydata-profiling
+- python312Packages.ydata-profiling.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.awswrangler
+- python313Packages.awswrangler.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
 - python313Packages.dm-sonnet
 - python313Packages.dm-sonnet.dist
 - python313Packages.docling-ibm-models
@@ -102,26 +189,58 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.gradio.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
 - python313Packages.langchain-community
 - python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
 - python313Packages.langchain-experimental
 - python313Packages.langchain-experimental.dist
 - python313Packages.langchain-mongodb
 - python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
 - python313Packages.lerobot
 - python313Packages.lerobot.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
 - python313Packages.mmcv
 - python313Packages.mmcv.dist
 - python313Packages.mmengine
 - python313Packages.mmengine.dist
 - python313Packages.optuna-dashboard
 - python313Packages.optuna-dashboard.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
 - python313Packages.psd-tools
 - python313Packages.psd-tools.dist
 - python313Packages.pyiceberg
 - python313Packages.pyiceberg.dist
 - python313Packages.rerun-sdk
 - python313Packages.rerun-sdk.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
 - python313Packages.skops
@@ -138,13 +257,15 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.tensorflow-datasets.dist
 - python313Packages.txtai
 - python313Packages.txtai.dist
+- python313Packages.ydata-profiling
+- python313Packages.ydata-profiling.dist
 - rembg
 - rembg.dist
-- rimsort
 - shell-gpt
 - shell-gpt.dist
+- tandoor-recipes
 
-  :white_check_mark: 1806 packages built:
+  :white_check_mark: 1736 packages built:
 
 - acquire (python313Packages.acquire)
 - acquire.dist (python313Packages.acquire.dist)
@@ -158,9 +279,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - aider-chat.dist
 - alpaca
 - ants
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- apkleaks
-- apkleaks.dist
 - appcsxcad
 - arrow-cpp
 - arrow-glib
@@ -174,8 +292,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - beets.dist (python313Packages.beets.dist)
 - beets.doc (python313Packages.beets.doc)
 - beets.man (python313Packages.beets.man)
-- browsr
-- browsr.dist
 - c3d
 - calibre
 - checkov
@@ -183,12 +299,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - cloudcompare
 - contact
 - contact.dist
-- copyparty
-- copyparty-full-buggy
-- copyparty-full-buggy.dist
-- copyparty-most
-- copyparty-most.dist
-- copyparty.dist
 - crewai (python313Packages.crewai)
 - crewai.dist (python313Packages.crewai.dist)
 - csxcad
@@ -214,6 +324,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - exhibit
 - exo
 - exo.dist
+- expliot
+- expliot.dist
 - ezminc
 - f3d
 - f3d.man
@@ -245,15 +357,14 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - hp2p
 - immich-machine-learning
 - immich-machine-learning.dist
+- intensity-normalization (python313Packages.intensity-normalization)
+- intensity-normalization.dist (python313Packages.intensity-normalization.dist)
 - itk (itk_5)
 - itk_5_2
-- jadx
 - lacus
 - lacus.dist
 - langgraph-cli (python313Packages.langgraph-cli)
 - langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
 - litellm
 - litellm.dist
 - mapcache
@@ -269,8 +380,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - minari (python313Packages.minari)
 - minari.dist (python313Packages.minari.dist)
 - mirtk
-- mlflow-server
-- mlflow-server.dist
 - mokuro
 - mokuro.dist
 - molbar (python313Packages.molbar)
@@ -283,7 +392,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - mysql-workbench
 - napari (python312Packages.napari)
 - napari.dist (python312Packages.napari.dist)
-- newelle
 - octavePackages.dicom
 - octavePackages.mapping
 - ome_zarr (python313Packages.ome-zarr)
@@ -305,8 +413,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - parquet-tools.dist
 - pcl
 - pdal
-- pentestgpt
-- pentestgpt.dist
 - perl538Packages.Tirex
 - perl538Packages.Tirex.devdoc
 - perlPackages.Tirex (perl540Packages.Tirex)
@@ -324,8 +430,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.accelerate.dist
 - python312Packages.albumentations
 - python312Packages.albumentations.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
 - python312Packages.altair
 - python312Packages.altair.dist
 - python312Packages.anndata
@@ -338,8 +442,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.aplpy.dist
 - python312Packages.argilla
 - python312Packages.argilla.dist
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
 - python312Packages.argostranslate
 - python312Packages.argostranslate.dist
 - python312Packages.array-api-compat
@@ -350,8 +452,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.awkward-pandas
 - python312Packages.awkward-pandas.dist
 - python312Packages.awkward.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
 - python312Packages.ax-platform
 - python312Packages.ax-platform.dist
 - python312Packages.backtesting
@@ -372,8 +472,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.beets.man
 - python312Packages.bokeh
 - python312Packages.bokeh.dist
-- python312Packages.brax
-- python312Packages.brax.dist
 - python312Packages.bsuite
 - python312Packages.bsuite.dist
 - python312Packages.bumps
@@ -412,8 +510,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.ctranslate2.dist
 - python312Packages.curated-transformers
 - python312Packages.curated-transformers.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
 - python312Packages.dash
 - python312Packages.dash-bootstrap-components
 - python312Packages.dash-bootstrap-components.dist
@@ -436,8 +532,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.dask-yarn
 - python312Packages.dask-yarn.dist
 - python312Packages.dask.dist
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
 - python312Packages.databricks-sql-connector
 - python312Packages.databricks-sql-connector.dist
 - python312Packages.datafusion
@@ -450,12 +544,22 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.db-dtypes.dist
 - python312Packages.dbt-bigquery
 - python312Packages.dbt-bigquery.dist
+- python312Packages.dcmstack
+- python312Packages.dcmstack.dist
 - python312Packages.deepsearch-toolkit
 - python312Packages.deepsearch-toolkit.dist
+- python312Packages.deid
+- python312Packages.deid.dist
 - python312Packages.deltalake
 - python312Packages.deltalake.dist
+- python312Packages.dicom-numpy
+- python312Packages.dicom-numpy.dist
 - python312Packages.dicom2nifti
 - python312Packages.dicom2nifti.dist
+- python312Packages.dicomweb-client
+- python312Packages.dicomweb-client.dist
+- python312Packages.dipy
+- python312Packages.dipy.dist
 - python312Packages.dissect-cobaltstrike
 - python312Packages.dissect-cobaltstrike.dist
 - python312Packages.distributed
@@ -528,6 +632,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.frictionless.dist
 - python312Packages.froide
 - python312Packages.froide.dist
+- python312Packages.fslpy
+- python312Packages.fslpy.dist
 - python312Packages.gdal
 - python312Packages.gdcm
 - python312Packages.gdsfactory
@@ -558,8 +664,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.guidance.dist
 - python312Packages.gym
 - python312Packages.gym.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
 - python312Packages.halide (python312Packages.halide.lib)
 - python312Packages.handout
 - python312Packages.handout.dist
@@ -567,6 +671,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.harlequin-bigquery.dist
 - python312Packages.heudiconv
 - python312Packages.heudiconv.dist
+- python312Packages.highdicom
+- python312Packages.highdicom.dist
 - python312Packages.holistic-trace-analysis
 - python312Packages.holistic-trace-analysis.dist
 - python312Packages.holoviews
@@ -593,6 +699,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.intake-parquet
 - python312Packages.intake-parquet.dist
 - python312Packages.intake.dist
+- python312Packages.intensity-normalization
+- python312Packages.intensity-normalization.dist
 - python312Packages.iplotx
 - python312Packages.iplotx.dist
 - python312Packages.itables
@@ -604,33 +712,20 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.jupysql.dist
 - python312Packages.k-diffusion
 - python312Packages.k-diffusion.dist
-- python312Packages.kagglehub
-- python312Packages.kagglehub.dist
 - python312Packages.kmapper
 - python312Packages.kmapper.dist
-- python312Packages.kokoro
-- python312Packages.kokoro.dist
 - python312Packages.kserve
 - python312Packages.kserve.dist
 - python312Packages.lacuscore
 - python312Packages.lacuscore.dist
-- python312Packages.lance-namespace
-- python312Packages.lance-namespace.dist
 - python312Packages.lancedb
 - python312Packages.lancedb.dist
-- python312Packages.langchain
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
 - python312Packages.langchain-aws
 - python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
 - python312Packages.langchain-chroma
 - python312Packages.langchain-chroma.dist
 - python312Packages.langchain-core
 - python312Packages.langchain-core.dist
-- python312Packages.langchain-deepseek
-- python312Packages.langchain-deepseek.dist
 - python312Packages.langchain-fireworks
 - python312Packages.langchain-fireworks.dist
 - python312Packages.langchain-google-genai
@@ -643,17 +738,12 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.langchain-mistralai.dist
 - python312Packages.langchain-ollama
 - python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
 - python312Packages.langchain-perplexity
 - python312Packages.langchain-perplexity.dist
 - python312Packages.langchain-tests
 - python312Packages.langchain-tests.dist
 - python312Packages.langchain-text-splitters
 - python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain-xai
-- python312Packages.langchain-xai.dist
-- python312Packages.langchain.dist
 - python312Packages.langgraph
 - python312Packages.langgraph-checkpoint
 - python312Packages.langgraph-checkpoint-postgres
@@ -676,8 +766,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.leidenalg.dist
 - python312Packages.libpysal
 - python312Packages.libpysal.dist
-- python312Packages.libretranslate
-- python312Packages.libretranslate.dist
 - python312Packages.librosa
 - python312Packages.librosa.dist
 - python312Packages.lida
@@ -694,9 +782,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.livelossplot.dist
 - python312Packages.llama-cloud-services
 - python312Packages.llama-cloud-services.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
 - python312Packages.llama-index-core
 - python312Packages.llama-index-core.dist
 - python312Packages.llama-index-embeddings-gemini
@@ -721,24 +806,14 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.llama-index-legacy.dist
 - python312Packages.llama-index-llms-ollama
 - python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
 - python312Packages.llama-index-node-parser-docling
 - python312Packages.llama-index-node-parser-docling.dist
 - python312Packages.llama-index-readers-database
 - python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
 - python312Packages.llama-index-readers-json
 - python312Packages.llama-index-readers-json.dist
 - python312Packages.llama-index-readers-llama-parse
 - python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
 - python312Packages.llama-index-readers-twitter
 - python312Packages.llama-index-readers-twitter.dist
 - python312Packages.llama-index-readers-txtai
@@ -755,7 +830,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
 - python312Packages.llama-parse
 - python312Packages.llama-parse.dist
 - python312Packages.llguidance
@@ -788,12 +862,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.medvol.dist
 - python312Packages.meshtastic
 - python312Packages.meshtastic.dist
-- python312Packages.minari
-- python312Packages.minari.dist
 - python312Packages.mlcroissant
 - python312Packages.mlcroissant.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
 - python312Packages.molbar
 - python312Packages.molbar.dist
 - python312Packages.momepy
@@ -828,8 +898,18 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.neurokit2.dist
 - python312Packages.niaarm
 - python312Packages.niaarm.dist
+- python312Packages.nibabel
+- python312Packages.nibabel.dist
+- python312Packages.nilearn
+- python312Packages.nilearn.dist
+- python312Packages.nipy
+- python312Packages.nipy.dist
 - python312Packages.nipype
 - python312Packages.nipype.dist
+- python312Packages.nitime
+- python312Packages.nitime.dist
+- python312Packages.nitransforms
+- python312Packages.nitransforms.dist
 - python312Packages.niworkflows
 - python312Packages.niworkflows.dist
 - python312Packages.odc-geo
@@ -859,8 +939,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.outlines-core
 - python312Packages.outlines-core.dist
 - python312Packages.outlines.dist
-- python312Packages.paddleocr
-- python312Packages.paddleocr.dist
 - python312Packages.pandantic
 - python312Packages.pandantic.dist
 - python312Packages.pandas-stubs
@@ -875,8 +953,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.peacasso.dist
 - python312Packages.peft
 - python312Packages.peft.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
 - python312Packages.piano-transcription-inference
 - python312Packages.piano-transcription-inference.dist
 - python312Packages.pims
@@ -907,6 +983,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.pyarrow.dist
 - python312Packages.pybids
 - python312Packages.pybids.dist
+- python312Packages.pydicom
+- python312Packages.pydicom.dist
 - python312Packages.pygmt
 - python312Packages.pygmt.dist
 - python312Packages.pyiceberg-core
@@ -917,12 +995,22 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.pykrige.dist
 - python312Packages.pylance
 - python312Packages.pylance.dist
+- python312Packages.pylibjpeg
+- python312Packages.pylibjpeg-openjpeg
+- python312Packages.pylibjpeg-openjpeg.dist
+- python312Packages.pylibjpeg-rle
+- python312Packages.pylibjpeg-rle.dist
+- python312Packages.pylibjpeg.dist
 - python312Packages.pymatgen
 - python312Packages.pymatgen.dist
 - python312Packages.pymedio
 - python312Packages.pymedio.dist
+- python312Packages.pynetdicom
+- python312Packages.pynetdicom.dist
 - python312Packages.pyogrio
 - python312Packages.pyogrio.dist
+- python312Packages.pyorthanc
+- python312Packages.pyorthanc.dist
 - python312Packages.pyotb
 - python312Packages.pyotb.dist
 - python312Packages.pypasser
@@ -937,8 +1025,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.python-csxcad.dist
 - python312Packages.python-openems
 - python312Packages.python-openems.dist
-- python312Packages.pytorch-tokenizers
-- python312Packages.pytorch-tokenizers.dist
 - python312Packages.pyvista
 - python312Packages.pyvista.dist
 - python312Packages.qcodes
@@ -967,8 +1053,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.rio-stac.dist
 - python312Packages.rioxarray
 - python312Packages.rioxarray.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
 - python312Packages.sasmodels
 - python312Packages.sasmodels.dist
 - python312Packages.scanpy
@@ -983,14 +1067,10 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.sentence-transformers.dist
 - python312Packages.sfepy
 - python312Packages.sfepy.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
 - python312Packages.simpleitk
 - python312Packages.simpleitk.dist
 - python312Packages.skorch
 - python312Packages.skorch.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
 - python312Packages.skytemple-dtef
 - python312Packages.skytemple-dtef.dist
 - python312Packages.skytemple-files
@@ -1021,8 +1101,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.sqlframe.dist
 - python312Packages.sqlglot
 - python312Packages.sqlglot.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
 - python312Packages.stanza
 - python312Packages.stanza.dist
 - python312Packages.streamz
@@ -1039,6 +1117,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.swcgeom.dist
 - python312Packages.swifter
 - python312Packages.swifter.dist
+- python312Packages.syne-tune
+- python312Packages.syne-tune.dist
 - python312Packages.synergy
 - python312Packages.synergy.dist
 - python312Packages.tami4edgeapi
@@ -1053,8 +1133,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.textnets.dist
 - python312Packages.textual-fastdatatable
 - python312Packages.textual-fastdatatable.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
 - python312Packages.tifffile
 - python312Packages.tifffile.dist
 - python312Packages.tiledb
@@ -1069,28 +1147,22 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.torchao.dist
 - python312Packages.torchcrepe
 - python312Packages.torchcrepe.dist
-- python312Packages.torchdata
-- python312Packages.torchdata.dist
 - python312Packages.torchinfo
 - python312Packages.torchinfo.dist
 - python312Packages.torchio
 - python312Packages.torchio.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
 - python312Packages.transformers
 - python312Packages.transformers.dist
 - python312Packages.translatehtml
 - python312Packages.translatehtml.dist
 - python312Packages.trl
 - python312Packages.trl.dist
+- python312Packages.trx-python
+- python312Packages.trx-python.dist
 - python312Packages.tsfresh
 - python312Packages.tsfresh.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
 - python312Packages.unstructured-inference
 - python312Packages.unstructured-inference.dist
 - python312Packages.uproot
@@ -1101,10 +1173,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.viser.dist
 - vllm (python312Packages.vllm)
 - vllm.dist (python312Packages.vllm.dist)
-- python312Packages.vmas
-- python312Packages.vmas.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
 - python312Packages.vtk
 - python312Packages.wacz
 - python312Packages.wacz.dist
@@ -1118,8 +1186,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python312Packages.wktutils.dist
 - python312Packages.xgrammar
 - python312Packages.xgrammar.dist
-- python312Packages.ydata-profiling
-- python312Packages.ydata-profiling.dist
+- python312Packages.xnatpy
+- python312Packages.xnatpy.dist
 - python313Packages.accelerate
 - python313Packages.accelerate.dist
 - python313Packages.albumentations
@@ -1138,8 +1206,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.aplpy.dist
 - python313Packages.argilla
 - python313Packages.argilla.dist
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
 - python313Packages.argostranslate
 - python313Packages.argostranslate.dist
 - python313Packages.array-api-compat
@@ -1150,8 +1216,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.awkward-pandas
 - python313Packages.awkward-pandas.dist
 - python313Packages.awkward.dist
-- python313Packages.awswrangler
-- python313Packages.awswrangler.dist
 - python313Packages.ax-platform
 - python313Packages.ax-platform.dist
 - python313Packages.backtesting
@@ -1228,8 +1292,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.dask-yarn
 - python313Packages.dask-yarn.dist
 - python313Packages.dask.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
 - python313Packages.databricks-sql-connector
 - python313Packages.databricks-sql-connector.dist
 - python313Packages.datafusion
@@ -1242,12 +1304,22 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.db-dtypes.dist
 - python313Packages.dbt-bigquery
 - python313Packages.dbt-bigquery.dist
+- python313Packages.dcmstack
+- python313Packages.dcmstack.dist
 - python313Packages.deepsearch-toolkit
 - python313Packages.deepsearch-toolkit.dist
+- python313Packages.deid
+- python313Packages.deid.dist
 - python313Packages.deltalake
 - python313Packages.deltalake.dist
+- python313Packages.dicom-numpy
+- python313Packages.dicom-numpy.dist
 - python313Packages.dicom2nifti
 - python313Packages.dicom2nifti.dist
+- python313Packages.dicomweb-client
+- python313Packages.dicomweb-client.dist
+- python313Packages.dipy
+- python313Packages.dipy.dist
 - python313Packages.dissect
 - python313Packages.dissect-cobaltstrike
 - python313Packages.dissect-cobaltstrike.dist
@@ -1320,6 +1392,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.formulaic.dist
 - python313Packages.frictionless
 - python313Packages.frictionless.dist
+- python313Packages.fslpy
+- python313Packages.fslpy.dist
 - python313Packages.gdcm
 - python313Packages.gdsfactory
 - python313Packages.gdsfactory.dist
@@ -1358,6 +1432,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.harlequin-bigquery.dist
 - python313Packages.heudiconv
 - python313Packages.heudiconv.dist
+- python313Packages.highdicom
+- python313Packages.highdicom.dist
 - python313Packages.holistic-trace-analysis
 - python313Packages.holistic-trace-analysis.dist
 - python313Packages.holoviews
@@ -1395,33 +1471,20 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.jupysql.dist
 - python313Packages.k-diffusion
 - python313Packages.k-diffusion.dist
-- python313Packages.kagglehub
-- python313Packages.kagglehub.dist
 - python313Packages.kmapper
 - python313Packages.kmapper.dist
-- python313Packages.kokoro
-- python313Packages.kokoro.dist
 - python313Packages.kserve
 - python313Packages.kserve.dist
 - python313Packages.lacuscore
 - python313Packages.lacuscore.dist
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace.dist
 - python313Packages.lancedb
 - python313Packages.lancedb.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
 - python313Packages.langchain-aws
 - python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
 - python313Packages.langchain-chroma
 - python313Packages.langchain-chroma.dist
 - python313Packages.langchain-core
 - python313Packages.langchain-core.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
 - python313Packages.langchain-fireworks
 - python313Packages.langchain-fireworks.dist
 - python313Packages.langchain-google-genai
@@ -1434,17 +1497,12 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.langchain-mistralai.dist
 - python313Packages.langchain-ollama
 - python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
 - python313Packages.langchain-perplexity
 - python313Packages.langchain-perplexity.dist
 - python313Packages.langchain-tests
 - python313Packages.langchain-tests.dist
 - python313Packages.langchain-text-splitters
 - python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
 - python313Packages.langgraph
 - python313Packages.langgraph-checkpoint
 - python313Packages.langgraph-checkpoint-postgres
@@ -1481,9 +1539,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.livelossplot.dist
 - python313Packages.llama-cloud-services
 - python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
 - python313Packages.llama-index-core
 - python313Packages.llama-index-core.dist
 - python313Packages.llama-index-embeddings-gemini
@@ -1506,24 +1561,14 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.llama-index-legacy.dist
 - python313Packages.llama-index-llms-ollama
 - python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
 - python313Packages.llama-index-node-parser-docling
 - python313Packages.llama-index-node-parser-docling.dist
 - python313Packages.llama-index-readers-database
 - python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
 - python313Packages.llama-index-readers-json
 - python313Packages.llama-index-readers-json.dist
 - python313Packages.llama-index-readers-llama-parse
 - python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
 - python313Packages.llama-index-readers-twitter
 - python313Packages.llama-index-readers-twitter.dist
 - python313Packages.llama-index-readers-txtai
@@ -1540,7 +1585,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
 - python313Packages.llama-parse
 - python313Packages.llama-parse.dist
 - python313Packages.llguidance
@@ -1573,8 +1617,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.meshtastic.dist
 - python313Packages.mlcroissant
 - python313Packages.mlcroissant.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
 - python313Packages.momepy
 - python313Packages.momepy.dist
 - python313Packages.morecantile
@@ -1607,8 +1649,18 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.neurokit2.dist
 - python313Packages.niaarm
 - python313Packages.niaarm.dist
+- python313Packages.nibabel
+- python313Packages.nibabel.dist
+- python313Packages.nilearn
+- python313Packages.nilearn.dist
+- python313Packages.nipy
+- python313Packages.nipy.dist
 - python313Packages.nipype
 - python313Packages.nipype.dist
+- python313Packages.nitime
+- python313Packages.nitime.dist
+- python313Packages.nitransforms
+- python313Packages.nitransforms.dist
 - python313Packages.niworkflows
 - python313Packages.niworkflows.dist
 - python313Packages.odc-geo
@@ -1634,8 +1686,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.outlines-core
 - python313Packages.outlines-core.dist
 - python313Packages.outlines.dist
-- python313Packages.paddleocr
-- python313Packages.paddleocr.dist
 - python313Packages.pandantic
 - python313Packages.pandantic.dist
 - python313Packages.pandas-stubs
@@ -1682,6 +1732,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.pyarrow.dist
 - python313Packages.pybids
 - python313Packages.pybids.dist
+- python313Packages.pydicom
+- python313Packages.pydicom.dist
 - python313Packages.pygmt
 - python313Packages.pygmt.dist
 - python313Packages.pyiceberg-core
@@ -1692,10 +1744,20 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.pykrige.dist
 - python313Packages.pylance
 - python313Packages.pylance.dist
+- python313Packages.pylibjpeg
+- python313Packages.pylibjpeg-openjpeg
+- python313Packages.pylibjpeg-openjpeg.dist
+- python313Packages.pylibjpeg-rle
+- python313Packages.pylibjpeg-rle.dist
+- python313Packages.pylibjpeg.dist
 - python313Packages.pymedio
 - python313Packages.pymedio.dist
+- python313Packages.pynetdicom
+- python313Packages.pynetdicom.dist
 - python313Packages.pyogrio
 - python313Packages.pyogrio.dist
+- python313Packages.pyorthanc
+- python313Packages.pyorthanc.dist
 - python313Packages.pyotb
 - python313Packages.pyotb.dist
 - python313Packages.pypasser
@@ -1708,8 +1770,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.pyrender.dist
 - python313Packages.python-csxcad
 - python313Packages.python-csxcad.dist
-- python313Packages.pytorch-tokenizers
-- python313Packages.pytorch-tokenizers.dist
 - python313Packages.pyvista
 - python313Packages.pyvista.dist
 - python313Packages.qcodes
@@ -1738,8 +1798,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.rio-stac.dist
 - python313Packages.rioxarray
 - python313Packages.rioxarray.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
 - python313Packages.sasmodels
 - python313Packages.sasmodels.dist
 - python313Packages.scanpy
@@ -1814,8 +1872,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.templateflow.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
-- python313Packages.textnets
-- python313Packages.textnets.dist
 - python313Packages.textual-fastdatatable
 - python313Packages.textual-fastdatatable.dist
 - python313Packages.tianshou
@@ -1834,8 +1890,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.torchao.dist
 - python313Packages.torchcrepe
 - python313Packages.torchcrepe.dist
-- python313Packages.torchdata
-- python313Packages.torchdata.dist
 - python313Packages.torchinfo
 - python313Packages.torchinfo.dist
 - python313Packages.torchio
@@ -1850,6 +1904,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.translatehtml.dist
 - python313Packages.trl
 - python313Packages.trl.dist
+- python313Packages.trx-python
+- python313Packages.trx-python.dist
 - python313Packages.tsfresh
 - python313Packages.tsfresh.dist
 - python313Packages.unsloth
@@ -1866,8 +1922,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.viser.dist
 - python313Packages.vllm
 - python313Packages.vllm.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
 - python313Packages.vqgan-jax
 - python313Packages.vqgan-jax.dist
 - python313Packages.vtk
@@ -1881,8 +1935,8 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - python313Packages.wktutils.dist
 - python313Packages.xgrammar
 - python313Packages.xgrammar.dist
-- python313Packages.ydata-profiling
-- python313Packages.ydata-profiling.dist
+- python313Packages.xnatpy
+- python313Packages.xnatpy.dist
 - pytrainer
 - pytrainer.dist
 - qcsxcad
@@ -1894,13 +1948,13 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - quark-engine.dist
 - rclip
 - rclip.dist
-- rerun
-- rerun.dev
+- rimsort
 - rlama
 - rtabmap
 - saga
 - seagoat
 - seagoat.dist
+- serenityos-emoji-font
 - simpleitk
 - skytemple
 - skytemple.dist
@@ -1914,7 +1968,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - tahoe-lafs.doc
 - tahoe-lafs.info
 - tahoe-lafs.man
-- tandoor-recipes
 - tartube-yt-dlp
 - tartube-yt-dlp.dist
 - tftui
@@ -1928,8 +1981,6 @@ Commit: `56f43d7c27a68472d6128477da46f6d0414d31ea`
 - tts.dist
 - tunnelx
 - udig
-- umap
-- umap.dist
 - unbook
 - unstructured-api
 - valhalla
