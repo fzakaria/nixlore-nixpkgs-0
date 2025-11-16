@@ -1,51 +1,57 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DashieTM" <DashieTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvi: cleanup and fix darwin build
-Date: Sun, 16 Nov 2025 13:57:19 +0000
-Message-ID: <462214.c3538781399@nixpkgs.nixlore.dev>
-In-Reply-To: <462214@nixpkgs.nixlore.dev>
-References: <462214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nhentai: Bump urllib3 dependency
+Date: Sun, 16 Nov 2025 13:58:35 +0000
+Message-ID: <462239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462214#issuecomment-3538781399
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462239
+X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 462214`
-Commit: [`57f9f08679204269026ff0a63568f16466edabe5`](https://github.com/NixOS/nixpkgs/commit/57f9f08679204269026ff0a63568f16466edabe5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57f9f08679204269026ff0a63568f16466edabe5..pull/462214/head))
-Merge: [`4ce161cbff27d0af8f0306423e95a5d31b905b08`](https://github.com/NixOS/nixpkgs/commit/4ce161cbff27d0af8f0306423e95a5d31b905b08)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19406491171
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nvi
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
----
-### `aarch64-linux`
+(insert funny joke here)
 
-  :white_check_mark: 1 package built:
-
-- nvi
+#ZurichZHF
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nvi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nvi
+GitHub: https://github.com/NixOS/nixpkgs/pull/462239
+base-commit: ab923271c6b3d5eba2decf69593c60f14672cb93
