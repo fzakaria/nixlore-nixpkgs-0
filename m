@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-local: install shell completions
-Date: Sun, 16 Nov 2025 03:09:35 +0000
-Message-ID: <461653.c3537521980@nixpkgs.nixlore.dev>
-In-Reply-To: <461653@nixpkgs.nixlore.dev>
-References: <461653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: explicitly disable CGO
+Date: Sun, 16 Nov 2025 03:14:17 +0000
+Message-ID: <461947.c3537530808@nixpkgs.nixlore.dev>
+In-Reply-To: <461947@nixpkgs.nixlore.dev>
+References: <461947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461653#issuecomment-3537521980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461947#issuecomment-3537530808
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 461653`
-Commit: [`a7a16a887fd7cec891277d6935172ac765515cf2`](https://github.com/NixOS/nixpkgs/commit/a7a16a887fd7cec891277d6935172ac765515cf2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7a16a887fd7cec891277d6935172ac765515cf2..pull/461653/head))
-Merge: [`eb82d40d3ddb6c1df51a413fb9554fd94952a188`](https://github.com/NixOS/nixpkgs/commit/eb82d40d3ddb6c1df51a413fb9554fd94952a188)
+Command: `nixpkgs-review pr 461947`
+Commit: [`c61ec47ad1e1fd8e4d2bafe473b5aebb19a94f86`](https://github.com/NixOS/nixpkgs/commit/c61ec47ad1e1fd8e4d2bafe473b5aebb19a94f86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c61ec47ad1e1fd8e4d2bafe473b5aebb19a94f86..pull/461947/head))
+Merge: [`e9d7d0a272ccc823a8fa87681eeb67b7272aa282`](https://github.com/NixOS/nixpkgs/commit/e9d7d0a272ccc823a8fa87681eeb67b7272aa282)
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19399372047
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19399402206
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- gitlab-ci-local
+- victorialogs
+- vlagent
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- gitlab-ci-local
+- victorialogs
+- vlagent
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- gitlab-ci-local
+- victorialogs
+- vlagent
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- gitlab-ci-local
+- victorialogs
+- vlagent
