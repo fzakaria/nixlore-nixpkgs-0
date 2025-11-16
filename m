@@ -1,15 +1,19 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.withPackages: python wrapper doesn't load generated env on x86_64-linux (emulated on darwin with rosetta)
-Date: Sun, 16 Nov 2025 01:23:35 +0000
-Message-ID: <461884.reopened.1763256215@nixpkgs.nixlore.dev>
-In-Reply-To: <461884@nixpkgs.nixlore.dev>
-References: <461884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.7.1 -> 1.7.2
+Date: Sun, 16 Nov 2025 01:25:47 +0000
+Message-ID: <461687.r3468963990@nixpkgs.nixlore.dev>
+In-Reply-To: <461687@nixpkgs.nixlore.dev>
+References: <461687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461884
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461687#pullrequestreview-3468963990
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
