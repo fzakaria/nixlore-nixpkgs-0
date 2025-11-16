@@ -1,17 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: broken after staging-next 2025-11-02 merge
-Date: Sun, 16 Nov 2025 16:44:58 +0000
-Message-ID: <461890.c3538936593@nixpkgs.nixlore.dev>
-In-Reply-To: <461890@nixpkgs.nixlore.dev>
-References: <461890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: revert default PIE changes
+Date: Sun, 16 Nov 2025 16:50:20 +0000
+Message-ID: <461615.c3538941148@nixpkgs.nixlore.dev>
+In-Reply-To: <461615@nixpkgs.nixlore.dev>
+References: <461615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461890#issuecomment-3538936593
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461615#issuecomment-3538941148
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds like you might be running into a separate issue @sableseyler. Does reverting back to before de21549a840be528ef4763dd7dca2006caf9c11f fix the issue for you?
+> Really sorry about this @katexochen, reverting as you asked for earlier seems like the correct call.
 
-I'm not having any problems on my machine, but I'm currently installing steam from the nixos-25.05 channel.
+No worries @LunNova, thanks for handling this! I appreciate your work on this and I'm sorry I haven't responded earlier with feedback on your initial PR. Let's see how we can get this into the next release cycle. :)
