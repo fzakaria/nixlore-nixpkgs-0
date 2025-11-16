@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7karni" <7karni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: 1.13.2 -> 1.13.3
-Date: Sun, 16 Nov 2025 21:36:35 +0000
-Message-ID: <461998.merged.1763328995@nixpkgs.nixlore.dev>
-In-Reply-To: <461998@nixpkgs.nixlore.dev>
-References: <461998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: fetch icon from website, resize using imagemagick, install & add to desktop entry (linux)
+Date: Sun, 16 Nov 2025 21:39:07 +0000
+Message-ID: <461748.rc2532258984@nixpkgs.nixlore.dev>
+In-Reply-To: <461748.rc2532218669@nixpkgs.nixlore.dev>
+References: <461748@nixpkgs.nixlore.dev> <461748.rc2532218669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461998
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461748#discussion_r2532258984
+X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb4c6c292b23853c0952c302e419203c8ec2b7e.
+> diff --git a/pkgs/by-name/su/sunvox/package.nix b/pkgs/by-name/su/sunvox/package.nix
+> @@ -96,6 +105,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      find $out/share/sunvox/sunvox -type f -name readme.txt -delete
+>      rmdir $out/share/sunvox/sunvox/${bindir} $out/share/sunvox/sunvox
+> +
+> +    # Resize & install icons
+> +    for size in 16 24 32 48 64 128 256; do
+> +        mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
+> +        magick ${icon} -resize ''${size}x''${size} \
+> +        $out/share/icons/hicolor/''${size}x''${size}/apps/sunvox.png
+
+fixed anyway. thanks for lmk!
