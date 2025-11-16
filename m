@@ -1,53 +1,59 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_xpdf:_4.05_=E2=86=92_4.06?=
-Date: Sun, 16 Nov 2025 20:15:45 +0000
-Message-ID: <462356.patch.bc2f38e342f4@nixpkgs.nixlore.dev>
-In-Reply-To: <462356@nixpkgs.nixlore.dev>
-References: <462356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hidviz: bump cmake minimum version
+Date: Sun, 16 Nov 2025 20:16:40 +0000
+Message-ID: <462357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462356/commits/bc2f38e342f43307f8eaa6b5aad4ff60e185b4f2
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462357
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xpdf/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Upstream: https://github.com/hidviz/hidviz/pull/46
 
-diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
-index b089e0c39426..c8b01ecb2754 100644
---- a/pkgs/applications/misc/xpdf/default.nix
-+++ b/pkgs/applications/misc/xpdf/default.nix
-@@ -22,14 +22,14 @@ assert enablePrinting -> cups != null;
- 
- stdenv.mkDerivation rec {
-   pname = "xpdf";
--  version = "4.05";
-+  version = "4.06";
- 
-   src = fetchzip {
-     urls = [
-       "https://dl.xpdfreader.com/xpdf-${version}.tar.gz"
-       "https://dl.xpdfreader.com/old/xpdf-${version}.tar.gz"
-     ];
--    hash = "sha256-LBxKSrXTdoulZDjPiyYMaJr63jFHHI+VCgVJx310i/w=";
-+    hash = "sha256-n8Qeb1OKELzkjK+wqWlKbjt2XVX/+6hfbbFvw3EzS1w=";
-   };
- 
-   # Fix "No known features for CXX compiler", see
-@@ -95,13 +95,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ sikmir ];
-     knownVulnerabilities = [
-       "CVE-2023-26930"
--      "CVE-2024-2971"
--      "CVE-2024-3247"
--      "CVE-2024-3248"
--      "CVE-2024-3900"
--      "CVE-2024-4141"
--      "CVE-2024-4568"
--      "CVE-2024-4976"
-     ];
-   };
- }
+Hydra: https://hydra.nixos.org/build/313168314/log
+
+ZHF: #457852
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462357
+base-commit: 9a3711f30aa4e4a8cd33296bef2d2fa2a6a9dd49
