@@ -1,15 +1,16 @@
-From: "ilyagr" <ilyagr@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fish on darwin
-Date: Sun, 16 Nov 2025 20:35:37 +0000
-Message-ID: <461406.c3539330849@nixpkgs.nixlore.dev>
-In-Reply-To: <461406@nixpkgs.nixlore.dev>
-References: <461406@nixpkgs.nixlore.dev>
+Subject: Re: Winboat: Fails to launch since electron update
+Date: Sun, 16 Nov 2025 20:55:12 +0000
+Message-ID: <461457.c3539345314@nixpkgs.nixlore.dev>
+In-Reply-To: <461457@nixpkgs.nixlore.dev>
+References: <461457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461406#issuecomment-3539330849
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461457#issuecomment-3539345314
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT, https://github.com/NixOS/nixpkgs/pull/461779 is meant to fix this.
+There is currently a build failure.
+https://hydra.nixos.org/build/313942325
