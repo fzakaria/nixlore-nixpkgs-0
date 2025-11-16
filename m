@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pycrdt-store: init at 0.1.3b1; python3Packages.pycrdt-websockets: 0.15.5 -> 0.16.0
-Date: Sun, 16 Nov 2025 06:52:08 +0000
-Message-ID: <461008.merged.1763275928@nixpkgs.nixlore.dev>
-In-Reply-To: <461008@nixpkgs.nixlore.dev>
-References: <461008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f2: 2.2.1 -> 2.2.2
+Date: Sun, 16 Nov 2025 08:42:52 +0000
+Message-ID: <460874.r3469982249@nixpkgs.nixlore.dev>
+In-Reply-To: <460874@nixpkgs.nixlore.dev>
+References: <460874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461008
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460874#pullrequestreview-3469982249
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39900deccbb900683183d7b716d4278f1c95896f.
+Approved.
+
+Tested on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
