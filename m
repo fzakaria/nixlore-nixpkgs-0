@@ -1,17 +1,17 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: the app is not starting
-Date: Sun, 16 Nov 2025 12:19:51 +0000
-Message-ID: <461072.c3538694722@nixpkgs.nixlore.dev>
-In-Reply-To: <461072@nixpkgs.nixlore.dev>
-References: <461072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocdbgapi: remove workaround for doxygen <1.15 table bug
+Date: Sun, 16 Nov 2025 12:57:31 +0000
+Message-ID: <461289.c3538725099@nixpkgs.nixlore.dev>
+In-Reply-To: <461289@nixpkgs.nixlore.dev>
+References: <461289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461072#issuecomment-3538694722
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461289#issuecomment-3538725099
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `env QT_QPA_PLATFORMTHEME=a-platform-theme-that-doesnt-exist prismlauncher`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-yeah it didn't work
+https://discourse.nixos.org/t/how-to-override-an-input-of-rocmpackages-to-workaround-another-py312-related-nixpkgs-regression/48865/2
