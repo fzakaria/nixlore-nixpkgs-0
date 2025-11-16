@@ -1,21 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] osquery: 5.19.0 -> 5.20.0
-Date: Sun, 16 Nov 2025 16:15:36 +0000
-Message-ID: <462289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.sources.sourceByGlobs: init function
+Date: Sun, 16 Nov 2025 16:15:37 +0000
+Message-ID: <462272.c3538913356@nixpkgs.nixlore.dev>
+In-Reply-To: <462272@nixpkgs.nixlore.dev>
+References: <462272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462289
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462272#issuecomment-3538913356
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #462026.
+> Fyi if we had https://github.com/NixOS/nix/issues/8820 resolved, this shouldn't be a problem.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+I wasn't aware of that. Thanks for the reference.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+> Tbh I'm not enthusiastic about adding new lib.sources functions when we have lib.fileset now, but I don't want to block this effort.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462289
-base-commit: cec38dec00df26a901eb8b424d53bbb3bcc72eec
+And conversely I'm not enthusiastic about the fileset API and prefer to use the much simpler builtin source filtering mechanisms that also happen to be _a lot_ easier to reason about the performance of.
