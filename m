@@ -1,36 +1,53 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgx_ulid: 0.2.1 -> 0.2.2
-Date: Sun, 16 Nov 2025 14:39:11 +0000
-Message-ID: <462255.c3538819077@nixpkgs.nixlore.dev>
-In-Reply-To: <462255@nixpkgs.nixlore.dev>
-References: <462255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bloop: 2.0.16 -> 2.0.17
+Date: Sun, 16 Nov 2025 14:42:10 +0000
+Message-ID: <462258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462255#issuecomment-3538819077
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462258
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 462255`
-Commit: `337f71343ea498416274e73819ea1e3f53c95b4f`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- postgresql13Packages.pgx_ulid
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 6 packages built:
-
-- nixpkgs-manual
-- postgresql14Packages.pgx_ulid
-- postgresql15Packages.pgx_ulid
-- postgresql16Packages.pgx_ulid
-- postgresql17Packages.pgx_ulid
-- postgresql18Packages.pgx_ulid
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462258
+base-commit: 2bb9553edc9e5b15e007e15d2b5e9f42a23fbb3c
