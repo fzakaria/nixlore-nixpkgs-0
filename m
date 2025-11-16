@@ -1,19 +1,16 @@
-From: "DragonWork" <DragonWork@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix-tlspol: make tlsrpt depend on tlsrpt service
-Date: Sat, 15 Nov 2025 17:34:51 +0000
-Message-ID: <456728.c3536706358@nixpkgs.nixlore.dev>
-In-Reply-To: <456728@nixpkgs.nixlore.dev>
-References: <456728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix70: 7.0.19 -> 7.0.21
+Date: Sun, 16 Nov 2025 09:05:43 +0000
+Message-ID: <457044.c3538435201@nixpkgs.nixlore.dev>
+In-Reply-To: <457044@nixpkgs.nixlore.dev>
+References: <457044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456728#issuecomment-3536706358
-X-GitHub-Login: DragonWork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457044#issuecomment-3538435201
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`QUERYwithTLSRPT` should be used when the installed Postfix version is 3.10 or newer, regardless of the state of the TLSRPT option in the Postfix configuration. Especially Postfix 3.10.5 and later use the additional data provided by postfix-tlspol to find the correct MX domains to connect to MTA-STS-protected mail destinations.
-
-If you use `QUERY` with Postfix 3.10.5+, Postfix will use the legacy way of DNS MX lookup for the domain, which theoretically can differ from the hosts provided by the MTA-STS policy (but usually should be the same).
-
-The user can still disable TLSRPT in the Postfix configuration without side-effects. 👍🏻
+The diff for the temporary merge commit 7e1b770bf5c4060173aa64077e5bf48fae970c78 is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
