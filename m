@@ -1,42 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] radicale: 3.5.8 -> 3.5.9
-Date: Sun, 16 Nov 2025 19:52:51 +0000
-Message-ID: <462340.patch.3ce8bd1c7beb@nixpkgs.nixlore.dev>
-In-Reply-To: <462340@nixpkgs.nixlore.dev>
-References: <462340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-tree: 0.4.3 -> 0.4.6
+Date: Sun, 16 Nov 2025 19:52:52 +0000
+Message-ID: <462110.c3539200547@nixpkgs.nixlore.dev>
+In-Reply-To: <462110@nixpkgs.nixlore.dev>
+References: <462110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/3ce8bd1c7bebba257b6c4ee38b30841f5a7d66b5
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462110#issuecomment-3539200547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kozea/Radicale/compare/v3.5.8...v3.5.9
+@ivankovnatsky wants to merge this PR.
 
-Changelog: https://github.com/Kozea/Radicale/blob/v3.5.9/CHANGELOG.md
----
- pkgs/by-name/ra/radicale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ivankovnatsky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ivankovnatsky is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
-index f95d46d1f528..f7d9ee5a0ae7 100644
---- a/pkgs/by-name/ra/radicale/package.nix
-+++ b/pkgs/by-name/ra/radicale/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.5.8";
-+  version = "3.5.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     tag = "v${version}";
--    hash = "sha256-kgtNk+MXanYB0RyNncfM3K/HJZlScat7RDuoclu5/i0=";
-+    hash = "sha256-7LH0Y36JI3S3HpxX+fhKf58rOoewbCR3bwO38yN2dg4=";
-   };
- 
-   build-system = with python3.pkgs; [
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
