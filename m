@@ -1,59 +1,54 @@
-From: "raphiz" <raphiz@users.noreply.github.com>
+From: "Raphael Zimmermann" <mail@raphael.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclipses.plugins: Remove scala plugin
-Date: Sun, 16 Nov 2025 12:28:58 +0000
-Message-ID: <462216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclipses.plugins: Remove scala plugin
+Date: Sun, 16 Nov 2025 12:28:59 +0000
+Message-ID: <462216.patch.b351ffa2e489@nixpkgs.nixlore.dev>
+In-Reply-To: <462216@nixpkgs.nixlore.dev>
+References: <462216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462216/commits/b351ffa2e48953286b2bdd1d29fe5e8dcbe986a3
 X-GitHub-Login: raphiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The Eclipse Scala IDE is officially deprecated, see https://github.com/scalacenter/advisoryboard/blob/e45b942356f8f59c8661a77bf227cd77985cd7e0/proposals/033-deprecate-scala-ide.md
-
-Fixes https://hydra.nixos.org/build/313145253
-
-#ZurichZHF
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/eclipse/plugins.nix | 19 +------------------
+ 1 file changed, 1 insertion(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462216
-base-commit: 4b78e0902abf758e410d1bbdbfdbb72da6e7eb21
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index a7ebf438ea1d..130484d1ad3f 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -589,24 +589,6 @@ rec {
+     };
+   };
+ 
+-  scala = buildEclipseUpdateSite rec {
+-    name = "scala-${version}";
+-    version = "4.4.1.201605041056";
+-
+-    src = fetchzip {
+-      url = "http://download.scala-ide.org/sdk/lithium/e44/scala211/stable/base-20160504-1321.zip";
+-      sha256 = "13xgx2rwlll0l4bs0g6gyvrx5gcc0125vzn501fdj0wv2fqxn5lw";
+-    };
+-
+-    meta = with lib; {
+-      homepage = "http://scala-ide.org/";
+-      description = "Scala IDE for Eclipse";
+-      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-      license = licenses.bsd3;
+-      platforms = platforms.all;
+-    };
+-  };
+-
+   spotbugs = buildEclipseUpdateSite rec {
+     name = "spotbugs-${version}";
+     version = "3.1.11";
+@@ -719,4 +701,5 @@ rec {
+   ivyderv = throw "eclipses.plugins.inyderv has been removed due to being archived upstream.";
+   ivy = throw "eclipses.plugins.ivy has been removed due to being archived upstream.";
+   ivyant = throw "eclipses.plugins.ivyant has been removed due to being archived upstream.";
++  scala = throw "eclipses.plugins.scala has been removed due to being deprecated upstream.";
+ }
