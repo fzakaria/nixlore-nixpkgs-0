@@ -1,55 +1,35 @@
-From: "t7ru" <t7ru@users.noreply.github.com>
+From: "Benjamin" <gabonnie1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] robloxapid: init at 0.0.16
-Date: Sun, 16 Nov 2025 07:09:11 +0000
-Message-ID: <462157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add t7ru
+Date: Sun, 16 Nov 2025 07:09:12 +0000
+Message-ID: <462157.patch.6150656919cb@nixpkgs.nixlore.dev>
+In-Reply-To: <462157@nixpkgs.nixlore.dev>
+References: <462157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462157/commits/6150656919cb77b6984d970424eddd241f07982a
 X-GitHub-Login: t7ru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RobloxAPID syncs Roblox API data into MediaWiki-based wikis periodically.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462157
-base-commit: 64695b9d446636f8d083e5621e11ede49c86ec98
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d57d8e157777..1a785a2d7b9d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25355,6 +25355,12 @@
+     githubId = 28858039;
+     name = "Tuomas Mäkinen";
+   };
++  t7ru = {
++    email = "gabonnie1234@gmail.com";
++    github = "t7ru";
++    githubId = 57356716;
++    name = "Benjamin van Pham";
++  };
+   taciturnaxolotl = {
+     email = "me@dunkirk.sh";
+     github = "taciturnaxolotl";
