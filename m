@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonkuma: 0.3.1 -> 0.3.2
-Date: Sun, 16 Nov 2025 09:08:33 +0000
-Message-ID: <462136.merged.1763284113@nixpkgs.nixlore.dev>
-In-Reply-To: <462136@nixpkgs.nixlore.dev>
-References: <462136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydal: 20251018.1 -> 20251115.1
+Date: Sun, 16 Nov 2025 09:09:22 +0000
+Message-ID: <462126.r3469991747@nixpkgs.nixlore.dev>
+In-Reply-To: <462126@nixpkgs.nixlore.dev>
+References: <462126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462136
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462126#pullrequestreview-3469991747
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50a96edd8d0db6cc8db57dab6bb6d6ee1f3dc49a.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
