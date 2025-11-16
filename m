@@ -1,12 +1,12 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.libcst: 1.8.5 -> 1.8.6
-Date: Sun, 16 Nov 2025 12:52:51 +0000
-Message-ID: <460379.rc2531936974@nixpkgs.nixlore.dev>
+Date: Sun, 16 Nov 2025 12:54:25 +0000
+Message-ID: <460379.rc2531937811@nixpkgs.nixlore.dev>
 In-Reply-To: <460379.rc2529516234@nixpkgs.nixlore.dev>
 References: <460379@nixpkgs.nixlore.dev> <460379.rc2529516234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460379#discussion_r2531936974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460379#discussion_r2531937811
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +    "test_codegen_clean_matcher_classes"
 > +    "test_codegen_clean_return_types"
 
-That's odd, these tests failed when I tested them under darwin
+Which of your comments is the update to date one?
+> Never mind, I forgot about passthru.tests.
+
+or this review?
