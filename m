@@ -1,34 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-netapp: 13.7.0 -> 14.0.0
-Date: Sun, 16 Nov 2025 19:44:14 +0000
-Message-ID: <462148.c3539193848@nixpkgs.nixlore.dev>
-In-Reply-To: <462148@nixpkgs.nixlore.dev>
-References: <462148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
+Date: Sun, 16 Nov 2025 19:44:31 +0000
+Message-ID: <462254.rc2532187271@nixpkgs.nixlore.dev>
+In-Reply-To: <462254.patch.7be3e730fdbd@nixpkgs.nixlore.dev>
+References: <462254@nixpkgs.nixlore.dev> <462254.patch.7be3e730fdbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462148#issuecomment-3539193848
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#discussion_r2532187271
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
+> @@ -11,8 +11,8 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "swt";
+> -  version = "4.34";
+> -  fullVersion = "${finalAttrs.version}-202411201800";
+> +  version = "4.38M3";
+> +  fullVersion = "S-${finalAttrs.version}-202511140540";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Non-blocking, but we could make it so that there's only one version attribute to override:
 
-Command: `nixpkgs-review pr 462148`
-Commit: `ab9e0352bf67867859df3f11b646830a924c46cb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python312Packages.azure-mgmt-netapp
-- python312Packages.azure-mgmt-netapp.dist
-- python313Packages.azure-mgmt-netapp
-- python313Packages.azure-mgmt-netapp.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+```suggestion
+  version = builtins.elemAt (lib.splitString "-" finalAttrs.fullVersion) 1;
+  fullVersion = "S-4.38M3-202511140540";
+```
