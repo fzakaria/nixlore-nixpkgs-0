@@ -1,15 +1,16 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "DashieTM" <DashieTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/onlyoffice: add simple test
-Date: Sun, 16 Nov 2025 14:22:57 +0000
-Message-ID: <462114.c3538805158@nixpkgs.nixlore.dev>
-In-Reply-To: <462114@nixpkgs.nixlore.dev>
-References: <462114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nhentai: Bump urllib3 dependency
+Date: Sun, 16 Nov 2025 14:23:05 +0000
+Message-ID: <462239.c3538805261@nixpkgs.nixlore.dev>
+In-Reply-To: <462239@nixpkgs.nixlore.dev>
+References: <462239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462114#issuecomment-3538805158
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462239#issuecomment-3538805261
+X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test succeeded locally
+The current version doesn't build anymore as the 1.26.20 version is broken.
+And sure, will use the proper lib from nixpkgs, didn't think about that sorry.
