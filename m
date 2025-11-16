@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_modrinth-app-unwrapped_(modrinth-app)_0.9.5?= =?utf-8?q?_=E2=86=92_0.10.3?=
-Date: Thu, 06 Nov 2025 15:34:45 +0000
-Message-ID: <425751.closed.1762443285@nixpkgs.nixlore.dev>
-In-Reply-To: <425751@nixpkgs.nixlore.dev>
-References: <425751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomachine-client: 8.13.1 -> 9.1.24
+Date: Sun, 16 Nov 2025 04:36:05 +0000
+Message-ID: <425882.c3537730343@nixpkgs.nixlore.dev>
+In-Reply-To: <425882@nixpkgs.nixlore.dev>
+References: <425882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425751
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425882#issuecomment-3537730343
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Since there's no recent activity on this PR and new versions are out I opened https://github.com/NixOS/nixpkgs/pull/462130.
