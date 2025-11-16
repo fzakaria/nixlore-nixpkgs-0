@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "r3dl3g" <r3dl3g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prettytable: 3.16.0 -> 3.17.0
-Date: Sun, 16 Nov 2025 00:04:10 +0000
-Message-ID: <462002.r3468752923@nixpkgs.nixlore.dev>
-In-Reply-To: <462002@nixpkgs.nixlore.dev>
-References: <462002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.plugins: Remove Apache ivyde, iyvderv, ivyant and ivy plugins
+Date: Sun, 16 Nov 2025 00:18:50 +0000
+Message-ID: <461935.c3537159674@nixpkgs.nixlore.dev>
+In-Reply-To: <461935@nixpkgs.nixlore.dev>
+References: <461935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462002#pullrequestreview-3468752923
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461935#issuecomment-3537159674
+X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+As I no longer need or use them myself, I support the proposal to discontinue maintenance of the plugins and archive them.
