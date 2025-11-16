@@ -1,51 +1,64 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] qmic: init at 1.0
-Date: Sun, 16 Nov 2025 15:48:32 +0000
-Message-ID: <462279.patch.d5a1a1e23969@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] qrtr: init at 0-unstable-2025-03-01
+Date: Sun, 16 Nov 2025 15:48:33 +0000
+Message-ID: <462279.patch.f95b805b421a@nixpkgs.nixlore.dev>
 In-Reply-To: <462279@nixpkgs.nixlore.dev>
 References: <462279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462279/commits/d5a1a1e239698a24a234c68ff6e93d3af80c8d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462279/commits/f95b805b421a068ab5deecbf173817814be4fdbc
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qm/qmic/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/qm/qmic/package.nix
+ pkgs/by-name/qr/qrtr/package.nix | 40 ++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/qr/qrtr/package.nix
 
-diff --git a/pkgs/by-name/qm/qmic/package.nix b/pkgs/by-name/qm/qmic/package.nix
+diff --git a/pkgs/by-name/qr/qrtr/package.nix b/pkgs/by-name/qr/qrtr/package.nix
 new file mode 100644
-index 000000000000..16c8d6b7bcd0
+index 000000000000..1aa8317260e9
 --- /dev/null
-+++ b/pkgs/by-name/qm/qmic/package.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/by-name/qr/qrtr/package.nix
+@@ -0,0 +1,40 @@
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchFromGitHub,
++  meson,
++  cmake,
++  pkg-config,
++  systemd,
++  ninja,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "qmic";
-+  version = "1.0";
++  pname = "qrtr";
++  version = "0-unstable-2025-03-01";
 +
 +  src = fetchFromGitHub {
 +    owner = "linux-msm";
-+    repo = "qmic";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-0/mIg98pN66ZaVsQ6KmZINuNfiKvdEHMsqDx0iciF8w=";
++    repo = "qrtr";
++    rev = "5923eea97377f4a3ed9121b358fd919e3659db7b";
++    hash = "sha256-iHjF/2SQsvB/qC/UykNITH/apcYSVD+n4xA0S/rIfnM=";
 +  };
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++  ];
++
++  buildInputs = [ systemd ];
 +
 +  installFlags = [ "prefix=$(out)" ];
 +
 +  meta = with lib; {
 +    maintainers = with maintainers; [ matthewcroughan ];
 +    description = "QMI IDL compiler";
-+    homepage = "https://github.com/andersson/qmic";
++    homepage = "https://github.com/linux-msm/qrtr";
 +    license = licenses.bsd3;
 +    platforms = platforms.aarch64;
 +  };
