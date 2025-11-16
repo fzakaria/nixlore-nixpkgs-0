@@ -1,98 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.shiny: 1.4.0 -> 1.5.0
-Date: Sun, 16 Nov 2025 00:24:07 +0000
-Message-ID: <462093.patch.c2adb4cebebb@nixpkgs.nixlore.dev>
-In-Reply-To: <462093@nixpkgs.nixlore.dev>
-References: <462093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildMozillaMach: switch back to llvm_21 for aarch64-darwin
+Date: Sun, 16 Nov 2025 00:26:34 +0000
+Message-ID: <462094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462093/commits/c2adb4cebebb52a31fa6cfc03c678c236f5306ee
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462094
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/posit-dev/py-shiny/compare/v1.4.0...v1.5.0
+- **Revert "buildMozillaMach: use llvmPackages_20 on aarch64-darwin"**
 
-Changelog: https://github.com/posit-dev/py-shiny/blob/v1.5.0/CHANGELOG.md
+We upgraded LLVM to 21.1.7 that includes the fix for the miscompilation issue that required us to use LLVM 20 for the platform.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/shiny/default.nix           | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
-index e8624fe25831..88d3b9137486 100644
---- a/pkgs/development/python-modules/shiny/default.nix
-+++ b/pkgs/development/python-modules/shiny/default.nix
-@@ -8,7 +8,6 @@
-   setuptools-scm,
- 
-   # dependencies
--  appdirs,
-   asgiref,
-   click,
-   htmltools,
-@@ -19,9 +18,11 @@
-   narwhals,
-   orjson,
-   packaging,
-+  platformdirs,
-   prompt-toolkit,
-   python-multipart,
-   questionary,
-+  shinychat,
-   starlette,
-   typing-extensions,
-   uvicorn,
-@@ -47,14 +48,14 @@
- 
- buildPythonPackage rec {
-   pname = "shiny";
--  version = "1.4.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "posit-dev";
-     repo = "py-shiny";
-     tag = "v${version}";
--    hash = "sha256-SsMZ+aiGFtP6roTiuBZWnHqPso3ZiWLgBToaTLiC2ko=";
-+    hash = "sha256-zRKfSY0rE+jzwYUcrRTIFW3OVmavhMDbAQEpry46zCI=";
-   };
- 
-   build-system = [
-@@ -63,7 +64,6 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
--    appdirs
-     asgiref
-     click
-     htmltools
-@@ -73,10 +73,12 @@ buildPythonPackage rec {
-     narwhals
-     orjson
-     packaging
-+    platformdirs
-     prompt-toolkit
-     python-multipart
-     questionary
-     setuptools
-+    shinychat
-     starlette
-     typing-extensions
-     uvicorn
-@@ -110,6 +112,14 @@ buildPythonPackage rec {
-   ]
-   ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-+  pytestFlags = [
-+    # ERROR: 'fixture' is not a valid asyncio_default_fixture_loop_scope.
-+    # Valid scopes are: function, class, module, package, session.
-+    # https://github.com/pytest-dev/pytest-asyncio/issues/924
-+    "-o asyncio_mode=auto"
-+    "-o asyncio_default_fixture_loop_scope=function"
-+  ];
-+
-   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
-   disabledTests = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462094
+base-commit: d8eae6e977f18af4dd76361eaa7a7b3201db75d0
