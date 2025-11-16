@@ -1,17 +1,23 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gns3-{gui,server}: 2.2.51 -> 2.2.54
-Date: Sun, 16 Nov 2025 14:10:14 +0000
-Message-ID: <462174.c3538793686@nixpkgs.nixlore.dev>
-In-Reply-To: <462174@nixpkgs.nixlore.dev>
-References: <462174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swt: 4.34 -> 4.38M3
+Date: Sun, 16 Nov 2025 14:10:42 +0000
+Message-ID: <462225.rc2531981423@nixpkgs.nixlore.dev>
+In-Reply-To: <462225.patch.f73c533616f7@nixpkgs.nixlore.dev>
+References: <462225@nixpkgs.nixlore.dev> <462225.patch.f73c533616f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462174#issuecomment-3538793686
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225#discussion_r2531981423
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't the commit messages read gns3-* instead of gns-*, though?
+> diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
+> @@ -9,29 +9,29 @@
+>    stripJavaArchivesHook,
+>  }:
+>  
+> -stdenv.mkDerivation (finalAttrs: {
+> +stdenv.mkDerivation (finalAttrs: rec {
 
-right, sorry.
+Why do you need to use a `rec` here? We have `finalAttrs` for that.
