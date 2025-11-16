@@ -1,39 +1,19 @@
-From: "George-Miao" <George-Miao@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscoq -> 2.3.0 & add vsrocq extension
-Date: Sun, 16 Nov 2025 21:35:38 +0000
-Message-ID: <460186.c3539387584@nixpkgs.nixlore.dev>
-In-Reply-To: <460186@nixpkgs.nixlore.dev>
-References: <460186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.19.5
+Date: Sun, 16 Nov 2025 21:43:16 +0000
+Message-ID: <460095.c3539393348@nixpkgs.nixlore.dev>
+In-Reply-To: <460095@nixpkgs.nixlore.dev>
+References: <460095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460186#issuecomment-3539387584
-X-GitHub-Login: George-Miao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460095#issuecomment-3539393348
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I think I know what's happening. I added
+Unfortunately, there's a blocker here that I just can't seem to surmount and I'm giving up because this was just a fun side quest for me. Anyone else is free to continue this work. The issue is this:
 
-```nix
-preBuild = ''
-  make dune-files
-'';
-```
+`pg_search` uses various Lindera dictionaries (Chinese, Korean, and Japanese). The respective crates for those dictionaries pull in tarballs at build time in `build.rs` files that look like this: https://github.com/lindera/lindera/blob/main/lindera-cc-cedict/build.rs. Pulling in random tarballs from the web is, of course, not permitted in the Nix sandbox. In order to get around this, I examined [this fetching logic](https://github.com/lindera/lindera/blob/main/lindera-dictionary/src/assets.rs) in the `lindera-dictionary` crate to see if I could avoid fetching those. I _thought_ I could avoid that by `fetchurl`-ing the relevant dictionaries into a Lindera cache directory in the `preConfigure` phase. But try as I might, those `lindera-*` crates just cannot seem to find the right files.
 
-to `buildDunePackage` and replace `rocq-core` with coq and all files appeared. I don't know much about dune but seems this prebuild hook is collecting all libraries and executables to build. Without this step it won't build anything. Here's the result, which matches what I got from rocq team's flake:
-
-```
-tree -L2 /nix/store/2dvlivwwn1cpc5ybrbxnd5jnrwr21j74-ocaml4.14.2-vsrocq-language-server-2.3.3/
-/nix/store/2dvlivwwn1cpc5ybrbxnd5jnrwr21j74-ocaml4.14.2-vsrocq-language-server-2.3.3/
-├── bin
-│   ├── vsrocqtop
-│   ├── vsrocqtop_proof_worker.opt
-│   ├── vsrocqtop_tactic_worker.opt
-│   └── vsrocq_version_parser
-├── lib
-│   └── ocaml
-└── share
-    └── doc
-```
-
-However the make script hard coded coqc as compiler so rocq-core won't work. We need to find some way to patch this (or maybe not).
+Again, if anyone would like to try, please feel more than free to use anything available in this PR.
