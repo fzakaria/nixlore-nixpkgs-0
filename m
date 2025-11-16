@@ -1,59 +1,71 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swt: 4.34 -> 4.38M3
-Date: Sun, 16 Nov 2025 13:01:04 +0000
-Message-ID: <462225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swt: 4.34 -> 4.38M3
+Date: Sun, 16 Nov 2025 13:01:05 +0000
+Message-ID: <462225.patch.f73c533616f7@nixpkgs.nixlore.dev>
+In-Reply-To: <462225@nixpkgs.nixlore.dev>
+References: <462225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225/commits/f73c533616f77f34956b19b8de7915b330a3b8c4
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-4.37 still has issues, hence bumping to the latest stable version.
-Also, fixed the incorrect fixpoint arg usage (Using `finalAttrs.version` in `fullVersion` makes no sense if `version` gets changed, as the URL will _never_ exist.)
-
-fixes #459322
-closes #461645
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sw/swt/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462225
-base-commit: 5dec4550e8fe4d76ebd20b22f02a43384aa0437b
+diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
+index da7139ae86b1..085e3ad553bd 100644
+--- a/pkgs/by-name/sw/swt/package.nix
++++ b/pkgs/by-name/sw/swt/package.nix
+@@ -9,11 +9,11 @@
+   stripJavaArchivesHook,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "swt";
+-  version = "4.34";
+-  fullVersion = "${finalAttrs.version}-202411201800";
+-
++  version = "4.38M3";
++  # do not use `finalAttrs.version` below, as the URL would never exist
++  fullVersion = "S-${version}-202511140540";
+   hardeningDisable = [ "format" ];
+ 
+   passthru.srcMetadataByPlatform = {
+@@ -21,17 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
+     # equal on all linux systems as well as all darwin systems. Even though each
+     # of these zip archives themselves contains a different hash.
+     x86_64-linux.platform = "gtk-linux-x86_64";
+-    x86_64-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
++    x86_64-linux.hash = "sha256-aEpPHn55QuK1kgUaEtDANztCJ2tTPZhK5yo72BojmQw=";
+     aarch64-linux.platform = "gtk-linux-aarch64";
+-    aarch64-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
++    aarch64-linux.hash = "sha256-aEpPHn55QuK1kgUaEtDANztCJ2tTPZhK5yo72BojmQw=";
+     ppc64le-linux.platform = "gtk-linux-ppc64le";
+-    ppc64le-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
++    ppc64le-linux.hash = "sha256-aEpPHn55QuK1kgUaEtDANztCJ2tTPZhK5yo72BojmQw=";
+     riscv64-linux.platform = "gtk-linux-riscv64";
+-    riscv64-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
++    riscv64-linux.hash = "sha256-aEpPHn55QuK1kgUaEtDANztCJ2tTPZhK5yo72BojmQw=";
+     x86_64-darwin.platform = "cocoa-macosx-x86_64";
+-    x86_64-darwin.hash = "sha256-Uns3fMoetbZAIrL/N0eVd42/3uygXakDdxpaxf5SWDI=";
++    x86_64-darwin.hash = "sha256-B2eqUvXXRDW8wRswhtpgP1sMyBHAaS9gvrj13jlwup8=";
+     aarch64-darwin.platform = "cocoa-macosx-aarch64";
+-    aarch64-darwin.hash = "sha256-Uns3fMoetbZAIrL/N0eVd42/3uygXakDdxpaxf5SWDI";
++    aarch64-darwin.hash = "sha256-B2eqUvXXRDW8wRswhtpgP1sMyBHAaS9gvrj13jlwup8=";
+   };
+   passthru.srcMetadata =
+     finalAttrs.passthru.srcMetadataByPlatform.${stdenv.hostPlatform.system} or null;
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     in
+     assert srcMetadata != null;
+     fetchzip {
+-      url = "https://archive.eclipse.org/eclipse/downloads/drops4/R-${finalAttrs.fullVersion}/swt-${finalAttrs.version}-${srcMetadata.platform}.zip";
++      url = "https://download.eclipse.org/eclipse/downloads/drops4/${finalAttrs.fullVersion}/swt-${finalAttrs.version}-${srcMetadata.platform}.zip";
+       inherit (srcMetadata) hash;
+       stripRoot = false;
+       postFetch = ''
