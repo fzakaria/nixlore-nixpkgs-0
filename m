@@ -1,17 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "the-mathematicaster" <the-mathematicaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glog: Disable symbolize test suite on ppc64
-Date: Sun, 16 Nov 2025 19:57:05 +0000
-Message-ID: <461009.r3470452343@nixpkgs.nixlore.dev>
-In-Reply-To: <461009@nixpkgs.nixlore.dev>
-References: <461009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cooklang-chef: init at version 0.10.2
+Date: Sun, 16 Nov 2025 19:57:56 +0000
+Message-ID: <460760.rc2532195574@nixpkgs.nixlore.dev>
+In-Reply-To: <460760.rc2529618494@nixpkgs.nixlore.dev>
+References: <460760@nixpkgs.nixlore.dev> <460760.rc2529618494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461009#pullrequestreview-3470452343
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460760#discussion_r2532195574
+X-GitHub-Login: the-mathematicaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/cooklang-chef/package.nix b/pkgs/by-name/co/cooklang-chef/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    installShellFiles
+> +  ];
+> +
+> +  postInstall = ''
+> +    # Without setting $XDG_CONFIG_HOME, `chef` will complain when trying to generate completion scripts
+> +    export XDG_CONFIG_HOME=$out/share
+> +
+> +    for s in bash fish zsh; do
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Thank you for the fixes!
