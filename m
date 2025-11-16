@@ -1,15 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "George-Miao" <George-Miao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libcst: 1.8.5 -> 1.8.6
-Date: Sun, 16 Nov 2025 15:35:57 +0000
-Message-ID: <460379.merged.1763307357@nixpkgs.nixlore.dev>
-In-Reply-To: <460379@nixpkgs.nixlore.dev>
-References: <460379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscoq -> 2.3.0 & add vsrocq extension
+Date: Sun, 16 Nov 2025 16:28:37 +0000
+Message-ID: <460186.c3538923374@nixpkgs.nixlore.dev>
+In-Reply-To: <460186@nixpkgs.nixlore.dev>
+References: <460186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460379
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460186#issuecomment-3538923374
+X-GitHub-Login: George-Miao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2231a3aa62777b94ddf5c443d7b0b428d033e006.
+The output of v2.3.3 doesn't seem to contain anything useful:
+
+```
+❯ tree /nix/store/bb3j1g37gw2438m4h275d3qmm7admw4r-ocaml4.14.2-vscoq-language-server-2.3.3/
+bb3j1g37gw2438m4h275d3qmm7admw4r-ocaml4.14.2-vscoq-language-server-2.3.3
+├── share
+│   └── doc
+│       └── vscoq-language-server
+│           └── README.md
+└── lib
+    └── ocaml
+        └── 4.14.2
+            └── site-lib
+                └── vscoq-language-server
+                    ├── opam
+                    ├── META
+                    └── dune-package
+```
+
+I don't know if this is related to the `vscoq-language-server` being actually a meta package for compatibility on dune.
