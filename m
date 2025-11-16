@@ -1,46 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tofu-ls: 0.1.1 -> 0.2.0
-Date: Sun, 16 Nov 2025 16:27:51 +0000
-Message-ID: <462292.patch.2e009dcb8923@nixpkgs.nixlore.dev>
-In-Reply-To: <462292@nixpkgs.nixlore.dev>
-References: <462292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdeltachat: 2.26.0 -> 2.27.0
+Date: Sun, 16 Nov 2025 16:31:52 +0000
+Message-ID: <462293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462292/commits/2e009dcb8923c1563c33ac116e436ed984f0ca85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462293
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tofu-ls/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Diff: https://github.com/chatmail/core/compare/v2.26.0...v2.27.0
 
-diff --git a/pkgs/by-name/to/tofu-ls/package.nix b/pkgs/by-name/to/tofu-ls/package.nix
-index 5b423a308324..f70f4b693e15 100644
---- a/pkgs/by-name/to/tofu-ls/package.nix
-+++ b/pkgs/by-name/to/tofu-ls/package.nix
-@@ -8,20 +8,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tofu-ls";
--  version = "0.1.1";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "opentofu";
-     repo = "tofu-ls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VVfr7N3yv/cNtgyJNlzZDyPAioMhQbSgY0+KDkl3SIM=";
-+    hash = "sha256-CfaF8HNG1O5clTDZcSMUwAda2hbJbOQJ34GzUSBYqoQ=";
-   };
- 
--  vendorHash = "sha256-5g0gOexGRGcLfA2XzeD2LlFtwMN92WA4MsdXDObIe/Q=";
-+  vendorHash = "sha256-CwfkDqmdG77OojyCM0nLPA8d8ma1+pzIyeQUeQMkXEY=";
- 
-   ldflags = [
-     "-s"
--    "-w"
-   ];
- 
-   checkFlags =
+Changelog: https://github.com/chatmail/core/blob/v2.27.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462293
+base-commit: fa6d8a200eab7cd41e46c8d69153512765459341
