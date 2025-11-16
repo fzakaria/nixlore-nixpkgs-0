@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parabolic: 2025.9.0 -> 2025.10.3
-Date: Sun, 16 Nov 2025 03:43:34 +0000
-Message-ID: <461002.closed.1763264614@nixpkgs.nixlore.dev>
-In-Reply-To: <461002@nixpkgs.nixlore.dev>
-References: <461002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ansible-compat: 25.1.5 -> 25.8.1
+Date: Sun, 16 Nov 2025 06:35:05 +0000
+Message-ID: <460755.r3469696313@nixpkgs.nixlore.dev>
+In-Reply-To: <460755@nixpkgs.nixlore.dev>
+References: <460755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461002
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460755#pullrequestreview-3469696313
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: budimanjojo <budimanjojo@users.noreply.github.com>
