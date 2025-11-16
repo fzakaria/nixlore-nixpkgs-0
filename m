@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 5.15.0 -> 5.16.2
-Date: Sun, 16 Nov 2025 12:28:21 +0000
-Message-ID: <462190.c3538701565@nixpkgs.nixlore.dev>
-In-Reply-To: <462190@nixpkgs.nixlore.dev>
-References: <462190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gns3-{gui,server}: 2.2.51 -> 2.2.54
+Date: Sun, 16 Nov 2025 12:28:29 +0000
+Message-ID: <462174.c3538701694@nixpkgs.nixlore.dev>
+In-Reply-To: <462174@nixpkgs.nixlore.dev>
+References: <462174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462190#issuecomment-3538701565
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462174#issuecomment-3538701694
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+Confirmed that all `passthru.tests` are passing.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aduh95 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Shouldn't the commit messages read `gns3-*` instead of `gns-*`, though?
