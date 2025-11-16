@@ -1,27 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swt: 4.34 -> 4.38M3
-Date: Sun, 16 Nov 2025 14:12:09 +0000
-Message-ID: <462225.rc2531983278@nixpkgs.nixlore.dev>
-In-Reply-To: <462225.patch.f73c533616f7@nixpkgs.nixlore.dev>
-References: <462225@nixpkgs.nixlore.dev> <462225.patch.f73c533616f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: fix IPv6 link-local DNS server support
+Date: Sun, 16 Nov 2025 14:12:18 +0000
+Message-ID: <462151.rc2531983329@nixpkgs.nixlore.dev>
+In-Reply-To: <462151.rc2531973753@nixpkgs.nixlore.dev>
+References: <462151@nixpkgs.nixlore.dev> <462151.rc2531973753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225#discussion_r2531983278
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462151#discussion_r2531983329
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
-> @@ -9,29 +9,29 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: rec {
->    pname = "swt";
-> -  version = "4.34";
-> -  fullVersion = "${finalAttrs.version}-202411201800";
-> -
-> +  version = "4.38M3";
-> +  # do not use `finalAttrs.version` below, as the URL would never exist
-> +  fullVersion = "S-${version}-202511140540";
+> diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
+> @@ -26,6 +26,11 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-fZNXkOmvCBwlxJX9E8LPzaR5KYNBjpY1jvbnMg7gY0Y=";
+>    };
+>  
+> +  patches = [
+> +    # Fix being unable to use Ipv6 link-local DNS servers. See: https://github.com/c-ares/c-ares/pull/997.
+> +    ./fix-link-local-dns-servers.patch
 
-Why not using `finalAttrs`.
+Ah yeah, makes sense, sorry :')
