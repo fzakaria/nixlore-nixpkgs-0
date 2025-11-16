@@ -1,22 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: re-enable yjit, and fix, on cross
-Date: Sun, 16 Nov 2025 09:06:41 +0000
-Message-ID: <461684.rc2531765081@nixpkgs.nixlore.dev>
-In-Reply-To: <461684.patch.c286dcb01729@nixpkgs.nixlore.dev>
-References: <461684@nixpkgs.nixlore.dev> <461684.patch.c286dcb01729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Siyuan: add xdg-utils to PATH
+Date: Sun, 16 Nov 2025 09:17:32 +0000
+Message-ID: <461643.r3469998383@nixpkgs.nixlore.dev>
+In-Reply-To: <461643@nixpkgs.nixlore.dev>
+References: <461643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461684#discussion_r2531765081
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461643#pullrequestreview-3469998383
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-> @@ -181,6 +174,13 @@ let
->            ];
->            propagatedBuildInputs = op jemallocSupport jemalloc;
->  
-> +          env = lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform && yjitSupport) {
+Approved.
 
-i think this is cause of mass rebuild, can it be split ? if not, this should go to staging
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
