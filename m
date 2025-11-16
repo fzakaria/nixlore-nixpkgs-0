@@ -1,19 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/onlyoffice: add simple test
-Date: Sun, 16 Nov 2025 14:09:08 +0000
-Message-ID: <462114.r3470213275@nixpkgs.nixlore.dev>
-In-Reply-To: <462114@nixpkgs.nixlore.dev>
-References: <462114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nhentai: Bump urllib3 dependency
+Date: Sun, 16 Nov 2025 14:09:49 +0000
+Message-ID: <462239.c3538793323@nixpkgs.nixlore.dev>
+In-Reply-To: <462239@nixpkgs.nixlore.dev>
+References: <462239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462114#pullrequestreview-3470213275
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462239#issuecomment-3538793323
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-great! one comment for your consideration
-
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+What are you going to solve with this change? And why don't just use the one provided in Nixpkgs as it's also 2.5.0?
