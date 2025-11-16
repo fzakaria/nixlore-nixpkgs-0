@@ -1,31 +1,27 @@
-From: "RITISH DAS" <ritishdas116@outlook.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] removed a unnecessary comment
-Date: Sun, 16 Nov 2025 17:38:50 +0000
-Message-ID: <462308.patch.f6f453dc8580@nixpkgs.nixlore.dev>
-In-Reply-To: <462308@nixpkgs.nixlore.dev>
-References: <462308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottom: use `writableTmpDirAsHomeHook`
+Date: Sun, 16 Nov 2025 17:39:52 +0000
+Message-ID: <462295.rc2532114383@nixpkgs.nixlore.dev>
+In-Reply-To: <462295.patch.ed3a52e41ffd@nixpkgs.nixlore.dev>
+References: <462295@nixpkgs.nixlore.dev> <462295.patch.ed3a52e41ffd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462308/commits/f6f453dc8580d3d178bf1bee7999f3b3609f434c
-X-GitHub-Login: ritishDas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462295#discussion_r2532114383
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/astm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
+> @@ -35,24 +40,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    nativeInstallCheckInputs = [
+>      versionCheckHook
+> +    writableTmpDirAsHomeHook
+>    ];
+>    versionCheckProgram = "${placeholder "out"}/bin/btm";
+> -
+> -  BTM_GENERATE = true;
+> +  versionCheckProgramArg = "--version";
 
-diff --git a/pkgs/by-name/as/astm/package.nix b/pkgs/by-name/as/astm/package.nix
-index 197c42663fb5..e9ef185e0914 100644
---- a/pkgs/by-name/as/astm/package.nix
-+++ b/pkgs/by-name/as/astm/package.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Asset Manager (astm) is a asset manager to store components in your device kinda like a mini personal shadcn/ui.";
-     homepage = "https://github.com/ritishDas/astm";
--    license = lib.licenses.mit; # or whatever applies
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ritishDas ];
-     platforms = lib.platforms.linux;
-   };
+I'm just curious why is this added, by default it tries `--version`.
