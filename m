@@ -1,46 +1,43 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] git-lfs: 3.6.1 -> 3.7.0
-Date: Sun, 16 Nov 2025 17:23:09 +0000
-Message-ID: <462304.patch.e6d814acf5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-lfs: 3.7.0 -> 3.7.1
+Date: Sun, 16 Nov 2025 17:23:10 +0000
+Message-ID: <462304.patch.31bb16fe99a4@nixpkgs.nixlore.dev>
 In-Reply-To: <462304@nixpkgs.nixlore.dev>
 References: <462304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462304/commits/e6d814acf5b6877b620546ecad2cc503bf2aad84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462304/commits/31bb16fe99a4e9ff12e92f78ab4487dfa9403a0d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/git-lfs/git-lfs/releases/tag/v3.7.0
+Fixes CVE-2025-26625.
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
-(cherry picked from commit 15a8c6739ace8be4ff2d1c3fe43dcb3af337e2f9)
+Changes:
+https://github.com/git-lfs/git-lfs/releases/tag/v3.7.1
+(cherry picked from commit e839548206c904d0b2ea2d0a1dab4068bb24ce4d)
 ---
- pkgs/by-name/gi/git-lfs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gi/git-lfs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gi/git-lfs/package.nix b/pkgs/by-name/gi/git-lfs/package.nix
-index b73a41617b04..4f21c5da1cf5 100644
+index 4f21c5da1cf5..dc17e1f8fbcd 100644
 --- a/pkgs/by-name/gi/git-lfs/package.nix
 +++ b/pkgs/by-name/gi/git-lfs/package.nix
-@@ -12,16 +12,16 @@
+@@ -12,13 +12,13 @@
  
  buildGoModule rec {
    pname = "git-lfs";
--  version = "3.6.1";
-+  version = "3.7.0";
+-  version = "3.7.0";
++  version = "3.7.1";
  
    src = fetchFromGitHub {
      owner = "git-lfs";
      repo = "git-lfs";
      tag = "v${version}";
--    hash = "sha256-zZ9VYWVV+8G3gojj1m74syvsYM1mX0YT4hKnpkdMAQk=";
-+    hash = "sha256-EFuuyD83aYe6XMKbRfAykVMfGFOQ4I6ORvMRm0Q8vfM=";
+-    hash = "sha256-EFuuyD83aYe6XMKbRfAykVMfGFOQ4I6ORvMRm0Q8vfM=";
++    hash = "sha256-N5ckTnyA3mueZre+rMhFZBiAFgEu4pmtzkiUidXnan8=";
    };
  
--  vendorHash = "sha256-JT0r/hs7ZRtsYh4aXy+v8BjwiLvRJ10e4yRirqmWVW0=";
-+  vendorHash = "sha256-6H0KpLin+DqwEg5bdzaxj2CoNSneZ/ET43MTrrdF3h8=";
- 
-   nativeBuildInputs = [
-     asciidoctor
+   vendorHash = "sha256-6H0KpLin+DqwEg5bdzaxj2CoNSneZ/ET43MTrrdF3h8=";
