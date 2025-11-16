@@ -1,44 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luksmeta: 9 -> 10
-Date: Sun, 16 Nov 2025 17:03:20 +0000
-Message-ID: <462299.patch.9b8dd8dc0d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <462299@nixpkgs.nixlore.dev>
-References: <462299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] x2t: update to 9.1.0
+Date: Sun, 16 Nov 2025 17:04:03 +0000
+Message-ID: <462253.r3470299146@nixpkgs.nixlore.dev>
+In-Reply-To: <462253@nixpkgs.nixlore.dev>
+References: <462253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462299/commits/9b8dd8dc0d0b49e8568479e0b45c7a45caaaa303
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462253#pullrequestreview-3470299146
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-11568.
+Approved.
 
-https://github.com/latchset/luksmeta/releases/tag/v10
-(cherry picked from commit 12b91943b41c223e7c6be3897ebb7ff543c9f38b)
----
- pkgs/development/libraries/luksmeta/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Seems fine to me, but did not test - maybe it would be beneficial for the future to add assertions which compare the commit id's form the fetchFromGitHub expressions with them from their python scripts. Maybe at some point this could lead to an update script.
 
-diff --git a/pkgs/development/libraries/luksmeta/default.nix b/pkgs/development/libraries/luksmeta/default.nix
-index 0968c5374a8f..85a74dd5de2e 100644
---- a/pkgs/development/libraries/luksmeta/default.nix
-+++ b/pkgs/development/libraries/luksmeta/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luksmeta";
--  version = "9";
-+  version = "10";
- 
-   src = fetchFromGitHub {
-     owner = "latchset";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "10nslwk7m1qwskd12c204ipa3cbad0q6fn0v084z2f7q6xxbkd2d";
-+    repo = "luksmeta";
-+    tag = "v${version}";
-+    hash = "sha256-oasodAfUOgq2s0l+MIfCBTMo0ouXy73prVDnjLfMJA8=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
