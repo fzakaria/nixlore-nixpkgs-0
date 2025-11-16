@@ -1,52 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nwjs-sdk: migrate to by-name
-Date: Sun, 16 Nov 2025 14:36:14 +0000
-Message-ID: <462257.patch.ae9504f0db25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nwjs: switch to finalAttrs pattern
+Date: Sun, 16 Nov 2025 14:36:15 +0000
+Message-ID: <462257.patch.96de12981faf@nixpkgs.nixlore.dev>
 In-Reply-To: <462257@nixpkgs.nixlore.dev>
 References: <462257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462257/commits/ae9504f0db25e6257ade4c0e397bf424e837b5b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462257/commits/96de12981faf82ca02699e1953f5affa33ce6f8e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nw/nwjs-sdk/package.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix      |  4 ----
- 2 files changed, 11 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/nw/nwjs-sdk/package.nix
+ pkgs/by-name/nw/nwjs/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/nw/nwjs-sdk/package.nix b/pkgs/by-name/nw/nwjs-sdk/package.nix
-new file mode 100644
-index 000000000000..291e1cdedd07
---- /dev/null
-+++ b/pkgs/by-name/nw/nwjs-sdk/package.nix
-@@ -0,0 +1,11 @@
-+{
-+  nwjs,
-+  ...
-+}@args:
-+
-+nwjs.override (
-+  {
-+    sdk = true;
-+  }
-+  // removeAttrs args [ "nwjs" ]
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b65ae7a260fd..b1ed9622797c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5731,10 +5731,6 @@ with pkgs;
-     _7zz = _7zz-rar;
+diff --git a/pkgs/by-name/nw/nwjs/package.nix b/pkgs/by-name/nw/nwjs/package.nix
+index 838488ee21c7..e577bf516dfb 100644
+--- a/pkgs/by-name/nw/nwjs/package.nix
++++ b/pkgs/by-name/nw/nwjs/package.nix
+@@ -102,18 +102,17 @@ let
+     ];
    };
  
--  nwjs-sdk = callPackage ../development/tools/nwjs {
--    sdk = true;
--  };
--
-   obelisk = callPackage ../development/tools/ocaml/obelisk { menhir = ocamlPackages.menhir; };
+-  version = "0.102.1";
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "nwjs";
+-  inherit version;
++  version = "0.102.1";
  
-   openai = with python3Packages; toPythonApplication openai;
+   src =
+     let
+       flavor = if sdk then "sdk-" else "";
+     in
+     fetchurl {
+-      url = "https://dl.nwjs.io/v${version}/nwjs-${flavor}v${version}-linux-${bits}.tar.gz";
++      url = "https://dl.nwjs.io/v${finalAttrs.version}/nwjs-${flavor}v${finalAttrs.version}-linux-${bits}.tar.gz";
+       # TODO: Write an update script to update all 4 hashes.
+       # nixpkgs-update: no auto update
+       hash =
+@@ -176,4 +175,4 @@ stdenv.mkDerivation {
+     mainProgram = "nw";
+     license = lib.licenses.mit;
+   };
+-}
++})
