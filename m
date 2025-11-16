@@ -1,15 +1,43 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] libcpr: 1.13.0 -> 1.14.1 (#466363)
-Date: Sun, 16 Nov 2025 19:53:38 +0000
-Message-ID: <462340.patch.60be56a19301@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] rebels-in-the-sky: 1.1.3 -> 1.3.1
+Date: Sun, 16 Nov 2025 19:53:39 +0000
+Message-ID: <462340.patch.b44e20792c94@nixpkgs.nixlore.dev>
 In-Reply-To: <462340@nixpkgs.nixlore.dev>
 References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/60be56a19301df40239b31eb3ee330505a802147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/b44e20792c946022bd28420dff83fe92ff7083a7
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 60be56a19301df40239b31eb3ee330505a802147 is a merge and has no patch of its own.]
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+---
+ pkgs/by-name/re/rebels-in-the-sky/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/rebels-in-the-sky/package.nix b/pkgs/by-name/re/rebels-in-the-sky/package.nix
+index e3e692092682..f115932d5708 100644
+--- a/pkgs/by-name/re/rebels-in-the-sky/package.nix
++++ b/pkgs/by-name/re/rebels-in-the-sky/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rebels-in-the-sky";
+-  version = "1.1.3";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ricott1";
+     repo = "rebels-in-the-sky";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-F7UsJ5EJDuDlre/UBUcHR3zNk3cvlpPsOYPsAy/n8MI=";
++    hash = "sha256-gMT62Uy9rFdtt2LnU7A9bPwH6lRrHVhzXQ03qUoS0CM=";
+   };
+ 
+-  cargoHash = "sha256-+OavpkMn2bQMLK7J3dzW0MnxVKdmpPoibpQG4cC4EvQ=";
++  cargoHash = "sha256-2Pn8QwviSgznchw56ZpU8J0+aGJOsGlr0OG0Uu5kpZs=";
+ 
+   patches = lib.optionals (!withRadio) [
+     ./disable-radio.patch
