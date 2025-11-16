@@ -1,24 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ritishDas" <ritishDas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbladeRF: fix `clang` build
-Date: Sun, 16 Nov 2025 06:51:55 +0000
-Message-ID: <462059.rc2531508707@nixpkgs.nixlore.dev>
-In-Reply-To: <462059.patch.6827e8d3e8ff@nixpkgs.nixlore.dev>
-References: <462059@nixpkgs.nixlore.dev> <462059.patch.6827e8d3e8ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] added-astm
+Date: Sun, 16 Nov 2025 06:58:58 +0000
+Message-ID: <462139.rc2531523107@nixpkgs.nixlore.dev>
+In-Reply-To: <462139.rc2531385979@nixpkgs.nixlore.dev>
+References: <462139@nixpkgs.nixlore.dev> <462139.rc2531385979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462059#discussion_r2531508707
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462139#discussion_r2531523107
+X-GitHub-Login: ritishDas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libbladeRF/package.nix b/pkgs/by-name/li/libbladeRF/package.nix
-> @@ -26,6 +27,15 @@ stdenv.mkDerivation rec {
->      fetchSubmodules = true;
->    };
->  
-> +  patches = [
-> +    # fix clang build: https://github.com/Nuand/bladeRF/pull/1045
-> +    (fetchpatch {
+> diff --git a/pkgs/by-name/as/astm/package.nix b/pkgs/by-name/as/astm/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  meta = {
+> +    description = "Asset Manager (astm)";
+> +    homepage = "https://github.com/ritishDas/astm";
+> +    license = lib.licenses.mit; # or whatever applies
+> +    maintainers = with lib.maintainers; [ ritishDas ];
+> +    platforms = lib.platforms.linux;
+> +  };
+> +}
 
-Please include the patch instead of fetching it, as it has not been merged
+Thank you so much for replying and it's done now
