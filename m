@@ -1,27 +1,16 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-container-toolkit: wait for all device nodes to be present
-Date: Sat, 15 Nov 2025 15:47:15 +0000
-Message-ID: <452645.rc2529966309@nixpkgs.nixlore.dev>
-In-Reply-To: <452645.rc2490758677@nixpkgs.nixlore.dev>
-References: <452645@nixpkgs.nixlore.dev> <452645.rc2490758677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icinga2-agent: 2.15.0 -> 2.15.1
+Date: Sun, 16 Nov 2025 07:27:06 +0000
+Message-ID: <452610.c3538227654@nixpkgs.nixlore.dev>
+In-Reply-To: <452610@nixpkgs.nixlore.dev>
+References: <452610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452645#discussion_r2529966309
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452610#issuecomment-3538227654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-> @@ -289,11 +293,52 @@
-> [...]
-> +          (lib.mkIf config.virtualisation.podman.enable [ "podman.service" ])
-> +        ];
->          wantedBy = [ "multi-user.target" ];
-> -        after = [ "systemd-udev-settle.service" ];
->          serviceConfig = {
->            RuntimeDirectory = "cdi";
->            RemainAfterExit = true;
-> +          ExecStartPre = pkgs.writeShellScript "wait-for-nvidia-devices" ''
-
-@SomeoneSerge sorry, I didn't have the time to look into this until now. If I understood your suggestion correctly, they are not equivalent. As far as I understand, `ConditionPathExistsGlob=/dev/nvidia*` -- or `systemd.paths."...".pathConfig.PathExistsGlob`, -- would match with at least one device; however the wait script in this PR looks for as many nvidia devices in `/dev` as there are in `/proc/driver/nvidia/gpus`, which is a little different.
+The diff for the temporary merge commit 757a7ce6699629ebcf8c33210aee79c7e7cc3ffa is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
