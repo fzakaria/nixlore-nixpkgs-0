@@ -1,21 +1,42 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "Parth" <parth.mehrotra.cs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "[Backport release-25.05] lockbook-desktop: 25.10.23 -> 25.11.11"
-Date: Sun, 16 Nov 2025 21:12:46 +0000
-Message-ID: <462378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "[Backport release-25.05] lockbook-desktop: 25.10.23 -> 25.11.11"
+Date: Sun, 16 Nov 2025 21:12:47 +0000
+Message-ID: <462378.patch.834eff581804@nixpkgs.nixlore.dev>
+In-Reply-To: <462378@nixpkgs.nixlore.dev>
+References: <462378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462378/commits/834eff5818047d0d3b89429c2d92da4e9328a285
 X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#460999
-
-Hey @SigmaSquadron I was wrong, and it is broken on 1.86 -- It's fine on `unstable` which is how I tested, which is obviously incorrect. In the future I'll do the pr review tool when we add a dependency (like we did with Hayro)-- we generally don't use any of the more recent features. We're also probably going to pin our project to whatever is on nix-stable so we have a more accurate representation of what works via our CI upstream.
-
-Excuses aside, is this the right way to restore the `stable` channel?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/462378
-base-commit: 416bd79ddf6c5c5937a7cd77438357400bfcdf8a
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index b242d118609d..5140f291ad1c 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "lockbook-desktop";
+-  version = "25.11.11";
++  version = "25.10.23";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = version;
+-    hash = "sha256-MHeNa0MfPOslop9bdA1+5qiY9/r0TXca+UsahgyA34A=";
++    hash = "sha256-WZ6XbsIqoLfVRtxnqBPaspQQPYdn4gOrsz5WPrKFiH4=";
+   };
+ 
+-  cargoHash = "sha256-whtucq2mmhp+UZYZS2MJ9jnIg7XOh4zziGD2lO710h8=";
++  cargoHash = "sha256-t7/UK/PwnUyw61mw9BlSQuT0qSeBKvFaKkS2ocmAViE=";
+ 
+   nativeBuildInputs = [
+     pkg-config
