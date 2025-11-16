@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-dns: 0.35.1 -> 0.36.0
-Date: Sun, 16 Nov 2025 20:05:29 +0000
-Message-ID: <462262.c3539304287@nixpkgs.nixlore.dev>
-In-Reply-To: <462262@nixpkgs.nixlore.dev>
-References: <462262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarlint-ls: fix wrapper to properly load analyzer plugins
+Date: Sun, 16 Nov 2025 20:06:38 +0000
+Message-ID: <462269.c3539307110@nixpkgs.nixlore.dev>
+In-Reply-To: <462269@nixpkgs.nixlore.dev>
+References: <462269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462262#issuecomment-3539304287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462269#issuecomment-3539307110
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 462262`
-Commit: `931071fb9a013c15877ff6ae7a80487c3493fdff`
+Command: `nixpkgs-review pr 462269`
+Commit: `5a9f9d5da79bf95b9fd3d7ede9845d24ffbc219e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.google-cloud-dns
-- python312Packages.google-cloud-dns.dist
-- python313Packages.google-cloud-dns
-- python313Packages.google-cloud-dns.dist
+- sonarlint-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sonarlint-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sonarlint-ls
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sonarlint-ls
