@@ -1,23 +1,28 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: All user passwords removed after update
-Date: Sun, 16 Nov 2025 02:00:53 +0000
-Message-ID: <462033.c3537365216@nixpkgs.nixlore.dev>
-In-Reply-To: <462033@nixpkgs.nixlore.dev>
-References: <462033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.4.17-31268 -> 4.1.5.11-31899 for darwin
+Date: Sun, 16 Nov 2025 02:01:38 +0000
+Message-ID: <461821.c3537366715@nixpkgs.nixlore.dev>
+In-Reply-To: <461821@nixpkgs.nixlore.dev>
+References: <461821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462033#issuecomment-3537365216
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461821#issuecomment-3537366715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hearing that reverting to an older generation didnt fix things just tells me that it was likely due to the power off.
+@Prince213 wants to merge this PR.
 
-Though to be sure, here's an experiment:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Prince213 is a maintainer of all touched packages.
 
-1. Chroot into your device and fix your passwords
-2. Load into the old generation, confirm things work
-3. Load into the new generation
-
-If it breaks yet again by 3, then it really was a generation issue, in which case you should link your config so we can diagnose better. Otherwise, it was corruption due to the sudden power outage.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
