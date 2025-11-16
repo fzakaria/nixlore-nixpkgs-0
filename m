@@ -1,17 +1,17 @@
-From: "budimanjojo" <budimanjojo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ansible-compat: 25.1.5 -> 25.8.1
-Date: Sun, 16 Nov 2025 06:35:05 +0000
-Message-ID: <460755.r3469696313@nixpkgs.nixlore.dev>
-In-Reply-To: <460755@nixpkgs.nixlore.dev>
-References: <460755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pycrdt-store: init at 0.1.3b1; python3Packages.pycrdt-websockets: 0.15.5 -> 0.16.0
+Date: Sun, 16 Nov 2025 06:46:30 +0000
+Message-ID: <461008.r3469722163@nixpkgs.nixlore.dev>
+In-Reply-To: <461008@nixpkgs.nixlore.dev>
+References: <461008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460755#pullrequestreview-3469696313
-X-GitHub-Login: budimanjojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461008#pullrequestreview-3469722163
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: budimanjojo <budimanjojo@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
