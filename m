@@ -1,31 +1,30 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.mkDerivation: pass --no-tmp-comp-dir to haddock
-Date: Sun, 16 Nov 2025 20:21:17 +0000
-Message-ID: <462361.patch.5b7296475fe2@nixpkgs.nixlore.dev>
-In-Reply-To: <462361@nixpkgs.nixlore.dev>
-References: <462361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin: drop
+Date: Sun, 16 Nov 2025 20:21:20 +0000
+Message-ID: <462329.c3539319924@nixpkgs.nixlore.dev>
+In-Reply-To: <462329@nixpkgs.nixlore.dev>
+References: <462329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462361/commits/5b7296475fe2027be0a76dc743b50fc2a299f4f3
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462329#issuecomment-3539319924
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this avoids file operations that are not needed in nixpkgs
----
- pkgs/development/haskell-modules/generic-builder.nix | 1 +
- 1 file changed, 1 insertion(+)
+> @mfrischknecht name should be drop instead of remove as far as I know, rest is good, and thanks for this thorough research btw.
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 4ff85fe5d540..cefd2927e1b5 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -806,6 +806,7 @@ lib.fix (
-             ${optionalString doHaddockQuickjump "--quickjump"} \
-             ${optionalString (isLibrary && hyperlinkSource) "--hyperlink-source"} \
-             ${optionalString enableParallelBuilding "--haddock-option=-j$NIX_BUILD_CORES"} \
-+            --haddock-option=--no-tmp-comp-dir \
-             ${lib.concatStringsSep " " haddockFlags}
-         ''}
-         runHook postHaddock
+Thanks :) I actually debated that, but couldn't readily find a reference in the committing conventions and decided to look at the PR list for inspiration. On second thought, looking at actually merged PRs would have been the better idea ;)
+
+I've updated the commit and the PR accordingly.
+
+---
+
+@infinisil Actually another update: I had another look at the updating/build fixing branch I had laying around, and this isn't _only_ a library as I had assumed (from the description [here](https://github.com/stevenlovegrove/Pangolin)). There are also tools packaged along with it:
+
+```
+$ ls /nix/store/lwja98s26bmhbs07z7a1w7i3fr1afr7k-pangolin-0.9.1/bin
+Plotter  VideoConvert  VideoJsonPrint  VideoJsonTransform  VideoViewer
+```
+
+Of course, that doesn't change the fact that it has been unmaintained and broke recently. But it could mean that the binaries have some users out there... I don't know if there's an appropriate "call for maintainers" we could do first?
