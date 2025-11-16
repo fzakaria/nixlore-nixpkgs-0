@@ -1,57 +1,34 @@
 From: "Ben Millwood" <thebenmachine+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] patchShebangs: Test 777 as well
-Date: Sun, 16 Nov 2025 18:35:29 +0000
-Message-ID: <462319.patch.ff8fbe16e131@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] patchShebangs: Reset restoreReadOnly to empty every loop
+Date: Sun, 16 Nov 2025 18:35:30 +0000
+Message-ID: <462319.patch.560f431c7369@nixpkgs.nixlore.dev>
 In-Reply-To: <462319@nixpkgs.nixlore.dev>
 References: <462319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319/commits/ff8fbe16e131587823c6497a1cf118973221797f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319/commits/560f431c736984090b472877979ce3d778942b3c
 X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the test now uses a single patchShebangs invocation for all the
-files, since I just found a bug that only arises when processing
-multiple files.
+`local` means function-local, not loop-local, so
+`restoreReadOnly` was staying true forever after being set true the
+first time.
 ---
- pkgs/test/stdenv/patch-shebangs.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/build-support/setup-hooks/patch-shebangs.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
-index 6473d1c04f01..12d26ccb5a97 100644
---- a/pkgs/test/stdenv/patch-shebangs.nix
-+++ b/pkgs/test/stdenv/patch-shebangs.nix
-@@ -164,7 +164,8 @@ let
-             . ${../../stdenv/generic/setup.sh}
-             . ${../../build-support/setup-hooks/patch-shebangs.sh}
-             mkdir -p $out/bin
--            for mode in 555 575 755 775
-+            modes=(555 575 755 775 777)
-+            for mode in "''${modes[@]}"
-             do
-               target=$out/bin/test-$mode
-               echo "#!/bin/bash" > "$target"
-@@ -174,11 +175,17 @@ let
-                 echo "chmod didn't set up test permissions as expected"
-                 exit 1
-               fi
--              original_perms=$(stat -c %a "$target")
--              patchShebangs "$target"
-+            done
-+            # This is structured as two loops + one patchShebangs so that at
-+            # least one test exercises patchShebangs on multiple scripts in one
-+            # invocation.
-+            patchShebangs $out/bin
-+            for mode in "''${modes[@]}"
-+            do
-+              target=$out/bin/test-$mode
-               new_perms=$(stat -c %a "$target")
--              if ! [ "$original_perms" = "$new_perms" ]; then
--                echo "Permissions changed from $original_perms to $new_perms"
-+              if ! [ "$mode" = "$new_perms" ]; then
-+                echo "Permissions changed from $mode to $new_perms"
-                 exit 1
-               fi
-             done
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index 5c583753f905..6ee5987f905d 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -133,7 +133,7 @@ patchShebangs() {
+                 sed -e "1 s|.*|#\!$escapedInterpreterLine|" "$f" > "$tmpFile"
+ 
+                 # Make original file writable if it is read-only
+-                local restoreReadOnly
++                local restoreReadOnly=
+                 if [[ ! -w "$f" ]]; then
+                     chmod u+w "$f"
+                     restoreReadOnly=true
