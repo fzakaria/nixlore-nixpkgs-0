@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.garminconnect: 0.2.33 -> 0.2.34
+Subject: [PATCH 078/100] pure-maps: 3.4.1 -> 3.4.2 (#466348)
 Date: Sun, 16 Nov 2025 19:53:21 +0000
-Message-ID: <462170.c3539200936@nixpkgs.nixlore.dev>
-In-Reply-To: <462170@nixpkgs.nixlore.dev>
-References: <462170@nixpkgs.nixlore.dev>
+Message-ID: <462340.patch.02c4a46e87d5@nixpkgs.nixlore.dev>
+In-Reply-To: <462340@nixpkgs.nixlore.dev>
+References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462170#issuecomment-3539200936
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/02c4a46e87d5a883f1ee292f5f84f6ffa2634693
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462170`
-Commit: `70f487241a5a5978fa3816b4851fe7f890077257`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-custom-components.garmin_connect
-- python312Packages.garminconnect
-- python312Packages.garminconnect.dist
-- python313Packages.garminconnect
-- python313Packages.garminconnect.dist
+[nixlore: commit 02c4a46e87d5a883f1ee292f5f84f6ffa2634693 is a merge and has no patch of its own.]
