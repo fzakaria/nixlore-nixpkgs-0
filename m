@@ -1,37 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.ppdeep: 20250625 -> 20251115
-Date: Sun, 16 Nov 2025 19:52:58 +0000
-Message-ID: <462343.patch.f7718a9c24af@nixpkgs.nixlore.dev>
-In-Reply-To: <462343@nixpkgs.nixlore.dev>
-References: <462343@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.django-filer: remove disabled
+Date: Sun, 16 Nov 2025 19:52:59 +0000
+Message-ID: <462340.patch.b38ec51ba5df@nixpkgs.nixlore.dev>
+In-Reply-To: <462340@nixpkgs.nixlore.dev>
+References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462343/commits/f7718a9c24afbdd6c4b107870d197ce258507bbf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/b38ec51ba5df20692c924847b004cff80689c590
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ppdeep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django-filer/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ppdeep/default.nix b/pkgs/development/python-modules/ppdeep/default.nix
-index a29e4e2d498c..23e5d184daaa 100644
---- a/pkgs/development/python-modules/ppdeep/default.nix
-+++ b/pkgs/development/python-modules/ppdeep/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "ppdeep";
--  version = "20250625";
-+  version = "20251115";
+diff --git a/pkgs/development/python-modules/django-filer/default.nix b/pkgs/development/python-modules/django-filer/default.nix
+index 3fd211048560..3981823ce144 100644
+--- a/pkgs/development/python-modules/django-filer/default.nix
++++ b/pkgs/development/python-modules/django-filer/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   django,
+-  pythonOlder,
+   pytestCheckHook,
+   django-polymorphic,
+   setuptools,
+@@ -19,8 +18,6 @@ buildPythonPackage rec {
+   version = "3.4.1";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-t9pQ5U7ZvXkyY4K28vUfNxgW8ElaUjPe4jqUafh6Kng=";
-+    hash = "sha256-xv21EXsO6/vpGhF7PIn03l0WGnoMGi0wI6BlpnZye3w=";
-   };
- 
-   build-system = [ setuptools ];
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "django-cms";
+     repo = "django-filer";
