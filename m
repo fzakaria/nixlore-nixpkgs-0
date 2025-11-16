@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tofu-ls: 0.1.1 -> 0.2.0
-Date: Sun, 16 Nov 2025 17:47:44 +0000
-Message-ID: <462292.merged.1763315264@nixpkgs.nixlore.dev>
-In-Reply-To: <462292@nixpkgs.nixlore.dev>
-References: <462292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottom: use `writableTmpDirAsHomeHook`
+Date: Sun, 16 Nov 2025 17:47:59 +0000
+Message-ID: <462295.rc2532120170@nixpkgs.nixlore.dev>
+In-Reply-To: <462295.rc2532114383@nixpkgs.nixlore.dev>
+References: <462295@nixpkgs.nixlore.dev> <462295.rc2532114383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462292
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462295#discussion_r2532120170
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d84d265293a4c34b0d327a27a7dddbddc6ab7305.
+> diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
+> @@ -35,24 +40,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    nativeInstallCheckInputs = [
+>      versionCheckHook
+> +    writableTmpDirAsHomeHook
+>    ];
+>    versionCheckProgram = "${placeholder "out"}/bin/btm";
+> -
+> -  BTM_GENERATE = true;
+> +  versionCheckProgramArg = "--version";
+
+First it tries `--help`, I added this to avoid trying `--help` :)
