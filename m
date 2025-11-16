@@ -1,22 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: enable risc-v
-Date: Sun, 16 Nov 2025 09:38:19 +0000
-Message-ID: <461813.rc2531780579@nixpkgs.nixlore.dev>
-In-Reply-To: <461813.patch.bd4121384165@nixpkgs.nixlore.dev>
-References: <461813@nixpkgs.nixlore.dev> <461813.patch.bd4121384165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] elmPackages: migrate easily doable packages from internal nodePackages
+Date: Sun, 16 Nov 2025 09:39:59 +0000
+Message-ID: <461751.r3470006803@nixpkgs.nixlore.dev>
+In-Reply-To: <461751@nixpkgs.nixlore.dev>
+References: <461751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461813#discussion_r2531780579
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751#pullrequestreview-3470006803
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-> @@ -87,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
->      "--disable-legacy-actions"
->      "--with-arm"
->      "--with-aarch64"
-> +    "--with-riscv64"
+Approved.
 
-Looking at https://github.com/linux-audit/audit-userspace/blob/f3a49fea27a56dc7629681d01a3d70750640e70c/configure.ac#L359, isn't the flag called `--with-riscv` ?
+Not happy of including binary files in nixpkgs, but still better than having this node2nix file.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
