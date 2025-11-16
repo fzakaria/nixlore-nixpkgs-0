@@ -1,30 +1,52 @@
 From: "ritishDas" <ritishdas116@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] add-astm added githubId
-Date: Sun, 16 Nov 2025 05:30:05 +0000
-Message-ID: <462139.patch.78f2f61951b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] added astm description and finalAttrs:{}
+Date: Sun, 16 Nov 2025 05:30:06 +0000
+Message-ID: <462139.patch.1f5ee42f0292@nixpkgs.nixlore.dev>
 In-Reply-To: <462139@nixpkgs.nixlore.dev>
 References: <462139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462139/commits/78f2f61951b78b1d0a3a11d6f036e16f6cbaa8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462139/commits/1f5ee42f0292d97b0cbfb28ea525e5eed28ff5d5
 X-GitHub-Login: ritishDas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/as/astm/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2e07bbd256ce..03ffcae152fb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22210,6 +22210,7 @@
-     email = "ritishdas116@outlook.com";
-     name = "Ritish";
-     github = "ritishDas";
-+    githubId = 142479626;
+diff --git a/pkgs/by-name/as/astm/package.nix b/pkgs/by-name/as/astm/package.nix
+index 4223b4ae1da0..ea651f41f79f 100644
+--- a/pkgs/by-name/as/astm/package.nix
++++ b/pkgs/by-name/as/astm/package.nix
+@@ -5,14 +5,14 @@
+   fetchFromGitHub,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "astm";
+   version = "1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ritishDas";
+-    rev = "ff213b8e42f793ef67821ad9834c07293946c475";
+     repo = "astm";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ZBg2MHAD5CVzaG4kwO447I78x/ZZKoJw/6ZFYp5EW9w=";
    };
-   rixed = {
-     email = "rixed-github@happyleptic.org";
+ 
+@@ -34,10 +34,10 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
+-    description = "Asset Manager (astm)";
++    description = "Asset Manager (astm) is a asset manager to store components in your device kinda like a mini personal shadcn/ui.";
+     homepage = "https://github.com/ritishDas/astm";
+     license = lib.licenses.mit; # or whatever applies
+     maintainers = with lib.maintainers; [ ritishDas ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
