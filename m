@@ -1,41 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tigerbeetle: 0.16.63 -> 0.16.64
-Date: Sun, 16 Nov 2025 21:40:50 +0000
-Message-ID: <462388.patch.79d8149f65ee@nixpkgs.nixlore.dev>
-In-Reply-To: <462388@nixpkgs.nixlore.dev>
-References: <462388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.26.0 -> 2.27.0
+Date: Sun, 16 Nov 2025 21:41:22 +0000
+Message-ID: <462293.c3539392021@nixpkgs.nixlore.dev>
+In-Reply-To: <462293@nixpkgs.nixlore.dev>
+References: <462293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462388/commits/79d8149f65ee2ed17a488a4eed888b83eace58ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462293#issuecomment-3539392021
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tigerbeetle/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-index 2fee191844a5..238d76d5b923 100644
---- a/pkgs/by-name/ti/tigerbeetle/package.nix
-+++ b/pkgs/by-name/ti/tigerbeetle/package.nix
-@@ -10,14 +10,14 @@ let
-   platform =
-     if stdenvNoCC.hostPlatform.isDarwin then "universal-macos" else stdenvNoCC.hostPlatform.system;
-   hash = builtins.getAttr platform {
--    "universal-macos" = "sha256-OkI7V3cGQv++jb9Y7mGSYZsTq/kzZ/bhM88Ol9XrqJ8=";
--    "x86_64-linux" = "sha256-3BxKah022TRJZ8QstUq+sgykTA+wJ6HfyzS6x2+IF+U=";
--    "aarch64-linux" = "sha256-sbnWYIMJZTKDwIT+mpnjiGyX1GnyQbYMckKklMtLfDc=";
-+    "universal-macos" = "sha256-74jFArNZsN0MhUWq1OQqk0EKDuenACf92HwdlT6zyrU=";
-+    "x86_64-linux" = "sha256-J2KuqRtN/7ZhvQcERz7mn5XZon8R/eoewtzRVa+QiMU=";
-+    "aarch64-linux" = "sha256-oYNWkIQIiSgiUrbUH7IRpM8dy2hzqEJttGKGsCybHRU=";
-   };
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tigerbeetle";
--  version = "0.16.63";
-+  version = "0.16.64";
- 
-   src = fetchzip {
-     url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/${finalAttrs.version}/tigerbeetle-${platform}.zip";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462293`
+Commit: `228c23c311acbc76e008164ab357f579f6c946cf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- arcanechat-tui
+- arcanechat-tui.dist
+- deltachat-repl
+- deltachat-rpc-server
+- libdeltachat
+- python312Packages.deltachat
+- python312Packages.deltachat-rpc-client
+- python312Packages.deltachat-rpc-client.dist
+- python312Packages.deltachat.dist
+- python312Packages.deltachat2
+- python312Packages.deltachat2.dist
+- python313Packages.deltachat
+- python313Packages.deltachat-rpc-client
+- python313Packages.deltachat-rpc-client.dist
+- python313Packages.deltachat.dist
+- python313Packages.deltachat2
+- python313Packages.deltachat2.dist
