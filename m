@@ -1,53 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asdf-astropy: reduce test dependencies
-Date: Sun, 16 Nov 2025 19:29:45 +0000
-Message-ID: <462335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asdf-astropy: reduce test dependencies
+Date: Sun, 16 Nov 2025 19:29:46 +0000
+Message-ID: <462335.patch.5073d5c3421c@nixpkgs.nixlore.dev>
+In-Reply-To: <462335@nixpkgs.nixlore.dev>
+References: <462335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462335/commits/5073d5c3421c95409bf006776a2fadd62dcddc83
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/asdf-astropy/default.nix       | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462335
-base-commit: 541de1f95d82d7813b491cddd306fb781668bc1c
+diff --git a/pkgs/development/python-modules/asdf-astropy/default.nix b/pkgs/development/python-modules/asdf-astropy/default.nix
+index 630ff8e349d4..92c8ce75b908 100644
+--- a/pkgs/development/python-modules/asdf-astropy/default.nix
++++ b/pkgs/development/python-modules/asdf-astropy/default.nix
+@@ -9,12 +9,13 @@
+   fetchFromGitHub,
+   numpy,
+   packaging,
+-  pytest-astropy,
++  pytest-astropy-header,
++  pytest-doctestplus,
+   pytestCheckHook,
+-  pythonOlder,
+   scipy,
+   setuptools-scm,
+   setuptools,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,8 +23,6 @@ buildPythonPackage rec {
+   version = "0.8.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
+     owner = "astropy";
+     repo = "asdf-astropy";
+@@ -47,17 +46,15 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    pytest-astropy
++    pytest-astropy-header
++    pytest-doctestplus
+     pytestCheckHook
+     scipy
++    writableTmpDirAsHomeHook
+   ];
+ 
+   pythonImportsCheck = [ "asdf_astropy" ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+   meta = with lib; {
+     description = "Extension library for ASDF to provide support for Astropy";
+     homepage = "https://github.com/astropy/asdf-astropy";
