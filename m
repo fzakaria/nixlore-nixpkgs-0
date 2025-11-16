@@ -1,55 +1,46 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] newsflash: 4.1.4 -> 4.2.1
-Date: Sun, 16 Nov 2025 19:14:51 +0000
-Message-ID: <462330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] newsflash: prefer nix-update-script over gitUpdater
+Date: Sun, 16 Nov 2025 19:14:52 +0000
+Message-ID: <462330.patch.374bafe5144a@nixpkgs.nixlore.dev>
+In-Reply-To: <462330@nixpkgs.nixlore.dev>
+References: <462330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462330/commits/374bafe5144abe464903e52e1e2e194db63753d8
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/news-flash/news_flash_gtk/-/raw/v.4.2.1/data/io.gitlab.news_flash.NewsFlash.appdata.xml.in.in#:~:text=%3Crelease%20version=%224.2.1%22,%3C/release%3E
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ne/newsflash/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462330
-base-commit: 8eb5026a648fa55e8fd851c3d06c3aa4671199f1
+diff --git a/pkgs/by-name/ne/newsflash/package.nix b/pkgs/by-name/ne/newsflash/package.nix
+index ec206d87410c..e5fbc803a9d7 100644
+--- a/pkgs/by-name/ne/newsflash/package.nix
++++ b/pkgs/by-name/ne/newsflash/package.nix
+@@ -22,7 +22,7 @@
+   glib-networking,
+   librsvg,
+   gst_all_1,
+-  gitUpdater,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -94,9 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
+   # For https://gitlab.com/news-flash/news_flash_gtk/-/blob/8e5fc4acf5ca6be5b8cd616466a17e7a273f9dda/src/meson.build#L47
+   env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
+ 
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v.";
+-    ignoredVersions = "(alpha|beta|rc)";
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v.(\\d+\\.\\d+\\.\\d+)$"
++    ];
+   };
+ 
+   meta = {
