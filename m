@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman: use `finalAttrs` pattern
-Date: Sun, 16 Nov 2025 17:03:12 +0000
-Message-ID: <462057.c3538952211@nixpkgs.nixlore.dev>
-In-Reply-To: <462057@nixpkgs.nixlore.dev>
-References: <462057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottom: use `writableTmpDirAsHomeHook`
+Date: Sun, 16 Nov 2025 17:03:16 +0000
+Message-ID: <462295.c3538952397@nixpkgs.nixlore.dev>
+In-Reply-To: <462295@nixpkgs.nixlore.dev>
+References: <462295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462057#issuecomment-3538952211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462295#issuecomment-3538952397
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +27,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - vdemeester
-> - saschagrunert
+> - berbiche
+> - gepbird
 
 :x: Pull Request could not be merged (#305350)
