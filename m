@@ -1,39 +1,30 @@
 From: "Benjamin" <gabonnie1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] robloxapid: fix doc build fail by avoiding pkgs in default
-Date: Sun, 16 Nov 2025 07:09:15 +0000
-Message-ID: <462157.patch.590b6fdca80b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests: register robloxapid test in all-tests.nix
+Date: Sun, 16 Nov 2025 07:09:16 +0000
+Message-ID: <462157.patch.35ed3b29522b@nixpkgs.nixlore.dev>
 In-Reply-To: <462157@nixpkgs.nixlore.dev>
 References: <462157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462157/commits/590b6fdca80b1e76a09c5978f7e7369902c8f94c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462157/commits/35ed3b29522bdd96714cc339b491a47eed01bd22
 X-GitHub-Login: t7ru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/robloxapid.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/misc/robloxapid.nix b/nixos/modules/services/misc/robloxapid.nix
-index 3fd71fe4bde8..34a559ca8e75 100644
---- a/nixos/modules/services/misc/robloxapid.nix
-+++ b/nixos/modules/services/misc/robloxapid.nix
-@@ -12,13 +12,14 @@ in
-     enable = lib.mkEnableOption "RobloxAPID daemon";
-     package = lib.mkOption {
-       type = lib.types.package;
--      default = pkgs.robloxapid;
-+      default = null;
-+      defaultText = lib.literalExpression "pkgs.robloxapid";
-       description = "RobloxAPID package to run.";
-     };
-     configFile = lib.mkOption {
-       type = lib.types.path;
-       default = "/etc/robloxapid/config.json";
--      description = lib.mdDoc ''
-+      description = ''
-         Path to the `config.json` file for RobloxAPID.
- 
-         Since this configuration contains secrets (passwords, API keys), it is
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3ebcadf90136..eaa36ae0f912 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1334,6 +1334,7 @@ in
+   rke2 = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./rke2 { };
+   rkvm = handleTest ./rkvm { };
+   rmfakecloud = runTest ./rmfakecloud.nix;
++  robloxapid = runTest ./robloxapid.nix;
+   robustirc-bridge = runTest ./robustirc-bridge.nix;
+   rosenpass = runTest ./rosenpass.nix;
+   roundcube = runTest ./roundcube.nix;
