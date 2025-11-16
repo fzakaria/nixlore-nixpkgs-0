@@ -1,33 +1,48 @@
-From: "Jappie3" <jappie3+git@jappie.dev>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] libirc: fix build for cmake4
-Date: Sun, 16 Nov 2025 19:52:46 +0000
-Message-ID: <462340.patch.385979548c9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/anki-sync-server: fix NixOS test
+Date: Sun, 16 Nov 2025 19:52:47 +0000
+Message-ID: <462340.patch.6ad70c17467a@nixpkgs.nixlore.dev>
 In-Reply-To: <462340@nixpkgs.nixlore.dev>
 References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/385979548c9b9c351137f8915ed5178676840f12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/6ad70c17467a2ab1c242d73589bef2341bfd2ef0
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libirc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/anki-sync-server.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libirc/default.nix b/pkgs/development/libraries/libirc/default.nix
-index d14179fd571a..69f934e9604a 100644
---- a/pkgs/development/libraries/libirc/default.nix
-+++ b/pkgs/development/libraries/libirc/default.nix
-@@ -19,6 +19,10 @@ stdenv.mkDerivation {
+diff --git a/nixos/tests/anki-sync-server.nix b/nixos/tests/anki-sync-server.nix
+index 07794db35b09..014e876fa5ec 100644
+--- a/nixos/tests/anki-sync-server.nix
++++ b/nixos/tests/anki-sync-server.nix
+@@ -4,11 +4,21 @@ let
+     #!${pkgs.python3}/bin/python
  
-   nativeBuildInputs = [ cmake ];
+     import sys
++    import os
  
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail 'cmake_minimum_required(VERSION 3.0)' 'cmake_minimum_required(VERSION 3.10)'
-+  '';
+-    # get site paths from anki itself
+-    from runpy import run_path
+-    run_path("${pkgs.anki}/bin/.anki-wrapped")
+-    import anki
++    # anki is built with buildPythonApplication.
++    # anki.lib is not a 'proper' python library, meaning it
++    # is not recognized in 'withPackages' (due to hasPythonModule in
++    # https://github.com/NixOS/nixpkgs/blob/7ef35a9f3abb638647d68b10cccae549094b8054/pkgs/development/interpreters/python/python-packages-base.nix#L89
++    # and contains the collection of all python libraries used
++    # by anki rather than just the anki itself.
++    anki_libs = "${pkgs.anki.lib}/${pkgs.python3.sitePackages}"
++    if not os.path.isdir(anki_libs):
++      print(f"'{anki_libs}' not found, possible python version mismatch")
++      exit(1)
++    sys.path.append(anki_libs)
 +
-   cmakeFlags = [
-     "-DQT5_BUILD=1"
-     "-DQt5Core_DIR=${qtbase.dev}/lib/cmake/Qt5Core"
++    import anki.collection
+ 
+     col = anki.collection.Collection('test_collection')
+     endpoint = 'http://localhost:27701'
