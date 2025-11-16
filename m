@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.66.1 -> 0.67.0
-Date: Sun, 16 Nov 2025 22:29:57 +0000
-Message-ID: <462280.merged.1763332197@nixpkgs.nixlore.dev>
-In-Reply-To: <462280@nixpkgs.nixlore.dev>
-References: <462280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-tuwunel: fix gcc & rustc leaking into closure
+Date: Sun, 16 Nov 2025 22:30:00 +0000
+Message-ID: <462394.rc2532285598@nixpkgs.nixlore.dev>
+In-Reply-To: <462394.patch.6454b7c5f078@nixpkgs.nixlore.dev>
+References: <462394@nixpkgs.nixlore.dev> <462394.patch.6454b7c5f078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462280
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462394#discussion_r2532285598
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bbaa19df9a41ead91ec695a73383067c1a8808a.
+> diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+> @@ -158,6 +159,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      '';
+>    doCheck = true;
+>  
+> +  postInstall = ''
+> +    # fix rustc leaking into the runtime closure (it writes crate compilation commands into the executable)
+> +    sed -i 's|${rustc-unwrapped}|/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-${rustc-unwrapped.name}|g' $out/bin/tuwunel
+
+you could use nuke-refs instead
