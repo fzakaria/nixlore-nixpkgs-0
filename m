@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvi: cleanup and fix darwin build
-Date: Sun, 16 Nov 2025 14:10:44 +0000
-Message-ID: <462214.r3470214203@nixpkgs.nixlore.dev>
-In-Reply-To: <462214@nixpkgs.nixlore.dev>
-References: <462214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swt: 4.34 -> 4.38M3
+Date: Sun, 16 Nov 2025 14:11:07 +0000
+Message-ID: <462225.rc2531982113@nixpkgs.nixlore.dev>
+In-Reply-To: <462225.patch.f73c533616f7@nixpkgs.nixlore.dev>
+References: <462225@nixpkgs.nixlore.dev> <462225.patch.f73c533616f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462214#pullrequestreview-3470214203
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225#discussion_r2531982113
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
+> @@ -9,29 +9,29 @@
+> [...]
+> -stdenv.mkDerivation (finalAttrs: {
+> +stdenv.mkDerivation (finalAttrs: rec {
+>    pname = "swt";
+> -  version = "4.34";
+> -  fullVersion = "${finalAttrs.version}-202411201800";
+> -
+> +  version = "4.38M3";
+> +  # do not use `finalAttrs.version` below, as the URL would never exist
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+I too don't understand this comment.
