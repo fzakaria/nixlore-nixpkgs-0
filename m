@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-server: 1.4.2 -> 1.4.3
-Date: Sun, 16 Nov 2025 11:34:29 +0000
-Message-ID: <461810.closed.1763292869@nixpkgs.nixlore.dev>
-In-Reply-To: <461810@nixpkgs.nixlore.dev>
-References: <461810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] treewide: remove obsolete instances of darwinMinVersionHook
+Date: Sun, 16 Nov 2025 11:35:41 +0000
+Message-ID: <462019.c3538579370@nixpkgs.nixlore.dev>
+In-Reply-To: <462019@nixpkgs.nixlore.dev>
+References: <462019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461810
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462019#issuecomment-3538579370
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Build failures are all unrelated and were already listed on https://zh.fail/failed/all.html
