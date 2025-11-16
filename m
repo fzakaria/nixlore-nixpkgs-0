@@ -1,17 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadcn: unbreak
-Date: Sun, 16 Nov 2025 12:18:04 +0000
-Message-ID: <461091.c3538693262@nixpkgs.nixlore.dev>
-In-Reply-To: <461091@nixpkgs.nixlore.dev>
-References: <461091@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: the app is not starting
+Date: Sun, 16 Nov 2025 12:19:51 +0000
+Message-ID: <461072.c3538694722@nixpkgs.nixlore.dev>
+In-Reply-To: <461072@nixpkgs.nixlore.dev>
+References: <461072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461091#issuecomment-3538693262
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461072#issuecomment-3538694722
+X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix!
+> `env QT_QPA_PLATFORMTHEME=a-platform-theme-that-doesnt-exist prismlauncher`
 
-I didn't think this package had any users, so I was considering dropping it. But since I see interest, I'll raise a PR soon to bump the version, there's a major version bump pending.
+yeah it didn't work
