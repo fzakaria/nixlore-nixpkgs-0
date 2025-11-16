@@ -1,17 +1,17 @@
-From: "maxmosk" <maxmosk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spi-tools: init at 1.0.2
-Date: Sun, 16 Nov 2025 13:21:24 +0000
-Message-ID: <462036.rc2531954233@nixpkgs.nixlore.dev>
-In-Reply-To: <462036.rc2531029072@nixpkgs.nixlore.dev>
-References: <462036@nixpkgs.nixlore.dev> <462036.rc2531029072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photonvision: Update wrong hash for aarch64
+Date: Sun, 16 Nov 2025 13:42:30 +0000
+Message-ID: <461902.r3470201579@nixpkgs.nixlore.dev>
+In-Reply-To: <461902@nixpkgs.nixlore.dev>
+References: <461902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462036#discussion_r2531954233
-X-GitHub-Login: maxmosk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461902#pullrequestreview-3470201579
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spi-tools/package.nix b/pkgs/by-name/sp/spi-tools/package.nix
+Approved.
 
-Done. Is it ok now?
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
