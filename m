@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.oracle_oci: 7.25.0 -> 7.26.1
-Date: Sun, 16 Nov 2025 22:31:15 +0000
-Message-ID: <462315.merged.1763332275@nixpkgs.nixlore.dev>
-In-Reply-To: <462315@nixpkgs.nixlore.dev>
-References: <462315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: switch to binary wrapper
+Date: Sun, 16 Nov 2025 22:31:31 +0000
+Message-ID: <462400.c3539429738@nixpkgs.nixlore.dev>
+In-Reply-To: <462400@nixpkgs.nixlore.dev>
+References: <462400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462315
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462400#issuecomment-3539429738
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 471a3c9d13c94131593f8c896e0ab79b3e53228c.
+Tested for Darwin and it works. All arguments used are supported by binary flavor. Will unlock for merge once I test on Linux too.
