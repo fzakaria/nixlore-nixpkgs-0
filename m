@@ -1,30 +1,55 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boxflat: relax pygobject dependency
-Date: Sun, 16 Nov 2025 20:03:07 +0000
-Message-ID: <462349.patch.0207ff62120b@nixpkgs.nixlore.dev>
-In-Reply-To: <462349@nixpkgs.nixlore.dev>
-References: <462349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stac-validator: 3.10.1 -> 3.10.2
+Date: Sun, 16 Nov 2025 20:04:38 +0000
+Message-ID: <462334.c3539296124@nixpkgs.nixlore.dev>
+In-Reply-To: <462334@nixpkgs.nixlore.dev>
+References: <462334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462349/commits/0207ff62120b376b1469b223388cd2d2e09c94b0
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462334#issuecomment-3539296124
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boxflat/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
-index 0a39c938d4db..8d5736ee9357 100644
---- a/pkgs/by-name/bo/boxflat/package.nix
-+++ b/pkgs/by-name/bo/boxflat/package.nix
-@@ -49,6 +49,7 @@ python3Packages.buildPythonPackage rec {
-     "psutil"
-     "evdev"
-     "pycairo"
-+    "pygobject"
-     "PyYAML"
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 462334`
+Commit: [`721abb6e2d12c5ec54e656ffe19b990a59a08dfe`](https://github.com/NixOS/nixpkgs/commit/721abb6e2d12c5ec54e656ffe19b990a59a08dfe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/721abb6e2d12c5ec54e656ffe19b990a59a08dfe..pull/462334/head))
+Merge: [`030c8cc196602c46f8309d929c18490db04061dc`](https://github.com/NixOS/nixpkgs/commit/030c8cc196602c46f8309d929c18490db04061dc)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19411136169
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator
+- stac-validator.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator
+- stac-validator.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator
+- stac-validator.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator
+- stac-validator.dist
