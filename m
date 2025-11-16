@@ -1,15 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djv: pin ffmpeg dependency to version 7
-Date: Sun, 16 Nov 2025 15:30:47 +0000
-Message-ID: <462252.merged.1763307047@nixpkgs.nixlore.dev>
-In-Reply-To: <462252@nixpkgs.nixlore.dev>
-References: <462252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] thunderbird-140-unwrapped: 140.4.0esr -> 140.5.0esr
+Date: Sun, 16 Nov 2025 15:30:58 +0000
+Message-ID: <462270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462252
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d29a06701352c3d51f862351f596f043366fb4.
+Bot-based backport to `release-25.05`, triggered by a label in #462173.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462270
+base-commit: cec38dec00df26a901eb8b424d53bbb3bcc72eec
