@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 0.4.0-unstable-2025-11-05 -> 0.4.0-unstable-2025-11-12
-Date: Sun, 16 Nov 2025 19:21:03 +0000
-Message-ID: <462332.patch.b0ac9a1f69de@nixpkgs.nixlore.dev>
-In-Reply-To: <462332@nixpkgs.nixlore.dev>
-References: <462332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] newsflash: 4.1.4 -> 4.2.1
+Date: Sun, 16 Nov 2025 19:21:53 +0000
+Message-ID: <462330.rc2532174969@nixpkgs.nixlore.dev>
+In-Reply-To: <462330.patch.4a321d26ad52@nixpkgs.nixlore.dev>
+References: <462330@nixpkgs.nixlore.dev> <462330.patch.4a321d26ad52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462332/commits/b0ac9a1f69deea9fde0497a5e3611455ae02001b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462330#discussion_r2532174969
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ne/newsflash/package.nix b/pkgs/by-name/ne/newsflash/package.nix
+> @@ -91,17 +90,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      "^v.(\\d+\\.\\d+\\.\\d+)$"
+> +    ];
+>    };
+>  
+>    meta = {
+>      description = "Modern feed reader designed for the GNOME desktop";
+>      homepage = "https://gitlab.com/news-flash/news_flash_gtk";
+> +    changelog = "https://gitlab.com/news-flash/news_flash_gtk/-/raw/${finalAttrs.src.tag}/data/io.gitlab.news_flash.NewsFlash.appdata.xml.in.in#:~:text=%3Crelease%20version=%22${finalAttrs.version}%22,%3C/release%3E";
 
-diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
-index 135f5710e008..5cb105c0a024 100644
---- a/pkgs/by-name/ch/chirp/package.nix
-+++ b/pkgs/by-name/ch/chirp/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "chirp";
--  version = "0.4.0-unstable-2025-11-05";
-+  version = "0.4.0-unstable-2025-11-12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kk7ds";
-     repo = "chirp";
--    rev = "0d2703ecad8b055a33220de592dc11bcbc153a20";
--    hash = "sha256-5O0bmxVpmAkonRInl3L2MplYnZSkkFVLRd4bz59HFv4=";
-+    rev = "7c1d614e74b590f84f1e01bf735143d1de017fcb";
-+    hash = "sha256-o6bkA/Xjv0Q8oQE/aAUEYOqlZfEXn3rcDfFfhqm6TTE=";
-   };
- 
-   nativeBuildInputs = [
+Probably now the longest changelog url in nixpkgs, but it works 😅 (at least in browsers that support [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments))
