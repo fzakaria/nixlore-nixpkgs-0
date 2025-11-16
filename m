@@ -1,59 +1,30 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_python3Packages.pykrige:_1.7.2_=E2=86=92_1.7.3?=
-Date: Sun, 16 Nov 2025 19:39:23 +0000
-Message-ID: <462338.patch.c29619a0f3df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pykrige: adopt by geospatial team
+Date: Sun, 16 Nov 2025 19:39:24 +0000
+Message-ID: <462338.patch.5478898b2842@nixpkgs.nixlore.dev>
 In-Reply-To: <462338@nixpkgs.nixlore.dev>
 References: <462338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462338/commits/c29619a0f3dfd7537d562bdf67934c8550d8b031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462338/commits/5478898b28421d3012ebd5c2d4be2519927487b3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pykrige/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pykrige/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pykrige/default.nix b/pkgs/development/python-modules/pykrige/default.nix
-index 477d55aaecb9..26db00f38ffc 100644
+index 26db00f38ffc..be69db1358b1 100644
 --- a/pkgs/development/python-modules/pykrige/default.nix
 +++ b/pkgs/development/python-modules/pykrige/default.nix
-@@ -5,6 +5,7 @@
- 
-   # build-system
-   cython,
-+  pentapy,
-   setuptools,
-   setuptools-scm,
- 
-@@ -21,25 +22,20 @@
- 
- buildPythonPackage rec {
-   pname = "pykrige";
--  version = "1.7.2";
-+  version = "1.7.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "GeoStat-Framework";
-     repo = "PyKrige";
-     tag = "v${version}";
--    hash = "sha256-9f8SNlt4qiTlXgx2ica9Y8rmnYzQ5VarvFRfoZ9bSsY=";
-+    hash = "sha256-zdszmT1LEfYBWzd+m2nITtl0lZHyU0fzszYxANQS6yU=";
+@@ -66,6 +66,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GeoStat-Framework/PyKrige";
+     changelog = "https://github.com/GeoStat-Framework/PyKrige/blob/v${version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+-    maintainers = [ lib.maintainers.sikmir ];
++    teams = [ lib.teams.geospatial ];
    };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "numpy>=2.0.0rc1,<2.3; python_version >= '3.9'" "numpy>=2.0.0" \
--      --replace-fail "Cython>=3.0.10,<3.1.0" "Cython>=3.1.0,<4.0.0"
--  '';
--
-   build-system = [
-     cython
-     numpy
-+    pentapy
-     scipy
-     setuptools
-     setuptools-scm
+ }
