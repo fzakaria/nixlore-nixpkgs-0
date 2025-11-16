@@ -1,28 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-ui-server: 2.43.2 -> 2.43.3
-Date: Sun, 16 Nov 2025 22:13:27 +0000
-Message-ID: <462342.c3539417325@nixpkgs.nixlore.dev>
-In-Reply-To: <462342@nixpkgs.nixlore.dev>
-References: <462342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: remove git build dependency
+Date: Sun, 16 Nov 2025 22:13:48 +0000
+Message-ID: <462056.c3539417573@nixpkgs.nixlore.dev>
+In-Reply-To: <462056@nixpkgs.nixlore.dev>
+References: <462056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462342#issuecomment-3539417325
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462056#issuecomment-3539417573
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@breakds wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :x: breakds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: breakds is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 462056`
+Commit: `4d01fc544b7d4313ebd9758a3dc83630f39ab064`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
+- tabby
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
+- tabby
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- ramalama
+- ramalama.dist
+
+  :white_check_mark: 3 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- tabby
