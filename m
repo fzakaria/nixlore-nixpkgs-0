@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses.plugins: Remove Apache ivyde, iyvderv, ivyant and ivy plugins
-Date: Sun, 16 Nov 2025 13:58:31 +0000
-Message-ID: <461935.c3538782348@nixpkgs.nixlore.dev>
-In-Reply-To: <461935@nixpkgs.nixlore.dev>
-References: <461935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-container-toolkit: disable create-symlinks hook
+Date: Sun, 16 Nov 2025 13:59:41 +0000
+Message-ID: <461949.rc2531975173@nixpkgs.nixlore.dev>
+In-Reply-To: <461949.patch.df483ccf9f70@nixpkgs.nixlore.dev>
+References: <461949@nixpkgs.nixlore.dev> <461949.patch.df483ccf9f70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461935#issuecomment-3538782348
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461949#discussion_r2531975173
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, if we add such throws as aliases, we need to conditionally add them based on `config.allowAliases`, otherwise CI complains about it during the full evaluation. Pushed a commit to fix that.
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -232,12 +232,8 @@
+> [...]
+> -                hostPath = "${lib.getLib nvidia-driver}/etc";
+> -                containerPath = "${lib.getLib nvidia-driver}/etc";
+> -              }
+> -              {
+> -                hostPath = "${lib.getLib nvidia-driver}/share";
+> -                containerPath = "${lib.getLib nvidia-driver}/share";
+> +                hostPath = "${lib.getLib nvidia-driver}";
+> +                containerPath = "${lib.getLib nvidia-driver}";
+
+Not a blocker: why did we have the more granular mounts previously, and why do we lump them together now?
