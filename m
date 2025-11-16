@@ -1,45 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] qutebrowser: fix loading libwayland-client
+Subject: [PATCH 1/1] python313Packages.pyswitchbot: 0.72.1 -> 0.73.0
 Date: Sun, 16 Nov 2025 19:53:09 +0000
-Message-ID: <462340.patch.8f75ca3dcc7f@nixpkgs.nixlore.dev>
-In-Reply-To: <462340@nixpkgs.nixlore.dev>
-References: <462340@nixpkgs.nixlore.dev>
+Message-ID: <462344.patch.b66358a004c8@nixpkgs.nixlore.dev>
+In-Reply-To: <462344@nixpkgs.nixlore.dev>
+References: <462344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/8f75ca3dcc7fb16ae6b2ff7849fb2b6e0b8ba484
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462344/commits/b66358a004c82d6cc167f45baf4265acd6001828
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously `qutebrowser --version` resulted in
+Diff: https://github.com/Danielhiversen/pySwitchbot/compare/0.72.1...0.73.0
 
-    Qt Platform: wayland (Error: wayland-client library not found)
+Changelog: https://github.com/Danielhiversen/pySwitchbot/releases/tag/0.73.0
 ---
- pkgs/by-name/qu/qutebrowser/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index 0757bd74a18a..5dbda57817f2 100644
---- a/pkgs/by-name/qu/qutebrowser/package.nix
-+++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -15,6 +15,7 @@
-   pipewireSupport ? stdenv.hostPlatform.isLinux,
-   pipewire,
-   qt6Packages,
-+  wayland,
-   enableWideVine ? false,
-   widevine-cdm,
-   # can cause issues on some graphics chips
-@@ -104,6 +105,11 @@ python3.pkgs.buildPythonApplication {
-   ''
-   + lib.optionalString withPdfReader ''
-     sed -i "s,/usr/share/pdf.js,${pdfjs},g" qutebrowser/browser/pdfjs.py
-+  ''
-+  + lib.optionalString (lib.meta.availableOn stdenv.hostPlatform wayland) ''
-+    substituteInPlace qutebrowser/misc/wmname.py \
-+      --replace-fail '_load_library("wayland-client")' \
-+                     'ctypes.CDLL("${lib.getLib wayland}/lib/libwayland-client${stdenv.hostPlatform.extensions.sharedLibrary}")'
-   '';
+diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
+index fbbd3e713495..f2ba308ad487 100644
+--- a/pkgs/development/python-modules/pyswitchbot/default.nix
++++ b/pkgs/development/python-modules/pyswitchbot/default.nix
+@@ -15,14 +15,14 @@
  
-   installPhase = ''
+ buildPythonPackage rec {
+   pname = "pyswitchbot";
+-  version = "0.72.1";
++  version = "0.73.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "pySwitchbot";
+     tag = version;
+-    hash = "sha256-QwCeq9EnE7oKqTtb6lmMcEw37dOK7WYbDEC984NujzY=";
++    hash = "sha256-sD2U2xDAoGht/b2THcO5hLgrlAGFqZLgGqbPiUt38I4=";
+   };
+ 
+   build-system = [ setuptools ];
