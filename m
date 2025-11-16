@@ -1,34 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonpath: modernize
-Date: Sun, 16 Nov 2025 10:54:48 +0000
-Message-ID: <462070.c3538527686@nixpkgs.nixlore.dev>
-In-Reply-To: <462070@nixpkgs.nixlore.dev>
-References: <462070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtraceevent: 1.8.5 -> 1.8.6
+Date: Sun, 16 Nov 2025 10:55:03 +0000
+Message-ID: <462150.r3470046404@nixpkgs.nixlore.dev>
+In-Reply-To: <462150@nixpkgs.nixlore.dev>
+References: <462150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462070#issuecomment-3538527686
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462150#pullrequestreview-3470046404
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. My fix for `plugin_net` is there and the plugin is available in `$out`.
 
-Command: `nixpkgs-review pr 462070`
-Commit: `4f65914b04bd7fb27011fde595cc446a7b6f498c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- home-assistant-component-tests.command_line
-- home-assistant-component-tests.rest
-- home-assistant-component-tests.scrape
-- python312Packages.jsonpath
-- python312Packages.jsonpath.dist
-- python313Packages.jsonpath
-- python313Packages.jsonpath.dist
-- unstructured-api
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>
