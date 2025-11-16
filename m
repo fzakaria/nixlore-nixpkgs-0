@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] grub2: apply patch for CVE-2025-4382
-Date: Sun, 16 Nov 2025 16:20:12 +0000
-Message-ID: <461466.closed.1763310012@nixpkgs.nixlore.dev>
+Date: Sun, 16 Nov 2025 16:20:14 +0000
+Message-ID: <461466.reopened.1763310014@nixpkgs.nixlore.dev>
 In-Reply-To: <461466@nixpkgs.nixlore.dev>
 References: <461466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
