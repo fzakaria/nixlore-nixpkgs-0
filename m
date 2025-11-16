@@ -1,19 +1,24 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eternity: 4.02.00 -> 4.05.04
-Date: Sun, 16 Nov 2025 11:08:14 +0000
-Message-ID: <462047.r3470052495@nixpkgs.nixlore.dev>
-In-Reply-To: <462047@nixpkgs.nixlore.dev>
-References: <462047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish: ensure pexpect available for tests
+Date: Sun, 16 Nov 2025 11:12:24 +0000
+Message-ID: <461779.rc2531829552@nixpkgs.nixlore.dev>
+In-Reply-To: <461779.rc2529373301@nixpkgs.nixlore.dev>
+References: <461779@nixpkgs.nixlore.dev> <461779.rc2529373301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462047#pullrequestreview-3470052495
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461779#discussion_r2531829552
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+> @@ -317,6 +318,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    preConfigure = ''
+>      patchShebangs ./build_tools/git_version_gen.sh
+>      patchShebangs ./tests/test_driver.py
+> +    substituteInPlace ./tests/test_driver.py --replace-warn '"python3",' '"${testPython}/bin/python3",'
 
-Approved automatically following the successful run of `nixpkgs-review`.
+But patching shebangs in `./tests/test_driver.py` should point it to the nixpkgs python, no? I think something else is going on. Are `nativeCheckInputs` available in `preConfigure` (for `patchShebangs` to pick up)?
 
-Reviewed-by: bryanhonof <bryanhonof@users.noreply.github.com>
+Maybe moving python to `nativeBuildInputs` would fix it. Or moving test shebang patching to the check phase.
