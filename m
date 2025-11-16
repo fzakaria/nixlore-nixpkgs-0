@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_6_12_hardened.dddvb: 0.9.38-pre.6 -> 0.9.40
-Date: Fri, 14 Nov 2025 15:52:39 +0000
-Message-ID: <428582.merged.1763135559@nixpkgs.nixlore.dev>
-In-Reply-To: <428582@nixpkgs.nixlore.dev>
-References: <428582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metapac: init at 0.9.3
+Date: Sun, 16 Nov 2025 08:21:45 +0000
+Message-ID: <428745.c3538380904@nixpkgs.nixlore.dev>
+In-Reply-To: <428745@nixpkgs.nixlore.dev>
+References: <428745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428582
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428745#issuecomment-3538380904
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59a329818e38b2f491d757959b7ec3af9bf05ce9.
+0.6.4 is the latest version.
