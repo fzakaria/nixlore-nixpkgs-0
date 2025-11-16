@@ -1,19 +1,15 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Pantheon updates 2025-11-15
-Date: Sun, 16 Nov 2025 07:49:58 +0000
-Message-ID: <461908.c3538293080@nixpkgs.nixlore.dev>
-In-Reply-To: <461908@nixpkgs.nixlore.dev>
-References: <461908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvazaar: disable tests on darwin
+Date: Sun, 16 Nov 2025 07:56:49 +0000
+Message-ID: <461877.c3538311832@nixpkgs.nixlore.dev>
+In-Reply-To: <461877@nixpkgs.nixlore.dev>
+References: <461877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461908#issuecomment-3538293080
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461877#issuecomment-3538311832
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm for some reason onboard is popping up virtual keyboard unconditionally on unstable right now, so the last 2 commits are probably more urgent. I also noticed that the session starts slower than before on unstable but haven't dug into it yet. 🙃
-
-Noticed this too, will enable debugging and see if I can find the reason why there is a delay on startup.
-
-Thanks again for your work on maintaining Pantheon DE on NixOS.
+looks like one specific test is failing, so we can disable only that. I also noticed that we're still locally patching something that was upstreamed, so we can drop that. I had the changes done locally so I've pushed them as a separate PR but I have no strong attachment either way.
