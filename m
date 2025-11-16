@@ -1,31 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-q-cli: 1.19.4 -> 1.19.6
+Subject: [PATCH 1/1] luksmeta: 9 -> 10
 Date: Sun, 16 Nov 2025 17:03:20 +0000
-Message-ID: <462228.c3538952658@nixpkgs.nixlore.dev>
-In-Reply-To: <462228@nixpkgs.nixlore.dev>
-References: <462228@nixpkgs.nixlore.dev>
+Message-ID: <462299.patch.9b8dd8dc0d0b@nixpkgs.nixlore.dev>
+In-Reply-To: <462299@nixpkgs.nixlore.dev>
+References: <462299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462228#issuecomment-3538952658
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462299/commits/9b8dd8dc0d0b49e8568479e0b45c7a45caaaa303
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesward wants to merge this PR.
+Fixes CVE-2025-11568.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jamesward is a maintainer of all touched packages.
+https://github.com/latchset/luksmeta/releases/tag/v10
+(cherry picked from commit 12b91943b41c223e7c6be3897ebb7ff543c9f38b)
+---
+ pkgs/development/libraries/luksmeta/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+diff --git a/pkgs/development/libraries/luksmeta/default.nix b/pkgs/development/libraries/luksmeta/default.nix
+index 0968c5374a8f..85a74dd5de2e 100644
+--- a/pkgs/development/libraries/luksmeta/default.nix
++++ b/pkgs/development/libraries/luksmeta/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "luksmeta";
+-  version = "9";
++  version = "10";
+ 
+   src = fetchFromGitHub {
+     owner = "latchset";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "10nslwk7m1qwskd12c204ipa3cbad0q6fn0v084z2f7q6xxbkd2d";
++    repo = "luksmeta";
++    tag = "v${version}";
++    hash = "sha256-oasodAfUOgq2s0l+MIfCBTMo0ouXy73prVDnjLfMJA8=";
+   };
+ 
+   nativeBuildInputs = [
