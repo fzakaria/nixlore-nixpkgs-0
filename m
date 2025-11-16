@@ -1,17 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph
-Date: Sun, 16 Nov 2025 20:29:54 +0000
-Message-ID: <462362.c3539326304@nixpkgs.nixlore.dev>
-In-Reply-To: <462362@nixpkgs.nixlore.dev>
-References: <462362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.griffe: 1.14.0 -> 1.15.0, python313Packages.pytest-gitconfig: init at 0.8.0
+Date: Sun, 16 Nov 2025 20:30:09 +0000
+Message-ID: <462168.merged.1763325009@nixpkgs.nixlore.dev>
+In-Reply-To: <462168@nixpkgs.nixlore.dev>
+References: <462168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462362#issuecomment-3539326304
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462168
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`aioquic` v0.9.25](https://github.com/aiortc/aioquic/blob/0.9.25/pyproject.toml) is the most recent version that supports cryptography 40. However, a few weeks ago, `ceph` would build with `aioquic` v1.2.0.
-
-~~I imagine this has something to do with the recent Python venv changes. Currently bisecting to understand what caused this. A possible solution would be to pin the version and disable the runtime dependencies check for `aioquic`.~~ Caused by https://github.com/NixOS/nixpkgs/commit/8ea6d8cbff2ce4224549de77a75e79220fcf0c62.
+Merged into master as bed6737ea2aae6b3a1ab49ba35bd58e6e958c549.
