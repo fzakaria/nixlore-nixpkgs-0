@@ -1,31 +1,41 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zet: fix build
-Date: Sun, 16 Nov 2025 21:06:12 +0000
-Message-ID: <462376.patch.491260a91e73@nixpkgs.nixlore.dev>
-In-Reply-To: <462376@nixpkgs.nixlore.dev>
-References: <462376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.persist-queue: 1.0.0 -> 1.1.0
+Date: Sun, 16 Nov 2025 21:06:13 +0000
+Message-ID: <462371.c3539354234@nixpkgs.nixlore.dev>
+In-Reply-To: <462371@nixpkgs.nixlore.dev>
+References: <462371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462376/commits/491260a91e730c21c106503dd9073111a8460eb3
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462371#issuecomment-3539354234
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zet/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zet/package.nix b/pkgs/by-name/ze/zet/package.nix
-index 0a6b95bb02f5..769eb380f5f9 100644
---- a/pkgs/by-name/ze/zet/package.nix
-+++ b/pkgs/by-name/ze/zet/package.nix
-@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # https://github.com/yarrow/zet/pull/7
-   checkType = "debug";
- 
-+  env.RUSTFLAGS = "-Amismatched_lifetime_syntaxes";
-+
-   meta = {
-     description = "CLI utility to find the union, intersection, set difference, etc of files considered as sets of lines";
-     mainProgram = "zet";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462371`
+Commit: `a988dfce3255375118dac11375b6af003961c79f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- activitywatch
+- aw-notify
+- aw-notify.dist
+- aw-watcher-afk
+- aw-watcher-afk.dist
+- aw-watcher-window
+- aw-watcher-window.dist
+- python312Packages.aw-client
+- python312Packages.aw-client.dist
+- python312Packages.persist-queue
+- python312Packages.persist-queue.dist
+- python313Packages.aw-client
+- python313Packages.aw-client.dist
+- python313Packages.persist-queue
+- python313Packages.persist-queue.dist
