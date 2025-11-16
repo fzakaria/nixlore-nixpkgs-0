@@ -1,49 +1,21 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchShebangs: fails with "chmod: [script]: new permissions are [...], not [...]"
-Date: Sun, 16 Nov 2025 23:24:22 +0000
-Message-ID: <462298.c3539472490@nixpkgs.nixlore.dev>
-In-Reply-To: <462298@nixpkgs.nixlore.dev>
-References: <462298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
+Date: Sun, 16 Nov 2025 23:26:16 +0000
+Message-ID: <462410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462298#issuecomment-3539472490
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd say a, not u, so that all the permissions are coherent. (u might work, but a still seems safer.)
+Bot-based backport to `release-25.05`, triggered by a label in #460892.
 
-but `chmod a-w` doesn't undo `chmod a+w`! we aren't trying to permanently change the perms at all here, we're just setting the script writable for long enough to fix the shebang, so we should only change the permission we actually tested and need, which was user write.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-however!
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I did some more investigation and there's a more serious bug in `patchShebangs`, which is that `restoreReadOnly` isn't reset on each loop iteration -- despite being defined with `local` in the loop, that just makes it function-local, not loop-local, so once you meet *any* read-only file, `restoreReadOnly` is permanently `true` from then on. This means that e.g. mode 777 scripts are also affected, which are much more common than mode 575 scripts.
-
-just to confirm `local` works like this, you can try:
-
-```
-function f() {
-  for i in a b c
-  do
-    local v
-    if [ "$i" == b ]; then
-      v=true
-    fi
-    echo $i: $v
-  done
-}
-f
-```
-
-which I ran and got:
-
-```
-a:
-b: true
-c: true
-```
-
-Replacing with `local v=` (with no value) is enough to get the behaviour the code expects.
-
-I'll fix this in my PR, but it might take a bit more thought to write a test case which catches this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462410
+base-commit: 4c8cdd5b1a630e8f72c9dd9bf582b1afb3127d2c
