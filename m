@@ -1,48 +1,15 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/anki-sync-server: fix NixOS test
-Date: Sun, 16 Nov 2025 19:52:47 +0000
-Message-ID: <462340.patch.6ad70c17467a@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] root: 6.36.04 -> 6.38.00 (#454678)
+Date: Sun, 16 Nov 2025 19:52:48 +0000
+Message-ID: <462340.patch.2981a3af25dd@nixpkgs.nixlore.dev>
 In-Reply-To: <462340@nixpkgs.nixlore.dev>
 References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/6ad70c17467a2ab1c242d73589bef2341bfd2ef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/2981a3af25dd1c42ab59ec29c50c92e2d7e5e13b
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/anki-sync-server.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/tests/anki-sync-server.nix b/nixos/tests/anki-sync-server.nix
-index 07794db35b09..014e876fa5ec 100644
---- a/nixos/tests/anki-sync-server.nix
-+++ b/nixos/tests/anki-sync-server.nix
-@@ -4,11 +4,21 @@ let
-     #!${pkgs.python3}/bin/python
- 
-     import sys
-+    import os
- 
--    # get site paths from anki itself
--    from runpy import run_path
--    run_path("${pkgs.anki}/bin/.anki-wrapped")
--    import anki
-+    # anki is built with buildPythonApplication.
-+    # anki.lib is not a 'proper' python library, meaning it
-+    # is not recognized in 'withPackages' (due to hasPythonModule in
-+    # https://github.com/NixOS/nixpkgs/blob/7ef35a9f3abb638647d68b10cccae549094b8054/pkgs/development/interpreters/python/python-packages-base.nix#L89
-+    # and contains the collection of all python libraries used
-+    # by anki rather than just the anki itself.
-+    anki_libs = "${pkgs.anki.lib}/${pkgs.python3.sitePackages}"
-+    if not os.path.isdir(anki_libs):
-+      print(f"'{anki_libs}' not found, possible python version mismatch")
-+      exit(1)
-+    sys.path.append(anki_libs)
-+
-+    import anki.collection
- 
-     col = anki.collection.Collection('test_collection')
-     endpoint = 'http://localhost:27701'
+[nixlore: commit 2981a3af25dd1c42ab59ec29c50c92e2d7e5e13b is a merge and has no patch of its own.]
