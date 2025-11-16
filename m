@@ -1,81 +1,64 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] zookeeper: 3.9.3 -> 3.9.4
-Date: Sun, 16 Nov 2025 22:43:24 +0000
-Message-ID: <462404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zookeeper: refactor to use finalAttrs
+Date: Sun, 16 Nov 2025 22:43:25 +0000
+Message-ID: <462404.patch.050094ab815d@nixpkgs.nixlore.dev>
+In-Reply-To: <462404@nixpkgs.nixlore.dev>
+References: <462404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462404/commits/050094ab815d4ea83d70a769cf12c8479e451634
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-58457 (and various others security issues in the deps).
-https://lists.apache.org/thread/r5yol0kkhx2fzw22pxk1ozwm3oc6yxrx
-https://issues.apache.org/jira/browse/ZOOKEEPER-4964
+- wrap derivation in `stdenv.mkDerivation (finalAttrs: { ... })`
+- replace `${pname}`/`${version}` with `${finalAttrs.version}` in `src` URL
+- update `meta.changelog` to interpolate `finalAttrs.version`
 
-https://zookeeper.apache.org/doc/r3.9.4/releasenotes.html
+This removes reliance on `rec` and ensures attribute references are
+scoped through `finalAttrs`, improving clarity and consistency with
+current Nixpkgs conventions.
 
-Backport of #448545
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462404`
-Commit: `f86c9dfcb3a74b8d4bbda33417eabd12516e9ad2`
-
+(cherry picked from commit 4a757396d8dc7f5cc65b581fb6f7c595898dc613)
 ---
-### `x86_64-linux`
+ pkgs/by-name/zo/zookeeper/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-  :white_check_mark: 7 packages built:
-
-- perl538Packages.NetZooKeeper
-- perl538Packages.NetZooKeeper.devdoc
-- perlPackages.NetZooKeeper (perl540Packages.NetZooKeeper)
-- perlPackages.NetZooKeeper.devdoc (perl540Packages.NetZooKeeper.devdoc)
-- zkfuse
-- zookeeper
-- zookeeper_mt
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462404
-base-commit: afcb92426d5ca02b4b47746a96109c8d10cec77f
+diff --git a/pkgs/by-name/zo/zookeeper/package.nix b/pkgs/by-name/zo/zookeeper/package.nix
+index 6a027289cf4e..2b4085930b9f 100644
+--- a/pkgs/by-name/zo/zookeeper/package.nix
++++ b/pkgs/by-name/zo/zookeeper/package.nix
+@@ -13,12 +13,12 @@ let
+   # https://zookeeper.apache.org/doc/r3.9.2/zookeeperAdmin.html#sc_requiredSoftware
+   jre = jdk11_headless;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zookeeper";
+   version = "3.9.3";
+ 
+   src = fetchurl {
+-    url = "mirror://apache/zookeeper/${pname}-${version}/apache-${pname}-${version}-bin.tar.gz";
++    url = "mirror://apache/zookeeper/zookeeper-${finalAttrs.version}/apache-zookeeper-${finalAttrs.version}-bin.tar.gz";
+     hash = "sha512-1E2HDBaRZi778ai68YWckBuCDcX/Fjs26BvrJ7b7880xtfHwdWl+2q9tPnpMsMyS+STc/2SylO8T1TVYm9rxQw==";
+   };
+ 
+@@ -53,13 +53,13 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://zookeeper.apache.org";
+     description = "Apache Zookeeper";
+-    changelog = "https://zookeeper.apache.org/doc/r${version}/releasenotes.html";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    changelog = "https://zookeeper.apache.org/doc/r${finalAttrs.version}/releasenotes.html";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       nathan-gs
+       ztzg
+     ];
+     platforms = platforms.unix;
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+   };
+-}
++})
