@@ -1,81 +1,34 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lib.sources.sourceByGlobs: address review comments
-Date: Sun, 16 Nov 2025 15:38:21 +0000
-Message-ID: <462272.patch.01bdc186ae9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pkgs.formats.javaProperties: use lib.sources.sourceByGlobs
+Date: Sun, 16 Nov 2025 15:38:22 +0000
+Message-ID: <462272.patch.edb4b053f526@nixpkgs.nixlore.dev>
 In-Reply-To: <462272@nixpkgs.nixlore.dev>
 References: <462272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462272/commits/01bdc186ae9baf635bdfb732e3d81ac41da02ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462272/commits/edb4b053f526fa2cd42bdf459a298de622ce2f66
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Uses the cleaner expression
 ---
- lib/sources.nix | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ pkgs/pkgs-lib/formats/java-properties/test/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/sources.nix b/lib/sources.nix
-index 81c5305842a1..43a374c16e73 100644
---- a/lib/sources.nix
-+++ b/lib/sources.nix
-@@ -521,44 +521,50 @@ let
-       throw "repoRevToName: invalid kind";
+diff --git a/pkgs/pkgs-lib/formats/java-properties/test/default.nix b/pkgs/pkgs-lib/formats/java-properties/test/default.nix
+index 2ea787a90341..68cd5cfa1bcf 100644
+--- a/pkgs/pkgs-lib/formats/java-properties/test/default.nix
++++ b/pkgs/pkgs-lib/formats/java-properties/test/default.nix
+@@ -72,8 +72,8 @@ stdenv.mkDerivation {
+     )
+   );
  
-   /**
--    Filter sources by a list of double star glob patterns.
-+    Filter a source tree by a list of doublestar-style glob patterns,
-+    returning a source that only contains paths matching at least one
-+    pattern. `*` matches a single path component, and `**` matches any
-+    number of components.
- 
-     # Inputs
- 
-     `src`
- 
--    : 1\. Function argument
-+    : The source tree to filter.
- 
-     `patterns`
- 
--    : 2\. Function argument
-+    : List of glob patterns to include, e.g. `[ "*.py" "src/**" ]`.
-+      A leading `**` (e.g. `**\/*.py` for all `.py` files at any depth)
-+      is also supported; the `\` here is just a Nix string escape used
-+      to avoid closing this comment.
- 
-     # Examples
-     :::{.example}
-     ## `sourceByGlobs` usage example
- 
--    - Include all .py files recursively
-+    - Include everything under a subdirectory
-     ```nix
--    src = sourceByGlobs ./my-subproject ["**\/*.py" ]
-+    src = sourceByGlobs ./. [ "src/**" "tests/**" ]
-     ```
- 
-     - Include all .py files in root directory only
-     ```nix
--    src = sourceByGlobs ./my-subproject ["*.py" ]
-+    src = sourceByGlobs ./. [ "*.py" ]
-     ```
- 
-     :::
-   */
-   sourceByGlobs =
-     let
--      splitPath = path: filter isString (split "\/" path);
-+      splitPath = path: filter isString (split "/" path);
-       # Make component regex
-       mkRe =
-         s:
-         if s == "**" then
-           ".*" # Has special handling below
-         else
--          concatStrings (map (tok: if isList tok then "[^\/]*" else escapeRegex tok) (split "\\*+" s));
-+          concatStrings (map (tok: if isList tok then "[^/]*" else escapeRegex tok) (split "\\*+" s));
- 
-       # Make a source filter function from pattern
-       mkMatcher =
+-  src = lib.sourceByRegex ./. [
+-    ".*\\.java"
++  src = lib.sources.sourceByGlobs ./. [
++    "**/*.java"
+   ];
+   # On Linux, this can be C.UTF-8, but darwin + zulu requires en_US.UTF-8
+   LANG = "en_US.UTF-8";
