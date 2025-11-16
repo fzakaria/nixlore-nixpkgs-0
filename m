@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textlint-rule-diacritics: unbreak
-Date: Sun, 16 Nov 2025 11:39:00 +0000
-Message-ID: <461245.merged.1763293140@nixpkgs.nixlore.dev>
-In-Reply-To: <461245@nixpkgs.nixlore.dev>
-References: <461245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: 1.5-unstable-2024-12-21 -> 1.5-unstable-2025-05-02
+Date: Sun, 16 Nov 2025 11:51:33 +0000
+Message-ID: <461553.c3538648357@nixpkgs.nixlore.dev>
+In-Reply-To: <461553@nixpkgs.nixlore.dev>
+References: <461553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461245
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461553#issuecomment-3538648357
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4565bd1df25f4f93ddb816947094f630fd1f7bc2.
+Thanks! It turns out not to be just a rebase thing, yeah
