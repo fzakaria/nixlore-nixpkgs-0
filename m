@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shogun: fix darwin build
-Date: Sat, 15 Nov 2025 23:19:47 +0000
-Message-ID: <453328.merged.1763248787@nixpkgs.nixlore.dev>
-In-Reply-To: <453328@nixpkgs.nixlore.dev>
-References: <453328@nixpkgs.nixlore.dev>
+Subject: Re: firefox: 144.0 crashes on page load in `nsPNGEncoder::ConvertHostARGBRow` when favicons are enabled when official Homebrew builds unaffected on macOS 26 aarch64-darwin
+Date: Sun, 16 Nov 2025 00:32:18 +0000
+Message-ID: <453372.c3537187266@nixpkgs.nixlore.dev>
+In-Reply-To: <453372@nixpkgs.nixlore.dev>
+References: <453372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453328
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453372#issuecomment-3537187266
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 490c4c30d9cead940fa9dc45c9ea860eb7232d73.
+I'm going to try building Firefox with llvm21 and the backport reverting the breaking patch using: https://github.com/NixOS/nixpkgs/pull/462094 and see if it solves the problem.
