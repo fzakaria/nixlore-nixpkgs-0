@@ -1,15 +1,17 @@
-From: "ritishDas" <ritishDas@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] added-astm
-Date: Sun, 16 Nov 2025 07:38:46 +0000
-Message-ID: <462139.r3469840725@nixpkgs.nixlore.dev>
-In-Reply-To: <462139@nixpkgs.nixlore.dev>
-References: <462139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythonkuma: 0.3.1 -> 0.3.2
+Date: Sun, 16 Nov 2025 07:39:09 +0000
+Message-ID: <462136.r3469841822@nixpkgs.nixlore.dev>
+In-Reply-To: <462136@nixpkgs.nixlore.dev>
+References: <462136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462139#pullrequestreview-3469840725
-X-GitHub-Login: ritishDas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462136#pullrequestreview-3469841822
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
