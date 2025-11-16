@@ -1,55 +1,31 @@
-From: "aadnrs" <aadnrs@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A1s_So=C3=B3s?= <soos.andras2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet-vmr: correct the broken platform entry
-Date: Sun, 16 Nov 2025 12:21:18 +0000
-Message-ID: <462215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet-vmr: correct the broken platform entry
+Date: Sun, 16 Nov 2025 12:21:19 +0000
+Message-ID: <462215.patch.310f3144dc14@nixpkgs.nixlore.dev>
+In-Reply-To: <462215@nixpkgs.nixlore.dev>
+References: <462215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462215/commits/310f3144dc14b941fae1d9e5eddbd6e8a1913e2f
 X-GitHub-Login: aadnrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Rosetta usage would imply the package should be broken on Apple Silicon.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/compilers/dotnet/vmr.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462215
-base-commit: 33954594ec46166510795930ba8ebf0856249d4e
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index 5e14f6cdd0f5..27da7fee02bc 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -514,6 +514,6 @@ stdenv.mkDerivation rec {
+     ];
+     # build deadlocks intermittently on rosetta
+     # https://github.com/dotnet/runtime/issues/111628
+-    broken = stdenv.hostPlatform.system == "x86_64-darwin";
++    broken = stdenv.hostPlatform.system == "aarch64-darwin";
+   };
+ }
