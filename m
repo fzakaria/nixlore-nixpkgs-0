@@ -1,10 +1,12 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
-Date: Sun, 16 Nov 2025 22:58:49 +0000
-Message-ID: <462407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
+Date: Sun, 16 Nov 2025 22:58:50 +0000
+Message-ID: <462407.patch.f8062ac096b2@nixpkgs.nixlore.dev>
+In-Reply-To: <462407@nixpkgs.nixlore.dev>
+References: <462407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407/commits/f8062ac096b268957e41ddfc25fb4eada4d30440
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,51 +15,37 @@ Content-Transfer-Encoding: 8bit
 NodeJS 24 is LTS since 24.11.0, released on 2025-10-28.
 
 https://nodejs.org/en/blog/release/v24.11.0
-
-The merge target for this PR is master, to see how many packages would need rebuilding, but the PR is based off of the merge-base between both master and staging so the target can be changed to staging without triggering mass review.
-
-Should this go in before or after 25.11?
-
-UPDATE: 5k+ rebuilds on darwin & linux. I'm resetting the merge target to staging :)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2605.section.md | 3 +++
+ pkgs/top-level/all-packages.nix      | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462407
-base-commit: 795497784f8b640c5f75460c2982dc744a46ca45
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 5cba123c5ba0..3c4263482a30 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -6,6 +6,9 @@
+ - GCC has been updated from GCC 14 to GCC 15.
+   This introduces some backwards incompatible changes; Refer to the [upstream porting guide](https://gcc.gnu.org/gcc-15/porting_to.html) for details.
+ 
++- Node.js default version has been updated from 22 LTS to 24 LTS.
++  This introduces some breaking changes; Refer to the [upstream migration article](https://nodejs.org/en/blog/migrations/v22-to-v24) for details.
++
+ ## Backward Incompatibilities {#sec-nixpkgs-release-26.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40ade79b8bca..68d6b7f13bb8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3100,8 +3100,8 @@ with pkgs;
+ 
+   nixnote2 = libsForQt5.callPackage ../applications/misc/nixnote2 { };
+ 
+-  nodejs = nodejs_22;
+-  nodejs-slim = nodejs-slim_22;
++  nodejs = nodejs_24;
++  nodejs-slim = nodejs-slim_24;
+ 
+   nodejs_20 = callPackage ../development/web/nodejs/v20.nix { };
+   nodejs-slim_20 = callPackage ../development/web/nodejs/v20.nix { enableNpm = false; };
