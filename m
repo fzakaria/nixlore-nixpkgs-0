@@ -1,57 +1,38 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cliphist: add bash to buildInputs
-Date: Sun, 16 Nov 2025 15:29:33 +0000
-Message-ID: <462268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cliphist: add bash to buildInputs
+Date: Sun, 16 Nov 2025 15:29:34 +0000
+Message-ID: <462268.patch.3cb4ed8aa934@nixpkgs.nixlore.dev>
+In-Reply-To: <462268@nixpkgs.nixlore.dev>
+References: <462268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462268/commits/3cb4ed8aa93436f3edff71fa03702928f43f30de
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add bash to buildInputs.
-
-contrib scripts, like cliphist-wofi-img use `#!/usr/bin/bash` in shebangs, and because bash wasn't in buildInputs, they didn't get patched
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/cliphist/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462268
-base-commit: 491ffd2763f7ab007e729a094fc8b157c00eaf7c
+diff --git a/pkgs/by-name/cl/cliphist/package.nix b/pkgs/by-name/cl/cliphist/package.nix
+index 5fa6d02cb331..4aede5af1156 100644
+--- a/pkgs/by-name/cl/cliphist/package.nix
++++ b/pkgs/by-name/cl/cliphist/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  bash,
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
+@@ -26,6 +27,8 @@ buildGoModule rec {
+     updateScript = nix-update-script { };
+   };
+ 
++  buildInputs = [ bash ];
++
+   meta = with lib; {
+     description = "Wayland clipboard manager";
+     homepage = "https://github.com/sentriz/cliphist";
