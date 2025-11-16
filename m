@@ -1,20 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fetchgit: give `leaveDotGit`, `nonConeMode`, and `sparseCheckout` a default value `null`
-Date: Sun, 16 Nov 2025 20:16:05 +0000
-Message-ID: <462032.c3539315793@nixpkgs.nixlore.dev>
-In-Reply-To: <462032@nixpkgs.nixlore.dev>
-References: <462032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.subarulink: 0.7.16 -> 0.7.17
+Date: Sun, 16 Nov 2025 20:17:09 +0000
+Message-ID: <461723.c3539316691@nixpkgs.nixlore.dev>
+In-Reply-To: <461723@nixpkgs.nixlore.dev>
+References: <461723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462032#issuecomment-3539315793
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461723#issuecomment-3539316691
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MattSturgeon I applied similar changes to `nonConeMode` and `sparseCheckout`.
+## `nixpkgs-review` result
 
-I also delegated the `sparseCheckout` stringification to a new attribute `sparseCheckoutText` so that `sparseCheckout` can always be overridden as a list.
-Since this would break existing attempts to override `sparseCheckout` with `<pkg>.overrideAttrs`, should this change be considered breaking and merged separately after branch-off?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-IIRC, the current supported way to override `fetchgit`-constructed FOD is to use the custom overrider `override`, and the `<pkg>.overrideAttrs` interface is not guaranteed to be stable unless otherwise documented.
+Command: `nixpkgs-review pr 461723`
+Commit: `d06ff1f77380cff632b37b2357d88f54b9182026`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.subaru
+- python312Packages.subarulink
+- python312Packages.subarulink.dist
+- python313Packages.subarulink
+- python313Packages.subarulink.dist
