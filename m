@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.localtuya: 2025.10.0 -> 2025.11.0
-Date: Sun, 16 Nov 2025 13:27:00 +0000
-Message-ID: <462208.merged.1763299620@nixpkgs.nixlore.dev>
-In-Reply-To: <462208@nixpkgs.nixlore.dev>
-References: <462208@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pianobar
+Date: Sun, 16 Nov 2025 13:27:54 +0000
+Message-ID: <462099.c3538755840@nixpkgs.nixlore.dev>
+In-Reply-To: <462099@nixpkgs.nixlore.dev>
+References: <462099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462208
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462099#issuecomment-3538755840
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e4d9d0702423089ff59d0edc36b0d8e84f88cd1.
+Looks like one of the many ffmpeg 8 incompatibilities we've been seeing lately. So this probably needs a patch or a pin. Fix should be similar to any of the [latest PRs](https://github.com/NixOS/nixpkgs/pulls?q=ffmpeg) regarding this. Care to open a PR for this issue, @S0AndS0?
