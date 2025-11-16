@@ -1,53 +1,54 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bottom: use `writableTmpDirAsHomeHook`
-Date: Sun, 16 Nov 2025 16:42:14 +0000
-Message-ID: <462295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bottom: use `finalAttrs` pattern
+Date: Sun, 16 Nov 2025 16:42:15 +0000
+Message-ID: <462295.patch.2dc8f268eedc@nixpkgs.nixlore.dev>
+In-Reply-To: <462295@nixpkgs.nixlore.dev>
+References: <462295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462295/commits/2dc8f268eedcd57135ad341b00c43924eef5600a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bo/bottom/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462295
-base-commit: 256a9a03846e40dce33e3018714b5c67c74f2a6e
+diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
+index 9afdac3ebfdf..0fec463ee282 100644
+--- a/pkgs/by-name/bo/bottom/package.nix
++++ b/pkgs/by-name/bo/bottom/package.nix
+@@ -8,14 +8,14 @@
+   nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bottom";
+   version = "0.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "ClementTsang";
+     repo = "bottom";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-7rVvKAqK8hqICnSr/Ax9ndsIZAdTaUyOAoVZ13W5BJs=";
+   };
+ 
+@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/ClementTsang/bottom/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/ClementTsang/bottom/blob/${finalAttrs.version}/CHANGELOG.md";
+     description = "Cross-platform graphical process/system monitor with a customizable interface";
+     homepage = "https://github.com/ClementTsang/bottom";
+     license = lib.licenses.mit;
+@@ -62,4 +62,4 @@ rustPlatform.buildRustPackage rec {
+       gepbird
+     ];
+   };
+-}
++})
