@@ -1,10 +1,12 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librsvg: fix GDK-Pixbuf SVG loader on Darwin
-Date: Sun, 16 Nov 2025 14:07:30 +0000
-Message-ID: <462245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librsvg: fix GDK-Pixbuf SVG loader on Darwin
+Date: Sun, 16 Nov 2025 14:07:31 +0000
+Message-ID: <462245.patch.b608c16eba4b@nixpkgs.nixlore.dev>
+In-Reply-To: <462245@nixpkgs.nixlore.dev>
+References: <462245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462245/commits/b608c16eba4b01e7e449f5d0a8fa4bb993990082
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,64 +18,71 @@ of a .so extension.  This fixes the file extension, the @rpath-reference and the
 see https://gitlab.gnome.org/GNOME/librsvg/-/merge_requests/1049
 see https://gitlab.gnome.org/GNOME/glib/-/issues/1413
 see also #41559
+---
+ pkgs/by-name/li/librsvg/package.nix | 32 +++++++++++++++++++++++++++--
+ 1 file changed, 30 insertions(+), 2 deletions(-)
 
-## Diff of `loaders.cache`
-```patch
---- before/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
-+++ after/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
-@@ -83,6 +83,13 @@
- # Automatically generated file, do not edit
- # Created by gdk-pixbuf-query-loaders from gdk-pixbuf-2.44.3
- #
--# LoaderDir = /nix/store/9a9sx34jkq25cqykvspgkl74c590qss7-librsvg-2.61.2/lib/gdk-pixbuf-2.0/2.10.0/loaders
-+# LoaderDir = /nix/store/bp3viibh3qiiqg25iw40za39ixklai5l-librsvg-2.61.2/lib/gdk-pixbuf-2.0/2.10.0/loaders
- #
-+"/nix/store/bp3viibh3qiiqg25iw40za39ixklai5l-librsvg-2.61.2/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader_svg.so"
-+"svg" 6 "gdk-pixbuf" "Scalable Vector Graphics" "LGPL"
-+"image/svg+xml" "image/svg" "image/svg-xml" "image/vnd.adobe.svg+xml" "text/xml-svg" "image/svg+xml-compressed" ""
-+"svg" "svgz" "svg.gz" ""
-+" <svg" "*    " 100
-+" <!DOCTYPE svg" "*             " 100
+diff --git a/pkgs/by-name/li/librsvg/package.nix b/pkgs/by-name/li/librsvg/package.nix
+index 4e4b9f000378..4b4d5498dcde 100644
+--- a/pkgs/by-name/li/librsvg/package.nix
++++ b/pkgs/by-name/li/librsvg/package.nix
+@@ -31,6 +31,7 @@
+   buildPackages,
+   gobject-introspection,
+   mesonEmulatorHook,
++  fixDarwinDylibNames,
+   _experimental-update-script-combinators,
+   common-updater-scripts,
+   jq,
+@@ -95,7 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (withIntrospection && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     mesonEmulatorHook
+-  ];
++  ]
++  ++ lib.optionals (withPixbufLoader && stdenv.hostPlatform.isDarwin) [ fixDarwinDylibNames ];
+ 
+   buildInputs = [
+     libxml2
+@@ -141,7 +143,18 @@ stdenv.mkDerivation (finalAttrs: {
+     # Fix thumbnailer path
+     substituteInPlace gdk-pixbuf-loader/librsvg.thumbnailer.in \
+       --replace-fail '@bindir@/gdk-pixbuf-thumbnailer' '${gdk-pixbuf}/bin/gdk-pixbuf-thumbnailer'
+-  '';
++  ''
++  +
++    lib.optionalString (withPixbufLoader && stdenv.hostPlatform.isDarwin)
++      # use .so as the loader library extension
++      # see https://gitlab.gnome.org/GNOME/librsvg/-/merge_requests/1049
++      # see https://gitlab.gnome.org/GNOME/glib/-/issues/1413
++      ''
++        substituteInPlace gdk-pixbuf-loader/meson.build \
++          --replace-fail \
++            "(cargo_dylib_prefix, ext_dynamic)" \
++            "(cargo_dylib_prefix, 'so')"
++      '';
+ 
+   preCheck = ''
+     # Tests complain: Fontconfig error: No writable cache directories
+@@ -151,6 +164,21 @@ stdenv.mkDerivation (finalAttrs: {
+     export XDG_DATA_DIRS=${shared-mime-info}/share:$XDG_DATA_DIRS
+   '';
+ 
++  preInstall =
++    if (withPixbufLoader && stdenv.hostPlatform.isDarwin) then
++      # fix the @rpath-reference, and use .so as the loader library extension
++      # see https://gitlab.gnome.org/GNOME/librsvg/-/merge_requests/1049
++      # see https://gitlab.gnome.org/GNOME/glib/-/issues/1413
++      # adapted from eed7db423e722bdb3542af56f96fd08583e80b3d
++      ''
++        for f in gdk-pixbuf-loader/*.dylib; do
++            install_name_tool -change {@rpath,$out/lib}/librsvg-2.2.dylib $f
++            mv $f ''${f%.dylib}.so
++        done
++      ''
++    else
++      null;
 +
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462245
-base-commit: b0bc7140befd3692082e92c90d825279613af3ef
+   postInstall =
+     let
+       emulator = stdenv.hostPlatform.emulator buildPackages;
