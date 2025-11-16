@@ -1,21 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Sun, 16 Nov 2025 23:26:16 +0000
-Message-ID: <462410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] yt-dlp: 2025.10.22 -> 2025.11.12
+Date: Sun, 16 Nov 2025 23:26:17 +0000
+Message-ID: <462410.patch.d09808739cd9@nixpkgs.nixlore.dev>
+In-Reply-To: <462410@nixpkgs.nixlore.dev>
+References: <462410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462410/commits/d09808739cd91899ff101cd194d930b3453e29fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #460892.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d743dbde25f927f93b5221308377d7c509cf8f20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/462410
-base-commit: 4c8cdd5b1a630e8f72c9dd9bf582b1afb3127d2c
+ pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index a54f623a3b51..ac8a15934ba6 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -19,14 +19,14 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2025.10.22";
++  version = "2025.11.12";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "yt-dlp";
+     repo = "yt-dlp";
+     tag = version;
+-    hash = "sha256-jQaENEflaF9HzY/EiMXIHgUehAJ3nnDT9IbaN6bDcac=";
++    hash = "sha256-Em8FLcCizSfvucg+KPuJyhFZ5MJ8STTjSpqaTD5xeKI=";
+   };
+ 
+   postPatch = ''
