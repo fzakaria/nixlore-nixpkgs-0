@@ -1,17 +1,24 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] elmPackages: migrate easily doable packages from internal nodePackages
-Date: Sun, 16 Nov 2025 12:09:38 +0000
-Message-ID: <461751.c3538683619@nixpkgs.nixlore.dev>
-In-Reply-To: <461751@nixpkgs.nixlore.dev>
-References: <461751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish: ensure pexpect available for tests
+Date: Sun, 16 Nov 2025 12:21:38 +0000
+Message-ID: <461779.rc2531920204@nixpkgs.nixlore.dev>
+In-Reply-To: <461779.rc2529373301@nixpkgs.nixlore.dev>
+References: <461779@nixpkgs.nixlore.dev> <461779.rc2529373301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461751#issuecomment-3538683619
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461779#discussion_r2531920204
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-binary files are mandatory and come from [elm2nix](https://github.com/cachix/elm2nix)
+> diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+> @@ -317,6 +318,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    preConfigure = ''
+>      patchShebangs ./build_tools/git_version_gen.sh
+>      patchShebangs ./tests/test_driver.py
+> +    substituteInPlace ./tests/test_driver.py --replace-warn '"python3",' '"${testPython}/bin/python3",'
 
-A potential improvement would be to have just a single one. They are snapshots of package metadata in registry in time. So single file would be enough for all packages. In fact very likely all of these are copies of each other.
+It's propably due to a hardcoded subprocess. It seems it finds PEXPECT (due to patchShebangs and python3 haveing PEXPECT available) and then calling a subprocess with `python3` which does not resolve to the sandboxed python environment with PEXPECT but to the system python3:
+
+https://github.com/fish-shell/fish-shell/blob/289057f981cc6ff125bfbde87e798027eb69fa88/tests/test_driver.py#L336-L346
