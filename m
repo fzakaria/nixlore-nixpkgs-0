@@ -1,8 +1,8 @@
 From: "jstrattonsmith" <jstrattonsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vscoq -> 2.3.0 & add vsrocq extension
-Date: Sun, 16 Nov 2025 20:41:23 +0000
-Message-ID: <460186.closed.1763325683@nixpkgs.nixlore.dev>
+Date: Sun, 16 Nov 2025 20:41:32 +0000
+Message-ID: <460186.reopened.1763325692@nixpkgs.nixlore.dev>
 In-Reply-To: <460186@nixpkgs.nixlore.dev>
 References: <460186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
