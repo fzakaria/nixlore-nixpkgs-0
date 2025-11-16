@@ -1,50 +1,42 @@
-From: "jordan-bravo" <jordan-bravo@users.noreply.github.com>
+From: "Jordan Bravo" <jordan@bravo.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustdress: 0.5.2 -> 0.6.3
-Date: Sun, 16 Nov 2025 02:28:28 +0000
-Message-ID: <462120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustdress: 0.5.2 -> 0.6.3
+Date: Sun, 16 Nov 2025 02:28:29 +0000
+Message-ID: <462120.patch.1402c0eafe47@nixpkgs.nixlore.dev>
+In-Reply-To: <462120@nixpkgs.nixlore.dev>
+References: <462120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462120/commits/1402c0eafe47c407bf67935713de81474288a39f
 X-GitHub-Login: jordan-bravo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ru/rustdress/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462120
-base-commit: cd745a75f11fd6bfec3431604daf85becb5390b3
+diff --git a/pkgs/by-name/ru/rustdress/package.nix b/pkgs/by-name/ru/rustdress/package.nix
+index 27ac2b33562c..3775762a71c7 100644
+--- a/pkgs/by-name/ru/rustdress/package.nix
++++ b/pkgs/by-name/ru/rustdress/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rustdress";
+-  version = "0.5.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "niteshbalusu11";
+     repo = "rustdress";
+     tag = "v${version}";
+-    hash = "sha256-XEXvAAnktr7gfk3y8kLtrVmg0slx5wc4dCCWT2r+Wj0=";
++    hash = "sha256-vADuzT1q6nzNMtSykhmfaX6SMkWxQHHpKD/NrfWsCgI=";
+   };
+ 
+-  cargoHash = "sha256-COuHTjEy/VkfVd2/kjTKw1kiJI0XC72TEXaS8lVXsAQ=";
++  cargoHash = "sha256-LyWVuy/b1oaeBL2s1VUXHJefcgg13JqqEh24WSdk5nI=";
+ 
+   nativeBuildInputs = [
+     cmake
