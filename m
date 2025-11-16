@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-container-toolkit: disable create-symlinks hook
-Date: Sun, 16 Nov 2025 14:12:00 +0000
-Message-ID: <461949.merged.1763302320@nixpkgs.nixlore.dev>
-In-Reply-To: <461949@nixpkgs.nixlore.dev>
-References: <461949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer-bin: fix opengl renderer on nvidia + wayland
+Date: Sun, 16 Nov 2025 14:12:17 +0000
+Message-ID: <462052.merged.1763302337@nixpkgs.nixlore.dev>
+In-Reply-To: <462052@nixpkgs.nixlore.dev>
+References: <462052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461949
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462052
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 959a3d1f23b97ca03904952dae2f6e1a903c0633.
+Merged into master as e87599d8b77af119b136ca8b3bc2ae4239127715.
