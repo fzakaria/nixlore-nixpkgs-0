@@ -1,87 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olivetin: 2025.11.06 -> 2025.11.11
-Date: Sun, 16 Nov 2025 12:28:15 +0000
-Message-ID: <462107.c3538701498@nixpkgs.nixlore.dev>
-In-Reply-To: <462107@nixpkgs.nixlore.dev>
-References: <462107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 5.15.0 -> 5.16.2
+Date: Sun, 16 Nov 2025 12:28:21 +0000
+Message-ID: <462190.c3538701565@nixpkgs.nixlore.dev>
+In-Reply-To: <462190@nixpkgs.nixlore.dev>
+References: <462190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462107#issuecomment-3538701498
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462190#issuecomment-3538701565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@aduh95 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aduh95 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 462107 -a olivetin.tests`
-Commit: [`6a7d76f7822fa785d2bf048e8993b020d75af8b1`](https://github.com/NixOS/nixpkgs/commit/6a7d76f7822fa785d2bf048e8993b020d75af8b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a7d76f7822fa785d2bf048e8993b020d75af8b1..pull/462107/head))
-Merge: [`2d4ef7a1638f64aa62ca9e3e99136495ec444824`](https://github.com/NixOS/nixpkgs/commit/2d4ef7a1638f64aa62ca9e3e99136495ec444824)
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/19405196509
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-462107-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ddivfpy8692xii52sajwpy8al9amzjj4-olivetin-2025.11.11 \
-  /nix/store/sp1ppi3c7gsi8qf1w3vgzh8ikbm2apmb-vm-test-run-olivetin
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-462107-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/px25q73b5cgif890bdcmmv1xz1wpzpql-olivetin-2025.11.11
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- olivetin
-- olivetin.tests.olivetin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- olivetin
-
-  :grey_question: 1 package not supported by the current system:
-
-- olivetin.tests.olivetin
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- olivetin
-
-  :grey_question: 1 package not supported by the current system:
-
-- olivetin.tests.olivetin
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- olivetin
-
-  :grey_question: 1 package not supported by the current system:
-
-- olivetin.tests.olivetin
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
