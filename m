@@ -1,33 +1,42 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.langchain-classic: disable bulk update
-Date: Sun, 16 Nov 2025 19:52:35 +0000
-Message-ID: <462340.patch.5649ce33cb41@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] komac: 2.13.0 -> 2.14.0
+Date: Sun, 16 Nov 2025 19:52:36 +0000
+Message-ID: <462340.patch.a26206874914@nixpkgs.nixlore.dev>
 In-Reply-To: <462340@nixpkgs.nixlore.dev>
 References: <462340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/5649ce33cb41056062cde1e03ff53b0dbb07ca1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462340/commits/a26206874914ed3b751a36f491ea23eacb88bf8e
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't have a tagged release yet and bulk update keeps assigning a tag.
 ---
- pkgs/development/python-modules/langchain-classic/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ko/komac/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
-index 18bf037bebc9..568329772527 100644
---- a/pkgs/development/python-modules/langchain-classic/default.nix
-+++ b/pkgs/development/python-modules/langchain-classic/default.nix
-@@ -103,6 +103,9 @@ buildPythonPackage rec {
-     "test_socket_disabled"
-   ];
+diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
+index cfa0d188cb84..144db1e7e21b 100644
+--- a/pkgs/by-name/ko/komac/package.nix
++++ b/pkgs/by-name/ko/komac/package.nix
+@@ -16,16 +16,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "komac";
+-  version = "2.13.0";
++  version = "2.14.0";
  
-+  # Bulk updater selects wrong tag (there is no tag for this yet)
-+  passthru.skipBulkUpdate = true;
-+
-   pythonImportsCheck = [ "langchain_classic" ];
+   src = fetchFromGitHub {
+     owner = "russellbanks";
+     repo = "Komac";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wOojfEEzf/NGiyL3Q8ql7t7/gM/hVfgeQmc5cvugKR4=";
++    hash = "sha256-BZzEt/aqAogWAWXEyVPY77hZp3VE1FUyg2uAjQuwxEE=";
+   };
  
-   meta = {
+-  cargoHash = "sha256-Bn2Nq/aH2Ta/3VaNQwLClv9gaz2qjo0Ko+d1XQtVdFY=";
++  cargoHash = "sha256-KrMGZvgMtkfeF4dHUJzxtSqB0nea5ru4sLgnjAoQkYk=";
+ 
+   nativeBuildInputs = [
+     pkg-config
