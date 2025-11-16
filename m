@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.shiny: 1.4.0 -> 1.5.0
-Date: Sun, 16 Nov 2025 18:13:43 +0000
-Message-ID: <462093.merged.1763316823@nixpkgs.nixlore.dev>
-In-Reply-To: <462093@nixpkgs.nixlore.dev>
-References: <462093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add astm
+Date: Sun, 16 Nov 2025 18:15:50 +0000
+Message-ID: <462308.c3539085046@nixpkgs.nixlore.dev>
+In-Reply-To: <462308@nixpkgs.nixlore.dev>
+References: <462308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462093
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462308#issuecomment-3539085046
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 134c8746ed1ebf07f93476afebb9c1ea5e415e96.
+Hello,
+
+Thanks for the PR !
+
+Have you checked the contribution guidelines to learn how to properly format your commits and PR title?
