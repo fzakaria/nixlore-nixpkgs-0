@@ -1,64 +1,60 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qrtr: init at 0-unstable-2025-03-01
-Date: Sun, 16 Nov 2025 15:48:33 +0000
-Message-ID: <462279.patch.f95b805b421a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rmtfs: init at 1.1.1
+Date: Sun, 16 Nov 2025 15:48:34 +0000
+Message-ID: <462279.patch.5699a849a7cd@nixpkgs.nixlore.dev>
 In-Reply-To: <462279@nixpkgs.nixlore.dev>
 References: <462279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462279/commits/f95b805b421a068ab5deecbf173817814be4fdbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462279/commits/5699a849a7cdfd2c6e06bd4935c06e670e90b0c0
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qr/qrtr/package.nix | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/qr/qrtr/package.nix
+ pkgs/by-name/rm/rmtfs/package.nix | 36 +++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/rm/rmtfs/package.nix
 
-diff --git a/pkgs/by-name/qr/qrtr/package.nix b/pkgs/by-name/qr/qrtr/package.nix
+diff --git a/pkgs/by-name/rm/rmtfs/package.nix b/pkgs/by-name/rm/rmtfs/package.nix
 new file mode 100644
-index 000000000000..1aa8317260e9
+index 000000000000..fe169597074a
 --- /dev/null
-+++ b/pkgs/by-name/qr/qrtr/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/rm/rmtfs/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  meson,
-+  cmake,
-+  pkg-config,
-+  systemd,
-+  ninja,
++  udev,
++  qrtr,
++  qmic,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "qrtr";
-+  version = "0-unstable-2025-03-01";
++  pname = "rmtfs";
++  version = "1.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "linux-msm";
-+    repo = "qrtr";
-+    rev = "5923eea97377f4a3ed9121b358fd919e3659db7b";
-+    hash = "sha256-iHjF/2SQsvB/qC/UykNITH/apcYSVD+n4xA0S/rIfnM=";
++    owner = "andersson";
++    repo = "rmtfs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-00KOjdkwcAER261lleSl7OVDEAEbDyW9MWxDd0GI8KA=";
 +  };
 +
-+  nativeBuildInputs = [
-+    meson
-+    pkg-config
-+    ninja
++  buildInputs = [
++    udev
++    qrtr
++    qmic
 +  ];
-+
-+  buildInputs = [ systemd ];
 +
 +  installFlags = [ "prefix=$(out)" ];
 +
 +  meta = with lib; {
 +    maintainers = with maintainers; [ matthewcroughan ];
-+    description = "QMI IDL compiler";
-+    homepage = "https://github.com/linux-msm/qrtr";
++    description = "Qualcomm Remote Filesystem Service";
++    homepage = "https://github.com/linux-msm/rmtfs";
 +    license = licenses.bsd3;
 +    platforms = platforms.aarch64;
 +  };
