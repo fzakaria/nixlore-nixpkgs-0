@@ -1,25 +1,48 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianobar: fix build
-Date: Sun, 16 Nov 2025 17:40:08 +0000
-Message-ID: <462282.c3539018550@nixpkgs.nixlore.dev>
-In-Reply-To: <462282@nixpkgs.nixlore.dev>
-References: <462282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tofu-ls: 0.1.1 -> 0.2.0
+Date: Sun, 16 Nov 2025 17:41:51 +0000
+Message-ID: <462292.c3539020712@nixpkgs.nixlore.dev>
+In-Reply-To: <462292@nixpkgs.nixlore.dev>
+References: <462292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462282#issuecomment-3539018550
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462292#issuecomment-3539020712
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, I'm saying I tested your changes in combination with ones requested (pinning `ffmpeg` to `ffmpeg_7`) and it works
+## `nixpkgs-review` result
 
-...  now am in process of testing your changes without mine ;-)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462292`
+Commit: `2e009dcb8923c1563c33ac116e436ed984f0ca85`
 
 ---
+### `x86_64-linux`
 
-### Update/edit-s
+  :white_check_mark: 1 package built:
 
-Your changes fix things just fine!  And I've closed the pinning PR as pinning ain't needed.
+- tofu-ls
 
-Thanks for getting things solved!
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tofu-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tofu-ls
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tofu-ls
