@@ -1,61 +1,64 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "Ben Millwood" <thebenmachine+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
-Date: Sun, 16 Nov 2025 18:35:26 +0000
-Message-ID: <462319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] patchShebangs: update read-only-script test to catch #462298
+Date: Sun, 16 Nov 2025 18:35:27 +0000
+Message-ID: <462319.patch.1235e7b379d6@nixpkgs.nixlore.dev>
+In-Reply-To: <462319@nixpkgs.nixlore.dev>
+References: <462319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319/commits/1235e7b379d6df637e444b58d8193d8671b8c3ac
 X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixes #462298
-- Replaces `chmod -w` with `chmod u-w` (and likewise `+w`) in `patch-shebangs.sh`, so that the only permission we touch is the one that we tested (and the one that we need). Restoring the mode just wasn't working correctly before, because `-w` isn't an inverse of `+w` (except in special cases). As documented in the issue, this is necessary to fix working on scripts with mode 575 (though who uses those?)
-    - Added a test case that catches this.
-- Fixes `restoreReadOnly` stale value by resetting it to an empty string on every loop iteration. This was a much more serious problem, leading the hook to break on scripts with mode 777 as long as you'd already seen a readonly script earlier this invocation.
-    - Testing this requires a single invocation of `patchShebangs` that visits a readonly file before a read-write one. In general the order of `patchShebangs` is the order of the embedded `find` operation, which is nondeterministic, but I think `find` processes its command line arguments in order, so you could do something like `patchShebangs test-555 test-777` and I think that would do it. This would feel very specific to this one bug, though, and unlikely to be useful in future.
-
-Testing this comprehensively is made more tricky by the fact that modifying this script forces a rebuild of everything. I worked around this by copying the fixed script to another location and replacing the line in the test that sources the real script with one that sources my fixed script (and cherry-picking all my test changes). The test passes in this setup (and fails on the original script).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/test/stdenv/patch-shebangs.nix | 33 +++++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462319
-base-commit: d99da9009fa1c227d79db69d3623365ebcde8a39
+diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
+index 487d144e7733..6473d1c04f01 100644
+--- a/pkgs/test/stdenv/patch-shebangs.nix
++++ b/pkgs/test/stdenv/patch-shebangs.nix
+@@ -164,19 +164,30 @@ let
+             . ${../../stdenv/generic/setup.sh}
+             . ${../../build-support/setup-hooks/patch-shebangs.sh}
+             mkdir -p $out/bin
+-            echo "#!/bin/bash" > $out/bin/test
+-            echo "echo -n hello" >> $out/bin/test
+-            chmod 555 $out/bin/test
+-            original_perms=$(stat -c %a $out/bin/test)
+-            patchShebangs $out/bin/test
+-            new_perms=$(stat -c %a $out/bin/test)
+-            if ! [ "$original_perms" = "$new_perms" ]; then
+-              echo "Permissions changed from $original_perms to $new_perms"
+-              exit 1
+-            fi
++            for mode in 555 575 755 775
++            do
++              target=$out/bin/test-$mode
++              echo "#!/bin/bash" > "$target"
++              echo "echo -n hello" >> "$target"
++              chmod $mode "$target"
++              if ! [ "$mode" = "$(stat -c %a "$target")" ]; then
++                echo "chmod didn't set up test permissions as expected"
++                exit 1
++              fi
++              original_perms=$(stat -c %a "$target")
++              patchShebangs "$target"
++              new_perms=$(stat -c %a "$target")
++              if ! [ "$original_perms" = "$new_perms" ]; then
++                echo "Permissions changed from $original_perms to $new_perms"
++                exit 1
++              fi
++            done
+           ''
+         ];
+-        assertion = "grep '^#!${lib.getExe earlyBash}' $out/bin/test > /dev/null";
++        # This tests that any of the test files have this line, when we should
++        # really be testing all of them. But it's a little redundant with other
++        # tests anyway.
++        assertion = "grep '^#!${lib.getExe earlyBash}' $out/bin/test-* > /dev/null";
+       })
+       // {
+         meta = { };
