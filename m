@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.11.3 -> 0.11.4
-Date: Sun, 16 Nov 2025 08:14:26 +0000
-Message-ID: <462152.c3538361872@nixpkgs.nixlore.dev>
-In-Reply-To: <462152@nixpkgs.nixlore.dev>
-References: <462152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-env: wrap python executable with --resolve-argv0
+Date: Sun, 16 Nov 2025 08:15:34 +0000
+Message-ID: <462090.c3538365183@nixpkgs.nixlore.dev>
+In-Reply-To: <462090@nixpkgs.nixlore.dev>
+References: <462090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462152#issuecomment-3538361872
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462090#issuecomment-3538365183
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+Command: `nixpkgs-review pr 462090 --package fish`
+Commit: `abe61db737b8d682dd632fd60ba071757021d4d6`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- fish
+- fish.doc (fish.doc.doc)
