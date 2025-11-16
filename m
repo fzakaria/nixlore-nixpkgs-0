@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scx.rustscheds: 1.0.17 -> 1.0.18
-Date: Sun, 16 Nov 2025 18:29:26 +0000
-Message-ID: <461820.merged.1763317766@nixpkgs.nixlore.dev>
-In-Reply-To: <461820@nixpkgs.nixlore.dev>
-References: <461820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fetchgit: give `leaveDotGit`, `nonConeMode`, and `sparseCheckout` a default value `null`
+Date: Sun, 16 Nov 2025 18:43:52 +0000
+Message-ID: <462032.rc2532152369@nixpkgs.nixlore.dev>
+In-Reply-To: <462032.rc2532000323@nixpkgs.nixlore.dev>
+References: <462032@nixpkgs.nixlore.dev> <462032.rc2532000323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461820
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462032#discussion_r2532152369
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6430d66e191c60e4342c4f4692beee7232bb6b2.
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -154,14 +150,15 @@ lib.makeOverridable (
+> [...]
+>              outputHashMode = "recursive";
+>  
+> -            # git-sparse-checkout(1) says:
+> -            # > When the --stdin option is provided, the directories or patterns are read
+> -            # > from standard in as a newline-delimited list instead of from the arguments.
+> -            sparseCheckout = builtins.concatStringsSep "\n" sparseCheckout;
+> +            sparseCheckout =
+> +              assert nonConeMode -> (sparseCheckout != [ ]);
+
+To be clear: this isn't blocking. Error messages can be added by those in-the-know in a dedicated PR.
