@@ -1,95 +1,55 @@
-From: "aleksana" <me@aleksana.moe>
+From: "aadnrs" <aadnrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nvi: fix darwin build
-Date: Sun, 16 Nov 2025 12:20:29 +0000
-Message-ID: <462214.patch.57f9f0867920@nixpkgs.nixlore.dev>
-In-Reply-To: <462214@nixpkgs.nixlore.dev>
-References: <462214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet-vmr: correct the broken platform entry
+Date: Sun, 16 Nov 2025 12:21:18 +0000
+Message-ID: <462215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462214/commits/57f9f08679204269026ff0a63568f16466edabe5
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462215
+X-GitHub-Login: aadnrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvi/macports-patches.nix | 17 +++++++++++++++++
- pkgs/by-name/nv/nvi/package.nix          | 15 ++++++++++++---
- 2 files changed, 29 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/nv/nvi/macports-patches.nix
+Rosetta usage would imply the package should be broken on Apple Silicon.
 
-diff --git a/pkgs/by-name/nv/nvi/macports-patches.nix b/pkgs/by-name/nv/nvi/macports-patches.nix
-new file mode 100644
-index 000000000000..501a74b4e8da
---- /dev/null
-+++ b/pkgs/by-name/nv/nvi/macports-patches.nix
-@@ -0,0 +1,17 @@
-+let
-+  url = "https://github.com/macports/macports-ports/raw/abae7e550897dc13b7a48763a7a022b709d8793f/editors/nvi/files";
-+  hashes = {
-+    "dynamic_lookup-11.patch" = "sha256-eXLSMUtslSXLYd1HZRD6pfqcYMIA3EtixWL1yvx4ook=";
-+    "patch-common_key.h.diff" = "sha256-AAO/2lHpmFJMYb9fyQrWnGPaJYLdwhrp87tbHu5hr/k=";
-+    "patch-dist_port.h.in.diff" = "sha256-GPKgIm9pDGtN6CNqbX3+hANkZbYFql5K5JyjCr5TIKI=";
-+    "patch-ex_script.c.diff" = "sha256-IUuJ7b6A5O3q6qQCwZsrc9Bt1LpjU3DgxHTwtMp16Qc=";
-+    "patch-includes.diff" = "sha256-j3V4LmcJEFqnTlTHFZFd8NtycEa+GKM+ZIUwZHjq15w=";
-+  };
-+in
-+builtins.attrValues (
-+  builtins.mapAttrs (n: v: {
-+    url = "${url}/${n}";
-+    hash = v;
-+    extraPrefix = "";
-+  }) hashes
-+)
-diff --git a/pkgs/by-name/nv/nvi/package.nix b/pkgs/by-name/nv/nvi/package.nix
-index 202c304039a9..48b381611940 100644
---- a/pkgs/by-name/nv/nvi/package.nix
-+++ b/pkgs/by-name/nv/nvi/package.nix
-@@ -2,8 +2,10 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   ncurses,
-   db,
-+  libiconv,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,12 +19,18 @@ stdenv.mkDerivation rec {
- 
-   patches =
-     # Apply patches from debian package
--    map fetchurl (import ./debian-patches.nix);
-+    (map fetchurl (import ./debian-patches.nix))
-+    ++
-+      # Also select patches from macports
-+      # They don't interfere with Linux build
-+      # https://github.com/macports/macports-ports/tree/master/editors/nvi/files
-+      (map fetchpatch (import ./macports-patches.nix));
- 
-   buildInputs = [
-     ncurses
-     db
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
- 
-   preConfigure = ''
-     cd build.unix
-@@ -35,6 +43,8 @@ stdenv.mkDerivation rec {
-     "--enable-widechar"
-   ];
- 
-+  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-liconv";
-+
-   meta = {
-     description = "Berkeley Vi Editor";
-     longDescription = ''
-@@ -53,6 +63,5 @@ stdenv.mkDerivation rec {
-       suominen
-       aleksana
-     ];
--    broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/nvi.x86_64-darwin
-   };
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462215
+base-commit: 33954594ec46166510795930ba8ebf0856249d4e
