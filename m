@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sectools: 1.5.0 -> 1.5.1
-Date: Sun, 16 Nov 2025 10:41:48 +0000
-Message-ID: <460306.closed.1763289708@nixpkgs.nixlore.dev>
-In-Reply-To: <460306@nixpkgs.nixlore.dev>
-References: <460306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.rust-out-of-tree-module: 0-unstable-2024-05-06 -> 0-unstable-2025-03-10
+Date: Sun, 16 Nov 2025 11:29:32 +0000
+Message-ID: <460119.r3470062520@nixpkgs.nixlore.dev>
+In-Reply-To: <460119@nixpkgs.nixlore.dev>
+References: <460119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460306
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460119#pullrequestreview-3470062520
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
