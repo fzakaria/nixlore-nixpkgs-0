@@ -1,17 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logana: Init at 1.0.1
-Date: Sun, 16 Nov 2025 16:07:31 +0000
-Message-ID: <462283.r3470273110@nixpkgs.nixlore.dev>
-In-Reply-To: <462283@nixpkgs.nixlore.dev>
-References: <462283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livekit-libwebrtc: 125-unstable-2025-03-24 -> 125-unstable-2025-07-25, use nixpkgs gclient2nix and fix updateScript
+Date: Sun, 16 Nov 2025 16:09:10 +0000
+Message-ID: <462229.r3470273672@nixpkgs.nixlore.dev>
+In-Reply-To: <462229@nixpkgs.nixlore.dev>
+References: <462229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462283#pullrequestreview-3470273110
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462229#pullrequestreview-3470273672
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is your own package, please consider whether this package is suitable for Nixpkgs based on the [package guidelines here](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package). In particular:
+Approved.
 
-> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
+Thanks! I was too lazy to do this myself
+
+Reviewed-by: WeetHet <WeetHet@users.noreply.github.com>
