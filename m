@@ -1,29 +1,34 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] nixos/mpd: apply RFC 42
-Date: Mon, 17 Nov 2025 11:59:52 +0000
-Message-ID: <456989.rc2533793302@nixpkgs.nixlore.dev>
-In-Reply-To: <456989.rc2533194826@nixpkgs.nixlore.dev>
-References: <456989@nixpkgs.nixlore.dev> <456989.rc2533194826@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 12:01:17 +0000
+Message-ID: <456989.rc2533797677@nixpkgs.nixlore.dev>
+In-Reply-To: <456989.rc2533248263@nixpkgs.nixlore.dev>
+References: <456989@nixpkgs.nixlore.dev> <456989.rc2533248263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989#discussion_r2533793302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989#discussion_r2533797677
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -12,46 +12,60 @@ let
+> @@ -126,49 +117,136 @@ in
 > [...]
-> -    ''}
-> -
-> -    ${lib.optionalString (cfg.credentials != [ ]) (credentialsPlaceholder cfg.credentials)}
-> -
-> -    ${cfg.extraConfig}
-> -  '';
-> +    ];
-> +  mpdConf = pkgs.writeText "mpd.conf" (
+>  
+> -      user = lib.mkOption {
+> -        type = lib.types.str;
+> -        default = name;
+> -        description = "User account under which MPD runs.";
+> +      openFirewall = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = lib.elem cfg.settings.bind_to_address [
 
-> It would be kinda cool if we could validate this file. Maybe it's possible to run mpd with the config file through gnu expect in the nix sandbox during a check phase, and see if it throws a config-related error.
+> But I still find it a bit spooky that I could accidentally open the firewall through misconfiguration seemingly unrelated to the firewall.
 
-That indeed sounds cool, but I think it requires IFD. Do you have an example where this is being done in a different module?
+I agree, and I have 2 suggestions:
+
+- Warn about this in the `bind_to_address` documentation.
+- Open the firewall only if `bind_to_address == "any"`.
+
+What do you think?
