@@ -1,71 +1,21 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.ffmpeg-progress-yield: 1.0.2 -> 1.0.5
-Date: Mon, 17 Nov 2025 22:36:39 +0000
-Message-ID: <462716.c3544143196@nixpkgs.nixlore.dev>
-In-Reply-To: <462716@nixpkgs.nixlore.dev>
-References: <462716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] matrix-authentication-service: 1.5.0 -> 1.6.0
+Date: Mon, 17 Nov 2025 22:38:33 +0000
+Message-ID: <462720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462716#issuecomment-3544143196
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462720
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#462716](https://github.com/NixOS/nixpkgs/pull/462716)
+Bot-based backport to `release-25.05`, triggered by a label in #462397.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 462716`
-Commit: [`563f8d297825c3ebed70d636df0516f006c29071`](https://github.com/NixOS/nixpkgs/commit/563f8d297825c3ebed70d636df0516f006c29071) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/563f8d297825c3ebed70d636df0516f006c29071..pull/462716/head))
-Merge: [`00a885e2a6783ef1369a253106b6d134e810a09e`](https://github.com/NixOS/nixpkgs/commit/00a885e2a6783ef1369a253106b6d134e810a09e)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/19446615622
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-- python312Packages.ffmpeg-progress-yield
-- python312Packages.ffmpeg-progress-yield.dist
-- python313Packages.ffmpeg-progress-yield
-- python313Packages.ffmpeg-progress-yield.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-- python312Packages.ffmpeg-progress-yield
-- python312Packages.ffmpeg-progress-yield.dist
-- python313Packages.ffmpeg-progress-yield
-- python313Packages.ffmpeg-progress-yield.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-- python312Packages.ffmpeg-progress-yield
-- python312Packages.ffmpeg-progress-yield.dist
-- python313Packages.ffmpeg-progress-yield
-- python313Packages.ffmpeg-progress-yield.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-- python312Packages.ffmpeg-progress-yield
-- python312Packages.ffmpeg-progress-yield.dist
-- python313Packages.ffmpeg-progress-yield
-- python313Packages.ffmpeg-progress-yield.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/462720
+base-commit: 125da908972a1f0c803cffce8de607e20a77d7ed
