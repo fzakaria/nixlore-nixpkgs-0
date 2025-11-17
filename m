@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha-theme-nazhua: 0.7.0 -> 0.8.0
-Date: Mon, 17 Nov 2025 04:46:08 +0000
-Message-ID: <462468.patch.1ae1ae07bdb2@nixpkgs.nixlore.dev>
-In-Reply-To: <462468@nixpkgs.nixlore.dev>
-References: <462468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-vmr: correct the broken platform entry
+Date: Mon, 17 Nov 2025 04:47:01 +0000
+Message-ID: <462215.c3539937035@nixpkgs.nixlore.dev>
+In-Reply-To: <462215@nixpkgs.nixlore.dev>
+References: <462215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462468/commits/1ae1ae07bdb20c09aac3bb2fb67df727643f0c41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462215#issuecomment-3539937035
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha-theme-nazhua/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is there a way to only mark is as broken when host is `aarch64-darwin` and target is `x86_64-darwin`? I am on the latter, and natively it _should_ build just fine.
 
-diff --git a/pkgs/by-name/ne/nezha-theme-nazhua/package.nix b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
-index 8439ab229cc1..307939677eb6 100644
---- a/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
-+++ b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "nezha-theme-nazhua";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "hi2shark";
-     repo = "nazhua";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zzdfttj6yURNgB0uS1DtwIREWbd88+oIkgiupjw/8oA=";
-+    hash = "sha256-kXiFvVSwOXn/MDwQIBmN+1wp8wO4P9hw1zcYcTBHmXA=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
+Unfortunately it's not a cross-compile, so the host is still x86_64-darwin.
+
+I'm going to try to build it again on an aarch64 system and see if I still hit any problems.  It's been a while.
+
+Do you need the source-built dotnet?  It should fall back to the binary one on x86_64-darwin as long as you use the abstract packages like dotnet-sdk_8, dotnetCorePackages.sdk_8_0, etc.
