@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsebcli: 3.25.2 -> 3.25.3
-Date: Mon, 17 Nov 2025 16:11:29 +0000
-Message-ID: <460782.merged.1763395889@nixpkgs.nixlore.dev>
-In-Reply-To: <460782@nixpkgs.nixlore.dev>
-References: <460782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.3 -> 2.32.4
+Date: Mon, 17 Nov 2025 16:48:43 +0000
+Message-ID: <460815.r3473660743@nixpkgs.nixlore.dev>
+In-Reply-To: <460815@nixpkgs.nixlore.dev>
+References: <460815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460782
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460815#pullrequestreview-3473660743
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c454d757498e7ef5ccfd3f882fcf0ad55ae6994.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
