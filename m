@@ -1,50 +1,59 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] commitlint: wrap with nodejs
-Date: Mon, 17 Nov 2025 15:39:29 +0000
-Message-ID: <462603.patch.cb62fd8001d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] commitlint: build more required packages
+Date: Mon, 17 Nov 2025 15:39:30 +0000
+Message-ID: <462603.patch.ce7d5bd97234@nixpkgs.nixlore.dev>
 In-Reply-To: <462603@nixpkgs.nixlore.dev>
 References: <462603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462603/commits/cb62fd8001d009e395609555fa576fe27d2fdde1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462603/commits/ce7d5bd97234c8fa1fdebad690d47d92af90a094
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/conventional-changelog/commitlint/blob/v20.1.0/Dockerfile.ci
 ---
- pkgs/by-name/co/commitlint/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/co/commitlint/package.nix | 28 ++++++++++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/commitlint/package.nix b/pkgs/by-name/co/commitlint/package.nix
-index 44eaa137590b..21389c30c8cd 100644
+index 21389c30c8cd..ac902bb5ae84 100644
 --- a/pkgs/by-name/co/commitlint/package.nix
 +++ b/pkgs/by-name/co/commitlint/package.nix
-@@ -5,6 +5,7 @@
-   fetchYarnDeps,
-   yarnConfigHook,
-   nodejs,
-+  makeBinaryWrapper,
-   nix-update-script,
- }:
- 
-@@ -27,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     yarnConfigHook
-     nodejs
-+    makeBinaryWrapper
-   ];
- 
+@@ -34,9 +34,33 @@ stdenv.mkDerivation (finalAttrs: {
    buildPhase = ''
-@@ -50,7 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/bin
-     mkdir -p $out/lib/node_modules/@commitlint/root
-     mv * $out/lib/node_modules/@commitlint/root/
--    ln -s $out/lib/node_modules/@commitlint/root/@commitlint/cli/cli.js $out/bin/commitlint
-+
-+    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/commitlint \
-+      --add-flags "$out/lib/node_modules/@commitlint/root/@commitlint/cli/cli.js" \
-+      --set NODE_PATH "$out/lib/node_modules/@commitlint/root/node_modules"
+     runHook preBuild
  
-     runHook postInstall
-   '';
+-    pkgs=("config-validator" "rules" "parse" "is-ignored" "lint"
+-          "resolve-extends" "execute-rule" "load" "read" "types" "cli")
++    # Remove test files to avoid dependency on commitlint test packages
++    rm -rf @commitlint/**/*.test.{js,ts}
++
++    # See https://github.com/conventional-changelog/commitlint/blob/20.1.0/Dockerfile.ci
++    # Excludes `config-nx-scopes` which is a plain JavaScript package
++    pkgs=(
++      "config-validator"
++      "rules"
++      "parse"
++      "is-ignored"
++      "lint"
++      "resolve-extends"
++      "execute-rule"
++      "load"
++      "read"
++      "types"
++      "cli"
++      "config-conventional"
++      "config-pnpm-scopes"
++      "ensure"
++      "format"
++      "message"
++      "to-lines"
++      "top-level"
++    )
+     for p in "''${pkgs[@]}" ; do
++      echo "Building package: @commitlint/$p"
+       cd @commitlint/$p/
+       yarn run --offline tsc --build --force
+       cd ../..
