@@ -1,51 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gogup: 0.28.0 -> 0.28.1
-Date: Mon, 17 Nov 2025 17:14:14 +0000
-Message-ID: <462457.c3543011512@nixpkgs.nixlore.dev>
-In-Reply-To: <462457@nixpkgs.nixlore.dev>
-References: <462457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.448 -> 0.0.449
+Date: Mon, 17 Nov 2025 17:15:07 +0000
+Message-ID: <462509.c3543014729@nixpkgs.nixlore.dev>
+In-Reply-To: <462509@nixpkgs.nixlore.dev>
+References: <462509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462457#issuecomment-3543011512
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462509#issuecomment-3543014729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@techknowlogick wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: techknowlogick is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 462457`
-Commit: [`f25acbf139c253562b545a8b252b66292d50340e`](https://github.com/NixOS/nixpkgs/commit/f25acbf139c253562b545a8b252b66292d50340e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f25acbf139c253562b545a8b252b66292d50340e..pull/462457/head))
-Merge: [`624ac37a7ebdcbe4f57516c5a56431c3618a9d06`](https://github.com/NixOS/nixpkgs/commit/624ac37a7ebdcbe4f57516c5a56431c3618a9d06)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19437904797
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gogup
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gogup
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gogup
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gogup
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
