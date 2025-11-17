@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Hash overriding of fetcher-constructed FODs?
-Date: Mon, 17 Nov 2025 19:11:08 +0000
-Message-ID: <459651.c3543464338@nixpkgs.nixlore.dev>
-In-Reply-To: <459651@nixpkgs.nixlore.dev>
-References: <459651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meetingbar: init at 4.11.6
+Date: Mon, 17 Nov 2025 19:52:31 +0000
+Message-ID: <459854.r3474341782@nixpkgs.nixlore.dev>
+In-Reply-To: <459854@nixpkgs.nixlore.dev>
+References: <459854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459651#issuecomment-3543464338
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459854#pullrequestreview-3474341782
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After two days of infinite recursion, I made PR #462034 to show that `fetchFromGitHub` can still switch between `fetchgit` and `fetchzip` dynamically after each `<pkg>.overrideAttrs` -- at the cost of ~15%~ ~10%~ 9% more CPU time for a full `pkgs` evaluation.
+Approved.
 
-- #462034
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
