@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnictl: 1.2.1 -> 1.3.1
-Date: Mon, 17 Nov 2025 05:36:19 +0000
-Message-ID: <461511.merged.1763357779@nixpkgs.nixlore.dev>
-In-Reply-To: <461511@nixpkgs.nixlore.dev>
-References: <461511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
+Date: Mon, 17 Nov 2025 07:51:16 +0000
+Message-ID: <461073.rc2533041057@nixpkgs.nixlore.dev>
+In-Reply-To: <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
+References: <461073@nixpkgs.nixlore.dev> <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461511
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r2533041057
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77349c05aab31aba13fdde206c45eba58d5f22ff.
+> diff --git a/nixos/modules/services/logging/udp514-journal.nix b/nixos/modules/services/logging/udp514-journal.nix
+> @@ -0,0 +1,74 @@
+> +{
+
+Just a reminder to add this to `module-list.nix`
