@@ -1,21 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] matrix-authentication-service: 1.5.0 -> 1.6.0
-Date: Mon, 17 Nov 2025 22:38:33 +0000
-Message-ID: <462720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-authentication-service: 1.5.0 -> 1.6.0
+Date: Mon, 17 Nov 2025 22:38:34 +0000
+Message-ID: <462720.patch.f73cdbb869eb@nixpkgs.nixlore.dev>
+In-Reply-To: <462720@nixpkgs.nixlore.dev>
+References: <462720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462720/commits/f73cdbb869eb8b94c2eed16292d88d96451b9f96
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #462397.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e5353f30f7eb9cbe9bb7ae549c375ff43c5b0965)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/462720
-base-commit: 125da908972a1f0c803cffce8de607e20a77d7ed
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 63bea43912f0..86d2fb251215 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -18,16 +18,16 @@
+ 
+ rustPackages_1_88.rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "matrix-authentication-service";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MlOilH01OpiYHxhCceSXVw1zhyNQXYomTvSMkM9sUrk=";
++    hash = "sha256-JSuhI38fLi9z7dMRL04eQ1UdMMe8S/F3qXrJT1DwnS0=";
+   };
+ 
+-  cargoHash = "sha256-hvEr+cMjPJ4DLigAL9SQLUJqOVSOktsP8v4xTtOKvSg=";
++  cargoHash = "sha256-PNPZFxCsBXwiQ2leDyHWOFtEQJW0DxU6pTEs04sdM+M=";
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
