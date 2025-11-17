@@ -1,17 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: update dependency
-Date: Mon, 17 Nov 2025 17:22:55 +0000
-Message-ID: <462542.c3543044486@nixpkgs.nixlore.dev>
-In-Reply-To: <462542@nixpkgs.nixlore.dev>
-References: <462542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gogup: 0.28.0 -> 0.28.1
+Date: Mon, 17 Nov 2025 17:23:30 +0000
+Message-ID: <462457.c3543046636@nixpkgs.nixlore.dev>
+In-Reply-To: <462457@nixpkgs.nixlore.dev>
+References: <462457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462542#issuecomment-3543044486
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462457#issuecomment-3543046636
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paschoal From what ive tested, this problem does not happen in stable, or am I mistaken there?
-
-I am creating the version bump now and then we can backport that, I think if we port this change back it would break in stable
+@NixOS/nixpkgs-merge-bot merge
