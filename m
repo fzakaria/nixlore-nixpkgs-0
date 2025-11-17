@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20250812 -> 20251111
-Date: Mon, 17 Nov 2025 08:39:32 +0000
-Message-ID: <460731.r3471586190@nixpkgs.nixlore.dev>
-In-Reply-To: <460731@nixpkgs.nixlore.dev>
-References: <460731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rauc: init module
+Date: Mon, 17 Nov 2025 08:45:20 +0000
+Message-ID: <460905.c3540592150@nixpkgs.nixlore.dev>
+In-Reply-To: <460905@nixpkgs.nixlore.dev>
+References: <460905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460731#pullrequestreview-3471586190
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460905#issuecomment-3540592150
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+@ofborg build rauc.tests
