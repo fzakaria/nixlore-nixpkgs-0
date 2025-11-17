@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] cataclysmDDA: Add generic fix-point builder, add bright-nights & the-last-generation, clean-up
-Date: Mon, 17 Nov 2025 18:59:06 +0000
-Message-ID: <461699.rc2535197374@nixpkgs.nixlore.dev>
-In-Reply-To: <461699.rc2534988286@nixpkgs.nixlore.dev>
-References: <461699@nixpkgs.nixlore.dev> <461699.rc2534988286@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: build failures
+Date: Mon, 17 Nov 2025 18:59:45 +0000
+Message-ID: <461605.c3543421974@nixpkgs.nixlore.dev>
+In-Reply-To: <461605@nixpkgs.nixlore.dev>
+References: <461605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699#discussion_r2535197374
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3543421974
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/cataclysm-dda/wrapper.nix b/pkgs/games/cataclysm-dda/wrapper.nix
-> @@ -1,50 +1,15 @@
-> [...]
-> -pkgsSpec:
-> -
->  let
-> -  mods = if lib.isFunction pkgsSpec then pkgsSpec unwrapped.pkgs else pkgsSpec;
-> +  mods = if lib.isFunction selector then selector pkgs else selector;
->  in
-> +symlinkJoin {
-> +  name = unwrapped.pname + "-with-mods" + unwrapped.version;
-
-Good catch
+@GEMISIS re: `[INFO] You are not trusted by store uri: daemon`, you can add yourself as trusted in your configuration: see https://nix.dev/manual/nix/2.19/command-ref/conf-file#conf-trusted-users
