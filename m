@@ -1,38 +1,53 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "gnugrep: disable gnulib tests to fix Darwin cross"
-Date: Mon, 17 Nov 2025 02:21:41 +0000
-Message-ID: <462444.patch.50592d73a24e@nixpkgs.nixlore.dev>
-In-Reply-To: <462444@nixpkgs.nixlore.dev>
-References: <462444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-component-tests: don't build on Hydra
+Date: Mon, 17 Nov 2025 02:27:36 +0000
+Message-ID: <462445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462444/commits/50592d73a24e100af0eb7303ebb3b6ecf45ca9ae
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462445
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f5ab93698da8b54218f1bd8f9e0cc930108bfb63.
+## Things done
 
-It will re-enable the gnulib part of the test suite on aarch64-darwin,
-since we now skip just the test case affected by thread safety changes
-in locale interfaces.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/tools/text/gnugrep/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
-index 55a716b0f66c..ba421ad98add 100644
---- a/pkgs/tools/text/gnugrep/default.nix
-+++ b/pkgs/tools/text/gnugrep/default.nix
-@@ -52,9 +52,8 @@ stdenv.mkDerivation {
-   # Some gnulib tests fail
-   # - on Musl: https://github.com/NixOS/nixpkgs/pull/228714
-   # - on x86_64-darwin: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1576826330
--  # - when building on Darwin (cross-compilation): test-nl_langinfo-mt fails
-   postPatch =
--    if stdenv.hostPlatform.isMusl || stdenv.buildPlatform.isDarwin then
-+    if stdenv.hostPlatform.isMusl || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) then
-       ''
-         sed -i 's:gnulib-tests::g' Makefile.in
-       ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462445
+base-commit: 837e418497cb467ab2ff4afef30cb8384e87304a
