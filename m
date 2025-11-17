@@ -1,31 +1,31 @@
-From: "Tomasz Kalisiak" <tomasz.kalisiak3@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stb: add missing stb_vorbis.c
-Date: Mon, 17 Nov 2025 05:30:53 +0000
-Message-ID: <462477.patch.29ed9cacf911@nixpkgs.nixlore.dev>
-In-Reply-To: <462477@nixpkgs.nixlore.dev>
-References: <462477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adguardhome: 0.7.0 -> 0.8.1
+Date: Mon, 17 Nov 2025 05:35:33 +0000
+Message-ID: <462305.c3540059788@nixpkgs.nixlore.dev>
+In-Reply-To: <462305@nixpkgs.nixlore.dev>
+References: <462305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462477/commits/29ed9cacf91181ae431698fadbb8e2f941edd9f9
-X-GitHub-Login: Bobini1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462305#issuecomment-3540059788
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy C source files to the include directory.
----
- pkgs/by-name/st/stb/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stb/package.nix b/pkgs/by-name/st/stb/package.nix
-index 881eff8b8bc1..70eb6e5cc450 100644
---- a/pkgs/by-name/st/stb/package.nix
-+++ b/pkgs/by-name/st/stb/package.nix
-@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     mkdir -p $out/include/stb
-     cp *.h $out/include/stb/
-+    cp *.c $out/include/stb/
-     runHook postInstall
-   '';
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462305`
+Commit: `7f1c6517bb2edbb52fccd523a222a124041f5ad2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.adguard
+- python312Packages.adguardhome
+- python312Packages.adguardhome.dist
+- python313Packages.adguardhome
+- python313Packages.adguardhome.dist
