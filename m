@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.5.0 -> 0.5.1
-Date: Mon, 17 Nov 2025 15:09:01 +0000
-Message-ID: <462097.r3473202348@nixpkgs.nixlore.dev>
-In-Reply-To: <462097@nixpkgs.nixlore.dev>
-References: <462097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn: fix et/wpp/wpspdf failure to launch with no mode configured
+Date: Mon, 17 Nov 2025 15:10:36 +0000
+Message-ID: <462142.r3473208754@nixpkgs.nixlore.dev>
+In-Reply-To: <462142@nixpkgs.nixlore.dev>
+References: <462142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462097#pullrequestreview-3473202348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462142#pullrequestreview-3473208754
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Tested on my machine, it works
+
+Reviewed-by: pokon548 <pokon548@users.noreply.github.com>
