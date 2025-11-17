@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-language-tools: 0.6.1 -> 0.7.0
-Date: Mon, 17 Nov 2025 16:50:25 +0000
-Message-ID: <462610.c3542891703@nixpkgs.nixlore.dev>
-In-Reply-To: <462610@nixpkgs.nixlore.dev>
-References: <462610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] animeko: reinit at 5.2.0
+Date: Mon, 17 Nov 2025 16:50:55 +0000
+Message-ID: <462560.rc2534827776@nixpkgs.nixlore.dev>
+In-Reply-To: <462560.rc2534692385@nixpkgs.nixlore.dev>
+References: <462560@nixpkgs.nixlore.dev> <462560.rc2534692385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462610#issuecomment-3542891703
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462560#discussion_r2534827776
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/an/animeko/package.nix b/pkgs/by-name/an/animeko/package.nix
+> @@ -0,0 +1,265 @@
+> [...]
+> +    libnfs
+> +    taglib_1
+> +    libdvdnav
+> +    flac
+> +    libxml2
+> +  ];
+> +
+> +  autoPatchelfIgnoreMissingDeps = [
+
+These libraries are not available in nixpkgs.
