@@ -1,15 +1,17 @@
-From: "colepearson27" <colepearson27@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.pure-lua -> vimPlugins.moonlight
-Date: Mon, 17 Nov 2025 12:06:09 +0000
-Message-ID: <462405.c3541466025@nixpkgs.nixlore.dev>
-In-Reply-To: <462405@nixpkgs.nixlore.dev>
-References: <462405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: drop
+Date: Mon, 17 Nov 2025 12:07:05 +0000
+Message-ID: <462267.c3541469226@nixpkgs.nixlore.dev>
+In-Reply-To: <462267@nixpkgs.nixlore.dev>
+References: <462267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462405#issuecomment-3541466025
-X-GitHub-Login: colepearson27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462267#issuecomment-3541469226
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak Thank you!
+Lets give him a few days (i think waiting 3 days makes sense here) to answer, but i assume too that he isnt working on this.
+
+Thank you !
