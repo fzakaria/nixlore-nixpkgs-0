@@ -1,48 +1,59 @@
-From: "schemar" <schemar@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tealdeer 1.8.1: Test faillure on macOS
-Date: Mon, 17 Nov 2025 18:50:23 +0000
-Message-ID: <462177.c3543391978@nixpkgs.nixlore.dev>
-In-Reply-To: <462177@nixpkgs.nixlore.dev>
-References: <462177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.70.0 -> 3.70.1
+Date: Mon, 17 Nov 2025 18:52:25 +0000
+Message-ID: <462389.r3474121375@nixpkgs.nixlore.dev>
+In-Reply-To: <462389@nixpkgs.nixlore.dev>
+References: <462389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462177#issuecomment-3543391978
-X-GitHub-Login: schemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462389#pullrequestreview-3474121375
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it's `test_custom_patch_appends_to_common`
-```
-error: Cannot build '/nix/store/1wxgvpn7wcrv9y09g7vvlhh7xypnn092-tealdeer-1.8.1.drv'.
-       Reason: builder failed with exit code 101.
-       Output paths:
-         /nix/store/mzvwbmndz8m28krkm9maijr6gvfcjngg-tealdeer-1.8.1
-       Last 25 log lines:
-       > test test_show_title_config ... ok(B
-       > test test_setup_seed_config ... ok(B
-       > test test_search_language_precedence ... ok(B
-       >
-       > failures:
-       >
-       > ---- test_custom_patch_appends_to_common stdout ----
-       >
-       > thread 'test_custom_patch_appends_to_common' panicked at /private/tmp/nix-build-rustc-1.90.0.drv-1/rustc-1.90.0-src/library/core/src/ops/function.rs:253:5:
-       > Unexpected failure.
-       > code=<interrupted>
-       > stderr=```""```
-       > command=`env -u EDITOR -u LANG -u LANGUAGE -u NO_COLOR -u TEALDEER_CACHE_DIR TEALDEER_CONFIG_DIR="/nix/var/nix/builds/nix-98267-2496425165/.tldr.testJajN5i/.config" "/nix/var/nix/builds/nix-98267-2496425165/source/target/aarch64-apple-darwin/release/tldr" "inkscape-v2" "--color" "never"`
-       > code=<interrupted>
-       > stdout=""
-       > stderr=""
-       >
-       >
-       >
-       > failures:
-       >     test_custom_patch_appends_to_common
-       >
-       > test result: FAILED(B. 37 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 98.81s
-       >
-       > error: test failed, to rerun pass `--test lib`
-```
-EDIT: Now it passes without changing the flake's inputs.
+Approved.
+
+## `nixpkgs-review` result for [#462389](https://github.com/NixOS/nixpkgs/pull/462389)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 462389`
+Commit: [`42dfc86501d83b5de0585d37bdbdefac962f0d44`](https://github.com/NixOS/nixpkgs/commit/42dfc86501d83b5de0585d37bdbdefac962f0d44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42dfc86501d83b5de0585d37bdbdefac962f0d44..pull/462389/head))
+Merge: [`7d624a4f8d172099c588b738a04839454e4618bb`](https://github.com/NixOS/nixpkgs/commit/7d624a4f8d172099c588b738a04839454e4618bb)
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/19440306237
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
