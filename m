@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fava-dashboards: init at 1.2.0
+Subject: Re: [PATCH 0/2] fava-investor: init at 1.0.1
 Date: Mon, 17 Nov 2025 16:42:38 +0000
-Message-ID: <461703.c3542858028@nixpkgs.nixlore.dev>
-In-Reply-To: <461703@nixpkgs.nixlore.dev>
-References: <461703@nixpkgs.nixlore.dev>
+Message-ID: <461746.c3542858072@nixpkgs.nixlore.dev>
+In-Reply-To: <461746@nixpkgs.nixlore.dev>
+References: <461746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461703#issuecomment-3542858028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461746#issuecomment-3542858072
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
