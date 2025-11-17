@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-maven: use pname and version
-Date: Mon, 17 Nov 2025 20:00:40 +0000
-Message-ID: <452050.r3474363723@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 22:35:34 +0000
+Message-ID: <452050.merged.1763418934@nixpkgs.nixlore.dev>
 In-Reply-To: <452050@nixpkgs.nixlore.dev>
 References: <452050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452050#pullrequestreview-3474363723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452050
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 947d6d6ec4d7ac2ef1d93fad5648347a80c918f5.
