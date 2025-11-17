@@ -1,57 +1,39 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rtl*: update rtl88x2bu and mark broken on kernel 6.17
-Date: Mon, 17 Nov 2025 02:49:48 +0000
-Message-ID: <462453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rtl88x2bu: unstable-2024-06-09 -> unstable-2025-05-29
+Date: Mon, 17 Nov 2025 02:49:49 +0000
+Message-ID: <462453.patch.b9c7c1192353@nixpkgs.nixlore.dev>
+In-Reply-To: <462453@nixpkgs.nixlore.dev>
+References: <462453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462453/commits/b9c7c1192353b16c73341a70900a35eb4c335f91
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changes in kernel 6.17 had incompatible API changes that cause many of the rtl drivers to fail to build on newer kernel versions. Some of them are already marked broken, this adds more asserts for the other rtl drivers. #459759
-
-ZHF: #457852
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/rtl88x2bu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462453
-base-commit: bf2b77e7f5927b1949e90c3810215417df8c3295
+diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+index 5940e90a3abc..07022e91fcc5 100644
+--- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
++++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rtl88x2bu";
+-  version = "${kernel.version}-unstable-2024-06-09";
++  version = "${kernel.version}-unstable-2025-05-29";
+ 
+   src = fetchFromGitHub {
+     owner = "morrownr";
+     repo = "88x2bu-20210702";
+-    rev = "62f3a86a2687fe98bd441e0aff5adf87d95c238a";
+-    hash = "sha256-gQWk1nhtT0W2dY5uQitWabBGEDfZpmJAoJg+j2ndO00=";
++    rev = "fe48647496798cac77976e310ee95da000b436c9";
++    hash = "sha256-h20vwCgLOiNh0LN3MGwPl3F/PSWGc2XS4t1sdeFAOko=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
