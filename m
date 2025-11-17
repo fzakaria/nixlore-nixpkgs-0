@@ -1,17 +1,20 @@
-From: "aionescu" <aionescu@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
-Date: Mon, 17 Nov 2025 16:03:24 +0000
-Message-ID: <457679.c3542663009@nixpkgs.nixlore.dev>
-In-Reply-To: <457679@nixpkgs.nixlore.dev>
-References: <457679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: add hardware transcode options to module
+Date: Mon, 17 Nov 2025 16:33:18 +0000
+Message-ID: <457987.c3542807162@nixpkgs.nixlore.dev>
+In-Reply-To: <457987@nixpkgs.nixlore.dev>
+References: <457987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679#issuecomment-3542663009
-X-GitHub-Login: aionescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457987#issuecomment-3542807162
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the random ping @gador, but I saw you merged @pitkling's [previous PR](https://github.com/NixOS/nixpkgs/pull/326272) for one of these packages.
-
-Could you please take a look here and merge this if it looks ok?
+Had to rebase due to this weird error I was getting:
+```
+       error: hash mismatch in file downloaded from 'https://biomejs.dev/schemas/2.1.2/schema.json':
+         specified: sha256:07qlk53lja9rsa46b8nv3hqgdzc9mif5r1nwh7i8mrxcqmfp99s2
+         got:       sha256:1d909q6abxc3kcaqx4b9ibkfgzpwds5l8cylans8gpz0kvl3b1lz
+```
