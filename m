@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.31 -> 3.16.34
-Date: Mon, 17 Nov 2025 17:37:13 +0000
-Message-ID: <462626.merged.1763401033@nixpkgs.nixlore.dev>
-In-Reply-To: <462626@nixpkgs.nixlore.dev>
-References: <462626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.45 -> 1.0.78
+Date: Mon, 17 Nov 2025 17:37:54 +0000
+Message-ID: <462588.c3543097645@nixpkgs.nixlore.dev>
+In-Reply-To: <462588@nixpkgs.nixlore.dev>
+References: <462588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462626
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462588#issuecomment-3543097645
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49f4df41aedb7e342611129e1d5bcba1d6d075b7.
+@delafthi I tested it only on x86, as I don't have other architectures currently.
