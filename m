@@ -1,15 +1,23 @@
-From: "KunyaKud" <KunyaKud@users.noreply.github.com>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrus: update dependecies, set mainProgram
-Date: Mon, 17 Nov 2025 18:29:30 +0000
-Message-ID: <462517.r3474052805@nixpkgs.nixlore.dev>
-In-Reply-To: <462517@nixpkgs.nixlore.dev>
-References: <462517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: fix KeyZox github tag
+Date: Mon, 17 Nov 2025 18:30:04 +0000
+Message-ID: <462303.c3543326751@nixpkgs.nixlore.dev>
+In-Reply-To: <462303@nixpkgs.nixlore.dev>
+References: <462303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462517#pullrequestreview-3474052805
-X-GitHub-Login: KunyaKud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462303#issuecomment-3543326751
+X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure if it matters, but Hydrus has some dependency versions pinned: `numpy`, `dateparser`, `requests`, `opencv-python-headless`, `mpv`, `qtpy`, and `pyside6`. Also, should `opencv-python-headless` be used instead of `opencv4`?
+> To ensure authenticity, I used GitHub's API to query the ID from the maintainers file. Link for others: https://api.github.com/user/18579667.
+> 
+> At the time of posting this comment, the API is returning a profile URL that is different from your user.
+> 
+> API URL: https://github.com/Keyzox Your URL: https://github.com/KeyZox71
+> 
+> Any ideas why that is happening?
+
+That's fixed, the ID was also not the good one
