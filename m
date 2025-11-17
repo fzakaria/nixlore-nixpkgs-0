@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.opensfm: fix build
-Date: Mon, 17 Nov 2025 14:26:12 +0000
-Message-ID: <457989.rc2534290124@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 14:54:14 +0000
+Message-ID: <457989.rc2534408820@nixpkgs.nixlore.dev>
 In-Reply-To: <457989.rc2487947121@nixpkgs.nixlore.dev>
 References: <457989@nixpkgs.nixlore.dev> <457989.rc2487947121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457989#discussion_r2534290124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457989#discussion_r2534408820
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace opensfm/src/CMakeLists.txt \
 > +      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
 
-The only way I am aware of doing that is to apply a patch which gets merged upstream as is. With anything else it is kinda a gamble if a next change fixes our issue or just changes the code and still leaves our issue behind. Also collecting dead code to patch no longer relevant things is bad coding style.
+Yes it is a gamble, just as most of Nix's assumptions are. We can make good bets and maintain Nixpkgs as a library, or we can make poor bets and micromanage a collection of packages
