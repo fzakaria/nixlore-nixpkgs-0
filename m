@@ -1,47 +1,28 @@
-From: "Pau Kailfer" <pau@kaifler.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] typespec: 1.4.0 -> 1.11.0
-Date: Mon, 17 Nov 2025 12:37:44 +0000
-Message-ID: <462567.patch.5b7c5c30e3c2@nixpkgs.nixlore.dev>
-In-Reply-To: <462567@nixpkgs.nixlore.dev>
-References: <462567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprls: 0.9.1 -> 0.10.0
+Date: Mon, 17 Nov 2025 12:42:59 +0000
+Message-ID: <462559.c3541652515@nixpkgs.nixlore.dev>
+In-Reply-To: <462559@nixpkgs.nixlore.dev>
+References: <462559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462567/commits/5b7c5c30e3c224a30bbe3eb1c9df6010b1a65060
-X-GitHub-Login: PauKaifler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462559#issuecomment-3541652515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typespec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@arthsmn wants to merge this PR.
 
-diff --git a/pkgs/by-name/ty/typespec/package.nix b/pkgs/by-name/ty/typespec/package.nix
-index 0135c752b1ca..c1b435b85a5c 100644
---- a/pkgs/by-name/ty/typespec/package.nix
-+++ b/pkgs/by-name/ty/typespec/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "typespec";
--  version = "1.4.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typespec";
-     tag = "typespec-stable@${finalAttrs.version}";
--    hash = "sha256-huyEQA+XhlGVxnxUzQH1aIZUE4EbCN6HakitzuDyR18=";
-+    hash = "sha256-C9piEVcpry1SFNN3Y4z9C/3I1dRTorhemeYSvWFY91g=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,7 +43,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       postPatch
-       ;
-     fetcherVersion = 2;
--    hash = "sha256-ztig1B10cQQy+4XKZjwwlCxGenwcU+C28TfTWHqZ59Y=";
-+    hash = "sha256-u4txEaK6lFnQQ4m5Scgp+GRPWfVr3G0pylLYcxa4184=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: arthsmn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arthsmn is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
