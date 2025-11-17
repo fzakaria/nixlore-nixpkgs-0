@@ -1,36 +1,97 @@
-From: "RocketDev" <ma2014119@outlook.com>
+From: "lzutao" <taolzu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add RocketDev
-Date: Mon, 17 Nov 2025 14:46:20 +0000
-Message-ID: <462592.patch.87cd66286c88@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ceccomp: init at 3.5
+Date: Mon, 17 Nov 2025 14:46:21 +0000
+Message-ID: <462592.patch.9a070cea0c93@nixpkgs.nixlore.dev>
 In-Reply-To: <462592@nixpkgs.nixlore.dev>
 References: <462592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462592/commits/87cd66286c8895440fa500736e246b600b27f547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462592/commits/9a070cea0c9389c583c5f93985dcb1678694feeb
 X-GitHub-Login: tesuji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add configuration for installing doc and locales.
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ce/ceccomp/package.nix | 71 +++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/ce/ceccomp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4b316260d865..282c30f09136 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22441,6 +22441,13 @@
-     githubId = 26892280;
-     name = "Robert Walter";
-   };
-+  RocketDev = {
-+    email = "ma2014119@outlook.com";
-+    github = "RocketMaDev";
-+    githubId = 48864431;
-+    keys = [ { fingerprint = "A7AC CC38 6C15 E3C5 54D3  4B3E AB08 F980 92A4 56BB"; } ];
-+    name = "Rocket Ma";
+diff --git a/pkgs/by-name/ce/ceccomp/package.nix b/pkgs/by-name/ce/ceccomp/package.nix
+new file mode 100644
+index 000000000000..7474bece6466
+--- /dev/null
++++ b/pkgs/by-name/ce/ceccomp/package.nix
+@@ -0,0 +1,71 @@
++{
++  withLocales ? true,
++  withDocs ? true,
++
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  libseccomp,
++  python3,
++  flock,
++  asciidoctor,
++  gettext,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ceccomp";
++  version = "3.5";
++
++  src = fetchFromGitHub {
++    owner = "dbgbgtf1";
++    repo = "Ceccomp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TVRYWRkrXlSgGXL2KtFsFx26ncf77QE+edZvv2HtVkg=";
 +  };
-   roconnor = {
-     email = "roconnor@r6.ca";
-     github = "roconnor";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libseccomp
++    python3
++    flock
++  ]
++  ++ lib.optionals withDocs [
++    asciidoctor
++  ]
++  ++ lib.optionals withLocales [
++    gettext
++  ];
++
++  configureFlags = [
++    "--prefix=$out"
++    "--packager=Nix"
++  ]
++  ++ lib.optionals (!withDocs) [ "--without-doc" ]
++  ++ lib.optionals (!withLocales) [ "--without-i18n" ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    python ./configure ${lib.concatStringsSep " " finalAttrs.configureFlags}
++
++    runHook postConfigure
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "A tool to analyze seccomp filters like `seccomp-tools` but in C";
++    homepage = "https://github.com/dbgbgtf1/Ceccomp";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      tesuji
++      RocketDev
++    ];
++    platforms = lib.platforms.linux;
++    mainProgram = "ceccomp";
++  };
++})
