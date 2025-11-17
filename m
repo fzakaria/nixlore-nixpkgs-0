@@ -1,42 +1,15 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.zeroc-ice: mark as broken
-Date: Mon, 17 Nov 2025 05:05:00 +0000
-Message-ID: <462470.patch.67b2a831d0f5@nixpkgs.nixlore.dev>
-In-Reply-To: <462470@nixpkgs.nixlore.dev>
-References: <462470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adios2: 2.10.2 -> 2.11.0
+Date: Mon, 17 Nov 2025 05:06:16 +0000
+Message-ID: <462458.r3471004462@nixpkgs.nixlore.dev>
+In-Reply-To: <462458@nixpkgs.nixlore.dev>
+References: <462458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462470/commits/67b2a831d0f5e2d11a61707311a5b424d81e723a
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462458#pullrequestreview-3471004462
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zeroc-ice/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/zeroc-ice/default.nix b/pkgs/development/python-modules/zeroc-ice/default.nix
-index bab5db2297c5..d6bb679931f8 100644
---- a/pkgs/development/python-modules/zeroc-ice/default.nix
-+++ b/pkgs/development/python-modules/zeroc-ice/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  pythonAtLeast,
-   fetchPypi,
-   setuptools,
-   bzip2,
-@@ -12,6 +13,11 @@ buildPythonPackage rec {
-   version = "3.7.10.1";
-   pyproject = true;
- 
-+  # Upstream PR: https://github.com/zeroc-ice/ice/pull/2910
-+  # But this hasn't been merged into the 3.7 branch, and the patch doesn't
-+  # apply cleanly.
-+  disabled = pythonAtLeast "3.13";
-+
-   src = fetchPypi {
-     pname = "zeroc_ice";
-     inherit version;
+Tests not passed, need manual upgrade, mark draft.
