@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ptcpdump: init at 0.37.0
-Date: Mon, 17 Nov 2025 15:41:25 +0000
-Message-ID: <437003.rc2534579520@nixpkgs.nixlore.dev>
-In-Reply-To: <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
-References: <437003@nixpkgs.nixlore.dev> <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 15:48:10 +0000
+Message-ID: <437003.rc2534607335@nixpkgs.nixlore.dev>
+In-Reply-To: <437003.rc2534579520@nixpkgs.nixlore.dev>
+References: <437003@nixpkgs.nixlore.dev> <437003.rc2534579520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437003#discussion_r2534579520
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437003#discussion_r2534607335
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    maintainers = with lib.maintainers; [ neilmayhew ];
 
-```suggestion
-    maintainers = with lib.maintainers; [ neilmayhew ];
-    platforms = lib.platforms.linux;
-```
-
-Avoid trying to build on macOS. This is Linux only since it depends on eBPF
+Good catch! Thanks. Done.
