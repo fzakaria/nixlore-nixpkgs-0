@@ -1,15 +1,19 @@
-From: "richardfergie" <richardfergie@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.tensorflow-probability: fix bazel build
-Date: Mon, 17 Nov 2025 04:24:20 +0000
-Message-ID: <460493.closed.1763353460@nixpkgs.nixlore.dev>
-In-Reply-To: <460493@nixpkgs.nixlore.dev>
-References: <460493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: 1.54.0 -> 1.56.1
+Date: Mon, 17 Nov 2025 07:34:31 +0000
+Message-ID: <460313.r3471355036@nixpkgs.nixlore.dev>
+In-Reply-To: <460313@nixpkgs.nixlore.dev>
+References: <460313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460493
-X-GitHub-Login: richardfergie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460313#pullrequestreview-3471355036
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM, thank you!
+
+Reviewed-by: kalekseev <kalekseev@users.noreply.github.com>
