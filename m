@@ -1,48 +1,39 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libchewing: 0.9.1 -> 0.10.3
-Date: Mon, 17 Nov 2025 05:37:48 +0000
-Message-ID: <462478.patch.353bca52c6c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libchewing: add updateScript
+Date: Mon, 17 Nov 2025 05:37:49 +0000
+Message-ID: <462478.patch.1ef8057f40f9@nixpkgs.nixlore.dev>
 In-Reply-To: <462478@nixpkgs.nixlore.dev>
 References: <462478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462478/commits/353bca52c6c4e1e11225b2c680a67dc2bd1496a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462478/commits/1ef8057f40f998f6e06dc94ebb67717a0209c540
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chewing/libchewing/compare/v0.9.1...v0.10.3
 ---
- pkgs/by-name/li/libchewing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libchewing/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/li/libchewing/package.nix b/pkgs/by-name/li/libchewing/package.nix
-index a7d80e3a8a08..07f25dd44cdb 100644
+index 07f25dd44cdb..73baa0f34cc1 100644
 --- a/pkgs/by-name/li/libchewing/package.nix
 +++ b/pkgs/by-name/li/libchewing/package.nix
-@@ -12,13 +12,13 @@
+@@ -8,6 +8,7 @@
+   rustPlatform,
+   cargo,
+   rustc,
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libchewing";
--  version = "0.9.1";
-+  version = "0.10.3";
+@@ -44,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+     corrosion
+   ];
  
-   src = fetchFromGitHub {
-     owner = "chewing";
-     repo = "libchewing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5aeAsvTiUMTm+ibNfJI57rzSUpJB7luhA/aWmTcnBj4=";
-+    hash = "sha256-rUkLwE5PvFcMxTwb2zVzWaa20D3ZW1MXl3Cra+Wim04=";
-   };
- 
-   # ld: unknown option: -version-script
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-LTuUhQ0ZeyGloNvVs+6OGjFvPdBsQNZupwC8QTjUfyk=";
-+    hash = "sha256-+BmJOouajL3ib08t96TAHtNXBX48wq614LSbcSgYpIM=";
-   };
- 
-   nativeBuildInputs = [
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Intelligent Chinese phonetic input method";
+     homepage = "https://chewing.im/";
