@@ -1,27 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 142.0.3595.65 -> 142.0.3595.80
-Date: Mon, 17 Nov 2025 10:02:32 +0000
-Message-ID: <462381.c3540908110@nixpkgs.nixlore.dev>
-In-Reply-To: <462381@nixpkgs.nixlore.dev>
-References: <462381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20251113 -> 1.0.2.20251115
+Date: Mon, 17 Nov 2025 10:03:13 +0000
+Message-ID: <462369.merged.1763373793@nixpkgs.nixlore.dev>
+In-Reply-To: <462369@nixpkgs.nixlore.dev>
+References: <462369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462381#issuecomment-3540908110
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462369
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462381`
-Commit: `8984c5916a8eeaffd476bcaa6b88649fd79b1803`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-edge
+Merged into master as b44256f394a64a9a407aa406002280762e710bd0.
