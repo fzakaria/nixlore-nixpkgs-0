@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python313Packages.llama-index-core: 0.13.0.post1 -> 0.14.0
-Date: Sun, 16 Nov 2025 01:32:38 +0000
-Message-ID: <442443.merged.1763256758@nixpkgs.nixlore.dev>
-In-Reply-To: <442443@nixpkgs.nixlore.dev>
-References: <442443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.app-model: 0.4.0 -> 0.5.0
+Date: Mon, 17 Nov 2025 22:00:48 +0000
+Message-ID: <442433.c3544022214@nixpkgs.nixlore.dev>
+In-Reply-To: <442433@nixpkgs.nixlore.dev>
+References: <442433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442443
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442433#issuecomment-3544022214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed9da0423532447dac785693b0e7561b938b12f2.
+The diff for the temporary merge commit 25472ab7bc1b8e34d5585809ff3159a431ae110f is empty.
+The changes in this PR have almost certainly already been merged to the target branch.
