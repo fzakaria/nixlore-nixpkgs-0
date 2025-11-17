@@ -1,38 +1,48 @@
-From: "Simon Hilchenbach" <simon@hilchenba.ch>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] whatsapp-for-mac: 2.25.22.79 -> 2.25.34.17
-Date: Mon, 17 Nov 2025 18:10:36 +0000
-Message-ID: <462640.patch.f2d4d05e0cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <462640@nixpkgs.nixlore.dev>
-References: <462640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/music-assistant: fix yt-dlp challenge solving for YouTube Music
+Date: Mon, 17 Nov 2025 18:13:40 +0000
+Message-ID: <462641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462640/commits/f2d4d05e0cc734ccfac4f820d51346d74a4acf2f
-X-GitHub-Login: shilch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462641
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whatsapp-for-mac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The YouTube Music provider uses `yt-dlp`, which in turn wants `ffmpeg` and `deno` in the `$PATH`. Additionally, `deno` uses JIT for which we have to relax our unit sandboxing.
 
-diff --git a/pkgs/by-name/wh/whatsapp-for-mac/package.nix b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-index ee1c9a957e52..acf1e1436586 100644
---- a/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-+++ b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "whatsapp-for-mac";
--  version = "2.25.22.79";
-+  version = "2.25.34.17";
- 
-   src = fetchzip {
-     extension = "zip";
-     name = "WhatsApp.app";
-     url = "https://web.whatsapp.com/desktop/mac_native/release/?version=${finalAttrs.version}&extension=zip&configuration=Release&branch=master&is_buck=true";
--    hash = "sha256-LYjPMiXLD1U5ZNt/acBagrV2RS7U/OGMJ06mUFBluSQ=";
-+    hash = "sha256-tPXrzSZrjAb0gO3N4Hjpyb7LQqMbBIZKhzugxBtVjXY=";
-   };
- 
-   dontConfigure = true;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462641
+base-commit: 439e7dfc4275a3742dea04fb6dd1928d4fbd6656
