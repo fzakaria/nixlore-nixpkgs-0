@@ -1,15 +1,16 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpr: 1.12.0 -> 1.13.0
-Date: Mon, 17 Nov 2025 15:37:57 +0000
-Message-ID: <462153.c3542511021@nixpkgs.nixlore.dev>
-In-Reply-To: <462153@nixpkgs.nixlore.dev>
-References: <462153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0.0.1-unstable-2025-11-12 -> 0.0.2
+Date: Mon, 17 Nov 2025 15:38:48 +0000
+Message-ID: <462065.c3542515344@nixpkgs.nixlore.dev>
+In-Reply-To: <462065@nixpkgs.nixlore.dev>
+References: <462065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462153#issuecomment-3542511021
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462065#issuecomment-3542515344
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir Thanks, good catch! I would propose keeping the libcpr naming and moving the nice parts of the cpr package into it.
+Successfully created backport PR for `release-25.05`:
+- #462602
