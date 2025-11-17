@@ -1,31 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clusterlint: 0.12.0 -> 0.13.0
-Date: Mon, 17 Nov 2025 11:25:54 +0000
-Message-ID: <462545.c3541292836@nixpkgs.nixlore.dev>
-In-Reply-To: <462545@nixpkgs.nixlore.dev>
-References: <462545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: fix cross
+Date: Mon, 17 Nov 2025 11:27:48 +0000
+Message-ID: <462500.c3541299933@nixpkgs.nixlore.dev>
+In-Reply-To: <462500@nixpkgs.nixlore.dev>
+References: <462500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462545#issuecomment-3541292836
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462500#issuecomment-3541299933
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jherland wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jherland is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jherland is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 462500 --package pkgsCross.gnu64.bmake`
+Commit: `0dc146616a6e25d032b43a68891fabd7a86bcb9c`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- pkgsCross.gnu64.bmake
+- pkgsCross.gnu64.bmake.man (pkgsCross.gnu64.bmake.man.man)
