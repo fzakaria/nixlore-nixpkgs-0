@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_tfe: 0.70.0 -> 0.71.0
-Date: Mon, 17 Nov 2025 21:36:59 +0000
-Message-ID: <462708.patch.d98ff5a30f98@nixpkgs.nixlore.dev>
-In-Reply-To: <462708@nixpkgs.nixlore.dev>
-References: <462708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] Revert "curl: enable c-ares"
+Date: Mon, 17 Nov 2025 21:37:55 +0000
+Message-ID: <462707.r3474648685@nixpkgs.nixlore.dev>
+In-Reply-To: <462707@nixpkgs.nixlore.dev>
+References: <462707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462708/commits/d98ff5a30f9835a1888dbfe374e305ba4d189f9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462707#pullrequestreview-3474648685
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 24c48991da9a..7f75168d6266 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -642,13 +642,13 @@
-     "vendorHash": "sha256-jyfzk3vbgZwHlyiFFw1mhD+us/7WNatUQTGN4WsrfgE="
-   },
-   "hashicorp_tfe": {
--    "hash": "sha256-VKRifnvUTtGCs9XEMeqTVvbtES7rvWBWoiSYLfMxIhQ=",
-+    "hash": "sha256-W0O3J08p6QtQVCqE3AGZbR+19SQVXLbxLkkDhpZhJMM=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/tfe",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-tfe",
--    "rev": "v0.70.0",
-+    "rev": "v0.71.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-JrdL91xO4EyAtWfDFsjr09oTfgx+tQQ965ex/AnBkGk="
-+    "vendorHash": "sha256-dZFjjogCIRzxXgJ/VW/WJY1mCNqoa3Es4q+oXLgcGQg="
-   },
-   "hashicorp_time": {
-     "hash": "sha256-ZArYfbzbrkxGlL1BRFM7PN3hLzdssIL4COsUBdLVMYY=",
+The PR's base branch is set to `staging-25.11`, but -3 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-25.11` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-25.11 HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto c29a7f523558d902b652bb987e64c4341ee1f7bb c840f3de26e798e19e0e6ed7bf8decf9cfb34d2f
+  git push --force-with-lease
+  ```
