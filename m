@@ -1,33 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] cataclysmDDA: Add generic fix-point builder, add bright-nights & the-last-generation, clean-up
-Date: Mon, 17 Nov 2025 03:46:34 +0000
-Message-ID: <461699.rc2532591458@nixpkgs.nixlore.dev>
-In-Reply-To: <461699.patch.ff845382d1fa@nixpkgs.nixlore.dev>
-References: <461699@nixpkgs.nixlore.dev> <461699.patch.ff845382d1fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.11.0 -> 7.11.3
+Date: Mon, 17 Nov 2025 03:59:11 +0000
+Message-ID: <461984.merged.1763351951@nixpkgs.nixlore.dev>
+In-Reply-To: <461984@nixpkgs.nixlore.dev>
+References: <461984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699#discussion_r2532591458
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461984
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/packages/cataclysm-dda.section.md b/doc/packages/cataclysm-dda.section.md
-> @@ -1,100 +1,162 @@
-> [...]
-> +
-> +*`useXdgDir`* (bool; _optional_)
-> +: Whether to use XDG_CONFIG_HOME for save data or not
-> +: _Default:_ `true`
-> +
-> +:::{.example #cataclysm-mkCataclysm-example}
-> +
-> +### Example
-
-Nitpick:
-
-```suggestion
-### `cataclysm.mkCataclysm` usage
-```
-
-The admonition is already rendered with the word "Example"
+Merged into master as a6f7d50b48fd1128973569e02675a222d04716ef.
