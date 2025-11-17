@@ -1,17 +1,24 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] privatebin: always update to latest release
-Date: Mon, 17 Nov 2025 16:11:21 +0000
-Message-ID: <462261.r3473499473@nixpkgs.nixlore.dev>
-In-Reply-To: <462261@nixpkgs.nixlore.dev>
-References: <462261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faircamp: 1.6.0 -> 1.7.0
+Date: Mon, 17 Nov 2025 16:12:32 +0000
+Message-ID: <462427.c3542707959@nixpkgs.nixlore.dev>
+In-Reply-To: <462427@nixpkgs.nixlore.dev>
+References: <462427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462261#pullrequestreview-3473499473
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462427#issuecomment-3542707959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: savyajha <savyajha@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-462427-to-release-25.05 origin/release-25.05
+cd .worktree/backport-462427-to-release-25.05
+git switch --create backport-462427-to-release-25.05
+git cherry-pick -x cb08cd9ac43c515caa2fba710841f4f9de463d91
+```
