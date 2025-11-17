@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fldigi: 4.2.09 -> 4.2.11
-Date: Mon, 17 Nov 2025 12:35:49 +0000
-Message-ID: <462566.patch.d6e018649bbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fldigi: fix darwin build
+Date: Mon, 17 Nov 2025 12:35:50 +0000
+Message-ID: <462566.patch.54abb520b51f@nixpkgs.nixlore.dev>
 In-Reply-To: <462566@nixpkgs.nixlore.dev>
 References: <462566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462566/commits/d6e018649bbf5aabba6b094a5fbe52de6cc01189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462566/commits/54abb520b51f04e033f0892845fbcf66c989c31a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/fldigi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/radio/fldigi/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
-index b49fea2ef68d..c5669ef5ba0c 100644
+index c5669ef5ba0c..99a47f15b7f2 100644
 --- a/pkgs/applications/radio/fldigi/default.nix
 +++ b/pkgs/applications/radio/fldigi/default.nix
-@@ -19,11 +19,11 @@
+@@ -45,7 +45,14 @@ stdenv.mkDerivation rec {
+     udev
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "fldigi";
--  version = "4.2.09";
-+  version = "4.2.11";
+-  env.CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++14";
++  env.CXXFLAGS = lib.concatStringsSep " " (
++    lib.optionals stdenv.cc.isClang [
++      "-std=c++14"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "-Wno-error=unguarded-availability"
++    ]
++  );
  
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-L+gj4DQyEOhPYAgOQuMtKf9RLzHJ4ACUHvGJcXDiLDc=";
-+    hash = "sha256-dis3D/6crnc6KgO1EtC3JC5+kEB8EdWrvS0xrmUBZk8=";
-   };
+   enableParallelBuilding = true;
  
-   nativeBuildInputs = [ pkg-config ];
