@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysdl2: fix tests
-Date: Mon, 17 Nov 2025 15:07:59 +0000
-Message-ID: <462466.r3473198105@nixpkgs.nixlore.dev>
-In-Reply-To: <462466@nixpkgs.nixlore.dev>
-References: <462466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.5.0 -> 0.5.1
+Date: Mon, 17 Nov 2025 15:09:01 +0000
+Message-ID: <462097.r3473202348@nixpkgs.nixlore.dev>
+In-Reply-To: <462097@nixpkgs.nixlore.dev>
+References: <462097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462466#pullrequestreview-3473198105
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462097#pullrequestreview-3473202348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
