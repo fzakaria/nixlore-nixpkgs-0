@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.httpcore: remove unused dependencies
-Date: Mon, 17 Nov 2025 07:48:59 +0000
-Message-ID: <462435.closed.1763365739@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 07:49:00 +0000
+Message-ID: <462435.reopened.1763365740@nixpkgs.nixlore.dev>
 In-Reply-To: <462435@nixpkgs.nixlore.dev>
 References: <462435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
