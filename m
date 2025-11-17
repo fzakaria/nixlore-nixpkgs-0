@@ -1,29 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] nixos/mpd: apply RFC 42
-Date: Mon, 17 Nov 2025 09:49:40 +0000
-Message-ID: <456989.rc2533414779@nixpkgs.nixlore.dev>
-In-Reply-To: <456989.rc2533129134@nixpkgs.nixlore.dev>
-References: <456989@nixpkgs.nixlore.dev> <456989.rc2533129134@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 09:49:58 +0000
+Message-ID: <456989.rc2533415609@nixpkgs.nixlore.dev>
+In-Reply-To: <456989.rc2533122332@nixpkgs.nixlore.dev>
+References: <456989@nixpkgs.nixlore.dev> <456989.rc2533122332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989#discussion_r2533414779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989#discussion_r2533415609
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -12,46 +12,60 @@ let
+> @@ -126,49 +117,136 @@ in
 > [...]
-> +      # restart.
-> +    ''
-> +    + lib.concatStringsSep "\n" (
-> +      mkKeyValue (
-> +        {
-> +          state_file = "${cfg.dataDir}/state";
-> +          sticker_file = "${cfg.dataDir}/sticker.sql";
-> +        }
+> +      openFirewall = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = lib.elem cfg.settings.bind_to_address [
+> +          "any"
+> +          "0.0.0.0"
+> +        ];
+> +        defaultText = lib.literalExpression ''
+> +          elem config.services.mpd.settings.bind_to_address ["any" "0.0.0.0"]
 
-> I think the logic here would be a bit clearer if these defaults were set through `config` instead, and have this part only be the config generation logic.
-
-I too was thinking about this, but the problem is that the `serviceConfig.StateDirectory` uses this `dataDir`, and I'm afraid to break configs that depend on permissions there etc. If you have an idea how to do this smoothly, it'd be nice.
+I used `builtins.elem` as `lib.elem` is just aliased to it.
