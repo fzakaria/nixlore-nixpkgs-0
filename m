@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.24.0 -> 4.25.0
-Date: Mon, 17 Nov 2025 14:16:26 +0000
-Message-ID: <462554.merged.1763388986@nixpkgs.nixlore.dev>
-In-Reply-To: <462554@nixpkgs.nixlore.dev>
-References: <462554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windows95: init at 4.0.0
+Date: Mon, 17 Nov 2025 14:18:04 +0000
+Message-ID: <462549.c3542074151@nixpkgs.nixlore.dev>
+In-Reply-To: <462549@nixpkgs.nixlore.dev>
+References: <462549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462554
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462549#issuecomment-3542074151
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df1bffef9fd4c454fa981ad8c79c709dc49e746b.
+Does this contain a copy of windows 95?
