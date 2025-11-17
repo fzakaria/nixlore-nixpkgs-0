@@ -1,17 +1,42 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "DashieTM" <DashieTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2025-11-07 -> 0-unstable-2025-11-14
-Date: Mon, 17 Nov 2025 19:04:52 +0000
-Message-ID: <462620.r3474168959@nixpkgs.nixlore.dev>
-In-Reply-To: <462620@nixpkgs.nixlore.dev>
-References: <462620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tremor-language-server: drop
+Date: Mon, 17 Nov 2025 19:06:05 +0000
+Message-ID: <462660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462620#pullrequestreview-3474168959
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462660
+X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+As discussed in https://github.com/NixOS/nixpkgs/pull/462267, tremor-rs is no longer maintained.
+Hence this lsp that accompanies the package can also be dropped.
+
+#ZurichZHF
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462660
+base-commit: 98369598a364a51ab27a713c34d62f536f2a03cd
