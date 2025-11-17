@@ -1,15 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.64.2 -> 2.65.0
-Date: Mon, 17 Nov 2025 17:25:58 +0000
-Message-ID: <462629.c3543055468@nixpkgs.nixlore.dev>
-In-Reply-To: <462629@nixpkgs.nixlore.dev>
-References: <462629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LycheeSlicer: 7.4.6 -> 7.5.0
+Date: Mon, 17 Nov 2025 17:26:01 +0000
+Message-ID: <462614.c3543055686@nixpkgs.nixlore.dev>
+In-Reply-To: <462614@nixpkgs.nixlore.dev>
+References: <462614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462629#issuecomment-3543055468
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462614#issuecomment-3543055686
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #462542
+@NixOS/nixpkgs-merge-bot merge
