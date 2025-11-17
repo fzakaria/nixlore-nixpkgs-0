@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdtoolkit_3: 3.5.0 -> 3.6.0
-Date: Mon, 17 Nov 2025 11:13:46 +0000
-Message-ID: <459983.merged.1763378026@nixpkgs.nixlore.dev>
-In-Reply-To: <459983@nixpkgs.nixlore.dev>
-References: <459983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
+Date: Mon, 17 Nov 2025 13:26:36 +0000
+Message-ID: <459868.r3472706937@nixpkgs.nixlore.dev>
+In-Reply-To: <459868@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459983
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#pullrequestreview-3472706937
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2831effd27af17af67d1e64d2fb5ef94cec5fff1.
+Approved.
+
+Reviewed-by: ShyAssassin <ShyAssassin@users.noreply.github.com>
