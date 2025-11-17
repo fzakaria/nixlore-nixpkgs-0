@@ -1,62 +1,51 @@
-From: "kuwii" <kuwii@users.noreply.github.com>
+From: "42LoCo42" <42LoCo42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_rocmPackages_6.4.3_=E2=86=92_7.1.1?=
-Date: Mon, 17 Nov 2025 00:43:31 +0000
-Message-ID: <462424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-tuwunel: fix gcc & rustc leaking into closure
+Date: Mon, 17 Nov 2025 00:45:56 +0000
+Message-ID: <462394.c3539554686@nixpkgs.nixlore.dev>
+In-Reply-To: <462394@nixpkgs.nixlore.dev>
+References: <462394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462424
-X-GitHub-Login: kuwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462394#issuecomment-3539554686
+X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 462394`
+Commit: [`2d9f905dacbf4e4860e5022e82c9c86bbfd2f30f`](https://github.com/NixOS/nixpkgs/commit/2d9f905dacbf4e4860e5022e82c9c86bbfd2f30f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d9f905dacbf4e4860e5022e82c9c86bbfd2f30f..pull/462394/head))
+Merge: [`f68dc9e2c414f7aee1dcd5bac7151d4dd238ff8f`](https://github.com/NixOS/nixpkgs/commit/f68dc9e2c414f7aee1dcd5bac7151d4dd238ff8f)
 
-rocmPackages
-
-### Upstream version
-
-7.1.1
-
-### Nixpkgs version
-
-6.4.3
-
-### Changelog
-
-https://rocm.docs.amd.com/en/latest/release/changelog.html
-
-### Additional context
-
-Not sure whether this is a package update request or new package request.
-
-ROCm 7 has been release for a few months: https://rocm.docs.amd.com/en/latest/release/versions.html
-
-### Notify maintainers
-
-@LunNova 
+Logs: https://github.com/42LoCo42/nixpkgs-review-gha/actions/runs/19413666050
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- matrix-tuwunel
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/462424
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-tuwunel
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- matrix-tuwunel
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- matrix-tuwunel
