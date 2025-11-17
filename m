@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-square: 25.10.14 -> 25.11.15
-Date: Mon, 17 Nov 2025 22:41:14 +0000
-Message-ID: <462722.patch.0c6d55676131@nixpkgs.nixlore.dev>
-In-Reply-To: <462722@nixpkgs.nixlore.dev>
-References: <462722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.67.0 -> 0.67.1
+Date: Mon, 17 Nov 2025 22:42:31 +0000
+Message-ID: <462691.c3544162166@nixpkgs.nixlore.dev>
+In-Reply-To: <462691@nixpkgs.nixlore.dev>
+References: <462691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462722/commits/0c6d5567613146049698eb9aaeef43542e2bea99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462691#issuecomment-3544162166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numix-icon-theme-square/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ShadowApex wants to merge this PR.
 
-diff --git a/pkgs/by-name/nu/numix-icon-theme-square/package.nix b/pkgs/by-name/nu/numix-icon-theme-square/package.nix
-index 6d76e49e7541..a7876710760c 100644
---- a/pkgs/by-name/nu/numix-icon-theme-square/package.nix
-+++ b/pkgs/by-name/nu/numix-icon-theme-square/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-square";
--  version = "25.10.14";
-+  version = "25.11.15";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = "numix-icon-theme-square";
-     rev = version;
--    sha256 = "sha256-z43vDGXnAHuoz2TTLJWCC8iy29/8Npm7MOKgw0OzJfM=";
-+    sha256 = "sha256-fHNOzalDY736/4L317QpyFWan+349rWwRz2Kr5FH28A=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ShadowApex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ShadowApex is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
