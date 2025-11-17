@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/i2pd: tunnel improvements
-Date: Mon, 17 Nov 2025 14:13:42 +0000
-Message-ID: <445820.c3542052002@nixpkgs.nixlore.dev>
-In-Reply-To: <445820@nixpkgs.nixlore.dev>
-References: <445820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bbox: init at 0.6.2; t-rex: drop
+Date: Mon, 17 Nov 2025 16:13:28 +0000
+Message-ID: <445739.rc2534697997@nixpkgs.nixlore.dev>
+In-Reply-To: <445739.rc2526477028@nixpkgs.nixlore.dev>
+References: <445739@nixpkgs.nixlore.dev> <445739.rc2526477028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445820#issuecomment-3542052002
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445739#discussion_r2534697997
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/bb/bbox/package.nix b/pkgs/by-name/bb/bbox/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  sqlite,
+> +  zstd,
+> +}:
+> +
+> +let
+> +  # separate components of bbox
+> +  # https://www.bbox.earth/#components
+> +  components = [
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6074
+well the thought process was if someone wanted to deploy bbox components separately you probably don't want all the other components to come along for the ride.
+
+Default usage should be unaffected since `out` gets all components.
+
+Alternatively we ship everything in one output & users who want individual components would create new separate derivations for each copying the relevant binary.
