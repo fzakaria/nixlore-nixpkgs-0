@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "paschoal" <paschoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faircamp: 1.6.0 -> 1.7.0
-Date: Mon, 17 Nov 2025 16:12:32 +0000
-Message-ID: <462427.c3542707959@nixpkgs.nixlore.dev>
-In-Reply-To: <462427@nixpkgs.nixlore.dev>
-References: <462427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: update dependency
+Date: Mon, 17 Nov 2025 16:20:40 +0000
+Message-ID: <462542.r3473540672@nixpkgs.nixlore.dev>
+In-Reply-To: <462542@nixpkgs.nixlore.dev>
+References: <462542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462427#issuecomment-3542707959
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462542#pullrequestreview-3473540672
+X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-462427-to-release-25.05 origin/release-25.05
-cd .worktree/backport-462427-to-release-25.05
-git switch --create backport-462427-to-release-25.05
-git cherry-pick -x cb08cd9ac43c515caa2fba710841f4f9de463d91
-```
+looking good!
+
+we also due for a 2.64.3
+
+Reviewed-by: paschoal <paschoal@users.noreply.github.com>
