@@ -1,61 +1,32 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] commitlint: fix executable, add version check
-Date: Mon, 17 Nov 2025 15:39:27 +0000
-Message-ID: <462603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] commitlint: run yarn with `--offline` while building
+Date: Mon, 17 Nov 2025 15:39:28 +0000
+Message-ID: <462603.patch.5866b1a27848@nixpkgs.nixlore.dev>
+In-Reply-To: <462603@nixpkgs.nixlore.dev>
+References: <462603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462603/commits/5866b1a27848965186924a3bb779241b6f7c953e
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In its current state, the commitlint executable fails to run due to node missing and certain subpackages not being built in the derivation (e.g. try running `echo 'lint me' | commitlint -o`). This PR
-
-- Creates the executable based on `node` and correctly sets `NODE_PATH`
-- Builds the additionally required packages in `buildPhase`
-- Adds a version check via `versionCheckHook` to verify basic functionality of the executable
-
-See the commit messages for more details.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This avoids unnecessary warnings.
 ---
+ pkgs/by-name/co/commitlint/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462603
-base-commit: 60b1c9d7a9c45ce970cf8e29495bfd770a9686cf
+diff --git a/pkgs/by-name/co/commitlint/package.nix b/pkgs/by-name/co/commitlint/package.nix
+index b273859cf1a0..44eaa137590b 100644
+--- a/pkgs/by-name/co/commitlint/package.nix
++++ b/pkgs/by-name/co/commitlint/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+           "resolve-extends" "execute-rule" "load" "read" "types" "cli")
+     for p in "''${pkgs[@]}" ; do
+       cd @commitlint/$p/
+-      yarn run tsc --build --force
++      yarn run --offline tsc --build --force
+       cd ../..
+     done
+ 
