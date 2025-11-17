@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint-plugins.tflint-ruleset-aws: 0.43.0 -> 0.44.0
-Date: Mon, 17 Nov 2025 13:19:40 +0000
-Message-ID: <462402.merged.1763385580@nixpkgs.nixlore.dev>
-In-Reply-To: <462402@nixpkgs.nixlore.dev>
-References: <462402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-140-unwrapped: 140.4.0esr -> 140.5.0esr
+Date: Mon, 17 Nov 2025 13:21:21 +0000
+Message-ID: <462270.merged.1763385681@nixpkgs.nixlore.dev>
+In-Reply-To: <462270@nixpkgs.nixlore.dev>
+References: <462270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462402
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462270
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8689be7d91e19f2f3ada9cd6b5c120ca253500dd.
+Merged into release-25.05 as aab2a26e15cda159f720869a8d62e5b120cc7811.
