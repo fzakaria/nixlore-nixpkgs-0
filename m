@@ -1,17 +1,19 @@
-From: "gesperon" <gesperon@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiortc: init at 1.14.0
-Date: Mon, 17 Nov 2025 15:33:23 +0000
-Message-ID: <460388.c3542483667@nixpkgs.nixlore.dev>
-In-Reply-To: <460388@nixpkgs.nixlore.dev>
-References: <460388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libblockdev: 3.3.0 -> 3.4.0
+Date: Mon, 17 Nov 2025 16:16:22 +0000
+Message-ID: <460237.r3473521788@nixpkgs.nixlore.dev>
+In-Reply-To: <460237@nixpkgs.nixlore.dev>
+References: <460237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460388#issuecomment-3542483667
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460237#pullrequestreview-3473521788
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why don't you just disable these two tests? They are likely to work on darwin
+Approved.
 
-ignored `tests/test_contrib_signaling.py`
+[Upstream diff](https://github.com/storaged-project/libblockdev/compare/3.3.0...3.4.0) looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
