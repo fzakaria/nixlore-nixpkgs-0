@@ -1,17 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
-Date: Mon, 17 Nov 2025 21:48:56 +0000
-Message-ID: <462254.c3543980380@nixpkgs.nixlore.dev>
-In-Reply-To: <462254@nixpkgs.nixlore.dev>
-References: <462254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redmine: Fix misleading Ruby version number
+Date: Mon, 17 Nov 2025 21:50:57 +0000
+Message-ID: <462447.rc2535619418@nixpkgs.nixlore.dev>
+In-Reply-To: <462447.patch.bf35113d30b2@nixpkgs.nixlore.dev>
+References: <462447@nixpkgs.nixlore.dev> <462447.patch.bf35113d30b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#issuecomment-3543980380
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462447#discussion_r2535619418
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `make: *** No rule to make target 'gtk3'.  Stop.`
+> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+> @@ -80,7 +80,7 @@ in
+>        enable = lib.mkEnableOption "Redmine, a project management web application";
+>  
+>        package = lib.mkPackageOption pkgs "redmine" {
+> -        example = "redmine.override { ruby = pkgs.ruby_3_4; }";
+> +        example = "redmine.override { ruby = pkgs.ruby_3_3; }";
 
-@mio-19 Could you please help here with the Darwin builds?
+ruby 3.3 is currently the default. An example for a no-op override doesn't make any sense.
+
+I suggest to revert this PR, because it's clearly not better than before.
