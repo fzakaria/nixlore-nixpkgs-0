@@ -1,27 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.140.0 -> 1.143.0
-Date: Mon, 17 Nov 2025 13:52:36 +0000
-Message-ID: <458050.c3541940538@nixpkgs.nixlore.dev>
-In-Reply-To: <458050@nixpkgs.nixlore.dev>
-References: <458050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opensfm: fix build
+Date: Mon, 17 Nov 2025 14:09:21 +0000
+Message-ID: <457989.rc2534222079@nixpkgs.nixlore.dev>
+In-Reply-To: <457989.rc2487947121@nixpkgs.nixlore.dev>
+References: <457989@nixpkgs.nixlore.dev> <457989.rc2487947121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458050#issuecomment-3541940538
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457989#discussion_r2534222079
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -57,6 +57,9 @@ buildPythonPackage rec {
+>    ];
+>  
+>    postPatch = ''
+> +    substituteInPlace opensfm/src/CMakeLists.txt \
+> +      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: 06kellyjac is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+No, I do not need another version of the package. I need to reduce the amount of needless churn involved in Nixpkgs maintenance. For example, when we patch upstream code, and we know that sooner or later upstream is likely to apply a compatible change, our patching logic should be able to recognize the compatibility and not error out.
