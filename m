@@ -1,17 +1,15 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fish on darwin
-Date: Mon, 17 Nov 2025 08:30:55 +0000
-Message-ID: <461406.c3540536801@nixpkgs.nixlore.dev>
-In-Reply-To: <461406@nixpkgs.nixlore.dev>
-References: <461406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-sabnzbd-exporter: 0.1.78 -> 0.1.80
+Date: Mon, 17 Nov 2025 08:49:48 +0000
+Message-ID: <461542.merged.1763369388@nixpkgs.nixlore.dev>
+In-Reply-To: <461542@nixpkgs.nixlore.dev>
+References: <461542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461406#issuecomment-3540536801
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461542
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AFAICT, [#461779](https://github.com/NixOS/nixpkgs/pull/461779) is meant to fix this.
-
-I believe #462090 (a more general fix, which has been merged) supersedes #461779.
+Merged into master as 757e37dbe5ac528ff0a6443f66e4e010e4aa323e.
