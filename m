@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xiaomi-cloud-tokens-extractor: init at 1.4.0
-Date: Sat, 15 Nov 2025 05:22:40 +0000
-Message-ID: <440592.r3467712185@nixpkgs.nixlore.dev>
-In-Reply-To: <440592@nixpkgs.nixlore.dev>
-References: <440592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: allow to specify http_external_url for http_file_share module
+Date: Mon, 17 Nov 2025 14:13:43 +0000
+Message-ID: <440660.c3542052062@nixpkgs.nixlore.dev>
+In-Reply-To: <440660@nixpkgs.nixlore.dev>
+References: <440660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440592#pullrequestreview-3467712185
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440660#issuecomment-3542052062
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set
-```nix
-meta.changelog = "https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor/releases/tag/${src.tag}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6074
