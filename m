@@ -1,17 +1,26 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: don't update to pre-releases
-Date: Mon, 17 Nov 2025 10:54:37 +0000
-Message-ID: <462529.r3472136822@nixpkgs.nixlore.dev>
-In-Reply-To: <462529@nixpkgs.nixlore.dev>
-References: <462529@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.osmnx:_2.0.0_=E2=86=92_2.0.6?=
+Date: Mon, 17 Nov 2025 10:56:46 +0000
+Message-ID: <462328.rc2533618357@nixpkgs.nixlore.dev>
+In-Reply-To: <462328.rc2533104679@nixpkgs.nixlore.dev>
+References: <462328@nixpkgs.nixlore.dev> <462328.rc2533104679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462529#pullrequestreview-3472136822
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462328#discussion_r2533618357
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/osmnx/default.nix b/pkgs/development/python-modules/osmnx/default.nix
+> @@ -30,10 +30,10 @@ buildPythonPackage rec {
+>      owner = "gboeing";
+>      repo = "osmnx";
+>      tag = "v${version}";
+> -    hash = "sha256-5IvohqEYYvFqAKOYreEsEKjzfJaqShYck2xCSQXXfyQ=";
+> +    hash = "sha256-y2gKToDzG1IIcLN+hK/WeS+/z6MNabiIr+8Em1Ct72Q=";
+>    };
+>  
+> -  build-system = [ hatchling ];
 
-Reviewed-by: Gerschtli <Gerschtli@users.noreply.github.com>
+Nice ! Quite significant change which didn't make in to changelog .
