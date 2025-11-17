@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpcore: remove unused dependencies
-Date: Mon, 17 Nov 2025 08:13:04 +0000
-Message-ID: <462435.merged.1763367184@nixpkgs.nixlore.dev>
-In-Reply-To: <462435@nixpkgs.nixlore.dev>
-References: <462435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] python3Packages.httpcore: remove unused dependencies
+Date: Mon, 17 Nov 2025 08:13:54 +0000
+Message-ID: <462514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462435
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6ddd245a74b36ea30728e3376b3f529afc05f68a.
+Bot-based backport to `staging-25.11`, triggered by a label in #462435.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462514
+base-commit: 635b8469b999d807f846770d4b3b81676915cb24
