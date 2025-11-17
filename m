@@ -1,40 +1,30 @@
-From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyfa: 2.64.2 -> 2.65.0
-Date: Mon, 17 Nov 2025 17:25:25 +0000
-Message-ID: <462629.patch.d693762ccc7d@nixpkgs.nixlore.dev>
-In-Reply-To: <462629@nixpkgs.nixlore.dev>
-References: <462629@nixpkgs.nixlore.dev>
+Subject: stdenv.mkDerivation: makeDerivationExtensible: false warning when `src` not presented
+Date: Mon, 17 Nov 2025 17:25:26 +0000
+Message-ID: <462630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462629/commits/d693762ccc7dedffb6d41ac285a6476a008dbd50
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462630
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyfa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index c9a94a2425ba..b9e30ef7d145 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -11,7 +11,7 @@
-   copyDesktopItems,
- }:
- let
--  version = "2.64.2";
-+  version = "2.65.0";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     tag = "v${version}";
--    hash = "sha256-82zXMcIQPXTjMnKwhfpkm2apwDXLwKpbyglah6yHz/E=";
-+    hash = "sha256-KMSIN8amXl7q9sSvJwDobJzRZL0s4NN4KQxI/gBglyk=";
-   };
- 
-   desktopItems = [
+The `version`-overridden warning added by `mkDerivationExtensible` to `<pkg>.overrideAttrs` means to be triggered when the `version` attribute is overridden, but the (existing) `src` attribute is not.
+
+However, such triggering condition doesn't include the existence of `src`. When the `version` attribute of an `src`-less derivation is overridden, the warning shows up.
+
+## Reproducer
+```nix
+((pkgs.stdenv.mkDerivation {
+  pname = "mypackage";
+  version = "0-myversion";
+}).overrideAttrs (previousAttrs: {
+  version = "1-myversion";
+}))
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/462630
