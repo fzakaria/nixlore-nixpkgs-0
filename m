@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gogup: 0.28.0 -> 0.28.1
-Date: Mon, 17 Nov 2025 17:23:30 +0000
-Message-ID: <462457.c3543046636@nixpkgs.nixlore.dev>
-In-Reply-To: <462457@nixpkgs.nixlore.dev>
-References: <462457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: fix cross
+Date: Mon, 17 Nov 2025 17:26:16 +0000
+Message-ID: <462500.c3543056915@nixpkgs.nixlore.dev>
+In-Reply-To: <462500@nixpkgs.nixlore.dev>
+References: <462500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462457#issuecomment-3543046636
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462500#issuecomment-3543056915
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Cross-compilation on darwin failed because of a transitive failure, `gnugrep`.
