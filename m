@@ -1,27 +1,21 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Fri, 07 Nov 2025 08:44:29 +0000
-Message-ID: <427723.rc2502164521@nixpkgs.nixlore.dev>
-In-Reply-To: <427723.rc2499633970@nixpkgs.nixlore.dev>
-References: <427723@nixpkgs.nixlore.dev> <427723.rc2499633970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: copy signatures into container
+Date: Mon, 17 Nov 2025 03:58:26 +0000
+Message-ID: <427694.c3539853818@nixpkgs.nixlore.dev>
+In-Reply-To: <427694@nixpkgs.nixlore.dev>
+References: <427694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2502164521
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427694#issuecomment-3539853818
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/p2pool.nix b/nixos/modules/services/networking/p2pool.nix
-> @@ -0,0 +1,283 @@
-> [...]
-> +          --host ${cfg.host} \
-> +      ''
-> +      + "--loglevel ${toString cfg.logLevel}"
-> +      + "${lib.optionalString (cfg.sidechain == "mini") " \\\n --mini"}"
-> +      + "${lib.optionalString (cfg.sidechain == "nano") " \\\n --nano"}"
-> +      + "${lib.optionalString cfg.socks5.enable " \\\n--socks5 ${cfg.socks5.ip}:${toString cfg.socks5.port}"}"
-> +      + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
-> +      + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
+> Another thing is signatures are not available in the sandbox. I assume this runs only for `streamLayeredImage`?
 
-@SuperSandro2000 The escapeSystemdExecArgs function replaces `$` with `$$` which negates the utility of the `environmentFile` option. Is there a different way I should be handling the Environment Substitution?
+the current implementation is not limited to streamLayeredImage and it runs with buildImage as well.
+
+> Could you add a NixOS vm test for this feature? We have a bunch in `nixosTests.docker-tools`. You may want to disable the rest while you work on the new test.
+
+@jhol @roberth I added tests to cover this and added support for sandbox=relaxed as well. Would it be possible to get this into 25.11 please?
