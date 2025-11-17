@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.yoto_ha: 2.2.0 -> 2.3.0
-Date: Mon, 17 Nov 2025 15:18:51 +0000
-Message-ID: <462599.patch.536b0a2fcd11@nixpkgs.nixlore.dev>
-In-Reply-To: <462599@nixpkgs.nixlore.dev>
-References: <462599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight,clight-gui,clightd: migrate to pkgs/by-name
+Date: Mon, 17 Nov 2025 15:20:33 +0000
+Message-ID: <462596.c3542417980@nixpkgs.nixlore.dev>
+In-Reply-To: <462596@nixpkgs.nixlore.dev>
+References: <462596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462599/commits/536b0a2fcd11d0d4559a3ccfd5d9a2fb68fa10f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462596#issuecomment-3542417980
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/yoto_ha/package.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
-index bff0bd6f61ff..81a30f8438b2 100644
---- a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "cdnninja";
-   domain = "yoto";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cdnninja";
-     repo = "yoto_ha";
-     tag = "v${version}";
--    hash = "sha256-2h9lrs6vl4JVYbwaMkQKq2Sq/Iu1Sn1HmMJuso46SSE=";
-+    hash = "sha256-8DyL9TQiGT5BMEgZgs7nXGv04HN0slCWIA14OivnzvY=";
-   };
- 
-   dependencies = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 462596`
+Commit: [`27c2b8efd6160fadb40902be63a8c91f7b55ebb1`](https://github.com/NixOS/nixpkgs/commit/27c2b8efd6160fadb40902be63a8c91f7b55ebb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27c2b8efd6160fadb40902be63a8c91f7b55ebb1..pull/462596/head))
+Merge: [`f7ca4e9076198641e86da35d60c7a8a7326f3b3f`](https://github.com/NixOS/nixpkgs/commit/f7ca4e9076198641e86da35d60c7a8a7326f3b3f)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19434321732
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clight-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clight-gui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
