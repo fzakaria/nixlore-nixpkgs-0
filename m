@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-shadercross: init at 0-unstable-2025-09-18
-Date: Mon, 17 Nov 2025 16:13:03 +0000
-Message-ID: <461163.rc2534696804@nixpkgs.nixlore.dev>
-In-Reply-To: <461163.rc2534505585@nixpkgs.nixlore.dev>
-References: <461163@nixpkgs.nixlore.dev> <461163.rc2534505585@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnomeExtensions.argos:_unstable-2025-03-27_?= =?utf-8?q?=E2=86=92_unstable-2025-09-25?=
+Date: Mon, 17 Nov 2025 16:16:37 +0000
+Message-ID: <461075.merged.1763396197@nixpkgs.nixlore.dev>
+In-Reply-To: <461075@nixpkgs.nixlore.dev>
+References: <461075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461163#discussion_r2534696804
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461075
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3-shadercross/package.nix b/pkgs/by-name/sd/sdl3-shadercross/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
-> +    (lib.cmakeBool "SDLSHADERCROSS_STATIC" true)
-> +    (lib.cmakeBool "SDLSHADERCROSS_SHARED" true)
-> +    (lib.cmakeBool "SDLSHADERCROSS_SPIRVCROSS_SHARED" true)
-> +    (lib.cmakeBool "SDLSHADERCROSS_CLI" true)
-> +    (lib.cmakeBool "SDLSHADERCROSS_DXC" true)
-> +    (lib.cmakeBool "SDLSHADERCROSS_INSTALL" true)
-> +  ];
-
-it's `finalAttrs.doCheck` actually
+Merged into master as 7a00341544da0c2c70bede716b3c31f5ed6b6036.
