@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpcore: remove unused dependencies
-Date: Mon, 17 Nov 2025 02:09:49 +0000
-Message-ID: <462435.reopened.1763345389@nixpkgs.nixlore.dev>
-In-Reply-To: <462435@nixpkgs.nixlore.dev>
-References: <462435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mitmproxy: unpin brotli
+Date: Mon, 17 Nov 2025 02:09:54 +0000
+Message-ID: <462265.merged.1763345394@nixpkgs.nixlore.dev>
+In-Reply-To: <462265@nixpkgs.nixlore.dev>
+References: <462265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462435
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462265
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging-next as a1906140cb424e950bd442728b0c5e918238a3bc.
