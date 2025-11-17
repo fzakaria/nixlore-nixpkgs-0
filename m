@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-server: 4.2.0 -> 4.2.1
-Date: Mon, 17 Nov 2025 16:59:55 +0000
-Message-ID: <462623.patch.101cc661624f@nixpkgs.nixlore.dev>
-In-Reply-To: <462623@nixpkgs.nixlore.dev>
-References: <462623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-language-tools: 0.6.1 -> 0.7.0
+Date: Mon, 17 Nov 2025 17:01:55 +0000
+Message-ID: <462610.c3542956527@nixpkgs.nixlore.dev>
+In-Reply-To: <462610@nixpkgs.nixlore.dev>
+References: <462610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462623/commits/101cc661624fb926d0291329a7ecaf16e2508007
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462610#issuecomment-3542956527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rabbitmq-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ethancedwards8 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rabbitmq-server/package.nix b/pkgs/by-name/ra/rabbitmq-server/package.nix
-index 0368a6bd2acf..5ae8cd54b76f 100644
---- a/pkgs/by-name/ra/rabbitmq-server/package.nix
-+++ b/pkgs/by-name/ra/rabbitmq-server/package.nix
-@@ -43,12 +43,12 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rabbitmq-server";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   # when updating, consider bumping elixir version in all-packages.nix
-   src = fetchurl {
-     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    hash = "sha256-zmPo6+z+elyjROLphqw7HxrYzCP83n3//qMzMML1fDw=";
-+    hash = "sha256-loZsktSiUexsQQsMxDL4WVdtVsoXp3mEllNzkwglPgM=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
