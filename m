@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchFromGitProvider: init with `<pkg>.overrideAttrs` that dynamically switch fetchers
-Date: Mon, 17 Nov 2025 18:48:51 +0000
-Message-ID: <462034.c3543387077@nixpkgs.nixlore.dev>
-In-Reply-To: <462034@nixpkgs.nixlore.dev>
-References: <462034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0.1.0-unstable-2025-09-10 -> 0.1.0-unstable-2025-11-08
+Date: Mon, 17 Nov 2025 18:48:58 +0000
+Message-ID: <461952.r3474110705@nixpkgs.nixlore.dev>
+In-Reply-To: <461952@nixpkgs.nixlore.dev>
+References: <461952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462034#issuecomment-3543387077
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461952#pullrequestreview-3474110705
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though there are some behavioral changes in the optimized version that needs to be fixed, we can already see that it doesn't optimize significantly.
+Approved.
 
-I'll roll back to the previous successful implementation.
+LGTM
+
+Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>
