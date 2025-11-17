@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "raylas" <raylas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 17.0.2 -> 18.0.0
-Date: Mon, 17 Nov 2025 05:09:56 +0000
-Message-ID: <461366.merged.1763356196@nixpkgs.nixlore.dev>
-In-Reply-To: <461366@nixpkgs.nixlore.dev>
-References: <461366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 1.2.1 -> 1.3.1
+Date: Mon, 17 Nov 2025 05:19:59 +0000
+Message-ID: <461511.r3471029845@nixpkgs.nixlore.dev>
+In-Reply-To: <461511@nixpkgs.nixlore.dev>
+References: <461511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461366
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461511#pullrequestreview-3471029845
+X-GitHub-Login: raylas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 418f93e1bed81cce38de307def57323d3463e262.
+Approved.
+
+Reviewed-by: raylas <raylas@users.noreply.github.com>
