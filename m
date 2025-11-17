@@ -1,15 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coq-tools: 0.0.36 -> 0.0.39
-Date: Mon, 17 Nov 2025 22:30:36 +0000
-Message-ID: <462648.merged.1763418636@nixpkgs.nixlore.dev>
-In-Reply-To: <462648@nixpkgs.nixlore.dev>
-References: <462648@nixpkgs.nixlore.dev>
+Subject: Ancient ref in the repo
+Date: Mon, 17 Nov 2025 22:31:31 +0000
+Message-ID: <462718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462648
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462718
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e6c9e1c8481b0eb5ebabfc5f87c98ae845b0826.
+hihi, about 8 years ago a ref to `0a46a71a6ec41764b118a24e4cbf1b4bc4be906e` was pushed, `refs/remotes/origin/HEAD`.
+It is afaik entirely unused, and slightly increased the complexity of something I am working on, and I imagine it has slightly inconvenienced a few others.
+
+I really wonder how I am apparently the first person to bring this up in 8 years.
+Furthermore I wonder how it even got on the repo in the first place. Not every day you see someone push a ref pointing to the server, to the very same server lmao.
+
+Anyways, if someone could snipe it that would be lovely.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/462718
