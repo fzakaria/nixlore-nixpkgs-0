@@ -1,17 +1,19 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: 1.34.1 -> 1.34.2
-Date: Mon, 17 Nov 2025 20:09:29 +0000
-Message-ID: <462551.r3474388333@nixpkgs.nixlore.dev>
-In-Reply-To: <462551@nixpkgs.nixlore.dev>
-References: <462551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: pin GitHub source URLs to commits
+Date: Mon, 17 Nov 2025 20:14:36 +0000
+Message-ID: <462290.r3474404925@nixpkgs.nixlore.dev>
+In-Reply-To: <462290@nixpkgs.nixlore.dev>
+References: <462290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462551#pullrequestreview-3474388333
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462290#pullrequestreview-3474404925
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: johanot <johanot@users.noreply.github.com>
+LGTM, tested every URL with `nix-prefetch-url` and `nix hash convert`.
+
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
