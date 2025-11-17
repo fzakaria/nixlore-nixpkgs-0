@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] etcd: bump versions
-Date: Mon, 17 Nov 2025 12:15:37 +0000
-Message-ID: <460930.merged.1763381737@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 12:17:13 +0000
+Message-ID: <460930.c3541512768@nixpkgs.nixlore.dev>
 In-Reply-To: <460930@nixpkgs.nixlore.dev>
 References: <460930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460930
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460930#issuecomment-3541512768
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e57224591e3d7d734439ce2e58532d79fb420e88.
+Thanks @ulrikstrid !
