@@ -1,19 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
-Date: Mon, 17 Nov 2025 07:51:16 +0000
-Message-ID: <461073.rc2533041057@nixpkgs.nixlore.dev>
-In-Reply-To: <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
-References: <461073@nixpkgs.nixlore.dev> <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fish on darwin
+Date: Mon, 17 Nov 2025 08:30:55 +0000
+Message-ID: <461406.c3540536801@nixpkgs.nixlore.dev>
+In-Reply-To: <461406@nixpkgs.nixlore.dev>
+References: <461406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r2533041057
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461406#issuecomment-3540536801
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/udp514-journal.nix b/nixos/modules/services/logging/udp514-journal.nix
-> @@ -0,0 +1,74 @@
-> +{
+> AFAICT, [#461779](https://github.com/NixOS/nixpkgs/pull/461779) is meant to fix this.
 
-Just a reminder to add this to `module-list.nix`
+I believe #462090 (a more general fix, which has been merged) supersedes #461779.
