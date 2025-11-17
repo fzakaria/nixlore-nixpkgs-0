@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Sun, 16 Nov 2025 08:23:18 +0000
-Message-ID: <445583.c3538384682@nixpkgs.nixlore.dev>
-In-Reply-To: <445583@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_supabase-cli:_don=E2=80=99t_use_pre-release_versions?=
+Date: Mon, 17 Nov 2025 09:37:03 +0000
+Message-ID: <445981.c3540807822@nixpkgs.nixlore.dev>
+In-Reply-To: <445981@nixpkgs.nixlore.dev>
+References: <445981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#issuecomment-3538384682
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445981#issuecomment-3540807822
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#462163
+Proposed fix: https://github.com/NixOS/nixpkgs/pull/462529
