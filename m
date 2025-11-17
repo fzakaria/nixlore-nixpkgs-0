@@ -1,23 +1,25 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.pure-lua -> vimPlugins.moonlight
-Date: Mon, 17 Nov 2025 09:08:01 +0000
-Message-ID: <462405.rc2533276335@nixpkgs.nixlore.dev>
-In-Reply-To: <462405.patch.d1a742be03a3@nixpkgs.nixlore.dev>
-References: <462405@nixpkgs.nixlore.dev> <462405.patch.d1a742be03a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: use `finalAttrs` pattern
+Date: Mon, 17 Nov 2025 09:09:31 +0000
+Message-ID: <462057.rc2533280811@nixpkgs.nixlore.dev>
+In-Reply-To: <462057.patch.314112be7239@nixpkgs.nixlore.dev>
+References: <462057@nixpkgs.nixlore.dev> <462057.patch.314112be7239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462405#discussion_r2533276335
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462057#discussion_r2533280811
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-> @@ -1008,7 +1008,7 @@ https://github.com/GnikDroy/projections.nvim/,HEAD,
->  https://github.com/kevinhwang91/promise-async/,HEAD,
->  https://github.com/frigoeu/psc-ide-vim/,,
->  https://github.com/Shougo/pum.vim/,HEAD,
-> -https://github.com/shaunsingh/moonlight.nvim/,,pure-lua
-> +https://github.com/shaunsingh/moonlight.nvim/,,
+> diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+> @@ -154,10 +158,11 @@ buildGoModule rec {
+>          ''
+>      }
+>      make install.completions install.man
+> -    mkdir -p ${HELPER_BINARIES_DIR}
+> -    ln -s ${helpersBin}/bin/* ${HELPER_BINARIES_DIR}
+> +    mkdir -p ${finalAttrs.env.HELPERS_BINARIES_DIR}
+> +    ln -s ${helpersBin}/bin/* ${finalAttrs.env.HELPERS_BINARIES_DIR}
 
-Also, PR title should be `vimPlugins.pure-lua -> vimPlugins.moonlight-nvim` now
+The issue was in here, I fixed it now.
