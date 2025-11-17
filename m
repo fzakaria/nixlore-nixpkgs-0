@@ -1,20 +1,30 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot stuck due to AMDGPU memory leak after NixOS bump
-Date: Mon, 17 Nov 2025 20:16:26 +0000
-Message-ID: <462516.c3543672465@nixpkgs.nixlore.dev>
-In-Reply-To: <462516@nixpkgs.nixlore.dev>
-References: <462516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flann, dartsim: fix build on darwin
+Date: Mon, 17 Nov 2025 20:18:18 +0000
+Message-ID: <462439.rc2535398543@nixpkgs.nixlore.dev>
+In-Reply-To: <462439.rc2534230209@nixpkgs.nixlore.dev>
+References: <462439@nixpkgs.nixlore.dev> <462439.rc2534230209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462516#issuecomment-3543672465
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462439#discussion_r2535398543
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also noticed something weird on nixos-unstable-small
+> diff --git a/pkgs/by-name/fl/flann/package.nix b/pkgs/by-name/fl/flann/package.nix
+> @@ -54,6 +54,12 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  # ref. https://github.com/flann-lib/flann/pull/526 not merged yet
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail "cmake_minimum_required(VERSION 2.6)" "cmake_minimum_required(VERSION 3.5)"
 
-https://github.com/user-attachments/assets/5162e8b5-089a-4427-8cfe-85af96af7927
-terraria has broken gfx, firefox can't play video, etc
-
-works on nixos-unstable
+This patch breaks the build (on x86_64-linux at least):
+```sh
+┃        > Hunk #2 succeeded at 144 (offset -4 lines).
+┃        > patching file cmake/flann.pc.in
+┃        > substituteStream() in derivation flann-1.9.1: ERROR: pattern cmake_minimum_required\(VERSION\ 2.6\) doesn't match anything in file 'CMakeLists.txt'
+```
