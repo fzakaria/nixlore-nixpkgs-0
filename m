@@ -1,20 +1,31 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Winboat: Fails to launch since electron update
-Date: Sun, 16 Nov 2025 22:40:45 +0000
-Message-ID: <461457.c3539436390@nixpkgs.nixlore.dev>
-In-Reply-To: <461457@nixpkgs.nixlore.dev>
-References: <461457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: 17.0.2 -> 18.0.0
+Date: Mon, 17 Nov 2025 05:03:32 +0000
+Message-ID: <461366.c3539981390@nixpkgs.nixlore.dev>
+In-Reply-To: <461366@nixpkgs.nixlore.dev>
+References: <461366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461457#issuecomment-3539436390
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461366#issuecomment-3539981390
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
-npm error
-npm error Missing: @electron/windows-sign@ from lock file
-```
-Very strange to me, because we didn't change anything...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 461366`
+Commit: `8c9abcdb034fe3f0dbe411c82711deab473a2c12`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
+- qtcreator
+- qtcreator.dev
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
+- rocmPackages.mivisionx-cpu
