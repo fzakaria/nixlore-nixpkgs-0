@@ -1,18 +1,27 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.withPackages: python wrapper doesn't load generated env on x86_64-linux (emulated on darwin with rosetta)
-Date: Mon, 17 Nov 2025 18:55:47 +0000
-Message-ID: <461884.c3543410160@nixpkgs.nixlore.dev>
-In-Reply-To: <461884@nixpkgs.nixlore.dev>
-References: <461884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] cataclysmDDA: Add generic fix-point builder, add bright-nights & the-last-generation, clean-up
+Date: Mon, 17 Nov 2025 18:57:55 +0000
+Message-ID: <461699.rc2535194415@nixpkgs.nixlore.dev>
+In-Reply-To: <461699.rc2532499856@nixpkgs.nixlore.dev>
+References: <461699@nixpkgs.nixlore.dev> <461699.rc2532499856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461884#issuecomment-3543410160
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699#discussion_r2535194415
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like a (partial?) fix has been merged:
-- #462090
+> diff --git a/pkgs/games/cataclysm-dda/bn/default.nix b/pkgs/games/cataclysm-dda/bn/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      of a dead civilization for food, equipment, or, if you are lucky, a vehicle with a full tank of
+> +      gas to get you the hell out of there.
+> +
+> +      Fight to defeat or escape from a wide variety of powerful monstrosities, from zombies to giant
+> +      insects to killer robots and things far stranger and deadlier, and against the others like yourself,
+> +      who want what you have.
+> +
+> +      Find a way to stop the Cataclysm ... or become one of its strongest monsters.
 
-I haven't had time to test it yet, so I can't comment further, just wanted to get it linked here.
+Yeah, though wouldn't that apply to DDA as well? I'll remove it.
