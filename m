@@ -1,19 +1,19 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "radek-dab" <radek-dab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fish on darwin
-Date: Mon, 17 Nov 2025 11:03:14 +0000
-Message-ID: <461406.c3541197915@nixpkgs.nixlore.dev>
-In-Reply-To: <461406@nixpkgs.nixlore.dev>
-References: <461406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gscan2pdf: 2.13.4 -> 2.13.5 (and fix build with imagemagick7)
+Date: Mon, 17 Nov 2025 12:45:44 +0000
+Message-ID: <461292.r3472541269@nixpkgs.nixlore.dev>
+In-Reply-To: <461292@nixpkgs.nixlore.dev>
+References: <461292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461406#issuecomment-3541197915
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461292#pullrequestreview-3472541269
+X-GitHub-Login: radek-dab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > AFAICT, [#461779](https://github.com/NixOS/nixpkgs/pull/461779) is meant to fix this.
-> 
-> I believe [#462090](https://github.com/NixOS/nixpkgs/pull/462090) (a more general fix, which has been merged) supersedes [#461779](https://github.com/NixOS/nixpkgs/pull/461779).
+Approved.
 
-master branch might need a temporary fix until staging is merged
+I successfully built and run gscan2pdf from this PR. A scanner was detected, I scanned some document and saved it as JPEG.
+
+Reviewed-by: radek-dab <radek-dab@users.noreply.github.com>
