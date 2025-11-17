@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.45 -> 1.0.78
-Date: Mon, 17 Nov 2025 17:37:54 +0000
-Message-ID: <462588.c3543097645@nixpkgs.nixlore.dev>
-In-Reply-To: <462588@nixpkgs.nixlore.dev>
-References: <462588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: 1.25.10 -> 1.25.11
+Date: Mon, 17 Nov 2025 17:39:33 +0000
+Message-ID: <462595.merged.1763401173@nixpkgs.nixlore.dev>
+In-Reply-To: <462595@nixpkgs.nixlore.dev>
+References: <462595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462588#issuecomment-3543097645
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462595
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delafthi I tested it only on x86, as I don't have other architectures currently.
+Merged into master as 8fd3b130c9fdd83d34e4eaaec645b11655f27300.
