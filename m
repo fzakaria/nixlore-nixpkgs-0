@@ -1,40 +1,36 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.sipsimple: pin ffmpeg to version 7
-Date: Mon, 17 Nov 2025 21:11:55 +0000
-Message-ID: <462698.patch.0fe6cbdc10e8@nixpkgs.nixlore.dev>
-In-Reply-To: <462698@nixpkgs.nixlore.dev>
-References: <462698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202511161 -> 0.1.202511171
+Date: Mon, 17 Nov 2025 21:12:35 +0000
+Message-ID: <462657.c3543865793@nixpkgs.nixlore.dev>
+In-Reply-To: <462657@nixpkgs.nixlore.dev>
+References: <462657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462698/commits/0fe6cbdc10e8992a21069dfe39a06a0026f74460
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462657#issuecomment-3543865793
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sipsimple/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sipsimple/default.nix b/pkgs/development/python-modules/sipsimple/default.nix
-index 3ae4cee38c1a..abd560d70175 100644
---- a/pkgs/development/python-modules/sipsimple/default.nix
-+++ b/pkgs/development/python-modules/sipsimple/default.nix
-@@ -8,7 +8,7 @@
-   cython,
-   setuptools,
-   alsa-lib,
--  ffmpeg,
-+  ffmpeg_7,
-   libopus,
-   libuuid,
-   libv4l,
-@@ -102,7 +102,7 @@ buildPythonPackage rec {
- 
-   buildInputs = [
-     alsa-lib
--    ffmpeg
-+    ffmpeg_7
-     libopus
-     libuuid
-     libv4l
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462657`
+Commit: `1fb231e1eea233f588d988ac8530d81d0b179e7c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
