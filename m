@@ -1,69 +1,65 @@
-From: "Ulrik Strid" <ulrik@strid.tech>
+From: "tesuji" <tesuji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaak: 2025.6.1 -> 2025.8.1
-Date: Mon, 17 Nov 2025 14:45:48 +0000
-Message-ID: <462591.patch.4fb65d97fe77@nixpkgs.nixlore.dev>
-In-Reply-To: <462591@nixpkgs.nixlore.dev>
-References: <462591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ceccomp: init at 3.5
+Date: Mon, 17 Nov 2025 14:46:18 +0000
+Message-ID: <462592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462591/commits/4fb65d97fe7703eb4123321888aa37ad124a156f
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462592
+X-GitHub-Login: tesuji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaak/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Ceccomp is a tool to analyze `seccomp` filters like [`seccomp-tools`][1], written in C.
 
-diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
-index ccca382348cd..ee101f68aa38 100644
---- a/pkgs/by-name/ya/yaak/package.nix
-+++ b/pkgs/by-name/ya/yaak/package.nix
-@@ -27,21 +27,21 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yaak";
--  version = "2025.6.1";
-+  version = "2025.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "mountain-loop";
-     repo = "yaak";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3sEq7VpzaIMbkvHQTQLf3NRbAJjtpOJpirdcA7y2FIE=";
-+    hash = "sha256-6sH5mXu75VMAtguUugozPghWRaeSTFI75KBhnERGyo0=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-zz9wlJ3yQ3oTyCFrAV7vD1xENLW+vmf2Pzly4yYas/g=";
-+    hash = "sha256-vDIsD8TMjysqN/OFvNVez2qOwCCl55S2ix4jz3tXSWk=";
-   };
- 
--  cargoHash = "sha256-CMx7vTSGeQMXpXeH4LIOKEb29CfKXQV+r8tSYdmW5U4=";
-+  cargoHash = "sha256-mhQo5p1iBn7hGGiUu1e3RZ8CAtNvdk/gPw/wj8XqGmQ=";
- 
-   cargoRoot = "src-tauri";
- 
-@@ -78,8 +78,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   postPatch = ''
-     substituteInPlace src-tauri/tauri.conf.json \
-       --replace-fail '"0.0.0"' '"${finalAttrs.version}"'
--    substituteInPlace src-tauri/tauri.commercial.conf.json \
--      --replace-fail '"createUpdaterArtifacts": "v1Compatible"' '"createUpdaterArtifacts": false' \
-+    substituteInPlace src-tauri/tauri.release.conf.json \
-+      --replace-fail '"updater",' "" \
-+      --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false' \
-       --replace-fail '"https://update.yaak.app/check/{{target}}/{{arch}}/{{current_version}}"' '"https://non.existent.domain"'
-     substituteInPlace package.json \
-       --replace-fail '"bootstrap:vendor-node": "node scripts/vendor-node.cjs",' "" \
-@@ -107,7 +108,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   tauriBuildFlags = [
-     "--config"
--    "./src-tauri/tauri.commercial.conf.json"
-+    "./src-tauri/tauri.release.conf.json"
-   ];
- 
-   # Permission denied (os error 13)
+The alternative program [`seccomp-tools`][1] is written in Ruby. ~~At the moment [it is broken][2] at least with nix ruby/gem of the unstable channel~~[^3].
+
+GitHub URL: https://github.com/dbgbgtf1/Ceccomp
+
+**Edit**: Added `@RocketDev` (program author) as another maintainer.
+
+[1]: https://github.com/david942j/seccomp-tools
+[2]: https://github.com/david942j/seccomp-tools/issues/264
+[^3]: Fixed via https://github.com/david942j/seccomp-tools/pull/312
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462592
+base-commit: 9750ea44ed892ccd02e2be0d0dd355cc356f74c7
