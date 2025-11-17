@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] animeko: reinit at 5.2.0
-Date: Mon, 17 Nov 2025 16:11:40 +0000
-Message-ID: <462560.rc2534692385@nixpkgs.nixlore.dev>
-In-Reply-To: <462560.patch.c6d27a543714@nixpkgs.nixlore.dev>
-References: <462560@nixpkgs.nixlore.dev> <462560.patch.c6d27a543714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] commitlint: fix executable, add version check
+Date: Mon, 17 Nov 2025 16:11:46 +0000
+Message-ID: <462603.merged.1763395906@nixpkgs.nixlore.dev>
+In-Reply-To: <462603@nixpkgs.nixlore.dev>
+References: <462603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462560#discussion_r2534692385
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462603
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animeko/package.nix b/pkgs/by-name/an/animeko/package.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +    libnfs
-> +    taglib_1
-> +    libdvdnav
-> +    flac
-> +    libxml2
-> +  ];
-> +
-> +  autoPatchelfIgnoreMissingDeps = [
-
-Aren’t we already providing a lot of this through `buildInputs`? Why do we have to ignore them?
+Merged into master as c453877b50e27daf5612056835bf6496ef5414d5.
