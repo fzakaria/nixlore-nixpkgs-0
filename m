@@ -1,17 +1,21 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-shadercross: init at 0-unstable-2025-09-18
-Date: Mon, 17 Nov 2025 15:54:34 +0000
-Message-ID: <461163.r3473225694@nixpkgs.nixlore.dev>
-In-Reply-To: <461163@nixpkgs.nixlore.dev>
-References: <461163@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: frigate
+Date: Mon, 17 Nov 2025 15:54:59 +0000
+Message-ID: <461064.c3542606579@nixpkgs.nixlore.dev>
+In-Reply-To: <461064@nixpkgs.nixlore.dev>
+References: <461064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461163#pullrequestreview-3473225694
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461064#issuecomment-3542606579
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The reason this solves the segfault is that our tensorflow ships with tensorflow 6.32.1 statically linked.
 
-The PR title and commit description should be `sdl3-shadercross: init at 0-unstable-2025-09-18`
+```
+❯ nix-shell -p python3.pkgs.tensorflow --run "python3 -c 'import google.protobuf; print(google.protobuf.__version__)'"
+fetching path input 'path:/nix/store/g489k232fczc77km8m7wsdd97wxqdyd9-source'
+6.32.1
+```
