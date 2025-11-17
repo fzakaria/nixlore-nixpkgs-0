@@ -1,54 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.visualjj.visualjj: 0.19.4 -> 0.20.0
-Date: Mon, 17 Nov 2025 22:35:42 +0000
-Message-ID: <462719.patch.ead9c0d82f30@nixpkgs.nixlore.dev>
-In-Reply-To: <462719@nixpkgs.nixlore.dev>
-References: <462719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.ffmpeg-progress-yield: 1.0.2 -> 1.0.5
+Date: Mon, 17 Nov 2025 22:36:39 +0000
+Message-ID: <462716.c3544143196@nixpkgs.nixlore.dev>
+In-Reply-To: <462716@nixpkgs.nixlore.dev>
+References: <462716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462719/commits/ead9c0d82f303c0d36e1e244da5e16818b4453a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462716#issuecomment-3544143196
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/visualjj.visualjj/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result for [#462716](https://github.com/NixOS/nixpkgs/pull/462716)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-index 8c4dc7c8fb8a..caec8fdc6765 100644
---- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-@@ -11,26 +11,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-yTkzftw8du9LlzIh36s+1JgLDR0DCQszJxqIdEksXvs=";
-+          hash = "sha256-P5LEN+wTfJ9p0vG4z/FAB4u2hFLcqy7Xc18qC4W5x8U=";
-         };
-         "x86_64-darwin" = {
-           arch = "darwin-x64";
--          hash = "sha256-JRRmbJcP6YEoHfDnK69fJIsYRNB6qK1cRZUqk9JZNiI=";
-+          hash = "sha256-cNiXCrOw3ET/BTfMxYfr01F+5lTXbKH3vKpRQQdnRLc=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-zsU4lTCjebimApI4cnMSwtqYLAHqakwAUjk1W2gN7FE=";
-+          hash = "sha256-zCGwaw5Dgd0o5t+h0sjPZ1nDp/JqC2Wx4QfQYv3jg4w=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-rbGctv/AA7H4SsqUfFjNKv+5dE/JSN/2YRPIcD4Loxs=";
-+          hash = "sha256-M5BQdlEe5eN91Mz8trMFbFNeRoMIpGSOHpBSGQQVJc0=";
-         };
-       };
-     in
-     {
-       name = "visualjj";
-       publisher = "visualjj";
--      version = "0.19.4";
-+      version = "0.20.0";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 462716`
+Commit: [`563f8d297825c3ebed70d636df0516f006c29071`](https://github.com/NixOS/nixpkgs/commit/563f8d297825c3ebed70d636df0516f006c29071) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/563f8d297825c3ebed70d636df0516f006c29071..pull/462716/head))
+Merge: [`00a885e2a6783ef1369a253106b6d134e810a09e`](https://github.com/NixOS/nixpkgs/commit/00a885e2a6783ef1369a253106b6d134e810a09e)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/19446615622
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ffmpeg-normalize
+- ffmpeg-normalize.dist
+- python312Packages.ffmpeg-progress-yield
+- python312Packages.ffmpeg-progress-yield.dist
+- python313Packages.ffmpeg-progress-yield
+- python313Packages.ffmpeg-progress-yield.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ffmpeg-normalize
+- ffmpeg-normalize.dist
+- python312Packages.ffmpeg-progress-yield
+- python312Packages.ffmpeg-progress-yield.dist
+- python313Packages.ffmpeg-progress-yield
+- python313Packages.ffmpeg-progress-yield.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- ffmpeg-normalize
+- ffmpeg-normalize.dist
+- python312Packages.ffmpeg-progress-yield
+- python312Packages.ffmpeg-progress-yield.dist
+- python313Packages.ffmpeg-progress-yield
+- python313Packages.ffmpeg-progress-yield.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- ffmpeg-normalize
+- ffmpeg-normalize.dist
+- python312Packages.ffmpeg-progress-yield
+- python312Packages.ffmpeg-progress-yield.dist
+- python313Packages.ffmpeg-progress-yield
+- python313Packages.ffmpeg-progress-yield.dist
