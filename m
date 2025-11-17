@@ -1,21 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] microcode-intel: 20250812 -> 20251111
-Date: Mon, 17 Nov 2025 08:46:19 +0000
-Message-ID: <462521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microcode-intel: 20250812 -> 20251111
+Date: Mon, 17 Nov 2025 08:46:20 +0000
+Message-ID: <462521.patch.d5cb5bb3fa79@nixpkgs.nixlore.dev>
+In-Reply-To: <462521@nixpkgs.nixlore.dev>
+References: <462521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462521/commits/d5cb5bb3fa791fdaa97d29a047c6bce59f3a90dc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #460731.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit 321e42ca579b2a38baeed2770f66ff3be1be2d18)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/462521
-base-commit: 4c8cdd5b1a630e8f72c9dd9bf582b1afb3127d2c
+ pkgs/by-name/mi/microcode-intel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microcode-intel/package.nix b/pkgs/by-name/mi/microcode-intel/package.nix
+index 815329857cfa..35eb33f77803 100644
+--- a/pkgs/by-name/mi/microcode-intel/package.nix
++++ b/pkgs/by-name/mi/microcode-intel/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "microcode-intel";
+-  version = "20250812";
++  version = "20251111";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${finalAttrs.version}";
+-    hash = "sha256-FfHSAMu4cvJKOjufr5ZwYHHn8dYa77jR5Br65vGP5Y8=";
++    hash = "sha256-Gn3VKagfMtYbtkh70TlDmy0OBUUbsRiRxHkJtTGEVrY=";
+   };
+ 
+   nativeBuildInputs = [
