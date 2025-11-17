@@ -1,31 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swt: 4.34 -> 4.38M3
-Date: Mon, 17 Nov 2025 12:57:34 +0000
-Message-ID: <462225.c3541708497@nixpkgs.nixlore.dev>
-In-Reply-To: <462225@nixpkgs.nixlore.dev>
-References: <462225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-tuwunel: fix gcc & rustc leaking into closure
+Date: Mon, 17 Nov 2025 13:01:44 +0000
+Message-ID: <462394.c3541723699@nixpkgs.nixlore.dev>
+In-Reply-To: <462394@nixpkgs.nixlore.dev>
+References: <462394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225#issuecomment-3541708497
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462394#issuecomment-3541723699
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the truth is, that while I tested whether `rec` is needed or not, I worked on a completely new branch and it was simply much easier to simply open a new PR, rather to explain how I think the commits should be separated etc.. I realized this is slightly offensive only after doing so :face_with_diagonal_mouth:. I must say however, that this is not the first time me and @eclairevoyant's have had negative interaction [[1][1], [2][2], [3][3]], and I think that has made me less hopeful in this thread. I'm sorry and I wish we could have restarted our relationship better.
+> tuwunel writes crate compilation commands into the executable,
+> leading to Nix picking up rustc & gcc as runtime dependencies
+> https://github.com/matrix-construct/tuwunel/blob/728085bd1b5f7bfd7d3f87108eaa4b4d4d51f3e6/src/core/info/rustc.rs#L20
+> https://github.com/matrix-construct/tuwunel/blob/728085bd1b5f7bfd7d3f87108eaa4b4d4d51f3e6/src/macros/mod.rs#L42
 
-[1]: https://github.com/NixOS/nixpkgs/pull/327517#issuecomment-2230105733
-[2]: https://github.com/NixOS/nixpkgs/issues/404758#issuecomment-2888705761
-[3]: https://github.com/NixOS/nixpkgs/issues/458078#issuecomment-3497204241
+You're right about it being compilation commands.  Never mind what I said earlier about logging.
 
-> Indeed, I can't even find any documentation that suggests `finalAttrs` (or did I miss it?), even though a lot of reviewers have been pointing it out for a while now, and #310373 is still open too.
+And the reason we see gcc in there is because gcc seems to still be the linker.  I expected this to have changed in [1.90](https://releases.rs/docs/1.90.0/) on x86-64, but it doesn't seem to have happened in nixpkgs.  So, I've added a todo item for myself in a couple of months to check that LLVM hasn't snuck into the closure.
 
-We didn't discuss whether to use `finalAttrs` or not, but whether to use `rec` in addition to `finalAttrs`.
+Sizes measured with `nix path-info -Sh`:
+Before: 1.9 GiB on both x86-64 and aarch64,
+After:  199.6 MiB  on x86-64 and 208.5 MiB on aarch64.
 
-> The only thing I know of is a [recommendation against `rec` on nix.dev](https://nix.dev/guides/best-practices.html#recursive-attribute-set-rec), but that's not a Nixpkgs policy.
-
-That's why using `rec` _along_ with `finalAttrs` is very rare in Nixpkgs (5 packages according to `git grep` and is simply not needed.
-
-> [...] I recommend putting more energy towards a policy for this, since we don't appear to have a clear recommendation.
-
-I agree :).
+NixOS tests passed locally.  I manually checked the `strings` output on x86-64 and aarch64.  I also upgraded my server and everything seems in order.
