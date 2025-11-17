@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.streetsidesoftware.code-spell-checker: 4.3.0 -> 4.3.2
+Subject: Periodic merges failing repeatedly
 Date: Mon, 17 Nov 2025 21:10:06 +0000
-Message-ID: <462695.patch.3cc8ce57a44a@nixpkgs.nixlore.dev>
-In-Reply-To: <462695@nixpkgs.nixlore.dev>
-References: <462695@nixpkgs.nixlore.dev>
+Message-ID: <462696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462695/commits/3cc8ce57a44afb967d08a548d0b605231ea7ad8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462696
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For a few days the periodic merges are failing constantly with API errors:
+- https://github.com/NixOS/nixpkgs/actions/workflows/periodic-merge-6h.yml
+- https://github.com/NixOS/nixpkgs/actions/workflows/periodic-merge-24h.yml
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 275f26fb0667..7858cc4f6148 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4406,8 +4406,8 @@ let
-         mktplcRef = {
-           publisher = "streetsidesoftware";
-           name = "code-spell-checker";
--          version = "4.3.0";
--          hash = "sha256-Wyy9DAHDYjMLf7bLG34yp7eNGY2k7IU10kmwhTw2vWA=";
-+          version = "4.3.2";
-+          hash = "sha256-Y0CyVIBJR8aEdogtTrL/a9fj7Nqk2vUhcGaE9K6HcRk=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker/changelog";
+@K900 has been playing a lot of retry-button-hitting, but hasn't been very successful, so far. However, he noted that doing the merge via `git` on the command line and then pushing always succeeded, so far.
+
+We assume that the problem is on the GitHub API side. @NixOS/nixpkgs-core had a meeting with GitHub today and briefly discussed this - they will follow up on it later. The core team will have more details on that in their next update.
+
+At the current state our best assumption is, that we're best off by switching from an API-based merge to checking out the repo, merging via git and then pushing. This would also make @alyssais happy, because we could merge fast-forward *when possible*, so we have potentially far fewer merge commits, when going through staging-next.
+
+I currently don't have the bandwidth to work on it, but happy to review any work.
+
+cc @NixOS/nixpkgs-ci
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/462696
