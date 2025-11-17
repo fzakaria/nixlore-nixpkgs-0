@@ -1,15 +1,31 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adguardhome: 0.7.0 -> 0.8.1
-Date: Mon, 17 Nov 2025 05:49:34 +0000
-Message-ID: <462305.merged.1763358574@nixpkgs.nixlore.dev>
-In-Reply-To: <462305@nixpkgs.nixlore.dev>
-References: <462305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.elkoep-aio-mqtt: init at 0.1.0b4
+Date: Mon, 17 Nov 2025 05:50:12 +0000
+Message-ID: <462161.c3540087463@nixpkgs.nixlore.dev>
+In-Reply-To: <462161@nixpkgs.nixlore.dev>
+References: <462161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462161#issuecomment-3540087463
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b90cc90137574379733fcdf2c910fcb234f8b706.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462161`
+Commit: `59f81d0a8ff6f47f91d5131a4fe87c518270b1c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.inels
+- python312Packages.elkoep-aio-mqtt
+- python312Packages.elkoep-aio-mqtt.dist
+- python313Packages.elkoep-aio-mqtt
+- python313Packages.elkoep-aio-mqtt.dist
