@@ -1,57 +1,79 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windows95: init at 4.0.0
-Date: Mon, 17 Nov 2025 11:21:13 +0000
-Message-ID: <462549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windows95: init at 4.0.0
+Date: Mon, 17 Nov 2025 11:21:14 +0000
+Message-ID: <462549.patch.d70cc96df8c3@nixpkgs.nixlore.dev>
+In-Reply-To: <462549@nixpkgs.nixlore.dev>
+References: <462549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462549/commits/d70cc96df8c3f82bf50b27cdb5c08544000f59be
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project: https://github.com/felixrieseberg/windows95
-
-https://github.com/user-attachments/assets/bc6d2303-fb74-44b1-97de-437b3501886d
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wi/windows95/package.nix | 54 +++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/wi/windows95/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462549
-base-commit: 2831effd27af17af67d1e64d2fb5ef94cec5fff1
+diff --git a/pkgs/by-name/wi/windows95/package.nix b/pkgs/by-name/wi/windows95/package.nix
+new file mode 100644
+index 000000000000..1b6cd71a035c
+--- /dev/null
++++ b/pkgs/by-name/wi/windows95/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  alsa-lib,
++  autoPatchelfHook,
++  dpkg,
++  expat,
++  libgbm,
++  nss,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "windows95";
++  version = "4.0.0";
++
++  # Unable to build the application from sources
++  src = fetchurl {
++    url = "https://github.com/felixrieseberg/windows95/releases/download/v${finalAttrs.version}/windows95_4.0.0_amd64.deb";
++    hash = "sha256-mbAWX2UneJIz6b0xJpBZW/qjLgtWYO7ZIyLiTO1Ib4M=";
++  };
++
++  nativeBuildInputs = [
++    alsa-lib
++    autoPatchelfHook
++    dpkg
++    expat
++    libgbm
++    nss
++    wrapGAppsHook3
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r usr/. $out/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Windows 95 in Electron. Runs on macOS, Linux, and Windows";
++    homepage = "https://github.com/felixrieseberg/windows95";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "windows95";
++    platforms = lib.platforms.all;
++  };
++})
