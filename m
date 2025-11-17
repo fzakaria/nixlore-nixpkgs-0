@@ -1,19 +1,38 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 17 Nov 2025 19:46:19 +0000
-Message-ID: <462676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 17 Nov 2025 19:46:20 +0000
+Message-ID: <462676.patch.384b600474b4@nixpkgs.nixlore.dev>
+In-Reply-To: <462676@nixpkgs.nixlore.dev>
+References: <462676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462676/commits/384b600474b46cf34928644fb94f5136ecf2f91c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an automated PR to sync the GitHub teams with access to this repository to the `lib.teams` list.
-
-This PR can be merged without taking any further action.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/462676
-base-commit: 0e8b0c4be1ed696f58d62de988d8ebc092ef2393
+ maintainers/github-teams.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index ab5bb190c162..6f1f1cfd796c 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -244,7 +244,6 @@
+       "ofalvai": 1694986,
+       "pasqui23": 6931743,
+       "prusnak": 42201,
+-      "pupbrained": 33522919,
+       "reckenrode": 7413633,
+       "ryand56": 22267679,
+       "samrose": 115821,
+@@ -253,6 +252,7 @@
+       "sikmir": 688044,
+       "siraben": 8219659,
+       "siriobalmelli": 23038812,
++      "skulldogged": 33522919,
+       "starcraft66": 1858154,
+       "stepbrobd": 81826728,
+       "stephank": 89950,
