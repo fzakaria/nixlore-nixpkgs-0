@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "recursivepaws" <recursivepaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shear: 1.5.1 -> 1.6.2
-Date: Mon, 17 Nov 2025 20:23:02 +0000
-Message-ID: <458486.merged.1763410982@nixpkgs.nixlore.dev>
-In-Reply-To: <458486@nixpkgs.nixlore.dev>
-References: <458486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightfox-gtk-theme: update tweak variant list
+Date: Mon, 17 Nov 2025 21:37:04 +0000
+Message-ID: <458430.c3543940767@nixpkgs.nixlore.dev>
+In-Reply-To: <458430@nixpkgs.nixlore.dev>
+References: <458430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458430#issuecomment-3543940767
+X-GitHub-Login: recursivepaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d5276574a33e36aca15580c06f3e1257783fe14.
+@NickCao @gador i see you've both reviewed/approved for this package before would either of you mind taking a look at this one?
