@@ -1,31 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 6.10.0 -> 6.13.0
-Date: Mon, 17 Nov 2025 20:51:34 +0000
-Message-ID: <462131.c3543780232@nixpkgs.nixlore.dev>
-In-Reply-To: <462131@nixpkgs.nixlore.dev>
-References: <462131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add astm
+Date: Mon, 17 Nov 2025 20:56:56 +0000
+Message-ID: <462308.c3543800840@nixpkgs.nixlore.dev>
+In-Reply-To: <462308@nixpkgs.nixlore.dev>
+References: <462308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462131#issuecomment-3543780232
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462308#issuecomment-3543800840
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pineapplehunter wants to merge this PR.
+@ritishDas Why did you close the PR? Do you plan to open a new one? If that's the case, please link the new PR to the old one to keep a reference.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: pineapplehunter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pineapplehunter is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Just as a note: closing and reopening PRs creates extra work for maintainers, because it discards the current review history and requires a fresh review from scratch. There was no need to create a new PR: **all the changes could have been pushed here**.
