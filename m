@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.genesis-plus-gx: 0-unstable-2025-11-07 -> 0-unstable-2025-11-14
-Date: Mon, 17 Nov 2025 16:41:38 +0000
-Message-ID: <462620.patch.d5bf70a0eb8d@nixpkgs.nixlore.dev>
-In-Reply-To: <462620@nixpkgs.nixlore.dev>
-References: <462620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: 1.25.10 -> 1.25.11
+Date: Mon, 17 Nov 2025 16:46:53 +0000
+Message-ID: <462595.c3542875726@nixpkgs.nixlore.dev>
+In-Reply-To: <462595@nixpkgs.nixlore.dev>
+References: <462595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462620/commits/d5bf70a0eb8d3e3c8a4c82e32258aaa9d76144d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462595#issuecomment-3542875726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/libretro/cores/genesis-plus-gx.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@paperdigits wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix b/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
-index 464630bde241..04e35090ebed 100644
---- a/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "genesis-plus-gx";
--  version = "0-unstable-2025-11-07";
-+  version = "0-unstable-2025-11-14";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "Genesis-Plus-GX";
--    rev = "180bed8e35fc48827f087926c4770f9ccdeaad0c";
--    hash = "sha256-7RfO2GdsMZ/9VZ0cK2pl/s+kOUyUBbqTSDVzn1icN6k=";
-+    rev = "46a55214d0dab654e5a525ae0c54921ca9716872";
-+    hash = "sha256-DDdaMhTvSUXTtrdMK4DfALQe7qIsh+oV91dD8aefcU8=";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paperdigits is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
