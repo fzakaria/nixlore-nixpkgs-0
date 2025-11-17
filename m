@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openstacksdk: 4.7.1 -> 4.8.0
-Date: Mon, 17 Nov 2025 16:33:56 +0000
-Message-ID: <462322.merged.1763397236@nixpkgs.nixlore.dev>
-In-Reply-To: <462322@nixpkgs.nixlore.dev>
-References: <462322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.copilot: 0.2.0 -> 0.3.0
+Date: Mon, 17 Nov 2025 16:34:31 +0000
+Message-ID: <462285.merged.1763397271@nixpkgs.nixlore.dev>
+In-Reply-To: <462285@nixpkgs.nixlore.dev>
+References: <462285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462322
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462285
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee929c548828f54a5d045eaa98f3eabd13f307c5.
+Merged into master as f14e0e86199c7617fb17c8348f2d1aba2db51524.
