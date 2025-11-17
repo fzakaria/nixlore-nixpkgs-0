@@ -1,42 +1,59 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: make allowedReference/allowedRequisites nullable when __structuredAttrs is true
-Date: Mon, 17 Nov 2025 09:43:44 +0000
-Message-ID: <462141.rc2533395219@nixpkgs.nixlore.dev>
-In-Reply-To: <462141.patch.eddb12ac9dff@nixpkgs.nixlore.dev>
-References: <462141@nixpkgs.nixlore.dev> <462141.patch.eddb12ac9dff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glamoroustoolkit: 1.1.32 -> 1.1.47
+Date: Mon, 17 Nov 2025 09:48:00 +0000
+Message-ID: <462532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462141#discussion_r2533395219
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462532
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -723,7 +730,7 @@ let
->                      value =
->                        let
->                          raw = zipAttrsWith (_: builtins.concatLists) [
-> -                          (makeOutputChecks attrs)
-> +                          attrsOutputChecksFiltered
->                            (makeOutputChecks attrs.outputChecks.${name} or { })
->                          ];
+GlamorousToolkit VM update 1.1.32 -> 1.1.47
 
-I'm trying to imagine *when* setting `allowedRe... = null` is useful - and I think it only makes sense when overriding attrs, right?
+Release: https://github.com/feenkcom/gtoolkit-vm/releases/tag/v1.1.47
 
-But consider this:
+This only changes the version number and hash.
 
-```nix
-mkDerivation {
-  __structuredAttrs = true;
-  outputChecks.allowedRequisites = [ foo ];
-}
-```
+## Things done
 
-When overriding this with `allowedRequisites = null;`, it will not have the intended effect - `foo` will still be in there.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-When overriding attrs of a structuredAttrs-enabled derivation, then you just need to override `outputChecks....` and not the non-structured-attrs variant.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-We only have this compatibility hack to be able to create derivations that don't specify `__structuredAttrs` at all, i.e. rely on the default, and will then still work when flipping the default later.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-I think we don't need to support overrideAttrs for this thing - it's discouraged from using inside Nixpkgs anyway.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462532
+base-commit: 30d55d2ae32cc2cf86d8c06c06187c92864fa355
