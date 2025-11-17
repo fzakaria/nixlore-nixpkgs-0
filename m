@@ -1,61 +1,58 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_movim:_0.31_=E2=86=92_0.32.1?=
-Date: Mon, 17 Nov 2025 12:51:25 +0000
-Message-ID: <462569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_movim:_0.31_=E2=86=92_0.32.1?=
+Date: Mon, 17 Nov 2025 12:51:26 +0000
+Message-ID: <462569.patch.bdab5b9cc11c@nixpkgs.nixlore.dev>
+In-Reply-To: <462569@nixpkgs.nixlore.dev>
+References: <462569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462569/commits/bdab5b9cc11cc164c7d4d9d97e3e490aab1409f1
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version bump
-
-https://github.com/Thaigersprint/thaigersprint-2025/issues/2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mo/movim/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462569
-base-commit: 1dcdb7dcba947f9607911f3394b19c8f61d716cb
+diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+index 06d7be4dd40b..637ff1e8e630 100644
+--- a/pkgs/by-name/mo/movim/package.nix
++++ b/pkgs/by-name/mo/movim/package.nix
+@@ -44,13 +44,13 @@ let
+ in
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "movim";
+-  version = "0.31";
++  version = "0.32.1";
+ 
+   src = fetchFromGitHub {
+     owner = "movim";
+     repo = "movim";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rW751UhDBhakOrAT4BOiRDPpGldf1EwNZY8iavXlpLk=";
++    hash = "sha256-1sNStxgvP8iaiINIa4UOFz8RGeQlFvJK5+RGlK/3Xa8=";
+   };
+ 
+   php = php.buildEnv (
+@@ -88,7 +88,7 @@ php.buildComposerProject2 (finalAttrs: {
+     ++ lib.optional minify.style.enable lightningcss
+     ++ lib.optional minify.svg.enable scour;
+ 
+-  vendorHash = "sha256-Ke+bh/mvKUk5qxjlBZo4jJhLneyFRq0HYXTwK/KZMBs=";
++  vendorHash = "sha256-t95OVDUb7hJfbokFhSOyGP02laVcTTJX7bK/reYJ99I=";
+ 
+   postPatch = ''
+     # Our modules are already wrapped, removes missing *.so warnings;
+@@ -100,8 +100,8 @@ php.buildComposerProject2 (finalAttrs: {
+ 
+     # Point to PHP + PHP INI in the Nix store
+     substituteInPlace src/Movim/Console/DaemonCommand.php \
+-      --replace-fail "<info>php vendor/bin/phinx migrate</info>" \
+-        "<info>${lib.getBin finalAttrs.php} vendor/bin/phinx migrate</info>" \
++      --replace-fail "<info>composer movim:migrate</info>" \
++        "<info>${lib.getBin finalAttrs.php.packages.composer} movim:migrate</info>" \
+       --replace-fail "<info>php daemon.php setAdmin {jid}</info>" \
+         "<info>${finalAttrs.meta.mainProgram} setAdmin {jid}</info>"
+ 
