@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobini1" <Bobini1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsm: 0.24.2 -> 0.24.3
-Date: Mon, 17 Nov 2025 05:28:51 +0000
-Message-ID: <462476.patch.aa71472f3904@nixpkgs.nixlore.dev>
-In-Reply-To: <462476@nixpkgs.nixlore.dev>
-References: <462476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stb: add missing stb_vorbis.c
+Date: Mon, 17 Nov 2025 05:30:52 +0000
+Message-ID: <462477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462476/commits/aa71472f3904098b3229dc0a4a7a68cfc792f0c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462477
+X-GitHub-Login: Bobini1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uw/uwsm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/issues/462473
 
-diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index 99be1f986702..2ac8f1b9011d 100644
---- a/pkgs/by-name/uw/uwsm/package.nix
-+++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uwsm";
--  version = "0.24.2";
-+  version = "0.24.3";
- 
-   src = fetchFromGitHub {
-     owner = "Vladimir-csp";
-     repo = "uwsm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gX+6fNnndmnEpuKymqVt/5U8RmUq2j9X99L34BJy6LI=";
-+    hash = "sha256-o+ZSJw0OsuuFWWp0YI/bE+IeQ8CYvnJW8+K1PwXP8F8=";
-   };
- 
-   nativeBuildInputs = [
+As described in the linked issue, the stb package was missing `stb_vorbis.c`, the stb library for vorbis. This pull request installs all files with the `.c` extension from the stb repository along with `.h` files, so that they can be included as well. Currently, the only stb library with a `.c` extension is stb_vorbis but I decided not to hard-code its name in case more are added (I hope not).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462477
+base-commit: ea0639c96fc8c1e7bab7498761239285a6928218
