@@ -1,17 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: ensure pexpect available for tests
-Date: Mon, 17 Nov 2025 08:38:07 +0000
-Message-ID: <461779.c3540566545@nixpkgs.nixlore.dev>
-In-Reply-To: <461779@nixpkgs.nixlore.dev>
-References: <461779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arelle: fix build, 2.37.61 -> 2.37.72
+Date: Mon, 17 Nov 2025 08:46:21 +0000
+Message-ID: <461978.r3471609645@nixpkgs.nixlore.dev>
+In-Reply-To: <461978@nixpkgs.nixlore.dev>
+References: <461978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461779#issuecomment-3540566545
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461978#pullrequestreview-3471609645
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After digging into this more, I have a slightly cleaner solution about ready.
+Approved.
 
-Do you already have something or should we merge this to fix builds on darwin?
+Reviewed-by: roberth <roberth@users.noreply.github.com>
