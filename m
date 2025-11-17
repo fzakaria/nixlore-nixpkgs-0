@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gjs: enable strictDeps, fix build for doCheck=false
-Date: Mon, 17 Nov 2025 05:49:05 +0000
-Message-ID: <461666.reopened.1763358545@nixpkgs.nixlore.dev>
-In-Reply-To: <461666@nixpkgs.nixlore.dev>
-References: <461666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.easyScreenCast: 1.11.1 -> 1.12.0
+Date: Mon, 17 Nov 2025 07:00:56 +0000
+Message-ID: <461727.r3471263767@nixpkgs.nixlore.dev>
+In-Reply-To: <461727@nixpkgs.nixlore.dev>
+References: <461727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461666
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461727#pullrequestreview-3471263767
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM. Are you running your system with this?
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
