@@ -1,62 +1,65 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnugrep: re-enable gnulib suite on aarch64-darwin
-Date: Mon, 17 Nov 2025 02:21:39 +0000
-Message-ID: <462444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnugrep: disable test-nl_langinfo-mt on darwin
+Date: Mon, 17 Nov 2025 02:21:40 +0000
+Message-ID: <462444.patch.7074211080ba@nixpkgs.nixlore.dev>
+In-Reply-To: <462444@nixpkgs.nixlore.dev>
+References: <462444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462444/commits/7074211080ba9ea59414b87c92093657e5a4a077
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only test suite that doesn't pass for darwin atm is nl_langinfo related.
-
 It's testing non-POSIX compliant (thread safe) behavior of `nl_langinfo`
 that is no longer implemented on macOS 26.x+.
-
 ---
+ .../darwin-disable-test-nl_langinfo-mt.patch       | 12 ++++++++++++
+ pkgs/tools/text/gnugrep/default.nix                | 14 ++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/text/gnugrep/darwin-disable-test-nl_langinfo-mt.patch
 
-I am trying to recover my Savannah account to report the issue for GNU grep but they don't seem to send an email to me. :( If someone with better luck could [report](https://savannah.gnu.org/bugs/?group=grep) a request to update their gnulib git submodule to latest, I'd be grateful.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462444
-base-commit: dc05cdb0ced63fee5124d22a5cc43a0eab3a23bb
+diff --git a/pkgs/tools/text/gnugrep/darwin-disable-test-nl_langinfo-mt.patch b/pkgs/tools/text/gnugrep/darwin-disable-test-nl_langinfo-mt.patch
+new file mode 100644
+index 000000000000..7abd4a964fe7
+--- /dev/null
++++ b/pkgs/tools/text/gnugrep/darwin-disable-test-nl_langinfo-mt.patch
+@@ -0,0 +1,12 @@
++diff -urN grep-3.12.orig/gnulib-tests/Makefile.in grep-3.12/gnulib-tests/Makefile.in
++--- grep-3.12.orig/gnulib-tests/Makefile.in	2025-11-16 21:11:03.803988000 -0500
+++++ grep-3.12/gnulib-tests/Makefile.in	2025-11-16 21:12:37.850272926 -0500
++@@ -185,7 +185,7 @@
++ 	test-mcel-5.sh test-memchr$(EXEEXT) test-memchr2$(EXEEXT) \
++ 	test-memrchr$(EXEEXT) test-nanosleep$(EXEEXT) \
++ 	test-netinet_in-h$(EXEEXT) test-nl_langinfo1.sh \
++-	test-nl_langinfo2.sh test-nl_langinfo-mt$(EXEEXT) \
+++	test-nl_langinfo2.sh \
++ 	test-nullptr$(EXEEXT) test-once1$(EXEEXT) test-once2$(EXEEXT) \
++ 	test-open$(EXEEXT) test-openat-safer$(EXEEXT) \
++ 	test-openat$(EXEEXT) test-pathmax$(EXEEXT) test-perror.sh \
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index aab61444b524..55a716b0f66c 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -33,6 +33,20 @@ stdenv.mkDerivation {
+     # https://lists.gnu.org/archive/html/bug-gnulib/2025-07/msg00021.html
+     # Multiple upstream commits squashed with adjustments, see header
+     ./gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # nl_langinfo is no longer thread safe on macOS 26.x+. (POSIX doesn't require it.)
++    #
++    # gnulib worked around the issue for macOS in:
++    # https://github.com/coreutils/gnulib/commit/8ebd5a9aa7e24dce4ac2fd4f5074b43b00759d54
++    #
++    # We do not need to backport the gnulib fix for GNU grep because GNU grep
++    # is not multi-threaded. See: https://debbugs.gnu.org/cgi/bugreport.cgi?bug=20768
++    # Instead, we simply disable the relevant test that fails due to the issue.
++    #
++    # We can re-enable the test case once GNU grep updates their gnulib submodule to
++    # include the above commit.
++    ./darwin-disable-test-nl_langinfo-mt.patch
+   ];
+ 
+   # Some gnulib tests fail
