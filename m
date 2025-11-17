@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termimage: fix build
-Date: Mon, 17 Nov 2025 14:11:50 +0000
-Message-ID: <462461.merged.1763388710@nixpkgs.nixlore.dev>
-In-Reply-To: <462461@nixpkgs.nixlore.dev>
-References: <462461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.24.0 -> 4.25.0
+Date: Mon, 17 Nov 2025 14:16:26 +0000
+Message-ID: <462554.merged.1763388986@nixpkgs.nixlore.dev>
+In-Reply-To: <462554@nixpkgs.nixlore.dev>
+References: <462554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462461
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462554
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e488d4d90dfb2f69d0cafcd5c581b4fff06636fc.
+Merged into master as df1bffef9fd4c454fa981ad8c79c709dc49e746b.
