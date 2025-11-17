@@ -1,21 +1,28 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchShebangs: fails with "chmod: [script]: new permissions are [...], not [...]"
-Date: Mon, 17 Nov 2025 03:33:54 +0000
-Message-ID: <462298.c3539817347@nixpkgs.nixlore.dev>
-In-Reply-To: <462298@nixpkgs.nixlore.dev>
-References: <462298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.datatable: unstable-2022-12-15 -> 1.1.0
+Date: Mon, 17 Nov 2025 03:41:39 +0000
+Message-ID: <462456.c3539829233@nixpkgs.nixlore.dev>
+In-Reply-To: <462456@nixpkgs.nixlore.dev>
+References: <462456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462298#issuecomment-3539817347
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462456#issuecomment-3539829233
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'd say a, not u, so that all the permissions are coherent. (u might work, but a still seems safer.)
-> 
-> but `chmod a-w` doesn't undo `chmod a+w`! we aren't trying to permanently change the perms at all here
+## `nixpkgs-review` result
 
-Eh it doesn't matter much since everything is 555 or 444 once it hits the nix store anyway. Making it writable is just so the fixup phase works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The other bug you identified is even subtler and likely never produced an issue, hence went unnoticed. I would not expend too much energy on testing this loop tbh.
+Command: `nixpkgs-review pr 462456`
+Commit: `aedfb759828c0de972772d978703fde721f20c3e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.datatable
+- python312Packages.datatable.dist
