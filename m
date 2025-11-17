@@ -1,40 +1,16 @@
-From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.httpcore: remove unused dependencies
-Date: Mon, 17 Nov 2025 01:39:22 +0000
-Message-ID: <462435.patch.2e7e7c71d33e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httpcore: remove unused dependencies
+Date: Mon, 17 Nov 2025 01:41:15 +0000
+Message-ID: <462435.c3539631909@nixpkgs.nixlore.dev>
 In-Reply-To: <462435@nixpkgs.nixlore.dev>
 References: <462435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462435/commits/2e7e7c71d33e506e64a98f1a4732945b5fecf926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462435#issuecomment-3539631909
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httpcore/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
-index 100a3d25e772..c3c364876a65 100644
---- a/pkgs/development/python-modules/httpcore/default.nix
-+++ b/pkgs/development/python-modules/httpcore/default.nix
-@@ -8,8 +8,6 @@
-   hatch-fancy-pypi-readme,
-   h11,
-   h2,
--  pproxy,
--  pytest-asyncio,
-   pytest-httpbin,
-   pytest-trio,
-   pytestCheckHook,
-@@ -54,8 +52,6 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
--    pproxy
--    pytest-asyncio
-     pytest-httpbin
-     pytest-trio
-     pytestCheckHook
+This is the first part of a fix for #462362.
+Second part: #462437
