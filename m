@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: enable more functionality on musl
-Date: Mon, 17 Nov 2025 18:26:09 +0000
-Message-ID: <461277.merged.1763403969@nixpkgs.nixlore.dev>
-In-Reply-To: <461277@nixpkgs.nixlore.dev>
-References: <461277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.changedetection-io: Add package option
+Date: Mon, 17 Nov 2025 19:21:57 +0000
+Message-ID: <461136.c3543501561@nixpkgs.nixlore.dev>
+In-Reply-To: <461136@nixpkgs.nixlore.dev>
+References: <461136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461277
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461136#issuecomment-3543501561
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c41732885472c0a20ba05e8248c70666eb0a268a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6076
