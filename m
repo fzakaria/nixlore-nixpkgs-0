@@ -1,15 +1,19 @@
-From: "techyporcupine" <techyporcupine@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-kyodialog: 9.3 -> 9.4
-Date: Sat, 15 Nov 2025 22:16:23 +0000
-Message-ID: <445074.c3536968778@nixpkgs.nixlore.dev>
-In-Reply-To: <445074@nixpkgs.nixlore.dev>
-References: <445074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/resolved: RFC42 style settings
+Date: Mon, 17 Nov 2025 03:53:38 +0000
+Message-ID: <445089.c3539847818@nixpkgs.nixlore.dev>
+In-Reply-To: <445089@nixpkgs.nixlore.dev>
+References: <445089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445074#issuecomment-3536968778
-X-GitHub-Login: techyporcupine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445089#issuecomment-3539847818
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason this isn't being merged? I'm going to mention the CUPS maintainer. @matthewbauer
+> I had a shot at this a while back in #416720 but it has stalled a little it seems.
+> 
+> I would be happy to close it if we are moving ahead with this implementation.
+
+How does it differ from this impl?
