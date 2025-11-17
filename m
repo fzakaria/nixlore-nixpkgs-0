@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spidermonkey_140: Add patch to support powerpc64-*-gnuabielfv* triplet format
-Date: Mon, 17 Nov 2025 15:51:48 +0000
-Message-ID: <462576.closed.1763394708@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 15:51:49 +0000
+Message-ID: <462576.reopened.1763394709@nixpkgs.nixlore.dev>
 In-Reply-To: <462576@nixpkgs.nixlore.dev>
 References: <462576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
