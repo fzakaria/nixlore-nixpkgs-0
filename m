@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librechat: init
-Date: Mon, 17 Nov 2025 12:17:01 +0000
-Message-ID: <462287.c3541512069@nixpkgs.nixlore.dev>
-In-Reply-To: <462287@nixpkgs.nixlore.dev>
-References: <462287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: 4.16.0 -> 4.16.1
+Date: Mon, 17 Nov 2025 12:22:10 +0000
+Message-ID: <462109.merged.1763382130@nixpkgs.nixlore.dev>
+In-Reply-To: <462109@nixpkgs.nixlore.dev>
+References: <462109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#issuecomment-3541512069
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462109
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to master in the last force-push.
+Merged into master as 4652d0746df106c05838a72227f152b012a59dd8.
