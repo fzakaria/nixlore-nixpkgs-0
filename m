@@ -1,85 +1,57 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.pykrige:_1.7.2_=E2=86=92_1.7.3?=
-Date: Mon, 17 Nov 2025 09:37:10 +0000
-Message-ID: <462338.c3540808237@nixpkgs.nixlore.dev>
-In-Reply-To: <462338@nixpkgs.nixlore.dev>
-References: <462338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hardware: add option to set package for tuxedo-drivers
+Date: Mon, 17 Nov 2025 09:39:06 +0000
+Message-ID: <462530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462338#issuecomment-3540808237
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462530
+X-GitHub-Login: Keksgesicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This should implement #462043 and mitigate #447483.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Adds a new option to override the driver package which should be used by the kernel (tuxedo-drivers).
 
-Command: `nixpkgs-review pr 462338`
-Commit: [`3c0a08c5a8ef46b3ed2efafc78be18c8a314b3b7`](https://github.com/NixOS/nixpkgs/commit/3c0a08c5a8ef46b3ed2efafc78be18c8a314b3b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c0a08c5a8ef46b3ed2efafc78be18c8a314b3b7..pull/462338/head))
-Merge: [`3485a56ceff09d19764256bffe921cf415430b9b`](https://github.com/NixOS/nixpkgs/commit/3485a56ceff09d19764256bffe921cf415430b9b)
+## Things done
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19418997200
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pentapy
-- python312Packages.pentapy.dist
-- python312Packages.pykrige
-- python312Packages.pykrige.dist
-- python313Packages.pentapy
-- python313Packages.pentapy.dist
-- python313Packages.pykrige
-- python313Packages.pykrige.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.pentapy
-- python312Packages.pentapy.dist
-- python312Packages.pykrige
-- python312Packages.pykrige.dist
-- python313Packages.pentapy
-- python313Packages.pentapy.dist
-- python313Packages.pykrige
-- python313Packages.pykrige.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.pykrige
-- python312Packages.pykrige.dist
-- python313Packages.pykrige
-- python313Packages.pykrige.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pentapy
-- python312Packages.pentapy.dist
-- python313Packages.pentapy
-- python313Packages.pentapy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.pykrige
-- python312Packages.pykrige.dist
-- python313Packages.pykrige
-- python313Packages.pykrige.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pentapy
-- python312Packages.pentapy.dist
-- python313Packages.pentapy
-- python313Packages.pentapy.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/462530
+base-commit: 30d55d2ae32cc2cf86d8c06c06187c92864fa355
