@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.sumologic_sumologic: 3.1.7 -> 3.1.8
+Subject: [PATCH 1/1] libqalculate: 5.8.1 -> 5.8.2
 Date: Mon, 17 Nov 2025 21:10:04 +0000
-Message-ID: <462693.patch.3cf9d0395b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <462693@nixpkgs.nixlore.dev>
-References: <462693@nixpkgs.nixlore.dev>
+Message-ID: <462694.patch.e9e1ddf67818@nixpkgs.nixlore.dev>
+In-Reply-To: <462694@nixpkgs.nixlore.dev>
+References: <462694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462693/commits/3cf9d0395b1cc11664de181bd47dd5d0ee81afad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462694/commits/e9e1ddf6781827b50b40808e58ee397d9bc53d31
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ pkgs/by-name/li/libqalculate/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 24c48991da9a..0a3df28b7054 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1264,11 +1264,11 @@
-     "vendorHash": "sha256-9M1DsE/FPQK8TG7xCJWbU3HAJCK3p/7lxdzjO1oAfWs="
-   },
-   "sumologic_sumologic": {
--    "hash": "sha256-5b+hCWXyafLeCA7F5RlUj2GpO7Ipy8UVAQxjQaoYnJA=",
-+    "hash": "sha256-6wKzxaF/cSfGPeRTmmSGAZeFmDlpaYimnbCQYdclkhc=",
-     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
-     "owner": "SumoLogic",
-     "repo": "terraform-provider-sumologic",
--    "rev": "v3.1.7",
-+    "rev": "v3.1.8",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-IR6KjFW5GbsOIm3EEFyx3ctwhbifZlcNaZeGhbeK/Wo="
-   },
+diff --git a/pkgs/by-name/li/libqalculate/package.nix b/pkgs/by-name/li/libqalculate/package.nix
+index 0e134bdf8afc..acef76c7a30d 100644
+--- a/pkgs/by-name/li/libqalculate/package.nix
++++ b/pkgs/by-name/li/libqalculate/package.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libqalculate";
+-  version = "5.8.1";
++  version = "5.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "libqalculate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SxBO3isyxiJBwo12mVH6A/pmHxTgjfMhG6KVb7bk5B4=";
++    hash = "sha256-oA4AcsnyBhH6YtyHAb5Duzf5vGhY3tJT0Su3C09xOPU=";
+   };
+ 
+   outputs = [
