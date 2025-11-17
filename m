@@ -1,47 +1,17 @@
-From: "Oskar Philipsson" <oskar.philipsson@gmail.com>
+From: "applejag" <applejag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-initrd: add systemd.*.services.path to initrd store
-Date: Mon, 17 Nov 2025 08:14:41 +0000
-Message-ID: <462515.patch.2e23af70a8e4@nixpkgs.nixlore.dev>
-In-Reply-To: <462515@nixpkgs.nixlore.dev>
-References: <462515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubecolor: 0.5.2 -> 0.5.3
+Date: Mon, 17 Nov 2025 08:16:08 +0000
+Message-ID: <462510.r3471483576@nixpkgs.nixlore.dev>
+In-Reply-To: <462510@nixpkgs.nixlore.dev>
+References: <462510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462515/commits/2e23af70a8e4528205b3f45472bdb5007e4ab0bc
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462510#pullrequestreview-3471483576
+X-GitHub-Login: applejag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/initrd.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index f242cb8c6a5b..6a52b920c2e2 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -124,6 +124,16 @@ let
-   jobScripts = concatLists (
-     mapAttrsToList (_: unit: unit.jobScripts or [ ]) (filterAttrs (_: v: v.enable) cfg.services)
-   );
-+  unitEnv = pkgs.buildEnv {
-+    name = "initrd-unit-env";
-+    paths = concatLists (
-+      mapAttrsToList (_: unit: unit.path or [ ]) (filterAttrs (_: v: v.enable) cfg.services)
-+    );
-+    pathsToLink = [
-+      "/bin"
-+      "/sbin"
-+    ];
-+  };
- 
-   stage1Units = generateUnits {
-     type = "initrd";
-@@ -636,6 +646,7 @@ in
-         "${pkgs.bashNonInteractive}/bin"
-       ]
-       ++ jobScripts
-+      ++ [ unitEnv ]
-       ++ map (c: removeAttrs c [ "text" ]) (builtins.attrValues cfg.contents)
-       ++ lib.optional (pkgs.stdenv.hostPlatform.libc == "glibc") "${pkgs.glibc}/lib/libnss_files.so.2";
- 
+Reviewed-by: applejag <applejag@users.noreply.github.com>
