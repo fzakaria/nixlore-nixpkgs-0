@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swt: 4.34 -> 4.38M3
-Date: Mon, 17 Nov 2025 22:01:28 +0000
-Message-ID: <462225.c3544024149@nixpkgs.nixlore.dev>
-In-Reply-To: <462225@nixpkgs.nixlore.dev>
-References: <462225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.11.0 -> 2.11.1
+Date: Mon, 17 Nov 2025 22:02:29 +0000
+Message-ID: <462440.merged.1763416949@nixpkgs.nixlore.dev>
+In-Reply-To: <462440@nixpkgs.nixlore.dev>
+References: <462440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462225#issuecomment-3544024149
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462440
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I must say however, that this is not the first time me and @eclairevoyant's have had negative interaction [[1](https://github.com/NixOS/nixpkgs/pull/327517#issuecomment-2230105733), [2](https://github.com/NixOS/nixpkgs/issues/404758#issuecomment-2888705761), [3](https://github.com/NixOS/nixpkgs/issues/458078#issuecomment-3497204241)],
-
-I considered this PR the first negative interaction since it a was behavioural issue not a code issue. But If pointing out issues with code counts as a negative interaction, I'm happy to not interact further beyond this comment, nor send PRs or comments for for any modules or packages involving @doronbehar. Though they don't even maintain this package, so I have no way to avoid them other than blocking them or stopping participation in nixpkgs evidently.
+Merged into master as 408607242e8c9fe1b583a466310a1793682f58ca.
