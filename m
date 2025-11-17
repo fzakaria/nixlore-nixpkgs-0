@@ -1,28 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-cpp: 2.38.0 -> 2.43.0, modernize
-Date: Mon, 17 Nov 2025 14:52:39 +0000
-Message-ID: <461974.c3542277695@nixpkgs.nixlore.dev>
-In-Reply-To: <461974@nixpkgs.nixlore.dev>
-References: <461974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8126: init at 10.016.00
+Date: Mon, 17 Nov 2025 14:59:57 +0000
+Message-ID: <461732.c3542321498@nixpkgs.nixlore.dev>
+In-Reply-To: <461732@nixpkgs.nixlore.dev>
+References: <461732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461974#issuecomment-3542277695
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461732#issuecomment-3542321498
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With #426611 and #461975 applied I repeatedly run into
-
-```
-google-cloud-cpp> 99% tests passed, 5 tests failed out of 509
-google-cloud-cpp> 
-google-cloud-cpp> Total Test time (real) =  18.75 sec
-google-cloud-cpp> 
-google-cloud-cpp> The following tests FAILED:
-google-cloud-cpp>          73 - common_grpc_error_delegate_test (Failed)
-google-cloud-cpp>          97 - common_internal_debug_string_status_test (Failed)
-google-cloud-cpp>         400 - spanner_client_test (Failed)
-google-cloud-cpp>         410 - spanner_internal_connection_impl_test (Subprocess aborted)
-google-cloud-cpp>         423 - spanner_internal_status_utils_test (Failed)
-google-cloud-cpp> Errors while running CTest
+What's wrong with the driver in the kernel?
