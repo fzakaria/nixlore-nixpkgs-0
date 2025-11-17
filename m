@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Lap1n" <Lap1n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove optional builtins prefixes from prelude functions
-Date: Sun, 16 Nov 2025 18:53:49 +0000
-Message-ID: <447403.r3470402425@nixpkgs.nixlore.dev>
-In-Reply-To: <447403@nixpkgs.nixlore.dev>
-References: <447403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix/vmr build
+Date: Mon, 17 Nov 2025 11:38:37 +0000
+Message-ID: <447238.closed.1763379517@nixpkgs.nixlore.dev>
+In-Reply-To: <447238@nixpkgs.nixlore.dev>
+References: <447238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447403#pullrequestreview-3470402425
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447238
+X-GitHub-Login: Lap1n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Skimmed through changes, nothing questionable
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Closed without merging.
