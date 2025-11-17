@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpr: 1.12.0 -> 1.13.0
-Date: Mon, 17 Nov 2025 15:48:16 +0000
-Message-ID: <462153.c3542567640@nixpkgs.nixlore.dev>
-In-Reply-To: <462153@nixpkgs.nixlore.dev>
-References: <462153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn: fix et/wpp/wpspdf failure to launch with no mode configured
+Date: Mon, 17 Nov 2025 15:49:23 +0000
+Message-ID: <462142.merged.1763394563@nixpkgs.nixlore.dev>
+In-Reply-To: <462142@nixpkgs.nixlore.dev>
+References: <462142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462153#issuecomment-3542567640
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462142
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sikmir Thanks, good catch! I would propose keeping the libcpr naming and moving the nice parts of the cpr package into it.
-
-Just in case, `pkg-config` is missed in libcpr, but `cpr` has it in deps. It is required for cross compilation.
+Merged into master as 82f86c7e3ca2b2fb583b99c9b491f55bbf2649a6.
