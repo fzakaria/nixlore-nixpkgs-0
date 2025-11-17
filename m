@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maven: deprecate maven.buildMaven and remove mvn2nix documentation
-Date: Mon, 17 Nov 2025 23:55:47 +0000
-Message-ID: <462735.closed.1763423747@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 23:55:48 +0000
+Message-ID: <462735.reopened.1763423748@nixpkgs.nixlore.dev>
 In-Reply-To: <462735@nixpkgs.nixlore.dev>
 References: <462735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
