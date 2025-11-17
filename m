@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2025.10.4 -> 2025.11
-Date: Mon, 17 Nov 2025 19:05:12 +0000
-Message-ID: <462162.r3474170434@nixpkgs.nixlore.dev>
-In-Reply-To: <462162@nixpkgs.nixlore.dev>
-References: <462162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 12.8.0 -> 12.9.0
+Date: Mon, 17 Nov 2025 19:05:49 +0000
+Message-ID: <462412.r3474172464@nixpkgs.nixlore.dev>
+In-Reply-To: <462412@nixpkgs.nixlore.dev>
+References: <462412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462162#pullrequestreview-3474170434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462412#pullrequestreview-3474172464
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
