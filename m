@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rauc: init module
-Date: Mon, 17 Nov 2025 00:28:56 +0000
-Message-ID: <460905.c3539534457@nixpkgs.nixlore.dev>
-In-Reply-To: <460905@nixpkgs.nixlore.dev>
-References: <460905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.25.2 -> 0.26.2
+Date: Mon, 17 Nov 2025 08:38:35 +0000
+Message-ID: <461045.r3471582782@nixpkgs.nixlore.dev>
+In-Reply-To: <461045@nixpkgs.nixlore.dev>
+References: <461045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460905#issuecomment-3539534457
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461045#pullrequestreview-3471582782
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests still work, service is more or less identical to upstream.
+Approved.
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
