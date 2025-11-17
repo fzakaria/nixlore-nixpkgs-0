@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: pin ffmpeg to version 7
-Date: Mon, 17 Nov 2025 19:41:13 +0000
-Message-ID: <462417.merged.1763408473@nixpkgs.nixlore.dev>
-In-Reply-To: <462417@nixpkgs.nixlore.dev>
-References: <462417@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gnomeExtensions.ddterm_61_=E2=86=92_62.0.2?=
+Date: Mon, 17 Nov 2025 19:52:39 +0000
+Message-ID: <462193.c3543598739@nixpkgs.nixlore.dev>
+In-Reply-To: <462193@nixpkgs.nixlore.dev>
+References: <462193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462417
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462193#issuecomment-3543598739
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 661f2c4597ad46b1b2a2d7fb8fe70e09ff778cb9.
+Absolutely! Thanks a lot!
