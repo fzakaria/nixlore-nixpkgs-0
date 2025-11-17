@@ -1,19 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] porcelain: init at 0.1.0
-Date: Mon, 17 Nov 2025 02:45:46 +0000
-Message-ID: <462385.r3470748668@nixpkgs.nixlore.dev>
-In-Reply-To: <462385@nixpkgs.nixlore.dev>
-References: <462385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 0.28.0 -> 0.28.1
+Date: Mon, 17 Nov 2025 02:49:02 +0000
+Message-ID: <462273.r3470757945@nixpkgs.nixlore.dev>
+In-Reply-To: <462273@nixpkgs.nixlore.dev>
+References: <462273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462385#pullrequestreview-3470748668
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462273#pullrequestreview-3470757945
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hi, thank you for your contribution. But we have to temporarily reject this change because it looks like a program you just wrote yourself that sees no adoption.
+Diff lgtm
 
-See https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
