@@ -1,15 +1,15 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin: drop
-Date: Mon, 17 Nov 2025 21:56:59 +0000
-Message-ID: <462329.c3544011450@nixpkgs.nixlore.dev>
-In-Reply-To: <462329@nixpkgs.nixlore.dev>
-References: <462329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdsf: 0.10.8 -> 0.11.0
+Date: Mon, 17 Nov 2025 21:57:00 +0000
+Message-ID: <462527.merged.1763416620@nixpkgs.nixlore.dev>
+In-Reply-To: <462527@nixpkgs.nixlore.dev>
+References: <462527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462329#issuecomment-3544011450
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462527
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-D'oh. I was on the run and likely forgot the `--force` :facepalm:  Sorry :)
+Merged into master as 4e3032d951486c8503985258bdbb8c50fb7f7cd5.
