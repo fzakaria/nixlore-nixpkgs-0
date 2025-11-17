@@ -1,15 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
-Date: Mon, 17 Nov 2025 09:17:52 +0000
-Message-ID: <459254.c3540729380@nixpkgs.nixlore.dev>
-In-Reply-To: <459254@nixpkgs.nixlore.dev>
-References: <459254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.lsp-tree-sitter: 0.0.18 -> 0.1.1
+Date: Mon, 17 Nov 2025 11:58:19 +0000
+Message-ID: <459340.c3541435133@nixpkgs.nixlore.dev>
+In-Reply-To: <459340@nixpkgs.nixlore.dev>
+References: <459340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#issuecomment-3540729380
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459340#issuecomment-3541435133
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks promising. I'll try to build it locally later today. @drupol could you resolve the conflict?
+BTW TIL there's the https://github.com/user-attachments/assets/3d9aae52-3f7d-446c-bc11-c1ec8623e6e3 label.
