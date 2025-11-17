@@ -1,17 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] factorio: 2.0.69 -> 2.0.72
-Date: Mon, 17 Nov 2025 16:46:11 +0000
-Message-ID: <458522.r3473650638@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 16:52:20 +0000
+Message-ID: <458522.merged.1763398340@nixpkgs.nixlore.dev>
 In-Reply-To: <458522@nixpkgs.nixlore.dev>
 References: <458522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458522#pullrequestreview-3473650638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458522
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+Merged into release-25.05 as 02e3911f22c32c9190f590f15103c86ba76ec7a3.
