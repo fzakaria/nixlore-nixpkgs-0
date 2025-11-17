@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stevenblack-blocklist: 3.16.31 -> 3.16.34
-Date: Mon, 17 Nov 2025 17:12:43 +0000
-Message-ID: <462626.patch.ed381b978f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <462626@nixpkgs.nixlore.dev>
-References: <462626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: 0.53.0 -> 0.54.0
+Date: Mon, 17 Nov 2025 17:18:42 +0000
+Message-ID: <462617.c3543028599@nixpkgs.nixlore.dev>
+In-Reply-To: <462617@nixpkgs.nixlore.dev>
+References: <462617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462626/commits/ed381b978f3b4fae4490ec30f3c44b8134b5d23a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462617#issuecomment-3543028599
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stevenblack-blocklist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-index 4078267b82ec..b7cd56b9e5c1 100644
---- a/pkgs/by-name/st/stevenblack-blocklist/package.nix
-+++ b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stevenblack-blocklist";
--  version = "3.16.31";
-+  version = "3.16.34";
- 
-   src = fetchFromGitHub {
-     owner = "StevenBlack";
-     repo = "hosts";
-     tag = finalAttrs.version;
--    hash = "sha256-9L4jyN+ByqdjpsymZW+W56IV3D1mi63D9hm4bcltlfI=";
-+    hash = "sha256-8bMy/zGjf42QG5c/6v99dZQiLNsUI68+ij4l5RC8L7s=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462617`
+Commit: `79a7e6ebd4594e9fe9d458194bd3bb33a06284ca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xan
