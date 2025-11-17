@@ -1,17 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-delete-all-messages: init at 0.0.2
-Date: Mon, 17 Nov 2025 04:18:12 +0000
-Message-ID: <459764.r3470925350@nixpkgs.nixlore.dev>
-In-Reply-To: <459764@nixpkgs.nixlore.dev>
-References: <459764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.{Wx,WxGLCanvas}: fix build failure
+Date: Mon, 17 Nov 2025 11:08:18 +0000
+Message-ID: <459913.merged.1763377698@nixpkgs.nixlore.dev>
+In-Reply-To: <459913@nixpkgs.nixlore.dev>
+References: <459913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459764#pullrequestreview-3470925350
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459913
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please update commit message and PR title to be `telegram-delete-all-messages: init at 0.0.1` instead.
+Merged into master as c0fad0156f3ee09c49be8afcf66d4ef61c46f9c6.
