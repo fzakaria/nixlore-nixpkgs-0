@@ -1,15 +1,27 @@
-From: "recursivepaws" <recursivepaws@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightfox-gtk-theme: update tweak variant list
-Date: Mon, 17 Nov 2025 21:37:04 +0000
-Message-ID: <458430.c3543940767@nixpkgs.nixlore.dev>
-In-Reply-To: <458430@nixpkgs.nixlore.dev>
-References: <458430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] millisecond: init at 0.2.0
+Date: Mon, 17 Nov 2025 21:53:33 +0000
+Message-ID: <458519.rc2535625399@nixpkgs.nixlore.dev>
+In-Reply-To: <458519.rc2535368634@nixpkgs.nixlore.dev>
+References: <458519@nixpkgs.nixlore.dev> <458519.rc2535368634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458430#issuecomment-3543940767
-X-GitHub-Login: recursivepaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458519#discussion_r2535625399
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao @gador i see you've both reviewed/approved for this package before would either of you mind taking a look at this one?
+> diff --git a/pkgs/by-name/mi/millisecond/package.nix b/pkgs/by-name/mi/millisecond/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    desktop-file-utils
+> +    glib
+> +    gobject-introspection
+> +    gtk4
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    pythonEnv
+
+glib is needed for `glib-compile-schemas`, gtk4 for `gtk4-update-icon-cache`, not sure about `pythonEnv` though, but I think it is correclty placed
