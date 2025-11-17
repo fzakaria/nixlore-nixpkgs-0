@@ -1,99 +1,53 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysdl2: fix tests
-Date: Mon, 17 Nov 2025 06:19:20 +0000
-Message-ID: <462466.c3540158010@nixpkgs.nixlore.dev>
-In-Reply-To: <462466@nixpkgs.nixlore.dev>
-References: <462466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/guacamole: client option defined in server module
+Date: Mon, 17 Nov 2025 06:20:07 +0000
+Message-ID: <462487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462466#issuecomment-3540158010
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462487
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 462466`
-Commit: [`1e256c001a82519a46cee3480a567f494984a28a`](https://github.com/NixOS/nixpkgs/commit/1e256c001a82519a46cee3480a567f494984a28a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e256c001a82519a46cee3480a567f494984a28a..pull/462466/head))
-Merge: [`a4db2ca993707a0e156a89beee10aa2627203c34`](https://github.com/NixOS/nixpkgs/commit/a4db2ca993707a0e156a89beee10aa2627203c34)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/19420083378
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- cfclient
-- cfclient.dist
-- python312Packages.pysdl2
-- python312Packages.pysdl2.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python312Packages.vulkan
-- python312Packages.vulkan.dist
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- python313Packages.vulkan
-- python313Packages.vulkan.dist
-- upscaler
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- cfclient
-- cfclient.dist
-- python312Packages.pysdl2
-- python312Packages.pysdl2.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python312Packages.vulkan
-- python312Packages.vulkan.dist
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- python313Packages.vulkan
-- python313Packages.vulkan.dist
-- upscaler
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pysdl2
-- python312Packages.pysdl2.dist
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pysdl2
-- python312Packages.pysdl2.dist
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/462487
+base-commit: 3db8153243db1455a18da92119581d0580dd70b8
