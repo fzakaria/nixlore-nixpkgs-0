@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit: 350 -> 351
-Date: Mon, 17 Nov 2025 16:37:05 +0000
-Message-ID: <462616.patch.dc82be2f2ba3@nixpkgs.nixlore.dev>
-In-Reply-To: <462616@nixpkgs.nixlore.dev>
-References: <462616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.45 -> 1.0.78
+Date: Mon, 17 Nov 2025 16:38:38 +0000
+Message-ID: <462588.c3542839670@nixpkgs.nixlore.dev>
+In-Reply-To: <462588@nixpkgs.nixlore.dev>
+References: <462588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462616/commits/dc82be2f2ba39d90f25bae3d2bac25e19f613374
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462588#issuecomment-3542839670
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 4744288b360e..54dc46b58035 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -44,13 +44,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit";
--  version = "350";
-+  version = "351";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit";
-     tag = finalAttrs.version;
--    hash = "sha256-DOMX3msM5Ko7TDMRS+GcAf+gmyogjSExNEM9sjK0cCY=";
-+    hash = "sha256-8f/mm53eE0L5fxNwgBkKeNvlBV2gPPvLI+U8c7QkKAI=";
-     fetchSubmodules = true;
-   };
- 
+Thanks for the update. Did you test the binary? On `aarch64-darwin` the resulting binary is just empty (issue with bun v1.3.2 -> https://github.com/oven-sh/bun/issues/24645). I did start with an overhaul of the derivation in #460710 but did not yet submit it for review because of the previously mentioned issue. The overhaul also addresses the issue with the platform-specific hashes.
