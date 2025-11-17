@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xenicle" <xenicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vgmtools: 0.1-unstable-2025-11-04 -> 0.1-unstable-2025-11-16
-Date: Mon, 17 Nov 2025 08:37:09 +0000
-Message-ID: <462519.patch.4d27a74a876c@nixpkgs.nixlore.dev>
-In-Reply-To: <462519@nixpkgs.nixlore.dev>
-References: <462519@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: winboat
+Date: Mon, 17 Nov 2025 08:38:20 +0000
+Message-ID: <462513.c3540567285@nixpkgs.nixlore.dev>
+In-Reply-To: <462513@nixpkgs.nixlore.dev>
+References: <462513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462519/commits/4d27a74a876ced89b514a2fac066fdb9f79597e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462513#issuecomment-3540567285
+X-GitHub-Login: xenicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vg/vgmtools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There is more logs:
+```
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/gilbl6zhanzvhswh2yj5lqwwxa5hwf6h-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Executing npmConfigHook
+Configuring npm
+Validating consistency between /build/source/package-lock.json and /nix/store/sdnw85cv63d3j39w5kw676ddsjvmkdvj-winboat-0.8.7-npm-deps/package-lock.json
+Fixing lockfile
+Making cache writable
+Setting npm_config_cache to /build/cache
+Installing dependencies
+npm warn Unknown env config "nodedir". This will stop working in the next major version of npm.
+npm warn Unknown env config "platform". This will stop working in the next major version of npm.
+npm warn Unknown env config "arch". This will stop working in the next major version of npm.
+npm error code EUSAGE
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Missing: @electron/windows-sign@ from lock file
+npm error
+npm error Clean install a project
+npm error
+npm error Usage:
+npm error npm ci
+npm error
+npm error Options:
+npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+npm error [--no-bin-links] [--no-fund] [--dry-run]
+npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+npm error [--workspaces] [--include-workspace-root] [--install-links]
+npm error
+npm error aliases: clean-install, ic, install-clean, isntall-clean
+npm error
+npm error Run "npm help ci" for more info
+npm error A complete log of this run can be found in: /build/cache/_logs/2025-11-17T08_24_07_080Z-debug-0.log
 
-diff --git a/pkgs/by-name/vg/vgmtools/package.nix b/pkgs/by-name/vg/vgmtools/package.nix
-index 46915310b234..a46a6897955f 100644
---- a/pkgs/by-name/vg/vgmtools/package.nix
-+++ b/pkgs/by-name/vg/vgmtools/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "vgmtools";
--  version = "0.1-unstable-2025-11-04";
-+  version = "0.1-unstable-2025-11-16";
- 
-   src = fetchFromGitHub {
-     owner = "vgmrips";
-     repo = "vgmtools";
--    rev = "d5d1ba5bbe9f5bc78ea0202490a3432465d5f154";
--    hash = "sha256-91smzkVY+SC5zBp0v7VkIkMCZX0vs6ivPnKTyw3ZkW4=";
-+    rev = "1228c536516c9e73a863c6bbe7776d692c6abe79";
-+    hash = "sha256-3lfKoLwqE10KT1azerOU6EknwYGwvonwpvZSZ3Qx3XI=";
-   };
- 
-   nativeBuildInputs = [
+ERROR: npm failed to install dependencies
+
+Here are a few things you can try, depending on the error:
+1. Set `makeCacheWritable = true`
+  Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
+2. Set `npmFlags = [ "--legacy-peer-deps" ]`
+```
