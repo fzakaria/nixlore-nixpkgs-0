@@ -1,53 +1,168 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] socalabs-voc: init at 0-unstable-2025-08-08
-Date: Mon, 17 Nov 2025 05:23:53 +0000
-Message-ID: <462475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] socalabs-voc: init at 0-unstable-2025-08-08
+Date: Mon, 17 Nov 2025 05:23:54 +0000
+Message-ID: <462475.patch.8fea956bd8ef@nixpkgs.nixlore.dev>
+In-Reply-To: <462475@nixpkgs.nixlore.dev>
+References: <462475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462475/commits/8fea956bd8efd1072d2079445a2687b82e618fda
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/so/socalabs-voc/package.nix | 143 +++++++++++++++++++++++
+ 1 file changed, 143 insertions(+)
+ create mode 100644 pkgs/by-name/so/socalabs-voc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462475
-base-commit: 75aed8c4575d80a90b89a7475db5792e3d511b8d
+diff --git a/pkgs/by-name/so/socalabs-voc/package.nix b/pkgs/by-name/so/socalabs-voc/package.nix
+new file mode 100644
+index 000000000000..d09d94a8c5bb
+--- /dev/null
++++ b/pkgs/by-name/so/socalabs-voc/package.nix
+@@ -0,0 +1,143 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  ninja,
++  pkg-config,
++  writableTmpDirAsHomeHook,
++  copyDesktopItems,
++  makeDesktopItem,
++  libx11,
++  libxcursor,
++  libxrandr,
++  libxinerama,
++  libxext,
++  freetype,
++  fontconfig,
++  expat,
++  alsa-lib,
++  curl,
++
++  buildStandalone ? true,
++  buildVST3 ? true,
++  buildLV2 ? true,
++}:
++
++let
++  cmakeFormats = [
++    (lib.optionalString buildStandalone "Standalone")
++    (lib.optionalString buildVST3 "VST3")
++    (lib.optionalString buildLV2 "LV2")
++  ];
++in
++
++stdenv.mkDerivation {
++  pname = "socalabs-voc";
++  version = "0-unstable-2025-08-08";
++
++  src = fetchFromGitHub {
++    owner = "FigBug";
++    repo = "Voc";
++    rev = "feff8e72319f166275d33970efe2ab23ce8f1e84";
++    hash = "sha256-5ZsQ3lJc8vEjCgKDLaF17HJGqEMoA18HQBhFpIiSA2A=";
++    fetchSubmodules = true;
++
++    preFetch = ''
++      export GIT_CONFIG_COUNT=1
++      export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf
++      export GIT_CONFIG_VALUE_0=git@github.com:
++    '';
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "FORMATS Standalone VST VST3 AU LV2" "FORMATS ${lib.concatStringsSep " " cmakeFormats}"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    writableTmpDirAsHomeHook
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    libx11
++    libxcursor
++    libxrandr
++    libxinerama
++    libxext
++    freetype
++    fontconfig
++    expat
++    alsa-lib
++    curl
++  ];
++
++  cmakeFlags = [
++    "--preset ninja-gcc"
++    (lib.cmakeBool "JUCE_COPY_PLUGIN_AFTER_BUILD" false)
++  ];
++
++  # Fontconfig error: Cannot load default config file: No such file: (null)
++  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
++
++  preBuild = "cd ../Builds/ninja-gcc";
++
++  installPhase = ''
++    runHook preInstall
++
++    pushd Voc_artefacts/Release
++      ${lib.optionalString buildStandalone ''
++        install -Dm755 Standalone/Voc -t $out/bin
++      ''}
++
++      ${lib.optionalString buildVST3 ''
++        mkdir -p $out/lib/vst3
++        cp -r VST3/Voc.vst3 $out/lib/vst3
++      ''}
++
++      ${lib.optionalString buildLV2 ''
++        mkdir -p $out/lib/lv2
++        cp -r LV2/Voc.lv2 $out/lib/lv2
++      ''}
++    popd
++
++    runHook postInstall
++  '';
++
++  # Needed for standalone
++  NIX_LDFLAGS = [
++    "-lX11"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "socalabs-voc";
++      desktopName = "Socalabs Vocal Synth";
++      comment = "Socalabs vocal synth plugin (Standalone)";
++      exec = "Voc";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++    })
++  ];
++
++  meta = {
++    description = "Vocal synth";
++    homepage = "https://socalabs.com/synths/voc-vocal-synth";
++    platforms = [ "x86_64-linux" ];
++    license = [ lib.licenses.bsd3 ];
++    maintainers = [ lib.maintainers.mrtnvgr ];
++  }
++  // lib.optionalAttrs buildStandalone {
++    mainProgram = "Voc";
++  };
++}
