@@ -1,15 +1,19 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: actiona: CMake Error at actiontools/CMakeLists.txt -- cannot install
-Date: Mon, 17 Nov 2025 15:57:48 +0000
-Message-ID: <462027.closed.1763395068@nixpkgs.nixlore.dev>
-In-Reply-To: <462027@nixpkgs.nixlore.dev>
-References: <462027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.easyScreenCast: 1.11.1 -> 1.12.0
+Date: Mon, 17 Nov 2025 16:05:56 +0000
+Message-ID: <461727.r3473475977@nixpkgs.nixlore.dev>
+In-Reply-To: <461727@nixpkgs.nixlore.dev>
+References: <461727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462027
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461727#pullrequestreview-3473475977
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Appears to work, thanks.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
