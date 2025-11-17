@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvino: use system protobuf; 2025.2.0 -> 2025.2.1
-Date: Mon, 17 Nov 2025 22:19:59 +0000
-Message-ID: <462702.merged.1763417999@nixpkgs.nixlore.dev>
-In-Reply-To: <462702@nixpkgs.nixlore.dev>
-References: <462702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gensio: 3.0.0 -> 3.0.1
+Date: Mon, 17 Nov 2025 22:20:41 +0000
+Message-ID: <462703.merged.1763418041@nixpkgs.nixlore.dev>
+In-Reply-To: <462703@nixpkgs.nixlore.dev>
+References: <462703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462702
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462703
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1c728a9f0b5cfe8f7e6e5bc46b3de3ca7d1d9e8.
+Merged into master as 392a72aecc413f096885b0a88bf0a073012982e8.
