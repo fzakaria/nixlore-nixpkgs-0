@@ -1,13 +1,13 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight,clight-gui,clightd: migrate to pkgs/by-name
-Date: Mon, 17 Nov 2025 15:20:33 +0000
-Message-ID: <462596.c3542417980@nixpkgs.nixlore.dev>
-In-Reply-To: <462596@nixpkgs.nixlore.dev>
-References: <462596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.45 -> 1.0.78
+Date: Mon, 17 Nov 2025 15:22:02 +0000
+Message-ID: <462588.c3542424272@nixpkgs.nixlore.dev>
+In-Reply-To: <462588@nixpkgs.nixlore.dev>
+References: <462588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462596#issuecomment-3542417980
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462588#issuecomment-3542424272
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,30 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 462596`
-Commit: [`27c2b8efd6160fadb40902be63a8c91f7b55ebb1`](https://github.com/NixOS/nixpkgs/commit/27c2b8efd6160fadb40902be63a8c91f7b55ebb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27c2b8efd6160fadb40902be63a8c91f7b55ebb1..pull/462596/head))
-Merge: [`f7ca4e9076198641e86da35d60c7a8a7326f3b3f`](https://github.com/NixOS/nixpkgs/commit/f7ca4e9076198641e86da35d60c7a8a7326f3b3f)
+Command: `nixpkgs-review pr 462588`
+Commit: [`bab6a177892b526bf6803d709b6008156059491e`](https://github.com/NixOS/nixpkgs/commit/bab6a177892b526bf6803d709b6008156059491e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bab6a177892b526bf6803d709b6008156059491e..pull/462588/head))
+Merge: [`d53f0027ce5dbd01357a36a442bd6ebc53ed7a20`](https://github.com/NixOS/nixpkgs/commit/d53f0027ce5dbd01357a36a442bd6ebc53ed7a20)
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19434321732
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/19434376203
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- clight-gui
+- opencode
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- clight-gui
+- opencode
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
