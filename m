@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-compat: 25.8.2 -> 25.11.0
-Date: Mon, 17 Nov 2025 21:48:45 +0000
-Message-ID: <462353.merged.1763416125@nixpkgs.nixlore.dev>
-In-Reply-To: <462353@nixpkgs.nixlore.dev>
-References: <462353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
+Date: Mon, 17 Nov 2025 21:48:56 +0000
+Message-ID: <462254.c3543980380@nixpkgs.nixlore.dev>
+In-Reply-To: <462254@nixpkgs.nixlore.dev>
+References: <462254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462353
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#issuecomment-3543980380
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 072d657686443d2b9d7bc6d9ab14de4e3d2103fb.
+> `make: *** No rule to make target 'gtk3'.  Stop.`
+
+@mio-19 Could you please help here with the Darwin builds?
