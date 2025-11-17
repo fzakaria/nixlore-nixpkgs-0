@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.15.2 -> 1.16.2
-Date: Mon, 17 Nov 2025 08:59:28 +0000
-Message-ID: <462526.patch.87b9b616df85@nixpkgs.nixlore.dev>
-In-Reply-To: <462526@nixpkgs.nixlore.dev>
-References: <462526@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: fails when stopping services disconnects the fds
+Date: Mon, 17 Nov 2025 09:00:30 +0000
+Message-ID: <462179.c3540659802@nixpkgs.nixlore.dev>
+In-Reply-To: <462179@nixpkgs.nixlore.dev>
+References: <462179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462526/commits/87b9b616df853fd46a87d119c998d1db72e47e08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462179#issuecomment-3540659802
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ky/kyverno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Summarizing some diagnosis with @ElvishJerricco on matrix: we have confirmed that indeed when running `switch-to-configuration-ng` inside of `systemd-run`, because of the `--pipe`, when stderr is closed a write to stderr will cause `switch-to-configuration-ng` to panic (and the error to disappear since stderr is closed).
 
-diff --git a/pkgs/by-name/ky/kyverno/package.nix b/pkgs/by-name/ky/kyverno/package.nix
-index 367aa32026af..05c881e4a79c 100644
---- a/pkgs/by-name/ky/kyverno/package.nix
-+++ b/pkgs/by-name/ky/kyverno/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.15.2";
-+  version = "1.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    hash = "sha256-Mv01ILbWFLypXGl0zCUVa3kdSZGBQH8fAP3txyUArsE=";
-+    hash = "sha256-wXoqE3AZ5PQ8nxkJhfGrNdyJBKW8BF0loqqCs6A2Etg=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule rec {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-2qpZEHbBqGZsIizswJYmdJCjgIBhQsnYyHHIS4ZqZYQ=";
-+  vendorHash = "sha256-7zonEXXrd5+QaQQcgHwGwj665YB9gBxtE8Yi09SGsPU=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+Since `switch-to-configuration-ng` will spawn other processes that should also have a functioning stderr, the most promising solution would seem to be to start a `journalctl -f -u nixos-rebuild-switch-to-configuration` before switching, then do the switch in `systemd-run` without `--pipe`, and then kill the journalctl.
+
+This might break some workflows that rely on being able to pass things to the activation via stdin, but that still seems like a net benefit.
