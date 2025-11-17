@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdigidoc: 4.8.2 -> 4.9.1
-Date: Mon, 17 Nov 2025 13:12:07 +0000
-Message-ID: <462575.patch.b3a393bded3e@nixpkgs.nixlore.dev>
-In-Reply-To: <462575@nixpkgs.nixlore.dev>
-References: <462575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] animeko: reinit at 5.2.0
+Date: Mon, 17 Nov 2025 13:14:08 +0000
+Message-ID: <462560.rc2534023912@nixpkgs.nixlore.dev>
+In-Reply-To: <462560.patch.c6d27a543714@nixpkgs.nixlore.dev>
+References: <462560@nixpkgs.nixlore.dev> <462560.patch.c6d27a543714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462575/commits/b3a393bded3ee43b5307226b397b475d98734099
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462560#discussion_r2534023912
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qd/qdigidoc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/an/animeko/package.nix b/pkgs/by-name/an/animeko/package.nix
+> @@ -0,0 +1,293 @@
+> [...]
+> +    sed -i "s/^version.name=.*/version.name=${finalAttrs.version}/" gradle.properties
+> +    sed -i "s/^package.version=.*/package.version=${finalAttrs.version}/" gradle.properties
+> +    substituteInPlace app/shared/app-platform/src/desktopMain/kotlin/platform/AniCefApp.kt \
+> +      --replace-fail 'CefLog.init(jcefConfig.cefSettings)' '//CefLog.init(jcefConfig.cefSettings)'
+> +  '';
+> +
+> +  patches =
+> +    if (builtins.isString danDanPlayKeyId) && (builtins.isString danDanPlayKeySecret) then
 
-diff --git a/pkgs/by-name/qd/qdigidoc/package.nix b/pkgs/by-name/qd/qdigidoc/package.nix
-index 1bcfd43c85eb..7403fda998f5 100644
---- a/pkgs/by-name/qd/qdigidoc/package.nix
-+++ b/pkgs/by-name/qd/qdigidoc/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qdigidoc";
--  version = "4.8.2";
-+  version = "4.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-eid";
-     repo = "DigiDoc4-Client";
-     tag = "v${version}";
--    hash = "sha256-HxFH1vpXXPVSYnaMrPOJwYCt8Z0pnOLrpixQlDkTN5w=";
-+    hash = "sha256-sp+qlWtsMZHyoG0OVKbhalgak5KIx7C7Rpp0PbKVxK8=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+```
