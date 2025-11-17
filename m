@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-qt: 5.8.1 -> 5.8.2
-Date: Mon, 17 Nov 2025 19:12:53 +0000
-Message-ID: <462663.patch.f375db0e81fc@nixpkgs.nixlore.dev>
-In-Reply-To: <462663@nixpkgs.nixlore.dev>
-References: <462663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2025-11-07 -> 0-unstable-2025-11-14
+Date: Mon, 17 Nov 2025 19:12:54 +0000
+Message-ID: <462620.merged.1763406774@nixpkgs.nixlore.dev>
+In-Reply-To: <462620@nixpkgs.nixlore.dev>
+References: <462620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462663/commits/f375db0e81fc219f78a39891edb0306bc9dd2f5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462620
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qa/qalculate-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qa/qalculate-qt/package.nix b/pkgs/by-name/qa/qalculate-qt/package.nix
-index 96bedc89e8e4..eee2f4f8706a 100644
---- a/pkgs/by-name/qa/qalculate-qt/package.nix
-+++ b/pkgs/by-name/qa/qalculate-qt/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qalculate-qt";
--  version = "5.8.1";
-+  version = "5.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-qt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xrhN/xacQJ2WdrM330YadZjvnmB2T7uZvFSAWA5GO2w=";
-+    hash = "sha256-+5LEXc5B2Kt5UifIV2owSsp7Yd412gppMeHs2YLdGYg=";
-   };
- 
-   nativeBuildInputs = with qt6; [
+Merged into master as 6921d235129a0656b4bf8666555de6649211ece0.
