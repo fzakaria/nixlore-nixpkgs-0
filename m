@@ -1,54 +1,28 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby: Drop cargo, it's not used by yjit
-Date: Mon, 17 Nov 2025 17:28:17 +0000
-Message-ID: <462631.patch.5f50a5563f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <462631@nixpkgs.nixlore.dev>
-References: <462631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LycheeSlicer: 7.4.6 -> 7.5.0
+Date: Mon, 17 Nov 2025 17:30:54 +0000
+Message-ID: <462614.c3543073263@nixpkgs.nixlore.dev>
+In-Reply-To: <462614@nixpkgs.nixlore.dev>
+References: <462614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462631/commits/5f50a5563f6b37f95cec060ebbf4e2f99b3f7ac4
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462614#issuecomment-3543073263
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - https://github.com/ruby/ruby/blob/0b559eab0447905a784092824e5ea0999018cd01/yjit/yjit.mk#L22-L27
+@Tarinaky wants to merge this PR.
 
-Only `$RUSTC`, which desugars to `rustc` by default, is used for yjit.
-Note that the plumbing for cargo does exist, but is used for development
-purposes only.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Tarinaky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Tarinaky is a maintainer of all touched packages.
 
-Signed-off-by: Samuel Dionne-Riel <samuel@dionne-riel.com>
-(cherry picked from commit 90e5b96d7fc14cd8b4e290769f4d188e75329a32)
----
- pkgs/development/interpreters/ruby/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 33eaaf90ede2..8cd7959fd6d5 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -20,7 +20,6 @@
-   buildEnv,
-   bundler,
-   bundix,
--  cargo,
-   rustPlatform,
-   rustc,
-   makeBinaryWrapper,
-@@ -104,7 +103,6 @@ let
-           # - In $out/lib/libruby.so and/or $out/lib/libruby.dylib
-           removeReferencesTo,
-           jitSupport ? yjitSupport,
--          cargo,
-           rustPlatform,
-           rustc,
-           yjitSupport ? yjitSupported,
-@@ -154,7 +152,6 @@ let
-           ])
-           ++ ops yjitSupport [
-             rustPlatform.cargoSetupHook
--            cargo
-             rustc
-           ]
-           ++ op useBaseRuby baseRuby;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
