@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] servo: 0.0.1-unstable-2025-11-12 -> 0.0.2
-Date: Mon, 17 Nov 2025 19:56:39 +0000
-Message-ID: <462602.c3543610329@nixpkgs.nixlore.dev>
-In-Reply-To: <462602@nixpkgs.nixlore.dev>
-References: <462602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyright: fix cross compilation
+Date: Mon, 17 Nov 2025 19:57:46 +0000
+Message-ID: <462653.closed.1763409466@nixpkgs.nixlore.dev>
+In-Reply-To: <462653@nixpkgs.nixlore.dev>
+References: <462653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462602#issuecomment-3543610329
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
