@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-i18n: 6.6.0 -> 6.7.0
-Date: Mon, 17 Nov 2025 13:23:57 +0000
-Message-ID: <462524.r3472696215@nixpkgs.nixlore.dev>
-In-Reply-To: <462524@nixpkgs.nixlore.dev>
-References: <462524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharpier: 1.2.0 -> 1.2.1
+Date: Mon, 17 Nov 2025 13:30:04 +0000
+Message-ID: <462531.merged.1763386204@nixpkgs.nixlore.dev>
+In-Reply-To: <462531@nixpkgs.nixlore.dev>
+References: <462531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462524#pullrequestreview-3472696215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462531
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as fe9d1ebb15df9b7e1fcf21cf556634ce202a6187.
