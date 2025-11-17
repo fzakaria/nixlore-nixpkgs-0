@@ -1,17 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.25.2 -> 0.26.2
-Date: Mon, 17 Nov 2025 08:38:35 +0000
-Message-ID: <461045.r3471582782@nixpkgs.nixlore.dev>
-In-Reply-To: <461045@nixpkgs.nixlore.dev>
-References: <461045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: 20250812 -> 20251111
+Date: Mon, 17 Nov 2025 08:39:32 +0000
+Message-ID: <460731.r3471586190@nixpkgs.nixlore.dev>
+In-Reply-To: <460731@nixpkgs.nixlore.dev>
+References: <460731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461045#pullrequestreview-3471582782
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460731#pullrequestreview-3471586190
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
