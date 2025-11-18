@@ -1,28 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egctl: 1.5.4 -> 1.5.5
-Date: Tue, 18 Nov 2025 12:05:15 +0000
-Message-ID: <462782.c3547305418@nixpkgs.nixlore.dev>
-In-Reply-To: <462782@nixpkgs.nixlore.dev>
-References: <462782@nixpkgs.nixlore.dev>
+Subject: CI: cachix/cachix-action failure (HTTP error 500) blocking the CI checks
+Date: Tue, 18 Nov 2025 12:08:05 +0000
+Message-ID: <462870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462782#issuecomment-3547305418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462870
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxbrunet wants to merge this PR.
+The GitHub action `cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad` is failing with networking issue (HTTP error 500), blocking the CI checks for Nixpkgs PRs.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: maxbrunet is a maintainer of all touched packages.
+Partial log:
+```
+Cachix: installing
+  /usr/bin/bash -c nix-env --quiet -j8 -iA cachix -f https://cachix.org/api/v1/install
+  warning: error: unable to download 'https://cachix.org/api/v1/install': HTTP error 500; retrying in 300 ms
+  warning: error: unable to download 'https://cachix.org/api/v1/install': HTTP error 500; retrying in 613 ms
+  warning: error: unable to download 'https://cachix.org/api/v1/install': HTTP error 500; retrying in 1407 ms
+  warning: error: unable to download 'https://cachix.org/api/v1/install': HTTP error 500; retrying in 2390 ms
+  error:
+         … while fetching the input 'https://cachix.org/api/v1/install'
+  
+         error: Failed to open archive (Source threw exception: error: unable to download 'https://cachix.org/api/v1/install': HTTP error 500)
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Affected workflow example from Nixpkgs PR #462868: https://github.com/NixOS/nixpkgs/actions/runs/19465039883/job/55698706110
+
+Cc:
+@NixOS/nixpkgs-ci
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/462870
