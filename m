@@ -1,73 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.fastapi: 0.116.1 -> 0.121.1
-Date: Tue, 18 Nov 2025 01:10:26 +0000
-Message-ID: <462746.patch.5a8cbd2150aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python314Packages.trio: fix build
+Date: Tue, 18 Nov 2025 01:10:27 +0000
+Message-ID: <462746.patch.89c216599afd@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/5a8cbd2150aa61fa4c1d019c0611c979852b730e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/89c216599afd8f47017e9bb3331efe993c44ce36
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fastapi/fastapi/releases/tag/0.121.1
+jedi has no compatibility with Python 3.14 yet, so conditionally include
+it only for older Python versions to allow trio to build successfully.
 ---
- pkgs/development/python-modules/fastapi/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/trio/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index 77246fb7eb78..948c6363cbdd 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -8,6 +8,7 @@
-   pdm-backend,
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index 99a6a5e5d221..c6a6fd857fb0 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -63,13 +63,15 @@ buildPythonPackage rec {
  
-   # dependencies
-+  annotated-doc,
-   starlette,
-   pydantic,
-   typing-extensions,
-@@ -18,6 +19,7 @@
-   flask,
-   inline-snapshot,
-   passlib,
-+  pwdlib,
-   pyjwt,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -41,7 +43,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.116.1";
-+  version = "0.121.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -50,7 +52,7 @@ buildPythonPackage rec {
-     owner = "tiangolo";
-     repo = "fastapi";
-     tag = version;
--    hash = "sha256-sd0SnaxuuF3Zaxx7rffn4ttBpRmWQoOtXln/amx9rII=";
-+    hash = "sha256-uUUARIHY8VBoLfWfMvveapypqiB00cTTWpJ4fi9nvUo=";
-   };
- 
-   build-system = [ pdm-backend ];
-@@ -61,6 +63,7 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    annotated-doc
-     starlette
-     pydantic
-     typing-extensions
-@@ -103,6 +106,7 @@ buildPythonPackage rec {
-     flask
-     inline-snapshot
-     passlib
-+    pwdlib
-     pyjwt
+   nativeCheckInputs = [
+     astor
+-    jedi
+     pyopenssl
      pytestCheckHook
-     pytest-asyncio
+     pytest-trio'
+     pyyaml
+     trustme
+-  ];
++  ]
++  # jedi has no compatibility with python 3.14 yet
++  # https://github.com/davidhalter/jedi/issues/2064
++  ++ lib.optional (pythonOlder "3.14") jedi;
+ 
+   preCheck = ''
+     export HOME=$TMPDIR
