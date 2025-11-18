@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: prevent fish_indent from reading from config
-Date: Tue, 18 Nov 2025 21:05:40 +0000
-Message-ID: <462969.r3479747986@nixpkgs.nixlore.dev>
-In-Reply-To: <462969@nixpkgs.nixlore.dev>
-References: <462969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cowsay: cowthink fix #462638
+Date: Tue, 18 Nov 2025 21:06:39 +0000
+Message-ID: <462949.c3549523574@nixpkgs.nixlore.dev>
+In-Reply-To: <462949@nixpkgs.nixlore.dev>
+References: <462949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462969#pullrequestreview-3479747986
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462949#issuecomment-3549523574
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+unrelated, Github actions are misbehaving themselves (you too can see the logs)
