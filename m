@@ -1,123 +1,67 @@
 From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.gensim: 4.3.3 -> 4.4.0
-Date: Tue, 18 Nov 2025 13:14:08 +0000
-Message-ID: <462893.patch.91c9e8b5aa23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.cltk: 1.5.0 -> 2.0.4
+Date: Tue, 18 Nov 2025 13:14:09 +0000
+Message-ID: <462893.patch.8a674462e035@nixpkgs.nixlore.dev>
 In-Reply-To: <462893@nixpkgs.nixlore.dev>
 References: <462893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462893/commits/91c9e8b5aa23d83fb5461b8d3c4269b624e56657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462893/commits/8a674462e035cf801982402c65200dbf35b87433
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gensim/default.nix         | 59 +++++++++++--------
- 1 file changed, 35 insertions(+), 24 deletions(-)
+ pkgs/development/python-modules/cltk/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gensim/default.nix b/pkgs/development/python-modules/gensim/default.nix
-index 05311cf6f846..4cf38bdb3d0a 100644
---- a/pkgs/development/python-modules/gensim/default.nix
-+++ b/pkgs/development/python-modules/gensim/default.nix
-@@ -1,65 +1,76 @@
- {
-   lib,
-   buildPythonPackage,
--  cython_0,
--  oldest-supported-numpy,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  cython,
-   setuptools,
--  fetchPypi,
--  mock,
-+
-+  # dependencies
-   numpy,
-   scipy,
-   smart-open,
-+
-+  # tests
-+  mock,
-   pyemd,
-   pytestCheckHook,
--  pythonOlder,
-+  testfixtures,
- }:
+diff --git a/pkgs/development/python-modules/cltk/default.nix b/pkgs/development/python-modules/cltk/default.nix
+index c1eda9c2af6a..398ed15ca387 100644
+--- a/pkgs/development/python-modules/cltk/default.nix
++++ b/pkgs/development/python-modules/cltk/default.nix
+@@ -21,6 +21,8 @@
+   stanza,
+   torch,
+   tqdm,
++  colorama,
++  python-dotenv,
  
+   # tests
+   pytestCheckHook,
+@@ -28,24 +30,16 @@
+ }:
  buildPythonPackage rec {
-   pname = "gensim";
--  version = "4.3.3";
-+  version = "4.4.0";
+   pname = "cltk";
+-  version = "1.5.0";
++  version = "2.0.4";
    pyproject = true;
  
--  # C code generated with CPython3.12 does not work cython_0.
--  disabled = !(pythonOlder "3.12");
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-hIUgdqaj2I19rFviReJMIcO4GbVl4UwbYfo+Xudtz1c=";
-+  src = fetchFromGitHub {
-+    owner = "piskvorky";
-+    repo = "gensim";
-+    tag = version;
-+    hash = "sha256-TXutcU43ReBj9ss9+zBJFUxb5JqVHpl+B0c7hqcJAJY=";
+   src = fetchFromGitHub {
+     owner = "cltk";
+     repo = "cltk";
+     tag = "v${version}";
+-    hash = "sha256-aeWbfDVNn6DwW+KFh62n5RBgWp5uSWDv2RHmB27/xI4=";
++    hash = "sha256-tAomXxI6XsIAxQzPiUsT5t1CHrFDPkwyWtVuHXQCz2A=";
    };
  
-   build-system = [
--    cython_0
--    oldest-supported-numpy
-+    cython
-     setuptools
-   ];
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "poetry>=1.1.13" poetry-core \
+-      --replace-fail "poetry.masonry.api" "poetry.core.masonry.api" \
+-      --replace-fail 'scipy = "<1.13.0"' 'scipy = "^1"' \
+-      --replace-fail 'boltons = "^21.0.0"' 'boltons = "^24.0.0"'
+-  '';
+-
+   build-system = [ poetry-core ];
  
-   dependencies = [
--    smart-open
-     numpy
-     scipy
-+    smart-open
+   pythonRelaxDeps = [
+@@ -67,6 +61,8 @@ buildPythonPackage rec {
+     stanza
+     torch
+     tqdm
++    colorama
++    python-dotenv
    ];
  
    nativeCheckInputs = [
-     mock
-     pyemd
-     pytestCheckHook
--  ];
--
--  pythonRelaxDeps = [
--    "scipy"
-+    testfixtures
-   ];
- 
-   pythonImportsCheck = [ "gensim" ];
- 
--  # Test setup takes several minutes
--  doCheck = false;
--
-   enabledTestPaths = [ "gensim/test" ];
- 
--  meta = with lib; {
-+  # test_parallel is flaky under load
-+  disabledTests = [ "test_parallel" ];
-+
-+  preCheck = ''
-+    export GENSIM_DATA_DIR="$NIX_BUILD_TOP/gensim-data"
-+    mkdir -p "$GENSIM_DATA_DIR"
-+    export SKIP_NETWORK_TESTS=1
-+  ''
-+  # Prevent python from importing gensim from the source files during tests
-+  + ''
-+    rm gensim/__init__.py
-+  '';
-+
-+  meta = {
-     description = "Topic-modelling library";
-     homepage = "https://radimrehurek.com/gensim/";
-+    downloadPage = "https://github.com/piskvorky/gensim";
-     changelog = "https://github.com/RaRe-Technologies/gensim/blob/${version}/CHANGELOG.md";
--    license = licenses.lgpl21Only;
-+    license = lib.licenses.lgpl21Only;
-   };
- }
