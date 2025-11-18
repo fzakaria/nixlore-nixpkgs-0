@@ -1,68 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] gdal: 3.11.4 -> 3.12.0
-Date: Tue, 18 Nov 2025 19:15:46 +0000
-Message-ID: <462971.patch.7d8acc3a9f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.rasterio: 1.4.3 -> 1.4.4
+Date: Tue, 18 Nov 2025 19:15:47 +0000
+Message-ID: <462971.patch.d1d841bd5dc3@nixpkgs.nixlore.dev>
 In-Reply-To: <462971@nixpkgs.nixlore.dev>
 References: <462971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971/commits/7d8acc3a9f4bd1dfc62801dcb652a9240be5405a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971/commits/d1d841bd5dc352e2d7e8cd9849e4618905e054c7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OSGeo/gdal/compare/v3.11.4...v3.12.0
+Diff: https://github.com/rasterio/rasterio/compare/1.4.3...1.4.4
 
-Changelog: https://github.com/OSGeo/gdal/blob/v3.12.0/NEWS.md
+Changelog: https://github.com/rasterio/rasterio/blob/1.4.4/CHANGES.txt
 ---
- pkgs/by-name/gd/gdal/package.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/rasterio/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index 0ae4be009a2d..b8f523b2ab13 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   callPackage,
-   fetchFromGitHub,
--  fetchpatch,
+diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
+index 53c1513e2c9d..7559ae2a821d 100644
+--- a/pkgs/development/python-modules/rasterio/default.nix
++++ b/pkgs/development/python-modules/rasterio/default.nix
+@@ -36,19 +36,19 @@
  
-   useMinimalFeatures ? false,
-   useArmadillo ? (!useMinimalFeatures),
-@@ -84,23 +83,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
--  version = "3.11.4";
-+  version = "3.12.0";
+ buildPythonPackage rec {
+   pname = "rasterio";
+-  version = "1.4.3";
++  version = "1.4.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CFQF3vDhhXsAnIfUcn6oTQ4Xm+GH/36dqSGc0HvyEJ0=";
-+    hash = "sha256-al7nDmUbKNP4kBMVBLWUUxn0QSAbYAJ1XhZWAVFk+sA=";
+     owner = "rasterio";
+     repo = "rasterio";
+     tag = version;
+-    hash = "sha256-InejYBRa4i0E2GxEWbtBpaErtcoYrhtypAlRtMlUoDk=";
++    hash = "sha256-6y55JJ3R/JEEneM10UPHIDpSopaybY5XHJPiU+77ke4=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "fix-build-poppler-25.10.0.patch";
--      url = "https://github.com/OSGeo/gdal/commit/a716a6cd5ffd779b30950f046fce91878fc97b9d.patch";
--      hash = "sha256-dSotpnTiMjt3Bz63hpNjF5juZ3JsjIpD59/67cR9rNU=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     bison
-     cmake
-@@ -273,6 +264,8 @@ stdenv.mkDerivation (finalAttrs: {
-   disabledTests = [
-     # tests that attempt to make network requests
-     "test_jp2openjpeg_45"
-+    "test_ogr_gmlas_datetime"
-+    "test_vrtrawlink_GDAL_VRT_RAWRASTERBAND_ALLOWED_SOURCE_ONLY_REMOTE_accepted"
-     # tests that require the full proj dataset which we don't package yet
-     # https://github.com/OSGeo/gdal/issues/5523
-     "test_transformer_dem_overrride_srs"
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "cython~=3.0.2" cython
++      --replace-fail "cython~=3.1.0" cython
+   '';
+ 
+   build-system = [
+@@ -58,6 +58,10 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
++  pythonRelaxDeps = [
++    "click"
++  ];
++
+   dependencies = [
+     affine
+     attrs
