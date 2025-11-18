@@ -1,15 +1,29 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: crash on startup when using gpu
-Date: Tue, 18 Nov 2025 16:01:27 +0000
-Message-ID: <459481.c3548369730@nixpkgs.nixlore.dev>
-In-Reply-To: <459481@nixpkgs.nixlore.dev>
-References: <459481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] check-meta: init packageType
+Date: Tue, 18 Nov 2025 17:17:40 +0000
+Message-ID: <459543.rc2539058786@nixpkgs.nixlore.dev>
+In-Reply-To: <459543.rc2505173369@nixpkgs.nixlore.dev>
+References: <459543@nixpkgs.nixlore.dev> <459543.rc2505173369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459481#issuecomment-3548369730
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2539058786
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps it's related to https://github.com/signalapp/Signal-Desktop/issues/7586
+> diff --git a/lib/package-types.nix b/lib/package-types.nix
+> @@ -0,0 +1,12 @@
+> [...]
+> +  "library"
+> +  "container"
+> +  "operating-system"
+> +  "device-driver"
+> +  "firmware"
+> +  "file"
+> +  "data"
+> +] lib.id
+
+A derivation only contains what amounts to a build recipe. Please refer to derivation *outputs* instead.
+
+(I would consider this to be nitpicky in many conversations, apologies, but in a design discussion we should be accurate)
