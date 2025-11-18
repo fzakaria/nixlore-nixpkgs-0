@@ -1,27 +1,17 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cyclonedx: fix rustc 1.90 error
-Date: Tue, 18 Nov 2025 20:33:05 +0000
-Message-ID: <462996.c3549483604@nixpkgs.nixlore.dev>
-In-Reply-To: <462996@nixpkgs.nixlore.dev>
-References: <462996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2025-10-22 -> 0-unstable-2025-11-17
+Date: Tue, 18 Nov 2025 20:33:16 +0000
+Message-ID: <462802.r3479699005@nixpkgs.nixlore.dev>
+In-Reply-To: <462802@nixpkgs.nixlore.dev>
+References: <462802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462996#issuecomment-3549483604
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462802#pullrequestreview-3479699005
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462996`
-Commit: `9484c8a6c2c6d0ce7973aa4926eefc4715d1a60e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-cyclonedx
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
