@@ -1,70 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.executing: 2.2.0 -> 2.2.1
-Date: Tue, 18 Nov 2025 01:10:43 +0000
-Message-ID: <462746.patch.5521119ae875@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] maturin: 1.9.6 -> 1.10.0
+Date: Tue, 18 Nov 2025 01:10:44 +0000
+Message-ID: <462746.patch.3095fa5abd92@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/5521119ae87548e57650d8ba738e3d2992ebe4cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/3095fa5abd921c70db0de682fbc339738adb2e7f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alexmojaki/executing/compare/v2.2.0...v2.2.1
+https://github.com/PyO3/maturin/blob/v1.10.0/Changelog.md
 ---
- .../python-modules/executing/default.nix       | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+ pkgs/build-support/rust/hooks/maturin-build-hook.sh | 7 ++++++-
+ pkgs/by-name/ma/maturin/package.nix                 | 6 +++---
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/executing/default.nix b/pkgs/development/python-modules/executing/default.nix
-index edf61a807868..9aa684389e96 100644
---- a/pkgs/development/python-modules/executing/default.nix
-+++ b/pkgs/development/python-modules/executing/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pythonAtLeast,
-   pythonOlder,
+diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+index 57e4e12b4f1e..3f4625a4bc32 100644
+--- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+@@ -23,11 +23,16 @@ maturinBuildHook() {
+         "--target" "@rustcTargetSpec@"
+         "--manylinux" "off"
+         "--strip"
+-        "--release"
+         "--out" "$dist"
+         "--interpreter" "$interpreter_name"
+     )
  
-@@ -19,26 +18,16 @@
++    if [ -n "${maturinBuildProfile}" ]; then
++      flagsArray+=("--profile" "${maturinBuildProfile}")
++    else
++      flagsArray+=("--release")
++    fi
++
+     concatTo flagsArray maturinBuildFlags
  
- buildPythonPackage rec {
-   pname = "executing";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
+     echoCmd 'maturinBuildHook flags' "${flagsArray[@]}"
+diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
+index 51d013195197..0ef8df0dc624 100644
+--- a/pkgs/by-name/ma/maturin/package.nix
++++ b/pkgs/by-name/ma/maturin/package.nix
+@@ -12,16 +12,16 @@
  
--  disabled = pythonOlder "3.7";
--
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "1.9.6";
++  version = "1.10.0";
+ 
    src = fetchFromGitHub {
-     owner = "alexmojaki";
-     repo = "executing";
+     owner = "PyO3";
+     repo = "maturin";
      rev = "v${version}";
--    hash = "sha256-2BT4VTZBAJx8Gk4qTTyhSoBMjJvKzmL4PO8IfTpN+2g=";
-+    hash = "sha256-UlXuXBW9TmJ0xG/0yMdx8EDQDSzVgtsgFJIj/O7pmio=";
+-    hash = "sha256-hMMX59nq9Wusb0XZb8i5/EmQiPL4WopuZX7maycj0J4=";
++    hash = "sha256-txbMVkbws/3mvYsxf332WhTymsVdr6JlgQoi85e4pgE=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "pytest-8.4.1-compat.patch";
--      url = "https://github.com/alexmojaki/executing/commit/fae0dd2f4bd0e74b8a928e19407fd4167f4b2295.patch";
--      hash = "sha256-ccYBeP4yXf3U4sRyeGUYhLz7QHbXFiMviQ1n+AIVMdo=";
--    })
--  ];
--
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -59,9 +48,6 @@ buildPythonPackage rec {
-     # if the test runs fast enough. That makes the test flaky when
-     # running on slow systems or cross- / emulated building
-     "test_many_source_for_filename_calls"
--
--    # https://github.com/alexmojaki/executing/issues/91
--    "test_exception_catching"
-   ];
+-  cargoHash = "sha256-hNFbRtt/sVlEffu7RgXxC1NHzakP8miMyHIV/cf4sfM=";
++  cargoHash = "sha256-2eLzT9Ozz7p43hbysoE5isLuithqJhvo8TfRZnklzf4=";
  
-   pythonImportsCheck = [ "executing" ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
