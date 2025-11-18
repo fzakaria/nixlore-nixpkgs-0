@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcutil: 2.2.1 -> 2.2.2
-Date: Tue, 18 Nov 2025 22:15:56 +0000
-Message-ID: <461563.merged.1763504156@nixpkgs.nixlore.dev>
-In-Reply-To: <461563@nixpkgs.nixlore.dev>
-References: <461563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-test: 0.5.6 -> 0.6.0
+Date: Tue, 18 Nov 2025 22:48:16 +0000
+Message-ID: <461749.merged.1763506096@nixpkgs.nixlore.dev>
+In-Reply-To: <461749@nixpkgs.nixlore.dev>
+References: <461749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461563
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461749
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a791fe0cd14dfe11540459c3ca67a330f84f602.
+Merged into master as 4312688625379be0c90fc342a988a9d391798811.
