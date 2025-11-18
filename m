@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx2: 0-unstable-2025-09-29 -> 0-unstable-2026-02-06
-Date: Tue, 18 Nov 2025 15:06:33 +0000
-Message-ID: <462913.patch.7fdcd6631ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <462913@nixpkgs.nixlore.dev>
-References: <462913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose-linter: init at 3.1.0
+Date: Tue, 18 Nov 2025 15:07:11 +0000
+Message-ID: <462914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462913/commits/7fdcd6631ae7cc817541a34f13a7014e5ffe8f8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462914
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/pcsx2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add package [docker-compose-linter](https://github.com/zavoloklom/docker-compose-linter#usage-as-a-npm-package). As the name suggests it is a linter for `docker-compose.yml` files.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/pcsx2.nix b/pkgs/applications/emulators/libretro/cores/pcsx2.nix
-index ad08ff019a4e..b1988c18b55e 100644
---- a/pkgs/applications/emulators/libretro/cores/pcsx2.nix
-+++ b/pkgs/applications/emulators/libretro/cores/pcsx2.nix
-@@ -11,13 +11,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx2";
--  version = "0-unstable-2025-09-29";
-+  version = "0-unstable-2026-02-06";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "ps2";
--    rev = "9485a53fa5aa2bff17e04518116107f81a8c82e3";
--    hash = "sha256-xkRPESbLNX9AFOIdEA9iW4Xn7hdJXfdi+TEbegC8KXA=";
-+    rev = "416291ad7dc3caf5df4501c9249cbbe30cbef811";
-+    hash = "sha256-rdrUsrezAfsbR7xd6ykIjB8cc4USUQcOMJV5mxbVn2o=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462914
+base-commit: 8e13ad6266acf92aa1c61d006f51a30c53d43851
