@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "raj-magesh" <raj-magesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
-Date: Tue, 18 Nov 2025 23:14:33 +0000
-Message-ID: <461073.c3549825235@nixpkgs.nixlore.dev>
-In-Reply-To: <461073@nixpkgs.nixlore.dev>
-References: <461073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.mysql: Set default data directory for MySQL
+Date: Tue, 18 Nov 2025 23:43:12 +0000
+Message-ID: <461079.c3549908629@nixpkgs.nixlore.dev>
+In-Reply-To: <461079@nixpkgs.nixlore.dev>
+References: <461079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#issuecomment-3549825235
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461079#issuecomment-3549908629
+X-GitHub-Login: raj-magesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@usovalx wants to merge this PR.
+Sorry, still new to git, and can't quite figure out amending the commit without creating a new one and a merge T_T
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: usovalx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+I don't want to mess anything up any more, but the second commit in this PR is the relevant one.
