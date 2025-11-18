@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.pure-lua -> vimPlugins.moonlight
-Date: Tue, 18 Nov 2025 14:26:11 +0000
-Message-ID: <462405.merged.1763475971@nixpkgs.nixlore.dev>
-In-Reply-To: <462405@nixpkgs.nixlore.dev>
-References: <462405@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: winboat
+Date: Tue, 18 Nov 2025 14:54:24 +0000
+Message-ID: <462513.c3547990623@nixpkgs.nixlore.dev>
+In-Reply-To: <462513@nixpkgs.nixlore.dev>
+References: <462513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462405
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462513#issuecomment-3547990623
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faedcc47d67ea28fc8f247fc747df2ce3fa5a2eb.
+I've bisected Nixpkgs and found that https://github.com/NixOS/nixpkgs/commit/0729c944866a9e95ec78aeef68a5e4641a4e1a26 is the first commit to make building WinBoat failed. I'm currently too busy to look into it right now, I'll check it out after I'm done with work.
