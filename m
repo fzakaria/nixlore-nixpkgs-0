@@ -1,71 +1,141 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.astor: 0.8.1 -> 0.8.1-unstable-2024-03-30
-Date: Tue, 18 Nov 2025 01:09:25 +0000
-Message-ID: <462746.patch.7634d27c828c@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python314Packages.astor: backport patch for compat
+Date: Tue, 18 Nov 2025 01:09:26 +0000
+Message-ID: <462746.patch.8a8ddcc2ee39@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/7634d27c828c12bc83c080570d64dfadc569cd5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/8a8ddcc2ee39843f2b0a5e8434b79b3cbea80370
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast forward 5 years to pick up a number of unrelease fixes.
 ---
- .../python-modules/astor/default.nix          | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ .../python-modules/astor/default.nix          |  5 +
+ .../astor/python314-compat.patch              | 99 +++++++++++++++++++
+ 2 files changed, 104 insertions(+)
+ create mode 100644 pkgs/development/python-modules/astor/python314-compat.patch
 
 diff --git a/pkgs/development/python-modules/astor/default.nix b/pkgs/development/python-modules/astor/default.nix
-index c13e6d4cfab0..f2bbfd03d615 100644
+index f2bbfd03d615..b416bc978155 100644
 --- a/pkgs/development/python-modules/astor/default.nix
 +++ b/pkgs/development/python-modules/astor/default.nix
-@@ -1,30 +1,37 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  setuptools,
-   pytestCheckHook,
-+  unstableGitUpdater,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "astor";
--  version = "0.8.1";
--  format = "setuptools";
-+  version = "0.8.1-unstable-2024-03-30";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0ppscdzzvxpznclkmhhj53iz314x3pfv4yc7c6gwxqgljgdgyvka";
-+  src = fetchFromGitHub {
-+    owner = "berkerpeksag";
-+    repo = "astor";
-+    rev = "df09001112f079db54e7c5358fa143e1e63e74c4";
-+    hash = "sha256-VF+harl/q2yRU2yqN1Txud3YBNSeedQNw2SZNYQFsno=";
+@@ -19,6 +19,11 @@ buildPythonPackage {
+     hash = "sha256-VF+harl/q2yRU2yqN1Txud3YBNSeedQNw2SZNYQFsno=";
    };
  
--  # disable tests broken with python3.6: https://github.com/berkerpeksag/astor/issues/89
-+  build-system = [ setuptools ];
++  patches = [
++    # https://github.com/berkerpeksag/astor/pull/233
++    ./python314-compat.patch
++  ];
 +
+   build-system = [ setuptools ];
+ 
    nativeCheckInputs = [ pytestCheckHook ];
- 
-   disabledTests = [
-     # https://github.com/berkerpeksag/astor/issues/196
-     "test_convert_stdlib"
--    # https://github.com/berkerpeksag/astor/issues/212
--    "test_huge_int"
-   ];
- 
-+  passthru.updateScript = unstableGitUpdater {
-+    branch = "master";
-+  };
+diff --git a/pkgs/development/python-modules/astor/python314-compat.patch b/pkgs/development/python-modules/astor/python314-compat.patch
+new file mode 100644
+index 000000000000..e5af45648393
+--- /dev/null
++++ b/pkgs/development/python-modules/astor/python314-compat.patch
+@@ -0,0 +1,99 @@
++From d0b5563cc1e263f08df9312d89a7691167448f4d Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Micha=C5=82=20G=C3=B3rny?= <mgorny@gentoo.org>
++Date: Wed, 14 May 2025 19:52:30 +0200
++Subject: [PATCH] Fix compatibility with Python 3.14 (mostly)
 +
-   meta = with lib; {
-     description = "Library for reading, writing and rewriting python AST";
-     homepage = "https://github.com/berkerpeksag/astor";
++Fix the code and the test suite to work with Python 3.14, where
++deprecated constant-like AST nodes were removed. Notably:
++
++1. Skip tests for deprecated nodes in Python 3.14.
++
++2. Use `ast.Constant` over `ast.Num` for non-deprecated code
++   in Python 3.6+.
++
++3. Check for `ast.Str` only in Python < 3.14, and handle `ast.Constant`
++   being used to represent a string instead.
++
++With these changes, all tests except for:
++
++    tests/test_rtrip.py::RtripTestCase::test_convert_stdlib
++
++pass. However, this particular test also hanged for me with older Python
++versions.
++
++Related to #217
++---
++ astor/code_gen.py      |  9 +++++++--
++ tests/test_code_gen.py | 11 ++++++++---
++ 2 files changed, 15 insertions(+), 5 deletions(-)
++
++diff --git a/astor/code_gen.py b/astor/code_gen.py
++index b2bae12..4330f49 100644
++--- a/astor/code_gen.py
+++++ b/astor/code_gen.py
++@@ -692,6 +692,7 @@ def _handle_string_constant(self, node, value, is_joined=False):
++         current_line = ''.join(current_line)
++ 
++         has_ast_constant = sys.version_info >= (3, 6)
+++        has_ast_str = sys.version_info < (3, 14)
++ 
++         if is_joined:
++             # Handle new f-strings.  This is a bit complicated, because
++@@ -700,7 +701,7 @@ def _handle_string_constant(self, node, value, is_joined=False):
++ 
++             def recurse(node):
++                 for value in node.values:
++-                    if isinstance(value, ast.Str):
+++                    if has_ast_str and isinstance(value, ast.Str):
++                         # Double up braces to escape them.
++                         self.write(value.s.replace('{', '{{').replace('}', '}}'))
++                     elif isinstance(value, ast.FormattedValue):
++@@ -713,7 +714,11 @@ def recurse(node):
++                                 self.write(':')
++                                 recurse(value.format_spec)
++                     elif has_ast_constant and isinstance(value, ast.Constant):
++-                        self.write(value.value)
+++                        if isinstance(value.value, str):
+++                            # Double up braces to escape them.
+++                            self.write(value.value.replace('{', '{{').replace('}', '}}'))
+++                        else:
+++                            self.write(value.value)
++                     else:
++                         kind = type(value).__name__
++                         assert False, 'Invalid node %s inside JoinedStr' % kind
++diff --git a/tests/test_code_gen.py b/tests/test_code_gen.py
++index e828eb9..1825030 100644
++--- a/tests/test_code_gen.py
+++++ b/tests/test_code_gen.py
++@@ -28,7 +28,10 @@ def astorexpr(x):
++     return eval(astor.to_source(ast.Expression(body=x)))
++ 
++ def astornum(x):
++-    return astorexpr(ast.Num(n=x))
+++    if sys.version_info >= (3, 6):
+++        return astorexpr(ast.Constant(x))
+++    else:
+++        return astorexpr(ast.Num(n=x))
++ 
++ class Comparisons(object):
++ 
++@@ -515,8 +518,8 @@ def test_deprecated_constants_as_name(self):
++             ast.Assign(targets=[ast.Name(id='spam')], value=ast.Name(id='None')),
++             "spam = None")
++ 
++-    @unittest.skipUnless(sys.version_info >= (3, 4),
++-                         "ast.NameConstant introduced in Python 3.4")
+++    @unittest.skipUnless((3, 4) <= sys.version_info < (3, 14),
+++                         "ast.NameConstant introduced in Python 3.4, removed in 3.14")
++     def test_deprecated_name_constants(self):
++         self.assertAstEqualsSource(
++             ast.Assign(targets=[ast.Name(id='spam')], value=ast.NameConstant(value=True)),
++@@ -530,6 +533,8 @@ def test_deprecated_name_constants(self):
++             ast.Assign(targets=[ast.Name(id='spam')], value=ast.NameConstant(value=None)),
++             "spam = None")
++ 
+++    @unittest.skipIf(sys.version_info >= (3, 14),
+++                     "Deprecated Constant nodes removed in Python 3.14")
++     def test_deprecated_constant_nodes(self):
++         self.assertAstEqualsSource(
++             ast.Assign(targets=[ast.Name(id='spam')], value=ast.Num(3)),
