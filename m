@@ -1,32 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librechat: init
-Date: Tue, 18 Nov 2025 10:55:20 +0000
-Message-ID: <462287.rc2537543495@nixpkgs.nixlore.dev>
-In-Reply-To: <462287.patch.911e4c6578a3@nixpkgs.nixlore.dev>
-References: <462287@nixpkgs.nixlore.dev> <462287.patch.911e4c6578a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql_13: drop as it's EOL
+Date: Tue, 18 Nov 2025 11:22:28 +0000
+Message-ID: <462543.rc2537668901@nixpkgs.nixlore.dev>
+In-Reply-To: <462543.rc2533827086@nixpkgs.nixlore.dev>
+References: <462543@nixpkgs.nixlore.dev> <462543.rc2533827086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#discussion_r2537543495
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462543#discussion_r2537668901
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
-> @@ -0,0 +1,232 @@
-> [...]
-> +      description = "LibreChat server user";
-> +    };
-> +
-> +    users.groups.librechat = lib.mkIf (cfg.user == "librechat") { };
-> +
-> +    # TODO: can we get the port using nix? where is the port even defined, what if the user change it?
-> +    services.librechat.env.MONGO_URI = lib.mkIf cfg.enableLocalDB "mongodb://localhost:27017";
-> +    services.mongodb.enable = lib.mkIf cfg.enableLocalDB true;
+> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+> @@ -232,7 +232,6 @@ The upgrade process is:
+>    5. After the upgrade it's advisable to analyze the new cluster:
+> 
+>         - For PostgreSQL ≥ 14, use the `vacuumdb` command printed by the upgrades script.
+> -       - For PostgreSQL < 14, run (as `su -l postgres` in the [](#opt-services.postgresql.dataDir), in this example {file}`/var/lib/postgresql/13`):
 
-You wouldn't be able to detect it since it'd go in `extraConfig` under `net.port`
-
-https://www.mongodb.com/docs/manual/reference/configuration-options/#file-format
-
-How does this actually auth with mongo? is it using the localhost exception assuming it's the first to create a user?
-https://www.mongodb.com/docs/manual/core/localhost-exception/
+In any case the `analyze_new_cluster` thing seems to belong to the < 14 statement, so that code block should be removed as well.
