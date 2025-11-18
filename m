@@ -1,13 +1,13 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gradle: use official Gradle wrapper
-Date: Tue, 18 Nov 2025 08:01:23 +0000
-Message-ID: <449037.rc2536732112@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 08:14:58 +0000
+Message-ID: <449037.rc2536784454@nixpkgs.nixlore.dev>
 In-Reply-To: <449037.rc2466847200@nixpkgs.nixlore.dev>
 References: <449037@nixpkgs.nixlore.dev> <449037.rc2466847200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449037#discussion_r2536732112
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449037#discussion_r2536784454
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          # Ensure that JAVA_HOME is set so the installed Gradle wrapper picks it up.
 
-I thought about this again and now I'm wondering if it's really what we want to do, see https://github.com/NixOS/nixpkgs/issues/453296#issuecomment-3546033010. WDYT?
+~~I think that is reasonable. I haven't seen JAVA_HOME be overridden before. So our wrapper would basically fix that for Gradle's wrapper.~~
+
+Edit: See discussion below, probably not a bad idea to do this since we also pass through PATH and GRADLE_OPTS.
