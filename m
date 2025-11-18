@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ladspa: 1.15 -> 1.17
-Date: Tue, 18 Nov 2025 01:19:28 +0000
-Message-ID: <462732.closed.1763428768@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 01:19:29 +0000
+Message-ID: <462732.reopened.1763428769@nixpkgs.nixlore.dev>
 In-Reply-To: <462732@nixpkgs.nixlore.dev>
 References: <462732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
