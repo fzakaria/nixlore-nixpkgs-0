@@ -1,75 +1,75 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.zope-location: 5.0 -> 6.0
-Date: Tue, 18 Nov 2025 01:10:11 +0000
-Message-ID: <462746.patch.fc31dda14c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.zope-size: 5.1 -> 6.0
+Date: Tue, 18 Nov 2025 01:10:12 +0000
+Message-ID: <462746.patch.12fd76201a0d@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/fc31dda14c1f0b5850da9dac14e54a031a8663bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/12fd76201a0d46460d753b7ab138f7b69259049f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.location/compare/5.0...6.0
+Diff: https://github.com/zopefoundation/zope.size/compare/5.1...6.0
 
-Changelog: https://github.com/zopefoundation/zope.location/blob/6.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.size/blob/6.0/CHANGES.rst
 ---
- .../python-modules/zope-location/default.nix    | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../python-modules/zope-size/default.nix      | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-location/default.nix b/pkgs/development/python-modules/zope-location/default.nix
-index 8b4ff8bf7e88..c4d05a2e06ce 100644
---- a/pkgs/development/python-modules/zope-location/default.nix
-+++ b/pkgs/development/python-modules/zope-location/default.nix
-@@ -8,21 +8,27 @@
-   zope-schema,
-   zope-component,
-   zope-configuration,
-+  zope-copy,
-   unittestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/zope-size/default.nix b/pkgs/development/python-modules/zope-size/default.nix
+index 1077201a61bd..f6219f6cf56a 100644
+--- a/pkgs/development/python-modules/zope-size/default.nix
++++ b/pkgs/development/python-modules/zope-size/default.nix
+@@ -13,19 +13,19 @@
  
  buildPythonPackage rec {
-   pname = "zope-location";
--  version = "5.0";
+   pname = "zope-size";
+-  version = "5.1";
 +  version = "6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.location";
+     repo = "zope.size";
      tag = version;
--    hash = "sha256-C8tQ4qqzkQx+iU+Pm3iCEchtqOZT/qcYFSzJWzqlhnI=";
-+    hash = "sha256-s7HZda+U87P62elX/KbDp2o9zAplgFVmnedDI/uq2sk=";
+-    hash = "sha256-9r7l3RgE9gvxJ2I5rFvNn/XIztecXW3GseGeM3MzfTU=";
++    hash = "sha256-jjI9NvfxnIWZrqDEpZ6FDlhDWZoqEUBliiyh+5PxOAg=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools <= 75.6.0" setuptools
 +      --replace-fail "setuptools ==" "setuptools >="
-+  '';
-+
+   '';
+ 
    build-system = [ setuptools ];
+@@ -35,14 +35,22 @@ buildPythonPackage rec {
+     zope-interface
+   ];
  
-   dependencies = [
-@@ -34,18 +40,13 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     zcml = [ zope-configuration ];
-     component = [ zope-component ];
-+    copy = [ zope-copy ];
-   };
++  optional-dependencies = {
++    zcml = [
++      zope-component
++      zope-configuration
++      zope-security
++    ]
++    ++ zope-component.optional-dependencies.zcml
++    ++ zope-security.optional-dependencies.zcml;
++  };
++
+   pythonImportsCheck = [ "zope.size" ];
  
-   pythonImportsCheck = [ "zope.location" ];
+   nativeCheckInputs = [
+     unittestCheckHook
+-    zope-component
+-    zope-configuration
+-    zope-security
+-  ];
++  ]
++  ++ lib.flatten (lib.attrValues optional-dependencies);
  
-   nativeCheckInputs = [ unittestCheckHook ];
+   unittestFlagsArray = [ "src/zope/size" ];
  
--  # prevent cirtular import
--  preCheck = ''
--    rm src/zope/location/tests/test_configure.py
--    rm src/zope/location/tests/test_pickling.py
--  '';
--
-   unittestFlagsArray = [ "src/zope/location/tests" ];
- 
-   pythonNamespaces = [ "zope" ];
