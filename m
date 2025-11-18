@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.140.0 -> 1.143.0
-Date: Tue, 18 Nov 2025 03:49:39 +0000
-Message-ID: <458050.merged.1763437779@nixpkgs.nixlore.dev>
-In-Reply-To: <458050@nixpkgs.nixlore.dev>
-References: <458050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate-ff: drop
+Date: Tue, 18 Nov 2025 11:31:32 +0000
+Message-ID: <457684.c3547128695@nixpkgs.nixlore.dev>
+In-Reply-To: <457684@nixpkgs.nixlore.dev>
+References: <457684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458050
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457684#issuecomment-3547128695
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dea9062e0d52674ea45e49af63b3636d279b7cd7.
+Considering this is a security matter, and the aliases have been added (as @leona-ya has pointed out), is there anything else we're waiting on to merge this?
