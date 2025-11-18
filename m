@@ -1,21 +1,43 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] hypr{launcher,pwcenter,toolkit,wire}: init at 0.1.0
-Date: Tue, 18 Nov 2025 01:04:38 +0000
-Message-ID: <453264.c3544591099@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 02:15:07 +0000
+Message-ID: <453264.c3544721991@nixpkgs.nixlore.dev>
 In-Reply-To: <453264@nixpkgs.nixlore.dev>
 References: <453264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453264#issuecomment-3544591099
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453264#issuecomment-3544721991
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I've rebased this pr to the current master.
-The old hyprlauncher package got removed, so I removed it here too.
+## `nixpkgs-review` result
 
-I won't update the packages here as these are the original versions and it's a good base for working packages.
-I'm planning to create a follow-up pr, where I bump the versions when possible.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Can someone review this please, so I can create a follow-up?
+Command: `nixpkgs-review pr 453264`
+Commit: [`a7a7793ddc846ea35118f654850b112dda7752a4`](https://github.com/NixOS/nixpkgs/commit/a7a7793ddc846ea35118f654850b112dda7752a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7a7793ddc846ea35118f654850b112dda7752a4..pull/453264/head))
+Merge: [`79c01a89104a1824c1edc20d75cd7ccf93605c25`](https://github.com/NixOS/nixpkgs/commit/79c01a89104a1824c1edc20d75cd7ccf93605c25)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/19451445003
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- hyprlauncher
+- hyprpwcenter
+- hyprtoolkit
+- hyprwire
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- hyprlauncher
+- hyprpwcenter
+- hyprtoolkit
+- hyprwire
