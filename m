@@ -1,20 +1,17 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
-Date: Tue, 18 Nov 2025 13:58:58 +0000
-Message-ID: <461073.rc2538330768@nixpkgs.nixlore.dev>
-In-Reply-To: <461073.rc2533041057@nixpkgs.nixlore.dev>
-References: <461073@nixpkgs.nixlore.dev> <461073.rc2533041057@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system-path: files from propagated outputs, like `terminfo`, are superceded by their namesakes from `corePackages`
+Date: Tue, 18 Nov 2025 15:26:47 +0000
+Message-ID: <461348.c3548176400@nixpkgs.nixlore.dev>
+In-Reply-To: <461348@nixpkgs.nixlore.dev>
+References: <461348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r2538330768
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461348#issuecomment-3548176400
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/udp514-journal.nix b/nixos/modules/services/logging/udp514-journal.nix
-> @@ -0,0 +1,74 @@
-> +{
+> should we simply include terminfo of terminal emulators in `out`
 
-Thanks, missed it somehow.
-Will do and will add basic integration test for it in the evening.
+nah, Leiser brought a good point why terminfo deserves to be separate
