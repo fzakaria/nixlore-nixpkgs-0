@@ -1,57 +1,39 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-csp-collector: 0.0.16-unstable-2025-10-10 -> 0.0.17-unstable-2025-11-24
-Date: Tue, 18 Nov 2025 09:59:42 +0000
-Message-ID: <462847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-csp-collector: 0.0.16-unstable-2025-10-10 -> 0.0.17-unstable-2025-11-24
+Date: Tue, 18 Nov 2025 09:59:43 +0000
+Message-ID: <462847.patch.d1319de12045@nixpkgs.nixlore.dev>
+In-Reply-To: <462847@nixpkgs.nixlore.dev>
+References: <462847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462847/commits/d1319de1204590cd650b3faafd165878e575f220
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supersedes https://github.com/NixOS/nixpkgs/pull/462827
-
-also disable auto update for now
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/go-csp-collector/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462847
-base-commit: dc205f7b4fdb04c8b7877b43edb7b73be7730081
+diff --git a/pkgs/by-name/go/go-csp-collector/package.nix b/pkgs/by-name/go/go-csp-collector/package.nix
+index c8437b2b122b..8ca56da69489 100644
+--- a/pkgs/by-name/go/go-csp-collector/package.nix
++++ b/pkgs/by-name/go/go-csp-collector/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-csp-collector";
+-  version = "0.0.16-unstable-2025-10-10";
++  version = "0.0.17-unstable-2025-11-24";
+ 
+   src = fetchFromGitHub {
+     owner = "jacobbednarz";
+     repo = "go-csp-collector";
+-    rev = "a0cf22ac6d1f5c8972bf53671ba174767d2adcd5";
+-    hash = "sha256-xFvO8ZuJQ5luCDOTPHtVeb1+3VvIKSwjt2TqkxBIY58=";
++    rev = "c997e31172ed2d785fc960296b826a9587bd5de9";
++    hash = "sha256-ZfE8xa+og14dlUmvYfatecSdrhmuMbFFNTw5RZ3ZHXU=";
+   };
+ 
+   vendorHash = "sha256-SrQahSHO5ZIkcLR3BR5CR5BTStW1pH1Ij1Eql0b3tuU=";
