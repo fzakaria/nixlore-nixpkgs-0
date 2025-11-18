@@ -1,44 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/prepare: fix with missing release- branch
-Date: Tue, 18 Nov 2025 18:16:06 +0000
-Message-ID: <462959.patch.e9c6c830b5d6@nixpkgs.nixlore.dev>
-In-Reply-To: <462959@nixpkgs.nixlore.dev>
-References: <462959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] antigravity: init at 1.11.2-6251250307170304
+Date: Tue, 18 Nov 2025 18:19:07 +0000
+Message-ID: <462960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462959/commits/e9c6c830b5d616ce21bb1030b2bc9cae93d5c383
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462960
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The prepare script is currently failing for staging-25.11 PR's, because
-it assumes that a release-25.11 exists respectively. This is not the
-case in the transition phase before branch-off.
+## Things done
 
-We can fix this by always including the current target branch in the
-branches to check for, even if it's not a WIP branch. This means we
-might check some branches twice, but that's better than erroring out
-entirely when the branch is in fact correct.
+Packaging for https://antigravity.google
 
-(cherry picked from commit 4cb689fd6597ac7be0b47acff0ea97f197e46699)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/github-script/prepare.js | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-index 7ef825a3ca17..ce058edd2af7 100644
---- a/ci/github-script/prepare.js
-+++ b/ci/github-script/prepare.js
-@@ -128,10 +128,7 @@ module.exports = async ({ github, context, core, dry }) => {
-       )
- 
-       // Make sure that we always check the current target as well, even if its a WIP branch.
--      // If it's not a WIP branch, it was already included in either releases or secondary.
--      if (classify(base.ref).type.includes('wip')) {
--        secondary.push(classify(base.ref))
--      }
-+      secondary.push(classify(base.ref))
- 
-       for (const branch of secondary) {
-         const nextCandidate = await mergeBase(branch)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462960
+base-commit: 86204dd9650c575cb521c3522fd40917f5b8e645
