@@ -1,29 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cryptomator-cli: init at 0.6.2
-Date: Tue, 18 Nov 2025 23:49:16 +0000
-Message-ID: <462118.rc2539976716@nixpkgs.nixlore.dev>
-In-Reply-To: <462118.patch.46fb0c6a4b06@nixpkgs.nixlore.dev>
-References: <462118@nixpkgs.nixlore.dev> <462118.patch.46fb0c6a4b06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] microcode-intel: 20250812 -> 20251111
+Date: Tue, 18 Nov 2025 23:50:22 +0000
+Message-ID: <462521.c3549927870@nixpkgs.nixlore.dev>
+In-Reply-To: <462521@nixpkgs.nixlore.dev>
+References: <462521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462118#discussion_r2539976716
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462521#issuecomment-3549927870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptomator-cli/package.nix b/pkgs/by-name/cr/cryptomator-cli/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fuse3 ]}" \
-> +      --set JAVA_HOME "${jdk.home}"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  nativeBuildInputs = [
-> +    autoPatchelfHook
+@felixsinger wants to merge this PR.
 
-This is not needed
-```suggestion
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
