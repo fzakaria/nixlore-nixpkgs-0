@@ -1,50 +1,129 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.scikit-learn: 1.7.1 -> 1.7.2
-Date: Tue, 18 Nov 2025 01:10:49 +0000
-Message-ID: <462746.patch.b8e3da536540@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.xarray: 2025.07.1 -> 2025.10.1
+Date: Tue, 18 Nov 2025 01:10:50 +0000
+Message-ID: <462746.patch.a1fc63631222@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/b8e3da536540d64cb4dff70d1ada3bd5d759d7ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/a1fc63631222cf90afd3dee62819060e1a1d5693
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://scikit-learn.org/stable/whats_new/v1.7.html#version-1-7-2
+https://github.com/pydata/xarray/blob/v2025.10.1/doc/whats-new.rst
 ---
- pkgs/development/python-modules/scikit-learn/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/xarray/default.nix         | 73 +++++++++++++++++--
+ 1 file changed, 67 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index 1aae2aafb6f9..17c8c6612ab4 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   __structuredAttrs = true;
+diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
+index 012d46b52a06..c437b89e54b0 100644
+--- a/pkgs/development/python-modules/xarray/default.nix
++++ b/pkgs/development/python-modules/xarray/default.nix
+@@ -2,27 +2,52 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonOlder,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependenices
+   numpy,
+   packaging,
+   pandas,
++
++  # optional-dependencies
++  bottleneck,
++  cartopy,
++  cftime,
++  dask,
++  fsspec,
++  h5netcdf,
++  matplotlib,
++  netcdf4,
++  numba,
++  numbagg,
++  opt-einsum,
++  pooch,
++  scipy,
++  seaborn,
++  sparse,
++  zarr,
++
++  # tests
++  pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+-  setuptools,
+-  setuptools-scm,
+ }:
  
-   pname = "scikit-learn";
--  version = "1.7.1";
-+  version = "1.7.2";
+ buildPythonPackage rec {
+   pname = "xarray";
+-  version = "2025.07.1";
++  version = "2025.10.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -34,16 +34,13 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "scikit_learn";
-     inherit version;
--    hash = "sha256-JLPx6XakZlqnTuD8qsK4/Mxq53yOB6sl2jum0ykrmAI=";
-+    hash = "sha256-IOnkns0TBZjxyjih2FCQ4aYAFHucAvpvFdactT2Wj9o=";
+-  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "pydata";
+     repo = "xarray";
+     tag = "v${version}";
+-    hash = "sha256-UvBRGYZFkjxUYT+S4By+7xQZW6h0usQ26iFeJvWcxo0=";
++    hash = "sha256-Yk1nZkCsb54Rynlr4x1BEjT4ldZXUA96w31MzULB+Yo=";
    };
  
    postPatch = ''
-     substituteInPlace meson.build --replace-fail \
-       "run_command('sklearn/_build_utils/version.py', check: true).stdout().strip()," \
-       "'${version}',"
--    substituteInPlace pyproject.toml \
--      --replace-fail "numpy>=2,<2.3.0" numpy \
--      --replace-fail "scipy>=1.8.0,<1.16.0" scipy
-   '';
+@@ -41,10 +66,46 @@ buildPythonPackage rec {
+     pandas
+   ];
  
-   buildInputs = [
++  optional-dependencies = lib.fix (self: {
++    accel = [
++      bottleneck
++      # flox
++      numba
++      numbagg
++      opt-einsum
++      scipy
++    ];
++    io = [
++      netcdf4
++      h5netcdf
++      # pydap
++      scipy
++      zarr
++      fsspec
++      cftime
++      pooch
++    ];
++    etc = [ sparse ];
++    parallel = [ dask ] ++ dask.optional-dependencies.complete;
++    viz = [
++      cartopy
++      matplotlib
++      # nc-time-axis
++      seaborn
++    ];
++    complete = with self; accel ++ io ++ etc ++ parallel + viz;
++  });
++
+   nativeCheckInputs = [
++    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
++  pytestFlags = [
++    # [2025.10.0] ChainedAssignmentError: behaviour will change in pandas 3.0!
++    "-Wignore::FutureWarning"
++  ];
++
+   pythonImportsCheck = [ "xarray" ];
+ 
+   meta = {
