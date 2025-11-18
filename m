@@ -1,88 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.pydantic-extra-types: 2.10.5 -> 2.10.6
-Date: Tue, 18 Nov 2025 01:10:24 +0000
-Message-ID: <462746.patch.edecdd9e3f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.annotated-doc: init at 0.0.3
+Date: Tue, 18 Nov 2025 01:10:25 +0000
+Message-ID: <462746.patch.12928b102faa@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/edecdd9e3f3ee4c3048bf55ed5ef796baf5fb370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/12928b102faa922572b54977d9b8f0bec4f76f5e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-extra-types/blob/v2.10.6/HISTORY.md
+New dependency for fastapi.
 ---
- .../pydantic-extra-types/default.nix           | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .../python-modules/annotated-doc/default.nix  | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/annotated-doc/default.nix
 
-diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-index 7ca5fb4a06aa..fe6cde0e3210 100644
---- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
-+++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-@@ -6,6 +6,7 @@
-   hatchling,
-   pydantic,
-   typing-extensions,
-+  cron-converter,
-   semver,
-   pendulum,
-   phonenumbers,
-@@ -13,19 +14,20 @@
-   pymongo,
-   python-ulid,
-   pytz,
-+  tzdata,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "pydantic-extra-types";
--  version = "2.10.5";
-+  version = "2.10.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-extra-types";
-     tag = "v${version}";
--    hash = "sha256-05yGIAgN/sW+Nj7F720ZAHeMz/AyvwHMfzp4OdLREe4=";
-+    hash = "sha256-g2a7tfldt39RCZxd9ta/JTPYnfZTTsLE6kA2fuo3fFg=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -37,6 +39,7 @@ buildPythonPackage rec {
- 
-   optional-dependencies = {
-     all = [
-+      cron-converter
-       pendulum
-       phonenumbers
-       pycountry
-@@ -44,7 +47,9 @@ buildPythonPackage rec {
-       python-ulid
-       pytz
-       semver
-+      tzdata
-     ];
-+    cron = [ cron-converter ];
-     phonenumbers = [ phonenumbers ];
-     pycountry = [ pycountry ];
-     semver = [ semver ];
-@@ -52,6 +57,15 @@ buildPythonPackage rec {
-     pendulum = [ pendulum ];
-   };
- 
-+  pytestFlags = [
-+    "-Wignore::DeprecationWarning"
+diff --git a/pkgs/development/python-modules/annotated-doc/default.nix b/pkgs/development/python-modules/annotated-doc/default.nix
+new file mode 100644
+index 000000000000..d3e9777a97e1
+--- /dev/null
++++ b/pkgs/development/python-modules/annotated-doc/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  uv-build,
++  pytestCheckHook,
++  typing-extensions,
++}:
++
++buildPythonPackage rec {
++  pname = "annotated-doc";
++  version = "0.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fastapi";
++    repo = "annotated-doc";
++    tag = version;
++    hash = "sha256-PFB+GqFRe5vF8xoWJPsXligSpzkUIt8TOqsmrKlfwyc=";
++  };
++
++  build-system = [
++    uv-build
 +  ];
 +
-+  disabledTests = [
-+    # https://github.com/pydantic/pydantic-extra-types/issues/346
-+    "test_json_schema"
++  nativeCheckInputs = [
++    pytestCheckHook
++    typing-extensions
 +  ];
 +
-   pythonImportsCheck = [ "pydantic_extra_types" ];
++  pythonImportsCheck = [
++    "annotated_doc"
++  ];
++
++  meta = {
++    description = "Document parameters, class attributes, return types, and variables inline, with Annotated";
++    homepage = "https://github.com/fastapi/annotated-doc";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0d556f008d00..2c3cc9b4cc97 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -702,6 +702,8 @@ self: super: with self; {
  
-   nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.all;
+   annexremote = callPackage ../development/python-modules/annexremote { };
+ 
++  annotated-doc = callPackage ../development/python-modules/annotated-doc { };
++
+   annotated-types = callPackage ../development/python-modules/annotated-types { };
+ 
+   annotatedyaml = callPackage ../development/python-modules/annotatedyaml { };
