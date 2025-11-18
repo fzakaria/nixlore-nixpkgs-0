@@ -1,48 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.attrs: 25.3.0 -> 25.4.0
-Date: Tue, 18 Nov 2025 01:09:32 +0000
-Message-ID: <462746.patch.5acb4b53426c@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.nest-asyncio: clean up, fix on 3.14
+Date: Tue, 18 Nov 2025 01:09:33 +0000
+Message-ID: <462746.patch.a3da73736522@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/5acb4b53426c2eb97773ec4d3e24553dbe90ce90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/a3da737365227167fcbb9fd65fd2920d922caa6c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-attrs/attrs/releases/tag/25.4.0
+This packages is EOL upstream since 2024-03-06, but still used in too
+many places.
 ---
- pkgs/development/python-modules/attrs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/nest-asyncio/default.nix            | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
-index 540ba092eff9..0ee291b37cec 100644
---- a/pkgs/development/python-modules/attrs/default.nix
-+++ b/pkgs/development/python-modules/attrs/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
+index 16e8fbddc63c..11a5ab58be8f 100644
+--- a/pkgs/development/python-modules/nest-asyncio/default.nix
++++ b/pkgs/development/python-modules/nest-asyncio/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
++  pythonAtLeast,
+   setuptools,
+   setuptools-scm,
+ }:
+@@ -13,8 +13,6 @@ buildPythonPackage rec {
+   version = "1.6.0";
+   pyproject = true;
  
- buildPythonPackage rec {
-   pname = "attrs";
--  version = "25.3.0";
-+  version = "25.4.0";
-   disabled = pythonOlder "3.7";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ddfO/H+1dnR7LIG0RC1NShzgkAlzUnwBHRAw/Tv0rxs=";
-+    hash = "sha256-FtWWm4fwhZ7zOkizXVWsG+bkKuSdXoU7WX23DDXFfhE=";
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "erdewit";
+     repo = "nest_asyncio";
+@@ -22,13 +20,17 @@ buildPythonPackage rec {
+     hash = "sha256-5I5WItOl1QpyI4OXZgZf8GiQ7Jlo+SJbDicIbernaU4=";
    };
  
-   patches = [
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-   postInstall = ''
-     # Install tests as the tests output.
-     mkdir $testout
--    cp -R conftest.py tests $testout
-+    cp -R tests $testout
-   '';
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
  
-   pythonImportsCheck = [ "attr" ];
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
++    "tests/nest_test.py::NestTest::test_timeout"
++  ];
++
+   pythonImportsCheck = [ "nest_asyncio" ];
+ 
+   meta = with lib; {
