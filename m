@@ -1,42 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python314Packages.dill: disable
-Date: Tue, 18 Nov 2025 01:09:38 +0000
-Message-ID: <462746.patch.4b36437c8bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.pendulum: 3.1.0 -> 3.1.0-unstable-2025-10-28
+Date: Tue, 18 Nov 2025 01:09:39 +0000
+Message-ID: <462746.patch.e77d8eaf5976@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/4b36437c8bb9b1845b6495ad5b0eaeb6032db8a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/e77d8eaf5976b0171e714071571155c005423a94
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing test and upstream is not ready for 3.14.
+Fixes the build on Python 3.14.
 ---
- pkgs/development/python-modules/dill/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pendulum/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
-index 30ba3551f269..03fc031da56e 100644
---- a/pkgs/development/python-modules/dill/default.nix
-+++ b/pkgs/development/python-modules/dill/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   python,
--  pythonOlder,
-+  pythonAtLeast,
-   setuptools,
+diff --git a/pkgs/development/python-modules/pendulum/default.nix b/pkgs/development/python-modules/pendulum/default.nix
+index d1070a79a376..d96318c34ad1 100644
+--- a/pkgs/development/python-modules/pendulum/default.nix
++++ b/pkgs/development/python-modules/pendulum/default.nix
+@@ -27,21 +27,21 @@
  
-   # passthru tests
-@@ -16,7 +16,8 @@ buildPythonPackage rec {
-   version = "0.4.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.7";
-+  # https://github.com/uqfoundation/dill/issues/586
-+  disabled = pythonAtLeast "3.14";
+ buildPythonPackage rec {
+   pname = "pendulum";
+-  version = "3.1.0";
++  version = "3.1.0-unstable-2025-10-28";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "uqfoundation";
+     owner = "sdispater";
+     repo = "pendulum";
+-    tag = version;
+-    hash = "sha256-ZjQaN5vT1+3UxwLNNsUmU4gSs6reUl90VSEumS0sEGY=";
++    rev = "2982f25feaad2e58ad1530d3b53cc30fc1c82bd6";
++    hash = "sha256-1ULvlWLZx3z5eGmWJfrN46x0ohJ+mAxipm6l6rykGPY=";
+   };
+ 
+   cargoRoot = "rust";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+     sourceRoot = "${src.name}/rust";
+-    hash = "sha256-F5bCuvI8DcyeUTS7UyYBixCjuGFKGOXPw8HLVlYKuxA=";
++    hash = "sha256-Ozg+TW/woJsqmbmyDsgdMua3Lmnn+KBvBhd9kVik3XY=";
+   };
+ 
+   nativeBuildInputs = [
