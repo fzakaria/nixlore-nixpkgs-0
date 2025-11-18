@@ -1,130 +1,53 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/system/etc/overlay: `mode` results in `fifo` pipes instead of files
-Date: Tue, 18 Nov 2025 19:16:17 +0000
-Message-ID: <462972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gemini-cli: 0.15.3 -> 0.16.0
+Date: Tue, 18 Nov 2025 19:17:05 +0000
+Message-ID: <462973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462972
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462973
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Describe the bug
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Setting `mode` on `environemnt.etc` entries with overlayfs etc results in fifo pipes.
-
-```
-stat /etc/id_ed25519_sk_nix_build
-  File: /etc/id_ed25519_sk_nix_build
-  Size: 0         	Blocks: 0          IO Block: 4096   fifo
-Device: 0,120	Inode: 440         Links: 1
-Access: (0600/prw-------)  Uid: (    0/    root)   Gid: (    0/    root)
-Access: 1970-01-01 01:00:01.000000000 +0100
-Modify: 1970-01-01 01:00:01.000000000 +0100
-Change: 1970-01-01 01:00:01.000000000 +0100
- Birth: -
-```
-
-Disabling overlayfs results in a proper file (and this is what i would expect with overlayfs too):
-```
-  File: /etc/id_ed25519_sk_nix_build
-  Size: 484       	Blocks: 8          IO Block: 4096   regular file
-Device: 0,114	Inode: 423         Links: 1
-Access: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)
-Access: 2025-11-18 19:59:51.647931109 +0100
-Modify: 2025-11-18 19:59:16.663897470 +0100
-Change: 2025-11-18 19:59:16.663897470 +0100
- Birth: 2025-11-18 19:59:16.663897470 +0100
-```
-
-Disabling `mode` results in a symlink (expected):
-```
-  File: /etc/id_ed25519_sk_nix_build -> /nix/store/cn402svf82c94b0k6z93rn70i77qa8x5-id_ed25519_sk_nix_build
-  Size: 67        	Blocks: 8          IO Block: 4096   symbolic link
-Device: 0,117	Inode: 440         Links: 1
-Access: (0777/lrwxrwxrwx)  Uid: (    0/    root)   Gid: (    0/    root)
-Access: 1970-01-01 01:00:01.000000000 +0100
-Modify: 1970-01-01 01:00:01.000000000 +0100
-Change: 1970-01-01 01:00:01.000000000 +0100
- Birth: -
-```
-
-### Steps to reproduce
-
-```nix
-{
-  environment.etc."id_ed25519_sk_nix_build" = {
-    mode = "600";
-    text = "test";
-  };
-  system.etc.overlay.enable = true;
-}
-```
-
-### Expected behaviour
-
-the file should be an actual file
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-N.A.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.58, NixOS, 25.11 (Xantusia), 25.11.20251116.50a96ed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.93.3
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/grimmauld/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/grimmauld/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/grimmauld/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/grimmauld/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/x58imd6kxmj49r5hiavc85l7qhzk3m1q-lix-2.93.3/share`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-### Notify maintainers
-
-@r-vdp @nikstur 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/462972
+GitHub: https://github.com/NixOS/nixpkgs/pull/462973
+base-commit: 8861294b5339d5d5905d5a737c3508ab38404503
