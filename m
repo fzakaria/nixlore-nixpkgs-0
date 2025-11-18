@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] firefly-iii: 6.4.6 -> 6.4.8
-Date: Tue, 18 Nov 2025 19:06:27 +0000
-Message-ID: <462938.c3549158293@nixpkgs.nixlore.dev>
-In-Reply-To: <462938@nixpkgs.nixlore.dev>
-References: <462938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 0-unstable-2025-08-29 -> 0-unstable-2025-09-18
+Date: Tue, 18 Nov 2025 19:06:31 +0000
+Message-ID: <462929.merged.1763492791@nixpkgs.nixlore.dev>
+In-Reply-To: <462929@nixpkgs.nixlore.dev>
+References: <462929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462938#issuecomment-3549158293
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462929
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify: This is only wrong because we currently only branched off the staging branch, but not the release branch. Aka everything that goes into master, will still go into 25.11 right now. Everything that goes into staging, needs to be backported to staging-25.11 to do so. Very soon we will branch-off the release branch as well and *then* you need to backport to 25.11 as well :)
+Merged into staging as 4ac9d337eb6b63933e84a60cb893f0155ff84671.
