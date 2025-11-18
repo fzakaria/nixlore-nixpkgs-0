@@ -1,31 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python314Packages.django_4: disable
-Date: Tue, 18 Nov 2025 01:10:56 +0000
-Message-ID: <462746.patch.f9996ad70007@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.django: 4.x -> 5.x
+Date: Tue, 18 Nov 2025 01:10:57 +0000
+Message-ID: <462746.patch.bf99d6c4ca9a@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/f9996ad70007fff04af0402c6571a5ff1268159c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/bf99d6c4ca9a67ed22864bbe481fadb2b2f393c4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With django 4.2 LTS going EOL in this cycle it is time to switch the
+default off of it.
 ---
- pkgs/development/python-modules/django/4.nix | 2 +-
+ pkgs/top-level/python-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 570ee2e03b8b..30da46ef262e 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-   version = "4.2.26";
-   format = "pyproject";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c3cc9b4cc97..fbc2167f1f41 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3917,7 +3917,7 @@ self: super: with self; {
+   dj-static = callPackage ../development/python-modules/dj-static { };
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.8" || pythonAtLeast "3.14";
+   # LTS with mainsteam support
+-  django = self.django_4;
++  django = self.django_5;
  
-   src = fetchFromGitHub {
-     owner = "django";
+   django-admin-datta = callPackage ../development/python-modules/django-admin-datta { };
+ 
