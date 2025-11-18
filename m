@@ -1,50 +1,40 @@
-From: "znaniye" <zn4niye@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfreebuds: relax all deps, add tests
+Subject: [PATCH 1/2] python3Packages.llama-index-llms-ollama: 0.7.4 -> 0.9.0
 Date: Tue, 18 Nov 2025 15:49:53 +0000
-Message-ID: <462925.patch.63cf11f9969f@nixpkgs.nixlore.dev>
-In-Reply-To: <462925@nixpkgs.nixlore.dev>
-References: <462925@nixpkgs.nixlore.dev>
+Message-ID: <462926.patch.af66b7d00f47@nixpkgs.nixlore.dev>
+In-Reply-To: <462926@nixpkgs.nixlore.dev>
+References: <462926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462925/commits/63cf11f9969f798e7dd9ad0ab2f7593c129e3d7b
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462926/commits/af66b7d00f478da029119807cff136fd88c7b526
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Set pythonRelaxDeps to true
-- Add upstream test suite (battery, config, gestures, low_latency, event_bus)
 ---
- pkgs/by-name/op/openfreebuds/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../python-modules/llama-index-llms-ollama/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openfreebuds/package.nix b/pkgs/by-name/op/openfreebuds/package.nix
-index 54ef895ed4dc..f8c259042295 100644
---- a/pkgs/by-name/op/openfreebuds/package.nix
-+++ b/pkgs/by-name/op/openfreebuds/package.nix
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+index d2cc8c0fb696..d8742d95bff0 100644
+--- a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
++++ b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+@@ -10,7 +10,7 @@
  
+ buildPythonPackage rec {
+   pname = "llama-index-llms-ollama";
+-  version = "0.7.4";
++  version = "0.9.0";
    pyproject = true;
  
--  pythonRelaxDeps = [ "psutil" ];
-+  pythonRelaxDeps = true;
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_llms_ollama";
+     inherit version;
+-    hash = "sha256-AG2/QHpr9JYS0/8loXhw2QTYg9MSerFjRguJ0WUlDKI=";
++    hash = "sha256-zfoWf36oB0+/1Qs+gBU9bQX6O05y5TCxjcVPd1GFA9E=";
+   };
  
-   build-system = with python3Packages; [
-     pdm-backend
-@@ -33,6 +33,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   buildInputs = [ qt6.qtbase ];
- 
-+  nativeCheckInputs = with python3Packages; [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "openfreebuds/driver/huawei/test/"
-+    "openfreebuds/test/test_event_bus.py"
-+  ];
-+
-   dependencies = with python3Packages; [
-     aiocmd
-     aiohttp
+   build-system = [ hatchling ];
