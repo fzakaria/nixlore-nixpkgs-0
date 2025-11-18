@@ -1,31 +1,19 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astrolog: fix atlas hash
-Date: Tue, 18 Nov 2025 08:24:49 +0000
-Message-ID: <462822.patch.63b6756fa9e3@nixpkgs.nixlore.dev>
-In-Reply-To: <462822@nixpkgs.nixlore.dev>
-References: <462822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.36.0 -> 0.37.1
+Date: Tue, 18 Nov 2025 08:29:04 +0000
+Message-ID: <462773.r3476150691@nixpkgs.nixlore.dev>
+In-Reply-To: <462773@nixpkgs.nixlore.dev>
+References: <462773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462822/commits/63b6756fa9e3d6b60e64ba91ee3e283ff17d5449
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462773#pullrequestreview-3476150691
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/astrolog/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/as/astrolog/package.nix b/pkgs/by-name/as/astrolog/package.nix
-index 50fe03eab302..cfd8af5027d3 100644
---- a/pkgs/by-name/as/astrolog/package.nix
-+++ b/pkgs/by-name/as/astrolog/package.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation {
-       };
-       atlas = fetchurl {
-         url = "http://astrolog.org/ftp/atlas/atlasbig.as";
--        hash = "sha256-5DVfW3IaOwOguH9cv2opr1gIWo+K/Q2bLtRM35oD/EM=";
-+        hash = "sha256-sEiuc7azeBA5959QOIo0qllXqHo7LABGV4sB08xNWsM=";
-       };
-     in
-     ''
+binary runs, `atlantis version` shows correct version
+
+Reviewed-by: jpotier <jpotier@users.noreply.github.com>
