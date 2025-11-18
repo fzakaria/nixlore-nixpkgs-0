@@ -1,66 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.traitlets: refactor
-Date: Tue, 18 Nov 2025 01:09:31 +0000
-Message-ID: <462746.patch.7572f8c185dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.attrs: 25.3.0 -> 25.4.0
+Date: Tue, 18 Nov 2025 01:09:32 +0000
+Message-ID: <462746.patch.5acb4b53426c@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/7572f8c185dcdb3b33f3a7f224e951baaa279de1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/5acb4b53426c2eb97773ec4d3e24553dbe90ce90
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/python-attrs/attrs/releases/tag/25.4.0
 ---
- .../python-modules/traitlets/default.nix      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/attrs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/traitlets/default.nix b/pkgs/development/python-modules/traitlets/default.nix
-index 8f469403ed14..086c2590a8ad 100644
---- a/pkgs/development/python-modules/traitlets/default.nix
-+++ b/pkgs/development/python-modules/traitlets/default.nix
-@@ -1,8 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  pythonOlder,
-+  fetchFromGitHub,
-   pythonAtLeast,
+diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
+index 540ba092eff9..0ee291b37cec 100644
+--- a/pkgs/development/python-modules/attrs/default.nix
++++ b/pkgs/development/python-modules/attrs/default.nix
+@@ -10,13 +10,13 @@
  
-   # build-system
-@@ -17,16 +16,16 @@
  buildPythonPackage rec {
-   pname = "traitlets";
-   version = "5.14.3";
--  format = "pyproject";
-+  pyproject = true;
+   pname = "attrs";
+-  version = "25.3.0";
++  version = "25.4.0";
+   disabled = pythonOlder "3.7";
+   format = "pyproject";
  
--  disabled = pythonOlder "3.7";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-ntBXnTUCyUtLNzKsEgN1zalvkjEUUihH3ks7uYuWtrc=";
-+  src = fetchFromGitHub {
-+    owner = "ipython";
-+    repo = "traitlets";
-+    tag = "v${version}";
-+    hash = "sha256-lWtgzXW1ffzl1jkFaq99X0dU8agulUMHaghsYKX+8Dk=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ddfO/H+1dnR7LIG0RC1NShzgkAlzUnwBHRAw/Tv0rxs=";
++    hash = "sha256-FtWWm4fwhZ7zOkizXVWsG+bkKuSdXoU7WX23DDXFfhE=";
    };
  
--  nativeBuildInputs = [ hatchling ];
-+  build-system = [ hatchling ];
+   patches = [
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   postInstall = ''
+     # Install tests as the tests output.
+     mkdir $testout
+-    cp -R conftest.py tests $testout
++    cp -R tests $testout
+   '';
  
-   nativeCheckInputs = [
-     argcomplete
-@@ -37,7 +36,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # https://github.com/ipython/traitlets/issues/902
-     "test_complete_custom_completers"
--  ] ++ lib.optionals (pythonAtLeast "3.14") [
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.14") [
-     # https://github.com/ipython/traitlets/issues/925
-     "test_complete_simple_app"
-     "test_complete_subcommands_subapp1"
+   pythonImportsCheck = [ "attr" ];
