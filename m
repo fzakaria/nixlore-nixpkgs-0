@@ -1,64 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.zope-exceptions: 5.2 -> 6.0
-Date: Tue, 18 Nov 2025 01:09:54 +0000
-Message-ID: <462746.patch.509ff2001670@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.zope-testrunner: 6.6.1 -> 8.1
+Date: Tue, 18 Nov 2025 01:09:55 +0000
+Message-ID: <462746.patch.15eb9596bc10@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/509ff20016707cbeac4166d9fafc923ba5ebd849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/15eb9596bc1004bf1e80d67ca1728dadddba198d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.exceptions/compare/5.2...6.0
+Diff: https://github.com/zopefoundation/zope.testrunner/compare/6.6.1...8.1
 
-Changelog: https://github.com/zopefoundation/zope.exceptions/blob/6.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.testrunner/blob/8.1/CHANGES.rst
 ---
- .../python-modules/zope-exceptions/default.nix      | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/zope-testrunner/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-exceptions/default.nix b/pkgs/development/python-modules/zope-exceptions/default.nix
-index 8141e1a90165..96f7aaf9ae26 100644
---- a/pkgs/development/python-modules/zope-exceptions/default.nix
-+++ b/pkgs/development/python-modules/zope-exceptions/default.nix
-@@ -2,31 +2,32 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   setuptools,
-   zope-interface,
- }:
+diff --git a/pkgs/development/python-modules/zope-testrunner/default.nix b/pkgs/development/python-modules/zope-testrunner/default.nix
+index 85ef9af02889..6947177911c6 100644
+--- a/pkgs/development/python-modules/zope-testrunner/default.nix
++++ b/pkgs/development/python-modules/zope-testrunner/default.nix
+@@ -9,19 +9,19 @@
  
  buildPythonPackage rec {
-   pname = "zope-exceptions";
--  version = "5.2";
-+  version = "6.0";
+   pname = "zope-testrunner";
+-  version = "6.6.1";
++  version = "8.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.exceptions";
+     repo = "zope.testrunner";
      tag = version;
--    hash = "sha256-jbzUUB6ifTfxiGEiyAmsDoDLyRVuZPgIsN8mCNJkv4Q=";
-+    hash = "sha256-LLKS/O1sfrHRfEgbb3GO+/hBtIC9CvfNjorqiKTgujo=";
+-    hash = "sha256-cvZXQzbIUBq99P0FYSydG1tLNBMFTTvuMvqWGaNFhJc=";
++    hash = "sha256-MqlS/VkLAv9M1WtJ6t2nPMZPH+Cz5wfy2VhtCx/Fwmw=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools<74" "setuptools"
 +      --replace-fail "setuptools ==" "setuptools >="
-+  '';
-+
-   build-system = [
-     setuptools
-   ];
+   '';
  
-   dependencies = [
--    setuptools
-     zope-interface
-   ];
- 
+   build-system = [ setuptools ];
