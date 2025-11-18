@@ -1,16 +1,24 @@
-From: "alex-sever-h" <alex-sever-h@users.noreply.github.com>
+From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kalk: Orca gets installed and permanently turned on
-Date: Tue, 18 Nov 2025 12:22:12 +0000
-Message-ID: <462864.c3547377699@nixpkgs.nixlore.dev>
-In-Reply-To: <462864@nixpkgs.nixlore.dev>
-References: <462864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-containers: allow hard-coding container veth MAC address & add IPv6 SLAAC test case
+Date: Tue, 18 Nov 2025 12:22:19 +0000
+Message-ID: <462775.rc2537954048@nixpkgs.nixlore.dev>
+In-Reply-To: <462775.patch.a2cd0a2cf7ea@nixpkgs.nixlore.dev>
+References: <462775@nixpkgs.nixlore.dev> <462775.patch.a2cd0a2cf7ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462864#issuecomment-3547377699
-X-GitHub-Login: alex-sever-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462775#discussion_r2537954048
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Orca is pulled by both gnome.nix and plasma6.nix, and I don't see what the problem is if it is installed.
-However, it should be able to disable it through  KDE accessibility UI, where it is shown as disabled, yet I still hear voice.
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -499,6 +518,7 @@ let
+>      hostAddress6 = null;
+>      localAddress = null;
+>      localAddress6 = null;
+> +    macAddress = null;
+
+The host-side of the interface has his own unique MAC address as well, one day we might want to add the possibility to customize it as well.
+
+Have you considered naming this option `localMacAddress`, following the pattern of IP addresses?
