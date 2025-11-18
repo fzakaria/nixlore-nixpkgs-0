@@ -1,59 +1,72 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.rasterio: 1.4.3 -> 1.4.4
-Date: Tue, 18 Nov 2025 19:15:47 +0000
-Message-ID: <462971.patch.d1d841bd5dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.rasterio: use non-Python gdal
+Date: Tue, 18 Nov 2025 19:15:48 +0000
+Message-ID: <462971.patch.e74ea94ba607@nixpkgs.nixlore.dev>
 In-Reply-To: <462971@nixpkgs.nixlore.dev>
 References: <462971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971/commits/d1d841bd5dc352e2d7e8cd9849e4618905e054c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971/commits/e74ea94ba607daa2f73c233726cd9ae7684f2219
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rasterio/rasterio/compare/1.4.3...1.4.4
-
-Changelog: https://github.com/rasterio/rasterio/blob/1.4.4/CHANGES.txt
 ---
- pkgs/development/python-modules/rasterio/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../development/python-modules/rasterio/default.nix | 13 +++++++++++--
+ pkgs/top-level/python-packages.nix                  |  4 +++-
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index 53c1513e2c9d..7559ae2a821d 100644
+index 7559ae2a821d..dd0af137a3df 100644
 --- a/pkgs/development/python-modules/rasterio/default.nix
 +++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -36,19 +36,19 @@
+@@ -6,10 +6,12 @@
  
- buildPythonPackage rec {
-   pname = "rasterio";
--  version = "1.4.3";
-+  version = "1.4.4";
-   pyproject = true;
+   # build-system
+   cython,
+-  gdal,
+   numpy,
+   setuptools,
  
-   src = fetchFromGitHub {
-     owner = "rasterio";
-     repo = "rasterio";
-     tag = version;
--    hash = "sha256-InejYBRa4i0E2GxEWbtBpaErtcoYrhtypAlRtMlUoDk=";
-+    hash = "sha256-6y55JJ3R/JEEneM10UPHIDpSopaybY5XHJPiU+77ke4=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "cython~=3.0.2" cython
-+      --replace-fail "cython~=3.1.0" cython
-   '';
++  # non-Python dependencies
++  gdal-cpp,
++
+   # dependencies
+   affine,
+   attrs,
+@@ -53,11 +55,18 @@ buildPythonPackage rec {
  
    build-system = [
-@@ -58,6 +58,10 @@ buildPythonPackage rec {
+     cython
+-    gdal
+     numpy
      setuptools
    ];
  
-+  pythonRelaxDeps = [
-+    "click"
++  nativeBuildInputs = [
++    gdal-cpp # for gdal-config
 +  ];
 +
-   dependencies = [
-     affine
-     attrs
++  buildInputs = [
++    gdal-cpp
++  ];
++
+   pythonRelaxDeps = [
+     "click"
+   ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c2c2d0767b9c..7ab795766dec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15903,7 +15903,9 @@ self: super: with self; {
+ 
+   raspyrfm-client = callPackage ../development/python-modules/raspyrfm-client { };
+ 
+-  rasterio = callPackage ../development/python-modules/rasterio { };
++  rasterio = callPackage ../development/python-modules/rasterio {
++    gdal-cpp = pkgs.gdal;
++  };
+ 
+   ratarmount = callPackage ../development/python-modules/ratarmount { };
+ 
