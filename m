@@ -1,13 +1,13 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch2pr: 0.38.0 -> 0.39.0
-Date: Tue, 18 Nov 2025 12:29:17 +0000
-Message-ID: <462828.c3547421208@nixpkgs.nixlore.dev>
-In-Reply-To: <462828@nixpkgs.nixlore.dev>
-References: <462828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.2.3.1 -> 6.2.4
+Date: Tue, 18 Nov 2025 12:32:28 +0000
+Message-ID: <462875.c3547440933@nixpkgs.nixlore.dev>
+In-Reply-To: <462875@nixpkgs.nixlore.dev>
+References: <462875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462828#issuecomment-3547421208
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462875#issuecomment-3547440933
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
