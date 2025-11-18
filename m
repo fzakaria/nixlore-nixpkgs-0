@@ -1,29 +1,42 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cross: Fix shebang of installed python scripts
-Date: Tue, 18 Nov 2025 20:16:37 +0000
-Message-ID: <462993.c3549426933@nixpkgs.nixlore.dev>
-In-Reply-To: <462993@nixpkgs.nixlore.dev>
-References: <462993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cowsay: cowthink fix #462638
+Date: Tue, 18 Nov 2025 20:18:00 +0000
+Message-ID: <462949.rc2539603218@nixpkgs.nixlore.dev>
+In-Reply-To: <462949.patch.cac36c26545f@nixpkgs.nixlore.dev>
+References: <462949@nixpkgs.nixlore.dev> <462949.patch.cac36c26545f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462993#issuecomment-3549426933
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462949#discussion_r2539603218
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/co/cowsay/package.nix b/pkgs/by-name/co/cowsay/package.nix
+> @@ -31,8 +31,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        rm $out/bin/cowthink
+> +        cat > $out/bin/cowthink << EOF
+> +    #!/usr/bin/env perl
+> +    \$0 = "cowthink";
+> +    \$ENV{COWPATH} = "\$ENV{COWPATH}" . (\$ENV{COWPATH} ? ":" : "") . "$out/share/cowsay/cows";
+> +    do "$out/bin/.cowsay-wrapped";
+> +    EOF
+> +        chmod +x $out/bin/cowthink
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+    wrapProgram $out/bin/cowsay \
+      --suffix COWPATH : $out/share/cowsay/cows
 
-Command: `nixpkgs-review pr 462993 --package pkgsLLVM.python313Packages.pytest`
-Commit: `45781cc53ed1d218bae636a4c75d61f4457e38f0`
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- pkgsLLVM.python313Packages.pytest
-- pkgsLLVM.python313Packages.pytest.dist (pkgsLLVM.python313Packages.pytest.dist.dist, pkgsLLVM.python313Packages.pytest.dist.testout)
-- pkgsLLVM.python313Packages.pytest.testout (pkgsLLVM.python313Packages.pytest.testout.dist, pkgsLLVM.python313Packages.pytest.testout.testout)
+    # Replace the cowthink symlink with a Perl wrapper that sets $0 correctly
+    # This is necessary because exec -a doesn't work for Perl scripts
+    rm $out/bin/cowthink
+    cat > $out/bin/cowthink << EOF
+    #!/usr/bin/env perl
+    \$0 = "cowthink";
+    \$ENV{COWPATH} = "\$ENV{COWPATH}" . (\$ENV{COWPATH} ? ":" : "") . "$out/share/cowsay/cows";
+    do "$out/bin/.cowsay-wrapped";
+    EOF
+    chmod +x $out/bin/cowthink
+```
+no need to play with indentation, just keep things level
