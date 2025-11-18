@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] visual-paradigm-ce: 17.3.20250906 -> 17.3.20251156
-Date: Tue, 18 Nov 2025 17:48:47 +0000
-Message-ID: <462939.merged.1763488127@nixpkgs.nixlore.dev>
-In-Reply-To: <462939@nixpkgs.nixlore.dev>
-References: <462939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlang: 0.6.5 -> 0.6.6
+Date: Tue, 18 Nov 2025 17:52:26 +0000
+Message-ID: <462941.merged.1763488346@nixpkgs.nixlore.dev>
+In-Reply-To: <462941@nixpkgs.nixlore.dev>
+References: <462941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462939
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462941
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f82decc812befc082b5eba1ae1161f80b9ce40a7.
+Merged into master as 03616659b32262d93126c13af6c2c61a20c80051.
