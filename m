@@ -1,41 +1,81 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows: make cachix optional
-Date: Tue, 18 Nov 2025 12:14:04 +0000
-Message-ID: <462872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows: make cachix optional
+Date: Tue, 18 Nov 2025 12:14:05 +0000
+Message-ID: <462872.patch.807d304380dc@nixpkgs.nixlore.dev>
+In-Reply-To: <462872@nixpkgs.nixlore.dev>
+References: <462872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462872/commits/807d304380dc092aed388996c8a69c61eb1adb1c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If cachix fails to install, we don't actually need to error out - we can still continue at the cost of building stuff more than required. That's better than erroring out, just because cachix has another hiccup, especially for the Merge Queue.
-
-Resolves #462870
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+If cachix fails to install, we don't actually need to error out - we can
+still continue at the cost of building stuff more than required. That's
+better than erroring out, just because cachix has another hiccup,
+especially for the Merge Queue.
 ---
+ .github/workflows/build.yml | 1 +
+ .github/workflows/check.yml | 1 +
+ .github/workflows/eval.yml  | 1 +
+ .github/workflows/lint.yml  | 2 ++
+ 4 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462872
-base-commit: 6f374686605df381de8541c072038472a5ea2e2d
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 2050789b6718..1d3e035bfdc1 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -68,6 +68,7 @@ jobs:
+           extra_nix_config: sandbox = true
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
++        continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+           name: ${{ vars.CACHIX_NAME || 'nixpkgs-gha' }}
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 6d26cb9ed229..05cb9fca03f4 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -88,6 +88,7 @@ jobs:
+       - uses: cachix/install-nix-action@7ec16f2c061ab07b235a7245e06ed46fe9a1cab6 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
++        continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+           name: ${{ vars.CACHIX_NAME || 'nixpkgs-gha' }}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 088ff13f4008..63144133467c 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -103,6 +103,7 @@ jobs:
+         uses: cachix/install-nix-action@7ec16f2c061ab07b235a7245e06ed46fe9a1cab6 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
++        continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+           name: ${{ vars.CACHIX_NAME || 'nixpkgs-gha' }}
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 29154eea1dba..d9de58a5f028 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -73,6 +73,7 @@ jobs:
+       - uses: cachix/install-nix-action@7ec16f2c061ab07b235a7245e06ed46fe9a1cab6 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
++        continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+           name: ${{ vars.CACHIX_NAME || 'nixpkgs-gha' }}
+@@ -102,6 +103,7 @@ jobs:
+       - uses: cachix/install-nix-action@7ec16f2c061ab07b235a7245e06ed46fe9a1cab6 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
++        continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+           name: ${{ vars.CACHIX_NAME || 'nixpkgs-gha' }}
