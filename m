@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python312Packages.mypy-boto3-glue: 1.40.63 -> 1.40.75
-Date: Tue, 18 Nov 2025 11:54:31 +0000
-Message-ID: <462869.patch.1a96a1471403@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python312Packages.mypy-boto3-guardduty: 1.40.70 -> 1.40.75
+Date: Tue, 18 Nov 2025 11:54:32 +0000
+Message-ID: <462869.patch.941351702998@nixpkgs.nixlore.dev>
 In-Reply-To: <462869@nixpkgs.nixlore.dev>
 References: <462869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462869/commits/1a96a1471403fca924af5a26a73aff92bfc60ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462869/commits/941351702998902f62fe430475cfcb798e56c550
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index b1c9d6b27453..d8bcd219772b 100644
+index d8bcd219772b..2cfda299ec9f 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -574,8 +574,8 @@ in
-       "sha256-NkEe4fOx9ZH6SHfa3A8UHXLyxIgjVGvy4UL+HkUiCDA=";
+@@ -593,8 +593,8 @@ in
+       "sha256-5o+ypZ8WRwWjRIcwVGT3MEkKziqI7/OXKWCULlumfFY=";
  
-   mypy-boto3-glue =
--    buildMypyBoto3Package "glue" "1.40.63"
--      "sha256-1nuI+XZIfxrcCxdyyK090Gqq6UojBGkkq9TRu1PbJLk=";
-+    buildMypyBoto3Package "glue" "1.40.75"
-+      "sha256-lADLZSSizgDSKf2Ch1iOY43zKDw9GRYf5ymoErKcitw=";
-   mypy-boto3-grafana =
-     buildMypyBoto3Package "grafana" "1.40.54"
-       "sha256-GeYE+d3wv+KTcS0ve0ftTLXazGS5a5KMQmVMXMl9jtM=";
+   mypy-boto3-guardduty =
+-    buildMypyBoto3Package "guardduty" "1.40.70"
+-      "sha256-PU2iK6SvT63HOSH+ttLH/gOZRUtBI5GriJfzqFpNjRM=";
++    buildMypyBoto3Package "guardduty" "1.40.75"
++      "sha256-x5sFdgdMa0oDHp6D2UJgUNHRLVsHh8LqWOeG+FTbW74=";
+ 
+   mypy-boto3-health =
+     buildMypyBoto3Package "health" "1.40.64"
