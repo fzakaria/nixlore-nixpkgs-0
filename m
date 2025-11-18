@@ -1,123 +1,167 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.graspologic: 3.4.1 -> 3.4.4
-Date: Tue, 18 Nov 2025 13:14:10 +0000
-Message-ID: <462893.patch.481f21a3e7b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.graphrag: 2.4.0 -> 2.7.0
+Date: Tue, 18 Nov 2025 13:14:11 +0000
+Message-ID: <462893.patch.1550a4d46417@nixpkgs.nixlore.dev>
 In-Reply-To: <462893@nixpkgs.nixlore.dev>
 References: <462893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462893/commits/481f21a3e7b263cca4211ef89758b9cb6587a4b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462893/commits/1550a4d4641774fddd760b71bfef75cac9f5013f
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/graspologic-org/graspologic/compare/refs/tags/v3.4.1...refs/tags/v3.4.4
+Diff: https://github.com/microsoft/graphrag/compare/v.2.4.0...v2.7.0
 
-Changelog: https://github.com/graspologic-org/graspologic/releases/tag/v3.4.4
+Changelog: https://github.com/microsoft/graphrag/releases/tag/v2.7.0
 ---
- .../python-modules/graspologic/default.nix    | 41 ++++++++++++++-----
- 1 file changed, 31 insertions(+), 10 deletions(-)
+ .../python-modules/graphrag/default.nix       | 56 ++++++++++++-------
+ 1 file changed, 36 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/graspologic/default.nix b/pkgs/development/python-modules/graspologic/default.nix
-index bf443cb2d9e7..4b47a2761fff 100644
---- a/pkgs/development/python-modules/graspologic/default.nix
-+++ b/pkgs/development/python-modules/graspologic/default.nix
-@@ -3,12 +3,15 @@
-   stdenv,
+diff --git a/pkgs/development/python-modules/graphrag/default.nix b/pkgs/development/python-modules/graphrag/default.nix
+index f44129f282af..b6cfe85c613c 100644
+--- a/pkgs/development/python-modules/graphrag/default.nix
++++ b/pkgs/development/python-modules/graphrag/default.nix
+@@ -1,38 +1,44 @@
+ {
+   lib,
++  stdenv,
    buildPythonPackage,
    fetchFromGitHub,
+-  poetry-core,
+-  poetry-dynamic-versioning,
 +
 +  # build-system
-   poetry-core,
-   poetry-dynamic-versioning,
--  pytestCheckHook,
--  testfixtures,
++  setuptools,
 +
 +  # dependencies
-   anytree,
-   beartype,
+   aiofiles,
+-  aiolimiter,
++  azure-cosmos,
+   azure-identity,
+   azure-search-documents,
+   azure-storage-blob,
+-  datashaper,
+   devtools,
+   environs,
+   fnllm,
 +  future,
-   gensim,
-   graspologic-native,
-   hyppo,
-@@ -23,20 +26,34 @@
-   statsmodels,
+   graspologic,
+   json-repair,
+   lancedb,
+-  matplotlib,
++  litellm,
+   networkx,
+   nltk,
+   numpy,
+   openai,
+   pandas,
+-  pyaml-env,
+   pyarrow,
+   pydantic,
+   python-dotenv,
+   pyyaml,
+-  rich,
+-  tenacity,
++  spacy,
++  textblob,
+   tiktoken,
++  tqdm,
+   typer,
    typing-extensions,
    umap-learn,
 +
 +  # tests
-+  pytestCheckHook,
-+  testfixtures,
- }:
+   nbformat,
+   pytest-asyncio,
+   pytestCheckHook,
+@@ -40,54 +46,55 @@
  
  buildPythonPackage rec {
-   pname = "graspologic";
--  version = "3.4.1";
-+  version = "3.4.4";
+   pname = "graphrag";
+-  version = "2.4.0";
++  version = "2.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "graspologic-org";
-     repo = "graspologic";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-taX/4/uCQXW7yFykVHY78hJIGThEIycHwrEOZ3h1LPY=";
+     owner = "microsoft";
+     repo = "graphrag";
+-    tag = "v.${version}";
+-    hash = "sha256-a8t6Nl9W/Cr7eueAvJ3dbz5G0oIhddqFMIm7HeZ8N9A=";
 +    tag = "v${version}";
-+    hash = "sha256-ulsb7jD/tIVEISjnNRif7VO+ZcXCAGIFl1SNZhOC7ik=";
++    hash = "sha256-F0MiC+14KOjCVwlcZpNo15SqDOfSYsVwH8qNQTHBKPQ=";
    };
  
-+  # Fix numpy 2 compat
-+  postPatch = ''
-+    substituteInPlace graspologic/utils/utils.py \
-+      --replace-fail "np.float_" "np.float64"
-+    substituteInPlace graspologic/embed/omni.py \
-+      --replace-fail \
-+        "A = np.array(graphs, copy=False, ndmin=3)" \
-+        "A = np.asarray(graphs)"
-+  '';
-+
    build-system = [
-     poetry-core
-     poetry-dynamic-versioning
-@@ -45,12 +62,14 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     "beartype"
-     "hyppo"
-+    "numpy"
-     "scipy"
+-    poetry-core
+-    poetry-dynamic-versioning
++    setuptools
    ];
+ 
+   pythonRelaxDeps = true;
  
    dependencies = [
-     anytree
-     beartype
+     aiofiles
+-    aiolimiter
++    azure-cosmos
+     azure-identity
+     azure-search-documents
+     azure-storage-blob
+-    datashaper
+     devtools
+     environs
+     fnllm
 +    future
-     gensim
-     graspologic-native
-     hyppo
-@@ -82,19 +101,21 @@ buildPythonPackage rec {
+     graspologic
+     json-repair
+     lancedb
+-    matplotlib
++    litellm
+     networkx
+     nltk
+     numpy
+     openai
+     pandas
+-    pyaml-env
+     pyarrow
+     pydantic
+     python-dotenv
+     pyyaml
+-    rich
+-    tenacity
++    spacy
++    textblob
+     tiktoken
++    tqdm
+     typer
+     typing-extensions
+     umap-learn
+-  ];
++  ]
++  ++ fnllm.optional-dependencies.azure
++  ++ fnllm.optional-dependencies.openai;
  
-   disabledTestPaths = [
-     "docs"
--    "tests/test_sklearn.py"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # SIGABRT
-     "tests/test_plot.py"
-     "tests/test_plot_matrix.py"
+   env.NUMBA_CACHE_DIR = "$TMPDIR";
+ 
+@@ -101,11 +108,20 @@ buildPythonPackage rec {
+ 
+   enabledTestPaths = [ "tests/unit" ];
+ 
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Flaky
++    "tests/unit/litellm_services/test_rate_limiter.py"
++  ];
 +
-+    # Hang forever
-+    "tests/pipeline/embed/"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Package for graph statistical algorithms";
-     homepage = "https://graspologic-org.github.io/graspologic";
--    changelog = "https://github.com/graspologic-org/graspologic/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ bcdarwin ];
-+    changelog = "https://github.com/graspologic-org/graspologic/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-   };
- }
+   disabledTests = [
+     # touch the network
++    "test_basic_functionality"
+     "test_child"
+     "test_dotprefix"
+     "test_find"
++    "test_load_strategy_sentence"
++    "test_mixed_whitespace_handling"
++    "test_multiple_documents"
+     "test_run_extract_entities_multiple_documents"
+     "test_run_extract_entities_single_document"
+     "test_sort_context"
