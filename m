@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctor: move to pkgs/by-name, refresh gemset
-Date: Tue, 18 Nov 2025 11:00:57 +0000
-Message-ID: <451430.c3546958616@nixpkgs.nixlore.dev>
-In-Reply-To: <451430@nixpkgs.nixlore.dev>
-References: <451430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tarball: generate packages.json in nix
+Date: Tue, 18 Nov 2025 19:05:10 +0000
+Message-ID: <451424.rc2539356065@nixpkgs.nixlore.dev>
+In-Reply-To: <451424.rc2500140305@nixpkgs.nixlore.dev>
+References: <451424@nixpkgs.nixlore.dev> <451424.rc2500140305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451430#issuecomment-3546958616
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451424#discussion_r2539356065
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yacinehmito it looks like you missed the invitation to the nixpkgs-maintainers team when the team was introduced. That's why you can't requested for review by CI on these PRs. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for details.
+> diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+> @@ -44,11 +51,7 @@ pkgs.releaseTools.sourceTarball {
+>    checkPhase = ''
+>      echo "generating packages.json"
+>  
+> -    (
+> -      echo -n '{"version":2,"packages":'
+> -      NIX_STATE_DIR=$TMPDIR NIX_PATH= nix-env -f $src -qa --meta --json --show-trace --arg config 'import ${./packages-config.nix}'
+> -      echo -n '}'
+> -    ) | sed "s|$src/||g" | jq -c > packages.json
+
+Moved the evaluation over to using nix-instantiate which now evals it at build time and not at eval time.
