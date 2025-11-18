@@ -1,17 +1,15 @@
-From: "Reinitialized" <Reinitialized@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server-library: dns-server-v14.0.0 -> dns-server-v14.1.0
-Date: Tue, 18 Nov 2025 07:32:10 +0000
-Message-ID: <461950.c3545911431@nixpkgs.nixlore.dev>
-In-Reply-To: <461950@nixpkgs.nixlore.dev>
-References: <461950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby: re-enable yjit, and fix, on cross
+Date: Tue, 18 Nov 2025 07:33:00 +0000
+Message-ID: <461684.merged.1763451180@nixpkgs.nixlore.dev>
+In-Reply-To: <461684@nixpkgs.nixlore.dev>
+References: <461684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461950#issuecomment-3545911431
-X-GitHub-Login: Reinitialized
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461684
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies if this is improper, I am only beginning to immerse myself into the NixOS ecosystem.
-
-It should be noted as of November 16, 2025, Technitium DNS Server has released V14.1, making V14.0.1 already out of date. [See here for official changelog](https://github.com/TechnitiumSoftware/DnsServer/blob/master/CHANGELOG.md).
+Merged into master as cce25db60e4e57d2a374bb7355cb1e641284167a.
