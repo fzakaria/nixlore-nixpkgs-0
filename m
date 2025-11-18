@@ -1,39 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.64.2 -> 2.65.0
-Date: Tue, 18 Nov 2025 13:40:04 +0000
-Message-ID: <462629.c3547698547@nixpkgs.nixlore.dev>
-In-Reply-To: <462629@nixpkgs.nixlore.dev>
-References: <462629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.37.0 -> 1.38.0
+Date: Tue, 18 Nov 2025 13:45:24 +0000
+Message-ID: <462656.r3477944171@nixpkgs.nixlore.dev>
+In-Reply-To: <462656@nixpkgs.nixlore.dev>
+References: <462656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462629#issuecomment-3547698547
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462656#pullrequestreview-3477944171
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462629`
-Commit: `f9bc196b37b180a60383460b95ccd6d9c3876e46`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- nixpkgs-manual
-
-  :white_check_mark: 1 package built:
-
-- pyfa
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- nixpkgs-manual
-- pyfa
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
