@@ -1,86 +1,15 @@
-From: "JeffersonBledsoe" <JeffersonBledsoe@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox: Missing audio codecs on macOS (firefox, forks & firefox-bin)
-Date: Tue, 18 Nov 2025 15:33:47 +0000
-Message-ID: <462923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-11-10 -> 0-unstable-2025-11-18
+Date: Tue, 18 Nov 2025 15:33:55 +0000
+Message-ID: <462843.c3548207803@nixpkgs.nixlore.dev>
+In-Reply-To: <462843@nixpkgs.nixlore.dev>
+References: <462843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462923
-X-GitHub-Login: JeffersonBledsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462843#issuecomment-3548207803
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.05)
-
-### Describe the bug
-
-After installing librewolf or firefox, there are missing audio codecs preventing most audio from faililng to play in the browser. This doesn't happen on my nixOS setup.
-
-### Steps to reproduce
-
-1. Open firefox
-2. Visit about:support
-3. Scroll down to "Codecs" and see that
-
-Another test:
-1. Visit https://midimusic.github.io/browsertest/#self
-2. Try to play some of the audio
-
-### Expected behaviour
-
-The audio codecs should be available
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/9979596b-9c29-44fa-a489-44050740a60a)
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 23.6.0, macOS 14.8.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `""`
- - nixpkgs: `/nix/store/204ayf5nx01nfw3wfi12rl1cpylr19al-source`
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@squalus @DominicWrege @fpletz @LordGrimmauld
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/462923
+@NixOS/nixpkgs-merge-bot merge
