@@ -1,15 +1,16 @@
 From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mautrix-{gmessages,meta,signal,slack,whatsapp}: remove olm in favor of goolm
-Date: Tue, 18 Nov 2025 11:55:20 +0000
-Message-ID: <443522.closed.1763466920@nixpkgs.nixlore.dev>
-In-Reply-To: <443522@nixpkgs.nixlore.dev>
-References: <443522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meowlnir: 0.7.0 -> 26.01
+Date: Tue, 18 Nov 2025 12:00:33 +0000
+Message-ID: <443460.c3547283129@nixpkgs.nixlore.dev>
+In-Reply-To: <443460@nixpkgs.nixlore.dev>
+References: <443460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443460#issuecomment-3547283129
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Sigmanificient, can you review this? Something like this should work:
+`nixpkgs-review pr 443460 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
