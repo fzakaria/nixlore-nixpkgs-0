@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ancient ref in the repo
-Date: Tue, 18 Nov 2025 21:20:43 +0000
-Message-ID: <462718.c3549536185@nixpkgs.nixlore.dev>
-In-Reply-To: <462718@nixpkgs.nixlore.dev>
-References: <462718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cross: Fix shebang of installed python scripts
+Date: Tue, 18 Nov 2025 21:26:35 +0000
+Message-ID: <462993.r3479780909@nixpkgs.nixlore.dev>
+In-Reply-To: <462993@nixpkgs.nixlore.dev>
+References: <462993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462718#issuecomment-3549536185
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462993#pullrequestreview-3479780909
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/tree/origin
+Approved.
 
-This links is indeed confusing, but I have not found any other way to observe this anywhere. When I fetch refs with `git` locally, I don't see this. It doesn't appear in the list of branches anywhere.
+I was able to build the derivation from the issue, this should be gtg once CI is green.
 
-How did you find this and where else can you see it except in that link?
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
