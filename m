@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: drop reference to rustc
-Date: Tue, 18 Nov 2025 00:02:45 +0000
-Message-ID: <462712.r3474981051@nixpkgs.nixlore.dev>
-In-Reply-To: <462712@nixpkgs.nixlore.dev>
-References: <462712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: Disable AltiVec optimisations on non-ppc64le
+Date: Tue, 18 Nov 2025 00:10:14 +0000
+Message-ID: <462734.r3474994305@nixpkgs.nixlore.dev>
+In-Reply-To: <462734@nixpkgs.nixlore.dev>
+References: <462734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462712#pullrequestreview-3474981051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462734#pullrequestreview-3474994305
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Diff LGTM
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
