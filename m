@@ -1,45 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python314Packages.pytest-subprocess: fix tests
-Date: Tue, 18 Nov 2025 01:10:48 +0000
-Message-ID: <462746.patch.03f76f410eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.scikit-learn: 1.7.1 -> 1.7.2
+Date: Tue, 18 Nov 2025 01:10:49 +0000
+Message-ID: <462746.patch.b8e3da536540@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/03f76f410eee146ec1e61ebaabf90b993e930eb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/b8e3da536540d64cb4dff70d1ada3bd5d759d7ec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://scikit-learn.org/stable/whats_new/v1.7.html#version-1-7-2
 ---
- .../python-modules/pytest-subprocess/default.nix         | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/scikit-learn/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
-index 9b61a0526f83..d32aca5b45e4 100644
---- a/pkgs/development/python-modules/pytest-subprocess/default.nix
-+++ b/pkgs/development/python-modules/pytest-subprocess/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+  fetchpatch,
-   setuptools,
-   pytest,
-   pytestCheckHook,
-@@ -28,6 +29,14 @@ buildPythonPackage rec {
-     hash = "sha256-3vBYOk/P78NOjAbs3fT6py5QOOK3fX+AKtO4j5vxZfk=";
+diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+index 1aae2aafb6f9..17c8c6612ab4 100644
+--- a/pkgs/development/python-modules/scikit-learn/default.nix
++++ b/pkgs/development/python-modules/scikit-learn/default.nix
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   __structuredAttrs = true;
+ 
+   pname = "scikit-learn";
+-  version = "1.7.1";
++  version = "1.7.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -34,16 +34,13 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "scikit_learn";
+     inherit version;
+-    hash = "sha256-JLPx6XakZlqnTuD8qsK4/Mxq53yOB6sl2jum0ykrmAI=";
++    hash = "sha256-IOnkns0TBZjxyjih2FCQ4aYAFHucAvpvFdactT2Wj9o=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      # python 3.14 compat
-+      url = "https://github.com/aklajnert/pytest-subprocess/commit/be30d9a94ba45afb600717e3fcd95b8b2ff2c60e.patch";
-+      hash = "sha256-TYk/Zu2MF+ROEKTgZI1rzA2MlW2it++xElfGZS0Dn5s=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
+   postPatch = ''
+     substituteInPlace meson.build --replace-fail \
+       "run_command('sklearn/_build_utils/version.py', check: true).stdout().strip()," \
+       "'${version}',"
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "numpy>=2,<2.3.0" numpy \
+-      --replace-fail "scipy>=1.8.0,<1.16.0" scipy
+   '';
  
-   buildInputs = [ pytest ];
+   buildInputs = [
