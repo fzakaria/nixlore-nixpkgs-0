@@ -1,27 +1,38 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] uptime-kuma: 1.23.16 -> 2.0.2
-Date: Tue, 18 Nov 2025 11:19:06 +0000
-Message-ID: <455928.rc2537654347@nixpkgs.nixlore.dev>
-In-Reply-To: <455928.rc2535158351@nixpkgs.nixlore.dev>
-References: <455928@nixpkgs.nixlore.dev> <455928.rc2535158351@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 12:09:54 +0000
+Message-ID: <455928.r3477472095@nixpkgs.nixlore.dev>
+In-Reply-To: <455928@nixpkgs.nixlore.dev>
+References: <455928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455928#discussion_r2537654347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455928#pullrequestreview-3477472095
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/uptime-kuma/default.nix b/pkgs/servers/monitoring/uptime-kuma/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +      meta = {
-> +        description = "Fancy self-hosted monitoring tool";
-> +        mainProgram = "uptime-kuma-server";
-> +        homepage = "https://github.com/louislam/uptime-kuma";
-> +        changelog = "https://github.com/louislam/uptime-kuma/releases/tag/${finalAttrs.version}";
-> +        license = lib.licenses.mit;
-> +        maintainers = with lib.maintainers; [ julienmalka ];
-> +        # FileNotFoundError: [Errno 2] No such file or directory: 'xcrun'
+CI seems to be failing because of [Cloudflare's outage](https://www.cloudflarestatus.com/). After that's resolved someone should retry the CI.
 
-Perhaps :thinking: I'm not familiar with darwin and don't own any device I can test with, so I'm leaving that as it is (it was already here before this PR)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455928 --additional-package uptime-kuma_1.tests --additional-package uptime-kuma_2.tests`
+Commit: `5d369489c6ac4779138a61e194ae40867c6781c5`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 5 packages built:
+
+- nixpkgs-manual
+- uptime-kuma_1
+- uptime-kuma_1.tests.uptime-kuma
+- uptime-kuma_2
+- uptime-kuma_2.tests.uptime-kuma
