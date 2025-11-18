@@ -1,51 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dart: 3.9.4 -> 3.10.4
-Date: Tue, 18 Nov 2025 03:52:53 +0000
-Message-ID: <462771.patch.b9ed7e8071c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitwarden-desktop: use the vendored dart from sass-embedded
+Date: Tue, 18 Nov 2025 03:52:54 +0000
+Message-ID: <462771.patch.cdfe58996753@nixpkgs.nixlore.dev>
 In-Reply-To: <462771@nixpkgs.nixlore.dev>
 References: <462771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462771/commits/b9ed7e8071c1732dbe3f62479ee734ec25620dc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462771/commits/cdfe58996753cb9137d772aedecdae0d2f68e815
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Other dart versions might not work, like when we upgraded dart from
+3.9.3 to 3.10.4 and the build might even silently fail.
 ---
- pkgs/development/compilers/dart/sources.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/dart/sources.nix b/pkgs/development/compilers/dart/sources.nix
-index 7c0989f1eb2a..c05a71f55ae3 100644
---- a/pkgs/development/compilers/dart/sources.nix
-+++ b/pkgs/development/compilers/dart/sources.nix
-@@ -1,23 +1,23 @@
- let
--  version = "3.9.4";
-+  version = "3.10.4";
- in
- { fetchurl }:
- {
-   versionUsed = version;
-   "${version}-x86_64-darwin" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-macos-x64-release.zip";
--    hash = "sha256-8nkG1hUPn0B3r5xxBnGMjgOa66Ax3LQgVqMx+3Tj3S8=";
-+    hash = "sha256-KfbHwoxjWsg5UZMGw6wTcerJ++1P9Iub9Yw8980dduY=";
-   };
-   "${version}-aarch64-darwin" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-macos-arm64-release.zip";
--    hash = "sha256-2gqn816Usv8l69QrfJsh1DCu5ljibaBfZQn4ThUBlIA=";
-+    hash = "sha256-cktk96/jhHyGJMO2PKcJ6T9Jj1hmCQMffaSNjx+kkUc=";
-   };
-   "${version}-aarch64-linux" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-linux-arm64-release.zip";
--    hash = "sha256-IXkJWLbGXLV6Gjw/tQj0Tdz7d7gioJADnuR+WD/N4Og=";
-+    hash = "sha256-go+qYU/C38wNC0TsZG+V1pQzEkzgyBpUbnXd2KX5pPo=";
-   };
-   "${version}-x86_64-linux" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-linux-x64-release.zip";
--    hash = "sha256-YbS5SI4bQlW5S+F61Iri3bI8b75ngkz4ED0LKPqKuBY=";
-+    hash = "sha256-YKmjTrEWXTMdd23In7T9Q7nYva8soTfB/c+Y1siavuw=";
-   };
- }
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 1a189b89ec96..4ab1e4d2c004 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -3,7 +3,7 @@
+   buildNpmPackage,
+   cargo,
+   copyDesktopItems,
+-  dart,
++  dart-sass,
+   darwin,
+   electron_37,
+   fetchFromGitHub,
+@@ -130,8 +130,13 @@ buildNpmPackage' rec {
+       exit 1
+     fi
+ 
++    # force our dart-sass executable
+     substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+-      --replace-fail "\''${compiler_module_1.compilerModule}/dart-sass/src/dart" "${lib.getExe' dart "dartaotruntime"}"
++      --replace-fail "dart-sass/src/sass.snapshot" "dart-sass/src/sass.snapshot.disabled"
++
++    for f in $(find node_modules/ -name sass -type f -executable); do
++      ln -sf ${lib.getExe dart-sass} $f
++    done
+ 
+     pushd apps/desktop/desktop_native/napi
+     npm run build
