@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unstructured: 0.18.18 -> 0.18.20
+Subject: Re: [PATCH 0/1] tremor-language-server: drop
 Date: Tue, 18 Nov 2025 02:24:48 +0000
-Message-ID: <462644.merged.1763432688@nixpkgs.nixlore.dev>
-In-Reply-To: <462644@nixpkgs.nixlore.dev>
-References: <462644@nixpkgs.nixlore.dev>
+Message-ID: <462660.merged.1763432688@nixpkgs.nixlore.dev>
+In-Reply-To: <462660@nixpkgs.nixlore.dev>
+References: <462660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462660
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14be51f0b044339917fe7651f947fbeaf76dce51.
+Merged into master as d39becca340f5b83c9341f82722c71ff2cf29899.
