@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ohme: 1.5.2 -> 1.6.0
-Date: Tue, 18 Nov 2025 17:11:55 +0000
-Message-ID: <462942.patch.618291087d69@nixpkgs.nixlore.dev>
-In-Reply-To: <462942@nixpkgs.nixlore.dev>
-References: <462942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-docker: 3.2.4 -> 3.2.5
+Date: Tue, 18 Nov 2025 17:12:13 +0000
+Message-ID: <462736.r3478901055@nixpkgs.nixlore.dev>
+In-Reply-To: <462736@nixpkgs.nixlore.dev>
+References: <462736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462942/commits/618291087d694b1a4a3938c601bb2256972d9bb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462736#pullrequestreview-3478901055
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ohme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/ohme/default.nix b/pkgs/development/python-modules/ohme/default.nix
-index 2ad228eb02f6..05a56ffc923e 100644
---- a/pkgs/development/python-modules/ohme/default.nix
-+++ b/pkgs/development/python-modules/ohme/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "ohme";
--  version = "1.5.2";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "dan-r";
-     repo = "ohmepy";
-     tag = "v${version}";
--    hash = "sha256-r3pu+HAQc8hXF2aMuWuE151Lz4rbrVti8YBrm4CS8z4=";
-+    hash = "sha256-nMYtlJzSy7ymQeNKHR0d6gBfx3vBMk8nf6sJk2/FQLE=";
-   };
- 
-   build-system = [ setuptools ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
