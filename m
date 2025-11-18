@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.zope-event: 5.0 -> 6.0
-Date: Tue, 18 Nov 2025 01:09:56 +0000
-Message-ID: <462746.patch.ac89335d939b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.zope-schema: 7.0.1 -> 8.0
+Date: Tue, 18 Nov 2025 01:09:57 +0000
+Message-ID: <462746.patch.399d2c3417bf@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/ac89335d939b4f657e1f64a1e723f0da2e8144c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/399d2c3417bf7035771c0d2be84c38e620723421
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.event/compare/5.0...6.0
+Diff: https://github.com/zopefoundation/zope.schema/compare/7.0.1...8.0
 
-Changelog: https://github.com/zopefoundation/zope.event/blob/6.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.schema/blob/8.0/CHANGES.rst
 ---
- pkgs/development/python-modules/zope-event/default.nix | 9 +++++++--
+ pkgs/development/python-modules/zope-schema/default.nix | 9 +++++++--
  1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-event/default.nix b/pkgs/development/python-modules/zope-event/default.nix
-index ee9ea2639f02..61c26a939355 100644
---- a/pkgs/development/python-modules/zope-event/default.nix
-+++ b/pkgs/development/python-modules/zope-event/default.nix
-@@ -8,16 +8,21 @@
+diff --git a/pkgs/development/python-modules/zope-schema/default.nix b/pkgs/development/python-modules/zope-schema/default.nix
+index 739e55795ced..dc72078d66b8 100644
+--- a/pkgs/development/python-modules/zope-schema/default.nix
++++ b/pkgs/development/python-modules/zope-schema/default.nix
+@@ -11,16 +11,21 @@
  
  buildPythonPackage rec {
-   pname = "zope-event";
--  version = "5.0";
-+  version = "6.0";
+   pname = "zope-schema";
+-  version = "7.0.1";
++  version = "8.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.event";
+     repo = "zope.schema";
      tag = version;
--    hash = "sha256-85jXSrploTcskdOBI84KGGf9Bno41ZTtT/TrbgmTxiA=";
-+    hash = "sha256-1ZdhJwxzYsMT2s+z4MLR71cLFzIEmwE0KFilwg7BQ1E=";
+-    hash = "sha256-aUjlSgMfoKQdE0ta8jxNjh+L7OKkfOVvUWnvhx+QRsI=";
++    hash = "sha256-qZ7OWpDTBV/wT3FZBUhe6D4olCTBaYkilj+JSwjHKOU=";
    };
  
 +  postPatch = ''
@@ -46,4 +46,4 @@ index ee9ea2639f02..61c26a939355 100644
 +
    build-system = [ setuptools ];
  
-   pythonImportsCheck = [ "zope.event" ];
+   dependencies = [
