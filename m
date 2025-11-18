@@ -1,40 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.sentry-sdk: 2.43.0 -> 2.44.0
-Date: Tue, 18 Nov 2025 01:10:47 +0000
-Message-ID: <462746.patch.565948bedf76@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python314Packages.pytest-subprocess: fix tests
+Date: Tue, 18 Nov 2025 01:10:48 +0000
+Message-ID: <462746.patch.03f76f410eee@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/565948bedf7650f65c0d428b10bec0efb37ff878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/03f76f410eee146ec1e61ebaabf90b993e930eb8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/sentry-python/blob/2.44.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-subprocess/default.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 0745d055e92a..d8ab7be9eb8f 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -67,14 +67,14 @@
- 
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "2.43.0";
-+  version = "2.44.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
-     tag = version;
--    hash = "sha256-ua/ojnyKZXnc1li65EMmPzhmY2Pu8B7A/NXlBzzPyRQ=";
-+    hash = "sha256-i2rd4JFcGYToWMJeOuHaCKnwKtC/LFrpnWCf1taGqhc=";
+diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
+index 9b61a0526f83..d32aca5b45e4 100644
+--- a/pkgs/development/python-modules/pytest-subprocess/default.nix
++++ b/pkgs/development/python-modules/pytest-subprocess/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
++  fetchpatch,
+   setuptools,
+   pytest,
+   pytestCheckHook,
+@@ -28,6 +29,14 @@ buildPythonPackage rec {
+     hash = "sha256-3vBYOk/P78NOjAbs3fT6py5QOOK3fX+AKtO4j5vxZfk=";
    };
  
-   postPatch = ''
++  patches = [
++    (fetchpatch {
++      # python 3.14 compat
++      url = "https://github.com/aklajnert/pytest-subprocess/commit/be30d9a94ba45afb600717e3fcd95b8b2ff2c60e.patch";
++      hash = "sha256-TYk/Zu2MF+ROEKTgZI1rzA2MlW2it++xElfGZS0Dn5s=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   buildInputs = [ pytest ];
