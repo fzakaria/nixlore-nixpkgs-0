@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_3: 2.3.4 -> 2.3.5, zfs_unstable: 2.4.0-rc3 -> 2.4.0-rc4
-Date: Tue, 18 Nov 2025 11:20:02 +0000
-Message-ID: <462723.c3547059457@nixpkgs.nixlore.dev>
-In-Reply-To: <462723@nixpkgs.nixlore.dev>
-References: <462723@nixpkgs.nixlore.dev>
+Subject: Re: kalk: Orca gets installed and permanently turned on
+Date: Tue, 18 Nov 2025 11:23:06 +0000
+Message-ID: <462864.c3547078755@nixpkgs.nixlore.dev>
+In-Reply-To: <462864@nixpkgs.nixlore.dev>
+References: <462864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462723#issuecomment-3547059457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462864#issuecomment-3547078755
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-462723-to-release-25.05 origin/release-25.05
-cd .worktree/backport-462723-to-release-25.05
-git switch --create backport-462723-to-release-25.05
-git cherry-pick -x 9360b6473fb32be3fd1be1a8beeb2bae174c5aa5 d9ffa58721f399fbaef46816b36b729c23b99a14
-```
+No, those are unrelated, they are on the same level in the tree.
