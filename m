@@ -1,57 +1,65 @@
-From: "bellackn" <bellackn@users.noreply.github.com>
+From: "Nico Bellack" <nico@bellack.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] roomarranger: 10.2 -> 10.3.1
-Date: Tue, 18 Nov 2025 20:10:12 +0000
-Message-ID: <462991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] roomarranger: 10.2 -> 10.3
+Date: Tue, 18 Nov 2025 20:10:13 +0000
+Message-ID: <462991.patch.2d25de6f8561@nixpkgs.nixlore.dev>
+In-Reply-To: <462991@nixpkgs.nixlore.dev>
+References: <462991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462991/commits/2d25de6f85616a869c04ee893132395a63f310f1
 X-GitHub-Login: bellackn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-- Removed Wayland plugins that require unavailable libraries
-- Added information about this to `longDescription`
-- Improved version handling in package URL
-
 ---
+ pkgs/by-name/ro/roomarranger/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462991
-base-commit: e8b4e10e065ab0ee1cf760ebb869100cd43253bc
+diff --git a/pkgs/by-name/ro/roomarranger/package.nix b/pkgs/by-name/ro/roomarranger/package.nix
+index c5343115baf4..cd033ba01ef6 100644
+--- a/pkgs/by-name/ro/roomarranger/package.nix
++++ b/pkgs/by-name/ro/roomarranger/package.nix
+@@ -28,11 +28,11 @@ in
+ 
+ stdenv.mkDerivation {
+   pname = "roomarranger";
+-  version = "10.2";
++  version = "10.3";
+ 
+   src = fetchurl {
+-    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1020-linux64.tar.gz";
+-    hash = "sha256-24AGP2le5HfcVMlqDjiMRcRWKU/zjACV7KzJlVWMpkw=";
++    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1030-linux64.tar.gz";
++    hash = "sha256-v9PdWPR9x0lUmqIuTgwBZuyPy/vJLB5XM4eb5y0/SN8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,7 +44,6 @@ stdenv.mkDerivation {
+   buildInputs = [
+     gtk3
+     qt6.qt3d
+-    qt6.qtwayland
+   ];
+ 
+   installPhase = ''
+@@ -53,6 +52,10 @@ stdenv.mkDerivation {
+     mkdir -p $out/lib $out/bin
+     cp -r rooarr-bin/* $out/lib/
+ 
++    # Remove Wayland plugins that require unavailable libraries
++    rm -rf $out/lib/wayland-graphics-integration-client
++    rm -f $out/lib/platforms/libqwayland-*.so
++
+     ln -s $out/lib/RoomArranger $out/bin/roomarranger
+ 
+     # Install application icons
+@@ -75,6 +78,8 @@ stdenv.mkDerivation {
+     longDescription = ''
+       Room Arranger is a 3D room / apartment / floor planner with a simple user interface.
+       Free for 30 days. Updates are free.
++
++      Note: This package uses XCB (X11) for rendering. On Wayland compositors, it will run via XWayland.
+     '';
+     homepage = "https://www.roomarranger.com/";
+     changelog = "https://www.roomarranger.com/whatsnew.txt";
