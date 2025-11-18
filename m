@@ -1,79 +1,52 @@
 From: "Oleksandr Usov" <a.s.usov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mrtg: gcc14 broke detection of print format specifiers
-Date: Tue, 18 Nov 2025 22:47:50 +0000
-Message-ID: <463027.patch.3ab5301a92ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add usovalx
+Date: Tue, 18 Nov 2025 22:47:51 +0000
+Message-ID: <463027.patch.737118197e44@nixpkgs.nixlore.dev>
 In-Reply-To: <463027@nixpkgs.nixlore.dev>
 References: <463027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463027/commits/3ab5301a92ac53f10663507b68b9e534269fbb7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463027/commits/737118197e44c99834ff93806180de0901194128
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb8e1da05b9208836512e79d29a1fa2f035e2cbf)
+(cherry picked from commit d1911335cc7475921fe7d46aed0f66a4747f0f4d)
 ---
- .../mrtg/configure-long-long-format-gcc14.patch | 10 ++++++++++
- pkgs/by-name/mr/mrtg/package.nix                | 17 +++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch
+ maintainers/maintainer-list.nix  | 5 +++++
+ pkgs/by-name/mr/mrtg/package.nix | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch b/pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch
-new file mode 100644
-index 000000000000..6159854d4d91
---- /dev/null
-+++ b/pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch
-@@ -0,0 +1,10 @@
-+--- mrtg-2.17.10/configure.bak	2025-10-17 20:44:24.878718603 +0100
-++++ mrtg-2.17-10/configure	2025-10-17 20:44:40.343747835 +0100
-+@@ -3664,6 +3664,7 @@
-+   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-+ /* end confdefs.h.  */
-+ #include <stdio.h>
-++#include <stdlib.h>
-+             int main()
-+             {
-+                 long long b, a = -0x3AFAFAFAFAFAFAFALL;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 98b72c2ec047..36dc362a68e2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25709,6 +25709,11 @@
+     githubId = 120451;
+     name = "Urban Skudnik";
+   };
++  usovalx = {
++    name = "Oleksandr Usov";
++    github = "usovalx";
++    githubId = 1041626;
++  };
+   usrfriendly = {
+     name = "Arin Lares";
+     email = "arinlares@gmail.com";
 diff --git a/pkgs/by-name/mr/mrtg/package.nix b/pkgs/by-name/mr/mrtg/package.nix
-index 9c5e89f7bd74..7cc2b9095fa4 100644
+index 7cc2b9095fa4..c7cb5d605fba 100644
 --- a/pkgs/by-name/mr/mrtg/package.nix
 +++ b/pkgs/by-name/mr/mrtg/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  makeWrapper,
-   fetchurl,
-   perl,
-   gd,
-@@ -24,6 +25,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-x/EcteIXpQDYfuO10mxYqGUu28DTKRaIu3krAQ+uQ6w=";
-   };
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   buildInputs = [
-     # add support for ipv6 snmp:
-     # https://github.com/oetiker/mrtg/blob/433ebfa5fc043971b46a5cd975fb642c76e3e49d/src/bin/mrtg#L331-L341
-@@ -32,6 +35,20 @@ stdenv.mkDerivation rec {
-     rrdtool
-   ];
- 
-+  patches = [
-+    # gcc14 broke detection of printf format specifiers
-+    # building from master seems to be fixed upstream, so next release can (likely) drop the patch
-+    # just keep the CFLAGS below
-+    ./configure-long-long-format-gcc14.patch
-+  ];
-+  env.NIX_CFLAGS_COMPILE = "-Werror";
-+  env.NIX_CFLAGS_LINK = "-lm";
-+
-+  postInstall = ''
-+    # mrtg wants plain C locale
-+    wrapProgram $out/bin/mrtg  --set LANG C
-+  '';
-+
-   meta = with lib; {
+@@ -53,7 +53,10 @@ stdenv.mkDerivation rec {
      description = "Multi Router Traffic Grapher";
      homepage = "https://oss.oetiker.ch/mrtg/";
+     license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ robberer ];
++    maintainers = with maintainers; [
++      robberer
++      usovalx
++    ];
+     platforms = platforms.unix;
+   };
+ }
