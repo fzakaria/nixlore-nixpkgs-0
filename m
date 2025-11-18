@@ -1,19 +1,27 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
-Date: Mon, 17 Nov 2025 23:50:49 +0000
-Message-ID: <462254.c3544352759@nixpkgs.nixlore.dev>
-In-Reply-To: <462254@nixpkgs.nixlore.dev>
-References: <462254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysdl2: fix tests
+Date: Tue, 18 Nov 2025 00:06:30 +0000
+Message-ID: <462466.rc2535879198@nixpkgs.nixlore.dev>
+In-Reply-To: <462466.rc2534640405@nixpkgs.nixlore.dev>
+References: <462466@nixpkgs.nixlore.dev> <462466.rc2534640405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#issuecomment-3544352759
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462466#discussion_r2535879198
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mio-19 maybe we can push here all the other changes of:
-> 
-> * [tuxguitar: 1.6.6 -> 2.0.0 and build from source & swt: add aarch64-darwin support #458083](https://github.com/NixOS/nixpkgs/pull/458083)
+> diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
+> @@ -82,10 +82,9 @@ buildPythonPackage rec {
+> [...]
+>  
+> -    # TODO: Remove once sdl2-compat is updated to 2.32.56
+> -    "test_SDL_SetWindowDisplayMode"
+> -    "test_SDL_SetWindowFullscreen"
+> -    "test_SDL_GetPlatform"
+> +    # AssertionError:
+> +    # clip: Could not set clip rect SDL_Rect(x=2, y=2, w=0, h=0)
+> +    "test_SDL_GetSetClipRect"
 
-It has one commit to add Darwin support for swt. Let's add that commit
+https://github.com/py-sdl/py-sdl2/issues/289
