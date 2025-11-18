@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.64.2 -> 2.65.0
-Date: Tue, 18 Nov 2025 13:58:46 +0000
-Message-ID: <462629.c3547765362@nixpkgs.nixlore.dev>
-In-Reply-To: <462629@nixpkgs.nixlore.dev>
-References: <462629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.topicusonderwijs_octodns: 1.1.2 -> 1.1.4
+Date: Tue, 18 Nov 2025 14:01:58 +0000
+Message-ID: <462840.merged.1763474518@nixpkgs.nixlore.dev>
+In-Reply-To: <462840@nixpkgs.nixlore.dev>
+References: <462840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462629#issuecomment-3547765362
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462840
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In theory there shouldnt be any reason it wouldn't work. It's a Python application after all. So the only architecture specific code in it would be from compiled dependencies used as python libraries. But I don't know if it even uses any of those that aren't arm compatible.
+Merged into master as e0316e502c1b0e43164c4c0d3dbc75e375dadd6d.
