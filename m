@@ -1,17 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serd: 0.32.4 -> 0.32.6
-Date: Tue, 18 Nov 2025 15:03:54 +0000
-Message-ID: <461737.r3478278469@nixpkgs.nixlore.dev>
-In-Reply-To: <461737@nixpkgs.nixlore.dev>
-References: <461737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gjs: enable strictDeps, fix build for doCheck=false
+Date: Tue, 18 Nov 2025 15:54:24 +0000
+Message-ID: <461666.merged.1763481264@nixpkgs.nixlore.dev>
+In-Reply-To: <461666@nixpkgs.nixlore.dev>
+References: <461666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461737#pullrequestreview-3478278469
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461666
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
+Merged into staging as 09c7e1487b4b14b0d17573d01ba5236e63a1797c.
