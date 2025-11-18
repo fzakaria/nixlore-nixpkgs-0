@@ -1,35 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nss_latest: 3.117 -> 3.118.1
-Date: Tue, 18 Nov 2025 23:13:12 +0000
-Message-ID: <463031.patch.407e4cf8594c@nixpkgs.nixlore.dev>
-In-Reply-To: <463031@nixpkgs.nixlore.dev>
-References: <463031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove html5lib from check phase dependencies
+Date: Tue, 18 Nov 2025 23:14:08 +0000
+Message-ID: <463002.c3549823622@nixpkgs.nixlore.dev>
+In-Reply-To: <463002@nixpkgs.nixlore.dev>
+References: <463002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463031/commits/407e4cf8594c0f42eb0b03399f09f8489b48bd1d
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463002#issuecomment-3549823622
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_118.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_118_1.rst
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 57c8a625e711..c7a23afaa798 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.117";
--  hash = "sha256-sAs0TiV3TK/WtgHvEjl2KFAgebyWZYmcRcmxjpn2AME=";
-+  version = "3.118.1";
-+  hash = "sha256-jpBJzXLljvobG8O8BB1JiJJmnp+Ma36SOHcl9LuimVw=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Also the PR you linked was primarily about pypy3Packages.
