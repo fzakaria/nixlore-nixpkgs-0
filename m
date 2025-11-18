@@ -1,48 +1,32 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastexcel: 0.16.0 -> 0.17.1
-Date: Tue, 18 Nov 2025 09:26:19 +0000
-Message-ID: <462836.patch.9532fd7e2ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <462836@nixpkgs.nixlore.dev>
-References: <462836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ha-mqtt-discoverable: 0.22.1 -> 0.23.0
+Date: Tue, 18 Nov 2025 09:26:33 +0000
+Message-ID: <462697.c3546427787@nixpkgs.nixlore.dev>
+In-Reply-To: <462697@nixpkgs.nixlore.dev>
+References: <462697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462836/commits/9532fd7e2ca3080c035ff0d82eba00cca9243fa6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462697#issuecomment-3546427787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ToucanToco/fastexcel/compare/v0.16.0...v0.17.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/ToucanToco/fastexcel/releases/tag/v0.17.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462697`
+Commit: `d035b27a9a1e21e026fc113077ecf44edfc690d5`
+
 ---
- pkgs/development/python-modules/fastexcel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/fastexcel/default.nix b/pkgs/development/python-modules/fastexcel/default.nix
-index b4db317f45ae..39adf752ffe5 100644
---- a/pkgs/development/python-modules/fastexcel/default.nix
-+++ b/pkgs/development/python-modules/fastexcel/default.nix
-@@ -20,19 +20,19 @@
- 
- buildPythonPackage rec {
-   pname = "fastexcel";
--  version = "0.16.0";
-+  version = "0.17.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ToucanToco";
-     repo = "fastexcel";
-     tag = "v${version}";
--    hash = "sha256-6pEE3l3qJ3Nir4oDFXdsGiX/2d1w3bqH0nrIOjBt9PM=";
-+    hash = "sha256-FCI1pMCYN1f5hEg7PxF72uPPIJ5WiQPISF+YFj7+K60=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-ULRK7GjMEs0mN/H491XANDT7eipOdPfJyGFtPBM3SC8=";
-+    hash = "sha256-9Xr4woj7TU03AZaebpdlo1U2s0q/ls2fPmSKccpoZq0=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 6 packages built:
+
+- ha-mqtt-discoverable-cli
+- ha-mqtt-discoverable-cli.dist
+- python312Packages.ha-mqtt-discoverable
+- python312Packages.ha-mqtt-discoverable.dist
+- python313Packages.ha-mqtt-discoverable
+- python313Packages.ha-mqtt-discoverable.dist
