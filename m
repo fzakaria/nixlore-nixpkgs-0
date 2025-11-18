@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ci/github-script/prepare: fix with missing release- branch
-Date: Tue, 18 Nov 2025 18:16:05 +0000
-Message-ID: <462959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/prepare: fix with missing release- branch
+Date: Tue, 18 Nov 2025 18:16:06 +0000
+Message-ID: <462957.c3548972476@nixpkgs.nixlore.dev>
+In-Reply-To: <462957@nixpkgs.nixlore.dev>
+References: <462957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462957#issuecomment-3548972476
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #462957.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462959
-base-commit: abddaec7149b62550305c0d20cf9651f8413da77
+Successfully created backport PR for `release-25.05`:
+- #462959
