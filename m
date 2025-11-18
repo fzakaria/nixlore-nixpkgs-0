@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] Revert "ci/github-script/labels: close empty PRs"
-Date: Tue, 18 Nov 2025 09:09:01 +0000
-Message-ID: <462830.merged.1763456941@nixpkgs.nixlore.dev>
-In-Reply-To: <462830@nixpkgs.nixlore.dev>
-References: <462830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.42 -> 2.0.44
+Date: Tue, 18 Nov 2025 09:09:48 +0000
+Message-ID: <462823.r3476356060@nixpkgs.nixlore.dev>
+In-Reply-To: <462823@nixpkgs.nixlore.dev>
+References: <462823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462830
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462823#pullrequestreview-3476356060
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 158f3f2576a982f446fa1e7a43174d2778185adc.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
