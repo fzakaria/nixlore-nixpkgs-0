@@ -1,25 +1,68 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangowc: fix build when `enableXwayland = false`
-Date: Tue, 18 Nov 2025 16:41:14 +0000
-Message-ID: <462834.rc2538922564@nixpkgs.nixlore.dev>
-In-Reply-To: <462834.patch.0aeb8cbc9807@nixpkgs.nixlore.dev>
-References: <462834@nixpkgs.nixlore.dev> <462834.patch.0aeb8cbc9807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.triton: 3.5.0 -> 3.5.1; python3Packages.torch: 2.8.0 -> 2.9.0
+Date: Tue, 18 Nov 2025 16:42:18 +0000
+Message-ID: <462810.c3548546978@nixpkgs.nixlore.dev>
+In-Reply-To: <462810@nixpkgs.nixlore.dev>
+References: <462810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462834#discussion_r2538922564
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462810#issuecomment-3548546978
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mangowc/package.nix b/pkgs/by-name/ma/mangowc/package.nix
-> @@ -57,6 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
->      xwayland
->    ];
->  
-> +  mesonFlags = [
-> +    "-Dxwayland=${if enableXWayland then "enabled" else "disabled"}"
+## `nixpkgs-review` result
 
-```suggestion
-    (lib.mesonEnable "xwayland" enableXWayland)
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462810 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python312Packages.torchvision --package python3Packages.torchaudio --package python3Packages.torchvision --package python3Packages.torch --package python312Packages.torchaudio --package python312Packages.torch`
+Commit: `69910367bce6b7c03ff2cccdc9cf404891dcadd3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.torch
+- python312Packages.torch.cxxdev (python312Packages.torch.cxxdev.cxxdev, python312Packages.torch.cxxdev.dev, python312Packages.torch.cxxdev.dist, python312Packages.torch.cxxdev.lib)
+- python312Packages.torch.dev (python312Packages.torch.dev.cxxdev, python312Packages.torch.dev.dev, python312Packages.torch.dev.dist, python312Packages.torch.dev.lib)
+- python312Packages.torch.dist (python312Packages.torch.dist.cxxdev, python312Packages.torch.dist.dev, python312Packages.torch.dist.dist, python312Packages.torch.dist.lib)
+- python312Packages.torch.lib (python312Packages.torch.lib.cxxdev, python312Packages.torch.lib.dev, python312Packages.torch.lib.dist, python312Packages.torch.lib.lib)
+- python312Packages.torchaudio
+- python312Packages.torchaudio.dist (python312Packages.torchaudio.dist.dist)
+- python312Packages.torchvision
+- python312Packages.torchvision.dist (python312Packages.torchvision.dist.dist)
+- python3Packages.torch
+- python3Packages.torch.cxxdev (python3Packages.torch.cxxdev.cxxdev, python3Packages.torch.cxxdev.dev, python3Packages.torch.cxxdev.dist, python3Packages.torch.cxxdev.lib)
+- python3Packages.torch.dev (python3Packages.torch.dev.cxxdev, python3Packages.torch.dev.dev, python3Packages.torch.dev.dist, python3Packages.torch.dev.lib)
+- python3Packages.torch.dist (python3Packages.torch.dist.cxxdev, python3Packages.torch.dist.dev, python3Packages.torch.dist.dist, python3Packages.torch.dist.lib)
+- python3Packages.torch.lib (python3Packages.torch.lib.cxxdev, python3Packages.torch.lib.dev, python3Packages.torch.lib.dist, python3Packages.torch.lib.lib)
+- python3Packages.torchaudio
+- python3Packages.torchaudio.dist (python3Packages.torchaudio.dist.dist)
+- python3Packages.torchvision
+- python3Packages.torchvision.dist (python3Packages.torchvision.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.torch
+- python312Packages.torch.cxxdev (python312Packages.torch.cxxdev.cxxdev, python312Packages.torch.cxxdev.dev, python312Packages.torch.cxxdev.dist, python312Packages.torch.cxxdev.lib)
+- python312Packages.torch.dev (python312Packages.torch.dev.cxxdev, python312Packages.torch.dev.dev, python312Packages.torch.dev.dist, python312Packages.torch.dev.lib)
+- python312Packages.torch.dist (python312Packages.torch.dist.cxxdev, python312Packages.torch.dist.dev, python312Packages.torch.dist.dist, python312Packages.torch.dist.lib)
+- python312Packages.torch.lib (python312Packages.torch.lib.cxxdev, python312Packages.torch.lib.dev, python312Packages.torch.lib.dist, python312Packages.torch.lib.lib)
+- python312Packages.torchaudio
+- python312Packages.torchaudio.dist (python312Packages.torchaudio.dist.dist)
+- python312Packages.torchvision
+- python312Packages.torchvision.dist (python312Packages.torchvision.dist.dist)
+- python3Packages.torch
+- python3Packages.torch.cxxdev (python3Packages.torch.cxxdev.cxxdev, python3Packages.torch.cxxdev.dev, python3Packages.torch.cxxdev.dist, python3Packages.torch.cxxdev.lib)
+- python3Packages.torch.dev (python3Packages.torch.dev.cxxdev, python3Packages.torch.dev.dev, python3Packages.torch.dev.dist, python3Packages.torch.dev.lib)
+- python3Packages.torch.dist (python3Packages.torch.dist.cxxdev, python3Packages.torch.dist.dev, python3Packages.torch.dist.dist, python3Packages.torch.dist.lib)
+- python3Packages.torch.lib (python3Packages.torch.lib.cxxdev, python3Packages.torch.lib.dev, python3Packages.torch.lib.dist, python3Packages.torch.lib.lib)
+- python3Packages.torchaudio
+- python3Packages.torchaudio.dist (python3Packages.torchaudio.dist.dist)
+- python3Packages.torchvision
+- python3Packages.torchvision.dist (python3Packages.torchvision.dist.dist)
