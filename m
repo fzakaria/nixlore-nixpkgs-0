@@ -1,55 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nodePackages.{awesome-lint,clipboard-cli,cpy-cli,emoj,fast-cli,fkill-cli,np}: drop
-Date: Tue, 18 Nov 2025 01:39:37 +0000
-Message-ID: <462749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nodePackages.awesome-lint: drop
+Date: Tue, 18 Nov 2025 01:39:38 +0000
+Message-ID: <462749.patch.d84267e5ac4e@nixpkgs.nixlore.dev>
+In-Reply-To: <462749@nixpkgs.nixlore.dev>
+References: <462749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462749/commits/d84267e5ac4eaab579401c9c7e5a02c316fe5cd2
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drops all top-level packages in nodePackages authored by sindresorhus because of their unpackageability in nixpkgs(discussed in `#nodejs:nixos.org` matrix room)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/node-packages/aliases.nix    |     1 +
+ .../node-packages/node-packages.json          |     1 -
+ .../node-packages/node-packages.nix           | 10871 +++++++---------
+ 3 files changed, 4522 insertions(+), 6351 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 556307 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462749
-base-commit: 4041db7e9a77cae3edfd6c3ab1e2141b96433bae
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d84267e5ac4eaab579401c9c7e5a02c316fe5cd2.patch
