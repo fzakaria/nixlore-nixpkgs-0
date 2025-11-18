@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: 0-unstable-2025-08-29 -> 0-unstable-2025-09-18
-Date: Tue, 18 Nov 2025 19:06:31 +0000
-Message-ID: <462929.merged.1763492791@nixpkgs.nixlore.dev>
-In-Reply-To: <462929@nixpkgs.nixlore.dev>
-References: <462929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] Revert "curl: enable c-ares"
+Date: Tue, 18 Nov 2025 19:06:56 +0000
+Message-ID: <462707.c3549160122@nixpkgs.nixlore.dev>
+In-Reply-To: <462707@nixpkgs.nixlore.dev>
+References: <462707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462929
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462707#issuecomment-3549160122
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4ac9d337eb6b63933e84a60cb893f0155ff84671.
+This should be unaffected by #462883, as it just fixes a bug with c-ares. This PR disables c-ares support by default (again) to fix various regressions this has caused
