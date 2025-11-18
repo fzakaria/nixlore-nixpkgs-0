@@ -1,75 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.zope-size: 5.1 -> 6.0
-Date: Tue, 18 Nov 2025 01:10:12 +0000
-Message-ID: <462746.patch.12fd76201a0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.zope-testbrowser: 7.0.1 -> 8.0
+Date: Tue, 18 Nov 2025 01:10:13 +0000
+Message-ID: <462746.patch.3547d1778bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/12fd76201a0d46460d753b7ab138f7b69259049f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/3547d1778bcffe95059d90adb282c8a766eb09ff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.size/compare/5.1...6.0
+Diff: https://github.com/zopefoundation/zope.testbrowser/compare/7.0.1...8.0
 
-Changelog: https://github.com/zopefoundation/zope.size/blob/6.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.testbrowser/blob/refs/tags/8.0/CHANGES.rst
 ---
- .../python-modules/zope-size/default.nix      | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ .../python-modules/zope-testbrowser/default.nix          | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-size/default.nix b/pkgs/development/python-modules/zope-size/default.nix
-index 1077201a61bd..f6219f6cf56a 100644
---- a/pkgs/development/python-modules/zope-size/default.nix
-+++ b/pkgs/development/python-modules/zope-size/default.nix
-@@ -13,19 +13,19 @@
+diff --git a/pkgs/development/python-modules/zope-testbrowser/default.nix b/pkgs/development/python-modules/zope-testbrowser/default.nix
+index 7e5c17e2e2c5..c1598c60ecab 100644
+--- a/pkgs/development/python-modules/zope-testbrowser/default.nix
++++ b/pkgs/development/python-modules/zope-testbrowser/default.nix
+@@ -11,6 +11,7 @@
+   beautifulsoup4,
+   soupsieve,
+   wsgiproxy2,
++  legacy-cgi,
+   mock,
+   zope-testing,
+   zope-testrunner,
+@@ -19,17 +20,20 @@
  
  buildPythonPackage rec {
-   pname = "zope-size";
--  version = "5.1";
-+  version = "6.0";
+   pname = "zope-testbrowser";
+-  version = "7.0.1";
++  version = "8.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.size";
+     repo = "zope.testbrowser";
      tag = version;
--    hash = "sha256-9r7l3RgE9gvxJ2I5rFvNn/XIztecXW3GseGeM3MzfTU=";
-+    hash = "sha256-jjI9NvfxnIWZrqDEpZ6FDlhDWZoqEUBliiyh+5PxOAg=";
+-    hash = "sha256-GxSH3JBuQ3B4CeHzr58FEYv0gsTlUhlO/0CCHcTdOfg=";
++    hash = "sha256-CcNlK7EKYng0GKYTZ2U2slkyQ9wTqwzOXGHt9S5p3L0=";
    };
  
    postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools <= 75.6.0" setuptools
++    substituteInPlace pyproject.toml \
 +      --replace-fail "setuptools ==" "setuptools >="
-   '';
- 
-   build-system = [ setuptools ];
-@@ -35,14 +35,22 @@ buildPythonPackage rec {
-     zope-interface
++
+     # remove test that requires network access
+     substituteInPlace src/zope/testbrowser/tests/test_doctests.py \
+       --replace-fail "suite.addTests(wire)" ""
+@@ -47,6 +51,7 @@ buildPythonPackage rec {
+     beautifulsoup4
+     soupsieve
+     wsgiproxy2
++    legacy-cgi
    ];
  
-+  optional-dependencies = {
-+    zcml = [
-+      zope-component
-+      zope-configuration
-+      zope-security
-+    ]
-+    ++ zope-component.optional-dependencies.zcml
-+    ++ zope-security.optional-dependencies.zcml;
-+  };
-+
-   pythonImportsCheck = [ "zope.size" ];
- 
    nativeCheckInputs = [
-     unittestCheckHook
--    zope-component
--    zope-configuration
--    zope-security
--  ];
-+  ]
-+  ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   unittestFlagsArray = [ "src/zope/size" ];
- 
