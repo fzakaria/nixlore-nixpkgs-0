@@ -1,29 +1,17 @@
-From: "masrlinu" <masrlinu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cowsay: cowthink fix #462638
-Date: Tue, 18 Nov 2025 20:34:50 +0000
-Message-ID: <462949.rc2539649183@nixpkgs.nixlore.dev>
-In-Reply-To: <462949.rc2539603218@nixpkgs.nixlore.dev>
-References: <462949@nixpkgs.nixlore.dev> <462949.rc2539603218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymitsubishi: 0.4.1 -> 0.4.2
+Date: Tue, 18 Nov 2025 20:34:54 +0000
+Message-ID: <462803.r3479702633@nixpkgs.nixlore.dev>
+In-Reply-To: <462803@nixpkgs.nixlore.dev>
+References: <462803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462949#discussion_r2539649183
-X-GitHub-Login: masrlinu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462803#pullrequestreview-3479702633
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cowsay/package.nix b/pkgs/by-name/co/cowsay/package.nix
-> @@ -31,8 +31,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        rm $out/bin/cowthink
-> +        cat > $out/bin/cowthink << EOF
-> +    #!/usr/bin/env perl
-> +    \$0 = "cowthink";
-> +    \$ENV{COWPATH} = "\$ENV{COWPATH}" . (\$ENV{COWPATH} ? ":" : "") . "$out/share/cowsay/cows";
-> +    do "$out/bin/.cowsay-wrapped";
-> +    EOF
-> +        chmod +x $out/bin/cowthink
+Approved.
 
-> no need to play with indentation, just keep things level
-
-I committed your changes, but now it doesn't compile...
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
