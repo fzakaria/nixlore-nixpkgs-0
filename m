@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladspa: 1.15 -> 1.17
-Date: Tue, 18 Nov 2025 01:19:29 +0000
-Message-ID: <462732.reopened.1763428769@nixpkgs.nixlore.dev>
-In-Reply-To: <462732@nixpkgs.nixlore.dev>
-References: <462732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.67.0 -> 0.67.1
+Date: Tue, 18 Nov 2025 01:21:49 +0000
+Message-ID: <462691.merged.1763428909@nixpkgs.nixlore.dev>
+In-Reply-To: <462691@nixpkgs.nixlore.dev>
+References: <462691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462691
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 01eac30c19bee219151cbe613a95908637a22e98.
