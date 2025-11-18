@@ -1,55 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tensorflow-datasets: fetch patch to fix pillow 12 compat
-Date: Tue, 18 Nov 2025 22:44:51 +0000
-Message-ID: <463025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tensorflow-datasets: fetch patch to fix pillow 12 compat
+Date: Tue, 18 Nov 2025 22:44:52 +0000
+Message-ID: <463025.patch.5e0ffdda4ba5@nixpkgs.nixlore.dev>
+In-Reply-To: <463025@nixpkgs.nixlore.dev>
+References: <463025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463025/commits/5e0ffdda4ba5fd01411a40f35da08bc0f3218b11
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @ndl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/tensorflow-datasets/default.nix   | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463025
-base-commit: f20f1d51a596241151978c11cb24b74c11ad8411
+diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+index a10db8f0a0aa..9b0a1cf04cf9 100644
+--- a/pkgs/development/python-modules/tensorflow-datasets/default.nix
++++ b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+ 
+   # build system
+   setuptools,
+@@ -74,6 +75,17 @@ buildPythonPackage rec {
+     hash = "sha256-ZXaPYmj8aozfe6ygzKybId8RZ1TqPuIOSpd8XxnRHus=";
+   };
+ 
++  patches = [
++    # TypeError: Cannot handle this data type: (1, 1, 4), <u2
++    # Issue: https://github.com/tensorflow/datasets/issues/11148
++    # PR: https://github.com/tensorflow/datasets/pull/11149
++    (fetchpatch2 {
++      name = "fix-pillow-12-compat";
++      url = "https://github.com/tensorflow/datasets/pull/11149/commits/21062d65b33978f2263443280c03413add5c0224.patch";
++      hash = "sha256-GWb+1E5lQNhFVp57sqjp+WqzZSva1AGpXe9fbvXXeIA=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
