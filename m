@@ -1,15 +1,15 @@
-From: "Fireye04" <Fireye04@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: blender 4.5.4 -> 5.0.0
-Date: Tue, 18 Nov 2025 22:41:31 +0000
-Message-ID: <463001.c3549731675@nixpkgs.nixlore.dev>
-In-Reply-To: <463001@nixpkgs.nixlore.dev>
-References: <463001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2025-10-22 -> 0-unstable-2025-11-17
+Date: Tue, 18 Nov 2025 22:42:41 +0000
+Message-ID: <462802.merged.1763505761@nixpkgs.nixlore.dev>
+In-Reply-To: <462802@nixpkgs.nixlore.dev>
+References: <462802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463001#issuecomment-3549731675
-X-GitHub-Login: Fireye04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462802
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks! I only opened this as I couldn't find an open PR; appreciate your work :)
+Merged into master as 16ac8d272c0a423fc6ae5af0592b3a4dc41e7df3.
