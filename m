@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alch-emi" <alch-emi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.14.906 -> 2.14.907
-Date: Tue, 18 Nov 2025 19:46:47 +0000
-Message-ID: <462976.merged.1763495207@nixpkgs.nixlore.dev>
-In-Reply-To: <462976@nixpkgs.nixlore.dev>
-References: <462976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/send: Add `environmentFile` option for securely passing secrets
+Date: Tue, 18 Nov 2025 19:46:59 +0000
+Message-ID: <462978.c3549314567@nixpkgs.nixlore.dev>
+In-Reply-To: <462978@nixpkgs.nixlore.dev>
+References: <462978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462976
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462978#issuecomment-3549314567
+X-GitHub-Login: alch-emi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2cea9d00d931e57429061362aaf70e0a3f07d21.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462978`
+Commit: `3a337a0a52647f3591bde35e1f3b1a2382696784`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
