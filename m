@@ -1,57 +1,52 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-shell: fix build
-Date: Tue, 18 Nov 2025 07:55:52 +0000
-Message-ID: <462814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-shell: fix build
+Date: Tue, 18 Nov 2025 07:55:53 +0000
+Message-ID: <462814.patch.b0c718c0a32a@nixpkgs.nixlore.dev>
+In-Reply-To: <462814@nixpkgs.nixlore.dev>
+References: <462814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462814/commits/b0c718c0a32aabecb09e69279829f3dfad3b48ad
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://hydra.nixos.org/build/313300678
-
-Tracking: https://github.com/NixOS/nixpkgs/issues/457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/aw/aws-shell/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462814
-base-commit: 91389d45ff2197bd6db687ce6cbde7dbec42d808
+diff --git a/pkgs/by-name/aw/aws-shell/package.nix b/pkgs/by-name/aw/aws-shell/package.nix
+index dd12a68629ab..748fcd502e49 100644
+--- a/pkgs/by-name/aw/aws-shell/package.nix
++++ b/pkgs/by-name/aw/aws-shell/package.nix
+@@ -2,6 +2,7 @@
+   python3Packages,
+   lib,
+   fetchFromGitHub,
++  fetchPypi,
+   awscli,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -29,12 +30,16 @@ python3Packages.buildPythonApplication rec {
+     configobj
+     awscli
+     (prompt-toolkit.overrideAttrs (old: {
+-      src = fetchFromGitHub {
+-        owner = "prompt-toolkit";
+-        repo = "python-prompt-toolkit";
+-        rev = "refs/tags/1.0.18"; # Need >=1.0.0,<1.1.0
+-        hash = "sha256-mt/fIubkpeVc7vhAaTk0pXZXI8JzB7n2MzXqgqK0wE4=";
++      src = fetchPypi {
++        pname = "prompt_toolkit";
++        version = "1.0.18";
++        hash = "sha256-3U/KAsgGlJetkxotCZFMaw0bUBUc6Ha8Fb3kx0cJASY=";
+       };
++      postPatch = null;
++      propagatedBuildInputs = old.propagatedBuildInputs ++ [
++        wcwidth
++        six
++      ];
+     }))
+   ];
+ 
