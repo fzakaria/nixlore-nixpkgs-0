@@ -1,58 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.asttokens: 3.0.0 -> 3.0.0-unstable-2025-11-08
-Date: Tue, 18 Nov 2025 01:10:34 +0000
-Message-ID: <462746.patch.35aa6adac8ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python314Packages.jedi: disable failing tests
+Date: Tue, 18 Nov 2025 01:10:35 +0000
+Message-ID: <462746.patch.c88688de9cf0@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/35aa6adac8ad991ea55103ea8a21303194699782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/c88688de9cf00e0fa4a2ade5eaa442486aac1b83
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast-forward for Python 3.14 support.
 ---
- .../python-modules/asttokens/default.nix      | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../python-modules/jedi/default.nix            | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asttokens/default.nix b/pkgs/development/python-modules/asttokens/default.nix
-index b8ec38924bbc..1124145ba9ce 100644
---- a/pkgs/development/python-modules/asttokens/default.nix
-+++ b/pkgs/development/python-modules/asttokens/default.nix
-@@ -2,24 +2,25 @@
+diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
+index 0c51b535ea88..dc6b87d43a9c 100644
+--- a/pkgs/development/python-modules/jedi/default.nix
++++ b/pkgs/development/python-modules/jedi/default.nix
+@@ -2,7 +2,7 @@
    lib,
-   astroid,
+   stdenv,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytestCheckHook,
 -  pythonOlder,
-   setuptools-scm,
- }:
++  pythonAtLeast,
+   fetchFromGitHub,
  
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "asttokens";
--  version = "3.0.0";
-+  version = "3.0.0-unstable-2025-11-08";
+   # build-system
+@@ -21,8 +21,6 @@ buildPythonPackage rec {
+   version = "0.19.2";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.6";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Dc2Lqo1isMHRGLOZst26PEr/Jx0Nep4NTBaBx5A1u8c=";
-+  src = fetchFromGitHub {
-+    owner = "gristlabs";
-+    repo = "asttokens";
-+    rev = "f859c055e8453650e1987c5aefaaec36582d3a07";
-+    hash = "sha256-dHtKyd5rj1Y7m1vTL9toyQ+GLV5fBNUFNkBM9t4e8yM=";
-   };
+   src = fetchFromGitHub {
+     owner = "davidhalter";
+     repo = "jedi";
+@@ -57,6 +55,20 @@ buildPythonPackage rec {
+     "test_dict_completion"
+   ];
  
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = "3.0.0";
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
++    # Jedi.api.environment.InvalidPythonEnvironment: The python binary is potentially unsafe
++    "test/test_inference/test_sys_path.py::test_venv_and_pths"
++    "test/test_api/test_environment.py::test_create_environment_venv_path"
++    "test/test_api/test_environment.py::test_create_environment_executable"
++    # can't find system env nor venv
++    "test/test_api/test_environment.py::test_find_system_environments"
++    "test/test_api/test_environment.py::test_scanning_venvs"
++    # https://github.com/davidhalter/jedi/issues/2064
++    "test/test_api/test_interpreter.py::test_string_annotation"
++    # type repr mismatch: Union[Type, int] vs Type | int
++    "test/test_inference/test_mixed.py::test_compiled_signature_annotation_string"
++  ];
 +
-   build-system = [ setuptools-scm ];
- 
-   nativeCheckInputs = [
+   meta = with lib; {
+     description = "Autocompletion tool for Python that can be used for text editors";
+     homepage = "https://github.com/davidhalter/jedi";
