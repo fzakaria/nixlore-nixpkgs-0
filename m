@@ -1,61 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.eventlet: 0.40.0 -> 0.40.3
-Date: Tue, 18 Nov 2025 01:09:29 +0000
-Message-ID: <462746.patch.967b0b77bc75@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python314Packages.traitlets: disable failing tests
+Date: Tue, 18 Nov 2025 01:09:30 +0000
+Message-ID: <462746.patch.4040c029a778@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/967b0b77bc759717c578e49bd9337ec2086877df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/4040c029a7781067d6ed0d788b18137228ffd9e5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eventlet/eventlet/blob/0.40.3/NEWS
+These fail due to update help messages for argparse in 3.14.
 ---
- pkgs/development/python-modules/eventlet/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/traitlets/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index 2a652cfe73f6..0c568de38c55 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -22,24 +22,24 @@
+diff --git a/pkgs/development/python-modules/traitlets/default.nix b/pkgs/development/python-modules/traitlets/default.nix
+index 09a4e2d944ac..8f469403ed14 100644
+--- a/pkgs/development/python-modules/traitlets/default.nix
++++ b/pkgs/development/python-modules/traitlets/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchPypi,
+   pythonOlder,
++  pythonAtLeast,
  
- buildPythonPackage rec {
-   pname = "eventlet";
--  version = "0.40.0";
-+  version = "0.40.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "eventlet";
-     repo = "eventlet";
-     tag = version;
--    hash = "sha256-fzCN+idYQ97nuDVfYn6VYQFBaaMxmnjWzFrmn+Aj+u4=";
-+    hash = "sha256-yieyNx91jvKoh02zDFIEFk70yf3I27DWiumqoOjtdzQ=";
-   };
- 
-   pythonRelaxDeps = lib.optionals isPyPy [ "greenlet" ];
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-vcs
-     hatchling
+   # build-system
+   hatchling,
+@@ -36,6 +37,10 @@ buildPythonPackage rec {
+   disabledTests = [
+     # https://github.com/ipython/traitlets/issues/902
+     "test_complete_custom_completers"
++  ] ++ lib.optionals (pythonAtLeast "3.14") [
++    # https://github.com/ipython/traitlets/issues/925
++    "test_complete_simple_app"
++    "test_complete_subcommands_subapp1"
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     dnspython
-     greenlet
-     six
-@@ -78,7 +78,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "eventlet" ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/eventlet/eventlet/blob/v${version}/NEWS";
-+    changelog = "https://github.com/eventlet/eventlet/blob/${src.tag}/NEWS";
-     description = "Concurrent networking library for Python";
-     homepage = "https://github.com/eventlet/eventlet/";
-     license = licenses.mit;
+   disabledTestPaths = [
