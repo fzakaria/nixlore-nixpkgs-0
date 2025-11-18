@@ -1,53 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.pytest-codspeed: clean up dependencies
-Date: Tue, 18 Nov 2025 01:09:49 +0000
-Message-ID: <462746.patch.2dc383ebbc46@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.cython: 3.1.4 -> 3.1.6
+Date: Tue, 18 Nov 2025 01:09:50 +0000
+Message-ID: <462746.patch.a73bdc7d6edb@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/2dc383ebbc460c44bacad6a5dfa74470bb165cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/a73bdc7d6edb4b47ab067007596d3d8236e4b37a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-codspeed/default.nix        | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Diff: https://github.com/cython/cython/compare/3.1.4...3.1.6
 
-diff --git a/pkgs/development/python-modules/pytest-codspeed/default.nix b/pkgs/development/python-modules/pytest-codspeed/default.nix
-index 0de2195da0fc..4b3eebde0119 100644
---- a/pkgs/development/python-modules/pytest-codspeed/default.nix
-+++ b/pkgs/development/python-modules/pytest-codspeed/default.nix
-@@ -3,9 +3,6 @@
+Changelog: https://github.com/cython/cython/blob/3.1.6/CHANGES.rst
+---
+ pkgs/development/python-modules/cython/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
+index c7ccfa5295cc..796df1cad647 100644
+--- a/pkgs/development/python-modules/cython/default.nix
++++ b/pkgs/development/python-modules/cython/default.nix
+@@ -3,7 +3,6 @@
    buildPythonPackage,
-   cffi,
    fetchFromGitHub,
--  filelock,
--  hatchling,
--  importlib-metadata,
-   pytest-benchmark,
-   pytest-cov-stub,
-   pytest-xdist,
-@@ -44,16 +41,16 @@ buildPythonPackage rec {
-     popd
-   '';
+   gdb,
+-  isPyPy,
+   ncurses,
+   numpy,
+   pkg-config,
+@@ -16,31 +15,30 @@
  
--  build-system = [ hatchling ];
-+  build-system = [
-+    cffi
-+    setuptools
-+  ];
+ buildPythonPackage rec {
+   pname = "cython";
+-  version = "3.1.4";
++  version = "3.1.6";
+   pyproject = true;
  
-   buildInputs = [ pytest ];
+   src = fetchFromGitHub {
+     owner = "cython";
+     repo = "cython";
+     tag = version;
+-    hash = "sha256-qFj7w0fQY6X1oADLsAgwFefzx92/Pmgv9j5S6v0sdPg=";
++    hash = "sha256-OB9DsGabbn5pE+8Ru29D3Jp9Wu+gwlHYYy79x+M+HPI=";
+   };
  
-   dependencies = [
-     cffi
--    filelock
--    importlib-metadata
-     rich
--    setuptools
+   build-system = [
+-    pkg-config
+     setuptools
    ];
  
-   optional-dependencies = {
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
+   nativeCheckInputs = [
+     gdb
+     numpy
+     ncurses
+   ];
+ 
+-  env = lib.optionalAttrs (!isPyPy) {
+-    LC_ALL = "en_US.UTF-8";
+-  };
+-
+   # https://github.com/cython/cython/issues/2785
+   # Temporary solution
+   doCheck = false;
