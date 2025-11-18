@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] llvmPackages.clang-tools: add support for -cxx-isystem
-Date: Tue, 18 Nov 2025 18:22:30 +0000
-Message-ID: <462884.reopened.1763490150@nixpkgs.nixlore.dev>
-In-Reply-To: <462884@nixpkgs.nixlore.dev>
-References: <462884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] c-ares: fix IPv6 link-local DNS server support
+Date: Tue, 18 Nov 2025 18:22:34 +0000
+Message-ID: <462883.closed.1763490154@nixpkgs.nixlore.dev>
+In-Reply-To: <462883@nixpkgs.nixlore.dev>
+References: <462883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462883
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
