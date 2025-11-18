@@ -1,24 +1,21 @@
-From: "aleclearmind" <aleclearmind@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-containers: allow hard-coding container veth MAC address & add IPv6 SLAAC test case
-Date: Tue, 18 Nov 2025 12:22:19 +0000
-Message-ID: <462775.rc2537954048@nixpkgs.nixlore.dev>
-In-Reply-To: <462775.patch.a2cd0a2cf7ea@nixpkgs.nixlore.dev>
-References: <462775@nixpkgs.nixlore.dev> <462775.patch.a2cd0a2cf7ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] workflows: make cachix optional
+Date: Tue, 18 Nov 2025 12:23:06 +0000
+Message-ID: <462873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462775#discussion_r2537954048
-X-GitHub-Login: aleclearmind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462873
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -499,6 +518,7 @@ let
->      hostAddress6 = null;
->      localAddress = null;
->      localAddress6 = null;
-> +    macAddress = null;
+Bot-based backport to `release-25.05`, triggered by a label in #462872.
 
-The host-side of the interface has his own unique MAC address as well, one day we might want to add the possibility to customize it as well.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Have you considered naming this option `localMacAddress`, following the pattern of IP addresses?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462873
+base-commit: 5297d4d15a210f7ab19fadcb43ff87ca2124a9ee
