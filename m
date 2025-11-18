@@ -1,60 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.zope-interface: 7.2 -> 8.0.1
-Date: Tue, 18 Nov 2025 01:09:53 +0000
-Message-ID: <462746.patch.0784af710c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.zope-exceptions: 5.2 -> 6.0
+Date: Tue, 18 Nov 2025 01:09:54 +0000
+Message-ID: <462746.patch.509ff2001670@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/0784af710c9d210b6d1629f64a7ce18f09b6a94d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/509ff20016707cbeac4166d9fafc923ba5ebd849
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.interface/compare/7.2...8.0.1
+Diff: https://github.com/zopefoundation/zope.exceptions/compare/5.2...6.0
 
-Changelog: https://github.com/zopefoundation/zope.interface/blob/8.0.1/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.exceptions/blob/6.0/CHANGES.rst
 ---
- .../python-modules/zope-interface/default.nix       | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ .../python-modules/zope-exceptions/default.nix      | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-interface/default.nix b/pkgs/development/python-modules/zope-interface/default.nix
-index 3c5f5b0c478f..59f156489e38 100644
---- a/pkgs/development/python-modules/zope-interface/default.nix
-+++ b/pkgs/development/python-modules/zope-interface/default.nix
-@@ -7,21 +7,16 @@
+diff --git a/pkgs/development/python-modules/zope-exceptions/default.nix b/pkgs/development/python-modules/zope-exceptions/default.nix
+index 8141e1a90165..96f7aaf9ae26 100644
+--- a/pkgs/development/python-modules/zope-exceptions/default.nix
++++ b/pkgs/development/python-modules/zope-exceptions/default.nix
+@@ -2,31 +2,32 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+   setuptools,
+   zope-interface,
+ }:
  
  buildPythonPackage rec {
-   pname = "zope-interface";
--  version = "7.2";
-+  version = "8.0.1";
+   pname = "zope-exceptions";
+-  version = "5.2";
++  version = "6.0";
    pyproject = true;
  
+-  disabled = pythonOlder "3.8";
+-
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.interface";
+     repo = "zope.exceptions";
      tag = version;
--    hash = "sha256-WrS/YHkEmV1G/Scg0xpyu2uFVWTWnEpajqNDvGioVgc=";
-+    hash = "sha256-IYtfd9mJLcwk3FGPWlD5PbrKdIwDQf1Thn6fWFa5Rpo=";
+-    hash = "sha256-jbzUUB6ifTfxiGEiyAmsDoDLyRVuZPgIsN8mCNJkv4Q=";
++    hash = "sha256-LLKS/O1sfrHRfEgbb3GO+/hBtIC9CvfNjorqiKTgujo=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools < 74" "setuptools"
--  '';
--
-   build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools ==" "setuptools >="
++  '';
++
+   build-system = [
+     setuptools
+   ];
  
-   pythonImportsCheck = [ "zope.interface" ];
-@@ -31,8 +26,8 @@ buildPythonPackage rec {
-   pythonNamespaces = [ "zope" ];
+   dependencies = [
+-    setuptools
+     zope-interface
+   ];
  
-   meta = {
--    changelog = "https://github.com/zopefoundation/zope.interface/blob/${version}/CHANGES.rst";
--    description = "Zope.Interface";
-+    changelog = "https://github.com/zopefoundation/zope.interface/blob/${src.tag}/CHANGES.rst";
-+    description = "Implementation of object interfaces, a mechanism for labeling objects as conforming to a given API or contract";
-     homepage = "https://github.com/zopefoundation/zope.interface";
-     license = lib.licenses.zpl21;
-     maintainers = [ ];
