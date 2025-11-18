@@ -1,23 +1,31 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/system-path: files from propagated outputs, like `terminfo`, are superceded by their namesakes from `corePackages`
-Date: Tue, 18 Nov 2025 00:08:01 +0000
-Message-ID: <461348.c3544405301@nixpkgs.nixlore.dev>
-In-Reply-To: <461348@nixpkgs.nixlore.dev>
-References: <461348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lima: 1.2.2 -> 2.0.3
+Date: Tue, 18 Nov 2025 02:03:58 +0000
+Message-ID: <461178.c3544698048@nixpkgs.nixlore.dev>
+In-Reply-To: <461178@nixpkgs.nixlore.dev>
+References: <461178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461348#issuecomment-3544405301
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461178#issuecomment-3544698048
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-default priority is 5.
-ncurses in core packages has priority 8
-https://github.com/NixOS/nixpkgs/blob/89c2b2330e733d6cdb5eae7b899326930c2c0648/nixos/modules/config/system-path.nix#L48
-propagated packages have priority 1000+
-https://github.com/NixOS/nixpkgs/blob/89c2b2330e733d6cdb5eae7b899326930c2c0648/pkgs/build-support/buildenv/builder.pl#L242
+Thank you for sharing it with me! I didn't know the lima EOL schedule.
 
-i guess that's why the one from ncurses takes precedence. tho i dont have much context to say whether it's intentional. should we simply include terminfo of terminal emulators in `out` instead of propagating them through `terminfo`?
+I also do not know much about the rules for evaluating backports on a case-by-case basis.
+However, only considering the documentation, I understand we should set `meta.knownVulnerabilities` in stable channels for EOL cases.
+It will be similar to https://github.com/NixOS/nixpkgs/pull/459225. (Electron did similar update: `https://github.com/NixOS/nixpkgs/pull/442413`)
 
-but yes, installing  terminfo explicitly is a valid workaround (so they have priority 5, higher than ncurses).
+https://github.com/NixOS/nixpkgs/blob/01eac30c19bee219151cbe613a95908637a22e98/CONTRIBUTING.md?plain=1#L471-L490
+
+Personally, including lima 2.x in the 25.11 channel seems reasonable to me at this release timing.
+
+I don't know how strong the merge restrictions are in the release workflow. Which option is the most reasonable?
+
+* We should keep lima 1.x in release-25.11 and mark it as insecure once EOL comes.
+* We can merge this PR immediately, even though it is under merge restriction.
+* We can't merge this PR until the merge restriction is unlocked, but we can backport lima 2.x into release-25.11.
+
+I am not able to merge this PR myself. I will remove the draft state and wait for feedback from nixpkgs committers.
