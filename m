@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] megacmd-bin: init at 2.4.0
-Date: Tue, 18 Nov 2025 22:36:56 +0000
-Message-ID: <463022.c3549720142@nixpkgs.nixlore.dev>
-In-Reply-To: <463022@nixpkgs.nixlore.dev>
-References: <463022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: 0.53.0 -> 0.54.0
+Date: Tue, 18 Nov 2025 22:37:58 +0000
+Message-ID: <462617.merged.1763505478@nixpkgs.nixlore.dev>
+In-Reply-To: <462617@nixpkgs.nixlore.dev>
+References: <462617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463022#issuecomment-3549720142
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462617
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will also need to update the `legends-of-equestria` derivation since it depends on `megacmd`.
+Merged into master as cb9439e0f553ce73e9cec8304a5c83d0748c208f.
