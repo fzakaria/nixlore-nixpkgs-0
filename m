@@ -1,49 +1,38 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hyprwire: 0.1.0 -> 0.1.1
-Date: Tue, 18 Nov 2025 17:24:46 +0000
-Message-ID: <462946.patch.47faa5ec5a5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hyprlauncher: 0.1.0 -> 0.1.3
+Date: Tue, 18 Nov 2025 17:24:47 +0000
+Message-ID: <462946.patch.86d4ddc7dc1d@nixpkgs.nixlore.dev>
 In-Reply-To: <462946@nixpkgs.nixlore.dev>
 References: <462946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462946/commits/47faa5ec5a5d88a16d59fab553ca3b3cc6c7cf0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462946/commits/86d4ddc7dc1d03a9666af80c3093aff06da10155
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprwire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/hy/hyprlauncher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprwire/package.nix b/pkgs/by-name/hy/hyprwire/package.nix
-index 2cafdd96a1ec..6fb5c64d206a 100644
---- a/pkgs/by-name/hy/hyprwire/package.nix
-+++ b/pkgs/by-name/hy/hyprwire/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/hy/hyprlauncher/package.nix b/pkgs/by-name/hy/hyprlauncher/package.nix
+index 3ca479b381a2..677da685b6a7 100644
+--- a/pkgs/by-name/hy/hyprlauncher/package.nix
++++ b/pkgs/by-name/hy/hyprlauncher/package.nix
+@@ -19,13 +19,13 @@
  
  gcc15Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprwire";
+   pname = "hyprlauncher";
 -  version = "0.1.0";
-+  version = "0.1.1";
++  version = "0.1.3";
  
    src = fetchFromGitHub {
      owner = "hyprwm";
-     repo = "hyprwire";
+     repo = "hyprlauncher";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-84KqFPakU1Pv7axkwbSi1D5XssSHIW8B2xduOUq5Mw4=";
-+    hash = "sha256-EoLyrxFJVr7igDhhVNRk2rRpEEOJllRWvYg5XZ3J5y0=";
+-    hash = "sha256-6JVor77g1LR/22lZYCArUm/geIXE0aGJZ4DHIlgSOj4=";
++    hash = "sha256-KMqHEAuRfO4ep40jxsGW6mnJSeWM41qv63KbWcLBfuw=";
    };
  
    nativeBuildInputs = [
-@@ -26,9 +26,9 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    pugixml
-     hyprutils
-     libffi
-+    pugixml
-   ];
- 
-   meta = {
