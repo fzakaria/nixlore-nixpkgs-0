@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] honeycomb-refinery: 3.0.0 -> 3.0.1
-Date: Tue, 18 Nov 2025 10:43:26 +0000
-Message-ID: <462537.c3546856592@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 10:45:13 +0000
+Message-ID: <462537.c3546868256@nixpkgs.nixlore.dev>
 In-Reply-To: <462537@nixpkgs.nixlore.dev>
 References: <462537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462537#issuecomment-3546856592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462537#issuecomment-3546868256
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@curranosaurus it looks like you missed the invitation to the nixpkgs-maintainers team when you became a maintainer. That's why you can't requested for review by CI on these PRs. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for details.
+Ah, just noted I posted that same comment in https://github.com/NixOS/nixpkgs/pull/459046 two weeks ago for @curranosaurus and @jkachmar. Since there was no reaction to either, I will open a PR to remove both as maintainers due to inactivity.
