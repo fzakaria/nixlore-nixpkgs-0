@@ -1,15 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sphinxygen: 1.0.10 -> 1.0.12
-Date: Tue, 18 Nov 2025 15:09:29 +0000
-Message-ID: <462888.merged.1763478569@nixpkgs.nixlore.dev>
-In-Reply-To: <462888@nixpkgs.nixlore.dev>
-References: <462888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-calculator: 0.1.1 -> 0.2.0
+Date: Tue, 18 Nov 2025 15:09:52 +0000
+Message-ID: <462892.c3548066714@nixpkgs.nixlore.dev>
+In-Reply-To: <462892@nixpkgs.nixlore.dev>
+References: <462892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462888
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462892#issuecomment-3548066714
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 19badefa4bf64805f8867447ceffa666b89291d9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462892`
+Commit: `60f74b37e17a64cb83c497361889b8b04f19cb37`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-ext-calculator
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-ext-calculator
