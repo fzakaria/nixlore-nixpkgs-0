@@ -1,60 +1,57 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greetd: only define legacy passthrus on `allowAliases`
-Date: Tue, 18 Nov 2025 05:50:57 +0000
-Message-ID: <462786.patch.5de850caa490@nixpkgs.nixlore.dev>
-In-Reply-To: <462786@nixpkgs.nixlore.dev>
-References: <462786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat-desktop: 2.25.2 -> 2.25.3
+Date: Tue, 18 Nov 2025 05:51:00 +0000
+Message-ID: <462787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462786/commits/5de850caa490b1edd4ddf13aec6a3cbb89ce9faa
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462787
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/greetd/package.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.25.2...v2.25.3
 
-diff --git a/pkgs/by-name/gr/greetd/package.nix b/pkgs/by-name/gr/greetd/package.nix
-index a7aa7a4e03b1..c6c65e452dec 100644
---- a/pkgs/by-name/gr/greetd/package.nix
-+++ b/pkgs/by-name/gr/greetd/package.nix
-@@ -1,6 +1,7 @@
- {
-   rustPlatform,
-   lib,
-+  config,
-   fetchFromSourcehut,
-   pam,
-   scdoc,
-@@ -49,17 +50,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     let
-       warnPassthru = name: lib.warnOnInstantiate "`greetd.${name}` was renamed to `${name}`";
-     in
--    lib.mapAttrs warnPassthru {
--      inherit
--        gtkgreet
--        qtgreet
--        regreet
--        tuigreet
--        wlgreet
--        ;
--    }
-+    lib.mapAttrs warnPassthru (
-+      lib.optionalAttrs config.allowAliases {
-+        inherit
-+          gtkgreet
-+          qtgreet
-+          regreet
-+          tuigreet
-+          wlgreet
-+          ;
-+        greetd = finalAttrs.finalPackage;
-+      }
-+    )
-     // {
--      greetd = warnPassthru "greetd" finalAttrs.finalPackage;
-       updateScript = nix-update-script { };
-     };
- 
+Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.25.3/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462787
+base-commit: 5244a073f84c7c898381ba7fc42df298a33cbe3e
