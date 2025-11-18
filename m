@@ -1,15 +1,15 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: winboat
-Date: Tue, 18 Nov 2025 14:54:24 +0000
-Message-ID: <462513.c3547990623@nixpkgs.nixlore.dev>
-In-Reply-To: <462513@nixpkgs.nixlore.dev>
-References: <462513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metaflow: 2.19.6 -> 2.19.8
+Date: Tue, 18 Nov 2025 14:56:44 +0000
+Message-ID: <462244.merged.1763477804@nixpkgs.nixlore.dev>
+In-Reply-To: <462244@nixpkgs.nixlore.dev>
+References: <462244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462513#issuecomment-3547990623
-X-GitHub-Login: sarunint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462244
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've bisected Nixpkgs and found that https://github.com/NixOS/nixpkgs/commit/0729c944866a9e95ec78aeef68a5e4641a4e1a26 is the first commit to make building WinBoat failed. I'm currently too busy to look into it right now, I'll check it out after I'm done with work.
+Merged into master as e201c2b9c164f82c32778ead99a3cda4c86882e6.
