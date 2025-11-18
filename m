@@ -1,49 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.zope-proxy: 6.1 -> 7.0
-Date: Tue, 18 Nov 2025 01:10:15 +0000
-Message-ID: <462746.patch.f2e28d17f94e@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.zodb: 6.0.1 -> 6.1
+Date: Tue, 18 Nov 2025 01:10:16 +0000
+Message-ID: <462746.patch.1ccd8ca4d525@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/f2e28d17f94ef5ea98526bc0eb6ac4e4dd52798e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/1ccd8ca4d5251699340bdb3a0de2bd5dcbabd259
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.proxy/compare/6.1...7.0
+Diff: https://github.com/zopefoundation/zodb/compare/6.0.1...6.1
 
-Changelog: https://github.com/zopefoundation/zope.proxy/blob/7.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/ZODB/blob/6.1/CHANGES.rst
 ---
- pkgs/development/python-modules/zope-proxy/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/zodb/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-proxy/default.nix b/pkgs/development/python-modules/zope-proxy/default.nix
-index b480cdd9396e..71f559e4423c 100644
---- a/pkgs/development/python-modules/zope-proxy/default.nix
-+++ b/pkgs/development/python-modules/zope-proxy/default.nix
-@@ -8,21 +8,16 @@
+diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
+index ed00f0677ca1..49baf1a63efa 100644
+--- a/pkgs/development/python-modules/zodb/default.nix
++++ b/pkgs/development/python-modules/zodb/default.nix
+@@ -18,18 +18,21 @@
  
  buildPythonPackage rec {
-   pname = "zope-proxy";
--  version = "6.1";
-+  version = "7.0";
+   pname = "zodb";
+-  version = "6.0.1";
++  version = "6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.proxy";
+     repo = "zodb";
      tag = version;
--    hash = "sha256-RgkUojCAfwAGv8Jek2Ucg0KMtPviwXjuiO70iisParM=";
-+    hash = "sha256-1u9Yn6j8tBMmAZmb/0L/lZUE/yC0OP8K825QBixxKQM=";
+-    hash = "sha256-2OK1ezHFEpOMOrpB8Nzf/6+4AlV3S7p11dQHkeMqhoo=";
++    hash = "sha256-O6mu4RWi5qNcPyIgre5+bk4ZGZOZdG1vIdc8HqbfcaQ=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools<74" "setuptools"
--  '';
--
-   build-system = [ setuptools ];
+-  # remove broken test
+   postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools ==" "setuptools >="
++
++    # remove broken test
+     rm -vf src/ZODB/tests/testdocumentation.py
+   '';
  
-   dependencies = [ zope-interface ];
