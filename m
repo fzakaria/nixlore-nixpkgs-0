@@ -1,20 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_25: init at 25.2.1
-Date: Mon, 17 Nov 2025 16:51:24 +0000
-Message-ID: <452389.c3542895702@nixpkgs.nixlore.dev>
-In-Reply-To: <452389@nixpkgs.nixlore.dev>
-References: <452389@nixpkgs.nixlore.dev>
+Subject: Re: clang/cmake: scanning for modules fail
+Date: Tue, 18 Nov 2025 01:36:29 +0000
+Message-ID: <452260.c3544653074@nixpkgs.nixlore.dev>
+In-Reply-To: <452260@nixpkgs.nixlore.dev>
+References: <452260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452389#issuecomment-3542895702
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452260#issuecomment-3544653074
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 25.2.1 released
-> 
-> wdym?
-
-just alert for updating package, sorry if my response is too short.
-edit: I saw the older title version so I just alerted you via message.
+Does https://github.com/NixOS/nixpkgs/pull/462747 fix this issue? https://github.com/NixOS/nixpkgs/pull/445095 changed the way libc++ headers are made available in the wrapper, which broke `clang-scan-deps`.
