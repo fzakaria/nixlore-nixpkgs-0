@@ -1,47 +1,47 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] electron-chromedriver_39: 39.1.1 -> 39.1.2
-Date: Tue, 18 Nov 2025 09:51:25 +0000
-Message-ID: <462845.patch.19a5200dc347@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] electron_39-bin: 39.1.2 -> 39.2.0
+Date: Tue, 18 Nov 2025 09:51:26 +0000
+Message-ID: <462845.patch.cddf032ccdba@nixpkgs.nixlore.dev>
 In-Reply-To: <462845@nixpkgs.nixlore.dev>
 References: <462845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462845/commits/19a5200dc347d508bdf991d96614455ef38c652c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462845/commits/cddf032ccdba1565febc246b812538e74af63476
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v39.1.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v39.1.1...v39.1.2
+- Changelog: https://github.com/electron/electron/releases/tag/v39.2.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v39.1.2...v39.2.0
 
-(cherry picked from commit 656ce16db36427eecf18cb5441c73bc535f70c27)
+(cherry picked from commit c0a4604e181bbdfeb83c012ea807b507a51314c2)
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 99cbeee810fa..e79585a9c500 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 21b07616ea2c..b4adf13d8ec0 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
 @@ -67,13 +67,13 @@
      },
      "39": {
          "hashes": {
--            "aarch64-darwin": "555c0c1456b3cfed09b79569fc1e6d9644cb1c1ee2c6d176ed3ee9380cca963e",
--            "aarch64-linux": "5a45ad3b6d62db31f94e16ea323d559a5380b92730032e106cf602f9258b8d0b",
--            "armv7l-linux": "478fe206d431297acbff3a4cfd95df7e864ab29971a883c9518b1a4b476a14fb",
--            "headers": "1dkmd89c4z9v0aqnf7sb3zpxdjqsi43h77dawniqlcglwv6vqh8v",
--            "x86_64-darwin": "af7656f7a1d29568ea820ae50f6b32c6db12b49382037a705524986c389d25cf",
--            "x86_64-linux": "23122cda6e264f716483fe00d9c085d2faad7fe2acd1cfbc6a301f54e80c44ac"
-+            "aarch64-darwin": "d109aa625511905b8814a1ae0894222d62e373ace74ba184264268f5c1adde54",
-+            "aarch64-linux": "9e11646e02288e5a95511feac3f22d2c4e7f6801ec06bccb3484f2c5d10cd481",
-+            "armv7l-linux": "aea83d67ae4d4107a6e449a6b1ff5619b5cb852fed5389bcdd634c7fdbb12777",
-+            "headers": "1vqbmcpg57k0xr3izcy1fhi6c8135dhmbapj0cwbfgrcsd2kg6bf",
-+            "x86_64-darwin": "cdfc6405ca94eb187ff74d5787e952ba9a6444ff93488f230979603648c52b25",
-+            "x86_64-linux": "2d4d3c0888f581e02608ee3c78a699f30ab4b77edb0f7e9daad3ba581fd04fd2"
+-            "aarch64-darwin": "0c7c9a957285ec02fd4d716f642e744e1ccde02d5fd1f9563112ac265671f38c",
+-            "aarch64-linux": "a8c96d7b358b4286a9f75b7bdd48a32514a88d52c69525b566304c9f6d9bc559",
+-            "armv7l-linux": "bc55e430581cc1c06e00fd2d7bd0c3e201c4316a28255290c76614bac3e2550f",
+-            "headers": "1vqbmcpg57k0xr3izcy1fhi6c8135dhmbapj0cwbfgrcsd2kg6bf",
+-            "x86_64-darwin": "ae5ed2333ec3b00fe9a31f00e206cf33e82ac9a5f490e1713886c9eb8152faf4",
+-            "x86_64-linux": "06d68598576b02855cf848081c9b3117a4cb6e7f74b79afabdab0d3ab5810c3d"
++            "aarch64-darwin": "3ecbe543ebc728d813ea21f16cedebd6b7af812d716b0ede37f1227179a66c3e",
++            "aarch64-linux": "da7db0ead43e1f560fc1ade4aa50d773d75a5c5339d995f08db49b6fb7267c23",
++            "armv7l-linux": "87fc8b6903559deab6c2aada4e03dddba06a0071b10ecdc6a116da0baaeb639d",
++            "headers": "0pnmlknafq1d4hmfhpqpxv87sqrr9rkv3kz0r5y016j7yldjibh0",
++            "x86_64-darwin": "721ec50aac1c2c4ce0930b4f14eb4e5b92ce58ac41f965825dc986eb5f511fee",
++            "x86_64-linux": "c1f2f123dee6896ff09e4b3e504dfbfe42356c0e6b41b33fd849aa19fd50253d"
          },
--        "version": "39.1.1"
-+        "version": "39.1.2"
+-        "version": "39.1.2"
++        "version": "39.2.0"
      }
  }
