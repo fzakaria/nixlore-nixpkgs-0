@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytest-unordered: 0.6.1 -> 0.7.0
-Date: Tue, 18 Nov 2025 21:54:38 +0000
-Message-ID: <462495.c3549586542@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 22:11:23 +0000
+Message-ID: <462495.c3549638745@nixpkgs.nixlore.dev>
 In-Reply-To: <462495@nixpkgs.nixlore.dev>
 References: <462495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462495#issuecomment-3549586542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462495#issuecomment-3549638745
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,41 +26,12 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 
 - home-assistant-component-tests.xbox
 
-  :x: 31 packages failed to build:
+  :x: 2 packages failed to build:
 
-- home-assistant-component-tests.esphome
-- home-assistant-component-tests.fido
-- home-assistant-component-tests.file
-- home-assistant-component-tests.fritzbox
 - home-assistant-component-tests.google
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.ialarm
-- home-assistant-component-tests.iaqualink
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.icloud
-- home-assistant-component-tests.idasen_desk
-- home-assistant-component-tests.ifttt
-- home-assistant-component-tests.minecraft_server
-- home-assistant-component-tests.minio
-- home-assistant-component-tests.mjpeg
 - home-assistant-component-tests.mopeka
-- home-assistant-component-tests.myq
-- home-assistant-component-tests.openhome
-- home-assistant-component-tests.overseerr
-- home-assistant-component-tests.panasonic_viera
-- home-assistant-component-tests.poolsense
-- home-assistant-component-tests.portainer
-- home-assistant-component-tests.powerfox
-- home-assistant-component-tests.prometheus
-- home-assistant-component-tests.recovery_mode
-- home-assistant-component-tests.sensor
-- home-assistant-component-tests.shelly
-- home-assistant-component-tests.snmp
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tomorrowio
-- home-assistant-component-tests.velbus
 
-  :white_check_mark: 1006 packages built:
+  :white_check_mark: 1035 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -287,6 +258,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.epson
 - home-assistant-component-tests.eq3btsmart
 - home-assistant-component-tests.escea
+- home-assistant-component-tests.esphome
 - home-assistant-component-tests.eufylife_ble
 - home-assistant-component-tests.event
 - home-assistant-component-tests.everlights
@@ -301,6 +273,8 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.feedreader
 - home-assistant-component-tests.ffmpeg
 - home-assistant-component-tests.fibaro
+- home-assistant-component-tests.fido
+- home-assistant-component-tests.file
 - home-assistant-component-tests.file_upload
 - home-assistant-component-tests.filesize
 - home-assistant-component-tests.filter
@@ -329,6 +303,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.freedns
 - home-assistant-component-tests.freedompro
 - home-assistant-component-tests.fritz
+- home-assistant-component-tests.fritzbox
 - home-assistant-component-tests.fritzbox_callmonitor
 - home-assistant-component-tests.fronius
 - home-assistant-component-tests.frontend
@@ -370,6 +345,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.google_translate
 - home-assistant-component-tests.google_travel_time
 - home-assistant-component-tests.google_wifi
+- home-assistant-component-tests.govee_ble
 - home-assistant-component-tests.govee_light_local
 - home-assistant-component-tests.gpsd
 - home-assistant-component-tests.gpslogger
@@ -424,6 +400,12 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.hvv_departures
 - home-assistant-component-tests.hydrawise
 - home-assistant-component-tests.hyperion
+- home-assistant-component-tests.ialarm
+- home-assistant-component-tests.iaqualink
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.icloud
+- home-assistant-component-tests.idasen_desk
+- home-assistant-component-tests.ifttt
 - home-assistant-component-tests.igloohome
 - home-assistant-component-tests.ign_sismologia
 - home-assistant-component-tests.image
@@ -570,6 +552,9 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.mikrotik
 - home-assistant-component-tests.mill
 - home-assistant-component-tests.min_max
+- home-assistant-component-tests.minecraft_server
+- home-assistant-component-tests.minio
+- home-assistant-component-tests.mjpeg
 - home-assistant-component-tests.moat
 - home-assistant-component-tests.mobile_app
 - home-assistant-component-tests.mochad
@@ -596,6 +581,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.music_assistant
 - home-assistant-component-tests.mutesync
 - home-assistant-component-tests.my
+- home-assistant-component-tests.myq
 - home-assistant-component-tests.mysensors
 - home-assistant-component-tests.mystrom
 - home-assistant-component-tests.mythicbeastsdns
@@ -663,6 +649,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.openexchangerates
 - home-assistant-component-tests.opengarage
 - home-assistant-component-tests.openhardwaremonitor
+- home-assistant-component-tests.openhome
 - home-assistant-component-tests.openrgb
 - home-assistant-component-tests.opensky
 - home-assistant-component-tests.opentherm_gw
@@ -676,10 +663,12 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.otp
 - home-assistant-component-tests.ourgroceries
 - home-assistant-component-tests.overkiz
+- home-assistant-component-tests.overseerr
 - home-assistant-component-tests.ovo_energy
 - home-assistant-component-tests.owntracks
 - home-assistant-component-tests.p1_monitor
 - home-assistant-component-tests.palazzetti
+- home-assistant-component-tests.panasonic_viera
 - home-assistant-component-tests.pandora
 - home-assistant-component-tests.panel_custom
 - home-assistant-component-tests.paperless_ngx
@@ -704,11 +693,15 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.plum_lightpad
 - home-assistant-component-tests.point
 - home-assistant-component-tests.pooldose
+- home-assistant-component-tests.poolsense
+- home-assistant-component-tests.portainer
+- home-assistant-component-tests.powerfox
 - home-assistant-component-tests.powerwall
 - home-assistant-component-tests.private_ble_device
 - home-assistant-component-tests.probe_plus
 - home-assistant-component-tests.profiler
 - home-assistant-component-tests.progettihwsw
+- home-assistant-component-tests.prometheus
 - home-assistant-component-tests.prosegur
 - home-assistant-component-tests.proximity
 - home-assistant-component-tests.prusalink
@@ -746,6 +739,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.rdw
 - home-assistant-component-tests.recollect_waste
 - home-assistant-component-tests.recorder
+- home-assistant-component-tests.recovery_mode
 - home-assistant-component-tests.reddit
 - home-assistant-component-tests.refoss
 - home-assistant-component-tests.rehlko
@@ -796,6 +790,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.sense
 - home-assistant-component-tests.sensibo
 - home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensor
 - home-assistant-component-tests.sensorpro
 - home-assistant-component-tests.sensorpush
 - home-assistant-component-tests.sensorpush_cloud
@@ -807,6 +802,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.sftp_storage
 - home-assistant-component-tests.sharkiq
 - home-assistant-component-tests.shell_command
+- home-assistant-component-tests.shelly
 - home-assistant-component-tests.shopping_list
 - home-assistant-component-tests.sia
 - home-assistant-component-tests.sigfox
@@ -836,6 +832,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.smtp
 - home-assistant-component-tests.snapcast
 - home-assistant-component-tests.snips
+- home-assistant-component-tests.snmp
 - home-assistant-component-tests.snoo
 - home-assistant-component-tests.snooz
 - home-assistant-component-tests.solaredge
@@ -910,6 +907,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.tessie
 - home-assistant-component-tests.text
 - home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
 - home-assistant-component-tests.thethingsnetwork
 - home-assistant-component-tests.thread
 - home-assistant-component-tests.threshold
@@ -926,6 +924,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.togrill
 - home-assistant-component-tests.tolo
 - home-assistant-component-tests.tomato
+- home-assistant-component-tests.tomorrowio
 - home-assistant-component-tests.toon
 - home-assistant-component-tests.totalconnect
 - home-assistant-component-tests.touchline_sl
@@ -972,6 +971,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.vallox
 - home-assistant-component-tests.valve
 - home-assistant-component-tests.vegehub
+- home-assistant-component-tests.velbus
 - home-assistant-component-tests.velux
 - home-assistant-component-tests.venstar
 - home-assistant-component-tests.vera
@@ -1070,4 +1070,49 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - vunnel.dist
 
 ---
-WARNING: Some logs were not included in this report: there were too many.
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.google
+<pre>2025-11-18 22:02:33.895 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded auth from homeassistant.components.auth
+2025-11-18 22:02:33.895 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded websocket_api from homeassistant.components.websocket_api
+2025-11-18 22:02:33.897 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded http from homeassistant.components.http
+2025-11-18 22:02:33.901 INFO     MainThread homeassistant.setup:setup.py:393 Setting up http
+2025-11-18 22:02:33.901 WARNING  MainThread aiohttp_fast_zlib:__init__.py:55 zlib_ng and isal are not available, falling back to zlib, performance will be degraded.
+2025-11-18 22:02:33.907 INFO     MainThread homeassistant.setup:setup.py:393 Setting up auth
+2025-11-18 22:02:33.910 INFO     MainThread homeassistant.setup:setup.py:393 Setting up websocket_api
+2025-11-18 22:02:33.912 INFO     MainThread homeassistant.setup:setup.py:393 Setting up application_credentials
+2025-11-18 22:02:33.917 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded google from homeassistant.components.google
+2025-11-18 22:02:33.925 INFO     MainThread homeassistant.setup:setup.py:393 Setting up google
+2025-11-18 22:02:33.937 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded calendar from homeassistant.components.calendar
+2025-11-18 22:02:33.947 INFO     MainThread homeassistant.setup:setup.py:393 Setting up calendar
+2025-11-18 22:02:33.950 INFO     MainThread homeassistant.components.calendar:entity_platform.py:436 Setting up google.calendar
+2025-11-18 22:02:33.954 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new calendar.google entity: calendar.we_are_we_are_a_test_calendar
+2025-11-18 22:02:34.115 WARNING  MainThread asyncio:base_events.py:2045 Executing &lt;Task finished name=&#x27;Task-106&#x27; coro=&lt;test_all_day_offset_event() done, defined at /build/source/tests/components/google/test_calendar.py:284&gt; exception=AssertionError(&quot;assert {&#x27;friendly_na...ETE_EVENT: 3&gt;} == {&#x27;all_day&#x27;: T...alendar&#x27;, ...}\n  \n  Omitting 3 identical items, use -vv to show\n  Right contains 6 more items:\n  \x1b[0m{\x1b[33m&#x27;\x1b[39;49;00m\x1b[33mall_day\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[94mTrue\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m\n   \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mdescription\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mtest event\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m\n   \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mend_time\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[33m&#x27;\x1b[39;49;00m\x1b[33m2025-11-21 00:00:00\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m\n   \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mlocation\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mTest Cases\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m...\n  \n  ...Full output truncated (3 lines hidden), use &#x27;-vv&#x27; to show&quot;) created at /nix/store/7gl4khq26h625mpqzkiiqsify3hclar1-python3-3.13.9/lib/python3.13/asyncio/runners.py:100&gt; took 0.156 seconds
+--------------------------- snapshot report summary ----------------------------
+1 snapshot passed.
+=========================== short test summary info ============================
+FAILED tests/components/google/test_calendar.py::test_all_day_offset_event - AssertionError: assert {&#x27;friendly_na...ETE_EVENT: 3&gt;} == {&#x27;all_day&#x27;: T...al...
+======================== 1 failed, 132 passed in 14.94s ========================</pre>
+
+home-assistant-component-tests.mopeka
+<pre>                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 1502, in _async_init
+    flow = await self.async_create_flow(handler, context=context, data=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 1724, in async_create_flow
+    handler = await _async_get_flow_handler(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.hass, handler_key, self._hass_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 3990, in _async_get_flow_handler
+    await _load_integration(hass, domain, hass_config)
+  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 3976, in _load_integration
+    raise data_entry_flow.UnknownHandler from err
+homeassistant.data_entry_flow.UnknownHandler
+=========================== short test summary info ============================
+ERROR tests/components/mopeka/test_sensor.py::test_sensors_poor_signal - homeassistant.data_entry_flow.UnknownHandler
+ERROR tests/components/mopeka/test_sensor.py::test_sensors_good_signal - homeassistant.data_entry_flow.UnknownHandler
+========================= 14 passed, 2 errors in 8.04s =========================</pre>
