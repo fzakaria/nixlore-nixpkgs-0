@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bepri" <bepri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-apt: 2.9.9 -> 3.1.0
-Date: Tue, 18 Nov 2025 10:57:33 +0000
-Message-ID: <450845.c3546941119@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 21:40:56 +0000
+Message-ID: <450845.c3549552241@nixpkgs.nixlore.dev>
 In-Reply-To: <450845@nixpkgs.nixlore.dev>
 References: <450845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450845#issuecomment-3546941119
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450845#issuecomment-3549552241
+X-GitHub-Login: bepri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bepri it looks like you missed the invitation to the nixpkgs-maintainers team when you became a maintainer. That's why you can't requested for review by CI on these PRs. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for details.
+Thanks! I was wondering what was up with that, I assumed only two were needed and I was just a bus factor.
