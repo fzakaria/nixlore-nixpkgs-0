@@ -1,29 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-normalize: 1.31.3 -> 1.36.0
-Date: Tue, 18 Nov 2025 09:42:28 +0000
-Message-ID: <462832.rc2537158075@nixpkgs.nixlore.dev>
-In-Reply-To: <462832.rc2537064980@nixpkgs.nixlore.dev>
-References: <462832@nixpkgs.nixlore.dev> <462832.rc2537064980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-authentication-service: 1.5.0 -> 1.6.0
+Date: Tue, 18 Nov 2025 09:43:23 +0000
+Message-ID: <462720.c3546508940@nixpkgs.nixlore.dev>
+In-Reply-To: <462720@nixpkgs.nixlore.dev>
+References: <462720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462832#discussion_r2537158075
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462720#issuecomment-3546508940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ff/ffmpeg-normalize/package.nix b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-> @@ -7,27 +7,36 @@
-> [...]
->      [
->        colorlog
->        ffmpeg-progress-yield
-> +      mutagen
->      ]
->      ++ [ ffmpeg ];
->  
-> +  postPatch = with python3Packages; ''
+@teutat3s wants to merge this PR.
 
-> maybe we could just use `pythonRelaxDeps` ?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: teutat3s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: teutat3s is a maintainer of all touched packages.
 
-Just read about it.  I like the idea, but I'm not sure if it's better.  `--replace-fail` ensures that when the upstream updates, it will automatically fail. Does `pythonRelaxDeps` do the same?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
