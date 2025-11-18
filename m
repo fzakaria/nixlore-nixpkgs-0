@@ -1,27 +1,15 @@
-From: "quarterstar" <quarterstar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drawy: init at 1.0.0-alpha-unstable-2025-11-16
-Date: Tue, 18 Nov 2025 18:41:48 +0000
-Message-ID: <462071.rc2539300295@nixpkgs.nixlore.dev>
-In-Reply-To: <462071.rc2538825594@nixpkgs.nixlore.dev>
-References: <462071@nixpkgs.nixlore.dev> <462071.rc2538825594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.httpcore: remove unused dependencies
+Date: Tue, 18 Nov 2025 18:45:41 +0000
+Message-ID: <462514.merged.1763491541@nixpkgs.nixlore.dev>
+In-Reply-To: <462514@nixpkgs.nixlore.dev>
+References: <462514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462071#discussion_r2539300295
-X-GitHub-Login: quarterstar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462514
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -21342,6 +21342,13 @@
-> [...]
->      name = "quantenzitrone";
->    };
-> +  quarterstar = {
-> +    email = "quarterstar+nix@proton.me";
-> +    github = "quarterstar";
-> +    githubId = 201157222;
-> +    name = "Quarterstar";
-> +    keys = [ { fingerprint = ""; } ];
-
-Seems like I forgot to set my fingerprint 🫡. If it causes an issue just remove the line, sorry about that.
+Merged into staging-25.11 as 4976fc335a3d66ba3255a960015aaacd3ce1935d.
