@@ -1,17 +1,28 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ut1999: 469rc9 -> 469e
-Date: Tue, 18 Nov 2025 09:55:27 +0000
-Message-ID: <460716.c3546571946@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 10:04:58 +0000
+Message-ID: <460716.c3546627554@nixpkgs.nixlore.dev>
 In-Reply-To: <460716@nixpkgs.nixlore.dev>
 References: <460716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460716#issuecomment-3546571946
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460716#issuecomment-3546627554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@dwt wants to merge this PR.
 
-One Week letting this sit feels long enough to me as per the Maintainers readme, so lets see if this works now that I'm also a maintainer of this package.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: dwt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dwt is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
