@@ -1,16 +1,15 @@
-From: "71zenith" <71zenith@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spotify_player: Unable to emit sound
-Date: Tue, 18 Nov 2025 05:44:22 +0000
-Message-ID: <462752.c3545215439@nixpkgs.nixlore.dev>
-In-Reply-To: <462752@nixpkgs.nixlore.dev>
-References: <462752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.19.4 -> 0.20.0
+Date: Tue, 18 Nov 2025 05:44:45 +0000
+Message-ID: <462719.merged.1763444685@nixpkgs.nixlore.dev>
+In-Reply-To: <462719@nixpkgs.nixlore.dev>
+References: <462719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462752#issuecomment-3545215439
-X-GitHub-Login: 71zenith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462719
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please report the version of spotify-player used. 
-A recent API update from spotify broke playback. Currently only `v0.21.2` is working.
+Merged into master as 5244a073f84c7c898381ba7fc42df298a33cbe3e.
