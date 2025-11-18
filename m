@@ -1,17 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Tue, 18 Nov 2025 07:22:00 +0000
-Message-ID: <460892.c3545845026@nixpkgs.nixlore.dev>
-In-Reply-To: <460892@nixpkgs.nixlore.dev>
-References: <460892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: 1.3.2 -> 1.5.0
+Date: Tue, 18 Nov 2025 07:48:55 +0000
+Message-ID: <460781.c3545995434@nixpkgs.nixlore.dev>
+In-Reply-To: <460781@nixpkgs.nixlore.dev>
+References: <460781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#issuecomment-3545845026
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460781#issuecomment-3545995434
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @winterqt I am going ahead and merging this one as many people are waiting for it and you didn't react in the last 3 days. The solution I proposed is not horrible but also not perfect and as soon as upstream switches lock files or we support demo, the vendored lock file is going to be dropped but making yt-dlp less useful in that timeframe is not reasonable due everyone eagerly awaiting this update. If you have any further comments to improve this, please let me know and I am going to work them in.
+## `nixpkgs-review` result
 
-Why did you not move the ytdl-ejs to by-name?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460781`
+Commit: `3e72d2a20e7651311122f9532bc388c1655cfa54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stirling-pdf
