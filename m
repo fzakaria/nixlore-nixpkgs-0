@@ -1,31 +1,61 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-containers: allow hard-coding container veth MAC address & add IPv6 SLAAC test case
-Date: Tue, 18 Nov 2025 22:56:16 +0000
-Message-ID: <462775.rc2539876850@nixpkgs.nixlore.dev>
-In-Reply-To: <462775.rc2539864320@nixpkgs.nixlore.dev>
-References: <462775@nixpkgs.nixlore.dev> <462775.rc2539864320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
+Date: Tue, 18 Nov 2025 22:56:28 +0000
+Message-ID: <463029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462775#discussion_r2539876850
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/containers-ipv6-slaac.nix b/nixos/tests/containers-ipv6-slaac.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +              IPv6PrivacyExtensions = true;
-> +            };
-> +          };
-> +
-> +          networking.firewall.allowedTCPPorts = [ 80 ];
-> +
-> +          services.httpd.enable = true;
-> +          services.httpd.adminAddr = "foo@example.org";
+`--pipe` would cause `nixos-rebuild-ng` to panic when stderr closes. That's especially painful when there's changes to the systemd unit that manages the network connection, since that wouldn't come back up.
 
-I based this on another existing example, from which all these httpd settings stem. 
+tests at https://github.com/NixOS/nixpkgs/compare/master...raboof:nixpkgs:nixos-rebuild-ng-journalctl-instead-of-pipe-nixos-tests
 
-The `PrivacyExtensions`, I think, are a reasonable setting for the use case of assigning your container a stable address using SLAAC, where by specifying an explicit MAC you'd generally want to avoid the container self-assigning another random address.
+fixes #462179
 
-The test will probably still work without that (just an addl. address being configured), but it becomes less useful as an example of how this could be reasonably deployed.
+/cc @ElvishJerricco
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463029
+base-commit: 910ba85efaac67c557bc69355ab808885052010d
