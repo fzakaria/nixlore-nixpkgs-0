@@ -1,67 +1,123 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.cltk: 1.5.0 -> 2.0.4
-Date: Tue, 18 Nov 2025 13:14:09 +0000
-Message-ID: <462893.patch.8a674462e035@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.graspologic: 3.4.1 -> 3.4.4
+Date: Tue, 18 Nov 2025 13:14:10 +0000
+Message-ID: <462893.patch.481f21a3e7b2@nixpkgs.nixlore.dev>
 In-Reply-To: <462893@nixpkgs.nixlore.dev>
 References: <462893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462893/commits/8a674462e035cf801982402c65200dbf35b87433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462893/commits/481f21a3e7b263cca4211ef89758b9cb6587a4b3
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cltk/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+Diff: https://github.com/graspologic-org/graspologic/compare/refs/tags/v3.4.1...refs/tags/v3.4.4
 
-diff --git a/pkgs/development/python-modules/cltk/default.nix b/pkgs/development/python-modules/cltk/default.nix
-index c1eda9c2af6a..398ed15ca387 100644
---- a/pkgs/development/python-modules/cltk/default.nix
-+++ b/pkgs/development/python-modules/cltk/default.nix
-@@ -21,6 +21,8 @@
-   stanza,
-   torch,
-   tqdm,
-+  colorama,
-+  python-dotenv,
- 
-   # tests
-   pytestCheckHook,
-@@ -28,24 +30,16 @@
+Changelog: https://github.com/graspologic-org/graspologic/releases/tag/v3.4.4
+---
+ .../python-modules/graspologic/default.nix    | 41 ++++++++++++++-----
+ 1 file changed, 31 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/graspologic/default.nix b/pkgs/development/python-modules/graspologic/default.nix
+index bf443cb2d9e7..4b47a2761fff 100644
+--- a/pkgs/development/python-modules/graspologic/default.nix
++++ b/pkgs/development/python-modules/graspologic/default.nix
+@@ -3,12 +3,15 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   poetry-core,
+   poetry-dynamic-versioning,
+-  pytestCheckHook,
+-  testfixtures,
++
++  # dependencies
+   anytree,
+   beartype,
++  future,
+   gensim,
+   graspologic-native,
+   hyppo,
+@@ -23,20 +26,34 @@
+   statsmodels,
+   typing-extensions,
+   umap-learn,
++
++  # tests
++  pytestCheckHook,
++  testfixtures,
  }:
+ 
  buildPythonPackage rec {
-   pname = "cltk";
--  version = "1.5.0";
-+  version = "2.0.4";
+   pname = "graspologic";
+-  version = "3.4.1";
++  version = "3.4.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "cltk";
-     repo = "cltk";
-     tag = "v${version}";
--    hash = "sha256-aeWbfDVNn6DwW+KFh62n5RBgWp5uSWDv2RHmB27/xI4=";
-+    hash = "sha256-tAomXxI6XsIAxQzPiUsT5t1CHrFDPkwyWtVuHXQCz2A=";
+     owner = "graspologic-org";
+     repo = "graspologic";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-taX/4/uCQXW7yFykVHY78hJIGThEIycHwrEOZ3h1LPY=";
++    tag = "v${version}";
++    hash = "sha256-ulsb7jD/tIVEISjnNRif7VO+ZcXCAGIFl1SNZhOC7ik=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "poetry>=1.1.13" poetry-core \
--      --replace-fail "poetry.masonry.api" "poetry.core.masonry.api" \
--      --replace-fail 'scipy = "<1.13.0"' 'scipy = "^1"' \
--      --replace-fail 'boltons = "^21.0.0"' 'boltons = "^24.0.0"'
--  '';
--
-   build-system = [ poetry-core ];
- 
++  # Fix numpy 2 compat
++  postPatch = ''
++    substituteInPlace graspologic/utils/utils.py \
++      --replace-fail "np.float_" "np.float64"
++    substituteInPlace graspologic/embed/omni.py \
++      --replace-fail \
++        "A = np.array(graphs, copy=False, ndmin=3)" \
++        "A = np.asarray(graphs)"
++  '';
++
+   build-system = [
+     poetry-core
+     poetry-dynamic-versioning
+@@ -45,12 +62,14 @@ buildPythonPackage rec {
    pythonRelaxDeps = [
-@@ -67,6 +61,8 @@ buildPythonPackage rec {
-     stanza
-     torch
-     tqdm
-+    colorama
-+    python-dotenv
+     "beartype"
+     "hyppo"
++    "numpy"
+     "scipy"
    ];
  
-   nativeCheckInputs = [
+   dependencies = [
+     anytree
+     beartype
++    future
+     gensim
+     graspologic-native
+     hyppo
+@@ -82,19 +101,21 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [
+     "docs"
+-    "tests/test_sklearn.py"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # SIGABRT
+     "tests/test_plot.py"
+     "tests/test_plot_matrix.py"
++
++    # Hang forever
++    "tests/pipeline/embed/"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Package for graph statistical algorithms";
+     homepage = "https://graspologic-org.github.io/graspologic";
+-    changelog = "https://github.com/graspologic-org/graspologic/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcdarwin ];
++    changelog = "https://github.com/graspologic-org/graspologic/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+ }
