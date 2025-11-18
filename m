@@ -1,53 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.dill: 0.4.0 -> 0.4.0-unstable-2025-11-09
-Date: Tue, 18 Nov 2025 01:10:32 +0000
-Message-ID: <462746.patch.20f3082d0c4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.eradicate: 3.0.0 -> 3.0.1
+Date: Tue, 18 Nov 2025 01:10:33 +0000
+Message-ID: <462746.patch.41c694a14cad@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/20f3082d0c4cbed7bb047f1e8ba822a0019fe5b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/41c694a14cadc4995d1f64f4df5459d3aaf931fd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/uqfoundation/dill/releases/tag/dill-0.4.0-unstable-2025-11-09
+https://github.com/wemake-services/eradicate/releases/tag/3.0.1
 ---
- pkgs/development/python-modules/dill/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ .../development/python-modules/eradicate/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
-index 03fc031da56e..3f1886dc61f6 100644
---- a/pkgs/development/python-modules/dill/default.nix
-+++ b/pkgs/development/python-modules/dill/default.nix
-@@ -3,7 +3,6 @@
+diff --git a/pkgs/development/python-modules/eradicate/default.nix b/pkgs/development/python-modules/eradicate/default.nix
+index 621f0bdb5dd8..cde043f56791 100644
+--- a/pkgs/development/python-modules/eradicate/default.nix
++++ b/pkgs/development/python-modules/eradicate/default.nix
+@@ -2,24 +2,24 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-   python,
--  pythonAtLeast,
-   setuptools,
- 
-   # passthru tests
-@@ -13,17 +12,14 @@
++  setuptools,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "dill";
--  version = "0.4.0";
--  format = "pyproject";
+   pname = "eradicate";
+-  version = "3.0.0";
+-  format = "setuptools";
 -
--  # https://github.com/uqfoundation/dill/issues/586
--  disabled = pythonAtLeast "3.14";
-+  version = "0.4.0-unstable-2025-11-09";
+-  disabled = pythonOlder "3.7";
++  version = "3.0.1";
 +  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "uqfoundation";
-     repo = "dill";
--    tag = version;
--    hash = "sha256-RIyWTeIkK5cS4Fh3TK48XLa/EU9Iwlvcml0CTs5+Uh8=";
-+    rev = "d948ecd748772f2812361982ec1496da0cd47b53";
-+    hash = "sha256-/A84BpZnwSwsEYqLL0Xdf8OjJtg1UMu6dig3QEN+n1A=";
+     owner = "wemake-services";
+     repo = "eradicate";
+     tag = version;
+-    hash = "sha256-V3g9qYM/TiOz83IMoUwu0CvFWBxB5Yk3Dy3G/Dz3vYw=";
++    hash = "sha256-D9V9PQ3HVmShmPgTInOJaVmujy1fQyQn6qYn/Pa0kMg=";
    };
  
-   nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "eradicate" ];
