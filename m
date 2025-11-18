@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: 469rc9 -> 469e
-Date: Tue, 18 Nov 2025 16:59:21 +0000
-Message-ID: <460716.c3548638157@nixpkgs.nixlore.dev>
-In-Reply-To: <460716@nixpkgs.nixlore.dev>
-References: <460716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.9.1 -> 1.10.1
+Date: Tue, 18 Nov 2025 18:20:26 +0000
+Message-ID: <460692.r3479169568@nixpkgs.nixlore.dev>
+In-Reply-To: <460692@nixpkgs.nixlore.dev>
+References: <460692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460716#issuecomment-3548638157
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460692#pullrequestreview-3479169568
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-460716-to-release-25.05 origin/release-25.05
-cd .worktree/backport-460716-to-release-25.05
-git switch --create backport-460716-to-release-25.05
-git cherry-pick -x e86a5e300a5f4ae8b168e36934484ba2864636e8
-```
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
