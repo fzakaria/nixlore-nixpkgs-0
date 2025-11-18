@@ -1,55 +1,70 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-ext-calculator: 0.1.1 -> 0.2.0
-Date: Tue, 18 Nov 2025 13:13:59 +0000
-Message-ID: <462892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-ext-calculator: 0.1.1 -> 0.2.0
+Date: Tue, 18 Nov 2025 13:14:00 +0000
+Message-ID: <462892.patch.cfec04fa0fec@nixpkgs.nixlore.dev>
+In-Reply-To: <462892@nixpkgs.nixlore.dev>
+References: <462892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462892/commits/cfec04fa0fec46660a16bb4f08662014e3512a3c
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cosmic-utils/calculator/compare/0.1.1...0.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../co/cosmic-ext-calculator/package.nix      | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462892
-base-commit: 98b870252250ff2a4f2184fa8cd38bc7c2d311ff
+diff --git a/pkgs/by-name/co/cosmic-ext-calculator/package.nix b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
+index 4bccb86bcffe..7841e35e66b9 100644
+--- a/pkgs/by-name/co/cosmic-ext-calculator/package.nix
++++ b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
+@@ -8,21 +8,31 @@
+   rustPlatform,
+   fetchFromGitHub,
+   libcosmicAppHook,
++  libqalculate,
+   just,
+   nix-update-script,
++  fetchpatch,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "cosmic-ext-calculator";
+-  version = "0.1.1";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cosmic-utils";
+     repo = "calculator";
+     tag = version;
+-    hash = "sha256-UO3JKPsztptNEFAxolRui9FxtCsTRgpXhHH242i9b6E=";
++    hash = "sha256-qPo+Qi6P0m3rNA6Qo6iNsgzGyirPqzXk4nj3OG6IuZ0=";
+   };
+ 
+-  cargoHash = "sha256-a4IOmCWKX8RR8xeKS6wdsTlNyTr91B93bYMDx/+/+04=";
++  cargoHash = "sha256-Pq1E4O6lZMe+wKJgQKDBmgdsJJsJTyK0FDXU53n+Di4=";
++
++  # TODO: Remove in the next release
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/cosmic-utils/calculator/commit/fc176a8d5d8af7fd808d450a78635432db6b64e6.patch";
++      hash = "sha256-amSB+67rwCUqfqOTFGCkInvoZmA//wAR0viuvNdPkuc=";
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     libcosmicAppHook
+@@ -41,6 +51,12 @@ rustPlatform.buildRustPackage rec {
+     "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-ext-calculator"
+   ];
+ 
++  preFixup = ''
++    libcosmicAppWrapperArgs+=(
++      --prefix PATH : ${lib.makeBinPath [ libqalculate ]}
++    )
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
