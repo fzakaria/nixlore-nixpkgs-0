@@ -1,55 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-welcome: fix references to wallpapers
-Date: Tue, 18 Nov 2025 23:42:50 +0000
-Message-ID: <463036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-welcome: fix references to wallpapers
+Date: Tue, 18 Nov 2025 23:42:51 +0000
+Message-ID: <463036.patch.e24ac02b1c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <463036@nixpkgs.nixlore.dev>
+References: <463036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463036/commits/e24ac02b1c6a39e7b5a9911ca399e0f495820c4f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #462921
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/kde/plasma/plasma-welcome/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463036
-base-commit: 8f35936ddde0f655c38a52a013f1996aeec9e8f5
+diff --git a/pkgs/kde/plasma/plasma-welcome/default.nix b/pkgs/kde/plasma/plasma-welcome/default.nix
+index 3786b3d0c89a..b28162478ad3 100644
+--- a/pkgs/kde/plasma/plasma-welcome/default.nix
++++ b/pkgs/kde/plasma/plasma-welcome/default.nix
+@@ -1,10 +1,16 @@
+ {
+   mkKdeDerivation,
++  breeze,
+   qtsvg,
+ }:
+ mkKdeDerivation {
+   pname = "plasma-welcome";
+ 
++  postPatch = ''
++    substituteInPlace src/qml/mock/Mock{Activities,Card,Overview}.qml \
++      --replace-fail 'file:" + Private.App.installPrefix + "/share/wallpapers/Next/contents/images' "file://${breeze}/share/wallpapers/Next/contents/images"
++  '';
++
+   extraBuildInputs = [ qtsvg ];
+   meta.mainProgram = "plasma-welcome";
+ }
