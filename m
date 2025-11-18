@@ -1,55 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.zope-security: 7.3 -> 8.1
-Date: Tue, 18 Nov 2025 01:09:58 +0000
-Message-ID: <462746.patch.8758e1b57d7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.zope-cachedescriptors: 5.1 -> 6.0
+Date: Tue, 18 Nov 2025 01:09:59 +0000
+Message-ID: <462746.patch.a669b3944135@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/8758e1b57d7c3d5b55900e719105c66e4debf1d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/a669b39441355805d01fbc02077dafc88e37caff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.security/compare/7.3...8.1
+Diff: https://github.com/zopefoundation/zope.cachedescriptors/compare/5.1...6.0
 
-Changelog: https://github.com/zopefoundation/zope.security/blob/8.1/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.cachedescriptors/blob/6.0/CHANGES.rst
 ---
- .../python-modules/zope-security/default.nix          | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/zope-cachedescriptors/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-security/default.nix b/pkgs/development/python-modules/zope-security/default.nix
-index a102151ee2e5..3f23c1243e6d 100644
---- a/pkgs/development/python-modules/zope-security/default.nix
-+++ b/pkgs/development/python-modules/zope-security/default.nix
-@@ -19,22 +19,25 @@
+diff --git a/pkgs/development/python-modules/zope-cachedescriptors/default.nix b/pkgs/development/python-modules/zope-cachedescriptors/default.nix
+index 39403aa09ddf..d78bf62bb4e4 100644
+--- a/pkgs/development/python-modules/zope-cachedescriptors/default.nix
++++ b/pkgs/development/python-modules/zope-cachedescriptors/default.nix
+@@ -8,19 +8,19 @@
  
  buildPythonPackage rec {
-   pname = "zope-security";
--  version = "7.3";
-+  version = "8.1";
+   pname = "zope-cachedescriptors";
+-  version = "5.1";
++  version = "6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.security";
+     repo = "zope.cachedescriptors";
      tag = version;
--    hash = "sha256-p+9pCcBsCJY/V6vraVZHMr5VwYHFe217AbRVoSnDphs=";
-+    hash = "sha256-qik1tuH0w0W21Md6YXc5csCbMrFifxaJvGgi2nB4FrI=";
+-    hash = "sha256-2cb8XosPCAV2BfMisCN9mr0KIu5xcsLPIcPkmpeVT+k=";
++    hash = "sha256-PlezUzuO4P/BOVT6Ll8dYIKssC/glmVd8SCM0afgNC0=";
    };
  
    postPatch = ''
      substituteInPlace pyproject.toml \
--      --replace-fail "setuptools<74" "setuptools"
+-      --replace-fail "setuptools <= 75.6.0" setuptools
 +      --replace-fail "setuptools ==" "setuptools >="
    '';
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    zope-proxy
-+  ];
- 
-   dependencies = [
-     zope-component
+   build-system = [ setuptools ];
