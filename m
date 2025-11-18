@@ -1,17 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 4.3.0 -> 4.3.2
-Date: Tue, 18 Nov 2025 10:33:56 +0000
-Message-ID: <462695.r3476884488@nixpkgs.nixlore.dev>
-In-Reply-To: <462695@nixpkgs.nixlore.dev>
-References: <462695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper: added socat runtime dependency
+Date: Tue, 18 Nov 2025 10:36:45 +0000
+Message-ID: <462672.c3546815647@nixpkgs.nixlore.dev>
+In-Reply-To: <462672@nixpkgs.nixlore.dev>
+References: <462672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462695#pullrequestreview-3476884488
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462672#issuecomment-3546815647
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: datafoo <datafoo@users.noreply.github.com>
+@TotalChaos05 it looks like you missed the invitation to the nixpkgs-maintainers team when you became a maintainer. That's why you can't requested for review by CI on these PRs. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for details.
