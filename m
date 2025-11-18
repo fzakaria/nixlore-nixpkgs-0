@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "protobuf: 32.1 -> 33.0"
-Date: Tue, 18 Nov 2025 00:23:20 +0000
-Message-ID: <462737.patch.9a1edfaa8eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] protobuf: add version alignment hint
+Date: Tue, 18 Nov 2025 00:23:21 +0000
+Message-ID: <462737.patch.7f6e1d5d5957@nixpkgs.nixlore.dev>
 In-Reply-To: <462737@nixpkgs.nixlore.dev>
 References: <462737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462737/commits/9a1edfaa8eb4d4396afc05c58f13636b024a1b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462737/commits/7f6e1d5d5957ba3221dc34d481a320c021572cd4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1ab437d8561bec9706026be67612adebc5454290.
+The version is important to match, as long as the default tensorflow
+package we consume is a binary wheel that ships with a statically linked
+protobuf version.
 
-This breaks the use of e.g onnxruntime and tensorflow in the same Python
-process, since they now introduce the default systemd protobuf (33) and
-the statically linked protobuf in tensorflow (32.1).
-
-This breakage is visible in the frigate tests, which segfault due to this
-misalignment.
+A mismatch of protobuf versions in a single process can lead to memory
+corruption, because of ABI incompatibilities between protobuf versions.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d76761ec997..92c42ad95310 100644
+index 92c42ad95310..a6e86008719d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8240,7 +8240,7 @@ with pkgs;
+@@ -8240,6 +8240,8 @@ with pkgs;
  
    prospector = callPackage ../development/tools/prospector { };
  
--  protobuf = protobuf_33;
-+  protobuf = protobuf_32;
++  # this version should align with the static protobuf version linked into python3.pkgs.tensorflow
++  # $ nix-shell -I nixpkgs=$(git rev-parse --show-toplevel) -p python3.pkgs.tensorflow --run "python3 -c 'import google.protobuf; print(google.protobuf.__version__)'"
+   protobuf = protobuf_32;
  
    inherit
-     ({
