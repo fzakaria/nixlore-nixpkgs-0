@@ -1,59 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.toolz: 1.0.0 -> 1.1.0
-Date: Tue, 18 Nov 2025 01:09:43 +0000
-Message-ID: <462746.patch.ce3db4f4f449@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.hypothesis: 6.136.9 -> 6.145.1
+Date: Tue, 18 Nov 2025 01:09:44 +0000
+Message-ID: <462746.patch.b418c057f883@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/ce3db4f4f449d8158ab33079b044abb17e2308b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/b418c057f883c7e5685301db88ec63c3edfca65d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytoolz/toolz/releases/tag/1.1.0
+https://hypothesis.readthedocs.io/en/latest/changes.html#v6-145-1
 ---
- pkgs/development/python-modules/toolz/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/toolz/default.nix b/pkgs/development/python-modules/toolz/default.nix
-index 6312d9a4f958..0534128f87a2 100644
---- a/pkgs/development/python-modules/toolz/default.nix
-+++ b/pkgs/development/python-modules/toolz/default.nix
-@@ -3,28 +3,27 @@
-   buildPythonPackage,
-   fetchPypi,
-   setuptools,
-+  setuptools-git-versioning,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 22b65220f4e4..a607f633264e 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -24,7 +24,7 @@
  
  buildPythonPackage rec {
-   pname = "toolz";
--  version = "1.0.0";
-+  version = "1.1.0";
+   pname = "hypothesis";
+-  version = "6.136.9";
++  version = "6.145.1";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LIbj2aBHmKxVZ5O87YOIFilqLwhQF2ZOSZXLQKEEegI=";
-+    hash = "sha256-J6XHcNBowRDZ7ZMj8k8VQ+g7LzAKaHt4kcGm1Wtpe1s=";
+   disabled = pythonOlder "3.9";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     owner = "HypothesisWorks";
+     repo = "hypothesis";
+     tag = "hypothesis-python-${version}";
+-    hash = "sha256-Q1wxIJwAYKZ0x6c85CJSGgcdKw9a3xFw8YpJROElSNU=";
++    hash = "sha256-xyUR3yY2tmF4LGhZRUlv6fdcfVyVWwukodA0WIW0bXU=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-git-versioning
-+  ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = [
--    # https://github.com/pytoolz/toolz/issues/577
--    "test_inspect_wrapped_property"
--  ];
--
-   meta = with lib; {
-     homepage = "https://github.com/pytoolz/toolz";
-     changelog = "https://github.com/pytoolz/toolz/releases/tag/${version}";
+   # I tried to package sphinx-selective-exclude, but it throws
