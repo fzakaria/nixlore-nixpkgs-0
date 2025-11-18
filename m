@@ -1,60 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.zope-i18nmessageid: 7.0 -> 8.0
-Date: Tue, 18 Nov 2025 01:10:09 +0000
-Message-ID: <462746.patch.c3911bc39067@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.zope-lifecycleevent: 5.1 -> 6.0
+Date: Tue, 18 Nov 2025 01:10:10 +0000
+Message-ID: <462746.patch.091fc4cfd420@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/c3911bc390677b216baf9dd986770bb39d98e0f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/091fc4cfd420a26b9b40b231f5ab53ff4b680930
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/zope.i18nmessageid/compare/7.0...8.0
+Diff: https://github.com/zopefoundation/zope.lifecycleevent/compare/5.1...6.0
 
-Changelog: https://github.com/zopefoundation/zope.i18nmessageid/blob/8.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.lifecycleevent/blob/6.0/CHANGES.rst
 ---
- .../python-modules/zope-i18nmessageid/default.nix     | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../python-modules/zope-lifecycleevent/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-i18nmessageid/default.nix b/pkgs/development/python-modules/zope-i18nmessageid/default.nix
-index ff6c15ac9746..f236aae772a3 100644
---- a/pkgs/development/python-modules/zope-i18nmessageid/default.nix
-+++ b/pkgs/development/python-modules/zope-i18nmessageid/default.nix
-@@ -3,32 +3,25 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  zope-testrunner,
-   unittestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/zope-lifecycleevent/default.nix b/pkgs/development/python-modules/zope-lifecycleevent/default.nix
+index 6baee99659d9..10e880d4a1fe 100644
+--- a/pkgs/development/python-modules/zope-lifecycleevent/default.nix
++++ b/pkgs/development/python-modules/zope-lifecycleevent/default.nix
+@@ -12,19 +12,19 @@
  
  buildPythonPackage rec {
-   pname = "zope-i18nmessageid";
--  version = "7.0";
-+  version = "8.0";
+   pname = "zope-lifecycleevent";
+-  version = "5.1";
++  version = "6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.i18nmessageid";
+     repo = "zope.lifecycleevent";
      tag = version;
--    hash = "sha256-rdTs1pNMKpPAR2CewXdg1KmI61Sw5r62OobYlJHsUaQ=";
-+    hash = "sha256-lMHmKWwR9D9HW+paV1mDVAirOe0wBD8VrJ67NZoROtg=";
+-    hash = "sha256-vTonbZSeQxnLA6y1wAnBpobEKAs+gaAYN25dx5Fla9k=";
++    hash = "sha256-HgxOUseRYc+mkwESUDqauoH2D2E4PL8XxM1C0FC35w8=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools<74" "setuptools"
--  '';
--
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools <= 75.6.0" setuptools
++      --replace-fail "setuptools ==" "setuptools >="
+   '';
+ 
    build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
-     unittestCheckHook
--    zope-testrunner
-   ];
- 
-   unittestFlagsArray = [ "src/zope/i18nmessageid" ];
