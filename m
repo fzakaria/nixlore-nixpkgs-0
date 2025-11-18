@@ -1,12 +1,12 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.integrations_github: 6.8.0 -> 6.8.3
-Date: Tue, 18 Nov 2025 06:41:54 +0000
-Message-ID: <462797.r3475757552@nixpkgs.nixlore.dev>
-In-Reply-To: <462797@nixpkgs.nixlore.dev>
-References: <462797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_local: 2.5.3 -> 2.6.1
+Date: Tue, 18 Nov 2025 06:42:55 +0000
+Message-ID: <462796.r3475760316@nixpkgs.nixlore.dev>
+In-Reply-To: <462796@nixpkgs.nixlore.dev>
+References: <462796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462797#pullrequestreview-3475757552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462796#pullrequestreview-3475760316
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,10 @@ Content-Transfer-Encoding: 8bit
 
 ## Pull Request Overview
 
-This PR updates the terraform-provider-github package from version 6.8.0 to 6.8.3.
+This PR updates the HashiCorp Local Terraform provider from version 2.5.3 to 2.6.1, updating all associated hashes for the new version.
 
-- Updated version from v6.8.0 to v6.8.3
-- Updated corresponding hash for the new version
+- Updated provider version from v2.5.3 to v2.6.1
+- Updated source code hash and vendor hash to match the new version
 
 ---
 
