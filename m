@@ -1,15 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
-Date: Tue, 18 Nov 2025 15:23:32 +0000
-Message-ID: <458083.c3548162321@nixpkgs.nixlore.dev>
-In-Reply-To: <458083@nixpkgs.nixlore.dev>
-References: <458083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] millisecond: init at 0.2.0
+Date: Tue, 18 Nov 2025 16:39:53 +0000
+Message-ID: <458519.rc2538917972@nixpkgs.nixlore.dev>
+In-Reply-To: <458519.rc2535368634@nixpkgs.nixlore.dev>
+References: <458519@nixpkgs.nixlore.dev> <458519.rc2535368634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#issuecomment-3548162321
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458519#discussion_r2538917972
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of #462254 .
+> diff --git a/pkgs/by-name/mi/millisecond/package.nix b/pkgs/by-name/mi/millisecond/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    desktop-file-utils
+> +    glib
+> +    gobject-introspection
+> +    gtk4
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    pythonEnv
+
+> Yeah, other libadwaita python applications have a similar pattern
+
+That doesn't mean it's right.
+Doesn't millisecond need python3 at runtime?
