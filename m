@@ -1,36 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunar-client: 3.5.5 -> 3.5.7
-Date: Tue, 18 Nov 2025 18:01:52 +0000
-Message-ID: <462956.patch.17fa611bf9b6@nixpkgs.nixlore.dev>
-In-Reply-To: <462956@nixpkgs.nixlore.dev>
-References: <462956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/github-script/prepare: fix with missing release- branch
+Date: Tue, 18 Nov 2025 18:05:23 +0000
+Message-ID: <462957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462956/commits/17fa611bf9b61d01e0d98cda6ddc6743bbf29ffc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462957
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunar-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The prepare script is currently failing for staging-25.11 PR's, because it assumes that a release-25.11 exists respectively. This is not the case in the transition phase before branch-off.
 
-diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
-index 76ab062dc14a..949d311d934a 100644
---- a/pkgs/by-name/lu/lunar-client/package.nix
-+++ b/pkgs/by-name/lu/lunar-client/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "lunarclient";
--  version = "3.5.5";
-+  version = "3.5.7";
- 
-   src = fetchurl {
-     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}-ow.AppImage";
--    hash = "sha512-A/ER5UBcC8IfDQkl807V8kp8LyqkPx6fgbUqcMD7uA43eynR2Ca4FxeqzQ/QR8E+cZs8uZ2pKyYSLzfUXOmjPA==";
-+    hash = "sha512-sx1Uv7bGPTvDLOvlah0z5/G6CjnhynBHLoO1gV2gGIqOLrQxXhXYTuTrQx0h/a0G6jiJ4aCskgjfRGeUr76Nyg==";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+We can fix this by always including the current target branch in the branches to check for, even if it's not a WIP branch. This means we might check some branches twice, but that's better than erroring out entirely when the branch is in fact correct.
+
+One example of this failing is https://github.com/NixOS/nixpkgs/pull/462514#pullrequestreview-3471476223.
+
+## Things done
+
+- [x] Tested locally.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462957
+base-commit: da72f8229bc9f1d9a64cfa54d1b35fd6f2bd0eb6
