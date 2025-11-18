@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coveralls: 4.0.1 -> 4.0.2
-Date: Tue, 18 Nov 2025 20:15:03 +0000
-Message-ID: <459850.merged.1763496903@nixpkgs.nixlore.dev>
-In-Reply-To: <459850@nixpkgs.nixlore.dev>
-References: <459850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord(-vencord): bump electron to v37
+Date: Tue, 18 Nov 2025 21:12:01 +0000
+Message-ID: <459739.r3479764144@nixpkgs.nixlore.dev>
+In-Reply-To: <459739@nixpkgs.nixlore.dev>
+References: <459739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459850
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459739#pullrequestreview-3479764144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d105b82d5d61649f1d283e0e50b9d65824b770.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
