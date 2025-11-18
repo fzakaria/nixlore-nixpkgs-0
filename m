@@ -1,19 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.5.0 -> 12.6.0
-Date: Tue, 18 Nov 2025 14:29:12 +0000
-Message-ID: <462780.r3478113267@nixpkgs.nixlore.dev>
-In-Reply-To: <462780@nixpkgs.nixlore.dev>
-References: <462780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv.mkDerivation: only trigger the version-overridden warning when `src` present
+Date: Tue, 18 Nov 2025 14:29:50 +0000
+Message-ID: <462643.merged.1763476190@nixpkgs.nixlore.dev>
+In-Reply-To: <462643@nixpkgs.nixlore.dev>
+References: <462643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462780#pullrequestreview-3478113267
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462643
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Did usual smoke-testing on x86_64-linux.
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Merged into master as 0dc232a4ff78bbe985ee6de63590ff4e4e611a22.
