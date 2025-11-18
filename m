@@ -1,34 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "7karni" <7karni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.clang-tools: add support for -cxx-isystem
-Date: Tue, 18 Nov 2025 01:28:05 +0000
-Message-ID: <462747.patch.d46fa2640e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <462747@nixpkgs.nixlore.dev>
-References: <462747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] version bump aws-nuke 3.54.0 -> 3.61.0
+Date: Tue, 18 Nov 2025 01:30:35 +0000
+Message-ID: <462745.closed.1763429435@nixpkgs.nixlore.dev>
+In-Reply-To: <462745@nixpkgs.nixlore.dev>
+References: <462745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462747/commits/d46fa2640e3d3f05b4da137be9b4f016cf043c37
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462745
+X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary after https://github.com/NixOS/nixpkgs/pull/445095,
-which moved libc++ to -cxx-isystem to improve compatibility with build
-systems that invoke `clang` to compile C++ code.
----
- pkgs/development/compilers/llvm/common/clang-tools/wrapper | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-index 1008023fdc0d..2cb84ece693b 100755
---- a/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-+++ b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-@@ -4,7 +4,7 @@ buildcpath() {
-   local path after
-   while (( $# )); do
-     case $1 in
--        -isystem)
-+        -isystem|-cxx-isystem)
-             shift
-             path=$path${path:+':'}$1
-             ;;
+Closed without merging.
