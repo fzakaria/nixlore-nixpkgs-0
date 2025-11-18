@@ -1,15 +1,30 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plasma: add mobile
-Date: Mon, 17 Nov 2025 20:51:16 +0000
-Message-ID: <459790.c3543779435@nixpkgs.nixlore.dev>
-In-Reply-To: <459790@nixpkgs.nixlore.dev>
-References: <459790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-delete-all-messages: init at 0.0.2
+Date: Tue, 18 Nov 2025 00:20:02 +0000
+Message-ID: <459764.rc2535902558@nixpkgs.nixlore.dev>
+In-Reply-To: <459764.patch.eba382e248bb@nixpkgs.nixlore.dev>
+References: <459764@nixpkgs.nixlore.dev> <459764.patch.eba382e248bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459790#issuecomment-3543779435
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459764#discussion_r2535902558
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you just add `maliit-framework` and `maliit-keyboard` to the environment and then select it in `system settings -> keyboard -> virtual keyboard`? I did this, but still don't have the keyboard neither in sddm, nor in kde lock screen nor when invoke `maliit-keyboard` manually.
+> diff --git a/pkgs/by-name/te/telegram-delete-all-messages/package.nix b/pkgs/by-name/te/telegram-delete-all-messages/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  pname = "telegram-delete-all-messages";
+> +  version = "0.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pengwius";
+> +    repo = "telegram-delete-all-messages";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-U8SIcs2H6YmUrkt1OWUoXVuMkw6M6Iretk0wnsyPvoI=";
+
+```suggestion
+    tag = "v${version}";
+    hash = "sha256-U8SIcs2H6YmUrkt1OWUoXVuMkw6M6Iretk0wnsyPvoI=";
+```
