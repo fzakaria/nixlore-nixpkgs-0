@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytest-unordered: 0.6.1 -> 0.7.0
-Date: Tue, 18 Nov 2025 22:11:23 +0000
-Message-ID: <462495.c3549638745@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 22:18:14 +0000
+Message-ID: <462495.c3549661960@nixpkgs.nixlore.dev>
 In-Reply-To: <462495@nixpkgs.nixlore.dev>
 References: <462495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462495#issuecomment-3549638745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462495#issuecomment-3549661960
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +26,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 
 - home-assistant-component-tests.xbox
 
-  :x: 2 packages failed to build:
-
-- home-assistant-component-tests.google
-- home-assistant-component-tests.mopeka
-
-  :white_check_mark: 1035 packages built:
+  :white_check_mark: 1037 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -332,6 +327,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.goalzero
 - home-assistant-component-tests.gogogate2
 - home-assistant-component-tests.goodwe
+- home-assistant-component-tests.google
 - home-assistant-component-tests.google_assistant
 - home-assistant-component-tests.google_assistant_sdk
 - home-assistant-component-tests.google_cloud
@@ -567,6 +563,7 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - home-assistant-component-tests.monoprice
 - home-assistant-component-tests.monzo
 - home-assistant-component-tests.moon
+- home-assistant-component-tests.mopeka
 - home-assistant-component-tests.motion_blinds
 - home-assistant-component-tests.motionblinds_ble
 - home-assistant-component-tests.motioneye
@@ -1068,51 +1065,3 @@ Commit: `858782eec1646483e1d314e3cc4376207e7ef689`
 - python313Packages.pytest-unordered.dist
 - vunnel
 - vunnel.dist
-
----
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.google
-<pre>2025-11-18 22:02:33.895 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded auth from homeassistant.components.auth
-2025-11-18 22:02:33.895 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded websocket_api from homeassistant.components.websocket_api
-2025-11-18 22:02:33.897 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded http from homeassistant.components.http
-2025-11-18 22:02:33.901 INFO     MainThread homeassistant.setup:setup.py:393 Setting up http
-2025-11-18 22:02:33.901 WARNING  MainThread aiohttp_fast_zlib:__init__.py:55 zlib_ng and isal are not available, falling back to zlib, performance will be degraded.
-2025-11-18 22:02:33.907 INFO     MainThread homeassistant.setup:setup.py:393 Setting up auth
-2025-11-18 22:02:33.910 INFO     MainThread homeassistant.setup:setup.py:393 Setting up websocket_api
-2025-11-18 22:02:33.912 INFO     MainThread homeassistant.setup:setup.py:393 Setting up application_credentials
-2025-11-18 22:02:33.917 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded google from homeassistant.components.google
-2025-11-18 22:02:33.925 INFO     MainThread homeassistant.setup:setup.py:393 Setting up google
-2025-11-18 22:02:33.937 INFO     SyncWorker_0 homeassistant.loader:loader.py:777 Loaded calendar from homeassistant.components.calendar
-2025-11-18 22:02:33.947 INFO     MainThread homeassistant.setup:setup.py:393 Setting up calendar
-2025-11-18 22:02:33.950 INFO     MainThread homeassistant.components.calendar:entity_platform.py:436 Setting up google.calendar
-2025-11-18 22:02:33.954 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new calendar.google entity: calendar.we_are_we_are_a_test_calendar
-2025-11-18 22:02:34.115 WARNING  MainThread asyncio:base_events.py:2045 Executing &lt;Task finished name=&#x27;Task-106&#x27; coro=&lt;test_all_day_offset_event() done, defined at /build/source/tests/components/google/test_calendar.py:284&gt; exception=AssertionError(&quot;assert {&#x27;friendly_na...ETE_EVENT: 3&gt;} == {&#x27;all_day&#x27;: T...alendar&#x27;, ...}\n  \n  Omitting 3 identical items, use -vv to show\n  Right contains 6 more items:\n  \x1b[0m{\x1b[33m&#x27;\x1b[39;49;00m\x1b[33mall_day\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[94mTrue\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m\n   \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mdescription\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mtest event\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m\n   \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mend_time\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[33m&#x27;\x1b[39;49;00m\x1b[33m2025-11-21 00:00:00\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m\n   \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mlocation\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m: \x1b[33m&#x27;\x1b[39;49;00m\x1b[33mTest Cases\x1b[39;49;00m\x1b[33m&#x27;\x1b[39;49;00m,\x1b[90m\x1b[39;49;00m...\n  \n  ...Full output truncated (3 lines hidden), use &#x27;-vv&#x27; to show&quot;) created at /nix/store/7gl4khq26h625mpqzkiiqsify3hclar1-python3-3.13.9/lib/python3.13/asyncio/runners.py:100&gt; took 0.156 seconds
---------------------------- snapshot report summary ----------------------------
-1 snapshot passed.
-=========================== short test summary info ============================
-FAILED tests/components/google/test_calendar.py::test_all_day_offset_event - AssertionError: assert {&#x27;friendly_na...ETE_EVENT: 3&gt;} == {&#x27;all_day&#x27;: T...al...
-======================== 1 failed, 132 passed in 14.94s ========================</pre>
-
-home-assistant-component-tests.mopeka
-<pre>                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 1502, in _async_init
-    flow = await self.async_create_flow(handler, context=context, data=data)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 1724, in async_create_flow
-    handler = await _async_get_flow_handler(
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        self.hass, handler_key, self._hass_config
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 3990, in _async_get_flow_handler
-    await _load_integration(hass, domain, hass_config)
-  File &quot;/build/source/homeassistant/config_entries.py&quot;, line 3976, in _load_integration
-    raise data_entry_flow.UnknownHandler from err
-homeassistant.data_entry_flow.UnknownHandler
-=========================== short test summary info ============================
-ERROR tests/components/mopeka/test_sensor.py::test_sensors_poor_signal - homeassistant.data_entry_flow.UnknownHandler
-ERROR tests/components/mopeka/test_sensor.py::test_sensors_good_signal - homeassistant.data_entry_flow.UnknownHandler
-========================= 14 passed, 2 errors in 8.04s =========================</pre>
