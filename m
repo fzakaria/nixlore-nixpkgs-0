@@ -1,27 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: init at 24.06.3-unstable-2025-01-28
-Date: Tue, 18 Nov 2025 06:21:47 +0000
-Message-ID: <458360.rc2536473700@nixpkgs.nixlore.dev>
-In-Reply-To: <458360.rc2536163644@nixpkgs.nixlore.dev>
-References: <458360@nixpkgs.nixlore.dev> <458360.rc2536163644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocb: init at 0.2
+Date: Tue, 18 Nov 2025 08:22:56 +0000
+Message-ID: <458144.c3546135574@nixpkgs.nixlore.dev>
+In-Reply-To: <458144@nixpkgs.nixlore.dev>
+References: <458144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458360#discussion_r2536473700
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458144#issuecomment-3546135574
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anki/addons/fsrs4anki-helper/default.nix b/pkgs/by-name/an/anki/addons/fsrs4anki-helper/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
-> +
-> +  meta = {
-> +    description = "Anki add-on that supports the FSRS algorithm";
-> +    longDescription = ''
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458144`
+Commit: `4cc8a3f10091cd8caca3a90382a2e5368f55cb38`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- ocamlPackages.ocb
