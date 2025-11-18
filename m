@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.py-ocsf-models: 0.7.1 -> 0.8.0
-Date: Tue, 18 Nov 2025 11:47:12 +0000
-Message-ID: <462868.patch.4fecef20789f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.py-ocsf-models: remove disabled
+Date: Tue, 18 Nov 2025 11:47:13 +0000
+Message-ID: <462868.patch.38c25ffe12d6@nixpkgs.nixlore.dev>
 In-Reply-To: <462868@nixpkgs.nixlore.dev>
 References: <462868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462868/commits/4fecef20789f34bbdb05c91bb3566ba52fbfc066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462868/commits/38c25ffe12d63ff5d8fe8a5c27e08d2f63038707
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-ocsf-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/py-ocsf-models/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/py-ocsf-models/default.nix b/pkgs/development/python-modules/py-ocsf-models/default.nix
-index 51b9e629b86f..9dc4859fa271 100644
+index 9dc4859fa271..a97e80b42e2e 100644
 --- a/pkgs/development/python-modules/py-ocsf-models/default.nix
 +++ b/pkgs/development/python-modules/py-ocsf-models/default.nix
-@@ -12,7 +12,7 @@
+@@ -7,7 +7,6 @@
+   poetry-core,
+   pydantic,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "py-ocsf-models";
--  version = "0.7.1";
-+  version = "0.8.0";
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "0.8.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "prowler-cloud";
      repo = "py-ocsf-models";
-     tag = version;
--    hash = "sha256-6mVu508FyLUUqKTKSFHXnsna/KDMh3RXVQ051sqozQs=";
-+    hash = "sha256-8HtX0kbd+5oYtzRpH3JtdyV+K+n+FWOQQ5CpJ+pejEo=";
-   };
- 
-   pythonRelaxDeps = true;
