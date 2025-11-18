@@ -1,15 +1,27 @@
-From: "curranosaurus" <curranosaurus@users.noreply.github.com>
+From: "quarterstar" <quarterstar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeycomb-refinery: 3.0.0 -> 3.0.1
-Date: Tue, 18 Nov 2025 18:31:12 +0000
-Message-ID: <462537.c3549042280@nixpkgs.nixlore.dev>
-In-Reply-To: <462537@nixpkgs.nixlore.dev>
-References: <462537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawy: init at 1.0.0-alpha-unstable-2025-11-16
+Date: Tue, 18 Nov 2025 18:41:48 +0000
+Message-ID: <462071.rc2539300295@nixpkgs.nixlore.dev>
+In-Reply-To: <462071.rc2538825594@nixpkgs.nixlore.dev>
+References: <462071@nixpkgs.nixlore.dev> <462071.rc2538825594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462537#issuecomment-3549042280
-X-GitHub-Login: curranosaurus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462071#discussion_r2539300295
+X-GitHub-Login: quarterstar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I would also like to be considered active. I haven't seen any notifs for a team invite but I might have just missed it in my inbox.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -21342,6 +21342,13 @@
+> [...]
+>      name = "quantenzitrone";
+>    };
+> +  quarterstar = {
+> +    email = "quarterstar+nix@proton.me";
+> +    github = "quarterstar";
+> +    githubId = 201157222;
+> +    name = "Quarterstar";
+> +    keys = [ { fingerprint = ""; } ];
+
+Seems like I forgot to set my fingerprint 🫡. If it causes an issue just remove the line, sorry about that.
