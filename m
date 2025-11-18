@@ -1,126 +1,60 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eb-garamond: disable ttfautohint's GUI
-Date: Tue, 18 Nov 2025 23:25:24 +0000
-Message-ID: <463023.c3549862107@nixpkgs.nixlore.dev>
-In-Reply-To: <463023@nixpkgs.nixlore.dev>
-References: <463023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tor: 0.4.8.20 -> 0.4.8.21
+Date: Tue, 18 Nov 2025 23:25:33 +0000
+Message-ID: <463034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463023#issuecomment-3549862107
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463034
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release announcement: https://forum.torproject.org/t/stable-release-0-4-8-21/20817
+Release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/release-0.4.8/ReleaseNotes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is a manual backport of #462970, since the `tor` derivation has changed majorly between 25.05 and unstable. Thus, a git cherry pick will be merge conflict hell and I'd rather not bother :3. Should probably be merged after the unstable PR is merged.
 
-Command: `nixpkgs-review pr 463023`
-Commit: `5f5b7489a58c6aca6e4da0bc19a16ef50a0a80ae`
+This is worth backporting since, as in the release announcement above, this fixes remote crash and memory DoS vulnerabilities.
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 1 package failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- eb-garamond
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eb-garamond
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- eb-garamond
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- eb-garamond
-
----
-
-Error logs: `x86_64-linux`
-
-eb-garamond
-<pre>source root is source
-Running phase: patchPhase
-@nix {"action":"setPhase","phase":"patchPhase"}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {"action":"setPhase","phase":"updateAutotoolsGnuConfigScriptsPhase"}
-Running phase: configurePhase
-@nix {"action":"setPhase","phase":"configurePhase"}
-no configure script, doing nothing
-Running phase: buildPhase
-@nix {"action":"setPhase","phase":"buildPhase"}
-Makefile:43: warning: overriding recipe for target 'build'
-Makefile:41: warning: ignoring old recipe for target 'build'
-Generating	build/EBGaramond08-Regular.otf
-/build/source/tools/makefont.py:43: SyntaxWarning: invalid escape sequence '\d'
-  inferred_style = re.search('\d+-\w+', font_source_name).group(0)
-Traceback (most recent call last):
-  File "/build/source/tools/makefont.py", line 10, in <module>
-    import fontforge
-ModuleNotFoundError: No module named 'fontforge'
-make: *** [Makefile:49: build/EBGaramond08-Regular.otf] Error 1</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-eb-garamond
-<pre>@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/2jq9gmysgwm5qh561dnrvnf25gddakjr-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Makefile:43: warning: overriding recipe for target 'build'
-Makefile:41: warning: ignoring old recipe for target 'build'
-Generating	build/EBGaramond08-Regular.otf
-/nix/var/nix/builds/nix-build-eb-garamond-0.016.drv-0/source/tools/makefont.py:43: SyntaxWarning: invalid escape sequence '\d'
-  inferred_style = re.search('\d+-\w+', font_source_name).group(0)
-Traceback (most recent call last):
-  File "/nix/var/nix/builds/nix-build-eb-garamond-0.016.drv-0/source/tools/makefont.py", line 10, in <module>
-    import fontforge
-ModuleNotFoundError: No module named 'fontforge'
-make: *** [Makefile:49: build/EBGaramond08-Regular.otf] Error 1</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-darwin`
-
-eb-garamond
-<pre>source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Makefile:43: warning: overriding recipe for target 'build'
-Makefile:41: warning: ignoring old recipe for target 'build'
-Generating	build/EBGaramond08-Regular.otf
-/nix/var/nix/builds/nix-build-eb-garamond-0.016.drv-0/source/tools/makefont.py:43: SyntaxWarning: invalid escape sequence '\d'
-  inferred_style = re.search('\d+-\w+', font_source_name).group(0)
-Traceback (most recent call last):
-  File "/nix/var/nix/builds/nix-build-eb-garamond-0.016.drv-0/source/tools/makefont.py", line 10, in <module>
-    import fontforge
-ModuleNotFoundError: No module named 'fontforge'
-make: *** [Makefile:49: build/EBGaramond08-Regular.otf] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/463034
+base-commit: 718ee42e6e964f40febabf84bb4fd45a8e68775b
