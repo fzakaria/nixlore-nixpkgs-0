@@ -1,45 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python314Packages.vcrpy: fix build
-Date: Tue, 18 Nov 2025 01:10:59 +0000
-Message-ID: <462746.patch.4088835e0c94@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.vcrpy: modernize
+Date: Tue, 18 Nov 2025 01:11:00 +0000
+Message-ID: <462746.patch.fad4117d7711@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/4088835e0c94880c5d3c271e3a9601859e6e8d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/fad4117d7711f57b9cc8248fe5e41a3fcd351c40
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vcrpy/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../python-modules/vcrpy/default.nix          | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
-index 32cc24efffa7..99a228d7d1fc 100644
+index 99a228d7d1fc..a458423b7bf6 100644
 --- a/pkgs/development/python-modules/vcrpy/default.nix
 +++ b/pkgs/development/python-modules/vcrpy/default.nix
-@@ -2,6 +2,7 @@
+@@ -1,13 +1,14 @@
+ {
    lib,
    buildPythonPackage,
-   fetchPypi,
-+  fetchpatch,
+-  fetchPypi,
++  fetchFromGitHub,
+   fetchpatch,
++  setuptools,
    pytest-httpbin,
    pytestCheckHook,
-   pythonOlder,
-@@ -23,6 +24,14 @@ buildPythonPackage rec {
-     hash = "sha256-F2ORrQQl7d4WgMWyBzjqPcf7lCUgpI0pk0SAUJhrOlA=";
+-  pythonOlder,
+   pyyaml,
+   six,
++  urllib3,
+   yarl,
+   wrapt,
+ }:
+@@ -15,13 +16,13 @@
+ buildPythonPackage rec {
+   pname = "vcrpy";
+   version = "7.0.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-F2ORrQQl7d4WgMWyBzjqPcf7lCUgpI0pk0SAUJhrOlA=";
++  src = fetchFromGitHub {
++    owner = "kevin1024";
++    repo = "vcrpy";
++    tag = "v${version}";
++    hash = "sha256-uKVPU1DU0GcpRqPzPMSNTLLVetZeQjUMC9vcaGwy0Yk=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      # python 3.14 compat
-+      url = "https://github.com/kevin1024/vcrpy/commit/558c7fc625e66775da11ee406001f300e6188fb2.patch";
-+      hash = "sha256-keShvz8zwqkenEtQ+NAnGKwSLYGbtXfpfMP8Zje2p+o=";
-+    })
-+  ];
+   patches = [
+@@ -32,11 +33,14 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-   propagatedBuildInputs = [
++  dependencies = [
      pyyaml
      six
+-    yarl
++    urllib3
+     wrapt
++    yarl
+   ];
+ 
+   nativeCheckInputs = [
