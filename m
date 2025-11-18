@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql_13: drop as it's EOL
-Date: Tue, 18 Nov 2025 12:35:56 +0000
-Message-ID: <462543.closed.1763469356@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 12:36:01 +0000
+Message-ID: <462543.reopened.1763469361@nixpkgs.nixlore.dev>
 In-Reply-To: <462543@nixpkgs.nixlore.dev>
 References: <462543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
