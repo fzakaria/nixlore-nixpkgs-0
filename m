@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport staging-25.11] firefly-iii: 6.4.6 -> 6.4.8
-Date: Tue, 18 Nov 2025 18:22:21 +0000
-Message-ID: <462938.closed.1763490141@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 18:22:24 +0000
+Message-ID: <462938.reopened.1763490144@nixpkgs.nixlore.dev>
 In-Reply-To: <462938@nixpkgs.nixlore.dev>
 References: <462938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
