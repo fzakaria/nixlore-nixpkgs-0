@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpegli: init at 0-unstable-2025-02-11
-Date: Tue, 18 Nov 2025 20:22:24 +0000
-Message-ID: <462987.r3479655906@nixpkgs.nixlore.dev>
-In-Reply-To: <462987@nixpkgs.nixlore.dev>
-References: <462987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] [25.05] {electron-source.electron_39,electron_39-bin,electron-chromedriver_39}: init at 39.2.3, electron-{source,bin,chromedriver}: updates
+Date: Tue, 18 Nov 2025 20:22:39 +0000
+Message-ID: <462845.c3549448848@nixpkgs.nixlore.dev>
+In-Reply-To: <462845@nixpkgs.nixlore.dev>
+References: <462845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462987#pullrequestreview-3479655906
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462845#issuecomment-3549448848
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Builds fine on `x86_64-linux`.
