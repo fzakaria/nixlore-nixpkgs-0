@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] breitbandmessung: 3.9.0 -> 3.9.1
-Date: Tue, 18 Nov 2025 21:56:50 +0000
-Message-ID: <463007.patch.d00507f1c940@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] breitbandmessung: add `sourceRoot` for darwin
+Date: Tue, 18 Nov 2025 21:56:51 +0000
+Message-ID: <463007.patch.87ce7627d994@nixpkgs.nixlore.dev>
 In-Reply-To: <463007@nixpkgs.nixlore.dev>
 References: <463007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463007/commits/d00507f1c9401f55315f1ab2b35c73ea90472fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463007/commits/87ce7627d994cee49891dc8f2e65deb41fb9ef19
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 610bc4379bd061bf12c7a607b21ef7db83490606)
+Fix: `unpacker produced multiple directories`
+(cherry picked from commit 10634b03f176c761701b520951130f48b5dee5b6)
 ---
- pkgs/by-name/br/breitbandmessung/sources.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/br/breitbandmessung/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/br/breitbandmessung/sources.nix b/pkgs/by-name/br/breitbandmessung/sources.nix
-index c51230b75f07..61a852250538 100644
---- a/pkgs/by-name/br/breitbandmessung/sources.nix
-+++ b/pkgs/by-name/br/breitbandmessung/sources.nix
-@@ -1,11 +1,11 @@
- {
--  version = "3.9.0";
-+  version = "3.9.1";
-   x86_64-linux = {
--    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.9.0-linux.deb";
--    sha256 = "sha256-OG+oZr5UHIjrQOxPmLs/DzGJuUAd5pAyvLuTOvhC+20=";
-+    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.9.1-linux.deb";
-+    sha256 = "sha256-BKfvV9oCzmIS/B1xoPmDELyT8MPLnGCoZ2sXk2aMh5A=";
-   };
-   x86_64-darwin = {
--    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.9.0-mac.dmg";
--    sha256 = "sha256-Tvb2Cum/Bavu+VAVS/1O7pxSIVLdP2XzTG27fhgIh9E=";
-+    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.9.1-mac.dmg";
-+    sha256 = "sha256-NzxNOkncfZkaEaHqmrS4Xz0R5yly7yOff6+/czYgmB0=";
-   };
- }
+diff --git a/pkgs/by-name/br/breitbandmessung/package.nix b/pkgs/by-name/br/breitbandmessung/package.nix
+index 938e069e5f61..b3ccb9b1ca05 100644
+--- a/pkgs/by-name/br/breitbandmessung/package.nix
++++ b/pkgs/by-name/br/breitbandmessung/package.nix
+@@ -62,6 +62,8 @@ let
+ 
+         nativeBuildInputs = [ undmg ];
+ 
++        sourceRoot = "Breitbandmessung.app";
++
+         installPhase = ''
+           runHook preInstall
+           mkdir -p $out/Applications/Breitbandmessung.app
