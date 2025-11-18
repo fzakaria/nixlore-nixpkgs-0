@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] fetchFromGitProvider: init with `<pkg>.overrideAttrs` that dynamically switch fetchers
-Date: Tue, 18 Nov 2025 12:37:13 +0000
-Message-ID: <462034.closed.1763469433@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 12:37:16 +0000
+Message-ID: <462034.reopened.1763469436@nixpkgs.nixlore.dev>
 In-Reply-To: <462034@nixpkgs.nixlore.dev>
 References: <462034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
