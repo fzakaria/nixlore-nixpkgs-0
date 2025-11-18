@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerberus: 0-unstable-2025-11-09 -> 0-unstable-2025-11-12
-Date: Tue, 18 Nov 2025 15:45:12 +0000
-Message-ID: <462898.c3548285829@nixpkgs.nixlore.dev>
-In-Reply-To: <462898@nixpkgs.nixlore.dev>
-References: <462898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodemon: 3.1.10 -> 3.1.11
+Date: Tue, 18 Nov 2025 15:45:19 +0000
+Message-ID: <462902.merged.1763480719@nixpkgs.nixlore.dev>
+In-Reply-To: <462902@nixpkgs.nixlore.dev>
+References: <462902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462898#issuecomment-3548285829
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462902
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 761bfb42591ab2f4427ac437a4429f0c4e614189.
