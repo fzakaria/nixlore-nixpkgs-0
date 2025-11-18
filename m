@@ -1,17 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/guacamole: client option defined in server module
-Date: Tue, 18 Nov 2025 16:10:59 +0000
-Message-ID: <462487.r3478611706@nixpkgs.nixlore.dev>
-In-Reply-To: <462487@nixpkgs.nixlore.dev>
-References: <462487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawy: init at 1.0.0-alpha-unstable-2025-11-16
+Date: Tue, 18 Nov 2025 16:13:02 +0000
+Message-ID: <462071.rc2538825594@nixpkgs.nixlore.dev>
+In-Reply-To: <462071.patch.0614f69c5223@nixpkgs.nixlore.dev>
+References: <462071@nixpkgs.nixlore.dev> <462071.patch.0614f69c5223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462487#pullrequestreview-3478611706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462071#discussion_r2538825594
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -21342,6 +21342,13 @@
+> [...]
+>      name = "quantenzitrone";
+>    };
+> +  quarterstar = {
+> +    email = "quarterstar+nix@proton.me";
+> +    github = "quarterstar";
+> +    githubId = 201157222;
+> +    name = "Quarterstar";
+> +    keys = [ { fingerprint = ""; } ];
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+This can be empty???
