@@ -1,65 +1,95 @@
-From: "Emi Katagiri-Simpson" <emi@alchemi.dev>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/send: Add `environmentFile` option for securely passing secrets
-Date: Tue, 18 Nov 2025 19:39:08 +0000
-Message-ID: <462978.patch.3a337a0a5264@nixpkgs.nixlore.dev>
-In-Reply-To: <462978@nixpkgs.nixlore.dev>
-References: <462978@nixpkgs.nixlore.dev>
+Subject: Build failure: turbo-unwrapped
+Date: Tue, 18 Nov 2025 19:39:52 +0000
+Message-ID: <462979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462978/commits/3a337a0a52647f3591bde35e1f3b1a2382696784
-X-GitHub-Login: alch-emi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462979
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, NixOS's module for Send (fka. Firefox Send) lacks a way to
-securely configure the cloud storage backends supported upstream.  While
-it is technically possible to use these backends by passing credentials
-using the `environment` option, this creates a well known security risk
-by exposing credentials in the Nix store.
+### Nixpkgs version
 
-This change adds an `environmentFile` option, which accepts a path that
-is subsequently passed to the `serviceConfig.EnvironmentFile` systemd
-setting, thereby allowing users to use agenix or other secure secret
-passing schemes of their chosing.
+- Unstable (25.11)
 
-Module maintainer: @moraxyc (hi again!)
+### Steps to reproduce
+
+1. Build `turbo-unwrapped` for `aarch64-linux`
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/313887779
+
+### Relevant log output
+
+```console
+error: let chains are only allowed in Rust 2024 or later
+   --> crates/turborepo-lib/src/engine/builder.rs:735:24
+    |
+735 |                     if let Some((span, text)) = read_req.required()
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: let chains are only allowed in Rust 2024 or later
+   --> crates/turborepo-lib/src/turbo_json/validator.rs:101:8
+    |
+101 |     if let Some(package_name) = turbo_json.extends.first()
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: the feature `let_chains` has been stable since 1.88.0 and no longer requires an attribute to enable
+ --> crates/turborepo-lib/src/lib.rs:7:12
+  |
+7 | #![feature(let_chains)]
+  |            ^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `turborepo-lib` (lib) generated 1 warning
+error: could not compile `turborepo-lib` (lib) due to 2 previous errors; 1 warning emitted
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+sh-5.3$ nix run nixpkgs#nix-info -- -m
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.57, NixOS, 25.11 (Xantusia), 25.11.20251111.9da7f1c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Determinate Nix 3.13.1) 2.32.4`
+ - nixpkgs: `/nix/store/hbmffmfg8gnp2ahfw29w1y4avzqsliyn-source`
+```
+
+### Notify maintainers
+
+@dlip @getchoo
+
 ---
- nixos/modules/services/web-servers/send.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/send.nix b/nixos/modules/services/web-servers/send.nix
-index a80cd15644f6..7b037ae11c92 100644
---- a/nixos/modules/services/web-servers/send.nix
-+++ b/nixos/modules/services/web-servers/send.nix
-@@ -46,6 +46,22 @@ in
-         };
-       };
- 
-+      environmentFile = mkOption {
-+        default = null;
-+        description = ''
-+          Environment file (see {manpage}`systemd.exec(5)` "EnvironmentFile="
-+          section for the syntax) passed to the service. This option is the
-+          recommended way to pass secrets to Send.
-+
-+          This is especially important for users using a cloud storage backend.
-+
-+          A list of environment variables recognized by Send can be found here:
-+          <https://github.com/timvisee/send/blob/master/docs/docker.md>
-+        '';
-+        example = "/run/secrets/send";
-+        type = with types; nullOr path;
-+      };
-+
-       dataDir = lib.mkOption {
-         type = types.path;
-         readOnly = true;
-@@ -159,6 +175,7 @@ in
-         LoadCredential = lib.optionalString (
-           cfg.redis.passwordFile != null
-         ) "redis-password:${cfg.redis.passwordFile}";
-+        EnvironmentFile = cfg.environmentFile;
- 
-         # Hardening
-         RestrictAddressFamilies = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/462979
