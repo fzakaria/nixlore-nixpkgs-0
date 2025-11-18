@@ -1,15 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeycomb-refinery: 3.0.0 -> 3.0.1
-Date: Tue, 18 Nov 2025 10:45:13 +0000
-Message-ID: <462537.c3546868256@nixpkgs.nixlore.dev>
-In-Reply-To: <462537@nixpkgs.nixlore.dev>
-References: <462537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librechat: init
+Date: Tue, 18 Nov 2025 10:55:20 +0000
+Message-ID: <462287.rc2537543495@nixpkgs.nixlore.dev>
+In-Reply-To: <462287.patch.911e4c6578a3@nixpkgs.nixlore.dev>
+References: <462287@nixpkgs.nixlore.dev> <462287.patch.911e4c6578a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462537#issuecomment-3546868256
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#discussion_r2537543495
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, just noted I posted that same comment in https://github.com/NixOS/nixpkgs/pull/459046 two weeks ago for @curranosaurus and @jkachmar. Since there was no reaction to either, I will open a PR to remove both as maintainers due to inactivity.
+> diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
+> @@ -0,0 +1,232 @@
+> [...]
+> +      description = "LibreChat server user";
+> +    };
+> +
+> +    users.groups.librechat = lib.mkIf (cfg.user == "librechat") { };
+> +
+> +    # TODO: can we get the port using nix? where is the port even defined, what if the user change it?
+> +    services.librechat.env.MONGO_URI = lib.mkIf cfg.enableLocalDB "mongodb://localhost:27017";
+> +    services.mongodb.enable = lib.mkIf cfg.enableLocalDB true;
+
+You wouldn't be able to detect it since it'd go in `extraConfig` under `net.port`
+
+https://www.mongodb.com/docs/manual/reference/configuration-options/#file-format
+
+How does this actually auth with mongo? is it using the localhost exception assuming it's the first to create a user?
+https://www.mongodb.com/docs/manual/core/localhost-exception/
