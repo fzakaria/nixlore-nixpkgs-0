@@ -1,15 +1,15 @@
-From: "bobberb" <bobberb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zfs_2.3.4_=E2=86=92_2.3.5?=
-Date: Tue, 18 Nov 2025 20:29:55 +0000
-Message-ID: <462999.closed.1763497795@nixpkgs.nixlore.dev>
-In-Reply-To: <462999@nixpkgs.nixlore.dev>
-References: <462999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.8.1 -> 5.8.2
+Date: Tue, 18 Nov 2025 20:30:31 +0000
+Message-ID: <462694.merged.1763497831@nixpkgs.nixlore.dev>
+In-Reply-To: <462694@nixpkgs.nixlore.dev>
+References: <462694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462999
-X-GitHub-Login: bobberb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462694
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9cdc1e735ec82e785c4b2e3f1a3f92646f9282f4.
