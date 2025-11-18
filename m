@@ -1,55 +1,62 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-compose-linter: init at 3.1.0
-Date: Tue, 18 Nov 2025 15:07:11 +0000
-Message-ID: <462914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-compose-linter: init at 3.1.0
+Date: Tue, 18 Nov 2025 15:07:12 +0000
+Message-ID: <462914.patch.572de6199ea7@nixpkgs.nixlore.dev>
+In-Reply-To: <462914@nixpkgs.nixlore.dev>
+References: <462914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462914/commits/572de6199ea72b2487c2e4782e48530e1cd8f3c8
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package [docker-compose-linter](https://github.com/zavoloklom/docker-compose-linter#usage-as-a-npm-package). As the name suggests it is a linter for `docker-compose.yml` files.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../do/docker-compose-linter/package.nix      | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/do/docker-compose-linter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/462914
-base-commit: 8e13ad6266acf92aa1c61d006f51a30c53d43851
+diff --git a/pkgs/by-name/do/docker-compose-linter/package.nix b/pkgs/by-name/do/docker-compose-linter/package.nix
+new file mode 100644
+index 000000000000..24ee0c04e496
+--- /dev/null
++++ b/pkgs/by-name/do/docker-compose-linter/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "docker-compose-linter";
++  version = "3.1.0";
++
++  src = fetchFromGitHub {
++    owner = "zavoloklom";
++    repo = "docker-compose-linter";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-bHu6EtMeMFrhR0oZYGCG/fd26FGO1JlBMDU8kd2xio4=";
++  };
++
++  npmDepsHash = "sha256-N9UiemBlFz88EAdbTazz29YQQGxG3ZYX1tRxhQkEMsE=";
++
++  nativeBuildInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command-line tool for validating and enforcing best practices in Docker Compose files";
++    homepage = "https://github.com/zavoloklom/docker-compose-linter";
++    changelog = "https://github.com/zavoloklom/docker-compose-linter/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    platforms = lib.platforms.all;
++    mainProgram = "dclint";
++  };
++})
