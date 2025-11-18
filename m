@@ -1,38 +1,21 @@
-From: "hustlerone" <nine-ball@tutanota.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangowc: fix build when `enableXwayland = false`, correct providedSessions.
-Date: Tue, 18 Nov 2025 09:19:18 +0000
-Message-ID: <462834.patch.0aeb8cbc9807@nixpkgs.nixlore.dev>
-In-Reply-To: <462834@nixpkgs.nixlore.dev>
-References: <462834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers/github-teams.json: Automated sync
+Date: Tue, 18 Nov 2025 09:19:24 +0000
+Message-ID: <462835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462834/commits/0aeb8cbc9807f4f5ab019037a31e10ef3d3eca7f
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangowc/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #462676.
 
-diff --git a/pkgs/by-name/ma/mangowc/package.nix b/pkgs/by-name/ma/mangowc/package.nix
-index bc0f9699129f..33f52cd1b5c0 100644
---- a/pkgs/by-name/ma/mangowc/package.nix
-+++ b/pkgs/by-name/ma/mangowc/package.nix
-@@ -57,10 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
-     xwayland
-   ];
- 
-+  mesonFlags = [
-+    (lib.mesonEnable "xwayland" enableXWayland)
-+  ];
-+
-   passthru = {
-     providedSessions = [
--      "dwl"
--      "mangowc"
-+      "mango"
-     ];
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462835
+base-commit: 158f3f2576a982f446fa1e7a43174d2778185adc
