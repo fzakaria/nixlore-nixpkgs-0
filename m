@@ -1,19 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "alex-sever-h" <alex-sever-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.55.0 -> 2.55.1
-Date: Tue, 18 Nov 2025 11:58:42 +0000
-Message-ID: <462792.r3477404693@nixpkgs.nixlore.dev>
-In-Reply-To: <462792@nixpkgs.nixlore.dev>
-References: <462792@nixpkgs.nixlore.dev>
+Subject: Re: kalk: Orca gets installed and permanently turned on
+Date: Tue, 18 Nov 2025 12:00:25 +0000
+Message-ID: <462864.c3547282570@nixpkgs.nixlore.dev>
+In-Reply-To: <462864@nixpkgs.nixlore.dev>
+References: <462864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462792#pullrequestreview-3477404693
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462864#issuecomment-3547282570
+X-GitHub-Login: alex-sever-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+I would ask to reopen the issue.
+I do not have kalk installed and the screen reader is activated after the last update. 
+I do have both plasma and gnome installed, though.
