@@ -1,13 +1,13 @@
-From: "alch-emi" <alch-emi@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/send: Add `environmentFile` option for securely passing secrets
-Date: Tue, 18 Nov 2025 19:46:59 +0000
-Message-ID: <462978.c3549314567@nixpkgs.nixlore.dev>
-In-Reply-To: <462978@nixpkgs.nixlore.dev>
-References: <462978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jocalsend: 1.61803398 -> 1.618033988
+Date: Tue, 18 Nov 2025 19:47:55 +0000
+Message-ID: <462980.c3549317361@nixpkgs.nixlore.dev>
+In-Reply-To: <462980@nixpkgs.nixlore.dev>
+References: <462980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462978#issuecomment-3549314567
-X-GitHub-Login: alch-emi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462980#issuecomment-3549317361
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 462978`
-Commit: `3a337a0a52647f3591bde35e1f3b1a2382696784`
+Command: `nixpkgs-review pr 462980`
+Commit: `45639030d6eafae843c92b7f5b6b3a88101eb342`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- jocalsend
