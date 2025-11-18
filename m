@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] promtail: 3.5.8 -> 3.6.0
-Date: Tue, 18 Nov 2025 03:13:20 +0000
-Message-ID: <462767.patch.5633927f8bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <462767@nixpkgs.nixlore.dev>
-References: <462767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 16.2.1 -> 16.3.0
+Date: Tue, 18 Nov 2025 03:14:29 +0000
+Message-ID: <462655.c3544839695@nixpkgs.nixlore.dev>
+In-Reply-To: <462655@nixpkgs.nixlore.dev>
+References: <462655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462767/commits/5633927f8bd735b18b960dc23e026b0f9b79e158
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462655#issuecomment-3544839695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-loki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@XYenon wants to merge this PR.
 
-diff --git a/pkgs/by-name/gr/grafana-loki/package.nix b/pkgs/by-name/gr/grafana-loki/package.nix
-index c7bfe7fbae66..bf0c576e0d7e 100644
---- a/pkgs/by-name/gr/grafana-loki/package.nix
-+++ b/pkgs/by-name/gr/grafana-loki/package.nix
-@@ -12,14 +12,14 @@
- }:
- 
- buildGoModule rec {
--  version = "3.5.8";
-+  version = "3.6.0";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${version}";
--    hash = "sha256-BTAjlA8jk75tkgUpSJrEe4m9aVUav3eeTk7IjT2AYlY=";
-+    hash = "sha256-ENeu7WtqcyHc15fy1NhMj7hfeUbhap/GmwI8A+T1X9A=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: XYenon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
