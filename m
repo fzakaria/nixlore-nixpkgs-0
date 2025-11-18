@@ -1,39 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.py-ocsf-models: remove disabled
-Date: Tue, 18 Nov 2025 11:47:13 +0000
-Message-ID: <462868.patch.38c25ffe12d6@nixpkgs.nixlore.dev>
-In-Reply-To: <462868@nixpkgs.nixlore.dev>
-References: <462868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.113 -> 0.8.115
+Date: Tue, 18 Nov 2025 11:53:04 +0000
+Message-ID: <462849.c3547246150@nixpkgs.nixlore.dev>
+In-Reply-To: <462849@nixpkgs.nixlore.dev>
+References: <462849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462868/commits/38c25ffe12d63ff5d8fe8a5c27e08d2f63038707
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462849#issuecomment-3547246150
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-ocsf-models/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/py-ocsf-models/default.nix b/pkgs/development/python-modules/py-ocsf-models/default.nix
-index 9dc4859fa271..a97e80b42e2e 100644
---- a/pkgs/development/python-modules/py-ocsf-models/default.nix
-+++ b/pkgs/development/python-modules/py-ocsf-models/default.nix
-@@ -7,7 +7,6 @@
-   poetry-core,
-   pydantic,
-   pytestCheckHook,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -15,8 +14,6 @@ buildPythonPackage rec {
-   version = "0.8.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "prowler-cloud";
-     repo = "py-ocsf-models";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 462849`
+Commit: [`9e4543199404d61a58e3c0501231a46058314b95`](https://github.com/NixOS/nixpkgs/commit/9e4543199404d61a58e3c0501231a46058314b95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e4543199404d61a58e3c0501231a46058314b95..pull/462849/head))
+Merge: [`ef19747b2aba614fac76f994c57870dff124b697`](https://github.com/NixOS/nixpkgs/commit/ef19747b2aba614fac76f994c57870dff124b697)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19464307893
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xemu
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xemu
