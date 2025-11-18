@@ -1,35 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python314Packages.exceptiongroup: disable failing tests
-Date: Tue, 18 Nov 2025 01:09:42 +0000
-Message-ID: <462746.patch.2cfaed45cfcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.toolz: 1.0.0 -> 1.1.0
+Date: Tue, 18 Nov 2025 01:09:43 +0000
+Message-ID: <462746.patch.ce3db4f4f449@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/2cfaed45cfcc8c5c9fc243a2308c060e6efdfb0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/ce3db4f4f449d8158ab33079b044abb17e2308b9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pytoolz/toolz/releases/tag/1.1.0
 ---
- pkgs/development/python-modules/exceptiongroup/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/toolz/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
-index 8fb63dd1d074..e902f1abe60c 100644
---- a/pkgs/development/python-modules/exceptiongroup/default.nix
-+++ b/pkgs/development/python-modules/exceptiongroup/default.nix
-@@ -31,6 +31,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/toolz/default.nix b/pkgs/development/python-modules/toolz/default.nix
+index 6312d9a4f958..0534128f87a2 100644
+--- a/pkgs/development/python-modules/toolz/default.nix
++++ b/pkgs/development/python-modules/toolz/default.nix
+@@ -3,28 +3,27 @@
+   buildPythonPackage,
+   fetchPypi,
+   setuptools,
++  setuptools-git-versioning,
+   pytestCheckHook,
+ }:
  
-   doCheck = pythonAtLeast "3.11"; # infinite recursion with pytest
+ buildPythonPackage rec {
+   pname = "toolz";
+-  version = "1.0.0";
++  version = "1.1.0";
+   pyproject = true;
  
-+  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-+    # RecursionError not raised
-+    "test_deep_split"
-+    "test_deep_subgroup"
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-LIbj2aBHmKxVZ5O87YOIFilqLwhQF2ZOSZXLQKEEegI=";
++    hash = "sha256-J6XHcNBowRDZ7ZMj8k8VQ+g7LzAKaHt4kcGm1Wtpe1s=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-git-versioning
 +  ];
-+
-   pythonImportsCheck = [ "exceptiongroup" ];
  
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  disabledTests = [
+-    # https://github.com/pytoolz/toolz/issues/577
+-    "test_inspect_wrapped_property"
+-  ];
+-
    meta = with lib; {
+     homepage = "https://github.com/pytoolz/toolz";
+     changelog = "https://github.com/pytoolz/toolz/releases/tag/${version}";
