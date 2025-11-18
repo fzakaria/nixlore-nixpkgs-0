@@ -1,41 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.pylint: 3.3.7 -> 4.0.2
-Date: Tue, 18 Nov 2025 01:10:31 +0000
-Message-ID: <462746.patch.568fb3c70b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.dill: 0.4.0 -> 0.4.0-unstable-2025-11-09
+Date: Tue, 18 Nov 2025 01:10:32 +0000
+Message-ID: <462746.patch.20f3082d0c4c@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/568fb3c70b569d577ab232ab34fb6e3d31bb036e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/20f3082d0c4cbed7bb047f1e8ba822a0019fe5b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pylint-dev/pylint/releases/tag/v4.0.2
+https://github.com/uqfoundation/dill/releases/tag/dill-0.4.0-unstable-2025-11-09
 ---
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dill/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 78cfec1a22be..698da478fced 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
+index 03fc031da56e..3f1886dc61f6 100644
+--- a/pkgs/development/python-modules/dill/default.nix
++++ b/pkgs/development/python-modules/dill/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   python,
+-  pythonAtLeast,
+   setuptools,
+ 
+   # passthru tests
+@@ -13,17 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "3.3.7";
-+  version = "4.0.2";
-   pyproject = true;
+   pname = "dill";
+-  version = "0.4.0";
+-  format = "pyproject";
+-
+-  # https://github.com/uqfoundation/dill/issues/586
+-  disabled = pythonAtLeast "3.14";
++  version = "0.4.0-unstable-2025-11-09";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "pylint-dev";
-     repo = "pylint";
-     tag = "v${version}";
--    hash = "sha256-EMLnwFurIhTdUJqy9/DLTuucDhlmA5fCPZZ6TA87nEU=";
-+    hash = "sha256-DzS5ORhFWmA+eEhGDdpXdHLgWTfw198S7pQueBk44Cw=";
+   src = fetchFromGitHub {
+     owner = "uqfoundation";
+     repo = "dill";
+-    tag = version;
+-    hash = "sha256-RIyWTeIkK5cS4Fh3TK48XLa/EU9Iwlvcml0CTs5+Uh8=";
++    rev = "d948ecd748772f2812361982ec1496da0cd47b53";
++    hash = "sha256-/A84BpZnwSwsEYqLL0Xdf8OjJtg1UMu6dig3QEN+n1A=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ setuptools ];
