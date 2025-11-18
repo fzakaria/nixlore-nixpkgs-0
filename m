@@ -1,17 +1,29 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.withPackages: python wrapper doesn't load generated env on x86_64-linux (emulated on darwin with rosetta)
-Date: Tue, 18 Nov 2025 20:55:17 +0000
-Message-ID: <461884.c3549512531@nixpkgs.nixlore.dev>
-In-Reply-To: <461884@nixpkgs.nixlore.dev>
-References: <461884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fava-dashboards: init at 1.2.0
+Date: Tue, 18 Nov 2025 22:06:56 +0000
+Message-ID: <461703.rc2539770274@nixpkgs.nixlore.dev>
+In-Reply-To: <461703.patch.0d3036c38f5f@nixpkgs.nixlore.dev>
+References: <461703@nixpkgs.nixlore.dev> <461703.patch.0d3036c38f5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461884#issuecomment-3549512531
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461703#discussion_r2539770274
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @pyrox0  that significantly simplifies things.
+> diff --git a/pkgs/development/python-modules/fava-dashboards/default.nix b/pkgs/development/python-modules/fava-dashboards/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  pname = "fava-dashboards";
+> +  version = "1.2.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "andreasgerstmayr";
+> +    repo = "fava-dashboards";
+> +    rev = "v${version}";
 
-I have a pull request that just changes that setting. Since GitHub (git ops) is currently down, I cannot push my pull request right now, so that will have to wait till tomorrow.
+```suggestion
+    tag = "v${version}";
+```
