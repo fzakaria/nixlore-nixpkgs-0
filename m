@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] application-title-bar: 0.8.6 -> 0.8.7
-Date: Tue, 18 Nov 2025 15:31:33 +0000
-Message-ID: <462764.c3548197443@nixpkgs.nixlore.dev>
-In-Reply-To: <462764@nixpkgs.nixlore.dev>
-References: <462764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.4.0 -> 7.5.0
+Date: Tue, 18 Nov 2025 15:31:34 +0000
+Message-ID: <462818.c3548197515@nixpkgs.nixlore.dev>
+In-Reply-To: <462818@nixpkgs.nixlore.dev>
+References: <462818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462764#issuecomment-3548197443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462818#issuecomment-3548197515
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HeitorAugustoLN wants to merge this PR.
+@RoGreat wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
