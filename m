@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 4.2.0 -> 4.2.1
-Date: Tue, 18 Nov 2025 15:00:22 +0000
-Message-ID: <462623.c3548019609@nixpkgs.nixlore.dev>
-In-Reply-To: <462623@nixpkgs.nixlore.dev>
-References: <462623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinxygen: 1.0.10 -> 1.0.12
+Date: Tue, 18 Nov 2025 15:00:24 +0000
+Message-ID: <462888.c3548019756@nixpkgs.nixlore.dev>
+In-Reply-To: <462888@nixpkgs.nixlore.dev>
+References: <462888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462623#issuecomment-3548019609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462888#issuecomment-3548019756
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +25,4 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: samueltardieu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: samueltardieu is a maintainer of all touched packages.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
