@@ -1,61 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python314Packages.jedi: disable failing tests
-Date: Tue, 18 Nov 2025 01:10:35 +0000
-Message-ID: <462746.patch.c88688de9cf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.django-ninja: 1.4.3t -> 1.4.5
+Date: Tue, 18 Nov 2025 01:10:36 +0000
+Message-ID: <462746.patch.d509596d0af1@nixpkgs.nixlore.dev>
 In-Reply-To: <462746@nixpkgs.nixlore.dev>
 References: <462746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/c88688de9cf00e0fa4a2ade5eaa442486aac1b83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462746/commits/d509596d0af1c594d3c78b973a2d2839952efddc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/vitalik/django-ninja/releases/tag/v1.4.5
 ---
- .../python-modules/jedi/default.nix            | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/django-ninja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
-index 0c51b535ea88..dc6b87d43a9c 100644
---- a/pkgs/development/python-modules/jedi/default.nix
-+++ b/pkgs/development/python-modules/jedi/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
--  pythonOlder,
-+  pythonAtLeast,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/django-ninja/default.nix b/pkgs/development/python-modules/django-ninja/default.nix
+index 8813c6d2f9fa..b81cf6f9830f 100644
+--- a/pkgs/development/python-modules/django-ninja/default.nix
++++ b/pkgs/development/python-modules/django-ninja/default.nix
+@@ -14,7 +14,7 @@
  
-   # build-system
-@@ -21,8 +21,6 @@ buildPythonPackage rec {
-   version = "0.19.2";
+ buildPythonPackage rec {
+   pname = "django-ninja";
+-  version = "1.4.3t";
++  version = "1.4.5";
    pyproject = true;
  
--  disabled = pythonOlder "3.6";
--
-   src = fetchFromGitHub {
-     owner = "davidhalter";
-     repo = "jedi";
-@@ -57,6 +55,20 @@ buildPythonPackage rec {
-     "test_dict_completion"
-   ];
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "vitalik";
+     repo = "django-ninja";
+     tag = "v${version}";
+-    hash = "sha256-IiOj2fBuClHyIdn/r3XxKwO+DyrgahagUKrxp+YKZ4E=";
++    hash = "sha256-C54Y5Rmhk9trEeNhE+i3aeKcnoeUc6BqFbp3dzL9xjA=";
+   };
  
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
-+    # Jedi.api.environment.InvalidPythonEnvironment: The python binary is potentially unsafe
-+    "test/test_inference/test_sys_path.py::test_venv_and_pths"
-+    "test/test_api/test_environment.py::test_create_environment_venv_path"
-+    "test/test_api/test_environment.py::test_create_environment_executable"
-+    # can't find system env nor venv
-+    "test/test_api/test_environment.py::test_find_system_environments"
-+    "test/test_api/test_environment.py::test_scanning_venvs"
-+    # https://github.com/davidhalter/jedi/issues/2064
-+    "test/test_api/test_interpreter.py::test_string_annotation"
-+    # type repr mismatch: Union[Type, int] vs Type | int
-+    "test/test_inference/test_mixed.py::test_compiled_signature_annotation_string"
-+  ];
-+
-   meta = with lib; {
-     description = "Autocompletion tool for Python that can be used for text editors";
-     homepage = "https://github.com/davidhalter/jedi";
+   build-system = [ flit-core ];
