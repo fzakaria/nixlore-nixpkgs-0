@@ -1,55 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii: 6.4.6 -> 6.4.8
-Date: Tue, 18 Nov 2025 16:53:49 +0000
-Message-ID: <462938.patch.cae783bdac71@nixpkgs.nixlore.dev>
-In-Reply-To: <462938@nixpkgs.nixlore.dev>
-References: <462938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] visual-paradigm-ce: 17.3.20250906 -> 17.3.20251156
+Date: Tue, 18 Nov 2025 16:53:50 +0000
+Message-ID: <462939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462938/commits/cae783bdac71acd7378cccacbbf945862787d0e2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462939
+X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 455974c3abb09884833d01d72959299c60072760)
----
- pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changed base url, and version bump
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index 64d4b5669b49..327ca394cbcd 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii";
--  version = "6.4.6";
-+  version = "6.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "firefly-iii";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BgNBhk0RrW0pmtkOfAaMt7qVA7AP+XNLnug9wqn6/XA=";
-+    hash = "sha256-Jk4VYGi1OYQCOiPywLOTvGeEfkbc3FuhBxSir+nTQW0=";
-   };
- 
-   buildInputs = [ php84 ];
-@@ -38,13 +38,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     composerNoScripts = true;
-     composerStrictValidation = true;
-     strictDeps = true;
--    vendorHash = "sha256-SjdKofnTkIB+gmREBit72EWfn+mQNPhjHHEIe8QYef8=";
-+    vendorHash = "sha256-DLWrYV7VTut2f5K8z3OeFF6O4csK9ibGbsz575YI+DA=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-jcb7yhuYTKRaDDwtPTCbwdbL2Mq8Hm1EPvDOAXo3ZTQ=";
-+    hash = "sha256-mOhorHUC7mWJnx6UKEl2VABlC7ZK5fA9u+B5auTLIIc=";
-   };
- 
-   preInstall = ''
+I rely on vp quite a bit and expect to watch over the pkg, so I added myself to maintainers
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462939
+base-commit: 0aa74567c1e7cc9fe9447f90f9c9148c59d7f8d2
