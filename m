@@ -1,29 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drawy: init at 1.0.0-alpha-unstable-2025-11-16
-Date: Tue, 18 Nov 2025 20:06:41 +0000
-Message-ID: <462071.rc2539558460@nixpkgs.nixlore.dev>
-In-Reply-To: <462071.rc2538825594@nixpkgs.nixlore.dev>
-References: <462071@nixpkgs.nixlore.dev> <462071.rc2538825594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.5.9 -> 0.6.0
+Date: Tue, 18 Nov 2025 20:12:24 +0000
+Message-ID: <462441.r3479623363@nixpkgs.nixlore.dev>
+In-Reply-To: <462441@nixpkgs.nixlore.dev>
+References: <462441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462071#discussion_r2539558460
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462441#pullrequestreview-3479623363
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -21342,6 +21342,13 @@
-> [...]
->      name = "quantenzitrone";
->    };
-> +  quarterstar = {
-> +    email = "quarterstar+nix@proton.me";
-> +    github = "quarterstar";
-> +    githubId = 201157222;
-> +    name = "Quarterstar";
-> +    keys = [ { fingerprint = ""; } ];
+Changes requested.
 
-> Seems like I forgot to set my fingerprint 🫡. If it causes an issue just remove the line, sorry about that.
+Looks great, thanks for catching that. I didn't realize they changed the way the API works _(and that I was one zero away from not having to worry about it at all...)_.
 
-I can do that
+All that's needed now is to run the update script again, to get kiro 0.6.0 that released yesterday (and update the PR title). I've done that locally and can confirm that 0.6.0 works on x86_64-linux.
