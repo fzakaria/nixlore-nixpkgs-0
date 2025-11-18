@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymitsubishi: 0.4.1 -> 0.4.2
-Date: Tue, 18 Nov 2025 07:04:44 +0000
-Message-ID: <462803.patch.42d17baaa1ac@nixpkgs.nixlore.dev>
-In-Reply-To: <462803@nixpkgs.nixlore.dev>
-References: <462803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_aws: 6.20.0 -> 6.21.0
+Date: Tue, 18 Nov 2025 07:08:03 +0000
+Message-ID: <462798.c3545768100@nixpkgs.nixlore.dev>
+In-Reply-To: <462798@nixpkgs.nixlore.dev>
+References: <462798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462803/commits/42d17baaa1ac165a79e8e48806bcb8c2f43dc880
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462798#issuecomment-3545768100
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymitsubishi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pymitsubishi/default.nix b/pkgs/development/python-modules/pymitsubishi/default.nix
-index 25e4253730c1..82ab38deb2ad 100644
---- a/pkgs/development/python-modules/pymitsubishi/default.nix
-+++ b/pkgs/development/python-modules/pymitsubishi/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymitsubishi";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymitsubishi";
-     repo = "pymitsubishi";
-     tag = "v${version}";
--    hash = "sha256-Uh3hlgXYgGDZDpEJInLX323fftVciwh9fLEKF2Kozq0=";
-+    hash = "sha256-QjHMIzl2VV1S8tNWsFLgLDNX6/0wN9FeIJIo5KgkDVE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462798`
+Commit: `a332b997986ab1e635abfc103987f7b70061e02a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.hashicorp_aws
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.hashicorp_aws
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.hashicorp_aws
