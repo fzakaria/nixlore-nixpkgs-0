@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kalk: Orca gets installed and permanently turned on
-Date: Tue, 18 Nov 2025 16:18:27 +0000
-Message-ID: <462864.c3548449146@nixpkgs.nixlore.dev>
-In-Reply-To: <462864@nixpkgs.nixlore.dev>
-References: <462864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qalculate-gtk: 5.8.1 -> 5.8.2
+Date: Tue, 18 Nov 2025 16:18:49 +0000
+Message-ID: <462662.merged.1763482729@nixpkgs.nixlore.dev>
+In-Reply-To: <462662@nixpkgs.nixlore.dev>
+References: <462662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462864#issuecomment-3548449146
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462662
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason to close this issue is that it's unrelated to Kalk. Please open a new issue for what you're experiencing.
+Merged into master as 9e24be80f928a4ff74953116aa3b28e226cbbb4e.
