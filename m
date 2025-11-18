@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] azure-cli-extensions.dynatrace: 1.1.1 -> 2.0.0
-Date: Tue, 18 Nov 2025 09:31:06 +0000
-Message-ID: <462838.patch.2971434b7014@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] azure-cli-extensions.aks-preview: 19.0.0b10 -> 19.0.0b16
+Date: Tue, 18 Nov 2025 09:31:07 +0000
+Message-ID: <462838.patch.741cffbc75a0@nixpkgs.nixlore.dev>
 In-Reply-To: <462838@nixpkgs.nixlore.dev>
 References: <462838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462838/commits/2971434b701467455109c9c7a3385076ce260559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462838/commits/741cffbc75a021e685be08e2f8f6565454371105
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 33813e97da4f..4bdeca3ce620 100644
+index 4bdeca3ce620..4a3e8da7593b 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -400,9 +400,9 @@
+@@ -50,9 +50,9 @@
    },
-   "dynatrace": {
-     "pname": "dynatrace",
--    "version": "1.1.1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dynatrace-1.1.1-py3-none-any.whl",
--    "hash": "sha256-uDqTcLrHCSrShT7CMl3GrMWLXjGGqvB2ofaLCrnyhvg=",
-+    "version": "2.0.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dynatrace-2.0.0-py3-none-any.whl",
-+    "hash": "sha256-gS+82UbXH2fh7TrIsAxDqyaeM0iMwebt4v0ImJIs07Y=",
-     "description": "Microsoft Azure Command-Line Tools Dynatrace Extension"
+   "aks-preview": {
+     "pname": "aks-preview",
+-    "version": "19.0.0b10",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-19.0.0b10-py2.py3-none-any.whl",
+-    "hash": "sha256-xteDVuaDzci2reA8MGECuGepCLlcwcWEb8fRCL3r7h8=",
++    "version": "19.0.0b16",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-19.0.0b16-py2.py3-none-any.whl",
++    "hash": "sha256-KtuekAC1Nu/fjLFPmIFKYeQCJTEFwsNOr5lar6YKXl8=",
+     "description": "Provides a preview for upcoming AKS features"
    },
-   "edgeorder": {
+   "alb": {
