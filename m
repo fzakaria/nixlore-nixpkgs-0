@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spider: 2.37.174 -> 2.37.180
-Date: Tue, 18 Nov 2025 22:02:12 +0000
-Message-ID: <462779.merged.1763503332@nixpkgs.nixlore.dev>
-In-Reply-To: <462779@nixpkgs.nixlore.dev>
-References: <462779@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: blender 4.5.4 -> 5.0.0
+Date: Tue, 18 Nov 2025 22:02:52 +0000
+Message-ID: <463001.c3549611899@nixpkgs.nixlore.dev>
+In-Reply-To: <463001@nixpkgs.nixlore.dev>
+References: <463001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462779
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463001#issuecomment-3549611899
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8b6a7cdf0152d379449bd9d2158981f329d989b.
+Yes, I am working on it.
