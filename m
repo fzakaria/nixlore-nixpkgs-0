@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.plasma-welcome: missing `share/wallpapers` directory
-Date: Tue, 18 Nov 2025 23:31:24 +0000
-Message-ID: <462921.c3549874772@nixpkgs.nixlore.dev>
-In-Reply-To: <462921@nixpkgs.nixlore.dev>
-References: <462921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker-core: 1.0.64 -> 1.0.66
+Date: Tue, 18 Nov 2025 23:35:56 +0000
+Message-ID: <463035.r3480085886@nixpkgs.nixlore.dev>
+In-Reply-To: <463035@nixpkgs.nixlore.dev>
+References: <463035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462921#issuecomment-3549874772
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463035#pullrequestreview-3480085886
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably need to patch https://github.com/search?q=repo%3AKDE%2Fplasma-welcome%205120x2880.png&type=code
+Approved.
 
-Let me try that
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
