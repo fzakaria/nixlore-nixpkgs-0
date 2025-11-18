@@ -1,27 +1,21 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fava-portfolio-returns: init at 2.3.0
-Date: Tue, 18 Nov 2025 23:10:23 +0000
-Message-ID: <461734.rc2539903666@nixpkgs.nixlore.dev>
-In-Reply-To: <461734.rc2529148641@nixpkgs.nixlore.dev>
-References: <461734@nixpkgs.nixlore.dev> <461734.rc2529148641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchFromGitProvider: init with `<pkg>.overrideAttrs` that dynamically switch fetchers
+Date: Tue, 18 Nov 2025 23:20:51 +0000
+Message-ID: <462034.c3549847173@nixpkgs.nixlore.dev>
+In-Reply-To: <462034@nixpkgs.nixlore.dev>
+References: <462034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461734#discussion_r2539903666
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462034#issuecomment-3549847173
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fava-portfolio-returns/default.nix b/pkgs/development/python-modules/fava-portfolio-returns/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    scipy
-> +  ];
-> +
-> +  preInstall = ''
-> +    cp ${frontend}/FavaPortfolioReturns.js src/fava_portfolio_returns/
-> +  '';
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
+After refactoring `accumulateConstructorMetadata`, the performance overhead (CPU time) with aggressive dynamic switching enabled drop from 9%-10% to 6%-10%.
 
-Hmm I don't think so, will try to check.
+The refactoring makes the accumulated `extendDrvArgs` also do the `exclude` job. It saves the calculation steps when composing 2+ layers of extend-with-exclusion.
+
+Unfortunately, the performance overhead *without* aggressive dynamic switching (just restructuring with `lib.extendMkDerivation` while preserving the one-time switching functionality) still has 4~6% performance overhead. (Slightly improved than before.)
+
+I unrolled several call-time determined `{ fetchgit = ...; fetchzip = ...; }` pairs into two variables for performance gains. This contributes to about -1% CPU times in full evaluation.
