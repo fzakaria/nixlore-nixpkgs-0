@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpegli: init at 0-unstable-2025-02-11
-Date: Tue, 18 Nov 2025 20:35:46 +0000
-Message-ID: <462987.c3549488273@nixpkgs.nixlore.dev>
-In-Reply-To: <462987@nixpkgs.nixlore.dev>
-References: <462987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhk-agent: 8.0.0 -> 8.0.1
+Date: Tue, 18 Nov 2025 20:38:04 +0000
+Message-ID: <462762.r3479708549@nixpkgs.nixlore.dev>
+In-Reply-To: <462762@nixpkgs.nixlore.dev>
+References: <462762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462987#issuecomment-3549488273
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462762#pullrequestreview-3479708549
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why for? cjpegli does not have the version in the `--help`, nor in `--version`.
+Approved.
 
-Then never mind.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
