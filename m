@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: fetch patch fixing CVE-2025-12863 in xmlSetTreeDoc
-Date: Wed, 19 Nov 2025 02:17:40 +0000
-Message-ID: <463018.c3550365824@nixpkgs.nixlore.dev>
-In-Reply-To: <463018@nixpkgs.nixlore.dev>
-References: <463018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tor: 0.4.8.20 -> 0.4.8.21
+Date: Wed, 19 Nov 2025 02:24:40 +0000
+Message-ID: <463034.c3550380022@nixpkgs.nixlore.dev>
+In-Reply-To: <463034@nixpkgs.nixlore.dev>
+References: <463034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463018#issuecomment-3550365824
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463034#issuecomment-3550380022
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,46 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 463018 --package llvmPackages_21.clang`
-Commit: `836c0c5fbf063543c866f5c3f022bc372a18dab7`
+Command: `nixpkgs-review pr 463034`
+Commit: `e0e0f83f4c1b102e1d5f18252d411990faf978fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- bisq2
+- briar-desktop
+- carburetor
+- cwtch-ui
+- cwtch-ui.debug
+- cwtch-ui.pubcache
+- feather
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- orjail
+- tor
+- tor.geoip
+- tractor
+- tractor.dist
+- trezor-suite
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 12 packages built:
 
-- llvmPackages_21.clang
+- carburetor
+- feather
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- orjail
+- tor
+- tor.geoip
+- tractor
+- tractor.dist
+- trezor-suite
