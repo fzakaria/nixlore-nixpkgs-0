@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python312Packages.mypy-boto3-devicefarm: 1.41.0 -> 1.41.1
-Date: Wed, 19 Nov 2025 16:56:23 +0000
-Message-ID: <463237.patch.ee3b62291d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python312Packages.mypy-boto3-dms: 1.41.0 -> 1.41.1
+Date: Wed, 19 Nov 2025 16:56:24 +0000
+Message-ID: <463237.patch.e9c51be4fdaf@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/ee3b62291d8143ba941b19381d29dae1c3e3fc17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/e9c51be4fdafe7dc435f9542539d771ceb7d0b7b
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index bcae2e1e3fc8..dff83fac8cee 100644
+index dff83fac8cee..d2e210988602 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -394,8 +394,8 @@ in
-       "sha256-kA5DMRWtDouDlnmbeitWxzvcqA9wHVHgtouDhuIADXc=";
+@@ -414,8 +414,8 @@ in
+       "sha256-6BsKG8DMvuKMgyYyoW/31N03czHLTFKzb5C/DCVZMBM=";
  
-   mypy-boto3-devicefarm =
--    buildMypyBoto3Package "devicefarm" "1.41.0"
--      "sha256-Ie1BSBlKkV79MV1qeQPMtlY8ZJEEdM2Twj/vhXJFbUA=";
-+    buildMypyBoto3Package "devicefarm" "1.41.1"
-+      "sha256-gZOpY/F1Rmo/po2KpILBh+BMueHDN/Bny+8HNkYk3L8=";
+   mypy-boto3-dms =
+-    buildMypyBoto3Package "dms" "1.41.0"
+-      "sha256-DrFRqxTu7Yu3WL9vsJFq4GM9jpraP1hY0riO2gSAEaA=";
++    buildMypyBoto3Package "dms" "1.41.1"
++      "sha256-aT8zZArTo2AaKZUc6SFkSlfbhH/L0zNIVataHGXJkaU=";
  
-   mypy-boto3-devops-guru =
-     buildMypyBoto3Package "devops-guru" "1.41.0"
+   mypy-boto3-docdb =
+     buildMypyBoto3Package "docdb" "1.41.0"
