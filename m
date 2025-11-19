@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lightdm: fix option type validation
-Date: Wed, 19 Nov 2025 09:50:08 +0000
-Message-ID: <457271.merged.1763545808@nixpkgs.nixlore.dev>
-In-Reply-To: <457271@nixpkgs.nixlore.dev>
-References: <457271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: 1.1.14 -> 1.1.16
+Date: Wed, 19 Nov 2025 10:19:41 +0000
+Message-ID: <457062.c3551922672@nixpkgs.nixlore.dev>
+In-Reply-To: <457062@nixpkgs.nixlore.dev>
+References: <457062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457271
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457062#issuecomment-3551922672
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c8622e40b66d18743438d144b7756470a281e20.
+> Sorry, random user here. Anything blocking this one or #457096 going in?
+
+That seems to be a superset of this PR. Let's close this in favor of that.
