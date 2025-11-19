@@ -1,27 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Wed, 19 Nov 2025 10:46:09 +0000
-Message-ID: <460892.rc2541474168@nixpkgs.nixlore.dev>
-In-Reply-To: <460892.rc2540920758@nixpkgs.nixlore.dev>
-References: <460892@nixpkgs.nixlore.dev> <460892.rc2540920758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.{compiler,packages}.microhs: init at 0.15.4.0
+Date: Wed, 19 Nov 2025 10:59:22 +0000
+Message-ID: <460845.r3482073659@nixpkgs.nixlore.dev>
+In-Reply-To: <460845@nixpkgs.nixlore.dev>
+References: <460845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#discussion_r2541474168
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460845#pullrequestreview-3482073659
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -1,14 +1,16 @@
-> [...]
-> -  atomicparsley,
-> -  pandoc,
->    installShellFiles,
-> +  pandoc,
-> +  rtmpdump,
->    atomicparsleySupport ? true,
->    ffmpegSupport ? true,
-> +  javascriptSupport ? true,
+Could I ask what the reasoning for all the revision-versioned microhs packages is?
 
-IIUC, Arch's optional dependency and Debian's suggested dependency are not installed by default, while we just installed a whole js runtime onto users' system when they only have some unrelated packages installed and may never use youtube. I noticed this problem because I have celluloid installed which is a video player. Would you suggest that we replace yt-dlp with yt-dlp-light for all these packages?
+I know it is done with GHC, but that is an outlier for nixpkgs. With e.g. `gcc`, `clang`, `go`, etc there are only packages for the major versions with (deliberately) backwards incompatible changes
