@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tealdeer: fix tests on darwin
-Date: Wed, 19 Nov 2025 01:53:46 +0000
-Message-ID: <462776.merged.1763517226@nixpkgs.nixlore.dev>
-In-Reply-To: <462776@nixpkgs.nixlore.dev>
-References: <462776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.48.1 -> 1.48.2
+Date: Wed, 19 Nov 2025 01:54:36 +0000
+Message-ID: <463015.c3550298195@nixpkgs.nixlore.dev>
+In-Reply-To: <463015@nixpkgs.nixlore.dev>
+References: <463015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462776
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463015#issuecomment-3550298195
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2672923fba4f262350a6d7c1dace5b901e50ea4.
+@NixOS/nixpkgs-merge-bot merge
