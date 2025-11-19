@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Pantheon updates 2025-11-18
-Date: Wed, 19 Nov 2025 13:40:53 +0000
-Message-ID: <462911.merged.1763559653@nixpkgs.nixlore.dev>
-In-Reply-To: <462911@nixpkgs.nixlore.dev>
-References: <462911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] [25.05] {electron-source.electron_39,electron_39-bin,electron-chromedriver_39}: init at 39.2.3, electron-{source,bin,chromedriver}: updates
+Date: Wed, 19 Nov 2025 13:45:17 +0000
+Message-ID: <462845.c3552792751@nixpkgs.nixlore.dev>
+In-Reply-To: <462845@nixpkgs.nixlore.dev>
+References: <462845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462911
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462845#issuecomment-3552792751
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95022625bf8fb49723ab8a1bd4844cfe7ab66bad.
+@floki I've tested your `netron` backport PR https://github.com/NixOS/nixpkgs/pull/462578 on top of this one on a 25.05 host, `netron` 8.7.3 starts fine for me.
