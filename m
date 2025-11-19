@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 10.11.6 -> 10.11.7
-Date: Wed, 19 Nov 2025 04:47:05 +0000
-Message-ID: <462952.merged.1763527625@nixpkgs.nixlore.dev>
-In-Reply-To: <462952@nixpkgs.nixlore.dev>
-References: <462952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.4.0esr -> 140.5.0esr
+Date: Wed, 19 Nov 2025 05:02:02 +0000
+Message-ID: <462621.merged.1763528522@nixpkgs.nixlore.dev>
+In-Reply-To: <462621@nixpkgs.nixlore.dev>
+References: <462621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462952
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462621
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175938f65261b03c8b7fc71dd02cb62174aeb2dd.
+Merged into master as 49e3c9103bb6e478b1f2535a682620898112fafd.
