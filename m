@@ -1,56 +1,61 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "Dvd-Znf" <email@dvdznf.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] astrolog: 7.70 -> 8.00
-Date: Wed, 19 Nov 2025 16:36:00 +0000
-Message-ID: <463231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] astrolog: 7.70 -> 8.00
+Date: Wed, 19 Nov 2025 16:36:01 +0000
+Message-ID: <463231.patch.3929e87a6e93@nixpkgs.nixlore.dev>
+In-Reply-To: <463231@nixpkgs.nixlore.dev>
+References: <463231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463231/commits/3929e87a6e931b936d1cbf343df83ecc3c345280
 X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version bump
-https://astrolog.org/ftp/changes.htm
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/as/astrolog/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463231
-base-commit: 6f2f317f1c49cb3bb2e78820bc2a4bc2704e93aa
+diff --git a/pkgs/by-name/as/astrolog/package.nix b/pkgs/by-name/as/astrolog/package.nix
+index 6dfa4b421878..274969485885 100644
+--- a/pkgs/by-name/as/astrolog/package.nix
++++ b/pkgs/by-name/as/astrolog/package.nix
+@@ -10,11 +10,11 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "astrolog";
+-  version = "7.70";
++  version = "8.00";
+ 
+   src = fetchzip {
+-    url = "https://www.astrolog.org/ftp/ast77src.zip";
+-    hash = "sha256-rG7njEtnHwUDqWstj0bQxm2c9CbsOmWOCYs0FtiVoJE=";
++    url = "https://www.astrolog.org/ftp/ast80src.zip";
++    hash = "sha256-3JA4piR4p5fqEn3aXt+j4FLaFfvdmDrlcUJ9ZMErCkA=";
+     stripRoot = false;
+   };
+ 
+@@ -29,18 +29,18 @@ stdenv.mkDerivation {
+   installPhase =
+     let
+       ephemeris = fetchzip {
+-        url = "http://astrolog.org/ftp/ephem/astephem.zip";
+-        hash = "sha256-+on9LE27hCPRacHaIo6wz6M3V+G1QpyJ1Rp4wHbycM0=";
++        url = "https://astrolog.org/ftp/ephem/astephem.zip";
++        hash = "sha256-a3K/G8jTYA845nPJPeJSlmFKRMRCCxUNPdhESh7xGsM=";
+         stripRoot = false;
+       };
+       moonsEphemeris = fetchzip {
+         url = "https://www.astrolog.org/ftp/ephem/moons/sepm.zip";
+-        hash = "sha256-bHJc1yyR2loSOC4QJWsYNtKRYpxN9ZnKK5cWCapAptI=";
++        hash = "sha256-T3jEoW0ICzckzhJqvEQpcRrti79PW01KS2KIipCqRcw=";
+         stripRoot = false;
+       };
+       atlas = fetchurl {
+-        url = "http://astrolog.org/ftp/atlas/atlasbig.as";
+-        hash = "sha256-sEiuc7azeBA5959QOIo0qllXqHo7LABGV4sB08xNWsM=";
++        url = "https://astrolog.org/ftp/atlas/atlasbig.as";
++        hash = "sha256-P5M2sqJBom9J2dsquIsAOAMuQlh6EYwfETaIOGylAZ0=";
+       };
+     in
+     ''
