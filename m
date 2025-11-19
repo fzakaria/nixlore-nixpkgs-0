@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.129.1 -> 1.130.0
-Date: Wed, 19 Nov 2025 14:41:19 +0000
-Message-ID: <462789.merged.1763563279@nixpkgs.nixlore.dev>
-In-Reply-To: <462789@nixpkgs.nixlore.dev>
-References: <462789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix darwin builds
+Date: Wed, 19 Nov 2025 14:52:04 +0000
+Message-ID: <463043.rc2542366034@nixpkgs.nixlore.dev>
+In-Reply-To: <463043.rc2541850603@nixpkgs.nixlore.dev>
+References: <463043@nixpkgs.nixlore.dev> <463043.rc2541850603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462789
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463043#discussion_r2542366034
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3ec71114b5dd63a26761e0acbefda0679999d71.
+> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+> @@ -134,6 +134,17 @@ llvmStdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        (
+> +          !lib.versionAtLeast version "25.11"
+> +          && stdenv.hostPlatform.isDarwin
+> +        )
+> +        (fetchpatch {
+> +          # Do not rely on hardcoded path to determine SDK version
+> +          url = "https://github.com/ClickHouse/ClickHouse/commit/09f33dc5a13fbcfc4fb7e4ea85b7567239e49a23.patch";
+> +          sha256 = "94nT0uZE+wZ1x39mJxN0846SJYTzSQaKUzP+7oVx6GU=";
+
+Unmerged PR's should be vendored
+https://github.com/ClickHouse/ClickHouse/pull/90299
