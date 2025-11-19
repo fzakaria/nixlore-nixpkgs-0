@@ -1,15 +1,15 @@
-From: "ValJed" <ValJed@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wf-recorder: Option 'pix_fmts' is not a runtime option and so cannot be set after the object has been initialized
-Date: Wed, 19 Nov 2025 21:50:54 +0000
-Message-ID: <461996.c3554768665@nixpkgs.nixlore.dev>
-In-Reply-To: <461996@nixpkgs.nixlore.dev>
-References: <461996@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: build failures
+Date: Wed, 19 Nov 2025 22:05:47 +0000
+Message-ID: <461605.c3554812549@nixpkgs.nixlore.dev>
+In-Reply-To: <461605@nixpkgs.nixlore.dev>
+References: <461605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461996#issuecomment-3554768665
-X-GitHub-Login: ValJed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3554812549
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the version just needs to be updated to 0.6.0. See this [thread](https://github.com/ammen99/wf-recorder/issues/329) ad this [PR](https://github.com/ammen99/wf-recorder/pull/324).
+PR #461021 will take care of you for now, but note that `open-webui` [breaks down all the time](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue%20state%3Aopen%20open-webui%20in%3Atitle) due to its exceptionally wide dependency tree.
