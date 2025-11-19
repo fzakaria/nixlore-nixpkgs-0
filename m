@@ -1,21 +1,17 @@
 From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] haskell.{compiler,packages}.microhs: init at 0.15.4.0
-Date: Wed, 19 Nov 2025 22:09:59 +0000
-Message-ID: <460845.c3554825286@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 22:12:05 +0000
+Message-ID: <460845.c3554831912@nixpkgs.nixlore.dev>
 In-Reply-To: <460845@nixpkgs.nixlore.dev>
 References: <460845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460845#issuecomment-3554825286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460845#issuecomment-3554831912
 X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the MicroHs repo, there are 15 tags/versions in the last 3 months. Keeping up with a version a week would be a significant maintenance burden, and eventually that number of extra derivations would noticeably affect evaluation and rebuild times.
+> Would that count as "a fix to another commit"? I'm not sure.
 
-When old versions of programming languages are supported in Nixpkgs, they tend to get removed when there is no further support (e.g. node.js < 20 is gone now). There doesn't seem to be any intention of support for the old MicroHs versions, so I think having just the latest version would be appropriate here.
-
-> Perhaps we should check with upstream what the versioning policy is, if any?
-
-It would make sense. I don't think a programming language with weekly breaking changes could ever be useful, but it would be useful to know if the intentions is for an occasional major version upgrade with breaking changes
+Possibly I am misunderstanding, but the oldest version of the compiler supported by this PR is 0.14.17.0, so if `97260bc3483744eab990c3be4d736333d2915303` is needed to fix every version from 0.14.17.0 onwards, I would have thought it should be part of the initial commit
