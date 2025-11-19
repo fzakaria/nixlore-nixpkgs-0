@@ -1,39 +1,79 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] versionCheckHook: Check for --version first
-Date: Wed, 19 Nov 2025 17:26:52 +0000
-Message-ID: <463218.r3483949696@nixpkgs.nixlore.dev>
-In-Reply-To: <463218@nixpkgs.nixlore.dev>
-References: <463218@nixpkgs.nixlore.dev>
+Subject: image/repart: support overriding system.build.image
+Date: Wed, 19 Nov 2025 17:27:24 +0000
+Message-ID: <463249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463218#pullrequestreview-3483949696
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463249
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello,
 
-I went ahead and run research AI agents:
+My use-case is that I'd like to add pretty arbitrary post-processing for images built with our `systemd-repart` module.
+Some providers & platforms require specific disk image formats and/or a specific naming scheme (e.g. Google Cloud Compute or Proxmox).
 
-Gemini:
+Something like `system.build.image.overrideAttrs { postInstall = "qemu-img ..."; }` would do, but I'd like to have the result end up in `system.build.image` (for a stable API and integration with e.g. `nixos-rebuild build-image`).
 
-> The Dominant Pattern: The GNU style of --version (exclusively for metadata) and --help (exclusively for instruction) is the overwhelming norm.
-> 
-> The Modern Shift: A "Hybrid" pattern is emerging, primarily in Rust-based tooling, where version info is displayed in both locations. This accounts for roughly 15-20% of newer tools but does not displace the dedicated version flag.
+A naive `system.build.image = system.build.image.overrideAttrs { postInstall = "qemu-img ..."; }` would of course recurse infinitely, but the only other solution I could up with was to vendor quite a big chunk from `repart.nix`, see below.
 
-Gemini 2:
+Now we would probably like to avoid adding a new string-y interface, such as `postProcess` or so, to the module API.
 
-> Based on the analysis of 108 common Linux tools, the findings are as follows:
-> 
-> Approximately 93% of the analyzed tools provide their version number when the --version flag (or an equivalent such as -V or -v) is used.
-> 
-> Approximately 53% of these tools also include their version number within the output of the --help flag (or display it when the command is invoked with invalid options or by default).
+A somewhat simple alternative might just be to expose a second, possible read-only, attribute with the same value as `system.build.image`. i.e. `repartImage`, `originalImage` or such. This would allow sneaking in an override(Attrs) without running into infinite recursion without much other impact?
 
-ChatGPT:
+What do you think?
 
-> Percentage statistics: Out of our sample of 24 tools, about 25% (roughly one-quarter) included their version number in the --help output. These were mainly interactive or user-facing tools like Bash, Wget, Apt, Vim, and Nano. In contrast, almost all tools (around 95% of those sampled) provided a dedicated --version flag (or equivalent -V) to display the version info. Only very few exceptions (≈5%) lacked a version flag (for example, the minimalist shell dash).
+Full example with huge vendored expression for very small postInstall override
+```
+      system.build.image = lib.mkForce (
+        let
+          cfg = config.image.repart;
+          mkfsOptionsToEnv =
+            opts:
+            lib.mapAttrs' (fsType: options: {
+              name = "SYSTEMD_REPART_MKFS_OPTIONS_${lib.toUpper fsType}";
+              value = builtins.concatStringsSep " " options;
+            }) opts;
 
-Based on that, I am convinced this is a positive change.
+          fileSystems = lib.filter (f: f != null) (
+            lib.mapAttrsToList (_n: v: v.repartConfig.Format or null) cfg.partitions
+          );
 
-Reviewed-by: Zaczero <Zaczero@users.noreply.github.com>
+          format = pkgs.formats.ini { listsAsDuplicateKeys = true; };
+
+          definitionsDirectory = utils.systemdUtils.lib.definitions "repart.d" format (
+            lib.mapAttrs (_n: v: { Partition = v.repartConfig; }) cfg.finalPartitions
+          );
+
+          mkfsEnv = mkfsOptionsToEnv cfg.mkfsOptions;
+          val = pkgs.callPackage ../image/repart-image.nix {
+            systemd = cfg.package;
+            inherit (config.image) baseName;
+            inherit (cfg)
+              name
+              version
+              compression
+              split
+              seed
+              sectorSize
+              finalPartitions
+              ;
+            inherit fileSystems definitionsDirectory mkfsEnv;
+          };
+        in
+        lib.asserts.checkAssertWarn cfg.assertions cfg.warnings (
+          val.overrideAttrs (old: {
+            postInstall = ''
+              mv $out/${old.name}.raw disk.raw
+              tar -Sczf $out/${old.name}.tar.gz disk.raw
+            '';
+          })
+        )
+      );
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/463249
