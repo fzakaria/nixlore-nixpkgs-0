@@ -1,53 +1,44 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <x-hv2j5m@keysmash.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fflogs: 8.17.85 -> 8.17.101
-Date: Wed, 19 Nov 2025 22:16:49 +0000
-Message-ID: <463310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fflogs: 8.17.85 -> 8.17.101
+Date: Wed, 19 Nov 2025 22:16:50 +0000
+Message-ID: <463310.patch.3a0c2bb120f4@nixpkgs.nixlore.dev>
+In-Reply-To: <463310@nixpkgs.nixlore.dev>
+References: <463310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463310/commits/3a0c2bb120f4968a1d814e289a2830b852251ff8
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ff/fflogs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463310
-base-commit: 3cb7e2dac2110db4c9ca6fbae1f2c8ad0f90d2b6
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index 8cb23a6b8a53..efb7bd7182fa 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -6,10 +6,10 @@
+ 
+ let
+   pname = "fflogs";
+-  version = "8.17.85";
++  version = "8.17.101";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
+-    hash = "sha256-vI2WI9CeupQf96GxW89D8Z8R/h1hB5Rfib2A+4Yd6zc=";
++    hash = "sha256-yCnFN46/vHrQA8KkaoWQUBCOZ1+6Oa4UkdUhCghGByo=";
+   };
+   extracted = appimageTools.extractType2 { inherit pname version src; };
+ in
+@@ -21,7 +21,7 @@ appimageTools.wrapType2 {
+     cp -r ${extracted}/usr/share/icons $out/share/
+     chmod -R +w $out/share/
+     test ! -e $out/share/icons/hicolor/0x0 # check for regression of https://github.com/electron-userland/electron-builder/issues/5294
+-    cp ${extracted}/fflogs.desktop $out/share/applications/
++    cp ${extracted}/'FF Logs Uploader.desktop' $out/share/applications/fflogs.desktop
+     sed -i 's@^Exec=AppRun --no-sandbox@Exec=fflogs@g' $out/share/applications/fflogs.desktop
+   '';
+ 
