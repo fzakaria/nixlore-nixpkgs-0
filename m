@@ -1,37 +1,17 @@
-From: "Andreas" <asamonik@student.tugraz.at>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pwntools: 4.14.1 -> 4.15.0
-Date: Wed, 19 Nov 2025 11:49:06 +0000
-Message-ID: <463162.patch.2e4b964705ce@nixpkgs.nixlore.dev>
-In-Reply-To: <463162@nixpkgs.nixlore.dev>
-References: <463162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.47.59 -> 4.46.101
+Date: Wed, 19 Nov 2025 11:58:51 +0000
+Message-ID: <463139.r3482315697@nixpkgs.nixlore.dev>
+In-Reply-To: <463139@nixpkgs.nixlore.dev>
+References: <463139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463162/commits/2e4b964705ce2b47d7e762d4f70fcea39df371fd
-X-GitHub-Login: asamonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463139#pullrequestreview-3482315697
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pwntools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index ce3b58296aa8..461e08b06e19 100644
---- a/pkgs/development/python-modules/pwntools/default.nix
-+++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -33,12 +33,12 @@ let
- in
- buildPythonPackage rec {
-   pname = "pwntools";
--  version = "4.14.1";
-+  version = "4.15.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YPBJdtFyISDRi51QVTQIoCRmS1z4iPNvJYr8pL8DXKw=";
-+    hash = "sha256-2ZqRcpjBynJBtRu6mtIhLyr0Qe9mSIBZskJlCOmip3Y=";
-   };
- 
-   postPatch = ''
+Downgrade, should not be merged
