@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freecell-solver: 6.14.0 -> 6.16.0
-Date: Wed, 19 Nov 2025 00:36:16 +0000
-Message-ID: <463045.patch.65ae7348db42@nixpkgs.nixlore.dev>
-In-Reply-To: <463045@nixpkgs.nixlore.dev>
-References: <463045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.4 -> 3.0.0-beta.5
+Date: Wed, 19 Nov 2025 00:38:27 +0000
+Message-ID: <462919.c3550048750@nixpkgs.nixlore.dev>
+In-Reply-To: <462919@nixpkgs.nixlore.dev>
+References: <462919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463045/commits/65ae7348db42db659e29d9f53d627d9c358f35fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462919#issuecomment-3550048750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freecell-solver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ccicnce113424 wants to merge this PR.
 
-diff --git a/pkgs/by-name/fr/freecell-solver/package.nix b/pkgs/by-name/fr/freecell-solver/package.nix
-index 8c962bbb5155..aac6385849c7 100644
---- a/pkgs/by-name/fr/freecell-solver/package.nix
-+++ b/pkgs/by-name/fr/freecell-solver/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freecell-solver";
--  version = "6.14.0";
-+  version = "6.16.0";
- 
-   src = fetchurl {
-     url = "https://fc-solve.shlomifish.org/downloads/fc-solve/freecell-solver-${finalAttrs.version}.tar.xz";
--    hash = "sha256-HREl2FQivNUhEC18sefIS3aGP+RF3SGHn5d53Gss59w=";
-+    hash = "sha256-cbiILmjxvmJSkGkBjQxzK3UHhmkHfJY0gnlXWEnzQxM=";
-   };
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ccicnce113424 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
