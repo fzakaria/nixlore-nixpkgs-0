@@ -1,44 +1,57 @@
-From: "Defelo" <mail@defelo.de>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] hyfetch: 2.0.4 -> 2.0.5
-Date: Wed, 19 Nov 2025 16:57:21 +0000
-Message-ID: <463237.patch.3cb92c33b0b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] ocamlPackages.bheap: small cleaning
+Date: Wed, 19 Nov 2025 16:57:22 +0000
+Message-ID: <463237.patch.44b279182f17@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/3cb92c33b0b2a38784b2e2334c52f8f866fa05b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/44b279182f17733c3f39b80ec25d10a09fff85e7
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hykilpikonna/hyfetch/releases/tag/2.0.5
-Diff: https://github.com/hykilpikonna/hyfetch/compare/2.0.4...2.0.5
 ---
- pkgs/by-name/hy/hyfetch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/bheap/default.nix            | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyfetch/package.nix b/pkgs/by-name/hy/hyfetch/package.nix
-index a258372f80fe..d67f01dcd926 100644
---- a/pkgs/by-name/hy/hyfetch/package.nix
-+++ b/pkgs/by-name/hy/hyfetch/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/ocaml-modules/bheap/default.nix b/pkgs/development/ocaml-modules/bheap/default.nix
+index 255aa62b7a5e..aff7ae9679fb 100644
+--- a/pkgs/development/ocaml-modules/bheap/default.nix
++++ b/pkgs/development/ocaml-modules/bheap/default.nix
+@@ -5,26 +5,24 @@
+   stdlib-shims,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hyfetch";
--  version = "2.0.4";
-+  version = "2.0.5";
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "bheap";
+   version = "2.0.0";
  
-   src = fetchFromGitHub {
-     owner = "hykilpikonna";
-     repo = "hyfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-nqbdkVEKuzuDDK4NivzJ6hfm3KqkFqorETiEaTqgKNY=";
-+    hash = "sha256-vrTmjg6CZczImueN3JxKg1vYXAaEDYHYG7UaZeupYPU=";
+   src = fetchurl {
+-    url = "https://github.com/backtracking/${pname}/releases/download/${version}/${pname}-${version}.tbz";
+-    sha256 = "0dpnpla20lgiicrxl2432m2fcr6y68msw3pnjxqb11xw6yrdfhsz";
++    url = "https://github.com/backtracking/bheap/releases/download/${finalAttrs.version}/bheap-${finalAttrs.version}.tbz";
++    hash = "sha256-X0PXsje8h7Bwl/YOrisy3mTmRBWDCNozi/FRIBS99jY=";
    };
  
--  cargoHash = "sha256-Lem/6q0+P+1Hy+ZCJvP+O7kws49ytKEhzytT2+B4aRE=";
-+  cargoHash = "sha256-SieVB0zwer9Ksio3l87gUZkVJMwb+Da/NjBi5f57tJc=";
+-  useDune2 = true;
+-
+   doCheck = true;
+   checkInputs = [
+     stdlib-shims
+   ];
  
-   nativeBuildInputs = [
-     installShellFiles
+-  meta = with lib; {
+-    description = "OCaml binary heap implementation by Jean-Christophe Filliatre";
+-    license = licenses.lgpl21Only;
+-    maintainers = [ maintainers.sternenseemann ];
++  meta = {
++    description = "OCaml binary heap implementation by Jean-Christophe Filliâtre";
++    license = lib.licenses.lgpl21Only;
++    maintainers = [ lib.maintainers.sternenseemann ];
+     homepage = "https://github.com/backtracking/bheap";
+   };
+-}
++})
