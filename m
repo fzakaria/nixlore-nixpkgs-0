@@ -1,67 +1,53 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] ocamlPackages.cairo2: small cleaning
-Date: Wed, 19 Nov 2025 16:57:24 +0000
-Message-ID: <463237.patch.90e0ee4e0f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.ml-dtypes: 0.5.3 -> 0.5.4
+Date: Wed, 19 Nov 2025 16:57:25 +0000
+Message-ID: <463237.patch.df9a8cb5e38d@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/90e0ee4e0f3a4b937477bc6596dd1512783e5a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/df9a8cb5e38dbf017952f27dcfca9a1d1a96c3b7
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/cairo2/default.nix            | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+Diff: https://github.com/jax-ml/ml_dtypes/compare/v0.5.3...v0.5.4
 
-diff --git a/pkgs/development/ocaml-modules/cairo2/default.nix b/pkgs/development/ocaml-modules/cairo2/default.nix
-index 9c1073346ff0..bf09c94f1892 100644
---- a/pkgs/development/ocaml-modules/cairo2/default.nix
-+++ b/pkgs/development/ocaml-modules/cairo2/default.nix
-@@ -9,18 +9,15 @@
-   cairo,
- }:
+Changelog: https://github.com/jax-ml/ml_dtypes/releases/tag/v0.5.4
+---
+ pkgs/development/python-modules/ml-dtypes/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+index 8d11a991a5e0..5a6c426b2921 100644
+--- a/pkgs/development/python-modules/ml-dtypes/default.nix
++++ b/pkgs/development/python-modules/ml-dtypes/default.nix
+@@ -16,25 +16,20 @@
  
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "cairo2";
-   version = "0.6.5";
+ buildPythonPackage rec {
+   pname = "ml-dtypes";
+-  version = "0.5.3";
++  version = "0.5.4";
+   pyproject = true;
  
-   src = fetchurl {
--    url = "https://github.com/Chris00/ocaml-cairo/releases/download/${version}/cairo2-${version}.tbz";
--    sha256 = "sha256-JdxByUNtmrz1bKrZoQWUT/c0YEG4zGoqZUq4hItlc3I=";
-+    url = "https://github.com/Chris00/ocaml-cairo/releases/download/${finalAttrs.version}/cairo2-${finalAttrs.version}.tbz";
-+    hash = "sha256-JdxByUNtmrz1bKrZoQWUT/c0YEG4zGoqZUq4hItlc3I=";
+   src = fetchFromGitHub {
+     owner = "jax-ml";
+     repo = "ml_dtypes";
+     tag = "v${version}";
+-    hash = "sha256-y0w+8h6KMYf6ZvlP3rEVt1I11jkbNNuJDIvfNFFaBQE=";
++    hash = "sha256-vGCDLs7Te/3fBZmCQVp2Zm5NnP7K/KCkTod0oFVVKN4=";
+     # Since this upstream patch (https://github.com/jax-ml/ml_dtypes/commit/1bfd097e794413b0d465fa34f2eff0f3828ff521),
+     # the attempts to use the nixpkgs packaged eigen dependency have failed.
+     # Hence, we rely on the bundled eigen library.
+     fetchSubmodules = true;
    };
  
--  minimalOCamlVersion = "4.02";
--  useDune2 = true;
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools~=80.8.0" "setuptools"
+-  '';
 -
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     cairo
-@@ -34,7 +31,7 @@ buildDunePackage rec {
-       || lib.versionAtLeast ocaml.version "4.10"
-     );
+   build-system = [ setuptools ];
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/Chris00/ocaml-cairo";
-     description = "Binding to Cairo, a 2D Vector Graphics Library";
-     longDescription = ''
-@@ -43,10 +40,10 @@ buildDunePackage rec {
-       the X Window System, Quartz, Win32, image buffers, PostScript, PDF,
-       and SVG file output.
-     '';
--    license = licenses.lgpl3;
--    maintainers = with maintainers; [
-+    license = lib.licenses.lgpl3;
-+    maintainers = with lib.maintainers; [
-       jirkamarsik
-       vbgl
-     ];
-   };
--}
-+})
+   dependencies = [ numpy ];
