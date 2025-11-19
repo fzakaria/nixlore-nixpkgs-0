@@ -1,15 +1,15 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.pirate-weather: init at 1.8.3
-Date: Wed, 19 Nov 2025 11:46:09 +0000
-Message-ID: <447709.c3552250178@nixpkgs.nixlore.dev>
-In-Reply-To: <447709@nixpkgs.nixlore.dev>
-References: <447709@nixpkgs.nixlore.dev>
+Subject: Re: python313Packages.pycrdt-websocket: fails to build due to pycrdt-store missing
+Date: Wed, 19 Nov 2025 23:33:21 +0000
+Message-ID: <447939.c3555076495@nixpkgs.nixlore.dev>
+In-Reply-To: <447939@nixpkgs.nixlore.dev>
+References: <447939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447709#issuecomment-3552250178
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447939#issuecomment-3555076495
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new update is out, all tests passing
+Fixed by https://github.com/NixOS/nixpkgs/pull/461008.
