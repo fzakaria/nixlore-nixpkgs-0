@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rns: 1.0.3 -> 1.0.4
-Date: Wed, 19 Nov 2025 19:58:50 +0000
-Message-ID: <463275.patch.7658a7eee208@nixpkgs.nixlore.dev>
-In-Reply-To: <463275@nixpkgs.nixlore.dev>
-References: <463275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Wed, 19 Nov 2025 19:59:12 +0000
+Message-ID: <463237.c3554411559@nixpkgs.nixlore.dev>
+In-Reply-To: <463237@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463275/commits/7658a7eee2088ebf7c4fa7b425063a5e7c9e49c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#issuecomment-3554411559
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Why did you mark in your PR description that you ran core/lib tests? This does not affect those parts of the code, and would be irrelevant for this PR.
+> 
+> Also, from looking at build logs, the upstream repository's only changes are updating the branding. I don't see any technical changes that would make this compelling to include in nixpkgs at this time. We don't have to include every single piece of software, and I'm also hesitant to package software whose first release was just 3 days ago(at the time of writing) and that does not have a practical technical benefit to being used over the original upstream project.
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 6cb2b200cf47..7cb580d1d661 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "rns";
--  version = "1.0.3";
-+  version = "1.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "Reticulum";
-     tag = version;
--    hash = "sha256-Tvn51iODNES35VRDR7/Ev/8El5XDe1nObujrjhcvrM8=";
-+    hash = "sha256-55fCmd1ihwvXQpsvEQ4xJH1p5aFEiUJZI7kE0LQX6WQ=";
-   };
- 
-   patches = [
+I apologize for overlooking the removal of these dependencies from the Nix package; my focus was divided while working on package definitions for other managers like Arch Linux User Repository. I have committed a fix to immediately clean up the relevant dependencies.
