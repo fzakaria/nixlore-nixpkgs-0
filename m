@@ -1,19 +1,15 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Pantheon updates 2025-11-18
-Date: Wed, 19 Nov 2025 05:24:05 +0000
-Message-ID: <462911.r3480870710@nixpkgs.nixlore.dev>
-In-Reply-To: <462911@nixpkgs.nixlore.dev>
-References: <462911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.49.0 -> 0.50.0
+Date: Wed, 19 Nov 2025 05:27:49 +0000
+Message-ID: <462837.c3550874707@nixpkgs.nixlore.dev>
+In-Reply-To: <462837@nixpkgs.nixlore.dev>
+References: <462837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462911#pullrequestreview-3480870710
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462837#issuecomment-3550874707
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: amz-x <amz-x@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
