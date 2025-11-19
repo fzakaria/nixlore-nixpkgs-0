@@ -1,23 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celluloid: disable youtubeSupport by default
-Date: Wed, 19 Nov 2025 11:32:26 +0000
-Message-ID: <463121.rc2541620550@nixpkgs.nixlore.dev>
-In-Reply-To: <463121.patch.9571e829011d@nixpkgs.nixlore.dev>
-References: <463121@nixpkgs.nixlore.dev> <463121.patch.9571e829011d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] Firefox: 145.0 -> 145.0.1
+Date: Wed, 19 Nov 2025 11:33:40 +0000
+Message-ID: <463158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463121#discussion_r2541620550
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463158
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/celluloid/package.nix b/pkgs/by-name/ce/celluloid/package.nix
-> @@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
->      libGL
->      libadwaita
->      libepoxy
-> -    mpv
-> +    (mpv.override { inherit youtubeSupport; })
+Bot-based backport to `release-25.05`, triggered by a label in #463031.
 
-I think even `mpv-unwrapped` would work correctly here, and maybe that's intended (as it's using mpv's libraries)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463158
+base-commit: 2e948201e2d01325521b131f02dee4079f2a0fdf
