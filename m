@@ -1,22 +1,15 @@
-From: "bpavuk" <bpavuk@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rizin: add `binutils` dependency
-Date: Wed, 19 Nov 2025 11:20:14 +0000
-Message-ID: <462846.rc2541576896@nixpkgs.nixlore.dev>
-In-Reply-To: <462846.rc2541361249@nixpkgs.nixlore.dev>
-References: <462846@nixpkgs.nixlore.dev> <462846.rc2541361249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight,clight-gui,clightd: migrate to pkgs/by-name
+Date: Wed, 19 Nov 2025 11:23:01 +0000
+Message-ID: <462596.merged.1763551381@nixpkgs.nixlore.dev>
+In-Reply-To: <462596@nixpkgs.nixlore.dev>
+References: <462596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462846#discussion_r2541576896
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462596
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-> @@ -107,6 +108,7 @@ let
->        xxHash
->        xz
->        zstd
-> +      binutils
-
-it won't help if `binutils` are not installed, thus we need to bundle `binutils` with Rizin.
+Merged into master as 4d83a84705a9c0203bbe6fc8b39c18a29d435c39.
