@@ -1,15 +1,15 @@
-From: "sbpro86" <sbpro86@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity: init at 1.11.2-6251250307170304
-Date: Wed, 19 Nov 2025 05:49:17 +0000
-Message-ID: <462960.c3550915627@nixpkgs.nixlore.dev>
-In-Reply-To: <462960@nixpkgs.nixlore.dev>
-References: <462960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.19.4 -> 2.20.0
+Date: Wed, 19 Nov 2025 05:59:40 +0000
+Message-ID: <463042.c3550937206@nixpkgs.nixlore.dev>
+In-Reply-To: <463042@nixpkgs.nixlore.dev>
+References: <463042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462960#issuecomment-3550915627
-X-GitHub-Login: sbpro86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463042#issuecomment-3550937206
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just launched it with fhs and it shows:  "Antigravity server crashed unexpectedly. Please restart to fully restore AI features."
+Already covered in https://github.com/NixOS/nixpkgs/pull/458928
