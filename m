@@ -1,17 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/orca: Screen reader on by default on non-GNOME desktops, cannot be disabled
-Date: Wed, 19 Nov 2025 07:42:50 +0000
-Message-ID: <462935.c3551250023@nixpkgs.nixlore.dev>
-In-Reply-To: <462935@nixpkgs.nixlore.dev>
-References: <462935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: set sourceProvenance, remove 'with lib'
+Date: Wed, 19 Nov 2025 07:45:28 +0000
+Message-ID: <462997.merged.1763538328@nixpkgs.nixlore.dev>
+In-Reply-To: <462997@nixpkgs.nixlore.dev>
+References: <462997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462935#issuecomment-3551250023
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462997
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could the other desktops not force that one line to be different if they're the ones enabling it, by just overwriting it in their service configs?
-
-or maybe there's a way to make the package decoratively check the desktop it was enabled through (I am unsure if this is possible)?
+Merged into master as dd49669751152d6db85a64ab4cdb920ed78df020.
