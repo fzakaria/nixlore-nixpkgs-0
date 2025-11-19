@@ -1,53 +1,78 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "Firelight Flagboy" <firelight.flagboy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prek: 0.2.11 -> 0.2.17
-Date: Wed, 19 Nov 2025 08:49:58 +0000
-Message-ID: <463127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prek: 0.2.11 -> 0.2.17
+Date: Wed, 19 Nov 2025 08:49:59 +0000
+Message-ID: <463127.patch.4fb1c4565c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <463127@nixpkgs.nixlore.dev>
+References: <463127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463127/commits/4fb1c4565c9dcbc23dceda55de32b2c2bf1ca175
 X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pr/prek/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463127
-base-commit: 0f1670e901dd6d5df941c23df22d804f2b40aa1e
+diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
+index 3b04daf72b4a..f3989a6fb121 100644
+--- a/pkgs/by-name/pr/prek/package.nix
++++ b/pkgs/by-name/pr/prek/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "prek";
+-  version = "0.2.11";
++  version = "0.2.17";
+ 
+   src = fetchFromGitHub {
+     owner = "j178";
+     repo = "prek";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wzbvofNOAtqbjO5//ECu1FeZrS0FyDvFZPKxC0fOJnE=";
++    sha256 = "sha256-7GTp1UBAnxLVEQFTQbBxGiKSvZwEVVMA7oa3Iz5Ifzk=";
+   };
+ 
+-  cargoHash = "sha256-KVGdAPyUlPCgcx1DpZbfNRNmALdJvzOcsv3WQy3Q7OI=";
++  cargoHash = "sha256-i09ZcG3xUt+qFZge/8MiZ5yKxIeBd3l0BYlY5OFf3l8=";
+ 
+   preBuild = ''
+     version312_str=$(${python312}/bin/python -c 'import sys; print(sys.version_info[:3])')
+@@ -66,6 +66,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "script"
+     "check_useless_excludes_remote"
+     "run_worktree"
++    "try_repo_relative_path"
++    "languages::tests::test_native_tls"
+     # "meta_hooks"
+     "reuse_env"
+     "docker::docker"
+@@ -86,6 +88,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "python::can_not_download"
+     "python::hook_stderr"
+     "python::language_version"
++    "ruby::additional_gem_dependencies"
++    "ruby::environment_isolation"
++    "ruby::gemspec_workflow"
++    "ruby::language_version_default"
++    "ruby::local_hook_with_gemspec"
++    "ruby::native_gem_dependency"
++    "ruby::native_gem_dependency"
++    "ruby::process_files"
++    "ruby::specific_ruby_available"
++    "ruby::specific_ruby_unavailable"
++    "ruby::system_ruby"
+     # can't checkout pre-commit-hooks
+     "cjk_hook_name"
+     "fail_fast"
+@@ -116,6 +129,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "no_commit_to_branch_hook"
+     "no_commit_to_branch_hook_with_custom_branches"
+     "no_commit_to_branch_hook_with_patterns"
++    "check_executables_have_shebangs_various_cases"
++    "check_executables_have_shebangs_hook"
+     # does not properly use TMP
+     "hook_impl"
+     # problems with environment
