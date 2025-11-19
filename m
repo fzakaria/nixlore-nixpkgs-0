@@ -1,19 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add ProjT Launcher
-Date: Wed, 19 Nov 2025 18:25:55 +0000
-Message-ID: <463237.rc2543118952@nixpkgs.nixlore.dev>
-In-Reply-To: <463237.r3484172279@nixpkgs.nixlore.dev>
-References: <463237@nixpkgs.nixlore.dev> <463237.r3484172279@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nautilus: artifacts and crash after update to mesa 25.3.0, also affects other GTK4 applications
+Date: Wed, 19 Nov 2025 18:28:34 +0000
+Message-ID: <463220.c3554098754@nixpkgs.nixlore.dev>
+In-Reply-To: <463220@nixpkgs.nixlore.dev>
+References: <463220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543118952
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463220#issuecomment-3554098754
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
-> @@ -0,0 +1,110 @@
-> +{
-
-What is the difference between this package and the existing Prism Launcher package in nixpkgs? Why would a user use this instead of Prism Launcher?
+Also affects `rnote`. The above workaround works great, thank you.
