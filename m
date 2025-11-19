@@ -1,34 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-datasets: fetch patch to fix pillow 12 compat
-Date: Wed, 19 Nov 2025 00:03:59 +0000
-Message-ID: <463025.c3549960779@nixpkgs.nixlore.dev>
-In-Reply-To: <463025@nixpkgs.nixlore.dev>
-References: <463025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] cacert: 3.115 -> 3.117
+Date: Wed, 19 Nov 2025 00:05:14 +0000
+Message-ID: <463037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463025#issuecomment-3549960779
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.05`, triggered by a label in #452132.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 463025`
-Commit: `678099ff5950a4f4daa3b48e9796107a7d1e7264`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/463037
+base-commit: 360f7d5e0433958be24415d972e8d0b60d0d453b
