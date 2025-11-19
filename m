@@ -1,15 +1,15 @@
-From: "ArcticNimbat" <ArcticNimbat@users.noreply.github.com>
+From: "upidapi" <upidapi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odamex: 0.9.5 -> 11.0.0
-Date: Sun, 09 Nov 2025 16:10:47 +0000
-Message-ID: <432760.closed.1762704647@nixpkgs.nixlore.dev>
-In-Reply-To: <432760@nixpkgs.nixlore.dev>
-References: <432760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fabric-servers: init at 1.14-1.21.8
+Date: Wed, 19 Nov 2025 19:15:59 +0000
+Message-ID: <432803.c3554255810@nixpkgs.nixlore.dev>
+In-Reply-To: <432803@nixpkgs.nixlore.dev>
+References: <432803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432760
-X-GitHub-Login: ArcticNimbat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432803#issuecomment-3554255810
+X-GitHub-Login: upidapi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey, any reason why this didnt get merged?
