@@ -1,19 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: switch-to-configuration-ng: fails when stopping services disconnects the fds
-Date: Wed, 19 Nov 2025 15:59:41 +0000
-Message-ID: <462179.c3553488109@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 16:03:51 +0000
+Message-ID: <462179.c3553508318@nixpkgs.nixlore.dev>
 In-Reply-To: <462179@nixpkgs.nixlore.dev>
 References: <462179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462179#issuecomment-3553488109
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462179#issuecomment-3553508318
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This might break some workflows that rely on being able to pass things to the activation via stdin, but that still seems like a net benefit.
-> 
-> The most common workflow is actually that the system activation needs to respond to `Ctrl+C` and stop if the user press it. So I am not sure if we can do both. Maybe if we introduced a flag like `--run-activation-in-background`, but right now I am against breaking this behavior.
+BTW, I want to go back again and play with `systemd-run` options. For example, right now we run `--collect` that ends up collecting the logs from `nixos-rebuild-switch-to-configuration.service` even if the service fails.
 
-Ah, that seems like a reasonable use case. That seems perfectly possible to still support by observing the return value of `systemd-run --wait`, though. I've changed #463029 to draft until we've added and tested that.
+We could remove this flag if it is important for users to keep a log of the service activation if it fails (however I think we need to generate a dynamic service name in this case to avoid conflicts, maybe we could do `nixos-rebuild-switch-to-configuration-$timestamp.service` to make it easier to separate between each activation).
