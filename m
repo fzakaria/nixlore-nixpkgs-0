@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: avoid aliased usage of cctools
-Date: Wed, 19 Nov 2025 20:16:14 +0000
-Message-ID: <463241.r3484576013@nixpkgs.nixlore.dev>
-In-Reply-To: <463241@nixpkgs.nixlore.dev>
-References: <463241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 4.3.7 -> 4.3.8
+Date: Wed, 19 Nov 2025 20:17:57 +0000
+Message-ID: <463222.merged.1763583477@nixpkgs.nixlore.dev>
+In-Reply-To: <463222@nixpkgs.nixlore.dev>
+References: <463222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463241#pullrequestreview-3484576013
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463222
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+Merged into master as 8ebd33662d469be402421ede885aad68bd681c98.
