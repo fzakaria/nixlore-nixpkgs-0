@@ -1,97 +1,55 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: maestral-gui: crash on startup
-Date: Wed, 19 Nov 2025 05:14:55 +0000
-Message-ID: <463087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/redis: avoid creating unneeded users/groups
+Date: Wed, 19 Nov 2025 05:15:54 +0000
+Message-ID: <463088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463087
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463088
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+If `config.services.redis.servers.foo.user` is set to something other than `redis-foo` then we should probably not be creating a `redis-foo` system user. Likewise for `config.services.redis.servers.foo.group` and the `redis-foo` group.
 
-- Unstable (25.11)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-The program crashes on startup.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-Run `maestral_qt` on a NixOS GNOME 49 system.  I'm not sure about other desktop environments.
-
-### Expected behaviour
-
-Program runs without crashing
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-$ maestral_qt
-QImage::pixel: coordinate (0,0) out of range
-...
-QImage::pixel: coordinate (0,0) out of range
-
-(python3.13:6627): GLib-GIO-ERROR **: 22:55:38.156: Settings schema 'org.gtk.Settings.FileChooser' is not installed
-Trace/breakpoint trap      (core dumped) maestral_qt
-```
-
-### Additional context
-
-This only started happening after upgrading to GNOME 49. I was able to get the package working again with this override:
-```nix
-pkgs.maestral-gui.overridePythonAttrs (prev: {
-  dontWrapGApps = true;
-  nativeBuildInputs = [ pkgs.wrapGAppsHook3 ] ++ prev.nativeBuildInputs;
-  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ] ++ prev.makeWrapperArgs;
-});
-```
-
-I also found this issue which is very similar but for mkvtoolnix: https://github.com/NixOS/nixpkgs/issues/463016
-
-Did something change with GNOME 49 that would require wrapping packages like this that didn't need wrapping previously?
-
-### System metadata
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.8-xanmod1, NixOS, 25.11 (Xantusia), 25.11.20251117.89c2b23`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/f640ps0hcp7w5jzg18djf8gdhl6r2rnl-source`
-```
-
-### Notify maintainers
-
-@peterhoeg
-@SFrijters
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/463087
+GitHub: https://github.com/NixOS/nixpkgs/pull/463088
+base-commit: 6aaaa05b53d8dd494574ed2d1b1505e4320d2c94
