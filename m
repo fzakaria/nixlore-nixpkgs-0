@@ -1,64 +1,75 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.langchain-openai: 1.0.1 -> 1.0.3
-Date: Wed, 19 Nov 2025 16:57:29 +0000
-Message-ID: <463237.patch.8710cfa0ee53@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.langchain-community: 0.3.27 -> 0.4.1
+Date: Wed, 19 Nov 2025 16:57:30 +0000
+Message-ID: <463237.patch.bbd1df4f917a@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/8710cfa0ee53aa5032c55fef3148b32228698b36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/bbd1df4f917a2c5092f6fb771dd71c9e0300d455
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-openai/default.nix  | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../langchain-community/default.nix           | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 8d3d8fe6c6d7..6aa836529f8c 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -33,26 +33,20 @@
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index fdc3b7b8bd3f..e3cbd8ec56a3 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -10,7 +10,7 @@
+   aiohttp,
+   dataclasses-json,
+   httpx-sse,
+-  langchain,
++  langchain-classic,
+   langchain-core,
+   langsmith,
+   numpy,
+@@ -42,39 +42,30 @@
  
  buildPythonPackage rec {
-   pname = "langchain-openai";
--  version = "1.0.1";
-+  version = "1.0.3";
+   pname = "langchain-community";
+-  version = "0.3.27";
++  version = "0.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-openai==${version}";
--    hash = "sha256-lKZZw9kMV3oM7fNpVvofZJfOcyoUdqByWQmBV5MTFZo=";
-+    hash = "sha256-6xJEzwJlKGJg6LBQdKIt1E0dkSJcnocUOXq+NzUVEEc=";
+     repo = "langchain-community";
+     tag = "libs/community/v${version}";
+-    hash = "sha256-rGU8AYe7993+zMAtHLkNiK+wA+UtZnGkUQsOPMtUQ8w=";
++    hash = "sha256-N92YDmej2shQQlktr0veFOKyGFWemFj0hdJIYu1rYSc=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/openai";
+   sourceRoot = "${src.name}/libs/community";
  
-   build-system = [ hatchling ];
+   build-system = [ pdm-backend ];
  
--  pythonRelaxDeps = [
--    # Each component release requests the exact latest core.
++  # Only needed for mixed python 3.12/3.13 builds
+   pythonRelaxDeps = [
+-    # Each component release requests the exact latest langchain and -core.
 -    # That prevents us from updating individual components.
+-    "langchain"
 -    "langchain-core"
+     "numpy"
+-    "pydantic-settings"
+-    "tenacity"
 -  ];
 -
-   dependencies = [
-     langchain-core
-     openai
-@@ -85,11 +79,7 @@ buildPythonPackage rec {
-     "test_embed_documents_with_custom_chunk_size"
-     "test_get_num_tokens_from_messages"
-     "test_get_token_ids"
--    "test_init_o1"
--
--    # TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
--    # https://github.com/langchain-ai/langchain/issues/33705
--    "test_init_minimal_reasoning_effort"
-+    "test_embeddings_respects_token_limit"
+-  pythonRemoveDeps = [
+-    "bs4"
    ];
  
-   pythonImportsCheck = [ "langchain_openai" ];
+   dependencies = [
+     aiohttp
+     dataclasses-json
+     httpx-sse
+-    langchain
++    langchain-classic
+     langchain-core
+     langsmith
+     numpy
