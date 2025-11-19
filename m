@@ -1,27 +1,18 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
-Date: Wed, 19 Nov 2025 21:18:49 +0000
-Message-ID: <461021.rc2543600248@nixpkgs.nixlore.dev>
-In-Reply-To: <461021.rc2543509328@nixpkgs.nixlore.dev>
-References: <461021@nixpkgs.nixlore.dev> <461021.rc2543509328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/polkit: reload if rule-file was changed
+Date: Wed, 19 Nov 2025 21:31:23 +0000
+Message-ID: <460903.r3484822135@nixpkgs.nixlore.dev>
+In-Reply-To: <460903@nixpkgs.nixlore.dev>
+References: <460903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2543600248
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460903#pullrequestreview-3484822135
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    pytest-xdist
-> +    pytestCheckHook
-> +    requests-mock
-> +    responses
-> +    syrupy
-> +    toml
-> +  ];
-> +
+Uh - does reloading on a string config option work? All the other `environment.etc` reload from a changed source derivation. E.g.:
+https://github.com/NixOS/nixpkgs/blob/73cffb5ad2e1fb0c16613d9ce56e75ef1111db1b/nixos/modules/system/boot/resolved.nix#L193-L201
 
-Done.
+So is this even the correct approach here?
