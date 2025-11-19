@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] cacert: 3.115 -> 3.117
-Date: Wed, 19 Nov 2025 00:32:11 +0000
-Message-ID: <463038.merged.1763512331@nixpkgs.nixlore.dev>
-In-Reply-To: <463038@nixpkgs.nixlore.dev>
-References: <463038@nixpkgs.nixlore.dev>
+Subject: Re: Why is promtail under loki package?
+Date: Wed, 19 Nov 2025 00:32:48 +0000
+Message-ID: <462854.c3550036052@nixpkgs.nixlore.dev>
+In-Reply-To: <462854@nixpkgs.nixlore.dev>
+References: <462854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463038
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462854#issuecomment-3550036052
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 18b9ba2cbc3741cad84ad3b0dfa9bc39c7fca7d4.
+Distros are split on what to call it: https://repology.org/project/grafana-loki/versions
+But the majority of packages has loki in their name.
