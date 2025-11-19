@@ -1,82 +1,73 @@
-From: "gnuvalerie" <240524768+gnuvalerie@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Initial of package and added myself as maintainer.
-Date: Wed, 19 Nov 2025 17:02:59 +0000
-Message-ID: <463239.patch.c2b83d456850@nixpkgs.nixlore.dev>
-In-Reply-To: <463239@nixpkgs.nixlore.dev>
-References: <463239@nixpkgs.nixlore.dev>
+Subject: python3Packages.insightface: pythonImportsCheckPhase throws errors
+Date: Wed, 19 Nov 2025 17:03:54 +0000
+Message-ID: <463240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463239/commits/c2b83d4568507f4604a166dfdf024c6d207bef0b
-X-GitHub-Login: gnuvalerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463240
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix          |  6 ++++
- pkgs/by-name/ni/nitchrevived/package.nix | 39 ++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/ni/nitchrevived/package.nix
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 20034eaa464f..4106b33c5951 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9607,6 +9607,12 @@
-     github = "gmacon";
-     githubId = 238853;
-   };
-+  gnuvalerie = {
-+    email = "git@val.8shield.net";
-+    name = "Valerie";
-+    githubId = 240524768;
-+    github = "gnuvalerie";
-+  };
-   gnxlxnxx = {
-     email = "gnxlxnxx@web.de";
-     github = "gnxlxnxx";
-diff --git a/pkgs/by-name/ni/nitchrevived/package.nix b/pkgs/by-name/ni/nitchrevived/package.nix
-new file mode 100644
-index 000000000000..8854491fe5a7
---- /dev/null
-+++ b/pkgs/by-name/ni/nitchrevived/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nimble,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "nitchrevived";
-+  version = "0.1.7.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "gnuvalerie";
-+    repo = "nitchrevived";
-+    tag = "${version}";
-+    sha256 = "sha256-R0grP4QcQeTvUAvSYCAxwD0Nw3fEXPWP3ImE60lK3QA=";
-+  };
-+
-+  nativeBuildInputs = [ nimble ];
-+
-+  buildPhase = ''
-+    export HOME=$TMPDIR
-+    cd src
-+    nimble build -d:release -d:danger --opt:speed --passC:-march=native --passC:-O3 --passL:-s
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp nitchrevived $out/bin/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Incredibly fast system fetch written in Nim";
-+    homepage = "https://github.com/gnuvalerie/nitchrevived";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.gnuvalerie ];
-+    platforms = platforms.linux;
-+  };
-+}
+- Unstable (25.11)
+
+### Describe the bug
+
+phase tries to create $HOME and fails
+
+### Steps to reproduce
+
+-
+
+### Expected behaviour
+
+no error
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: insightface insightface.app insightface.data
+mkdir -p failed for path /homeless-shelter/.config/matplotlib: [Errno 13] Permission denied: '/homeless-shelter'
+Matplotlib created a temporary cache directory at /build/matplotlib-ej6lri0i because there was an issue with the default path (/homeless-shelter/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+x86_64-linux
+
+### Notify maintainers
+
+@oddlama 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/463240
