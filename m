@@ -1,17 +1,19 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: soundsource: hash mismatch in fixed-output derivation
-Date: Wed, 19 Nov 2025 21:14:16 +0000
-Message-ID: <463091.c3554658743@nixpkgs.nixlore.dev>
-In-Reply-To: <463091@nixpkgs.nixlore.dev>
-References: <463091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celluloid: use mpv-unwrapped
+Date: Wed, 19 Nov 2025 21:14:45 +0000
+Message-ID: <463164.c3554660616@nixpkgs.nixlore.dev>
+In-Reply-To: <463164@nixpkgs.nixlore.dev>
+References: <463164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463091#issuecomment-3554658743
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463164#issuecomment-3554660616
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @FlameFlag 
+> It now pulls in a binaryNativeCode dep librusty_v8
 
-Is this a common issue in nixpkgs? How did the `.zip` that was archived by `archive.org` change thus causing the hash mismatch?
+I don't think that is a reason within itself except if you are a purist. Reducing security by providing nodejs instead of deno is worse than this.
+
+But I can understand that celluloid wants to link to a plain mpv with less dependencies for which I think this is a good change.
