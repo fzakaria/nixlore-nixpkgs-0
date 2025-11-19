@@ -1,13 +1,13 @@
-From: "nilsalex" <nilsalex@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.15.18 -> 1.16.0
-Date: Wed, 19 Nov 2025 14:36:06 +0000
-Message-ID: <463202.c3553042110@nixpkgs.nixlore.dev>
-In-Reply-To: <463202@nixpkgs.nixlore.dev>
-References: <463202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayimg: v4.5 -> v4.6
+Date: Wed, 19 Nov 2025 14:36:28 +0000
+Message-ID: <463116.c3553044256@nixpkgs.nixlore.dev>
+In-Reply-To: <463116@nixpkgs.nixlore.dev>
+References: <463116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463202#issuecomment-3553042110
-X-GitHub-Login: nilsalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463116#issuecomment-3553044256
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 463202`
-Commit: `b36dfb3161a3897488b625a9a8ccf931cfb454b8`
+Command: `nixpkgs-review pr 463116`
+Commit: `18b22ac8a643da7183ba1f0abdd7aeb32393bfe5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- git-credential-gopass
-- gopass
-- gopass-hibp
-- gopass-jsonapi
-- gopass-summon-provider
+- swayimg
