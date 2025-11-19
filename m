@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "masrlinu" <masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cowsay: cowthink fix #462638
-Date: Wed, 19 Nov 2025 12:20:00 +0000
-Message-ID: <462949.rc2541775527@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 12:20:51 +0000
+Message-ID: <462949.rc2541778720@nixpkgs.nixlore.dev>
 In-Reply-To: <462949.rc2541100031@nixpkgs.nixlore.dev>
 References: <462949@nixpkgs.nixlore.dev> <462949.rc2541100031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462949#discussion_r2541775527
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462949#discussion_r2541778720
+X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    EOF
 > +    chmod +x $out/bin/cowthink
 
-What if you change `--inherit-argv0` to `--argv0 cowthink`?
+I also tried switching to --argv0 cowthink, but it didn't work
