@@ -1,47 +1,43 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] podman-desktop: 1.22.1 -> 1.23.1, update fetcherVersion
-Date: Wed, 19 Nov 2025 04:19:20 +0000
-Message-ID: <463074.c3550634475@nixpkgs.nixlore.dev>
-In-Reply-To: <463074@nixpkgs.nixlore.dev>
-References: <463074@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nexusmods-app:_0.20.2_=E2=86=92_0.21.1?=
+Date: Wed, 19 Nov 2025 04:34:51 +0000
+Message-ID: <463080.c3550708775@nixpkgs.nixlore.dev>
+In-Reply-To: <463080@nixpkgs.nixlore.dev>
+References: <463080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074#issuecomment-3550634475
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463080#issuecomment-3550708775
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My reading of v8 code suggests that the wasm trap handler was set twice, which is forbidden:
-```
-bool g_is_trap_handler_enabled{false};
-std::atomic<bool> g_can_enable_trap_handler{true};
+## `nixpkgs-review` result
 
-bool EnableTrapHandler(bool use_v8_handler) {
-  // We should only enable the trap handler once, and before any call to
-  // {IsTrapHandlerEnabled}. Enabling the trap handler late can lead to problems
-  // because code or objects might have been generated under the assumption that
-  // trap handlers are disabled.
-  bool can_enable =
-      g_can_enable_trap_handler.exchange(false, std::memory_order_relaxed);
-  // EnableTrapHandler called twice, or after IsTrapHandlerEnabled.
-  TH_CHECK(can_enable);
-  if (!V8_TRAP_HANDLER_SUPPORTED) {
-    return false;
-  }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-  // "Warm-up" the TrapHandlerGuard mechanism to ensure that if any
-  // initialization is required for its thread-local storage, it is done now
-  // and not inside the signal handler. We're being extra cautious here, it's
-  // unclear if this is really necessary.
-  TrapHandlerGuard active_guard;
+Command: `nixpkgs-review pr 463080 -a nexusmods-app.tests -a nexusmods-app-unfree.tests`
+Commit: [`3800fa3cfb957a65a0075f4dbd14267830e26940`](https://github.com/NixOS/nixpkgs/commit/3800fa3cfb957a65a0075f4dbd14267830e26940) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3800fa3cfb957a65a0075f4dbd14267830e26940..pull/463080/head))
+Merge: [`d91a6ca39753a0c7631d38a0cb6b795f4560929a`](https://github.com/NixOS/nixpkgs/commit/d91a6ca39753a0c7631d38a0cb6b795f4560929a)
 
-  if (use_v8_handler) {
-    g_is_trap_handler_enabled = RegisterDefaultTrapHandler();
-    return g_is_trap_handler_enabled;
-  }
-  g_is_trap_handler_enabled = true;
-  return true;
-}
-```
-We are aborted by `TH_CHECK` call that validates that this function is called once with `true`.
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/19489617242
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nexusmods-app
+- nexusmods-app-unfree
+- nexusmods-app-unfree.tests.app
+- nexusmods-app.tests.app
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nexusmods-app
+- nexusmods-app-unfree
+- nexusmods-app-unfree.tests.app
+- nexusmods-app.tests.app
