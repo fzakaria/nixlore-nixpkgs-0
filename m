@@ -1,45 +1,75 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] electron-chromedriver_39: 39.2.0 -> 39.2.3
-Date: Wed, 19 Nov 2025 16:56:57 +0000
-Message-ID: <463237.patch.f5533b9e8494@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] signal-desktop: 7.79.0 -> 7.80.0
+Date: Wed, 19 Nov 2025 16:56:58 +0000
+Message-ID: <463237.patch.c95c1b4495fb@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/f5533b9e84949202729594da651c33cfdeb6e9f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/c95c1b4495fb8d2213ad39db9ccdf4e6ae4b5a96
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v39.2.3
-- Diff: https://github.com/electron/electron/compare/refs/tags/v39.2.0...v39.2.3
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ pkgs/by-name/si/signal-desktop/package.nix | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 7716ca7bceea..af3a14d07017 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -34,13 +34,13 @@
-     },
-     "39": {
-         "hashes": {
--            "aarch64-darwin": "98c036b4be864a3b6518142bb82ec329651d74bb3d38c6e8693058e8cb0a22f3",
--            "aarch64-linux": "ee24ebef991438cb8d3be0ec97c06cd63201e7fdbeb85b57b133a0a0fe32519d",
--            "armv7l-linux": "82b4855a5dcc17548da7826fbb6cc2f98cef515ad09aa5c24fad52bb076161cc",
--            "headers": "0pnmlknafq1d4hmfhpqpxv87sqrr9rkv3kz0r5y016j7yldjibh0",
--            "x86_64-darwin": "daae3a502e68195a30700040d428a4edb9e243d9673dcd10c3f01a5cae0474d5",
--            "x86_64-linux": "d11ae58e17f8f3759d67dc03096e979743825a5a4ea793357b550c50c1881b35"
-+            "aarch64-darwin": "1e88807c749e69c9a1b2abef105cf30dbec4fddc365afcaa624b1e2df80fe636",
-+            "aarch64-linux": "8de5ed25a12029ca999455c1cadf28341ec5e0de87a3a0c27dbb24df99f154b1",
-+            "armv7l-linux": "766b16d8b1297738a0d1fa7e44d992142558f6e12820197746913385590f033e",
-+            "headers": "0gaz44jv57aava01fvl35kqdl5yaf6ca7dzsx5f279qkpfyrhx2k",
-+            "x86_64-darwin": "5cadee0db7684ae48a7f9f4f1310c3f6e1518b0fa88cf3efb36f58984763d43d",
-+            "x86_64-linux": "f35049fe3d8dbfdb7c541b59bdca6982b571761bb8cb7fc85515ceaea9451de9"
-         },
--        "version": "39.2.0"
-+        "version": "39.2.3"
-     }
- }
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 902212c53c44..5df85ad04132 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -3,7 +3,7 @@
+   lib,
+   nodejs_22,
+   pnpm_10,
+-  electron_38,
++  electron_39,
+   python3,
+   makeWrapper,
+   callPackage,
+@@ -23,7 +23,7 @@
+ let
+   nodejs = nodejs_22;
+   pnpm = pnpm_10.override { inherit nodejs; };
+-  electron = electron_38;
++  electron = electron_39;
+ 
+   libsignal-node = callPackage ./libsignal-node.nix { inherit nodejs; };
+   signal-sqlcipher = callPackage ./signal-sqlcipher.nix { inherit pnpm nodejs; };
+@@ -52,13 +52,13 @@ let
+     '';
+   });
+ 
+-  version = "7.79.0";
++  version = "7.80.0";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "Signal-Desktop";
+     tag = "v${version}";
+-    hash = "sha256-2eEUOOmJuS/MYC+M7tkWaxFTulnFUGuKE+eiD2gIIpw=";
++    hash = "sha256-CU304F6Ib4j/0/BqGUidV9uYUrsvIahpsCYVgr8MWFg=";
+   };
+ 
+   sticker-creator = stdenv.mkDerivation (finalAttrs: {
+@@ -134,15 +134,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fetcherVersion = 1;
+     hash =
+       if withAppleEmojis then
+-        "sha256-Gx7+/vVjYRM4oBWnUFpxWSLjha2t3nLmaZjjzDlKf+Y="
++        "sha256-7zw9qmnQt5NYRKI4bLCM5Hg0d/6kVKovy1k8CpZ/1R8="
+       else
+-        "sha256-YhxoyNTvtmpo/v0ef+T9OMMvwHqC/PGEwY3cUQ+EtPg=";
++        "sha256-Mya7v0uhjP4GVyD412SMiQ8/YHaq99fDIjGHCJOIWxY=";
+   };
+ 
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     SIGNAL_ENV = "production";
+-    SOURCE_DATE_EPOCH = 1762988949;
++    SOURCE_DATE_EPOCH = 1763594452;
+   };
+ 
+   preBuild = ''
