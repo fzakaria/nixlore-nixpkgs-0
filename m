@@ -1,52 +1,56 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] podman-desktop: 1.22.1 -> 1.23.1, update fetcherVersion
-Date: Wed, 19 Nov 2025 03:40:09 +0000
-Message-ID: <463074.c3550565409@nixpkgs.nixlore.dev>
-In-Reply-To: <463074@nixpkgs.nixlore.dev>
-References: <463074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish-lsp: add regex capture group to fix version filtering
+Date: Wed, 19 Nov 2025 03:40:48 +0000
+Message-ID: <463076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074#issuecomment-3550565409
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463076
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Linux the app also crashes on startup:
 
-```
-$ ./result/bin/podman-desktop
-(node:1184139) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-(Use `electron --trace-deprecation ...` to show where the warning was created)
-zsh: trace trap (core dumped)  ./result/bin/podman-desktop
-```
+## Things done
 
-```
-$ coredumpctl dump
-           PID: 1183561 (electron)
-           UID: 1000 (ihrachyshka)
-           GID: 998 (ihrachyshka)
-        Signal: 5 (TRAP)
-     Timestamp: Tue 2025-11-18 22:35:26 EST (1min 5s ago)
-  Command Line: /nix/store/bzpa6q5dx774xhjldf0dh34zddszhq9g-electron-unwrapped-39.2.0/libexec/electron/electron/nix/store/f9h7zhwdnsaf2x9638slva9l1d6bjfy7-podman-desktop-1.23.1/share/lib/podman-desktop/resources/app.asar
-    Executable: /nix/store/bzpa6q5dx774xhjldf0dh34zddszhq9g-electron-unwrapped-39.2.0/libexec/electron/electron
- Control Group: /user.slice/user-1000.slice/user@1000.service/kitty-2055366-0.scope
-          Unit: user@1000.service
-     User Unit: kitty-2055366-0.scope
-         Slice: user-1000.slice
-     Owner UID: 1000 (ihrachyshka)
-       Boot ID: 2aad60f3e5cd431084070dae17c78052
-    Machine ID: 2ed4fd4556c74d1b974cc7a4225496b8
-      Hostname: frame
-       Storage: /var/lib/systemd/coredump/core.electron.1000.2aad60f3e5cd431084070dae17c78052.1183561.1763523326000000.zst (truncated)
-  Size on Disk: 43.2M
-       Message: Process 1183561 (electron) of user 1000 dumped core.
+added capture group to regex in passthru.updatescript
 
-                Stack trace of thread 1183561:
-                #0  0x0000557fea4c69f6 n/a (n/a + 0x0)
-                ELF object binary architecture: AMD x86-64
-Refusing to dump core to tty (use shell redirection or specify --output).
--- Notice: 1 systemd-coredump@.service unit is running, output may be incomplete.
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I don't have debug symbols installed but I'd assume the trace will be similar to Darwin's.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463076
+base-commit: 390a16cb20f18107528c68b6510aec655e0df1bd
