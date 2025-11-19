@@ -1,27 +1,22 @@
-From: "bellackn" <bellackn@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roomarranger: 10.2 -> 10.3.1
-Date: Wed, 19 Nov 2025 20:17:05 +0000
-Message-ID: <462991.rc2543431087@nixpkgs.nixlore.dev>
-In-Reply-To: <462991.rc2541803050@nixpkgs.nixlore.dev>
-References: <462991@nixpkgs.nixlore.dev> <462991.rc2541803050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: drop reference to rustc
+Date: Wed, 19 Nov 2025 20:18:56 +0000
+Message-ID: <462712.rc2543435625@nixpkgs.nixlore.dev>
+In-Reply-To: <462712.rc2542042901@nixpkgs.nixlore.dev>
+References: <462712@nixpkgs.nixlore.dev> <462712.rc2542042901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462991#discussion_r2543431087
-X-GitHub-Login: bellackn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462712#discussion_r2543435625
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roomarranger/package.nix b/pkgs/by-name/ro/roomarranger/package.nix
-> @@ -28,11 +28,11 @@ in
-> [...]
->    pname = "roomarranger";
-> -  version = "10.2";
-> +  version = "10.3";
+> diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+> @@ -103,6 +104,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      rustPlatform.bindgenHook
+>    ];
 >  
->    src = fetchurl {
-> -    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1020-linux64.tar.gz";
-> -    hash = "sha256-24AGP2le5HfcVMlqDjiMRcRWKU/zjACV7KzJlVWMpkw=";
-> +    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1030-linux64.tar.gz";
+> +  patches = [
 
-nice, thanks! :) i've done that in the latest commit. the package even got another upgrade yesterday.
+why?
