@@ -1,25 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widevine-cdm: fix meta.platforms
-Date: Wed, 19 Nov 2025 11:36:12 +0000
-Message-ID: <458717.rc2541631885@nixpkgs.nixlore.dev>
-In-Reply-To: <458717.rc2514834542@nixpkgs.nixlore.dev>
-References: <458717@nixpkgs.nixlore.dev> <458717.rc2514834542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teams/forgejo: init
+Date: Wed, 19 Nov 2025 11:36:25 +0000
+Message-ID: <458892.r3482226817@nixpkgs.nixlore.dev>
+In-Reply-To: <458892@nixpkgs.nixlore.dev>
+References: <458892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458717#discussion_r2541631885
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458892#pullrequestreview-3482226817
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/widevine-cdm/meta.nix b/pkgs/by-name/wi/widevine-cdm/meta.nix
-> @@ -8,8 +8,10 @@ lib: {
->      bearfm
->    ];
->    platforms = lib.map (lib.removeSuffix ".nix") (
-> -    lib.filter (name: name != "meta.nix" && name != "package.nix") (
-> -      builtins.attrNames (builtins.readDir ./.)
-> -    )
-> +    lib.filter (
+Approved.
 
-It actually doesn't, the original expression is wrong, and the new one doesn't make sense either. It should be filtering based on `lib.systems.doubles.all`, but again, why bother
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
