@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: build failures
-Date: Wed, 19 Nov 2025 22:05:47 +0000
-Message-ID: <461605.c3554812549@nixpkgs.nixlore.dev>
-In-Reply-To: <461605@nixpkgs.nixlore.dev>
-References: <461605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcamize: init at 2.0.1
+Date: Wed, 19 Nov 2025 22:19:32 +0000
+Message-ID: <462028.r3484960370@nixpkgs.nixlore.dev>
+In-Reply-To: <462028@nixpkgs.nixlore.dev>
+References: <462028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3554812549
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462028#pullrequestreview-3484960370
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #461021 will take care of you for now, but note that `open-webui` [breaks down all the time](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue%20state%3Aopen%20open-webui%20in%3Atitle) due to its exceptionally wide dependency tree.
+Approved.
+
+Reviewed-by: Videl <Videl@users.noreply.github.com>
