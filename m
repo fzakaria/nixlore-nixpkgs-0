@@ -1,15 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piped: refactor
-Date: Tue, 18 Nov 2025 16:58:07 +0000
-Message-ID: <457929.c3548631021@nixpkgs.nixlore.dev>
-In-Reply-To: <457929@nixpkgs.nixlore.dev>
-References: <457929@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_hieroglyphic_2.1.0_=E2=86=92_2.2.0?=
+Date: Wed, 19 Nov 2025 02:25:48 +0000
+Message-ID: <458018.closed.1763519148@nixpkgs.nixlore.dev>
+In-Reply-To: <458018@nixpkgs.nixlore.dev>
+References: <458018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457929#issuecomment-3548631021
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458018
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 2025-11-17
+Closed.
