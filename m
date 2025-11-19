@@ -1,17 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity: init at 1.11.2-6251250307170304
-Date: Wed, 19 Nov 2025 02:56:11 +0000
-Message-ID: <462960.r3480532588@nixpkgs.nixlore.dev>
-In-Reply-To: <462960@nixpkgs.nixlore.dev>
-References: <462960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcpr: merge duplicate cpr package (and update to 1.13.0)
+Date: Wed, 19 Nov 2025 02:58:20 +0000
+Message-ID: <462651.r3480540799@nixpkgs.nixlore.dev>
+In-Reply-To: <462651@nixpkgs.nixlore.dev>
+References: <462651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462960#pullrequestreview-3480532588
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462651#pullrequestreview-3480540799
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wmertens <wmertens@users.noreply.github.com>
+Does not affect the packages I maintain and there are no other build failures.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
