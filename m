@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "bellackn" <bellackn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_xpdf:_4.05_=E2=86=92_4?= =?utf-8?q?.06?=
-Date: Wed, 19 Nov 2025 20:15:35 +0000
-Message-ID: <462811.merged.1763583335@nixpkgs.nixlore.dev>
-In-Reply-To: <462811@nixpkgs.nixlore.dev>
-References: <462811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roomarranger: 10.2 -> 10.3.1
+Date: Wed, 19 Nov 2025 20:17:05 +0000
+Message-ID: <462991.rc2543431087@nixpkgs.nixlore.dev>
+In-Reply-To: <462991.rc2541803050@nixpkgs.nixlore.dev>
+References: <462991@nixpkgs.nixlore.dev> <462991.rc2541803050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462811
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462991#discussion_r2543431087
+X-GitHub-Login: bellackn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5a9dbc31b377bf581c18c1293c355f8c5fa4a06f.
+> diff --git a/pkgs/by-name/ro/roomarranger/package.nix b/pkgs/by-name/ro/roomarranger/package.nix
+> @@ -28,11 +28,11 @@ in
+> [...]
+>    pname = "roomarranger";
+> -  version = "10.2";
+> +  version = "10.3";
+>  
+>    src = fetchurl {
+> -    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1020-linux64.tar.gz";
+> -    hash = "sha256-24AGP2le5HfcVMlqDjiMRcRWKU/zjACV7KzJlVWMpkw=";
+> +    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1030-linux64.tar.gz";
+
+nice, thanks! :) i've done that in the latest commit. the package even got another upgrade yesterday.
