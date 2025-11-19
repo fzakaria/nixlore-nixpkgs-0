@@ -1,15 +1,17 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.45 -> 1.0.78
-Date: Wed, 19 Nov 2025 06:54:01 +0000
-Message-ID: <462588.c3551080892@nixpkgs.nixlore.dev>
-In-Reply-To: <462588@nixpkgs.nixlore.dev>
-References: <462588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goldendict-ng: 25.05.0 -> 25.10.2
+Date: Wed, 19 Nov 2025 07:03:12 +0000
+Message-ID: <463017.r3481118803@nixpkgs.nixlore.dev>
+In-Reply-To: <463017@nixpkgs.nixlore.dev>
+References: <463017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462588#issuecomment-3551080892
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463017#pullrequestreview-3481118803
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do, let me just update everything to 1.0.78 first.   It seems like we don't need the MODELS_DEV_JSON patch anymore :tada:
+Approved.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>
