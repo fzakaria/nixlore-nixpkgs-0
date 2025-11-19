@@ -1,26 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] check-meta: init packageType
-Date: Tue, 18 Nov 2025 20:04:35 +0000
-Message-ID: <459543.rc2539549654@nixpkgs.nixlore.dev>
-In-Reply-To: <459543.rc2539538388@nixpkgs.nixlore.dev>
-References: <459543@nixpkgs.nixlore.dev> <459543.rc2539538388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: add mpv to path
+Date: Wed, 19 Nov 2025 10:10:14 +0000
+Message-ID: <459155.c3551880728@nixpkgs.nixlore.dev>
+In-Reply-To: <459155@nixpkgs.nixlore.dev>
+References: <459155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2539549654
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459155#issuecomment-3551880728
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -249,6 +249,53 @@ Code to be executed on a peripheral device or embedded controller, built by a th
->  
->  Code to run on a VM interpreter or JIT compiled into bytecode by a third party. This includes packages which download Java `.jar` files from another source.
->  
-> +## Types {#sec-meta-type}
-> +
-> +As derivations are synonymous with packages in nixpkgs, it is difficult to determine what kind of package a derivation is. To solve this, the `type` attribute exists.
-> +These types are based on the [component type](https://cyclonedx.org/docs/1.7/json/#components_items_type) in the [CycloneDX SBOM](https://cyclonedx.org) &
-> +[`SoftwarePurpose`](https://spdx.github.io/spdx-spec/v3.0.1/model/Software/Vocabularies/SoftwarePurpose/) voab in the [SPDX SBOM](https://spdx.dev/) formats.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Oh woops, didn't catch that typo. I've fixed it.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6079
