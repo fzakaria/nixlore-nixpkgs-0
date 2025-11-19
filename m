@@ -1,28 +1,29 @@
 From: "Nyxonios" <Nyxonios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sdl3-shadercross: init at 0-unstable-2025-09-18
-Date: Wed, 19 Nov 2025 19:11:51 +0000
-Message-ID: <461163.rc2543242300@nixpkgs.nixlore.dev>
-In-Reply-To: <461163.rc2534622236@nixpkgs.nixlore.dev>
-References: <461163@nixpkgs.nixlore.dev> <461163.rc2534622236@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 19:16:19 +0000
+Message-ID: <461163.rc2543253850@nixpkgs.nixlore.dev>
+In-Reply-To: <461163.rc2534580724@nixpkgs.nixlore.dev>
+References: <461163@nixpkgs.nixlore.dev> <461163.rc2534580724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461163#discussion_r2543242300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461163#discussion_r2543253850
 X-GitHub-Login: Nyxonios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
-> @@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
->      python3
->    ];
->  
-> -  cmakeFlags = lib.optionals stdenv.hostPlatform.isLinux [
-> +  cmakeFlags = lib.optionals stdenv.hostPlatform.isUnix [
+> diff --git a/pkgs/by-name/sd/sdl3-shadercross/package.nix b/pkgs/by-name/sd/sdl3-shadercross/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      for prog in $out/bin/*; do
+> +        if [[ -f "$prog" ]]; then
+> +          install_name_tool -add_rpath $lib/lib "$prog"
+> +        fi
+> +      done
+> +    ''}
+> +  '';
 
-Okey! I then I see two alternatives for this PR:
+> Do you know why the rpath is needed on Darwin but not on Linux?
 
-1. "Drop" support for Darwin for now until the "fix" in `spirv-cross` has been applied.
-2. Add a `overrideAttrs` specific for Darwin and keep it there until a "fix" in `spirv-cross` has been applied. However, I know it says to not use them in the contribution docs.
-
-What approach is most appropriate?
+Not really I just know it does not work without adding it.
