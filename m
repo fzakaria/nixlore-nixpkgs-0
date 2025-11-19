@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyphic: 2.1.0 -> 2.2.0
-Date: Wed, 19 Nov 2025 02:25:47 +0000
-Message-ID: <461876.merged.1763519147@nixpkgs.nixlore.dev>
-In-Reply-To: <461876@nixpkgs.nixlore.dev>
-References: <461876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.68.0 -> 1.69.0
+Date: Wed, 19 Nov 2025 04:12:52 +0000
+Message-ID: <461598.c3550623666@nixpkgs.nixlore.dev>
+In-Reply-To: <461598@nixpkgs.nixlore.dev>
+References: <461598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461876
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461598#issuecomment-3550623666
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6356f797e31e5a847a0a7923a58390105d933b8.
+@NixOS/nixpkgs-merge-bot merge
