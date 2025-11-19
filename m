@@ -1,17 +1,28 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git.hq.sig7.se blocks connections due to overly strict rate limits
-Date: Wed, 19 Nov 2025 13:40:55 +0000
-Message-ID: <463147.c3552774227@nixpkgs.nixlore.dev>
-In-Reply-To: <463147@nixpkgs.nixlore.dev>
-References: <463147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2025-11-06 -> 0-unstable-2025-11-18
+Date: Wed, 19 Nov 2025 13:41:36 +0000
+Message-ID: <463163.c3552776940@nixpkgs.nixlore.dev>
+In-Reply-To: <463163@nixpkgs.nixlore.dev>
+References: <463163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463147#issuecomment-3552774227
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463163#issuecomment-3552776940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I think they will block hydra anyway even if it uses less resources.
+@Lykos153 wants to merge this PR.
 
-They told me they are happy to unblock us, but only if we can assure we'll stop abusing.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Lykos153 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
