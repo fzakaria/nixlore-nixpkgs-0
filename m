@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.okta_okta: 6.4.0 -> 6.5.0
-Date: Wed, 19 Nov 2025 20:11:15 +0000
-Message-ID: <463183.r3484560682@nixpkgs.nixlore.dev>
-In-Reply-To: <463183@nixpkgs.nixlore.dev>
-References: <463183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.metio_migadu: 2025.10.30 -> 2025.11.13
+Date: Wed, 19 Nov 2025 20:12:09 +0000
+Message-ID: <463250.merged.1763583129@nixpkgs.nixlore.dev>
+In-Reply-To: <463250@nixpkgs.nixlore.dev>
+References: <463250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463183#pullrequestreview-3484560682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463250
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 87a8fa5c1b821ed07b7fcedfbaec184d35d1cf01.
