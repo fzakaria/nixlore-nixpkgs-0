@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaookctl: 0-unstable-2025-11-06 -> 0-unstable-2025-11-18
-Date: Wed, 19 Nov 2025 12:01:37 +0000
-Message-ID: <463163.patch.2fa0b9d35f54@nixpkgs.nixlore.dev>
-In-Reply-To: <463163@nixpkgs.nixlore.dev>
-References: <463163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: fix build, disable minification
+Date: Wed, 19 Nov 2025 12:03:30 +0000
+Message-ID: <463145.c3552321035@nixpkgs.nixlore.dev>
+In-Reply-To: <463145@nixpkgs.nixlore.dev>
+References: <463145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463163/commits/2fa0b9d35f54308d6c3cc55a225bca2693d97a22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463145#issuecomment-3552321035
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaookctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yaookctl/package.nix b/pkgs/by-name/ya/yaookctl/package.nix
-index 95534294a23d..4d2b30e5deb0 100644
---- a/pkgs/by-name/ya/yaookctl/package.nix
-+++ b/pkgs/by-name/ya/yaookctl/package.nix
-@@ -6,13 +6,13 @@
- }:
- python3.pkgs.buildPythonApplication {
-   pname = "yaookctl";
--  version = "0-unstable-2025-11-06";
-+  version = "0-unstable-2025-11-18";
- 
-   src = fetchFromGitLab {
-     owner = "yaook";
-     repo = "yaookctl";
--    rev = "8a4bd469e9731cccd4dc3de37f28d37247c0355c";
--    hash = "sha256-aOZ4iXGgZyTphYvS90mcqENSOMv7L5L1BkwtorR0648=";
-+    rev = "cc339565b136ec9bad36f9eb3dc1b3da728cc0ec";
-+    hash = "sha256-9UCF1qo6OOfOBoWqsQMxlHZNJD7OQnSFONJ+cXT0LUs=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463145`
+Commit: `6019e413b8e0fdfa4899a00ed513ad57df04092f`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.eamodio.gitlens
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.eamodio.gitlens
