@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.disposable-email-domains: 0.0.149 -> 0.0.151
-Date: Wed, 19 Nov 2025 16:57:20 +0000
-Message-ID: <463237.patch.daf506a0a98a@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] hyfetch: 2.0.4 -> 2.0.5
+Date: Wed, 19 Nov 2025 16:57:21 +0000
+Message-ID: <463237.patch.3cb92c33b0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/daf506a0a98a26a90b0fe8ac7b99e1ff69d0af05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/3cb92c33b0b2a38784b2e2334c52f8f866fa05b4
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/hykilpikonna/hyfetch/releases/tag/2.0.5
+Diff: https://github.com/hykilpikonna/hyfetch/compare/2.0.4...2.0.5
 ---
- .../python-modules/disposable-email-domains/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hyfetch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
-index 2e7f863c5236..8f8bab47230e 100644
---- a/pkgs/development/python-modules/disposable-email-domains/default.nix
-+++ b/pkgs/development/python-modules/disposable-email-domains/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/hy/hyfetch/package.nix b/pkgs/by-name/hy/hyfetch/package.nix
+index a258372f80fe..d67f01dcd926 100644
+--- a/pkgs/by-name/hy/hyfetch/package.nix
++++ b/pkgs/by-name/hy/hyfetch/package.nix
+@@ -12,16 +12,16 @@
  
- buildPythonPackage rec {
-   pname = "disposable-email-domains";
--  version = "0.0.149";
-+  version = "0.0.151";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hyfetch";
+-  version = "2.0.4";
++  version = "2.0.5";
  
-   # No tags on GitHub
-   src = fetchPypi {
-     pname = "disposable_email_domains";
-     inherit version;
--    hash = "sha256-bgGs6F41rKVAI6qIyNiqOr5hfCs6ardq6WFJtpZxFCc=";
-+    hash = "sha256-jXtOepZPvp2jlOWJ1Lp2ltnrWU3qL5jHunPRcPLZc8E=";
+   src = fetchFromGitHub {
+     owner = "hykilpikonna";
+     repo = "hyfetch";
+     tag = finalAttrs.version;
+-    hash = "sha256-nqbdkVEKuzuDDK4NivzJ6hfm3KqkFqorETiEaTqgKNY=";
++    hash = "sha256-vrTmjg6CZczImueN3JxKg1vYXAaEDYHYG7UaZeupYPU=";
    };
  
-   build-system = [
+-  cargoHash = "sha256-Lem/6q0+P+1Hy+ZCJvP+O7kws49ytKEhzytT2+B4aRE=";
++  cargoHash = "sha256-SieVB0zwer9Ksio3l87gUZkVJMwb+Da/NjBi5f57tJc=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
