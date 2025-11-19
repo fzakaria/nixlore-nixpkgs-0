@@ -1,17 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: fix build
-Date: Wed, 19 Nov 2025 15:16:02 +0000
-Message-ID: <462933.c3553280925@nixpkgs.nixlore.dev>
-In-Reply-To: <462933@nixpkgs.nixlore.dev>
-References: <462933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.8.1 -> 5.9.0
+Date: Wed, 19 Nov 2025 15:16:11 +0000
+Message-ID: <462932.r3483323929@nixpkgs.nixlore.dev>
+In-Reply-To: <462932@nixpkgs.nixlore.dev>
+References: <462932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462933#issuecomment-3553280925
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462932#pullrequestreview-3483323929
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PlasmaPower It builds fine locally, but it's unstable — it fails about 50% of the time, though it occasionally succeeds.
+Approved.
 
-I've tried different approaches, but none have produced the desired result. In my configuration, I've switched to the precompiled version, which works fine. I suggest the maintainers take a look first, and if this can't be resolved, we can switch to the precompiled version.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: js6pak <js6pak@users.noreply.github.com>
