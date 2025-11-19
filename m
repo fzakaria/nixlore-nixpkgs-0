@@ -1,27 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd: only define legacy passthrus on `allowAliases`
-Date: Wed, 19 Nov 2025 05:02:26 +0000
-Message-ID: <462786.rc2540551923@nixpkgs.nixlore.dev>
-In-Reply-To: <462786.patch.5de850caa490@nixpkgs.nixlore.dev>
-References: <462786@nixpkgs.nixlore.dev> <462786.patch.5de850caa490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.4.0esr -> 140.5.0esr
+Date: Wed, 19 Nov 2025 05:02:53 +0000
+Message-ID: <462621.c3550817219@nixpkgs.nixlore.dev>
+In-Reply-To: <462621@nixpkgs.nixlore.dev>
+References: <462621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462786#discussion_r2540551923
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462621#issuecomment-3550817219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/greetd/package.nix b/pkgs/by-name/gr/greetd/package.nix
-> @@ -49,17 +50,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> -        qtgreet
-> -        regreet
-> -        tuigreet
-> -        wlgreet
-> -        ;
-> -    }
-> +    lib.optionalAttrs config.allowAliases (
-> +      lib.mapAttrs warnPassthru {
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-actually no, i want to shave off unnecessary eval
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-462621-to-release-25.05 origin/release-25.05
+cd .worktree/backport-462621-to-release-25.05
+git switch --create backport-462621-to-release-25.05
+git cherry-pick -x 5c9611bd211752f85192785639308e671f633d6f
+```
