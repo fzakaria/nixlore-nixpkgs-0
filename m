@@ -1,40 +1,29 @@
-From: "simonzkl" <110235118+simonzkl@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Reapply "openssl: disable failing test on cross to musl"
-Date: Wed, 19 Nov 2025 18:15:01 +0000
-Message-ID: <463254.patch.54efca0fbb6a@nixpkgs.nixlore.dev>
-In-Reply-To: <463254@nixpkgs.nixlore.dev>
-References: <463254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Wed, 19 Nov 2025 18:15:38 +0000
+Message-ID: <463237.rc2543088096@nixpkgs.nixlore.dev>
+In-Reply-To: <463237.rc2542990324@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev> <463237.rc2542990324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463254/commits/54efca0fbb6a15d2cfe1a0e2b2bea4f56f220ea3
-X-GitHub-Login: simonzkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543088096
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 27278f6e01f295df6e9af60f994e1e200e6ce8a0.
----
- pkgs/development/libraries/openssl/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    '';
+> +    homepage = "https://projtlauncher.yongdohyun.org.tr/";
+> +    changelog = "https://github.com/Project-Tick/ProjT-Launcher/releases/tag/${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [
+> +      minion3665
+> +      Scrumplex
+> +      getchoo
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index bb9eb51123d2..d7f9a42511ad 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -90,7 +90,15 @@ let
-         substituteInPlace Configurations/unix-Makefile.tmpl \
-           --replace 'ENGINESDIR=$(libdir)/engines-{- $sover_dirname -}' \
-                     'ENGINESDIR=$(OPENSSLDIR)/engines-{- $sover_dirname -}'
--      '';
-+      ''
-+      # This test will fail if the error strings between the build libc and host
-+      # libc mismatch, e.g. when cross-compiling from glibc to musl
-+      +
-+        lib.optionalString
-+          (finalAttrs.finalPackage.doCheck && stdenv.hostPlatform.libc != stdenv.buildPlatform.libc)
-+          ''
-+            rm test/recipes/02-test_errstr.t
-+          '';
- 
-       outputs = [
-         "bin"
+I apologize for the oversight. It was entirely my mistake to add extra maintainers to the list, as the meta.maintainers field should only contain the individuals who actively maintain the package, which in this case is you.
+
+Please accept my apologies for the confusion caused by adding names that were not part of your original submission. I should have strictly adhered to the information you provided.
