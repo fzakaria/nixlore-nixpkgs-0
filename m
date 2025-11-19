@@ -1,27 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/temporal: tests: Lower `temporal` command timeout to 1 minute
-Date: Wed, 19 Nov 2025 18:23:44 +0000
-Message-ID: <462916.rc2543113077@nixpkgs.nixlore.dev>
-In-Reply-To: <462916.rc2542834372@nixpkgs.nixlore.dev>
-References: <462916@nixpkgs.nixlore.dev> <462916.rc2542834372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: fetch patch fixing CVE-2025-12863 in xmlSetTreeDoc
+Date: Wed, 19 Nov 2025 18:24:19 +0000
+Message-ID: <463018.c3554084366@nixpkgs.nixlore.dev>
+In-Reply-To: <463018@nixpkgs.nixlore.dev>
+References: <463018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462916#discussion_r2543113077
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463018#issuecomment-3554084366
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/temporal.nix b/nixos/tests/temporal.nix
-> @@ -274,32 +274,32 @@
-> [...]
->        assert len(workflow_json) == 0
->  
-> -      out = temporal.wait_until_succeeds("temporal-hello-workflow.py")
-> +      out = temporal.wait_until_succeeds("temporal-hello-workflow.py", timeout=60)
->        assert "Result: Hello, World!" in out
->  
-> -      workflow_json = json.loads(temporal.wait_until_succeeds("temporal workflow list --output json"))
-> +      workflow_json = json.loads(temporal.wait_until_succeeds("temporal workflow list --output json", timeout=60))
-
-Shouldn't it fail after 60 seconds?
+Thanks for testing the patch and reporting the breakages upstream anyway :heart:
