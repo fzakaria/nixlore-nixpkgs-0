@@ -1,19 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "twassman" <twassman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: fix build
-Date: Wed, 19 Nov 2025 23:39:34 +0000
-Message-ID: <462889.r3485132409@nixpkgs.nixlore.dev>
-In-Reply-To: <462889@nixpkgs.nixlore.dev>
-References: <462889@nixpkgs.nixlore.dev>
+Subject: Re: mkvtoolnix: opening file chooser leads to crash
+Date: Wed, 19 Nov 2025 23:50:59 +0000
+Message-ID: <463016.c3555110248@nixpkgs.nixlore.dev>
+In-Reply-To: <463016@nixpkgs.nixlore.dev>
+References: <463016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462889#pullrequestreview-3485132409
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463016#issuecomment-3555110248
+X-GitHub-Login: twassman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+These findings seem to align with https://github.com/NixOS/nixpkgs/issues/463087#issuecomment-3553441596. I patched it with:
 
-Fixes https://hydra.nixos.org/build/313172840
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+```nix
+environment.sessionVariables.XDG_DATA_DIRS = [ "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}" ];
+```
