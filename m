@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox: 145.0 -> 145.0.1
-Date: Wed, 19 Nov 2025 11:33:41 +0000
-Message-ID: <463031.c3552205306@nixpkgs.nixlore.dev>
-In-Reply-To: <463031@nixpkgs.nixlore.dev>
-References: <463031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: fetch patch fixing CVE-2025-12863 in xmlSetTreeDoc
+Date: Wed, 19 Nov 2025 11:45:08 +0000
+Message-ID: <463018.c3552246778@nixpkgs.nixlore.dev>
+In-Reply-To: <463018@nixpkgs.nixlore.dev>
+References: <463018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463031#issuecomment-3552205306
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463018#issuecomment-3552246778
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #463158
+`xmlsec` breaks too when using this patch
