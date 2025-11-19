@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-11-04 -> 0-unstable-2025-11-17
-Date: Wed, 19 Nov 2025 20:27:53 +0000
-Message-ID: <463168.merged.1763584073@nixpkgs.nixlore.dev>
-In-Reply-To: <463168@nixpkgs.nixlore.dev>
-References: <463168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: set user defined NIX_SSHOPTS after SSH_DEFAULT_OPTS in nix-copy-closure
+Date: Wed, 19 Nov 2025 20:29:03 +0000
+Message-ID: <463281.c3554511234@nixpkgs.nixlore.dev>
+In-Reply-To: <463281@nixpkgs.nixlore.dev>
+References: <463281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463168
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463281#issuecomment-3554511234
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cf5a6dd679f414352f2dd3fb86b115e0ab1474a.
+Ok, I actually misundertood the issue. It seems the only problem is `nix-copy-closure` and the other commands seems to have the SSH_OPTS in correct order. Let me fix this.
