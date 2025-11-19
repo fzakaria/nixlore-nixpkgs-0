@@ -1,62 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] podman-desktop: 1.22.1 -> 1.23.1
-Date: Wed, 19 Nov 2025 03:28:34 +0000
-Message-ID: <463074.patch.32bd90eb01f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] podman-desktop: update fetcherVersion in pnpm.fetchDeps
+Date: Wed, 19 Nov 2025 03:28:35 +0000
+Message-ID: <463074.patch.2a6f565c7a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <463074@nixpkgs.nixlore.dev>
 References: <463074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074/commits/32bd90eb01f2af531d36dba6972f5996f083fac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074/commits/2a6f565c7a3c0fc614255bb8c036f8f3c264eabd
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The hash appears flaky when building on GitHub-hosted Linux runners.
+As far as I see, applying the new fetcher introduced in 0eec779fcc1fcc027a0d37ed3b6cd251343c22a5
+makes the result stable.
 ---
- pkgs/by-name/po/podman-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/po/podman-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index d4ba1408f83d..ed786a02839f 100644
+index ed786a02839f..3f744b6a77f9 100644
 --- a/pkgs/by-name/po/podman-desktop/package.nix
 +++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   makeWrapper,
-   copyDesktopItems,
--  electron_38,
-+  electron_39,
-   nodejs,
-   pnpm_10,
-   makeDesktopItem,
-@@ -19,12 +19,12 @@
- }:
- 
- let
--  electron = electron_38;
-+  electron = electron_39;
-   appName = "Podman Desktop";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.22.1";
-+  version = "1.23.1";
- 
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -57,13 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "containers";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+YM1fiY2bH5nY1L/xWjMbWe5lH1LfyKW47OzCROB3nE=";
-+    hash = "sha256-08boCPsuT09OileZUWhB8awXWHrlJzoER2Bx0WXeOHU=";
-   };
+@@ -62,8 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
  
    pnpmDeps = pnpm_10.fetchDeps {
      inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-2Cja6CQxjOlxjhsjGQ5C9a/C/2RfzKdvtRCKO7VztwQ=";
-+    hash = "sha256-+TAO3L0dLZqzJ+S3kXQKkjVq7BSBBsdx3SgYNevxVfI=";
+-    fetcherVersion = 1;
+-    hash = "sha256-+TAO3L0dLZqzJ+S3kXQKkjVq7BSBBsdx3SgYNevxVfI=";
++    fetcherVersion = 2;
++    hash = "sha256-nBjAmXzjR0qGCM91UAonQKP0NG7+DXImueSbhbnMK/k=";
    };
  
    patches = [
