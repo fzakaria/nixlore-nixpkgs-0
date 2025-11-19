@@ -1,33 +1,55 @@
-From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add ProjT Launcher
-Date: Wed, 19 Nov 2025 18:47:08 +0000
-Message-ID: <463237.rc2543174106@nixpkgs.nixlore.dev>
-In-Reply-To: <463237.rc2543118952@nixpkgs.nixlore.dev>
-References: <463237@nixpkgs.nixlore.dev> <463237.rc2543118952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prismlauncher{,-unwrapped}: add missing licenses
+Date: Wed, 19 Nov 2025 18:47:42 +0000
+Message-ID: <463257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543174106
-X-GitHub-Login: YongDo-Hyun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463257
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
-> @@ -0,0 +1,110 @@
-> +{
+Did not specify MultiMC's original ASL20 license, or the cc-by-sa 4.0 license for the assets.
 
-Hello,
+## Things done
 
-To clarify the most significant difference and my development goals, ProjT-Launcher's primary motivation is technical modernization and proactive maintenance.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-We are not simply interested in cosmetic changes or slight feature differences; our focus is on aggressively addressing the technical debt inherited from the original MultiMC codebase.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Our Central Goal:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-    Eliminate Legacy Code: We aim to systematically remove and replace outdated code blocks that are difficult to maintain and prone to bugs, moving towards modern C++ standards. This directly enhances long-term stability and security.
+---
 
-    Embrace Modernity & Innovation: By maintaining a cleaner, more modular codebase, we ensure that the launcher is open to future technological advancements and new features (like updated authentication or platform integration systems) without the technical friction caused by archaic code structures.
+Add a :+1: [reaction] to [pull requests you find important].
 
-    Sustainable Development: This focus on code quality ensures that ProjT-Launcher can be maintained efficiently and reliably for years to come, differentiating it from projects focused solely on feature velocity over code health.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-In short, ProjT-Launcher exists to provide a foundation built for the future, offering users a more technically sound and sustainable alternative to the existing launchers.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463257
+base-commit: 656329f6bfbc5454b4ba289bf9984913a76ed7b5
