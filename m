@@ -1,26 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "simonzkl" <simonzkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tarball: generate packages.json in nix
-Date: Tue, 18 Nov 2025 19:05:10 +0000
-Message-ID: <451424.rc2539356065@nixpkgs.nixlore.dev>
-In-Reply-To: <451424.rc2500140305@nixpkgs.nixlore.dev>
-References: <451424@nixpkgs.nixlore.dev> <451424.rc2500140305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: use --cross-compile-prefix to skip strerror tests
+Date: Wed, 19 Nov 2025 16:00:35 +0000
+Message-ID: <451454.c3553492669@nixpkgs.nixlore.dev>
+In-Reply-To: <451454@nixpkgs.nixlore.dev>
+References: <451454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451424#discussion_r2539356065
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451454#issuecomment-3553492669
+X-GitHub-Login: simonzkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
-> @@ -44,11 +51,7 @@ pkgs.releaseTools.sourceTarball {
->    checkPhase = ''
->      echo "generating packages.json"
->  
-> -    (
-> -      echo -n '{"version":2,"packages":'
-> -      NIX_STATE_DIR=$TMPDIR NIX_PATH= nix-env -f $src -qa --meta --json --show-trace --arg config 'import ${./packages-config.nix}'
-> -      echo -n '}'
-> -    ) | sed "s|$src/||g" | jq -c > packages.json
+This leaves behind the following string reference in the library:
 
-Moved the evaluation over to using nix-instantiate which now evals it at build time and not at eval time.
+```
+compiler: /nix/store/qm65c30im1v1kq3izk06y050w65rdgwk-aarch64-unknown-linux-gnu-gcc-wrapper-14.3.0/bin/aarch64-unknown-linux-gnu-gcc -fPIC -pthread -Wall -O3 -DOPENSSL_USE_NODELETE -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG
+```
+
+Causing `openssl` to depend on `stdenv.cc` at runtime. It also breaks cross-compilation of `libpq` as a result: https://github.com/NixOS/nixpkgs/issues/462605
