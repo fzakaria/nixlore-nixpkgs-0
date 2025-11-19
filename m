@@ -1,21 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-maven: use pname and version
-Date: Wed, 19 Nov 2025 12:16:28 +0000
-Message-ID: <452050.c3552387457@nixpkgs.nixlore.dev>
-In-Reply-To: <452050@nixpkgs.nixlore.dev>
-References: <452050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] saunafs: 5.1.2 -> 5.3.0
+Date: Wed, 19 Nov 2025 13:02:09 +0000
+Message-ID: <451796.merged.1763557329@nixpkgs.nixlore.dev>
+In-Reply-To: <451796@nixpkgs.nixlore.dev>
+References: <451796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452050#issuecomment-3552387457
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451796
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke Apache tika
-
-```
-error: hash mismatch in fixed-output derivation '/nix/store/941axnywd5y0y20jqws0733vrzjap1kx-maven-deps-tika-2.9.3.drv':
-         specified: sha256-OTd51n6SSlFziqvvHmfyMAyQRwIzsHxFGuJ62zlX1Ec=
-            got:    sha256-ZlGOxVXU63AKzfWeOLGPa2l8v+Rv8Bzr4H/Er62cxk8=
-```
+Merged into master as 564feec5077de457fd5f2b6e8d1ae7925ce0ba0e.
