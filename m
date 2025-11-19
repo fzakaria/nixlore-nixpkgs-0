@@ -1,50 +1,74 @@
-From: "bpavuk" <boulderobscura@gmail.com>
+From: "dbdbc" <dbdbc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rizin: add `binutils` dependency
-Date: Wed, 19 Nov 2025 15:56:00 +0000
-Message-ID: <463219.patch.0fd203ae378a@nixpkgs.nixlore.dev>
-In-Reply-To: <463219@nixpkgs.nixlore.dev>
-References: <463219@nixpkgs.nixlore.dev>
+Subject: nixos/nautilus: artifacts and crash after update to mesa 25.3.0, also affects other GTK4 applications
+Date: Wed, 19 Nov 2025 15:56:24 +0000
+Message-ID: <463220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463219/commits/0fd203ae378af285d89ebc9344299598a26bea4a
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463220
+X-GitHub-Login: dbdbc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/rizin/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-index 35e6374b623d..2d6eeb289d6f 100644
---- a/pkgs/development/tools/analysis/rizin/default.nix
-+++ b/pkgs/development/tools/analysis/rizin/default.nix
-@@ -24,6 +24,7 @@
-   capstone,
-   tree-sitter,
-   zstd,
-+  binutils,
- }:
- 
- let
-@@ -107,6 +108,7 @@ let
-       xxHash
-       xz
-       zstd
-+      binutils
-     ];
- 
-     postPatch = ''
-@@ -115,6 +117,11 @@ let
-       # https://github.com/mesonbuild/meson/pull/9904
-       substituteInPlace meson.build \
-         --replace "import('python').find_installation()" "find_program('python3')"
-+
-+      substituteInPlace \
-+        librz/arch/p/asm/asm_x86_as.c \
-+        librz/arch/p/asm/asm_ppc_as.c \
-+        --replace '"as"' '"${binutils}/bin/as"'
-     '';
- 
-     passthru = rec {
+- Unstable (25.11)
+
+### Describe the bug
+
+Black artifacts appear in the Nautilus window, and there are also artifacts in images rendered in nautilus. After a short while, it would stop responding. The error message shown below is displayed in the console.
+
+The bug was probably introduced by the mesa update https://github.com/NixOS/nixpkgs/pull/461866, as everything works as expected in f3f1a9c6f22af87d03f656833b0fb6170518a45c, but the bug does appear in db158cde49d497215d8cfdb273d2163eb1454e9e.
+
+### Steps to reproduce
+
+Open Nautilus, open folders, keep browsing for a short while
+
+### Expected behaviour
+
+Nautilus works as usual
+
+### Screenshots
+
+https://github.com/user-attachments/assets/a8c06b6d-e2d3-4a10-bf85-fc02f017fe49
+
+### Relevant log output
+```console
+(org.gnome.Nautilus:8917): Gsk-WARNING **: 15:38:12.304: vkWaitForFences(): The logical or physical device has been lost. (VK_ERROR_DEVICE_LOST) (-4)
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.8, NixOS, 25.11 (Xantusia), 25.11.20251115.db158cd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/f640ps0hcp7w5jzg18djf8gdhl6r2rnl-source`
+
+### Notify maintainers
+
+@vcunat @K900
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/463220
