@@ -1,70 +1,42 @@
-From: "networkException" <git@nwex.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] ungoogled-chromium: 142.0.7444.162-1 -> 142.0.7444.175-1
-Date: Wed, 19 Nov 2025 16:56:13 +0000
-Message-ID: <463237.patch.7fee587183a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python313Packages.tencentcloud-sdk-python: 3.0.1491 -> 3.1.1
+Date: Wed, 19 Nov 2025 16:56:14 +0000
+Message-ID: <463237.patch.944bdd0b3b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/7fee587183a2b01d0c01680a8c240abd161a1522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/944bdd0b3b4c2558641924209d6faffe4bd73a2e
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2025/11/stable-channel-update-for-desktop_17.html
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.0.1491...3.1.1
 
-This update includes 2 security fixes. Google is aware that an exploit
-for CVE-2025-13223 exists in the wild.
-
-CVEs:
-CVE-2025-13223 CVE-2025-13224
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.1/CHANGELOG.md
 ---
- .../networking/browsers/chromium/info.json         | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 41a21e4a61c5..f748e92928b3 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -813,7 +813,7 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "142.0.7444.162",
-+    "version": "142.0.7444.175",
-     "deps": {
-       "depot_tools": {
-         "rev": "675a3a9ccd7cf9367bb4caa58c30f08b56d45ef5",
-@@ -825,16 +825,16 @@
-         "hash": "sha256-sm5GWbkm3ua7EkCWTuY4TG6EXKe3asXTrH1APnNARJQ="
-       },
-       "ungoogled-patches": {
--        "rev": "142.0.7444.162-1",
--        "hash": "sha256-/XWaUmNyr5SWgPB8MqgbNbbMneIYECW6nXrgloeW90A="
-+        "rev": "142.0.7444.175-1",
-+        "hash": "sha256-QN7G9LdflMa2Rg9bPFrmT1mgOfM+2ZlBc4GDamkf8J0="
-       },
-       "npmHash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE="
-     },
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "c076baf266c3ed5efb225de664cfa7b183668ad6",
--        "hash": "sha256-HdVZl4Zvspgm/9wy+WtDc1UiSM1VrszfwpITQchYoSc=",
-+        "rev": "302067f14a4ea3f42001580e6101fa25ed343445",
-+        "hash": "sha256-2x1IpfD0BXDaPKwdBO4+t8Dw7dYLM7oQDlrXY57tFIw=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -1619,8 +1619,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "9210361d0a26fa4afefad8c5e60c85e59c5e2c8e",
--        "hash": "sha256-otYRT8scmJ9boG2PKXRacL0C5FFwOVctKK/Dh7WG0tU="
-+        "rev": "baea8d627b70725fb777ebc1074f8ec4110ef6cb",
-+        "hash": "sha256-jECAfgeAgdkhbI/8BgT9TakR9Ylha2zPznjZzibPQbE="
-       }
-     }
-   }
+diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+index d5d399e948fd..26b5e763cb26 100644
+--- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
++++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "tencentcloud-sdk-python";
+-  version = "3.0.1491";
++  version = "3.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TencentCloud";
+     repo = "tencentcloud-sdk-python";
+     tag = version;
+-    hash = "sha256-ygO1D9l0RPWvzTOxuKx7Mc233pgHmY+nmphw82a2U/Y=";
++    hash = "sha256-WYxfVbqpEqM07/2OmPiTkkEhsIxx4KqJ16A/YPIFUm0=";
+   };
+ 
+   build-system = [ setuptools ];
