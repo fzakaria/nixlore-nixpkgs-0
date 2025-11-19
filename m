@@ -1,15 +1,17 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Immich: Problems with machine-learning
-Date: Wed, 19 Nov 2025 14:37:44 +0000
-Message-ID: <459159.closed.1763563064@nixpkgs.nixlore.dev>
-In-Reply-To: <459159@nixpkgs.nixlore.dev>
-References: <459159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: add mpv to path
+Date: Wed, 19 Nov 2025 18:14:21 +0000
+Message-ID: <459155.r3484122389@nixpkgs.nixlore.dev>
+In-Reply-To: <459155@nixpkgs.nixlore.dev>
+References: <459155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459159
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459155#pullrequestreview-3484122389
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+Using propagatedBuildInputs for such cases is problematic as it propagates up to everything. Instead makeWrapper should be used instead.
