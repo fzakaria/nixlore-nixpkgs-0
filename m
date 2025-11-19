@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosmee: 0.28.1 -> 0.28.2
-Date: Wed, 19 Nov 2025 10:22:04 +0000
-Message-ID: <463141.patch.4c6b4b2f9149@nixpkgs.nixlore.dev>
-In-Reply-To: <463141@nixpkgs.nixlore.dev>
-References: <463141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki: mark unbroken on darwin
+Date: Wed, 19 Nov 2025 10:23:08 +0000
+Message-ID: <463142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463141/commits/4c6b4b2f9149d2a1d7a3e29e2e7f4d6832dd699b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463142
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gosmee/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Per [this comment](https://github.com/NixOS/nixpkgs/pull/444594#issuecomment-3546528904), anki works on darwin again, so let's unbreak it.
 
-diff --git a/pkgs/by-name/go/gosmee/package.nix b/pkgs/by-name/go/gosmee/package.nix
-index b6b784832660..8fdd50c9c5e6 100644
---- a/pkgs/by-name/go/gosmee/package.nix
-+++ b/pkgs/by-name/go/gosmee/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "gosmee";
--  version = "0.28.1";
-+  version = "0.28.2";
- 
-   src = fetchFromGitHub {
-     owner = "chmouel";
-     repo = "gosmee";
-     rev = "v${version}";
--    hash = "sha256-zP4ES+ZUQ2IyxvnsSBTZsrpqHDnJiYUJ3hDfKUdqQsY=";
-+    hash = "sha256-xkdJCmgBJh5oDELvm7qP/pC0FxqmVsXPGBhN7twp3Ug=";
-   };
-   vendorHash = null;
- 
+cc @Tom94 if you want to confirm again that this change is all it takes for things to work!
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463142
+base-commit: 19b2330198452a44706a3f548e666b56a9bd8752
