@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "storopoli" <storopoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-11-12 -> 11.7-unstable-2025-11-18
-Date: Wed, 19 Nov 2025 16:34:23 +0000
-Message-ID: <463224.c3553649777@nixpkgs.nixlore.dev>
-In-Reply-To: <463224@nixpkgs.nixlore.dev>
-References: <463224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-acp: 0.4.5 -> 0.10.6
+Date: Wed, 19 Nov 2025 16:34:50 +0000
+Message-ID: <463215.r3483720401@nixpkgs.nixlore.dev>
+In-Reply-To: <463215@nixpkgs.nixlore.dev>
+References: <463215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463224#issuecomment-3553649777
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463215#pullrequestreview-3483720401
+X-GitHub-Login: storopoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rc-zb wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rc-zb is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: storopoli <storopoli@users.noreply.github.com>
