@@ -1,17 +1,27 @@
-From: "aleclearmind" <aleclearmind@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnugrep, diffutils: fix cross on Darwin
-Date: Wed, 19 Nov 2025 18:15:31 +0000
-Message-ID: <462729.r3484126720@nixpkgs.nixlore.dev>
-In-Reply-To: <462729@nixpkgs.nixlore.dev>
-References: <462729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/temporal: tests: Lower `temporal` command timeout to 1 minute
+Date: Wed, 19 Nov 2025 18:23:44 +0000
+Message-ID: <462916.rc2543113077@nixpkgs.nixlore.dev>
+In-Reply-To: <462916.rc2542834372@nixpkgs.nixlore.dev>
+References: <462916@nixpkgs.nixlore.dev> <462916.rc2542834372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462729#pullrequestreview-3484126720
-X-GitHub-Login: aleclearmind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462916#discussion_r2543113077
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/temporal.nix b/nixos/tests/temporal.nix
+> @@ -274,32 +274,32 @@
+> [...]
+>        assert len(workflow_json) == 0
+>  
+> -      out = temporal.wait_until_succeeds("temporal-hello-workflow.py")
+> +      out = temporal.wait_until_succeeds("temporal-hello-workflow.py", timeout=60)
+>        assert "Result: Hello, World!" in out
+>  
+> -      workflow_json = json.loads(temporal.wait_until_succeeds("temporal workflow list --output json"))
+> +      workflow_json = json.loads(temporal.wait_until_succeeds("temporal workflow list --output json", timeout=60))
 
-Reviewed-by: aleclearmind <aleclearmind@users.noreply.github.com>
+Shouldn't it fail after 60 seconds?
