@@ -1,15 +1,17 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.2.0 -> 5.3.0
-Date: Wed, 19 Nov 2025 11:52:51 +0000
-Message-ID: <457476.c3552274307@nixpkgs.nixlore.dev>
-In-Reply-To: <457476@nixpkgs.nixlore.dev>
-References: <457476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solaar: 1.1.14 -> 1.1.16 and add upower
+Date: Wed, 19 Nov 2025 12:00:02 +0000
+Message-ID: <457096.r3482320802@nixpkgs.nixlore.dev>
+In-Reply-To: <457096@nixpkgs.nixlore.dev>
+References: <457096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457476#issuecomment-3552274307
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457096#pullrequestreview-3482320802
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ameertaweel Oh, we should remove the php 8.3 pin in pkgs/top-level/all-packages.nix (at the bottom)
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
