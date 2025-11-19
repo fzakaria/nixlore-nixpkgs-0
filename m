@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basedpyright: 1.33.0 -> 1.34.0
-Date: Wed, 19 Nov 2025 20:40:08 +0000
-Message-ID: <463284.patch.84fbaafd253d@nixpkgs.nixlore.dev>
-In-Reply-To: <463284@nixpkgs.nixlore.dev>
-References: <463284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Wed, 19 Nov 2025 20:41:54 +0000
+Message-ID: <463237.c3554553999@nixpkgs.nixlore.dev>
+In-Reply-To: <463237@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463284/commits/84fbaafd253db37442a14dea56dc311ea110f328
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#issuecomment-3554553999
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/basedpyright/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Why did you mark in your PR description that you ran core/lib tests? This does not affect those parts of the code, and would be irrelevant for this PR.
+> > 
+> > Also, from looking at build logs, the upstream repository's only changes are updating the branding. I don't see any technical changes that would make this compelling to include in nixpkgs at this time. We don't have to include every single piece of software, and I'm also hesitant to package software whose first release was just 3 days ago(at the time of writing) and that does not have a practical technical benefit to being used over the original upstream project.
+> 
+> I apologize for overlooking the removal of these dependencies from the Nix package; my focus was divided while working on package definitions for other managers like Arch Linux User Repository. I have committed a fix to immediately clean up the relevant dependencies.
 
-diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
-index 86c3f0249fa8..077bcf2b2ffc 100644
---- a/pkgs/by-name/ba/basedpyright/package.nix
-+++ b/pkgs/by-name/ba/basedpyright/package.nix
-@@ -18,13 +18,13 @@
- 
- buildNpmPackage rec {
-   pname = "basedpyright";
--  version = "1.33.0";
-+  version = "1.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "detachhead";
-     repo = "basedpyright";
-     tag = "v${version}";
--    hash = "sha256-7msVXU2ypoohLxTfJ6qt1zFF1zG2GBPD3zSBjA2EhMM=";
-+    hash = "sha256-GTyxJBjzRlCjyaa7xayHzlKQApCbMTh+MUOEZydjteA=";
-   };
- 
-   npmDepsHash = "sha256-zNmZ4wXxe31NnQ+VlTLoPM2zTDmKdw1D28pi/roybdQ=";
+Was this LLM-generated? This does not answer at all the question I asked. Please re-read my questions and answer them.
