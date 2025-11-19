@@ -1,33 +1,28 @@
-From: "Oleksandr Usov" <a.s.usov@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bash: don't explicitly set checkwinsize in bash profile
-Date: Wed, 19 Nov 2025 22:40:22 +0000
-Message-ID: <463317.patch.1bf26ed896e4@nixpkgs.nixlore.dev>
-In-Reply-To: <463317@nixpkgs.nixlore.dev>
-References: <463317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg-text-to-path: 2.0.5 -> 2.1.0
+Date: Wed, 19 Nov 2025 22:42:13 +0000
+Message-ID: <463306.c3554918346@nixpkgs.nixlore.dev>
+In-Reply-To: <463306@nixpkgs.nixlore.dev>
+References: <463306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463317/commits/1bf26ed896e4d995408bba53f1a9a6be6aed9d16
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463306#issuecomment-3554918346
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since bash5 it's enabled by default.
----
- nixos/modules/programs/bash/bash.nix | 3 ---
- 1 file changed, 3 deletions(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index b21822369a51..526f89a00c6a 100644
---- a/nixos/modules/programs/bash/bash.nix
-+++ b/nixos/modules/programs/bash/bash.nix
-@@ -141,9 +141,6 @@ in
-       loginShellInit = cfge.loginShellInit;
- 
-       interactiveShellInit = ''
--        # Check the window size after every command.
--        shopt -s checkwinsize
--
-         # Disable hashing (i.e. caching) of command lookups.
-         set +h
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
