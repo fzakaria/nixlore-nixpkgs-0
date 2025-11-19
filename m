@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox: 145.0 -> 145.0.1
-Date: Wed, 19 Nov 2025 01:22:14 +0000
-Message-ID: <463031.c3550144300@nixpkgs.nixlore.dev>
-In-Reply-To: <463031@nixpkgs.nixlore.dev>
-References: <463031@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wl-clicker
+Date: Wed, 19 Nov 2025 01:24:31 +0000
+Message-ID: <463040.c3550148101@nixpkgs.nixlore.dev>
+In-Reply-To: <463040@nixpkgs.nixlore.dev>
+References: <463040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463031#issuecomment-3550144300
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463040#issuecomment-3550148101
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got kicked off the aarch64-linux builder due to a reboot, will probably merge tomorrow.
+It built on the unstable channel, so I don't know why it's triggering a rebuild
+https://hydra.nixos.org/build/313277892
