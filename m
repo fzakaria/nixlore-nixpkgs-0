@@ -1,36 +1,43 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] podman-desktop: update fetcherVersion in pnpm.fetchDeps
-Date: Wed, 19 Nov 2025 03:28:35 +0000
-Message-ID: <463074.patch.2a6f565c7a3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] podman-desktop: enforce XDG_SESSION_TYPE=x11
+Date: Wed, 19 Nov 2025 03:28:36 +0000
+Message-ID: <463074.patch.23a7d2e45ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <463074@nixpkgs.nixlore.dev>
 References: <463074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074/commits/2a6f565c7a3c0fc614255bb8c036f8f3c264eabd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074/commits/23a7d2e45ed7c5acdecc533b2bd5a715832fe6bc
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hash appears flaky when building on GitHub-hosted Linux runners.
-As far as I see, applying the new fetcher introduced in 0eec779fcc1fcc027a0d37ed3b6cd251343c22a5
-makes the result stable.
+refs:
+https://github.com/podman-desktop/podman-desktop/commit/a46458fdfd6c4ec2b0d9b01ca5e1457401c5083b
+https://github.com/podman-desktop/podman-desktop/commit/d32b613358a06afe453ce74320f64fe73c1c4554
 ---
- pkgs/by-name/po/podman-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/podman-desktop/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index ed786a02839f..3f744b6a77f9 100644
+index 3f744b6a77f9..ecb5b305bfea 100644
 --- a/pkgs/by-name/po/podman-desktop/package.nix
 +++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -62,8 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -122,6 +122,8 @@ stdenv.mkDerivation (finalAttrs: {
+         wrapProgram "$out/Applications/${appName}.app/Contents/MacOS/${appName}" \
+           ${commonWrapperArgs}
+       ''
++      # Enforce X11 to avoid the Wayland dashboard issue.
++      # Revisit this once issue https://github.com/podman-desktop/podman-desktop/issues/14388 is resolved.
+       + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+         mkdir -p "$out/share/lib/podman-desktop"
+         cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/podman-desktop"
+@@ -130,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    fetcherVersion = 1;
--    hash = "sha256-+TAO3L0dLZqzJ+S3kXQKkjVq7BSBBsdx3SgYNevxVfI=";
-+    fetcherVersion = 2;
-+    hash = "sha256-nBjAmXzjR0qGCM91UAonQKP0NG7+DXImueSbhbnMK/k=";
-   };
- 
-   patches = [
+         makeWrapper '${electron}/bin/electron' "$out/bin/podman-desktop" \
+           --add-flags "$out/share/lib/podman-desktop/resources/app.asar" \
+-          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++          --set XDG_SESSION_TYPE 'x11' \
+           ${commonWrapperArgs} \
+           --inherit-argv0
+       ''
