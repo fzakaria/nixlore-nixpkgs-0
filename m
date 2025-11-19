@@ -1,32 +1,17 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-server: 3.11.0 -> 3.12.0
-Date: Wed, 19 Nov 2025 22:51:46 +0000
-Message-ID: <463319.patch.de71771ed160@nixpkgs.nixlore.dev>
-In-Reply-To: <463319@nixpkgs.nixlore.dev>
-References: <463319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-revision-control: rename from src to avoid confusion with common src attribute
+Date: Wed, 19 Nov 2025 23:02:32 +0000
+Message-ID: <463314.r3485060981@nixpkgs.nixlore.dev>
+In-Reply-To: <463314@nixpkgs.nixlore.dev>
+References: <463314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463319/commits/de71771ed160d1e057d55b13d69e60b283dd4cd3
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463314#pullrequestreview-3485060981
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index aaae68d75956..442012bf5319 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- let
--  version = "3.11.0";
--  srcHash = "sha256-mLyEHNMePVZI6MOSyeD9NMp9QXRXQ7h3LFSxHxpf878=";
-+  version = "3.12.0";
-+  srcHash = "sha256-36802UcUufQS8zhpWDfbO1wTRZElDD3HpxSwNTrXGp0=";
-   vendorHash = null; # The tarball contains vendored dependencies
- in
- {
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
