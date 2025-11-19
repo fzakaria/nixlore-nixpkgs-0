@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rizin: add `binutils` dependency
-Date: Wed, 19 Nov 2025 10:11:07 +0000
-Message-ID: <462846.rc2541361249@nixpkgs.nixlore.dev>
-In-Reply-To: <462846@nixpkgs.nixlore.dev>
-References: <462846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modest: init at 0-unstable-2021-08-03
+Date: Wed, 19 Nov 2025 10:11:13 +0000
+Message-ID: <462886.c3551885605@nixpkgs.nixlore.dev>
+In-Reply-To: <462886@nixpkgs.nixlore.dev>
+References: <462886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462846#discussion_r2541361249
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462886#issuecomment-3551885605
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-> @@ -107,6 +108,7 @@ let
->        xxHash
->        xz
->        zstd
-> +      binutils
+I think it is fine to package this lib even though it based received any maintenance.
 
-Putting it here does nothing.
-
-Please try to substitute these two to absolute path of `as`, and try if it works:
-
-https://github.com/rizinorg/rizin/blob/fac0ea5a44b69b42b25878e7f6340daac1a4ce74/librz/arch/p/asm/asm_x86_as.c#L12
-https://github.com/rizinorg/rizin/blob/fac0ea5a44b69b42b25878e7f6340daac1a4ce74/librz/arch/p/asm/asm_ppc_as.c#L11
+It is a dependency for https://github.com/NixOS/nixpkgs/pull/457858#discussion_r2538123856 and an html parser is not a big thing that needs maintenance. (HTML is a finished thing.)
