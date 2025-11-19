@@ -1,55 +1,69 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sylk: 3.0.1 -> 3.7.0; add ngi team
-Date: Wed, 19 Nov 2025 09:28:31 +0000
-Message-ID: <463137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sylk: 3.0.1 -> 3.7.0; add ngi team
+Date: Wed, 19 Nov 2025 09:28:32 +0000
+Message-ID: <463137.patch.0bbc6a9eab2f@nixpkgs.nixlore.dev>
+In-Reply-To: <463137@nixpkgs.nixlore.dev>
+References: <463137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463137/commits/0bbc6a9eab2fc769c66adc575c8ca7af8abbe2c1
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/ngi-nix/projects/issues/1591
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sy/sylk/package.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463137
-base-commit: f73701131350b69308ceca9c0e052491de8445a0
+diff --git a/pkgs/by-name/sy/sylk/package.nix b/pkgs/by-name/sy/sylk/package.nix
+index e124556188fa..2ff7d56aefc2 100644
+--- a/pkgs/by-name/sy/sylk/package.nix
++++ b/pkgs/by-name/sy/sylk/package.nix
+@@ -2,17 +2,32 @@
+   appimageTools,
+   fetchurl,
+   lib,
++  xorg,
+ }:
+ 
+ appimageTools.wrapType2 rec {
+   pname = "sylk";
+-  version = "3.0.1";
++  version = "3.7.0";
+ 
+   src = fetchurl {
+-    url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
+-    hash = "sha256-VgepO7LHFmNKq/H0RFcIkafgtiVGt8K/LdiCO5Dw2s4=";
++    url = "https://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
++    hash = "sha256-3lWWc3aSn+aKM/gX4v2suVbj5sZPKl1r36eQP3a2pNg=";
+   };
+ 
++  extraPkgs = pkgs: [
++    xorg.libxshmfence
++  ];
++
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++
++  extraInstallCommands = ''
++    install -Dm444 ${appimageContents}/sylk-electron.desktop -t $out/share/applications/
++    install -Dm444 ${appimageContents}/sylk-electron.png -t $out/share/icons/hicolor/512x512/apps/
++
++    substituteInPlace $out/share/applications/sylk-electron.desktop \
++      --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=${pname}'
++  '';
++
+   profile = ''
+     export LC_ALL=C.UTF-8
+   '';
+@@ -21,8 +36,9 @@ appimageTools.wrapType2 rec {
+     description = "Desktop client for SylkServer, a multiparty conferencing tool";
+     homepage = "https://sylkserver.com/";
+     license = lib.licenses.agpl3Plus;
+-    mainProgram = "Sylk";
++    mainProgram = "sylk";
+     maintainers = with lib.maintainers; [ zimbatm ];
++    teams = with lib.teams; [ ngi ];
+     platforms = [
+       "i386-linux"
+       "x86_64-linux"
