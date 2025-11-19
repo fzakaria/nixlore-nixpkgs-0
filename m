@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/bash: don't explicitly set checkwinsize in bash profile
-Date: Wed, 19 Nov 2025 22:50:12 +0000
-Message-ID: <463317.reopened.1763592612@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 22:50:31 +0000
+Message-ID: <463317.closed.1763592631@nixpkgs.nixlore.dev>
 In-Reply-To: <463317@nixpkgs.nixlore.dev>
 References: <463317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
