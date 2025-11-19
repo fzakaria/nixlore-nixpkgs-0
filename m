@@ -1,12 +1,12 @@
 From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nitchrevived: init
-Date: Wed, 19 Nov 2025 21:29:16 +0000
-Message-ID: <463239.rc2543624777@nixpkgs.nixlore.dev>
-In-Reply-To: <463239.rc2543579933@nixpkgs.nixlore.dev>
-References: <463239@nixpkgs.nixlore.dev> <463239.rc2543579933@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 21:29:47 +0000
+Message-ID: <463239.rc2543625952@nixpkgs.nixlore.dev>
+In-Reply-To: <463239.rc2543578182@nixpkgs.nixlore.dev>
+References: <463239@nixpkgs.nixlore.dev> <463239.rc2543578182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463239#discussion_r2543624777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463239#discussion_r2543625952
 X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ni/nitchrevived/package.nix b/pkgs/by-name/ni/nitchrevived/package.nix
 > @@ -0,0 +1,34 @@
 > [...]
-> +    rev = "b7a35f5e70a11508ef48329cdaf2693353365bf9";
-> +    sha256 = "sha256-5Ig0GQNn01bL15wJh8bRY2mJzZHeR+1YCyf0qoDuWpY=";
 > +  };
 > +
 > +  nativeBuildInputs = [ nim ];
 > +
 > +  buildPhase = ''
 > +    find src -type f -name '*.nim' -exec sed -i 's/exitcode/exitCode/g' {} +
+> +    export HOME=$TMPDIR
+> +    nim c --opt:size --hints:off --warnings:off -d:release src/nitchrevived.nim
 
-School comes first. Nix (and this PR) can wait for you!
+I do not recommend this being merged if you don't switch to a proper build system (as you are already doing in `PKGBUILD`).
