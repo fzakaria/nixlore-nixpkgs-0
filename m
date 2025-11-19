@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yt-dlp: 2025.10.22 -> 2025.11.12, add JS runtime
-Date: Wed, 19 Nov 2025 21:18:14 +0000
-Message-ID: <460892.rc2543598889@nixpkgs.nixlore.dev>
-In-Reply-To: <460892.rc2540920758@nixpkgs.nixlore.dev>
-References: <460892@nixpkgs.nixlore.dev> <460892.rc2540920758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
+Date: Wed, 19 Nov 2025 21:18:49 +0000
+Message-ID: <461021.rc2543600248@nixpkgs.nixlore.dev>
+In-Reply-To: <461021.rc2543509328@nixpkgs.nixlore.dev>
+References: <461021@nixpkgs.nixlore.dev> <461021.rc2543509328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460892#discussion_r2543598889
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2543600248
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -1,14 +1,16 @@
+> diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> -  atomicparsley,
-> -  pandoc,
->    installShellFiles,
-> +  pandoc,
-> +  rtmpdump,
->    atomicparsleySupport ? true,
->    ffmpegSupport ? true,
-> +  javascriptSupport ? true,
+> +    pytest-xdist
+> +    pytestCheckHook
+> +    requests-mock
+> +    responses
+> +    syrupy
+> +    toml
+> +  ];
+> +
 
-> Interesting. The metadata there is false. I actually allow list every none source build in my config and I have not noticed that. I am going to open a PR for that.
-
-It is marked as binary native, not none source. I am not fully sure if that is completely correct or where the issue is here. Maybe something is not working correctly.
+Done.
