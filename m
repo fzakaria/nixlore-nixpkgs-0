@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.dissect-ole: 3.11 -> 3.12
-Date: Wed, 19 Nov 2025 16:55:54 +0000
-Message-ID: <463237.patch.f5f19ccccdf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python313Packages.dissect-ole: remove disabled
+Date: Wed, 19 Nov 2025 16:55:55 +0000
+Message-ID: <463237.patch.1b5c90a6084a@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/f5f19ccccdf11f44c805ee86ec9f76b0a0947606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/1b5c90a6084ac99b78904d7fb920d83d4ad6b8cd
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dissect-ole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-ole/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dissect-ole/default.nix b/pkgs/development/python-modules/dissect-ole/default.nix
-index 468154a21ea5..476d7538718f 100644
+index 476d7538718f..851b392dd7c9 100644
 --- a/pkgs/development/python-modules/dissect-ole/default.nix
 +++ b/pkgs/development/python-modules/dissect-ole/default.nix
-@@ -11,7 +11,7 @@
+@@ -6,7 +6,6 @@
+   fetchFromGitHub,
+   setuptools,
+   setuptools-scm,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "dissect-ole";
--  version = "3.11";
-+  version = "3.12";
+@@ -14,8 +13,6 @@ buildPythonPackage rec {
+   version = "3.12";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "fox-it";
      repo = "dissect.ole";
-     tag = version;
--    hash = "sha256-KdqEZxZ2V3AKHgpHfXmnw4sh+P8ZPOMvbRq0xENwiX8=";
-+    hash = "sha256-ctPc9YLvu8IIEdgcSSYOvpQeqcrcLgTSZtzSiAvgCWk=";
-   };
- 
-   build-system = [
