@@ -1,51 +1,53 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity: 1.11.3-6583016683339776 -> 1.11.3
-Date: Wed, 19 Nov 2025 16:21:45 +0000
-Message-ID: <463071.r3483659077@nixpkgs.nixlore.dev>
-In-Reply-To: <463071@nixpkgs.nixlore.dev>
-References: <463071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.eamodio.gitlens: fix build
+Date: Wed, 19 Nov 2025 16:23:41 +0000
+Message-ID: <463227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463071#pullrequestreview-3483659077
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463227
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Things done
 
-After checking it again, it stopped working:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-❯ nix run --impure 'github:xiaoxiangmoe/nixpkgs/antigravity#antigravity'
-error: builder for '/nix/store/s2ssbck8vd9f3mlkzv97pkvc89a919sp-antigravity-1.11.3.drv' failed with exit code 2;
-       last 11 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/wrd1w1c80lb48z1wm0d74mksqbxq79wa-Antigravity.tar.gz
-       > source root is Antigravity
-       > setting SOURCE_DATE_EPOCH to timestamp 1763519312 of file "Antigravity/vk_swiftshader_icd.json"
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: glibPreInstallPhase
-       > Running phase: glibPreInstallPhase
-       > Running phase: glibPreInstallPhase
-       > Running phase: installPhase
-       > sed: can't read /nix/store/g6nvrj6zavb594dgalypnsdk7150gkld-antigravity-1.11.3/bin/agy: No such file or directory
-       For full logs, run:
-         nix log /nix/store/s2ssbck8vd9f3mlkzv97pkvc89a919sp-antigravity-1.11.3.drv
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-❯ ls -la /nix/store/g6nvrj6zavb594dgalypnsdk7150gkld-antigravity-1.11.3/bin/                                                                      
-total 12
-drwxr-xr-x 2 nixbld1 nixbld 4096 Nov 19 17:20 .
-drwxr-xr-x 5 nixbld1 nixbld 4096 Nov 19 17:20 ..
-lrwxrwxrwx 1 nixbld1 nixbld   86 Nov 19 17:20 agy -> /nix/store/g6nvrj6zavb594dgalypnsdk7150gkld-antigravity-1.11.3/lib/antigravity/bin/agy
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-❯ stat /nix/store/g6nvrj6zavb594dgalypnsdk7150gkld-antigravity-1.11.3/lib/antigravity/bin/agy                                                                                      
-stat: cannot statx '/nix/store/g6nvrj6zavb594dgalypnsdk7150gkld-antigravity-1.11.3/lib/antigravity/bin/agy': No such file or directory
-```
+---
 
-Can you please keep PRs more focused?
+Add a :+1: [reaction] to [pull requests you find important].
 
-I think that antigravity should be the primary executable, agy should be secondary (alias).
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-PS. You should read [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2025-11-19T02%3A59%3A20Z), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?rgh-link-date=2025-11-19T02%3A59%3A20Z), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md?rgh-link-date=2025-11-19T02%3A59%3A20Z). I believe it's a necessary step for your changes to be merged.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463227
+base-commit: a7e3137d88f4f0d72413f68e10fbf737ace2a2cf
