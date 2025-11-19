@@ -1,16 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "masrlinu" <masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lima: 1.2.2 -> 2.0.3
-Date: Wed, 19 Nov 2025 11:13:36 +0000
-Message-ID: <461178.c3552128432@nixpkgs.nixlore.dev>
-In-Reply-To: <461178@nixpkgs.nixlore.dev>
-References: <461178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx: bugfix and add official vanilla-apx-configs #445912
+Date: Wed, 19 Nov 2025 13:51:59 +0000
+Message-ID: <461436.c3552819010@nixpkgs.nixlore.dev>
+In-Reply-To: <461436@nixpkgs.nixlore.dev>
+References: <461436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461178#issuecomment-3552128432
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461436#issuecomment-3552819010
+X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the link. To consider the behavior test, waiting for it to reach master is a good idea.
-I will mark this PR as a draft again and watch the tracker: https://nixpkgs-tracker.ocfox.me/?pr=461615
+@onny, @SuperSandro2000, @fabaff, @NickCao, you already merged apx-related PRs. Could you please merge this one? :-)
