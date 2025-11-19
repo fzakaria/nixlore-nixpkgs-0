@@ -1,15 +1,19 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.19.4 -> 2.20.0
-Date: Wed, 19 Nov 2025 05:59:40 +0000
-Message-ID: <463042.closed.1763531980@nixpkgs.nixlore.dev>
-In-Reply-To: <463042@nixpkgs.nixlore.dev>
-References: <463042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.1.3 -> 3.3.6
+Date: Wed, 19 Nov 2025 06:00:29 +0000
+Message-ID: <462924.r3480945136@nixpkgs.nixlore.dev>
+In-Reply-To: <462924@nixpkgs.nixlore.dev>
+References: <462924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463042
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462924#pullrequestreview-3480945136
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Tested and working
+
+Reviewed-by: JacoMalan1 <JacoMalan1@users.noreply.github.com>
