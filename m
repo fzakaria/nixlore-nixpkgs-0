@@ -1,15 +1,27 @@
-From: "zoriya" <zoriya@users.noreply.github.com>
+From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telepresence2: require systemwide iptables to work
-Date: Wed, 19 Nov 2025 21:22:00 +0000
-Message-ID: <463295.c3554684354@nixpkgs.nixlore.dev>
-In-Reply-To: <463295@nixpkgs.nixlore.dev>
-References: <463295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Wed, 19 Nov 2025 21:24:40 +0000
+Message-ID: <463237.rc2543613497@nixpkgs.nixlore.dev>
+In-Reply-To: <463237.rc2543113524@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev> <463237.rc2543113524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463295#issuecomment-3554684354
-X-GitHub-Login: zoriya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543613497
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that `programs.fuse.userAllowOther` also needs to be set to `true` for mounts to work.
+> diff --git a/pkgs/by-name/pr/projtlauncher/package.nix b/pkgs/by-name/pr/projtlauncher/package.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +  additionalPrograms ? [ ],
+> +  controllerSupport ? stdenv.hostPlatform.isLinux,
+> +  gamemodeSupport ? stdenv.hostPlatform.isLinux,
+> +  jdks ? [
+> +    jdk21
+> +    jdk17
+> +    jdk8
+> +  ],
+
+I see, please add a comment about this fact.
