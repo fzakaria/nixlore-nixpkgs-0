@@ -1,54 +1,103 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-alloy: use finalAttrs
-Date: Wed, 19 Nov 2025 19:22:18 +0000
-Message-ID: <463266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-alloy: use finalAttrs
+Date: Wed, 19 Nov 2025 19:22:19 +0000
+Message-ID: <463266.patch.cbbc1254e117@nixpkgs.nixlore.dev>
+In-Reply-To: <463266@nixpkgs.nixlore.dev>
+References: <463266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463266/commits/cbbc1254e1178d4a0e539be2fcf0f73a8535fa58
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grafana-alloy/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463266
-base-commit: 75c6ec56e8b27fb6eb087798bb27a780a76b4a66
+diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+index 86423689c708..75bbce55ca3c 100644
+--- a/pkgs/by-name/gr/grafana-alloy/package.nix
++++ b/pkgs/by-name/gr/grafana-alloy/package.nix
+@@ -15,14 +15,14 @@
+   testers,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "grafana-alloy";
+   version = "1.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "alloy";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-yO1r7GLXlD7f5Fpooit7SwkB7EB1hDO42o3BLvWY8Qo=";
+   };
+ 
+@@ -44,9 +44,9 @@ buildGoModule rec {
+       "-s"
+       "-w"
+       # https://github.com/grafana/alloy/blob/3201389252d2c011bee15ace0c9f4cdbcb978f9f/Makefile#L110
+-      "-X ${prefix}.Branch=v${version}"
+-      "-X ${prefix}.Version=${version}"
+-      "-X ${prefix}.Revision=v${version}"
++      "-X ${prefix}.Branch=v${finalAttrs.version}"
++      "-X ${prefix}.Version=${finalAttrs.version}"
++      "-X ${prefix}.Revision=v${finalAttrs.version}"
+       "-X ${prefix}.BuildUser=nix"
+       "-X ${prefix}.BuildDate=1970-01-01T00:00:00Z"
+     ];
+@@ -69,7 +69,7 @@ buildGoModule rec {
+   );
+ 
+   yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = "${src}/internal/web/ui/yarn.lock";
++    yarnLock = "${finalAttrs.src}/internal/web/ui/yarn.lock";
+     hash = "sha256-oCDP2XJczLXgzEjyvFEIFBanlnzjrj0So09izG5vufs=";
+   };
+ 
+@@ -80,7 +80,7 @@ buildGoModule rec {
+     export HOME=$NIX_BUILD_TOP/fake_home
+ 
+     fixup-yarn-lock yarn.lock
+-    yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
++    yarn config --offline set yarn-offline-mirror ${finalAttrs.yarnOfflineCache}
+     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+ 
+     patchShebangs node_modules/
+@@ -123,7 +123,7 @@ buildGoModule rec {
+     tests = {
+       inherit (nixosTests) alloy;
+       version = testers.testVersion {
+-        version = "v${version}";
++        version = "v${finalAttrs.version}";
+         package = grafana-alloy;
+       };
+     };
+@@ -134,7 +134,7 @@ buildGoModule rec {
+       ];
+     };
+     # alias for nix-update to be able to find and update this attribute
+-    offlineCache = yarnOfflineCache;
++    offlineCache = finalAttrs.yarnOfflineCache;
+   };
+ 
+   meta = with lib; {
+@@ -142,7 +142,7 @@ buildGoModule rec {
+     mainProgram = "alloy";
+     license = licenses.asl20;
+     homepage = "https://grafana.com/oss/alloy";
+-    changelog = "https://github.com/grafana/alloy/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/grafana/alloy/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     maintainers = with maintainers; [
+       azahi
+       flokli
+@@ -150,4 +150,4 @@ buildGoModule rec {
+     ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
