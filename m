@@ -1,15 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "masrlinu" <masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cyclonedx: fix rustc 1.90 error
-Date: Wed, 19 Nov 2025 12:13:55 +0000
-Message-ID: <462996.c3552371222@nixpkgs.nixlore.dev>
-In-Reply-To: <462996@nixpkgs.nixlore.dev>
-References: <462996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cowsay: cowthink fix #462638
+Date: Wed, 19 Nov 2025 12:18:11 +0000
+Message-ID: <462949.rc2541768178@nixpkgs.nixlore.dev>
+In-Reply-To: <462949.rc2541100031@nixpkgs.nixlore.dev>
+References: <462949@nixpkgs.nixlore.dev> <462949.rc2541100031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462996#issuecomment-3552371222
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462949#discussion_r2541768178
+X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a quick fix, I'd rather set `doChecks = false;` instead of patching.
+> diff --git a/pkgs/by-name/co/cowsay/package.nix b/pkgs/by-name/co/cowsay/package.nix
+> @@ -33,6 +33,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    rm $out/bin/cowthink
+> +    cat > $out/bin/cowthink << EOF
+> +    #!/usr/bin/env perl
+> +    \$0 = "cowthink";
+> +    \$ENV{COWPATH} = "\$ENV{COWPATH}" . (\$ENV{COWPATH} ? ":" : "") . "$out/share/cowsay/cows";
+> +    do "$out/bin/.cowsay-wrapped";
+> +    EOF
+> +    chmod +x $out/bin/cowthink
+
+I tried it, but with this edit, cowthink again behaves like cowsay
