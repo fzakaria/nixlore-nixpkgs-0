@@ -1,55 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/librenms: set APP_URL to fix alertmanager URLs
-Date: Wed, 19 Nov 2025 23:53:18 +0000
-Message-ID: <463326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/librenms: add gnused to PATH
+Date: Wed, 19 Nov 2025 23:53:19 +0000
+Message-ID: <463326.patch.42247bad468e@nixpkgs.nixlore.dev>
+In-Reply-To: <463326@nixpkgs.nixlore.dev>
+References: <463326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463326/commits/42247bad468ec55a5220d421716a4d96dc67a228
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/librenms/librenms/issues/18200
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/monitoring/librenms.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463326
-base-commit: 81fcca105c297d4119f1e3358a05815aeffdcabd
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+index c744ca2e4666..024a570ea42c 100644
+--- a/nixos/modules/services/monitoring/librenms.nix
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -641,6 +641,8 @@ in
+       script = ''
+         set -euo pipefail
+ 
++        PATH=$PATH:${lib.makeBinPath (with pkgs; [ gnused ])}
++
+         # config setup
+         ln -sf ${configFile} ${cfg.dataDir}/config.php
+         ${pkgs.envsubst}/bin/envsubst -i ${configJson} -o ${cfg.dataDir}/config.json
+@@ -659,8 +661,8 @@ in
+           echo "" >> ${cfg.dataDir}/.env
+         else
+           # .env file already exists --> only update database and cache config
+-          ${pkgs.gnused}/bin/sed -i /^DB_/d ${cfg.dataDir}/.env
+-          ${pkgs.gnused}/bin/sed -i /^CACHE_DRIVER/d ${cfg.dataDir}/.env
++          sed -i /^DB_/d ${cfg.dataDir}/.env
++          sed -i /^CACHE_DRIVER/d ${cfg.dataDir}/.env
+         fi
+         ${lib.optionalString (cfg.useDistributedPollers || cfg.distributedPoller.enable) ''
+           echo "CACHE_DRIVER=memcached" >> ${cfg.dataDir}/.env
