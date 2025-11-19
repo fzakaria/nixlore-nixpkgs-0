@@ -1,175 +1,59 @@
-From: "brubsby" <brubsbybrubsby@gmail.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yafu: init at 3.0
-Date: Wed, 19 Nov 2025 02:19:14 +0000
-Message-ID: <463065.patch.5020bee449be@nixpkgs.nixlore.dev>
-In-Reply-To: <463065@nixpkgs.nixlore.dev>
-References: <463065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.84.139 -> 1.84.141
+Date: Wed, 19 Nov 2025 02:20:09 +0000
+Message-ID: <463066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463065/commits/5020bee449be98bc6dca46cd623e28fbebd92011
-X-GitHub-Login: brubsby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463066
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yafu/package.nix | 150 +++++++++++++++++++++++++++++++
- 1 file changed, 150 insertions(+)
- create mode 100644 pkgs/by-name/ya/yafu/package.nix
+https://community.brave.app/t/release-channel-1-84-141/645866
 
-diff --git a/pkgs/by-name/ya/yafu/package.nix b/pkgs/by-name/ya/yafu/package.nix
-new file mode 100644
-index 000000000000..cfdded7d63af
---- /dev/null
-+++ b/pkgs/by-name/ya/yafu/package.nix
-@@ -0,0 +1,150 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeBinaryWrapper,
-+  gnum4,
-+  gmp,
-+  ecm,
-+  enableCuda ? false,
-+  enableSse41 ? false,
-+  enableAvx2 ? false,
-+  enableBmi2 ? false,
-+  enableSkylakex ? false,
-+  enableIcelake ? false,
-+  disableZlib ? false,
-+  vbits ? null,
-+  cudaPackages ? null,
-+  zlib,
-+}:
-+
-+assert enableCuda -> cudaPackages != null;
-+assert
-+  vbits != null
-+  -> lib.elem vbits [
-+    64
-+    128
-+    256
-+  ];
-+
-+stdenv.mkDerivation {
-+  pname = "yafu";
-+  version = "3.0-unstable-2024-11-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "bbuhrow";
-+    repo = "yafu";
-+    rev = "ada8bf3b43a684d6217891f593fd7c6f5e61982d";
-+    hash = "sha256-w6BhDNQu5GxOwFRqHXBEsXN1UwaMfeAVvLeRfy4QndE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    gnum4
-+  ];
-+
-+  buildInputs = [
-+    (gmp.override { withStatic = true; })
-+  ]
-+  ++ lib.optionals enableCuda [
-+    cudaPackages.cuda_cudart
-+  ]
-+  ++ lib.optionals (!disableZlib) [
-+    zlib
-+  ];
-+
-+  # YAFU's build system doesn't have a configure phase
-+  dontConfigure = true;
-+
-+  makeFlags =
-+    let
-+      hp = stdenv.hostPlatform;
-+    in
-+    lib.optionals enableCuda [ "CUDA=1" ]
-+    ++ lib.optionals disableZlib [ "NO_ZLIB=1" ]
-+    ++ lib.optionals (vbits != null) [ "VBITS=${toString vbits}" ]
-+    ++ lib.optionals (hp.sse4_1Support or enableSse41) [ "USE_SSE41=1" ]
-+    ++ lib.optionals (hp.avx2Support or enableAvx2) [ "USE_AVX2=1" ]
-+    ++ lib.optionals (hp.avx2Support or enableBmi2) [ "USE_BMI2=1" ]
-+    ++ lib.optionals (hp.avx512Support or enableSkylakex) [ "SKYLAKEX=1" ]
-+    ++ lib.optionals ((lib.hasPrefix "icelake" (hp.gcc.arch or "")) || enableIcelake) [ "ICELAKE=1" ];
-+
-+  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
-+    "-Wno-error=int-conversion"
-+    "-Wno-error=incompatible-pointer-types"
-+    "-Wno-error=implicit-function-declaration"
-+  ];
-+
-+  postPatch = ''
-+    sed -i 's|^CFLAGS=.*-DBITS_PER_GMP_ULONG=32.*|CFLAGS=-m64 -g -Ofast -march=native -I. -I${
-+      gmp.override { withStatic = true; }
-+    }/include -DULL_NO_UL -DBITS_PER_GMP_ULONG=64|' factor/lasieve5_64/Makefile
-+
-+    sed -i '/-I.*mingw.*include/d' factor/lasieve5_64/Makefile
-+
-+    substituteInPlace factor/lasieve5_64/Makefile --replace-fail '../../../gmp-install/mingw' '${
-+      gmp.override { withStatic = true; }
-+    }'
-+
-+    substituteInPlace top/cmdParser/cmdOptions.c --replace-fail 'printf("warning: could not open %s, no options parsed\n", filename);' 'if (strcmp(filename, "yafu.ini") != 0) printf("warning: could not open %s, no options parsed\n", filename);'
-+
-+    substituteInPlace top/driver.c --replace-fail 'fopen("docfile.txt","r")' "fopen(\"$out/share/yafu/docfile.txt\",\"r\")"
-+    substituteInPlace top/driver.c --replace-fail "int ini_success;" "int ini_success; int loaded_global = 0;"
-+    substituteInPlace top/driver.c --replace-fail 'ini_success = readINI("yafu.ini", options);' "ini_success = readINI(\"yafu.ini\", options); if (!ini_success) { ini_success = readINI(\"$out/share/yafu/yafu.ini\", options); if (ini_success) loaded_global = 1; }"
-+    substituteInPlace top/driver.c --replace-fail 'yafu_obj.CWD);' "(loaded_global ? \"$out/share/yafu/yafu.ini\" : yafu_obj.CWD));"
-+
-+    sed -i "s|-I\.\./gmp-install.*include|-I${
-+      gmp.override { withStatic = true; }
-+    }/include|g" Makefile.gcc
-+    sed -i "s|-L\.\./gmp-install.*lib|-L${gmp.override { withStatic = true; }}/lib|g" Makefile.gcc
-+
-+    sed -i "s|-I\.\./ecm-install.*include/|-I${ecm}/include|g" Makefile.gcc
-+    sed -i "s|-L\.\./ecm-install.*lib/|-L${ecm}/lib|g" Makefile.gcc
-+  '';
-+
-+  preBuild = ''
-+    pushd factor/lasieve5_64
-+    ln -s athlon64 asm
-+    popd
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    pushd factor/lasieve5_64
-+    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -fcommon -mavx2" make -f Makefile alle # -mavx2 required for now
-+    popd
-+    make -f Makefile.gcc yafu $makeFlags
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 yafu -t $out/bin
-+    pushd factor/lasieve5_64/
-+    install -Dm755 gnfs-lasieve4I1[1-6]e -t $out/libexec/yafu
-+    popd
-+
-+    local dataDir="$out/share/$pname"
-+    mkdir -p $dataDir
-+    install -Dm644 docfile.txt -t $dataDir
-+    install -Dm644 yafu.ini -t $dataDir
-+
-+    sed -i "s|ecm_path=../ecm-install/bin/ecm|ecm_path=${ecm}/bin/ecm|" $dataDir/yafu.ini
-+    sed -i "s|ggnfs_dir=factor/lasieve5_64/bin/avx512/|ggnfs_dir=$out/libexec/yafu/|" $dataDir/yafu.ini
-+  '';
-+
-+  meta = {
-+    description = "Automated integer factorization tool";
-+    longDescription = ''
-+      YAFU (Yet Another Factorization Utility) is a multi-purpose integer
-+      factorization tool that uses several factoring algorithms including
-+      SIQS, ECM, and NFS. It can factor integers of varying sizes using
-+      different strategies optimized for the size of the number.
-+    '';
-+    homepage = "https://github.com/bbuhrow/yafu";
-+    license = lib.licenses.publicDomain;
-+    platforms = [ "x86_64-linux" ];
-+     maintainers = with lib.maintainers; [ brubsby ];
-+    mainProgram = "yafu";
-+  };
-+}
+Version bump.
+
+Currently using this version and no issues so far.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463066
+base-commit: 26a1e6fcb7cabcac7ec63233977fde27f3240452
