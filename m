@@ -1,92 +1,57 @@
-From: "rzuasti" <rzuasti@users.noreply.github.com>
+From: "cynicsketch" <cynicsketch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: wl-clicker
-Date: Wed, 19 Nov 2025 00:19:01 +0000
-Message-ID: <463040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-initrd: Make sure lz4 cli can be found
+Date: Wed, 19 Nov 2025 00:19:46 +0000
+Message-ID: <463041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463040
-X-GitHub-Login: rzuasti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463041
+X-GitHub-Login: cynicsketch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fixes a bug where initramfs generation fails when using `lz4` as a compressor in `boot.initrd.compressor` because the default `dev` package output does not contain the actual `lz4` cli.
 
-- Unstable (25.11)
+https://search.nixos.org/packages?channel=unstable&show=lz4&query=lz4
 
-### Steps to reproduce
+## Things done
 
-When trying to build wl-clicker it breaks. The URL in the package.nix is wrong, from what I see the author moved the git repo to https://github.com/phoneticalb/wl-clicker 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Can Hydra reproduce this build failure?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Hydra is currently rebuilding this package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-error: Cannot build '/nix/store/s8fph8pv1nja8dar5z2jxfnkf7k5xn9b-source.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/swbi54wdx72pm6igzla85k8cgbpps9ic-source
-       Last 16 log lines:
-       >
-       > trying https://github.com/phonetic112/wl-clicker/archive/v0.3.1.tar.gz
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > Warning: Problem (retrying all errors). Will retry in 1 second. 2 retries left.
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > Warning: Problem (retrying all errors). Will retry in 1 second. 1 retry left.
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download source from any mirror
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.17.5, NixOS, 25.11 (Xantusia), 25.11.20251028.08dacfc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"home-manager, nixos-25.05"`
- - nixpkgs: `/nix/store/p6gvrb36n5dh0cdg6d77rkpapy5kc0gq-source`
-
-### Notify maintainers
-
-@Flameopathic 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/463040
+GitHub: https://github.com/NixOS/nixpkgs/pull/463041
+base-commit: 225bffcec8104e19a69efdf52c2395e3f00fd1c5
