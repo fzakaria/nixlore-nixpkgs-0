@@ -1,41 +1,51 @@
-From: "Dawid Dziurla" <dawidd0811@gmail.com>
+From: "ruiiiijiiiiang" <ruiiiijiiiiang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.ansible-compat: 25.8.0 -> 25.8.1
-Date: Wed, 19 Nov 2025 05:06:22 +0000
-Message-ID: <463085.patch.6b5f3cb4825f@nixpkgs.nixlore.dev>
-In-Reply-To: <463085@nixpkgs.nixlore.dev>
-References: <463085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] noxdir: 0.9.0 -> 0.10.0
+Date: Wed, 19 Nov 2025 05:06:43 +0000
+Message-ID: <463081.c3550823837@nixpkgs.nixlore.dev>
+In-Reply-To: <463081@nixpkgs.nixlore.dev>
+References: <463081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463085/commits/6b5f3cb4825f3d00522e705db56363c56bb7a39a
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463081#issuecomment-3550823837
+X-GitHub-Login: ruiiiijiiiiang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ansible/ansible-compat/releases/tag/v25.8.1
-(cherry picked from commit 309f3f499f6eb76a01c52265fb30b2f87685da0e)
----
- pkgs/development/python-modules/ansible-compat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index 7956f8ddd9e3..9f38477cf13e 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-compat";
--  version = "25.8.0";
-+  version = "25.8.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "ansible-compat";
-     tag = "v${version}";
--    hash = "sha256-h6zj7X560YMnc4mPoRtpzTGcFWh+u7sQ1bc9iswOGb4=";
-+    hash = "sha256-u1yBRhE4i30RAyFe5UtRPyVeOYRzec2VE2H5qmH3dGM=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 463081`
+Commit: [`1a0b907c7369b8900de815540ce03886309bba54`](https://github.com/NixOS/nixpkgs/commit/1a0b907c7369b8900de815540ce03886309bba54) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a0b907c7369b8900de815540ce03886309bba54..pull/463081/head))
+Merge: [`cfc81d0b5e10998317e30d91041fee31f9a65cf3`](https://github.com/NixOS/nixpkgs/commit/cfc81d0b5e10998317e30d91041fee31f9a65cf3)
+
+Logs: https://github.com/ruiiiijiiiiang/nixpkgs-review-gha/actions/runs/19490289417
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noxdir
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noxdir
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- noxdir
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- noxdir
