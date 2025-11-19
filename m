@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.58.8 -> 2.60.0
-Date: Wed, 19 Nov 2025 20:05:28 +0000
-Message-ID: <463268.r3484542038@nixpkgs.nixlore.dev>
-In-Reply-To: <463268@nixpkgs.nixlore.dev>
-References: <463268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tygo: 0.2.19 -> 0.2.20
+Date: Wed, 19 Nov 2025 20:06:02 +0000
+Message-ID: <463270.r3484543674@nixpkgs.nixlore.dev>
+In-Reply-To: <463270@nixpkgs.nixlore.dev>
+References: <463270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463268#pullrequestreview-3484542038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463270#pullrequestreview-3484543674
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
