@@ -1,41 +1,28 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] celluloid: disable youtubeSupport by default
-Date: Wed, 19 Nov 2025 08:17:18 +0000
-Message-ID: <463121.patch.9571e829011d@nixpkgs.nixlore.dev>
-In-Reply-To: <463121@nixpkgs.nixlore.dev>
-References: <463121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.44 -> 2.0.46
+Date: Wed, 19 Nov 2025 08:17:43 +0000
+Message-ID: <463119.c3551363982@nixpkgs.nixlore.dev>
+In-Reply-To: <463119@nixpkgs.nixlore.dev>
+References: <463119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463121/commits/9571e829011d618550b314ee556c8253edb7dfbc
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463119#issuecomment-3551363982
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It now pulls in a binaryNativeCode dep librusty_v8
----
- pkgs/by-name/ce/celluloid/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ce/celluloid/package.nix b/pkgs/by-name/ce/celluloid/package.nix
-index 057e6ceb2c57..914259fa74d0 100644
---- a/pkgs/by-name/ce/celluloid/package.nix
-+++ b/pkgs/by-name/ce/celluloid/package.nix
-@@ -17,7 +17,7 @@
-   python3,
-   wrapGAppsHook4,
-   yt-dlp,
--  youtubeSupport ? true,
-+  youtubeSupport ? false,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libGL
-     libadwaita
-     libepoxy
--    mpv
-+    (mpv.override { inherit youtubeSupport; })
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463119`
+Commit: `3d6dd144a0bbbb3c3bf01aef59e2bea05fa2ed81`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
