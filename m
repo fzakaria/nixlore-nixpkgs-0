@@ -1,48 +1,92 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] nixos/grafana: turn off vendor telemetry
-Date: Wed, 19 Nov 2025 16:57:00 +0000
-Message-ID: <463237.patch.ef5e90e5166a@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] blender: 4.5.4 -> 5.0.0
+Date: Wed, 19 Nov 2025 16:57:01 +0000
+Message-ID: <463237.patch.f54d781bf541@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/ef5e90e5166a085a66a757eb9a16748ffc2be7e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/f54d781bf541dd477cf0446d2a17577d8ebc232c
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should really be opt-in rather than opt-out.
-
-Closes #463514
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- nixos/modules/services/monitoring/grafana.nix     | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/bl/blender/fix-hip-path.patch | 25 ++++++++++++++++++++++
+ pkgs/by-name/bl/blender/package.nix        | 10 +++++++--
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/bl/blender/fix-hip-path.patch
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 142679661d68..cc16360be7ea 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -475,6 +475,8 @@ and [release notes for v18](https://goteleport.com/docs/changelog/#1800-070325).
- 
- - `services.restic.backups` now includes a `command` option for passing a command to the [--stdin-from-command](https://github.com/restic/restic/pull/4410) flag.
- 
-+- `services.grafana` does no longer send usage statistics by default.
+diff --git a/pkgs/by-name/bl/blender/fix-hip-path.patch b/pkgs/by-name/bl/blender/fix-hip-path.patch
+new file mode 100644
+index 000000000000..8d28dc3441fa
+--- /dev/null
++++ b/pkgs/by-name/bl/blender/fix-hip-path.patch
+@@ -0,0 +1,25 @@
++commit 0c7159ed66e28b4da4275cd79e01b2d0669808a3 (HEAD -> fix-hip-path-syntax-error, amarshall/fix-hip-path-syntax-error)
++Author: Andrew Marshall <andrew@johnandrewmarshall.com>
++Date:   Thu Nov 20 20:24:20 2025 -0500
 +
- - `services.postsrsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.postsrsd.configurePostfix](#opt-services.postsrsd.configurePostfix) option.
++    Fix: Incorrect HIP load path on Linux
++    
++    Missing comma meant the following line was concatenated with this one,
++    causing the path to be
++    "/opt/rocm/hip/lib/libamdhip64.so.6libamdhip64.so.7".
++    
++    Broken in 14bd7a531feddb81a0e522b7db76288639f1ad05.
++
++diff --git a/extern/hipew/src/hipew.c b/extern/hipew/src/hipew.c
++index 3ce13ef7c32..e72ccde69ef 100644
++--- a/extern/hipew/src/hipew.c
+++++ b/extern/hipew/src/hipew.c
++@@ -244,7 +244,7 @@ static int hipewHipInit(void) {
++   const char* hip_paths[] = { "libamdhip64.so",
++                             "libamdhip64.so.6",
++                             "/opt/rocm/lib/libamdhip64.so.6",
++-                            "/opt/rocm/hip/lib/libamdhip64.so.6"
+++                            "/opt/rocm/hip/lib/libamdhip64.so.6",
++                             "libamdhip64.so.7",
++                             "/opt/rocm/lib/libamdhip64.so.7",
++                             "/opt/rocm/hip/lib/libamdhip64.so.7",
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index c5ca3d1f982f..f9453a6d40e2 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -69,6 +69,7 @@
+   pugixml,
+   python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+   rocmPackages, # comes with a significantly larger closure size
++  rubberband,
+   runCommand,
+   shaderc,
+   spaceNavSupport ? stdenv.hostPlatform.isLinux,
+@@ -116,14 +117,18 @@ in
  
- - `services.pfix-srsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.pfix-srsd.configurePostfix](#opt-services.pfix-srsd.configurePostfix) option.
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 46da20bec8ad..edcfc592d0d1 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -1267,7 +1267,7 @@ in
-                 No IP addresses are being tracked, only simple counters to track running instances, versions, dashboard and error counts.
-                 Counters are sent every 24 hours.
-               '';
--              default = true;
-+              default = false;
-               type = types.bool;
-             };
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "blender";
+-  version = "4.5.4";
++  version = "5.0.0";
  
+   src = fetchzip {
+     name = "source";
+     url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/cYMCWgojkO1mqzJ4BZwbwXPuBmg66T+gzpEuLiOskY=";
++    hash = "sha256-UUHsylDmMWRcr1gGiXuYnno7D6uMjLqTYd9ak4FnZis=";
+   };
+ 
++  patches = [
++    ./fix-hip-path.patch # https://projects.blender.org/blender/blender/pulls/150321
++  ];
++
+   postPatch =
+     (lib.optionalString stdenv.hostPlatform.isDarwin ''
+       : > build_files/cmake/platform/platform_apple_xcode.cmake
+@@ -263,6 +268,7 @@ stdenv'.mkDerivation (finalAttrs: {
+     pugixml
+     python3
+     python3Packages.materialx
++    rubberband
+     zlib
+     zstd
+   ]
