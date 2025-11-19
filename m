@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
-Date: Wed, 19 Nov 2025 11:00:00 +0000
-Message-ID: <462254.rc2541517669@nixpkgs.nixlore.dev>
-In-Reply-To: <462254.patch.b89ec13fda8b@nixpkgs.nixlore.dev>
-References: <462254@nixpkgs.nixlore.dev> <462254.patch.b89ec13fda8b@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 11:02:17 +0000
+Message-ID: <462254.rc2541524500@nixpkgs.nixlore.dev>
+In-Reply-To: <462254.rc2541517669@nixpkgs.nixlore.dev>
+References: <462254@nixpkgs.nixlore.dev> <462254.rc2541517669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#discussion_r2541517669
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#discussion_r2541524500
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        mvn install:install-file \
 > +          -Dfile=$(pwd)/swt-4.36.jar \
 
-BTW @mio-19 I noticed here you have a very specific version of swt written. Are you sure it won't be a bit more correct to use `${swt.version}`?
+it is the version that written in tuxguitar dependencies and documents. there might be better way to do that
+
+https://github.com/search?q=repo%3Ahelge17%2Ftuxguitar%204.36&type=code
