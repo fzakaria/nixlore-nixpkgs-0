@@ -1,33 +1,57 @@
-From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
+From: "simonzkl" <simonzkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add ProjT Launcher
-Date: Wed, 19 Nov 2025 18:13:12 +0000
-Message-ID: <463237.rc2543080981@nixpkgs.nixlore.dev>
-In-Reply-To: <463237.rc2542982536@nixpkgs.nixlore.dev>
-References: <463237@nixpkgs.nixlore.dev> <463237.rc2542982536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert: openssl: use --cross-compile-prefix to skip strerror tests
+Date: Wed, 19 Nov 2025 18:14:59 +0000
+Message-ID: <463254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543080981
-X-GitHub-Login: YongDo-Hyun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463254
+X-GitHub-Login: simonzkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "projtlauncher-unwrapped";
-> +  version = "0.0.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Project-Tick";
-> +    repo = "ProjT-Launcher";
-> +    rev = "0154de9edd0b0a53bb5a8f674ed86a04ed213c17"; # version 0.0.1 commit hash
+#451454 leaves behind references to `stdenv.cc` at runtime, breaking libpq cross as a result (https://github.com/NixOS/nixpkgs/issues/462605)
 
-Hello,
+I was experimenting with other ways of passing `--cross-compile-prefix` without a full `/nix/store` reference, but they felt like they were more hacky than just disabling the tests. So I propose just reverting to the previous workaround.
 
-I've opted to use the specific commit hash (0154de9edd0b0a53bb5a8f674ed86a04ed213c17) for the main project instead of the tag (0.0.1).
+## Things done
 
-When the source code is fetched using a tag (or when only files are extracted without the .git directory), the internal Git submodule references within the source tree become unusable. Attempting to run git submodule update --init on the extracted archive (which is what fetchFromGitHub fundamentally provides) results in a not a git repository error.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Since the build process relies on my custom override of the submodule (via postUnpack), and to avoid potential issues related to how the submodule metadata is handled when not pinned to a specific hash, I am keeping the main project pinned to its commit hash for stability.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463254
+base-commit: 6c634f7efae329841baeed19cdb6a8c2fc801ba1
