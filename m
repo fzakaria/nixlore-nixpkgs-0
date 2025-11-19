@@ -1,29 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
-Date: Wed, 19 Nov 2025 02:15:52 +0000
-Message-ID: <461021.rc2540234345@nixpkgs.nixlore.dev>
-In-Reply-To: <461021.patch.6a4665cac71d@nixpkgs.nixlore.dev>
-References: <461021@nixpkgs.nixlore.dev> <461021.patch.6a4665cac71d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs30-small: init at 30.2
+Date: Wed, 19 Nov 2025 02:55:45 +0000
+Message-ID: <460970.c3550439799@nixpkgs.nixlore.dev>
+In-Reply-To: <460970@nixpkgs.nixlore.dev>
+References: <460970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2540234345
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460970#issuecomment-3550439799
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    langsmith
-> +    pydantic
-> +    pyyaml
-> +    requests
-> +    sqlalchemy
-> +  ];
-> +
-> +  checkInputs = [
-
-```suggestion
-  nativeCheckInputs = [
-```
+Added `libxml2` to the closure, with the justification being that it enables `eww` to function and adds <2MB to the total closure with no additional dependents.
