@@ -1,35 +1,51 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Add ProjT Launcher
-Date: Wed, 19 Nov 2025 18:38:13 +0000
-Message-ID: <463237.rc2543151353@nixpkgs.nixlore.dev>
-In-Reply-To: <463237.r3484172279@nixpkgs.nixlore.dev>
-References: <463237@nixpkgs.nixlore.dev> <463237.r3484172279@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 18:38:15 +0000
+Message-ID: <463237.rc2543151396@nixpkgs.nixlore.dev>
+In-Reply-To: <463237.rc2543113524@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev> <463237.rc2543113524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543151353
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543151396
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/by-name/pr/projtlauncher/package.nix b/pkgs/by-name/pr/projtlauncher/package.nix
+> @@ -0,0 +1,134 @@
 > [...]
-> +    longDescription = ''
-> +      Allows you to have multiple, separate instances of Minecraft (each with
-> +      their own mods, texture packs, saves, etc) and helps you manage them and
-> +      their associated options with a simple interface.
-> +    '';
-> +    homepage = "https://projtlauncher.yongdohyun.org.tr/";
-> +    changelog = "https://github.com/Project-Tick/ProjT-Launcher/releases/tag/${finalAttrs.version}";
-> +    license = lib.licenses.gpl3orlater;
+> +  additionalPrograms ? [ ],
+> +  controllerSupport ? stdenv.hostPlatform.isLinux,
+> +  gamemodeSupport ? stdenv.hostPlatform.isLinux,
+> +  jdks ? [
+> +    jdk21
+> +    jdk17
+> +    jdk8
+> +  ],
 
-```suggestion
-    license = with lib.licenses; [
-      gpl3Plus
-      gpl3Only
-      asl20
-      cc-by-sa-40
-    ];
-```
-Prism Launcher is licensed under GPL3 **ONLY**(you cannot remove this)(`gpl3Only`), the previous MultiMC codebase it was forked from is licensed under Apache Software License 2.0(`asl20`), and Prism Launcher's assets are licensed under CC-BY-SA 4.0(`cc-by-sa-40`). Also in nixpkgs, GPL3 Or Later is called `gpl3Plus`, not `gpl3orlater`(which would violate our camelCase naming convention anyways)
+Hello,
+
+Thank you for the question regarding the inclusion of multiple JDKs.
+
+The reason for defining multiple JDK versions (JDK 8, 17, and 21) is not for the launcher's build process, but to support the different versions of Minecraft that the launcher is designed to run.
+
+The Project-Tick Launcher (ProjT-Launcher) needs these three versions because:
+
+    JDK 8: Required for running older Minecraft versions (e.g., 1.16.5 and below).
+
+    JDK 17: Required for most modern Minecraft versions (e.g., 1.17 to 1.20.x).
+
+    JDK 21: Required for the newest Minecraft versions (e.g., 1.20.5 and later).
+
+However, I understand that listing them all as strict buildInputs is incorrect and causes unnecessary closure bloat, as the launcher itself only builds with JDK 17.
+
+I will update the package to:
+
+    Keep only jdk17 in the nativeBuildInputs for the launcher's compilation.
+
+    Use a separate mechanism (such as the passthru attribute or a dedicated launcher configuration) to allow the runtime dependencies (JDK 8, 17, 21) to be available to the final wrapper/user, but not part of the initial derivation's build closure.
+
+This ensures that the build is minimal while still providing the necessary runtime flexibility for Minecraft players.
+
+Thank you for the precise feedback.
