@@ -1,61 +1,42 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] vscode-extensions.sourcegraph.amp: init at 0.0.1763727068
-Date: Wed, 19 Nov 2025 16:55:52 +0000
-Message-ID: <463237.patch.53e6eb61de86@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] pnpm-shell-completion: 0.5.4 -> 0.5.5
+Date: Wed, 19 Nov 2025 16:55:53 +0000
+Message-ID: <463237.patch.0a84f975f613@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/53e6eb61de869eee54a72023e446e3fbb1397115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/0a84f975f613272008e089e23f293a50d78e3291
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../extensions/sourcegraph.amp/default.nix    | 21 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
+ pkgs/by-name/pn/pnpm-shell-completion/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3277398a67af..5bbcd9c4f20f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4337,6 +4337,8 @@ let
-         meta.license = lib.licenses.lgpl3Only;
-       };
+diff --git a/pkgs/by-name/pn/pnpm-shell-completion/package.nix b/pkgs/by-name/pn/pnpm-shell-completion/package.nix
+index 477eb795c6d7..627fa46e4a62 100644
+--- a/pkgs/by-name/pn/pnpm-shell-completion/package.nix
++++ b/pkgs/by-name/pn/pnpm-shell-completion/package.nix
+@@ -7,16 +7,16 @@
  
-+      sourcegraph.amp = callPackage ./sourcegraph.amp { };
-+
-       sourcery.sourcery = callPackage ./sourcery.sourcery { };
+ rustPlatform.buildRustPackage rec {
+   pname = "pnpm-shell-completion";
+-  version = "0.5.4";
++  version = "0.5.5";
  
-       spywhere.guides = buildVscodeMarketplaceExtension {
-diff --git a/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix b/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
-new file mode 100644
-index 000000000000..b8d22ee338a6
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    publisher = "sourcegraph";
-+    name = "amp";
-+    version = "0.0.1763727068";
-+    hash = "sha256-rbL0i6JS/I59NiOlkt6v3GVea4vLyzN7BMFYkbDpWho=";
-+  };
-+
-+  meta = {
-+    description = "Amp is a frontier coding agent for your editor and terminal, built by Sourcegraph.";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=sourcegraph.amp";
-+    homepage = "https://ampcode.com/";
-+    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.katexochen ];
-+  };
-+}
+   src = fetchFromGitHub {
+     owner = "g-plane";
+     repo = "pnpm-shell-completion";
+     rev = "v${version}";
+-    hash = "sha256-bc2ZVHQF+lSAmhy/fvdiVfg9uzPPcXYrtiNChjkjHtA=";
++    hash = "sha256-lwtRSl0/oqgvFUtCkgExAVTiUt+7PwAD/8ufl+1MIMY=";
+   };
+ 
+-  cargoHash = "sha256-JL9bWVHmdSktOEF70WMOmZKdZwO/gNDp0GPDMYteR1E=";
++  cargoHash = "sha256-/G+wiGlQ1UqH2uWmz55klsu1t6zBrwlv1XH3X+CAPQg=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
