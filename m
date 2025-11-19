@@ -1,107 +1,33 @@
-From: "uku" <hi@uku.moe>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] tyrolienne: init at 1.1.0
-Date: Wed, 19 Nov 2025 16:56:15 +0000
-Message-ID: <463237.patch.bca518abb924@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python312Packages.mypy-boto3-autoscaling: 1.41.0 -> 1.41.1
+Date: Wed, 19 Nov 2025 16:56:16 +0000
+Message-ID: <463237.patch.89b0149ea0a4@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/bca518abb9240cb8b30e227b71b8d271ea4e3532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/89b0149ea0a4324192ce6fcb4a4bb07148c9b92c
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ty/tyrolienne/package.nix | 82 ++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/ty/tyrolienne/package.nix
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ty/tyrolienne/package.nix b/pkgs/by-name/ty/tyrolienne/package.nix
-new file mode 100644
-index 000000000000..a14327c03100
---- /dev/null
-+++ b/pkgs/by-name/ty/tyrolienne/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  rustPlatform,
-+  copyDesktopItems,
-+  fetchFromGitea,
-+  ffmpeg,
-+  imagemagick,
-+  libadwaita,
-+  makeDesktopItem,
-+  nix-update-script,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  zenity,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tyrolienne";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitea {
-+    domain = "git.uku3lig.net";
-+    owner = "uku";
-+    repo = "tyrolienne";
-+    tag = finalAttrs.version;
-+    hash = "sha256-LJZxQLATVGEhb0HK8PO3Fe+N+GjJdwX1Z7mOCIwQkqo=";
-+  };
-+
-+  cargoHash = "sha256-ax8Akv26XFFxKVstUIAHUDKypzkJOS8mpBDIT3NfBbE=";
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    imagemagick
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [ libadwaita ];
-+
-+  # Tests are disabled because there are none, avoids having to recompile everything twice
-+  doCheck = false;
-+
-+  postInstall = ''
-+    for size in 16 32 48 128 256; do
-+      dir="$out/share/icons/hicolor/''${size}x''${size}/apps"
-+      mkdir -p "$dir"
-+      magick data/icons/tyrolienne.png -resize ''${size}x "$dir/net.uku3lig.tyrolienne.png"
-+    done
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          ffmpeg
-+          zenity
-+        ]
-+      }
-+    )
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "net.uku3lig.tyrolienne";
-+      desktopName = "Tyrolienne";
-+      type = "Application";
-+      comment = "Compresses and uploads videos to Zipline";
-+      exec = "tyrolienne";
-+      icon = "net.uku3lig.tyrolienne";
-+      terminal = false;
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Simple tool to convert, upload, and embed videos to Zipline";
-+    homepage = "https://git.uku3lig.net/uku/tyrolienne";
-+    license = lib.licenses.mpl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ uku3lig ];
-+    mainProgram = "tyrolienne";
-+  };
-+})
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index e52df9719238..76a3e03e3e58 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -150,8 +150,8 @@ in
+       "sha256-GTFJ5vTrn2cesnQaPzJzXb3Zd53rzDOA6LyH2lprvug=";
+ 
+   mypy-boto3-autoscaling =
+-    buildMypyBoto3Package "autoscaling" "1.41.0"
+-      "sha256-a8Z+OxMamZn9fiLrHT55EPqdA4QBhz/5NOqY5DJ6U2E=";
++    buildMypyBoto3Package "autoscaling" "1.41.1"
++      "sha256-oKPvn6pv2wRPu2l3oNOphUgkaAFq+HmhCUXTi71FxLk=";
+ 
+   mypy-boto3-autoscaling-plans =
+     buildMypyBoto3Package "autoscaling-plans" "1.41.0"
