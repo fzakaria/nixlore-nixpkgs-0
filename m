@@ -1,27 +1,16 @@
 From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Add ProjT Launcher
-Date: Wed, 19 Nov 2025 21:24:40 +0000
-Message-ID: <463237.rc2543613497@nixpkgs.nixlore.dev>
-In-Reply-To: <463237.rc2543113524@nixpkgs.nixlore.dev>
-References: <463237@nixpkgs.nixlore.dev> <463237.rc2543113524@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 21:27:52 +0000
+Message-ID: <463237.c3554702097@nixpkgs.nixlore.dev>
+In-Reply-To: <463237@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543613497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#issuecomment-3554702097
 X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projtlauncher/package.nix b/pkgs/by-name/pr/projtlauncher/package.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +  additionalPrograms ? [ ],
-> +  controllerSupport ? stdenv.hostPlatform.isLinux,
-> +  gamemodeSupport ? stdenv.hostPlatform.isLinux,
-> +  jdks ? [
-> +    jdk21
-> +    jdk17
-> +    jdk8
-> +  ],
-
-I see, please add a comment about this fact.
+I won't review this any further due to comments being closed without addressing the comment/giving me the chance to proceed with the discussion.
+I also find not very constructive the heavy use of LLMs in communicating.
