@@ -1,60 +1,48 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] htop: replace `systemd` with `systemdLibs`
-Date: Wed, 19 Nov 2025 16:57:10 +0000
-Message-ID: <463237.patch.b08bd8f773c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] blockbench: 5.0.3 -> 5.0.4
+Date: Wed, 19 Nov 2025 16:57:11 +0000
+Message-ID: <463237.patch.499344e6dbd8@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/b08bd8f773c99614d0b4ee2f66cd0ed12eba8707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/499344e6dbd86d16cb7c7924220140a23bcbcf50
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ht/htop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/bl/blockbench/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ht/htop/package.nix b/pkgs/by-name/ht/htop/package.nix
-index b219ccaa2615..b6d7221d73cb 100644
---- a/pkgs/by-name/ht/htop/package.nix
-+++ b/pkgs/by-name/ht/htop/package.nix
-@@ -9,8 +9,8 @@
-   libnl,
-   sensorsSupport ? stdenv.hostPlatform.isLinux,
-   lm_sensors,
--  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
--  systemd,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-+  systemdLibs,
- }:
+diff --git a/pkgs/by-name/bl/blockbench/package.nix b/pkgs/by-name/bl/blockbench/package.nix
+index 9d1ef022400d..cdbfd7a99efd 100644
+--- a/pkgs/by-name/bl/blockbench/package.nix
++++ b/pkgs/by-name/bl/blockbench/package.nix
+@@ -12,13 +12,13 @@
  
- assert systemdSupport -> stdenv.hostPlatform.isLinux;
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ buildNpmPackage rec {
+   pname = "blockbench";
+-  version = "5.0.3";
++  version = "5.0.4";
+ 
    src = fetchFromGitHub {
-     owner = "htop-dev";
-     repo = "htop";
--    rev = version;
-+    tag = version;
-     hash = "sha256-fVqQwXbJus2IVE1Bzf3yJJpKK4qcZN/SCTX1XYkiHhU=";
+     owner = "JannisX11";
+     repo = "blockbench";
+     tag = "v${version}";
+-    hash = "sha256-kUPzAmxTEnUA+2o/IfBLE6hCChQ9YoTUfKKYfPGV0jg=";
++    hash = "sha256-f7+/OXdQEyN9XSkVRDRVUUdNGGEgyu3e/Y2oS7De96Y=";
    };
  
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     libnl
-   ]
-   ++ lib.optional sensorsSupport lm_sensors
--  ++ lib.optional systemdSupport systemd;
-+  ++ lib.optional systemdSupport systemdLibs;
+   nativeBuildInputs = [
+@@ -29,7 +29,8 @@ buildNpmPackage rec {
+     copyDesktopItems
+   ];
  
-   configureFlags = [
-     "--enable-unicode"
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-     in
-     lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-       ${optionalPatch sensorsSupport "${lib.getLib lm_sensors}/lib/libsensors.so"}
--      ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
-+      ${optionalPatch systemdSupport "${systemdLibs}/lib/libsystemd.so"}
-     '';
+-  npmDepsHash = "sha256-Do5IJvd5ZXDgByKK1Elg0W2SZxeDH8OORloDuT9mIN4=";
++  npmDepsHash = "sha256-OSrX/H1m89GLIznP8/Q1pVDgrlfp55ZUnYjyQIwlJi4=";
++  makeCacheWritable = true;
  
-   meta = {
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+ 
