@@ -1,48 +1,76 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] blockbench: 5.0.3 -> 5.0.4
-Date: Wed, 19 Nov 2025 16:57:11 +0000
-Message-ID: <463237.patch.499344e6dbd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] tkgl: init at 1.2.1-unstable-2025-06-01 Co-authored-by: Alex Epelde <alex@epelde.net>
+Date: Wed, 19 Nov 2025 16:57:12 +0000
+Message-ID: <463237.patch.39391e590b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/499344e6dbd86d16cb7c7924220140a23bcbcf50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/39391e590b2d69f17b78a659b9d8188d0d389e16
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blockbench/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/tk/tkgl/package.nix | 51 ++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/tk/tkgl/package.nix
 
-diff --git a/pkgs/by-name/bl/blockbench/package.nix b/pkgs/by-name/bl/blockbench/package.nix
-index 9d1ef022400d..cdbfd7a99efd 100644
---- a/pkgs/by-name/bl/blockbench/package.nix
-+++ b/pkgs/by-name/bl/blockbench/package.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage rec {
-   pname = "blockbench";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "JannisX11";
-     repo = "blockbench";
-     tag = "v${version}";
--    hash = "sha256-kUPzAmxTEnUA+2o/IfBLE6hCChQ9YoTUfKKYfPGV0jg=";
-+    hash = "sha256-f7+/OXdQEyN9XSkVRDRVUUdNGGEgyu3e/Y2oS7De96Y=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,8 @@ buildNpmPackage rec {
-     copyDesktopItems
-   ];
- 
--  npmDepsHash = "sha256-Do5IJvd5ZXDgByKK1Elg0W2SZxeDH8OORloDuT9mIN4=";
-+  npmDepsHash = "sha256-OSrX/H1m89GLIznP8/Q1pVDgrlfp55ZUnYjyQIwlJi4=";
-+  makeCacheWritable = true;
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
- 
+diff --git a/pkgs/by-name/tk/tkgl/package.nix b/pkgs/by-name/tk/tkgl/package.nix
+new file mode 100644
+index 000000000000..ba5497bf588e
+--- /dev/null
++++ b/pkgs/by-name/tk/tkgl/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  tcl,
++  fetchFromGitHub,
++  autoreconfHook,
++  tk,
++  libGL,
++}:
++
++tcl.mkTclDerivation {
++  pname = "tkgl";
++  version = "1.2.1-unstable-2025-06-01";
++
++  src = fetchFromGitHub {
++    owner = "3-manifolds";
++    repo = "TkGL";
++    rev = "45bf16e6c28a070c70fc9a0eb8c47a0b6ff8a2e3";
++    hash = "sha256-AA5LZGhMTWmTZqI/wtycUYLsUe9BwO3voGMS7vGlCM0=";
++  };
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace configure.ac \
++      --replace-fail "-arch x86_64 -arch arm64" ""
++  '';
++
++  configureFlags = [
++    "--with-tk=${lib.getLib tk}/lib"
++    "--with-tkinclude=${lib.getDev tk}/include"
++  ];
++
++  installTargets = [
++    "install-lib-binaries"
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    tk
++    libGL
++  ];
++
++  meta = {
++    description = "OpenGL drawing surface for Tk 8 and 9";
++    homepage = "https://github.com/3-manifolds/TkGL";
++    license = lib.licenses.tcltk;
++    maintainers = with lib.maintainers; [ noiioiu ];
++  };
++}
