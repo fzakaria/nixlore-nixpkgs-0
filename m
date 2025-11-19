@@ -1,132 +1,55 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.eamodio.gitlens: fix build, disable minification
-Date: Wed, 19 Nov 2025 10:36:35 +0000
-Message-ID: <463145.patch.6019e413b8e0@nixpkgs.nixlore.dev>
-In-Reply-To: <463145@nixpkgs.nixlore.dev>
-References: <463145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] thunderbird-140-unwrapped: 140.3.1esr -> 140.5.0esr
+Date: Wed, 19 Nov 2025 10:38:30 +0000
+Message-ID: <463146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463145/commits/6019e413b8e0fdfa4899a00ed513ad57df04092f
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463146
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/eamodio.gitlens/default.nix    |  4 +
- .../gitlens-disable-swc-minification.patch    | 91 +++++++++++++++++++
- 2 files changed, 95 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/eamodio.gitlens/gitlens-disable-swc-minification.patch
+Backports #453456 and #462621 to release-25.05.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
-index e6adba435fe6..8cf9c227b22c 100644
---- a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
-@@ -22,6 +22,10 @@ let
-       hash = "sha256-9XEv50WIG1BJenY9MswES6d72Ead2VqW5dgBr7Eu8ek=";
-     };
- 
-+    patches = [
-+      ./gitlens-disable-swc-minification.patch
-+    ];
-+
-     pnpmDeps = pnpm.fetchDeps {
-       inherit (finalAttrs) pname version src;
-       fetcherVersion = 2;
-diff --git a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/gitlens-disable-swc-minification.patch b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/gitlens-disable-swc-minification.patch
-new file mode 100644
-index 000000000000..4124ce41ce39
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/gitlens-disable-swc-minification.patch
-@@ -0,0 +1,91 @@
-+diff --git a/webpack.config.mjs b/webpack.config.mjs
-+index 9d3de47..926fb40 100644
-+--- a/webpack.config.mjs
-++++ b/webpack.config.mjs
-+@@ -259,31 +259,7 @@ function getExtensionConfig(target, mode, env) {
-+ 			path: target === 'webworker' ? path.join(__dirname, 'dist', 'browser') : path.join(__dirname, 'dist'),
-+ 		},
-+ 		optimization: {
-+-			minimizer: [
-+-				new TerserPlugin({
-+-					minify: TerserPlugin.swcMinify,
-+-					extractComments: false,
-+-					parallel: true,
-+-					terserOptions: {
-+-						compress: {
-+-							drop_debugger: true,
-+-							drop_console: true,
-+-							ecma: 2020,
-+-							// Keep the class names otherwise @log won't provide a useful name
-+-							keep_classnames: true,
-+-							module: true,
-+-						},
-+-						format: {
-+-							comments: false,
-+-							ecma: 2020,
-+-						},
-+-						mangle: {
-+-							// Keep the class names otherwise @log won't provide a useful name
-+-							keep_classnames: true,
-+-						},
-+-					},
-+-				}),
-+-			],
-++			minimizer: [],
-+ 			splitChunks:
-+ 				target === 'webworker'
-+ 					? false
-+@@ -576,52 +552,7 @@ function getWebviewConfig(webviews, overrides, mode, env) {
-+ 			outputModule: true,
-+ 		},
-+ 		optimization: {
-+-			minimizer:
-+-				mode === 'production'
-+-					? [
-+-							new TerserPlugin({
-+-								minify: TerserPlugin.swcMinify,
-+-								extractComments: false,
-+-								parallel: true,
-+-								terserOptions: {
-+-									compress: {
-+-										drop_debugger: true,
-+-										drop_console: true,
-+-										ecma: 2020,
-+-										// Keep the class names otherwise @log won't provide a useful name
-+-										keep_classnames: true,
-+-										module: true,
-+-									},
-+-									format: {
-+-										comments: false,
-+-										ecma: 2020,
-+-									},
-+-									mangle: {
-+-										// Keep the class names otherwise @log won't provide a useful name
-+-										keep_classnames: true,
-+-									},
-+-								},
-+-							}),
-+-							new ImageMinimizerPlugin({
-+-								deleteOriginalAssets: true,
-+-								generator: [imageGeneratorConfig],
-+-							}),
-+-							new CssMinimizerPlugin({
-+-								minimizerOptions: {
-+-									preset: [
-+-										'cssnano-preset-advanced',
-+-										{
-+-											autoprefixer: false,
-+-											discardUnused: false,
-+-											mergeIdents: false,
-+-											reduceIdents: false,
-+-											zindex: false,
-+-										},
-+-									],
-+-								},
-+-							}),
-+-						]
-+-					: [],
-++			minimizer: [],
-+ 			splitChunks: {
-+ 				// Disable all non-async code splitting
-+ 				// chunks: () => false,
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463146
+base-commit: 2e948201e2d01325521b131f02dee4079f2a0fdf
