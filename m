@@ -1,55 +1,37 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/redis: avoid creating unneeded users/groups
-Date: Wed, 19 Nov 2025 05:15:54 +0000
-Message-ID: <463088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/redis: avoid creating unneeded users/groups
+Date: Wed, 19 Nov 2025 05:15:55 +0000
+Message-ID: <463088.patch.24c247ab97bd@nixpkgs.nixlore.dev>
+In-Reply-To: <463088@nixpkgs.nixlore.dev>
+References: <463088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463088/commits/24c247ab97bd95acc523b735870b1c3d6c0b99d8
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `config.services.redis.servers.foo.user` is set to something other than `redis-foo` then we should probably not be creating a `redis-foo` system user. Likewise for `config.services.redis.servers.foo.group` and the `redis-foo` group.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/databases/redis.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463088
-base-commit: 6aaaa05b53d8dd494574ed2d1b1505e4320d2c94
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index c92ec2508490..157a6c6b84e3 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -479,12 +479,12 @@ in
+         isSystemUser = true;
+         group = redisName name;
+       }
+-    ) enabledServers;
++    ) (lib.filterAttrs (name: conf: conf.user == redisName name) enabledServers);
+     users.groups = lib.mapAttrs' (
+       name: conf:
+       lib.nameValuePair (redisName name) {
+       }
+-    ) enabledServers;
++    ) (lib.filterAttrs (name: conf: conf.group == redisName name) enabledServers);
+ 
+     systemd.services = lib.mapAttrs' (
+       name: conf:
