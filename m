@@ -1,53 +1,47 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "Konstantin Bogdanov" <konstantin@clickhouse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse, clickhouse-lts: fix darwin builds
-Date: Wed, 19 Nov 2025 00:27:17 +0000
-Message-ID: <463043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse, clickhouse-lts: fix darwin builds
+Date: Wed, 19 Nov 2025 00:27:18 +0000
+Message-ID: <463043.patch.8a196836aa5b@nixpkgs.nixlore.dev>
+In-Reply-To: <463043@nixpkgs.nixlore.dev>
+References: <463043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463043/commits/8a196836aa5b9458c5c4b1fa5f6c6b13363ababa
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/clickhouse/generic.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463043
-base-commit: ee09932cedcef15aaf476f9343d1dea2cb77e261
+diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+index 72129d8a2b9b..6d15727f68d0 100644
+--- a/pkgs/by-name/cl/clickhouse/generic.nix
++++ b/pkgs/by-name/cl/clickhouse/generic.nix
+@@ -125,7 +125,7 @@ llvmStdenv.mkDerivation (finalAttrs: {
+     lib.optional (lib.versions.majorMinor version == "25.8") (fetchpatch {
+       # Disable building WASM lexer
+       url = "https://github.com/ClickHouse/ClickHouse/commit/67a42b78cdf1c793e78c1adbcc34162f67044032.patch";
+-      sha256 = "7VF+JSztqTWD+aunCS3UVNxlRdwHc2W5fNqzDyeo3Fc=";
++      hash = "sha256-7VF+JSztqTWD+aunCS3UVNxlRdwHc2W5fNqzDyeo3Fc=";
+     })
+     ++
+ 
+@@ -133,8 +133,13 @@ llvmStdenv.mkDerivation (finalAttrs: {
+         (fetchpatch {
+           # Do not intercept memalign on darwin
+           url = "https://github.com/ClickHouse/ClickHouse/commit/0cfd2dbe981727fb650f3b9935f5e7e7e843180f.patch";
+-          sha256 = "1iNYZbugX2g2dxNR1ZiUthzPnhLUR8g118aG23yhgUo=";
+-        });
++          hash = "sha256-1iNYZbugX2g2dxNR1ZiUthzPnhLUR8g118aG23yhgUo=";
++        })
++    ++ lib.optional (!lib.versionAtLeast version "25.11" && stdenv.hostPlatform.isDarwin) (fetchpatch {
++      # Remove flaky macOS SDK version detection
++      url = "https://github.com/ClickHouse/ClickHouse/commit/11e172a37bd0507d595d27007170090127273b33.patch";
++      hash = "sha256-oI7MrjMgJpIPTsci2IqEOs05dUGEMnjI/WqGp2N+rps=";
++    });
+ 
+   postPatch = ''
+     patchShebangs src/ utils/
