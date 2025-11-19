@@ -1,15 +1,18 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] [25.05] {electron-source.electron_39,electron_39-bin,electron-chromedriver_39}: init at 39.2.3, electron-{source,bin,chromedriver}: updates
-Date: Wed, 19 Nov 2025 13:45:17 +0000
-Message-ID: <462845.c3552792751@nixpkgs.nixlore.dev>
-In-Reply-To: <462845@nixpkgs.nixlore.dev>
-References: <462845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: fetch patch fixing CVE-2025-12863 in xmlSetTreeDoc
+Date: Wed, 19 Nov 2025 13:45:18 +0000
+Message-ID: <463018.c3552792864@nixpkgs.nixlore.dev>
+In-Reply-To: <463018@nixpkgs.nixlore.dev>
+References: <463018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462845#issuecomment-3552792751
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463018#issuecomment-3552792864
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@floki I've tested your `netron` backport PR https://github.com/NixOS/nixpkgs/pull/462578 on top of this one on a 25.05 host, `netron` 8.7.3 starts fine for me.
+https://gitlab.gnome.org/GNOME/libxml2/-/issues/1012#note_2608283
+The supposed libxml2 vulnerability is now contested by the main developer, saying  it isn't even a vulnerability and instead is documented behavior. We *might not* actually have to do anything.
+
+And the breaks do exist, there is more breaks in the upstream CI. I no longer feel confident in merging this. Debian using this patch had lent credibility, but i guess it was too early.
