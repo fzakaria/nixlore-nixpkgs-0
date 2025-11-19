@@ -1,15 +1,17 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.{compiler,packages}.microhs: init at 0.15.4.0
-Date: Wed, 19 Nov 2025 22:28:06 +0000
-Message-ID: <460845.c3554881507@nixpkgs.nixlore.dev>
-In-Reply-To: <460845@nixpkgs.nixlore.dev>
-References: <460845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/polkit: reload if rule-file was changed
+Date: Wed, 19 Nov 2025 23:26:01 +0000
+Message-ID: <460903.r3485110381@nixpkgs.nixlore.dev>
+In-Reply-To: <460903@nixpkgs.nixlore.dev>
+References: <460903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460845#issuecomment-3554881507
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460903#pullrequestreview-3485110381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is 0.14.15.0, which will fail with the fix. But that only matters if I don't update the Hugs patch to 0.14.25.0 as I look into dropping the older versions.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
