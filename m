@@ -1,46 +1,49 @@
-From: "aleksana" <me@aleksana.moe>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pyfa: fix build
-Date: Wed, 19 Nov 2025 16:56:08 +0000
-Message-ID: <463237.patch.7a075fb607e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] jellyfin-web: 10.11.2 -> 10.11.3
+Date: Wed, 19 Nov 2025 16:56:09 +0000
+Message-ID: <463237.patch.2ab9734113b2@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/7a075fb607e0836146fa4ae4faab11300ccfa1cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/2ab9734113b29aea70630ad179c33c4f35721af2
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyfa/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/je/jellyfin-web/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index c505bdb229b2..c9a94a2425ba 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -5,6 +5,7 @@
-   gsettings-desktop-schemas,
-   adwaita-icon-theme,
-   wrapGAppsHook3,
-+  gobject-introspection,
-   gdk-pixbuf,
-   makeDesktopItem,
-   copyDesktopItems,
-@@ -51,6 +52,7 @@ python3Packages.buildPythonApplication rec {
-     numpy
-     python-jose
-     requests-cache
-+    pygobject3
-   ];
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index 180f8504ab23..c0dcafedf66b 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ buildNpmPackage rec {
+   pname = "jellyfin-web";
+-  version = "10.11.2";
++  version = "10.11.3";
  
-   buildInputs = [
-@@ -62,6 +64,7 @@ python3Packages.buildPythonApplication rec {
-   dontWrapGApps = true;
-   nativeBuildInputs = [
-     python3Packages.pyinstaller
-+    gobject-introspection
-     wrapGAppsHook3
-     copyDesktopItems
-   ];
+   src =
+     assert version == jellyfin.version;
+@@ -21,7 +21,7 @@ buildNpmPackage rec {
+       owner = "jellyfin";
+       repo = "jellyfin-web";
+       rev = "v${version}";
+-      hash = "sha256-xgZ2fh2dMpcvXXUWcZSvcARm4Qy8qgi8T5nFyk+sOgs=";
++      hash = "sha256-rsAxV3ABO1HYnVsvsIMMoWizPuFL0GyfKNUGYkqFxBc=";
+     };
+ 
+   nodejs = nodejs_20; # does not build with 22
+@@ -31,7 +31,7 @@ buildNpmPackage rec {
+       --replace-fail "git describe --always --dirty" "echo ${src.rev}" \
+   '';
+ 
+-  npmDepsHash = "sha256-Uikude8cNBA79KNPf6D0McwR/AoaaWJVMw2Q08AiK3U=";
++  npmDepsHash = "sha256-OLFjeCgq2c4d22L6yt7ihPuZiwsR1txZpjniuf/0L0I=";
+ 
+   preBuild = ''
+     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
