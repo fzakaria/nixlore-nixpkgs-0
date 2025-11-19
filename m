@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ca-certs-nss: 3.117 -> 3.118
-Date: Wed, 19 Nov 2025 10:45:11 +0000
-Message-ID: <463150.patch.12ec90cd783e@nixpkgs.nixlore.dev>
-In-Reply-To: <463150@nixpkgs.nixlore.dev>
-References: <463150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosmee: 0.28.1 -> 0.28.2
+Date: Wed, 19 Nov 2025 10:47:12 +0000
+Message-ID: <463141.r3482025064@nixpkgs.nixlore.dev>
+In-Reply-To: <463141@nixpkgs.nixlore.dev>
+References: <463141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463150/commits/12ec90cd783e6ba619d58a7ab4ea0af3016adb5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463141#pullrequestreview-3482025064
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ca-certs-nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-index 506853cc491e..f1490b40b85a 100644
---- a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-+++ b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-@@ -14,13 +14,13 @@
- 
- buildDunePackage rec {
-   pname = "ca-certs-nss";
--  version = "3.117";
-+  version = "3.118";
- 
-   minimalOCamlVersion = "4.13";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ca-certs-nss/releases/download/v${version}/ca-certs-nss-${version}.tbz";
--    hash = "sha256-SdcTJ3Og5h5XvqnDqp1flw/hwLWINjlqeT/vIwAg380=";
-+    hash = "sha256-BthKUUeuf3jFRmQzw0U9SEbvRqcVc1UKHmb4+YePRio=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
