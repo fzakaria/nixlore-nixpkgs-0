@@ -1,31 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.260.0 -> 0.261.0
-Date: Wed, 19 Nov 2025 22:06:06 +0000
-Message-ID: <463277.c3554813444@nixpkgs.nixlore.dev>
-In-Reply-To: <463277@nixpkgs.nixlore.dev>
-References: <463277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Wed, 19 Nov 2025 22:06:12 +0000
+Message-ID: <463237.rc2543714502@nixpkgs.nixlore.dev>
+In-Reply-To: <463237.r3484916673@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev> <463237.r3484916673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463277#issuecomment-3554813444
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543714502
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
+> diff --git a/pkgs/by-name/pr/projtlauncher/package.nix b/pkgs/by-name/pr/projtlauncher/package.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +) "textToSpeechSupport only has an effect on Linux.";
+> +
+> +let
+> +  projtlauncher' = projtlauncher-unwrapped.override { inherit msaClientID gamemodeSupport; };
+> +in
+> +
+> +symlinkJoin {
+> +  pname = "projtlauncher";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
+```suggestion
+  pname = "projtlauncher-wrapped";
+```
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+So it is clearer to people with nom or looking at the actual derivation that it is in fact a wrapper.
