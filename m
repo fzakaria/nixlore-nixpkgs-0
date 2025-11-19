@@ -1,27 +1,16 @@
 From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitchrevived: init
-Date: Wed, 19 Nov 2025 17:34:52 +0000
-Message-ID: <463239.rc2542972818@nixpkgs.nixlore.dev>
-In-Reply-To: <463239.patch.c2b83d456850@nixpkgs.nixlore.dev>
-References: <463239@nixpkgs.nixlore.dev> <463239.patch.c2b83d456850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Wed, 19 Nov 2025 17:36:39 +0000
+Message-ID: <463237.c3553913974@nixpkgs.nixlore.dev>
+In-Reply-To: <463237@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463239#discussion_r2542972818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#issuecomment-3553913974
 X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nitchrevived/package.nix b/pkgs/by-name/ni/nitchrevived/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "nitchrevived";
-> +  version = "0.1.7.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/gnuvalerie/nitchrevived/raw/binary/bin/nitchrevived";
-
-Why are you not building it from source?
+1. Use a proper title for the PR. It seems like you're introducing a new package, mention that.
+2. Squash commits and use a proper commit message..
