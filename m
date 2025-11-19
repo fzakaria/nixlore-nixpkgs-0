@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ekey-bionyxpy: init at 1.0.0
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.card-mod: 3.4.6 -> 4.0.0
 Date: Wed, 19 Nov 2025 02:28:09 +0000
-Message-ID: <462778.merged.1763519289@nixpkgs.nixlore.dev>
-In-Reply-To: <462778@nixpkgs.nixlore.dev>
-References: <462778@nixpkgs.nixlore.dev>
+Message-ID: <463055.merged.1763519289@nixpkgs.nixlore.dev>
+In-Reply-To: <463055@nixpkgs.nixlore.dev>
+References: <463055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463055
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f273810f3fc5e4fa2b64507feca42e29a401d1d.
+Merged into master as 4ec0630aaf8c2dd61414d22538a2f276df85a628.
