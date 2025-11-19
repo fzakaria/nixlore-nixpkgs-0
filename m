@@ -1,48 +1,91 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python313Packages.channels: modernize
-Date: Wed, 19 Nov 2025 16:55:57 +0000
-Message-ID: <463237.patch.269935eab0e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.pentapy: init at 1.4.1
+Date: Wed, 19 Nov 2025 16:55:58 +0000
+Message-ID: <463237.patch.fdefc0e1b2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/269935eab0e3d429df01738de8efd7e7bc5f2040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/fdefc0e1b2cca300f19df4d6583dbbeb17b7a803
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/channels/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ .../python-modules/pentapy/default.nix        | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pentapy/default.nix
 
-diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
-index b1bf56b20ab0..efa8886f633b 100644
---- a/pkgs/development/python-modules/channels/default.nix
-+++ b/pkgs/development/python-modules/channels/default.nix
-@@ -9,7 +9,6 @@
-   pytest-asyncio,
-   pytest-django,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/pentapy/default.nix b/pkgs/development/python-modules/pentapy/default.nix
+new file mode 100644
+index 000000000000..10132fe67107
+--- /dev/null
++++ b/pkgs/development/python-modules/pentapy/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  cython,
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
++  numpy,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pentapy";
++  version = "1.4.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "GeoStat-Framework";
++    repo = "pentapy";
++    tag = "v${version}";
++    hash = "sha256-lw512rZCrwumDunoWFfd0HxCv0HAn/bAmIz8l8VeBP8=";
++  };
++
++  build-system = [
++    cython
++    numpy
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    numpy
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "A Python toolbox for pentadiagonal linear systems";
++    homepage = "https://github.com/GeoStat-Framework/pentapy";
++    changelog = "https://github.com/GeoStat-Framework/pentapy/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    teams = [ lib.teams.geospatial ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05598010be5c..99063ca44ce4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11804,6 +11804,8 @@ self: super: with self; {
  
-@@ -18,8 +17,6 @@ buildPythonPackage rec {
-   version = "4.3.2";
-   pyproject = true;
+   pendulum = callPackage ../development/python-modules/pendulum { };
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = "channels";
-@@ -56,7 +53,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Brings event-driven capabilities to Django with a channel system";
-     homepage = "https://github.com/django/channels";
--    changelog = "https://github.com/django/channels/blob/${version}/CHANGELOG.txt";
-+    changelog = "https://github.com/django/channels/blob/${src.tag}/CHANGELOG.txt";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
-   };
++  pentapy = callPackage ../development/python-modules/pentapy { };
++
+   pep440 = callPackage ../development/python-modules/pep440 { };
+ 
+   pep517 = callPackage ../development/python-modules/pep517 { };
