@@ -1,56 +1,15 @@
-From: "ruiiiijiiiiang" <ruiiiijiiiiang@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] noxdir: 0.9.0 -> 0.10.0
-Date: Wed, 19 Nov 2025 04:36:16 +0000
-Message-ID: <463081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] podman-desktop: 1.22.1 -> 1.23.1, update fetcherVersion
+Date: Wed, 19 Nov 2025 04:37:49 +0000
+Message-ID: <463074.c3550738346@nixpkgs.nixlore.dev>
+In-Reply-To: <463074@nixpkgs.nixlore.dev>
+References: <463074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463081
-X-GitHub-Login: ruiiiijiiiiang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074#issuecomment-3550738346
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Release notes: https://github.com/crumbyte/noxdir/releases/tag/v0.10.0
-- Remove -race flag from tests to fix build (ThreadSanitizer allocation failures in Nix sandbox)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [X] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [X] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463081
-base-commit: 19e62745ca33d75a23f50a7adfaf779124e57127
+I think we hit https://github.com/electron/electron/pull/48975
