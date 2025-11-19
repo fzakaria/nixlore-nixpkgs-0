@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-swap: 165 -> 172
-Date: Wed, 19 Nov 2025 10:36:08 +0000
-Message-ID: <454219.c3551987861@nixpkgs.nixlore.dev>
-In-Reply-To: <454219@nixpkgs.nixlore.dev>
-References: <454219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: migrate from pkgs/games to pkgs/by-name
+Date: Wed, 19 Nov 2025 18:13:07 +0000
+Message-ID: <454406.closed.1763575987@nixpkgs.nixlore.dev>
+In-Reply-To: <454406@nixpkgs.nixlore.dev>
+References: <454406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454219#issuecomment-3551987861
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454406
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@podium868909 it looks like you missed the invitation to the nixpkgs-maintainers team when you became a maintainer. That's why you can't requested for review by CI on these PRs. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for details.
+Closed without merging.
