@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shpool: 0.9.2 -> 0.9.3
-Date: Wed, 19 Nov 2025 20:07:35 +0000
-Message-ID: <463274.r3484548432@nixpkgs.nixlore.dev>
-In-Reply-To: <463274@nixpkgs.nixlore.dev>
-References: <463274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: move to earthbuild 0.8.17
+Date: Wed, 19 Nov 2025 20:08:02 +0000
+Message-ID: <463269.c3554442938@nixpkgs.nixlore.dev>
+In-Reply-To: <463269@nixpkgs.nixlore.dev>
+References: <463269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463274#pullrequestreview-3484548432
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463269#issuecomment-3554442938
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+The new docker image: `    "-X main.DefaultBuildkitdImage=docker.io/earthbuild/buildkitd:v${version}"`
+lacks 0.8.15 version and 0.8.17 is still in a pre-release state. This PR should probably wait until 0.8.17 is released.
