@@ -1,62 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_39{,-bin}: 39.2.0 -> 39.2.2
-Date: Wed, 19 Nov 2025 09:38:30 +0000
-Message-ID: <463086.c3551754799@nixpkgs.nixlore.dev>
-In-Reply-To: <463086@nixpkgs.nixlore.dev>
-References: <463086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslviewer: Force ffmpeg v7 as it fails to build with v8
+Date: Wed, 19 Nov 2025 09:50:54 +0000
+Message-ID: <463114.c3551805945@nixpkgs.nixlore.dev>
+In-Reply-To: <463114@nixpkgs.nixlore.dev>
+References: <463114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463086#issuecomment-3551754799
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463114#issuecomment-3551805945
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 463086`
-Commit: `278ad2e17f80ad2728a8062e077d1ac545f8120c`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- electron_39
-- netron
-
-  :white_check_mark: 2 packages built:
-
-- electron-chromedriver_39
-- electron_39-bin
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- electron_39
-- netron
-
-  :white_check_mark: 2 packages built:
-
-- electron-chromedriver_39
-- electron_39-bin
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- electron-chromedriver_39
-- electron_39 (electron_39-bin)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- electron-chromedriver_39
-- electron_39 (electron_39-bin)
+This builds fine with ffmpeg 7, but what it fails to build with is ffmpeg 8, which is the ffmpeg version we recently updated too.
