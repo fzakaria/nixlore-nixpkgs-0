@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] arkade: 0.11.51 -> 0.11.59
-Date: Wed, 19 Nov 2025 16:57:26 +0000
-Message-ID: <463237.patch.7bad01d7b2e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.langchain-core: 1.0.0 -> 1.0.7
+Date: Wed, 19 Nov 2025 16:57:27 +0000
+Message-ID: <463237.patch.4fe9dd2e4355@nixpkgs.nixlore.dev>
 In-Reply-To: <463237@nixpkgs.nixlore.dev>
 References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/7bad01d7b2e8932d21acf032ef8b128d418dfe50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237/commits/4fe9dd2e435525994002bdc0f70ae9c669286f93
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arkade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/langchain-core/default.nix          | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
-index c93acbe332ef..4996a8b7ae1e 100644
---- a/pkgs/by-name/ar/arkade/package.nix
-+++ b/pkgs/by-name/ar/arkade/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index 3b103a45a49d..c7584512fb76 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -36,25 +36,20 @@
  
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.11.51";
-+  version = "0.11.59";
+ buildPythonPackage rec {
+   pname = "langchain-core";
+-  version = "1.0.0";
++  version = "1.0.7";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     tag = version;
--    hash = "sha256-So7ZudZFOC6ImnHfvb+/FxpN0cNVeD2EW+Mu4Y3VPj8=";
-+    hash = "sha256-tmn75g4hfayU7zDaP7QPIv46tHHxFgB0ebATS+fYHgI=";
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-core==${version}";
+-    hash = "sha256-/V2xwpVIR7AWkN85D51LYokMrTrnJlIkGr0q1ztVh8A=";
++    hash = "sha256-esMMA9z8z9Q909buPGZP1jujEWzdXT+Mxlwvjz0XqKk=";
    };
  
-   env.CGO_ENABLED = 0;
+   sourceRoot = "${src.name}/libs/core";
+ 
+   build-system = [ hatchling ];
+ 
+-  pythonRelaxDeps = [
+-    "packaging"
+-    "tenacity"
+-  ];
+-
+   dependencies = [
+     jsonpatch
+     langsmith
+@@ -74,7 +69,6 @@ buildPythonPackage rec {
+     blockbuster
+     freezegun
+     grandalf
+-    httpx
+     langchain-tests
+     numpy
+     pytest-asyncio
