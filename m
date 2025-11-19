@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: move forgejo release note specific to NixOS
-Date: Wed, 19 Nov 2025 09:47:51 +0000
-Message-ID: <458052.merged.1763545671@nixpkgs.nixlore.dev>
-In-Reply-To: <458052@nixpkgs.nixlore.dev>
-References: <458052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olvid: 2.5.1 -> 2.7.0
+Date: Wed, 19 Nov 2025 11:03:53 +0000
+Message-ID: <457558.c3552089721@nixpkgs.nixlore.dev>
+In-Reply-To: <457558@nixpkgs.nixlore.dev>
+References: <457558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458052
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457558#issuecomment-3552089721
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abe0f4b0a8e95d5b3ddaebbc35f69525c64873b7.
+@Rookeur it looks like you missed the invitation to the nixpkgs-maintainers team when you became a maintainer. That's why you can't requested for review by CI on these PRs and also can't use the merge-bot. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for details.
