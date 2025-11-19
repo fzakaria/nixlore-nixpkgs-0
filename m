@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flax: 0.12.0 -> 0.12.1
-Date: Wed, 19 Nov 2025 23:07:45 +0000
-Message-ID: <463316.c3555010074@nixpkgs.nixlore.dev>
-In-Reply-To: <463316@nixpkgs.nixlore.dev>
-References: <463316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bash: don't explicitly set checkwinsize in bash profile
+Date: Wed, 19 Nov 2025 23:08:29 +0000
+Message-ID: <463317.closed.1763593709@nixpkgs.nixlore.dev>
+In-Reply-To: <463317@nixpkgs.nixlore.dev>
+References: <463317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463316#issuecomment-3555010074
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #463012
+Closed without merging.
