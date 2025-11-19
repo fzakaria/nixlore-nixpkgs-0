@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 4.0.14 -> 5.0.10
-Date: Wed, 19 Nov 2025 23:38:19 +0000
-Message-ID: <461983.rc2543884015@nixpkgs.nixlore.dev>
-In-Reply-To: <461983.patch.3e45e1b388e5@nixpkgs.nixlore.dev>
-References: <461983@nixpkgs.nixlore.dev> <461983.patch.3e45e1b388e5@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: build failures
+Date: Wed, 19 Nov 2025 23:47:38 +0000
+Message-ID: <461605.c3555104012@nixpkgs.nixlore.dev>
+In-Reply-To: <461605@nixpkgs.nixlore.dev>
+References: <461605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461983#discussion_r2543884015
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3555104012
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana-image-renderer.nix b/nixos/modules/services/monitoring/grafana-image-renderer.nix
-> @@ -2,97 +2,178 @@
-> [...]
->  }:
->  let
->    cfg = config.services.grafana-image-renderer;
->  
-> -  format = pkgs.formats.json { };
-> -
-> -  configFile = format.generate "grafana-image-renderer-config.json" cfg.settings;
-> +  format = {
+```
+Nov 19 18:46:13 racecar open-webui[926388]: ModuleNotFoundError: No module named 'langchain.text_splitter'
+Nov 19 18:46:13 racecar systemd[1]: open-webui.service: Main process exited, code=exited, status=1/FAILURE
+```
 
-I assume you already checked that we do not have a library function which could replace this.
+Seems like `langchain.text_splitter` is still a missing dependency.
