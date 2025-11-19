@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2patool: 0.26.1 -> 0.26.5
-Date: Wed, 19 Nov 2025 11:23:40 +0000
-Message-ID: <463157.patch.b8c7cd4bd376@nixpkgs.nixlore.dev>
-In-Reply-To: <463157@nixpkgs.nixlore.dev>
-References: <463157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celluloid: disable youtubeSupport by default
+Date: Wed, 19 Nov 2025 11:32:26 +0000
+Message-ID: <463121.rc2541620550@nixpkgs.nixlore.dev>
+In-Reply-To: <463121.patch.9571e829011d@nixpkgs.nixlore.dev>
+References: <463121@nixpkgs.nixlore.dev> <463121.patch.9571e829011d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463157/commits/b8c7cd4bd37639151f8c9c219e70975e059a3950
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463121#discussion_r2541620550
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2patool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ce/celluloid/package.nix b/pkgs/by-name/ce/celluloid/package.nix
+> @@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      libGL
+>      libadwaita
+>      libepoxy
+> -    mpv
+> +    (mpv.override { inherit youtubeSupport; })
 
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index 5eb0c9e08e98..56f4620e854a 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "c2patool";
--  version = "0.26.1";
-+  version = "0.26.5";
- 
-   src = fetchFromGitHub {
-     owner = "contentauth";
-     repo = "c2pa-rs";
-     tag = "c2patool-v${finalAttrs.version}";
--    hash = "sha256-AmwtvFBN5r4DRuLgxn0q66TD9lzwUdEUVtkG1L0ceHw=";
-+    hash = "sha256-l21tGPvbHgJOBzK+RQTa8RpeKJ8A/K6Z6CsPAjLTCUw=";
-   };
- 
--  cargoHash = "sha256-6gpTFgzfE3Tuhl5YiumxcmWJFBgo5cTQaXMWl9twQtc=";
-+  cargoHash = "sha256-T3cpfujue5tMAiCCqOprG+rfqACiw4OLMsbOr2G23Jc=";
- 
-   # use the non-vendored openssl
-   env.OPENSSL_NO_VENDOR = 1;
+I think even `mpv-unwrapped` would work correctly here, and maybe that's intended (as it's using mpv's libraries)
