@@ -1,17 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add ProjT Launcher
-Date: Wed, 19 Nov 2025 19:28:38 +0000
-Message-ID: <463237.c3554304146@nixpkgs.nixlore.dev>
-In-Reply-To: <463237@nixpkgs.nixlore.dev>
-References: <463237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher{,-unwrapped}: add missing licenses
+Date: Wed, 19 Nov 2025 19:29:12 +0000
+Message-ID: <463257.rc2543290279@nixpkgs.nixlore.dev>
+In-Reply-To: <463257.patch.23663b83da43@nixpkgs.nixlore.dev>
+References: <463257@nixpkgs.nixlore.dev> <463257.patch.23663b83da43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#issuecomment-3554304146
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463257#discussion_r2543290279
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did you mark in your PR description that you ran core/lib tests? This does not affect those parts of the code, and would be irrelevant for this PR.
+> diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+> @@ -109,7 +109,43 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      asl20
+> +      # Prism Launcher assets
+> +      cc-by-sa-40
+> +      # LibNBT++, Oxygen Icons
+> +      lgpl3Plus
+> +      # rainbow
+> +      lgpl2Plus
+> +      # libqrencode, mingw
 
-Also, from looking at build logs, the upstream repository's only changes are updating the branding. I don't see any technical changes that would make this compelling to include in nixpkgs at this time. We don't have to include every single piece of software, and I'm also hesitant to package software whose first release was just 3 days ago(at the time of writing) and that does not have a practical technical benefit to being used over the original upstream project.
+libqrencode has never been checked into Prism's source tree, and the MinGW runtime would be dynamically linked to in Nixpkgs
