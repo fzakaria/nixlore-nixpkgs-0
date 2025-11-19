@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgedit-gfls: 0.3.0 -> 0.3.1
-Date: Wed, 19 Nov 2025 19:29:53 +0000
-Message-ID: <463267.patch.39e645995705@nixpkgs.nixlore.dev>
-In-Reply-To: <463267@nixpkgs.nixlore.dev>
-References: <463267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rsshub: fix __dirname not defined and change maintainer; 0-unstable-2025-05-31 -> 0-unstable-2025-11-28
+Date: Wed, 19 Nov 2025 19:31:01 +0000
+Message-ID: <463265.r3484404344@nixpkgs.nixlore.dev>
+In-Reply-To: <463265@nixpkgs.nixlore.dev>
+References: <463265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463267/commits/39e645995705ba7113077a528f42f42effba576b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463265#pullrequestreview-3484404344
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgedit-gfls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libgedit-gfls/package.nix b/pkgs/by-name/li/libgedit-gfls/package.nix
-index 02000133db28..2cc1093e87ac 100644
---- a/pkgs/by-name/li/libgedit-gfls/package.nix
-+++ b/pkgs/by-name/li/libgedit-gfls/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgedit-gfls";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "gedit";
-     repo = "libgedit-gfls";
-     tag = finalAttrs.version;
--    hash = "sha256-X56QPcmNB0Ey+kzSqDnb6/j6/w7IU7MFSAxW8mX8I3w=";
-+    hash = "sha256-HBXOphDvFwXea0mlfPqPtaXgNpAZyHYwuHBn5f7hPso=";
-   };
- 
-   nativeBuildInputs = [
+Diff looks good. Sorry, I haven't used this package for a long time, it would be great if you can also remove me from meta.maintainers.
+
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
