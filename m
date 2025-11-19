@@ -1,86 +1,55 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "montchr" <montchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: at-spi2-atk/at-spi2-core on staging-next
-Date: Wed, 19 Nov 2025 10:48:17 +0000
-Message-ID: <463151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: rename montchr to astratagem
+Date: Wed, 19 Nov 2025 10:49:46 +0000
+Message-ID: <463152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463151
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463152
+X-GitHub-Login: montchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+I renamed my GitHub user from @montchr to @astratagem (squatting on the old name still).  This PR updates references to my username in the repo.  I also changed my email address in the maintainers file.
 
-### Steps to reproduce
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-git checkout staging-next
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-build the package
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-error: Cannot build '/nix/store/fjwsagyhj341k0bc9msr7192krz0iwhf-at-spi2-core-2.58.1.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/2nrcjz3v4qlfi4gv7iab36gqbk6skbyg-at-spi2-core-2.58.1-dev
-         /nix/store/xjp2jaxlbxl3jm7s75vlh1x26fzysc4y-at-spi2-core-2.58.1
-       Last 11 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/7w24q7ach15pv9qd0c7jjx2i0bww40lv-at-spi2-core-2.58.1.tar.xz
-       > source root is at-spi2-core-2.58.1
-       > setting SOURCE_DATE_EPOCH to timestamp 1760129187 of file "at-spi2-core-2.58.1/xml/meson.build"
-       > Running phase: patchPhase
-       > applying patch /nix/store/zd9mjaqf835hvm6p80gkynxpk61lxbf5-timersub.patch
-       > patching file meson.build
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 1 out of 1 hunk ignored -- saving rejects to file meson.build.rej
-       For full logs, run:
-         nix log /nix/store/fjwsagyhj341k0bc9msr7192krz0iwhf-at-spi2-core-2.58.1.drv
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-darwin aarch64 github actions https://github.com/mio-19/nurpkgs/actions/runs/19473732115/job/55727885277
-
-### Notify maintainers
-
-@7c6f434c @bobby285271 @dasj19 @hedning @jtojnar
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/463151
+GitHub: https://github.com/NixOS/nixpkgs/pull/463152
+base-commit: 0aecc7ee33ab7247b5d8b32d5d7cfd9110b8b4bd
