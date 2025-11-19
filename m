@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.{gradio: 5.49.1 -> 6.1.0,gradio-client: 1.12.1 -> 2.0.1,gradio-pdf: 0.0.22 -> 0.0.23}
-Date: Wed, 19 Nov 2025 14:17:06 +0000
-Message-ID: <446537.c3552948604@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 14:17:10 +0000
+Message-ID: <446537.c3552949007@nixpkgs.nixlore.dev>
 In-Reply-To: <446537@nixpkgs.nixlore.dev>
 References: <446537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537#issuecomment-3552948604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537#issuecomment-3552949007
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,9 @@ Command: `nixpkgs-review pr 446537`
 Commit: `7f111be1bb15bbb239da15f3106a86c258b6f643`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 22 packages built:
 
 - python312Packages.gradio
 - python312Packages.gradio-client
@@ -44,3 +44,5 @@ Commit: `7f111be1bb15bbb239da15f3106a86c258b6f643`
 - python313Packages.smolagents.dist
 - python313Packages.txtai
 - python313Packages.txtai.dist
+- rembg
+- rembg.dist
