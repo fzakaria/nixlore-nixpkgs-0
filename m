@@ -1,15 +1,19 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nautilus: artifacts and crash after update to mesa 25.3.0, also affects other GTK4 applications
-Date: Wed, 19 Nov 2025 18:28:34 +0000
-Message-ID: <463220.c3554098754@nixpkgs.nixlore.dev>
-In-Reply-To: <463220@nixpkgs.nixlore.dev>
-References: <463220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Wed, 19 Nov 2025 18:29:44 +0000
+Message-ID: <463237.rc2543128877@nixpkgs.nixlore.dev>
+In-Reply-To: <463237.rc2543118952@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev> <463237.rc2543118952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463220#issuecomment-3554098754
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2543128877
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also affects `rnote`. The above workaround works great, thank you.
+> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
+> @@ -0,0 +1,110 @@
+> +{
+
+Also, please format your files according to our formatting conventions. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#formatting for more help with this.
