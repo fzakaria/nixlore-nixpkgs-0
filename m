@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: add mpv to path
-Date: Wed, 19 Nov 2025 10:10:14 +0000
-Message-ID: <459155.c3551880728@nixpkgs.nixlore.dev>
-In-Reply-To: <459155@nixpkgs.nixlore.dev>
-References: <459155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: 0.17.81 -> 0.17.83
+Date: Wed, 19 Nov 2025 11:24:38 +0000
+Message-ID: <459390.c3552170959@nixpkgs.nixlore.dev>
+In-Reply-To: <459390@nixpkgs.nixlore.dev>
+References: <459390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459155#issuecomment-3551880728
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459390#issuecomment-3552170959
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6079
+@skowalak it looks like you missed the invitation to the nixpkgs-maintainers team when you became a maintainer. That's why you can't requested for review by CI on these PRs. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for details.
