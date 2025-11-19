@@ -1,39 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raspberrypiWirelessFirmware: set sourceProvenance, remove 'with lib'
-Date: Wed, 19 Nov 2025 13:39:44 +0000
-Message-ID: <463190.patch.bf5e371e3c9e@nixpkgs.nixlore.dev>
-In-Reply-To: <463190@nixpkgs.nixlore.dev>
-References: <463190@nixpkgs.nixlore.dev>
+Subject: Re: git.hq.sig7.se blocks connections due to overly strict rate limits
+Date: Wed, 19 Nov 2025 13:40:55 +0000
+Message-ID: <463147.c3552774227@nixpkgs.nixlore.dev>
+In-Reply-To: <463147@nixpkgs.nixlore.dev>
+References: <463147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463190/commits/bf5e371e3c9e6a26db91ae486bd747728e9b536f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463147#issuecomment-3552774227
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> So I think they will block hydra anyway even if it uses less resources.
 
-diff --git a/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix b/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix
-index bfc806b782ed..466f563cc754 100644
---- a/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix
-+++ b/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix
-@@ -53,11 +53,12 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Firmware for builtin Wifi/Bluetooth devices in the Raspberry Pi 3+ and Zero W";
-     homepage = "https://github.com/RPi-Distro/firmware-nonfree";
--    license = licenses.unfreeRedistributableFirmware;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ lopsided98 ];
-+    license = lib.licenses.unfreeRedistributableFirmware;
-+    maintainers = with lib.maintainers; [ lopsided98 ];
-+    platforms = lib.platforms.linux;
-+    sourceProvenance = with lib.sourceTypes; [ binaryFirmware ];
-   };
- }
+They told me they are happy to unblock us, but only if we can assure we'll stop abusing.
