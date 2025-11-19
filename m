@@ -1,24 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-datasets: fetch patch to fix pillow 12 compat
-Date: Wed, 19 Nov 2025 10:09:34 +0000
-Message-ID: <463025.rc2541355725@nixpkgs.nixlore.dev>
-In-Reply-To: <463025.rc2541304405@nixpkgs.nixlore.dev>
-References: <463025@nixpkgs.nixlore.dev> <463025.rc2541304405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rizin: add `binutils` dependency
+Date: Wed, 19 Nov 2025 10:11:07 +0000
+Message-ID: <462846.rc2541361249@nixpkgs.nixlore.dev>
+In-Reply-To: <462846@nixpkgs.nixlore.dev>
+References: <462846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463025#discussion_r2541355725
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462846#discussion_r2541361249
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
-> @@ -143,6 +143,16 @@ buildPythonPackage rec {
->      # RuntimeError: Unable to pickle fn CallableWrapperDoFn...: maximum recursion depth exceeded
->      # https://github.com/tensorflow/datasets/issues/11055
->      "test_download_and_prepare_as_dataset"
-> +
-> +    # TypeError: Cannot handle this data type: (1, 1, 4), <u2
+> diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+> @@ -107,6 +108,7 @@ let
+>        xxHash
+>        xz
+>        zstd
+> +      binutils
 
-Usually I do it, but lately there were so many broken packages to deal with that I wanted to iterate slightly faster.
-But anyway, I reported the issue upstream and added a comment in the file.
+Putting it here does nothing.
+
+Please try to substitute these two to absolute path of `as`, and try if it works:
+
+https://github.com/rizinorg/rizin/blob/fac0ea5a44b69b42b25878e7f6340daac1a4ce74/librz/arch/p/asm/asm_x86_as.c#L12
+https://github.com/rizinorg/rizin/blob/fac0ea5a44b69b42b25878e7f6340daac1a4ce74/librz/arch/p/asm/asm_ppc_as.c#L11
