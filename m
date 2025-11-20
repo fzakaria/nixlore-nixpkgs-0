@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/power-management: add bootCommands and pre-shutdown hooks
-Date: Thu, 20 Nov 2025 11:06:25 +0000
-Message-ID: <447426.c3557385044@nixpkgs.nixlore.dev>
-In-Reply-To: <447426@nixpkgs.nixlore.dev>
-References: <447426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.kicost: init at 1.1.20
+Date: Thu, 20 Nov 2025 18:37:59 +0000
+Message-ID: <447551.c3559503366@nixpkgs.nixlore.dev>
+In-Reply-To: <447551@nixpkgs.nixlore.dev>
+References: <447551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447426#issuecomment-3557385044
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447551#issuecomment-3559503366
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2651
+Probably not worth packaging this if the tests are pretty bogus.
