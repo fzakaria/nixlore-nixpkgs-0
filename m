@@ -1,40 +1,29 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.1.5.11-31899 -> 4.1.5.17-31953 for darwin
-Date: Thu, 20 Nov 2025 14:52:13 +0000
-Message-ID: <463501.patch.6cd7b9f0378e@nixpkgs.nixlore.dev>
-In-Reply-To: <463501@nixpkgs.nixlore.dev>
-References: <463501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veloren: fix build
+Date: Thu, 20 Nov 2025 14:53:16 +0000
+Message-ID: <463209.rc2546387233@nixpkgs.nixlore.dev>
+In-Reply-To: <463209.rc2545643445@nixpkgs.nixlore.dev>
+References: <463209@nixpkgs.nixlore.dev> <463209.rc2545643445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463501/commits/6cd7b9f0378e63ccc36b49d95f0019944b33d060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463209#discussion_r2546387233
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc41af7fb61b9485bffb9ee6038b9a2c2d5c524f)
----
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+> @@ -16,33 +16,30 @@
+> [...]
+> -  rev = "a1be5a7bece7af43ebd76910eb0020c1cf3c0798";
+> -in
+> -
+> -rustPlatform.buildRustPackage {
+> -  pname = "veloren";
+> -  inherit version;
+> +  # https://gitlab.com/api/v4/projects/10174980/repository/tags/nightly
+> +  version = "0-unstable-2025-11-16";
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index d9424500e0d4..828df591d7d9 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.1.5.11-31899";
-+          version = "4.1.5.17-31953";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-uBOjBrUH2kTxSMJjycHynCN/FZqxphzp3zkgouiJp+o=";
-+            hash = "sha256-eItxPcvlzxwqXG7IxN001aoR+9SqyVOA7y71Sh83jYI=";
-           };
-         };
-     in
+Agreed. But I think it's feasible to have an update script to update it every month or so (since we pin the date, the update script could check it to avoid creating PRs too often).
+
+We could also refactor the code a bit so it's easier to override the attrs for the version, so users can compile it themselves if they really want a specific version.
