@@ -1,53 +1,79 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity: disable update checks
-Date: Thu, 20 Nov 2025 07:09:38 +0000
-Message-ID: <463388.c3556264771@nixpkgs.nixlore.dev>
-In-Reply-To: <463388@nixpkgs.nixlore.dev>
-References: <463388@nixpkgs.nixlore.dev>
+Subject: nodejs: building nodejs creates pop ups
+Date: Thu, 20 Nov 2025 07:13:10 +0000
+Message-ID: <463397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463388#issuecomment-3556264771
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463397
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 463388`
-Commit: [`7e946d47cce6f95b25d8bde34c0ac7ff24e76d88`](https://github.com/NixOS/nixpkgs/commit/7e946d47cce6f95b25d8bde34c0ac7ff24e76d88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e946d47cce6f95b25d8bde34c0ac7ff24e76d88..pull/463388/head))
-Merge: [`9ba79cb5fced1fe1cb1120ab5c0aad7a73f7cfe7`](https://github.com/NixOS/nixpkgs/commit/9ba79cb5fced1fe1cb1120ab5c0aad7a73f7cfe7)
+### Describe the bug
 
-Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/19528049796
+i dont fully understand how nix works on the darwin but this looks like an escape from sandbox. It happened during check phase while building the nodejs.
+
+https://github.com/user-attachments/assets/fddd6109-c000-446f-892d-6daa176ed8ff
+
+### Steps to reproduce
+
+Just build the nodejs in x86_64-darwin
+
+### Expected behaviour
+
+No popups
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.8`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/cjjpqrp9xy44j5fjh3mygyxy3i7mslj2-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@aduh95
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- antigravity
-- antigravity-fhs
+### I assert that this issue is relevant for Nixpkgs
 
----
-### `aarch64-linux`
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-  :white_check_mark: 2 packages built:
+### Is this issue important to you?
 
-- antigravity
-- antigravity-fhs
+Add a :+1: [reaction] to [issues you find important].
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- antigravity
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- antigravity
+GitHub: https://github.com/NixOS/nixpkgs/issues/463397
