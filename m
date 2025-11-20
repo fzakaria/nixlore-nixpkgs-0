@@ -1,36 +1,30 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.42.0 -> 3.45.0
-Date: Thu, 20 Nov 2025 22:14:37 +0000
-Message-ID: <461279.c3560306610@nixpkgs.nixlore.dev>
-In-Reply-To: <461279@nixpkgs.nixlore.dev>
-References: <461279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.mysql: Set default data directory for MySQL
+Date: Thu, 20 Nov 2025 22:40:31 +0000
+Message-ID: <461079.c3560435938@nixpkgs.nixlore.dev>
+In-Reply-To: <461079@nixpkgs.nixlore.dev>
+References: <461079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461279#issuecomment-3560306610
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461079#issuecomment-3560435938
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+first checkout you git branch localy ... @raj-magesh 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+if you need help witj that there is a lot of videos/documentation online ...
 
-Command: `nixpkgs-review pr 461279`
-Commit: `31675902bc20adcd5cd92eacd859f654ea87eac9`
+i then would recomend you lern git to be used via the comand-line interface right from the start ... makes it easyer for you later on ;)
 
----
-### `x86_64-linux`
+and for this pullbif you have the branch checked out just do:
+1. remove last two unessesary commits:
+    `git reset --hard HEAD~2`
+2. rewrite the commit message:
+    `git commit --amend`
+    a text editor should open ... change the commit message in them and close
 
-  :white_check_mark: 2 packages built:
+then if you are sure it worked (can be checked via `git log`
 
-- sydbox
-- sydbox.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sydbox
-- sydbox.man
+force push `git push -f`
