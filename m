@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.94.0 -> 1.94.2
-Date: Thu, 20 Nov 2025 13:43:56 +0000
-Message-ID: <463374.merged.1763646236@nixpkgs.nixlore.dev>
-In-Reply-To: <463374@nixpkgs.nixlore.dev>
-References: <463374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
+Date: Thu, 20 Nov 2025 13:44:32 +0000
+Message-ID: <463349.rc2546126869@nixpkgs.nixlore.dev>
+In-Reply-To: <463349.rc2545331874@nixpkgs.nixlore.dev>
+References: <463349@nixpkgs.nixlore.dev> <463349.rc2545331874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463374
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2546126869
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1ef04a9022d009dc07d2ee6e67b0b6cd1d5a8c5.
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -194,12 +194,15 @@ stdenv.mkDerivation (finalAttrs: {
+>        -o -name '*.target.mk' \
+>      \) -exec rm -r {} +
+>  
+> -    mkdir -p "$packageOut/build"
+> +    mkdir -p "$packageOut/build/corePlugin"
+> +    cp plugins/manifest.json "$packageOut/build/corePlugin"
+
+They confirmed you can ignore `package-lock.json`: https://github.com/immich-app/immich/pull/23621#issuecomment-3557909226
