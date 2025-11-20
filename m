@@ -1,64 +1,57 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] electron-{source,bin,chromedriver}: updates
-Date: Thu, 20 Nov 2025 10:13:45 +0000
-Message-ID: <463431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] electron-source.electron_37: 37.10.0 -> 37.10.2
+Date: Thu, 20 Nov 2025 10:13:46 +0000
+Message-ID: <463431.patch.e487be44515c@nixpkgs.nixlore.dev>
+In-Reply-To: <463431@nixpkgs.nixlore.dev>
+References: <463431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463431/commits/e487be44515c9acb0122efef17e943c10cc7b128
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: https://github.com/NixOS/nixpkgs/pull/463086
-
-Changelog: https://github.com/electron/electron/releases/tag/v37.10.2
-Diff: https://github.com/electron/electron/compare/refs/tags/v37.10.0...v37.10.2
-
-Changelog: https://github.com/electron/electron/releases/tag/v38.7.1
-Diff: https://github.com/electron/electron/compare/refs/tags/v38.7.0...v38.7.1
-
-Changelog: https://github.com/electron/electron/releases/tag/v39.2.3
-Diff: https://github.com/electron/electron/compare/refs/tags/v39.2.0...v39.2.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Changelog: https://github.com/electron/electron/releases/tag/v37.10.2
+- Diff: https://github.com/electron/electron/compare/refs/tags/v37.10.0...v37.10.2
 ---
+ pkgs/development/tools/electron/info.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463431
-base-commit: 1992c4c4e39b895b92984e80f9d71f0bf9f52d40
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index a4207b8025f3..218482e2f820 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -15,8 +15,8 @@
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-hzgDUuflap7gg60jjHO1n8RCFp4QzpRY5ZttCx0wIYA=",
+-                    "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
++                    "hash": "sha256-I4lltlu5a+8S9Lg2ESAe3jBzDQmCVBLQ5DIulTNYW2U=",
++                    "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
+                     "tag": "138.0.7204.251",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
+@@ -56,10 +56,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-nE6qhNX6k+TqHS6PPZcsQ3BCH1ckkn6/FNPv12TcHQ0=",
++                    "hash": "sha256-I8C0lT1VnNP4fSMp5LReFe8tQj/3IM1Ko6SohY187Cc=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v37.10.0"
++                    "tag": "v37.10.2"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1329,7 +1329,7 @@
+         "electron_yarn_hash": "0hm126bl9cscs2mjb3yx2yr4b22agqp9r0c5kv25r3lvc020r9pk",
+         "modules": "136",
+         "node": "22.21.1",
+-        "version": "37.10.0"
++        "version": "37.10.2"
+     },
+     "38": {
+         "chrome": "140.0.7339.249",
