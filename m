@@ -1,19 +1,40 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-alloy: use finalAttrs
-Date: Thu, 20 Nov 2025 09:25:03 +0000
-Message-ID: <463266.c3556842314@nixpkgs.nixlore.dev>
-In-Reply-To: <463266@nixpkgs.nixlore.dev>
-References: <463266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch-pfn-extras: skip failing tests
+Date: Thu, 20 Nov 2025 09:25:31 +0000
+Message-ID: <463420.c3556845503@nixpkgs.nixlore.dev>
+In-Reply-To: <463420@nixpkgs.nixlore.dev>
+References: <463420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463266#issuecomment-3556842314
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463420#issuecomment-3556845503
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I support adhering to good Nixpkgs practices, but PRs like these are just time wasters for reviewers leading to close to zero net benefit IMHO. It's best to bundle something like that with a version bump or in a tree-wide change.
+## `nixpkgs-review` result
 
-I had to override the version of this package and had a real hard time doing it and thought I'd make it easier for the next person doing it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm guessing doing this treewide is non-trivial, since sometimes this change might lead to unintended consequences.
+Command: `nixpkgs-review pr 463420`
+Commit: `1f2dd9ce8ef122771c7534807f8d43c022965286`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python313Packages.pytorch-pfn-extras
+- python313Packages.pytorch-pfn-extras.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python313Packages.pytorch-pfn-extras
+- python313Packages.pytorch-pfn-extras.dist
