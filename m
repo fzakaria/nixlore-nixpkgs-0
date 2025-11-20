@@ -1,17 +1,21 @@
-From: "JakeHillion" <JakeHillion@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: add copyResolvConf option
-Date: Thu, 20 Nov 2025 21:05:45 +0000
-Message-ID: <450979.c3560044551@nixpkgs.nixlore.dev>
-In-Reply-To: <450979@nixpkgs.nixlore.dev>
-References: <450979@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: kdePackages.kirigami
+Date: Thu, 20 Nov 2025 21:15:48 +0000
+Message-ID: <450720.c3560077972@nixpkgs.nixlore.dev>
+In-Reply-To: <450720@nixpkgs.nixlore.dev>
+References: <450720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450979#issuecomment-3560044551
-X-GitHub-Login: JakeHillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450720#issuecomment-3560077972
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased today, adding a few reviewers as it's been up for a long time.
+The issue is caused by Qt's QML AOT compiler `qmlcachegen` generating inconsistent symbol tables across rebuilds.  We have to disable QML cachegen using the cmake flag`-DQT_QML_NO_CACHEGEN=TRUE`.
 
-EDIT TO ADD: Oh, I can't add reviewers.
+Looks like when it encounters `Math.floor()`, it sometimes optimizes it to use the C standard library `floor()` function, but not always.
+
+See related: https://bugreports.qt.io/browse/QTBUG-121643 https://bugreports.qt.io/browse/QTBUG-115159
+
+Possibly related: #458839
