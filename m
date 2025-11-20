@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.entsoe-apy: 0.5.1 -> 0.6.1
-Date: Thu, 20 Nov 2025 01:00:30 +0000
-Message-ID: <463341.patch.3ae9c6e278d1@nixpkgs.nixlore.dev>
-In-Reply-To: <463341@nixpkgs.nixlore.dev>
-References: <463341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix ls-R reproducibility by sorting file listings
+Date: Thu, 20 Nov 2025 01:02:50 +0000
+Message-ID: <463330.c3555280486@nixpkgs.nixlore.dev>
+In-Reply-To: <463330@nixpkgs.nixlore.dev>
+References: <463330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463341/commits/3ae9c6e278d1f6a69abf25cf15709be4cdb9b2ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463330#issuecomment-3555280486
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/entsoe-apy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/entsoe-apy/default.nix b/pkgs/development/python-modules/entsoe-apy/default.nix
-index 9be508c91435..7548c2b9477f 100644
---- a/pkgs/development/python-modules/entsoe-apy/default.nix
-+++ b/pkgs/development/python-modules/entsoe-apy/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "entsoe-apy";
--  version = "0.5.1";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "berrij";
-     repo = "entsoe-apy";
-     tag = "v${version}";
--    hash = "sha256-aOZsD8Cio7TjYHnUlgfgVWLB2+AnDw1J2fTcD8PFioE=";
-+    hash = "sha256-pjn4S5jrocLLi0Hc5TmteQiNkGBW6ZcT4VzBymXqv+8=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463330 --package texliveMedium --package texliveSmall`
+Commit: `ef195cb0d084f3eb8b922e491b05886c6da13324`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- texliveMedium
+- texliveMedium.info (texliveMedium.info.info, texliveMedium.info.man)
+- texliveMedium.man (texliveMedium.man.info, texliveMedium.man.man)
+- texliveSmall
+- texliveSmall.info (texliveSmall.info.info, texliveSmall.info.man)
+- texliveSmall.man (texliveSmall.man.info, texliveSmall.man.man)
