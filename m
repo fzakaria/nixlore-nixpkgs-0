@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udisks: 2.10.2 -> 2.11.0
-Date: Thu, 20 Nov 2025 06:47:16 +0000
-Message-ID: <463391.patch.20b41b2050be@nixpkgs.nixlore.dev>
-In-Reply-To: <463391@nixpkgs.nixlore.dev>
-References: <463391@nixpkgs.nixlore.dev>
+Subject: Re: clang-tools: clangd broken after staging-next 2025-11-02 merge
+Date: Thu, 20 Nov 2025 06:54:38 +0000
+Message-ID: <463367.c3556216232@nixpkgs.nixlore.dev>
+In-Reply-To: <463367@nixpkgs.nixlore.dev>
+References: <463367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463391/commits/20b41b2050bec6466bc0ad7fbb50be6bd3adb3ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463367#issuecomment-3556216232
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ud/udisks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is fixed by #462747, which was already cherrypicked into staging-25.11, so this issue may already be solved and just needs to make its way through staging and into channels.
 
-diff --git a/pkgs/by-name/ud/udisks/package.nix b/pkgs/by-name/ud/udisks/package.nix
-index 0514dac00904..26312470acc6 100644
---- a/pkgs/by-name/ud/udisks/package.nix
-+++ b/pkgs/by-name/ud/udisks/package.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "udisks";
--  version = "2.10.2";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "storaged-project";
-     repo = "udisks";
-     tag = "udisks-${version}";
--    hash = "sha256-W0vZY6tYxAJbqxNF3F6F6J6h6XxLT+Fon+LqR6jwFUQ=";
-+    hash = "sha256-G3qE4evcn5gtsd8Lrj6vjxCsAl/2LCdqdtaqLFFadMw=";
-   };
- 
-   outputs = [
+It's really unfortunate that I only ever figure out that someone else has beat me to the punch with a fix after doing all of the work that would have been needed in the first place. Oh well, it is what it is...
