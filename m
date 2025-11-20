@@ -1,29 +1,29 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/resolved: RFC42 style settings
-Date: Tue, 18 Nov 2025 17:49:11 +0000
-Message-ID: <445089.c3548852380@nixpkgs.nixlore.dev>
-In-Reply-To: <445089@nixpkgs.nixlore.dev>
-References: <445089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] ocamlPackages.raven: init at 1.0.0_alpha2
+Date: Thu, 20 Nov 2025 09:03:52 +0000
+Message-ID: <445206.rc2544977487@nixpkgs.nixlore.dev>
+In-Reply-To: <445206.patch.d833743df4ff@nixpkgs.nixlore.dev>
+References: <445206@nixpkgs.nixlore.dev> <445206.patch.d833743df4ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445089#issuecomment-3548852380
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445206#discussion_r2544977487
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I had a shot at this a while back in #416720 but it has stalled a little it seems.
-> > > I would be happy to close it if we are moving ahead with this implementation.
-> > 
-> > 
-> > How does it differ from this impl?
-> 
-> The implementation in #416720 makes use of some tooling for systemd for defining values and such. This allows for things like using boolean true or "yes" for booleans, as systemd supports.
-> 
-> It uses options for the settings overall, but at present it does not have submodules for specific options, rather validating the keys and settings in one go using nixpkgs systemd type checking tooling. This means individual options such as `LLMNR` do not show as options, and hence have no description. I do not consider this an issue; the canonical source of information on an option being the man page anyway, but others may prefer having the option and its description.
-> 
-> The approach of this PR's impl and that of #416720 are not fundamentally incompatible, and could be merged largely. That may be over complicating things, I am not sure.
-> 
-> As best I can tell, the question is should we be using a submodule and various defined submodules, or using nixpkgs systemd tooling for validating an arbitrarily nested attrset. Or systemd tooling to validate set of submodules?
+> diff --git a/pkgs/development/ocaml-modules/raven/default.nix b/pkgs/development/ocaml-modules/raven/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  };
+> +
+> +  # remove docs to prevent pulling unnecessary dependencies during check phase
+> +  postUnpack = ''
+> +    rm -r $sourceRoot/{book,www}
+> +  '';
+> +
+> +  propagatedBuildInputs = [
 
-cc: @ElvishJerricco
+This *feels* like we have circular dependencies since all the `raven-*` packages are using `src`, `version` and `postUnpack` from this package.
+
+I'm not sure if this is a OK pattern, I'll defer to @vbgl
