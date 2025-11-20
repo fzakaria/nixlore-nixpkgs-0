@@ -1,29 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle: use official Gradle wrapper
-Date: Tue, 18 Nov 2025 08:14:58 +0000
-Message-ID: <449037.rc2536784454@nixpkgs.nixlore.dev>
-In-Reply-To: <449037.rc2466847200@nixpkgs.nixlore.dev>
-References: <449037@nixpkgs.nixlore.dev> <449037.rc2466847200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: align formatting in dependency type tables
+Date: Thu, 20 Nov 2025 13:01:15 +0000
+Message-ID: <448875.rc2545988863@nixpkgs.nixlore.dev>
+In-Reply-To: <448875.patch.69c7504aa612@nixpkgs.nixlore.dev>
+References: <448875@nixpkgs.nixlore.dev> <448875.patch.69c7504aa612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449037#discussion_r2536784454
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448875#discussion_r2545988863
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -203,12 +206,36 @@ let
+> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+> @@ -86,25 +86,25 @@ If both the dependency and depending packages aren't compilers or other machine-
 > [...]
-> +          # Use the path where we installed Gradle, and delete
-> +          # the default memory setting to preserve compatibility with prior nixpkgs versions
-> +          # that did not explicitly set the memory (especially to something so low).
-> +          substituteInPlace $out/bin/gradle \
-> +            --replace-fail '$APP_HOME/lib' '$APP_HOME/lib/gradle/lib' \
-> +            --replace-fail '"-Xmx64m" "-Xms64m"' ""
-> +
-> +          # Ensure that JAVA_HOME is set so the installed Gradle wrapper picks it up.
+> -| build → host    | build                      | host                         |
+> -| build → target  | build                      | target                       |
+> -| host → *        | host                       | (none)                       |
+> -| host → host     | host                       | host                         |
+> -| host → target   | host                       | target                       |
+> -| target → *      | target                     | (none)                       |
+> -| target → target | target                     | target                       |
+> +| `host → target`   | Dependency’s host platform | Dependency’s target platform |
 
-~~I think that is reasonable. I haven't seen JAVA_HOME be overridden before. So our wrapper would basically fix that for Gradle's wrapper.~~
-
-Edit: See discussion below, probably not a bad idea to do this since we also pass through PATH and GRADLE_OPTS.
+Is this wrong?
