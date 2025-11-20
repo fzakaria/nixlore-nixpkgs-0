@@ -1,17 +1,21 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
-Date: Thu, 20 Nov 2025 19:20:31 +0000
-Message-ID: <461021.c3559666341@nixpkgs.nixlore.dev>
-In-Reply-To: <461021@nixpkgs.nixlore.dev>
-References: <461021@nixpkgs.nixlore.dev>
+Date: Thu, 20 Nov 2025 19:47:54 +0000
+Message-ID: <461021.rc2547467301@nixpkgs.nixlore.dev>
+In-Reply-To: <461021.rc2545745398@nixpkgs.nixlore.dev>
+References: <461021@nixpkgs.nixlore.dev> <461021.rc2545745398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#issuecomment-3559666341
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2547467301
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mrdev023 Apologies for superseding your PR, I needed it to get a clean `nixpkgs-review`.
+> diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+> @@ -75,6 +76,7 @@ buildPythonPackage rec {
+>      dataclasses-json
+>      httpx-sse
+>      langchain
 
-No problem, i go close my PR.
+Thanks for double-checking those. I also went back and made sure which test exclusions  were still needed.
