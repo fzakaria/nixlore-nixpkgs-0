@@ -1,27 +1,17 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: 2.4.2 -> 2.4.3
-Date: Thu, 20 Nov 2025 05:16:26 +0000
-Message-ID: <461294.rc2544366820@nixpkgs.nixlore.dev>
-In-Reply-To: <461294.rc2544345254@nixpkgs.nixlore.dev>
-References: <461294@nixpkgs.nixlore.dev> <461294.rc2544345254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/outline: fix shellcheck error
+Date: Thu, 20 Nov 2025 05:28:28 +0000
+Message-ID: <461057.r3485746742@nixpkgs.nixlore.dev>
+In-Reply-To: <461057@nixpkgs.nixlore.dev>
+References: <461057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461294#discussion_r2544366820
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461057#pullrequestreview-3485746742
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-verge-rev/service.nix b/pkgs/by-name/cl/clash-verge-rev/service.nix
-> @@ -1,47 +1,43 @@
-> [...]
-> +  buildFeatures = [
-> +    "standalone"
->    ];
->  
-> -  nativeBuildInputs = [
-> -    pkg-config
-> +  nativeCheckInputs = [
-> +    procps # needed for tests
+Approved.
 
-Done
+Reviewed-by: drupol <drupol@users.noreply.github.com>
