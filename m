@@ -1,15 +1,23 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: init at 1.7.0
-Date: Thu, 20 Nov 2025 00:09:27 +0000
-Message-ID: <462564.r3485174518@nixpkgs.nixlore.dev>
-In-Reply-To: <462564@nixpkgs.nixlore.dev>
-References: <462564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: fix license
+Date: Thu, 20 Nov 2025 00:18:28 +0000
+Message-ID: <462958.rc2543941093@nixpkgs.nixlore.dev>
+In-Reply-To: <462958.rc2540233328@nixpkgs.nixlore.dev>
+References: <462958@nixpkgs.nixlore.dev> <462958.rc2540233328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462564#pullrequestreview-3485174518
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462958#discussion_r2543941093
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/di/discordo/package.nix b/pkgs/by-name/di/discordo/package.nix
+> @@ -50,7 +50,7 @@ buildGoModule (finalAttrs: {
+>    meta = {
+>      description = "Lightweight, secure, and feature-rich Discord terminal client";
+>      homepage = "https://github.com/ayn2op/discordo";
+> -    license = lib.licenses.mit;
+> +    license = lib.licenses.gpl3Plus;
+
+Please ask them to write explicitly in README
