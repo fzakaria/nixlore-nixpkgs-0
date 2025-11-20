@@ -1,54 +1,45 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.dnaio: init at 1.2.4
-Date: Thu, 20 Nov 2025 21:06:22 +0000
-Message-ID: <463556.patch.7da20060230d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cutadapt: init at 5.2
+Date: Thu, 20 Nov 2025 21:06:23 +0000
+Message-ID: <463556.patch.2e34091d91ad@nixpkgs.nixlore.dev>
 In-Reply-To: <463556@nixpkgs.nixlore.dev>
 References: <463556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463556/commits/7da20060230d056e7d47aaae8b69c682233da396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463556/commits/2e34091d91ad6dcec2b2d0b0f1fc54337cbb8891
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dnaio/default.nix          | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/dnaio/default.nix
+Apply suggestions from code review
 
-diff --git a/pkgs/development/python-modules/dnaio/default.nix b/pkgs/development/python-modules/dnaio/default.nix
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+---
+ pkgs/by-name/cu/cutadapt/package.nix | 66 ++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cutadapt/package.nix
+
+diff --git a/pkgs/by-name/cu/cutadapt/package.nix b/pkgs/by-name/cu/cutadapt/package.nix
 new file mode 100644
-index 000000000000..0a10885f49ac
+index 000000000000..15648dc20eaf
 --- /dev/null
-+++ b/pkgs/development/python-modules/dnaio/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/cu/cutadapt/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+  cython,
-+
-+  # deps
-+  xopen,
-+
-+  # tests
-+  pytestCheckHook,
 +
 +  # update
 +  nix-update-script,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "dnaio";
-+  version = "1.2.4";
++python3Packages.buildPythonApplication rec {
++  pname = "cutadapt";
++  version = "5.2";
 +  pyproject = true;
-+  build-system = [
++  build-system = with python3Packages; [
 +    setuptools
 +    setuptools-scm
 +    cython
@@ -56,47 +47,48 @@ index 000000000000..0a10885f49ac
 +
 +  src = fetchFromGitHub {
 +    owner = "marcelm";
-+    repo = "dnaio";
++    repo = "cutadapt";
 +    tag = "v${version}";
-+    hash = "sha256-YNf4/hvwSkKqQA12+em62DyaUNK7ftOOIlOKwmCwRpU=";
++    hash = "sha256-CA6wp0By+TivsghR0tWHPvqXdSSvcMCzFOOnrUydKUI=";
 +  };
 +
-+  dependencies = [ xopen ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  dependencies = with python3Packages; [
++    xopen
++    dnaio
 +  ];
 +
-+  disabledTestPaths = [ ];
++  pythonImportsCheck = [ "cutadapt" ];
 +
-+  pythonImportsCheck = [ "dnaio" ];
++  preCheck = ''
++    # some tests use the executable
++    export PATH="$out/bin:$PATH"
++  '';
++
++  disabledTests = [
++    # the `env` argument of `check_call` deletes PYTHONPATH, so it doesn't
++    # find the cutadapt module. Probably nix sandbox specific
++    "test_non_utf8_locale"
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    pytest-mock
++    pytest-timeout
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Read and write FASTA and FASTQ files efficiently";
++    description = "Removes adapters from nucleic acid sequencing reads";
 +    longDescription = ''
-+      Python 3 library for very efficient parsing and writing of FASTQ, FASTA
-+      and parsing uBAM files. This allows reading ONT files from the dorado
-+      basecaller directly
++      This bioinformatics tool finds and removes adapter sequences, primers,
++      poly-A tails and other types of unwanted sequences from your
++      high-throughput sequencing reads in an error-tolerant way.
 +    '';
-+    homepage = "https://dnaio.readthedocs.io";
-+    downloadPage = "https://github.com/marcelm/dnaio/tags";
-+    changelog = "https://github.com/marcelm/dnaio/blob/main/CHANGES.rst";
++    homepage = "https://cutadapt.readthedocs.io";
++    downloadPage = "https://github.com/marcelm/cutadapt/tags";
++    changelog = "https://cutadapt.readthedocs.io/en/stable/changes.html";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kupac ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 98048c78aa38..e5468db3362f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4521,6 +4521,8 @@ self: super: with self; {
- 
-   dnachisel = callPackage ../development/python-modules/dnachisel { };
- 
-+  dnaio = callPackage ../development/python-modules/dnaio { };
-+
-   dncil = callPackage ../development/python-modules/dncil { };
- 
-   dnf-plugins-core = callPackage ../development/python-modules/dnf-plugins-core { };
