@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git.hq.sig7.se blocks connections due to overly strict rate limits
-Date: Thu, 20 Nov 2025 11:44:29 +0000
-Message-ID: <463147.c3557559639@nixpkgs.nixlore.dev>
-In-Reply-To: <463147@nixpkgs.nixlore.dev>
-References: <463147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatekeeper: 3.20.1 -> 3.21.0
+Date: Thu, 20 Nov 2025 11:45:03 +0000
+Message-ID: <463346.r3487381582@nixpkgs.nixlore.dev>
+In-Reply-To: <463346@nixpkgs.nixlore.dev>
+References: <463346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463147#issuecomment-3557559639
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463346#pullrequestreview-3487381582
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you implying there is a way to block the problematic use case, but not ours?
+Approved.
 
-I am not implying that there is a problematic use case to begin with and also not implying that I see a reasonable way for more fine-grained blocking.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
