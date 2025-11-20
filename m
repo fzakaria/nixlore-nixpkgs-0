@@ -1,51 +1,28 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: disable auto-update by default and update to 0.16.0
-Date: Thu, 20 Nov 2025 13:36:27 +0000
-Message-ID: <463475.c3558103340@nixpkgs.nixlore.dev>
-In-Reply-To: <463475@nixpkgs.nixlore.dev>
-References: <463475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.94.0 -> 1.94.2
+Date: Thu, 20 Nov 2025 13:38:25 +0000
+Message-ID: <463374.c3558112085@nixpkgs.nixlore.dev>
+In-Reply-To: <463374@nixpkgs.nixlore.dev>
+References: <463374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463475#issuecomment-3558103340
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463374#issuecomment-3558112085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@lelgenio wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lelgenio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lelgenio is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 463475`
-Commit: [`5a2f019ca86c94b1e7b7eaef729c1af084479b33`](https://github.com/NixOS/nixpkgs/commit/5a2f019ca86c94b1e7b7eaef729c1af084479b33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a2f019ca86c94b1e7b7eaef729c1af084479b33..pull/463475/head))
-Merge: [`82a4eea50481107075f94cc8496e79ea34e452a0`](https://github.com/NixOS/nixpkgs/commit/82a4eea50481107075f94cc8496e79ea34e452a0)
-
-Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/19538552733
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
