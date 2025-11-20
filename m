@@ -1,38 +1,116 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zerone-coder" <zerone-coder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gswatcher: 1.7.3 -> 1.7.5
-Date: Thu, 20 Nov 2025 09:20:36 +0000
-Message-ID: <463421.patch.399bd939248e@nixpkgs.nixlore.dev>
-In-Reply-To: <463421@nixpkgs.nixlore.dev>
-References: <463421@nixpkgs.nixlore.dev>
+Subject: solarus-quest-editor: Segfaults on startup
+Date: Thu, 20 Nov 2025 09:24:24 +0000
+Message-ID: <463422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463421/commits/399bd939248eeb95de408955a584bc5f9cc98812
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463422
+X-GitHub-Login: zerone-coder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gs/gswatcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gs/gswatcher/package.nix b/pkgs/by-name/gs/gswatcher/package.nix
-index 0ca2d810bed9..bafe4c812f8c 100644
---- a/pkgs/by-name/gs/gswatcher/package.nix
-+++ b/pkgs/by-name/gs/gswatcher/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gswatcher";
--  version = "1.7.3";
-+  version = "1.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "lxndr";
-     repo = "gswatcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0iJTJkG+EhiOYZQiWBsT0TY/NC7fLny2dXbmYYWnuic=";
-+    hash = "sha256-RnyvKAnEF1tzVS+/GEwaGQNPIXKx7KU790ZElj6hJtw=";
-   };
- 
-   nativeBuildInputs = [
+- Stable (25.05)
+
+### Describe the bug
+
+The package `solarus-quest-editor` crashes immediately on startup on NixOS.  
+The only output is: Warning: Segmentation fault (core dumped)
+
+### Steps to reproduce
+
+The crash happens:
+
+- on stable channel
+- on unstable channel
+- both on X11 and Wayland
+- even inside `nix-shell -p solarus-quest-editor qt6.full qt6.qtwebengine mesa`
+
+**To Reproduce**
+Steps to reproduce:
+
+1. Install: nix-shell -p solarus-quest-editor
+
+2. Run: solarus-quest-editor
+
+3. Application immediately terminates with: Segmentation fault (core dumped)
+
+
+
+
+### Expected behaviour
+
+**Expected behavior** The editor should launch normally, as it does in upstream binary releases (Flatpak/AppImage).
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Output of: glxinfo | grep OpenGL
+
+OpenGL vendor string: NVIDIA Corporation
+OpenGL renderer string: NVIDIA GeForce RTX 5060 Ti
+OpenGL version string: 4.6.0 NVIDIA 570.195.03
+```
+
+### Additional context
+
+**Environment**
+
+NixOS 25.05
+Kernel: 6.12.57
+GPU: NVIDIA RTX 5060 Ti
+Driver: NVIDIA 570.195.03
+
+**Additional context**
+This seems related to Qt6 or QtWebEngine wrapping.  
+The older issue #280111 reports a similar segfault, but no fix was merged.
+
+The app also crashes even under:
+
+LIBGL_ALWAYS_SOFTWARE=1 solarus-quest-editor
+QT_LOGGING_RULES="qt.qpa.*=true" solarus-quest-editor
+
+Which suggests the crash happens before GL initialization.
+
+
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.57, NixOS, 25.05 (Warbler), 25.05.812778.3acb677ea67d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/7gqdrfgabgxvibhdc0lrznlxqcpsb1yx-nixos-25.05/nixos`
+
+### Notify maintainers
+
+This package has no maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/463422
