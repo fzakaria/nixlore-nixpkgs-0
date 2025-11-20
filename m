@@ -1,81 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] b43-firmware: update source, set sourceProvenance, modernize
-Date: Thu, 20 Nov 2025 11:32:34 +0000
-Message-ID: <463448.patch.8e2d9f2c7583@nixpkgs.nixlore.dev>
-In-Reply-To: <463448@nixpkgs.nixlore.dev>
-References: <463448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veloren: fix build
+Date: Thu, 20 Nov 2025 11:33:48 +0000
+Message-ID: <463209.rc2545643445@nixpkgs.nixlore.dev>
+In-Reply-To: <463209.patch.88578a448a65@nixpkgs.nixlore.dev>
+References: <463209@nixpkgs.nixlore.dev> <463209.patch.88578a448a65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463448/commits/8e2d9f2c75838710147f40004f00778648149f31
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463209#discussion_r2545643445
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous url redirects to some gambling website; the new url provides the same tarballs
----
- .../linux/firmware/b43-firmware/5.1.138.nix        | 14 +++++---------
- .../linux/firmware/b43-firmware/6.30.163.46.nix    |  8 ++++----
- 2 files changed, 9 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+> @@ -16,33 +16,30 @@
+> [...]
+> -  rev = "a1be5a7bece7af43ebd76910eb0020c1cf3c0798";
+> -in
+> -
+> -rustPlatform.buildRustPackage {
+> -  pname = "veloren";
+> -  inherit version;
+> +  # https://gitlab.com/api/v4/projects/10174980/repository/tags/nightly
+> +  version = "0-unstable-2025-11-16";
 
-diff --git a/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix b/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
-index 01841643c867..e4b10e79d42d 100644
---- a/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
-+++ b/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
-@@ -4,17 +4,12 @@
-   fetchurl,
-   b43FirmwareCutter,
- }:
--
--let
--  version = "5.100.138";
--in
--
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "b43-firmware";
--  inherit version;
-+  version = "5.100.138";
- 
-   src = fetchurl {
--    url = "http://www.lwfinger.com/b43-firmware/broadcom-wl-${version}.tar.bz2";
-+    url = "https://github.com/minios-linux/b43-firmware/releases/download/b43-firmware/broadcom-wl-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-8ecGeqxbYrZ7i25MUXmQJ3gEM5rBYGXrE8cx/5Ca5G8=";
-   };
- 
-@@ -29,5 +24,6 @@ stdenvNoCC.mkDerivation {
-     description = "Firmware for cards supported by the b43 kernel module";
-     homepage = "https://wireless.wiki.kernel.org/en/users/drivers/b43";
-     license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryFirmware ];
-   };
--}
-+})
-diff --git a/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix b/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix
-index af9b0eb92863..34b3e8cf2775 100644
---- a/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix
-+++ b/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix
-@@ -4,13 +4,12 @@
-   fetchurl,
-   b43FirmwareCutter,
- }:
--
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "b43-firmware";
-   version = "6.30.163.46";
- 
-   src = fetchurl {
--    url = "http://www.lwfinger.com/b43-firmware/broadcom-wl-${version}.tar.bz2";
-+    url = "https://github.com/minios-linux/b43-firmware/releases/download/b43-firmware/broadcom-wl-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-oHw7ayd4M8fb5h2qUR+QjNZsXidj63oIWavDbNkzXC0=";
-   };
- 
-@@ -28,5 +27,6 @@ stdenvNoCC.mkDerivation rec {
-     homepage = "https://wireless.wiki.kernel.org/en/users/drivers/b43";
-     downloadPage = "http://www.lwfinger.com/b43-firmware";
-     license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryFirmware ];
-   };
--}
-+})
+No good for me: if you want an unstable release there are the nightly builds distributed via airshipper. This package is supposed to provide the latest stable release.
