@@ -1,64 +1,53 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] texlivePackages.git-latexdiff: inherit top-level attribute
-Date: Thu, 20 Nov 2025 06:44:32 +0000
-Message-ID: <463389.patch.c10f03f52bf1@nixpkgs.nixlore.dev>
-In-Reply-To: <463389@nixpkgs.nixlore.dev>
-References: <463389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bmake: 20250804 -> 20251111
+Date: Thu, 20 Nov 2025 06:45:19 +0000
+Message-ID: <463390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463389/commits/c10f03f52bf1207a10047eac13ccfbf39f1ac3f2
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463390
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/default.nix         | 2 ++
- pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix | 7 +++++++
- 2 files changed, 9 insertions(+)
+## Things done
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 94bd06efacaa..155c2c801983 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -14,6 +14,7 @@
-   buildEnv,
-   callPackage,
-   ghostscript_headless,
-+  git-latexdiff,
-   harfbuzz,
-   makeWrapper,
-   installShellFiles,
-@@ -79,6 +80,7 @@ let
-           gawk
-           getopt
-           ghostscript_headless
-+          git-latexdiff
-           gnugrep
-           gnumake
-           gnupg
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-index 489fc23c05eb..df72bce8ffc1 100644
---- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-@@ -12,6 +12,7 @@
-   gawk,
-   getopt,
-   ghostscript_headless,
-+  git-latexdiff,
-   gnugrep,
-   gnumake,
-   gnupg,
-@@ -545,6 +546,12 @@ lib.recursiveUpdate orig rec {
-     fi
-   '';
- 
-+  # Use top-level git-latexdiff's version and src. NOTE that this derivation is
-+  # still different from top-level's `git-latexdiff`, due to __structuredAttrs
-+  # enabled unconditionally. Still though this derivation produces a funcitonal
-+  # binary.
-+  inherit git-latexdiff;
-+
-   # RISC-V: https://github.com/LuaJIT/LuaJIT/issues/628
-   luajittex.binfiles = lib.optionals (lib.meta.availableOn stdenv.hostPlatform luajit) orig.luajittex.binfiles;
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463390
+base-commit: d75130e779bfc4977874b3ffdc01afbc189704bd
