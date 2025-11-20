@@ -1,10 +1,12 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] buildstream: Add `passthru.updateScript` to package
-Date: Thu, 20 Nov 2025 17:48:22 +0000
-Message-ID: <463529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [25.05] buildstream: Add `passthru.updateScript` to package
+Date: Thu, 20 Nov 2025 17:48:23 +0000
+Message-ID: <463529.patch.283fa4710cfb@nixpkgs.nixlore.dev>
+In-Reply-To: <463529@nixpkgs.nixlore.dev>
+References: <463529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463529/commits/283fa4710cfb725ee3e606a06544f7c128b86374
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,48 +17,32 @@ Backporting #462390 from master to release-25.05.
 The automatic workflow by the @nixpkgs-ci bot failed to run on its own.
 
 I originally attempted this in
-https://github.com/NixOS/nixpkgs/pull/463528, but it went wrong, and this PR is a fresh attempt.
+https://github.com/NixOS/nixpkgs/pull/463528, but it went wrong, and
+this PR is a fresh attempt.
 
 (cherry picked from commit 76d3a326948a6cc7e5a3864298ad07e66d8d9397)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bu/buildstream/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463529
-base-commit: 678b499b36244110cabb858ccf535213c62e95c4
+diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
+index 47c84a04cdc3..652bb70ede84 100644
+--- a/pkgs/by-name/bu/buildstream/package.nix
++++ b/pkgs/by-name/bu/buildstream/package.nix
+@@ -3,6 +3,7 @@
+   python3Packages,
+   fetchFromGitHub,
+   fetchpatch,
++  nix-update-script,
+ 
+   # buildInputs
+   buildbox,
+@@ -129,6 +130,8 @@ python3Packages.buildPythonApplication rec {
+   versionCheckProgram = "${placeholder "out"}/bin/bst";
+   versionCheckProgramArg = "--version";
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Powerful software integration tool";
+     downloadPage = "https://buildstream.build/install.html";
