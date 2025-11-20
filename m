@@ -1,19 +1,30 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.11.0 -> 0.11.2
-Date: Thu, 20 Nov 2025 10:30:58 +0000
-Message-ID: <463032.c3557153400@nixpkgs.nixlore.dev>
-In-Reply-To: <463032@nixpkgs.nixlore.dev>
-References: <463032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: 3.0.0 -> 3.0.1
+Date: Thu, 20 Nov 2025 10:53:27 +0000
+Message-ID: <463054.r3487105776@nixpkgs.nixlore.dev>
+In-Reply-To: <463054@nixpkgs.nixlore.dev>
+References: <463054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463032#issuecomment-3557153400
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463054#pullrequestreview-3487105776
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Mind closing this in favour of https://github.com/NixOS/nixpkgs/pull/454872?~
+Decided to skip the broken test instead
 
-Edit: yours covers https://github.com/vllm-project/vllm/commit/bca74e32b7ef03515cda508ba88151e2e547bdc9 too.
+## `nixpkgs-review` result
 
-Look forward to reviewing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463054 --additional-package umami.tests`
+Commit: `0e4a63c79bb1254bc424649e6243cf69f8499dfa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- umami
+- umami.tests.umami
