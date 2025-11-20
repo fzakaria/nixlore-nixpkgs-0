@@ -1,17 +1,28 @@
-From: "player131007" <player131007@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mew: init at 1.0-unstable-2025-06-20
-Date: Thu, 20 Nov 2025 10:07:36 +0000
-Message-ID: <463370.r3486825606@nixpkgs.nixlore.dev>
-In-Reply-To: <463370@nixpkgs.nixlore.dev>
-References: <463370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
+Date: Thu, 20 Nov 2025 10:12:28 +0000
+Message-ID: <463430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463370#pullrequestreview-3486825606
-X-GitHub-Login: player131007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Add vulkan support to the nixos service.
 
-Reviewed-by: player131007 <player131007@users.noreply.github.com>
+Tested on my PC and works great.
+
+@abysssol @onny 
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463430
+base-commit: c2dc695687147e3fa2ebd499e6233ef55d22f912
