@@ -1,8 +1,8 @@
 From: "SebastianStork" <SebastianStork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/outline: fix shellcheck error
-Date: Thu, 20 Nov 2025 22:06:28 +0000
-Message-ID: <461057.closed.1763676388@nixpkgs.nixlore.dev>
+Date: Thu, 20 Nov 2025 22:06:51 +0000
+Message-ID: <461057.reopened.1763676411@nixpkgs.nixlore.dev>
 In-Reply-To: <461057@nixpkgs.nixlore.dev>
 References: <461057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
