@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yara-x: 1.9.0 -> 1.10.0
-Date: Thu, 20 Nov 2025 10:31:46 +0000
-Message-ID: <463439.patch.c5c04d1a5f80@nixpkgs.nixlore.dev>
-In-Reply-To: <463439@nixpkgs.nixlore.dev>
-References: <463439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.90.7 -> 1.90.8
+Date: Thu, 20 Nov 2025 10:32:06 +0000
+Message-ID: <463235.c3557159811@nixpkgs.nixlore.dev>
+In-Reply-To: <463235@nixpkgs.nixlore.dev>
+References: <463235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463439/commits/c5c04d1a5f80dbbdee787f066852ba9cd30c53e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463235#issuecomment-3557159811
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yara-x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> ## `nixpkgs-review` result
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 463235` Commit: `b858377ece3e023a90c91b8e603ca4cb20da828f`
+> 
+> ### `aarch64-linux`
+> ❌ 3 packages failed to build:
+> * tailscale
+> * tailscale.derper
+> * trayscale
+> 
+> ✅ 2 packages built:
+> * tailscale-gitops-pusher
+> * tailscale-nginx-auth
+> 
+> Error logs: `aarch64-linux`
+> tailscale
+> ok  	tailscale.com/net/stunserver	0.009s
+> ok  	tailscale.com/net/tcpinfo	0.110s
+> ok  	tailscale.com/net/tlsdial	2.691s
+> ok  	tailscale.com/net/tlsdial/blockblame	0.008s
+> ok  	tailscale.com/net/tsaddr	0.015s
+> ok  	tailscale.com/net/tsdial	0.011s
+> ok  	tailscale.com/net/tshttpproxy	0.020s
+> ok  	tailscale.com/net/tstun	0.038s
+> ok  	tailscale.com/net/udprelay	16.975s
+> ok  	tailscale.com/net/udprelay/endpoint	0.011s
+> ok  	tailscale.com/packages/deb	0.033s
+> --- FAIL: TestGetList (0.00s)
+>     portlist_test.go:19: seek /proc/net/tcp: illegal seek
+> --- FAIL: TestIgnoreLocallyBoundPorts (0.00s)
+>     portlist_test.go:40: seek /proc/net/tcp: illegal seek
+> --- FAIL: TestPoller (0.00s)
+>     portlist_test.go:61: seek /proc/net/tcp: illegal seek
+> FAIL
+> FAIL	tailscale.com/portlist	0.016s
+> FAIL
 
-diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
-index dccaaea60ea1..01c4e15df120 100644
---- a/pkgs/development/python-modules/yara-x/default.nix
-+++ b/pkgs/development/python-modules/yara-x/default.nix
-@@ -9,21 +9,21 @@
- 
- buildPythonPackage rec {
-   pname = "yara-x";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${version}";
--    hash = "sha256-yoQoAtgXBgniNebU9HMxF1m0UHFD6iU095he9tCNNIo=";
-+    hash = "sha256-aRFDutYFD476xq2TTVWB5CxF1pi3C24NJpfc5kD+aNA=";
-   };
- 
-   buildAndTestSubdir = "py";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src version;
--    hash = "sha256-/HMyNofKpeYaFfRcZ1LAb3vfW/TQy+DsILXRCpJFlCQ=";
-+    hash = "sha256-CT+walpFIFTaO480ATHO1E38K9Tw14QqLRYzztWQmeA=";
-   };
- 
-   nativeBuildInputs = [
+It was [due to old kernel](https://github.com/tailscale/tailscale/issues/16966#issuecomment-3234340216) on my arm64 VM.
