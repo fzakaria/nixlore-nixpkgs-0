@@ -1,53 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.{earley,gnuplot,wtf8,xmlplaylist}: small cleaning
-Date: Thu, 20 Nov 2025 08:12:32 +0000
-Message-ID: <463410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.xmlplaylist: small cleaning
+Date: Thu, 20 Nov 2025 08:12:33 +0000
+Message-ID: <463410.patch.f4dcd53e046b@nixpkgs.nixlore.dev>
+In-Reply-To: <463410@nixpkgs.nixlore.dev>
+References: <463410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463410/commits/f4dcd53e046b74f2f67b925dff6b7c1d29e2b2e4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ocaml-modules/xmlplaylist/default.nix        | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463410
-base-commit: 1019bdcf5148272f17947cff27b4d32e2eca043c
+diff --git a/pkgs/development/ocaml-modules/xmlplaylist/default.nix b/pkgs/development/ocaml-modules/xmlplaylist/default.nix
+index a9294cf162df..1ad42afbf26a 100644
+--- a/pkgs/development/ocaml-modules/xmlplaylist/default.nix
++++ b/pkgs/development/ocaml-modules/xmlplaylist/default.nix
+@@ -6,26 +6,24 @@
+   xmlm,
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "xmlplaylist";
+   version = "0.1.5";
+ 
+-  useDune2 = true;
+-
+   src = fetchFromGitHub {
+     owner = "savonet";
+     repo = "ocaml-xmlplaylist";
+-    rev = "v${version}";
+-    sha256 = "1x5lbwkr2ip00x8vyfbl8936yy79j138vx8a16ix7g9p2j5qsfcq";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mDmNixQ3vdOjCQr1jUaQ6XhvRkJ0Ob9RB+BGkSdftPQ=";
+   };
+ 
+   buildInputs = [ dune-configurator ];
+   propagatedBuildInputs = [ xmlm ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/savonet/ocaml-xmlplaylist";
+     description = "Module to parse various RSS playlist formats";
+-    license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [ dandellion ];
++    license = lib.licenses.lgpl21Only;
++    maintainers = with lib.maintainers; [ dandellion ];
+   };
+-}
++})
