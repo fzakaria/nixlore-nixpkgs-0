@@ -1,34 +1,41 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: add frontend build support to fix missing app/dist (fixes darwin)
-Date: Thu, 20 Nov 2025 14:11:51 +0000
-Message-ID: <463322.rc2546221664@nixpkgs.nixlore.dev>
-In-Reply-To: <463322.patch.1ea9b6337cfc@nixpkgs.nixlore.dev>
-References: <463322@nixpkgs.nixlore.dev> <463322.patch.1ea9b6337cfc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlogue: init at 0.3.0
+Date: Thu, 20 Nov 2025 14:13:59 +0000
+Message-ID: <463356.rc2546228459@nixpkgs.nixlore.dev>
+In-Reply-To: <463356.patch.3d7eae5f0f5e@nixpkgs.nixlore.dev>
+References: <463356@nixpkgs.nixlore.dev> <463356.patch.3d7eae5f0f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463322#discussion_r2546221664
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463356#discussion_r2546228459
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -147,6 +150,13 @@ goBuild (finalAttrs: {
+> diff --git a/pkgs/by-name/gi/gitlogue/package.nix b/pkgs/by-name/gi/gitlogue/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
->    vendorHash = "sha256-rKRRcwmon/3K2bN7iQaMap5yNYKMCZ7P0M1C2hv4IlQ=";
->  
-> +  npmDeps = fetchNpmDeps {
-> +    src = "${finalAttrs.src}/app/ui/app";
-> +    hash = "sha256-VokHB501c8GJVqPcBEN+x3lOR161e4VCPg1ggbNJCP0=";
+> +    repo = "gitlogue";
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "sha256-IKCjv33I6bM5PSp1IBXEArHgNF1hV9J+Zko0uV2OPZA=";
 > +  };
 > +
-> +  npmRoot = "app/ui/app";
+> +  cargoHash = "sha256-j8h+EI+vOf8nN69ROFiwuUBRi84T/QdhbdMpAMupkoM=";
+> +
+> +  nativeBuildInputs = [ perl ];
 
 ```suggestion
-  npmDeps = lib.mkIf withUi (fetchNpmDeps {
-    src = "${finalAttrs.src}/app/ui/app";
-    hash = "sha256-VokHB501c8GJVqPcBEN+x3lOR161e4VCPg1ggbNJCP0=";
-  });
+  nativeBuildInputs = [ pkg-config ];
+  
+  buildInputs = [
+    openssl
+    libgit2
+    libssh2
+  ];
 
-  npmRoot = lib.mkIf withUi "app/ui/app";
+  env = {
+    OPENSSL_NO_VENDOR = 1;
+    LIBGIT2_NO_VENDOR = 1;
+    LIBSSH2_SYS_USE_PKG_CONFIG = 1;
+  }:
 ```
