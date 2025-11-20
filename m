@@ -1,19 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-11-17 -> 0-unstable-2025-11-20
-Date: Thu, 20 Nov 2025 15:36:28 +0000
-Message-ID: <463486.c3558708038@nixpkgs.nixlore.dev>
-In-Reply-To: <463486@nixpkgs.nixlore.dev>
-References: <463486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: enable firewalld support
+Date: Thu, 20 Nov 2025 15:36:58 +0000
+Message-ID: <463498.c3558710974@nixpkgs.nixlore.dev>
+In-Reply-To: <463498@nixpkgs.nixlore.dev>
+References: <463498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463486#issuecomment-3558708038
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463498#issuecomment-3558710974
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the motivation for moving away from the `finalAttrs` pattern? Does this new derivation still permits overriding?
-> 
-> Otherwise LGTM
-
-The base structure remains unchanged - we're simply using a `let ... in` expression, which is a common pattern for packages with subpackages. I think using this approach improves readability.
+I'm running a round of nixpkgs-review.
