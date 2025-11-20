@@ -1,53 +1,37 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] cosmic-screenshot: add passthru.updateScript
-Date: Thu, 20 Nov 2025 09:38:24 +0000
-Message-ID: <463426.patch.80f1271dfb07@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] cosmic-session: add passthru.updateScript
+Date: Thu, 20 Nov 2025 09:38:25 +0000
+Message-ID: <463426.patch.7907024ffdf2@nixpkgs.nixlore.dev>
 In-Reply-To: <463426@nixpkgs.nixlore.dev>
 References: <463426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463426/commits/80f1271dfb075389766a4ca7a8f7c9e0f6370244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463426/commits/7907024ffdf25cb6595670a4abc12de7926971f9
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-screenshot/package.nix | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/by-name/co/cosmic-session/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
-index 3daa9bb3f902..530d45be0c31 100644
---- a/pkgs/by-name/co/cosmic-screenshot/package.nix
-+++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
-@@ -6,6 +6,7 @@
-   just,
-   pkg-config,
+diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
+index f2a174192055..4e6a1a8f9670 100644
+--- a/pkgs/by-name/co/cosmic-session/package.nix
++++ b/pkgs/by-name/co/cosmic-session/package.nix
+@@ -7,6 +7,7 @@
+   dbus,
+   stdenv,
    nixosTests,
 +  nix-update-script,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -38,13 +39,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-   ];
- 
--  passthru.tests = {
--    inherit (nixosTests)
--      cosmic
--      cosmic-autologin
--      cosmic-noxwayland
--      cosmic-autologin-noxwayland
--      ;
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests)
-+        cosmic
-+        cosmic-autologin
-+        cosmic-noxwayland
-+        cosmic-autologin-noxwayland
-+        ;
-+    };
+@@ -60,6 +61,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         cosmic-autologin-noxwayland
+         ;
+     };
 +    updateScript = nix-update-script {
 +      extraArgs = [
 +        "--version"
@@ -58,4 +42,4 @@ index 3daa9bb3f902..530d45be0c31 100644
 +    };
    };
  
-   meta = with lib; {
+   meta = {
