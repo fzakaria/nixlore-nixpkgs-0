@@ -1,34 +1,44 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.numpy-typing-compat: relax `uv_build` constraint
-Date: Thu, 20 Nov 2025 10:27:55 +0000
-Message-ID: <463438.patch.71bb7293917b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.optype: 0.14.0 -> 0.14.0-unstable-2025-11-10
+Date: Thu, 20 Nov 2025 10:27:56 +0000
+Message-ID: <463438.patch.555fb582e11b@nixpkgs.nixlore.dev>
 In-Reply-To: <463438@nixpkgs.nixlore.dev>
 References: <463438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463438/commits/71bb7293917bcf475d00c13eaa27c926686195cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463438/commits/555fb582e11bc72affb9a1c24b244a6eedd404af
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream updated `uv_build` on `master`.
 ---
- .../python-modules/numpy-typing-compat/default.nix           | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/optype/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy-typing-compat/default.nix b/pkgs/development/python-modules/numpy-typing-compat/default.nix
-index 65be52b9dc8f..9015e25826b7 100644
---- a/pkgs/development/python-modules/numpy-typing-compat/default.nix
-+++ b/pkgs/development/python-modules/numpy-typing-compat/default.nix
-@@ -17,6 +17,11 @@ buildPythonPackage rec {
-     hash = "sha256-cug9U1tjXWaLpzFeQ66AvhRppvrqb8ltMSUW85s9j6U=";
+diff --git a/pkgs/development/python-modules/optype/default.nix b/pkgs/development/python-modules/optype/default.nix
+index acf01ae469ba..22eec60da22c 100644
+--- a/pkgs/development/python-modules/optype/default.nix
++++ b/pkgs/development/python-modules/optype/default.nix
+@@ -11,16 +11,16 @@
+   pythonOlder,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "optype";
+-  version = "0.14.0";
++  version = "0.14.0-unstable-2025-11-10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jorenham";
+     repo = "optype";
+-    tag = "v${version}";
+-    hash = "sha256-0CE6dU4Vt3UP8ZfNcmP2Th7ixceCa0ItYUmNcEU7mgw=";
++    rev = "5f16def3546222caf81a3411a27b007a00819172";
++    hash = "sha256-52cY+u0wjhJFQDLsjND/h6cfln4rCTtcy+HqaoH/re0=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"uv_build>=0.8.11,<0.9.0"' '"uv_build>=0.8.11"'
-+  '';
-+
-   build-system = [
-     uv-build
-   ];
+   disabled = pythonOlder "3.11";
