@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetraproc: 0.9.2 -> 0.10.0
-Date: Thu, 20 Nov 2025 01:06:45 +0000
-Message-ID: <463342.patch.68646123fc90@nixpkgs.nixlore.dev>
-In-Reply-To: <463342@nixpkgs.nixlore.dev>
-References: <463342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.libcst: fix build
+Date: Thu, 20 Nov 2025 01:11:50 +0000
+Message-ID: <463335.rc2544015686@nixpkgs.nixlore.dev>
+In-Reply-To: <463335.patch.e0e5c9358b6f@nixpkgs.nixlore.dev>
+References: <463335@nixpkgs.nixlore.dev> <463335.patch.e0e5c9358b6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463342/commits/68646123fc90dbb892a4a0df11622726e7c0ba3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463335#discussion_r2544015686
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tetraproc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+> @@ -58,7 +57,7 @@ buildPythonPackage rec {
+>    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+>  
+>    dependencies = [
+> -    (if pythonOlder "3.13" then pyyaml else pyyaml-ft)
+> +    (if pythonOlder "3.13" || pythonAtLeast "3.14" then pyyaml else pyyaml-ft)
 
-diff --git a/pkgs/by-name/te/tetraproc/package.nix b/pkgs/by-name/te/tetraproc/package.nix
-index 915954bea577..3aa5b042a571 100644
---- a/pkgs/by-name/te/tetraproc/package.nix
-+++ b/pkgs/by-name/te/tetraproc/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tetraproc";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchurl {
-     url = "https://kokkinizita.linuxaudio.org/linuxaudio/downloads/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-kRak33RuYusG6U5FOf9b9vOJUjNK3zqoLL0V/bWBJqs=";
-+    sha256 = "sha256-rDnFyjWaFdHcEdREdIEUGK95xg1Ghpj7rADgGq5VOXw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+    (if isPy313 then pyyaml-ft else pyyaml)
+```
