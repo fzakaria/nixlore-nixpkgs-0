@@ -1,26 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
-Date: Thu, 20 Nov 2025 11:48:35 +0000
-Message-ID: <463349.rc2545700432@nixpkgs.nixlore.dev>
-In-Reply-To: <463349.rc2545331874@nixpkgs.nixlore.dev>
-References: <463349@nixpkgs.nixlore.dev> <463349.rc2545331874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatekeeper: 3.20.1 -> 3.21.0
+Date: Thu, 20 Nov 2025 11:50:53 +0000
+Message-ID: <463346.merged.1763639453@nixpkgs.nixlore.dev>
+In-Reply-To: <463346@nixpkgs.nixlore.dev>
+References: <463346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2545700432
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -194,12 +194,15 @@ stdenv.mkDerivation (finalAttrs: {
->        -o -name '*.target.mk' \
->      \) -exec rm -r {} +
->  
-> -    mkdir -p "$packageOut/build"
-> +    mkdir -p "$packageOut/build/corePlugin"
-> +    cp plugins/manifest.json "$packageOut/build/corePlugin"
-
-Might require these 3 tools perhaps: https://github.com/immich-app/immich/blob/edbdc14178b244e75d0c01c2d808b407d5547541/plugins/mise.toml#L2-L4
-
-Not sure what `mise` is or how it works
+Merged into master as 1683c192aac86c3f1c28a0147022cf660b1de6da.
