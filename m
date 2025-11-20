@@ -1,55 +1,26 @@
-From: "Thomas Bereknyei" <tomberek@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/qemu-vm: Allow 9p cache to be configured
-Date: Thu, 20 Nov 2025 19:37:43 +0000
-Message-ID: <463542.patch.e6cd363ca39c@nixpkgs.nixlore.dev>
-In-Reply-To: <463542@nixpkgs.nixlore.dev>
-References: <463542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
+Date: Thu, 20 Nov 2025 19:39:54 +0000
+Message-ID: <463349.rc2547446011@nixpkgs.nixlore.dev>
+In-Reply-To: <463349.rc2545331874@nixpkgs.nixlore.dev>
+References: <463349@nixpkgs.nixlore.dev> <463349.rc2545331874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463542/commits/e6cd363ca39cc729e860d623731334b36ee89162
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2547446011
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/qemu-vm.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -194,12 +194,15 @@ stdenv.mkDerivation (finalAttrs: {
+>        -o -name '*.target.mk' \
+>      \) -exec rm -r {} +
+>  
+> -    mkdir -p "$packageOut/build"
+> +    mkdir -p "$packageOut/build/corePlugin"
+> +    cp plugins/manifest.json "$packageOut/build/corePlugin"
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index ca28ecc81968..18d0a9937152 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -917,6 +917,23 @@ in
-       '';
-     };
- 
-+    virtualisation.nixStore9pCache = mkOption {
-+      type = types.enum [
-+        "loose"
-+        "none"
-+        "fscache"
-+      ];
-+      default = "loose";
-+      description = ''
-+        Type of 9p cache to use when mounting host nix store. "none" provides
-+        no caching. "loose" enables Linux's local VFS cache. "fscache" uses Linux's
-+        fscache subsystem.
-+
-+        This option is only respected when {option}`virtualisation.mountHostNixStore`
-+        is enabled.
-+      '';
-+    };
-+
-     virtualisation.directBoot = {
-       enable = mkOption {
-         type = types.bool;
-@@ -1369,7 +1386,7 @@ in
-             "msize=${toString cfg.msize}"
-             "x-systemd.requires=modprobe@9pnet_virtio.service"
-           ]
--          ++ lib.optional (tag == "nix-store") "cache=loose";
-+          ++ lib.optional (tag == "nix-store") "cache=${cfg.nixStore9pCache}";
-         };
-       in
-       lib.mkMerge [
+This is a whole rabbit hole.
+exitism-js depends on https://docs.rs/crate/quickjs-wasm-sys which requires https://github.com/WebAssembly/wasi-sdk.
+But we might actually be able to avoid that dependency: https://github.com/extism/js-pdk/pull/88#pullrequestreview-3489627158
