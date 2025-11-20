@@ -1,21 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ml-dtypes: 0.5.3 -> 0.5.4
-Date: Thu, 20 Nov 2025 09:25:25 +0000
-Message-ID: <462842.c3556844800@nixpkgs.nixlore.dev>
-In-Reply-To: <462842@nixpkgs.nixlore.dev>
-References: <462842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.markdoc-nvim: init at 2025-11-14
+Date: Thu, 20 Nov 2025 09:36:05 +0000
+Message-ID: <462682.merged.1763631365@nixpkgs.nixlore.dev>
+In-Reply-To: <462682@nixpkgs.nixlore.dev>
+References: <462682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462842#issuecomment-3556844800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462682
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we fix that single test failure?
-> 
-> ```
-> ======================= 191 deselected, 1 error in 5.20s =======================
-> ```
-
-Sure! Done in https://github.com/NixOS/nixpkgs/pull/463420. (Although it is not at all related to this `ml-dtypes` update).
+Merged into master as 70889bc70b22482c8a42daca5728cbf79e5b7910.
