@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202511191 -> 0.1.202511201
+Subject: Re: [PATCH 0/1] python313Packages.pysmartthings: 3.3.3 -> 3.3.4
 Date: Thu, 20 Nov 2025 23:32:39 +0000
-Message-ID: <463478.merged.1763681559@nixpkgs.nixlore.dev>
-In-Reply-To: <463478@nixpkgs.nixlore.dev>
-References: <463478@nixpkgs.nixlore.dev>
+Message-ID: <463488.merged.1763681559@nixpkgs.nixlore.dev>
+In-Reply-To: <463488@nixpkgs.nixlore.dev>
+References: <463488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463488
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e2d129a3aafd3736bf8df52a572f6dfebb53aed.
+Merged into master as 8fbffb84b531c8bf66e6ba657e06cda6ea1e8d4a.
