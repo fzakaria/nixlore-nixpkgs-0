@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytenable: 1.8.4 -> 1.9.0
-Date: Thu, 20 Nov 2025 13:28:02 +0000
-Message-ID: <463246.r3487871963@nixpkgs.nixlore.dev>
-In-Reply-To: <463246@nixpkgs.nixlore.dev>
-References: <463246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.svgdigitizer: 0.13.0 -> 0.14.1
+Date: Thu, 20 Nov 2025 13:28:39 +0000
+Message-ID: <463352.c3558067379@nixpkgs.nixlore.dev>
+In-Reply-To: <463352@nixpkgs.nixlore.dev>
+References: <463352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463246#pullrequestreview-3487871963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463352#issuecomment-3558067379
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As discussed in the upstream issue, the darwin failures are due to:
 
-`faraday-agent-dispatcher` is already broken.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- #463392
