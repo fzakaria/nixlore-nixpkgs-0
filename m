@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 4.0.14 -> 5.0.10
-Date: Thu, 20 Nov 2025 08:53:20 +0000
-Message-ID: <461983.rc2544931870@nixpkgs.nixlore.dev>
-In-Reply-To: <461983.rc2543884015@nixpkgs.nixlore.dev>
-References: <461983@nixpkgs.nixlore.dev> <461983.rc2543884015@nixpkgs.nixlore.dev>
+Subject: Re: fish: Some completions are broken since 4.2.0
+Date: Thu, 20 Nov 2025 09:54:04 +0000
+Message-ID: <462025.c3556964530@nixpkgs.nixlore.dev>
+In-Reply-To: <462025@nixpkgs.nixlore.dev>
+References: <462025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461983#discussion_r2544931870
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462025#issuecomment-3556964530
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana-image-renderer.nix b/nixos/modules/services/monitoring/grafana-image-renderer.nix
-> @@ -2,97 +2,178 @@
-> [...]
->  }:
->  let
->    cfg = config.services.grafana-image-renderer;
->  
-> -  format = pkgs.formats.json { };
-> -
-> -  configFile = format.generate "grafana-image-renderer-config.json" cfg.settings;
-> +  format = {
-
-Yes. I'd much rather have somebody else implement this ;)
+A workaround for the issue is explained [here](https://github.com/nix-community/home-manager/issues/8178).
