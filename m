@@ -1,51 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ocamlPackages.earley: small cleaning
-Date: Thu, 20 Nov 2025 08:12:35 +0000
-Message-ID: <463410.patch.0a8a866a4725@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ocamlPackages.gnuplot: small cleaning
+Date: Thu, 20 Nov 2025 08:12:36 +0000
+Message-ID: <463410.patch.e78be736940f@nixpkgs.nixlore.dev>
 In-Reply-To: <463410@nixpkgs.nixlore.dev>
 References: <463410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463410/commits/0a8a866a47259088398996368a3ebc578e385e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463410/commits/e78be736940f2b00cac1fc96e7584f28943a3ed1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/earley/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../ocaml-modules/gnuplot/default.nix         | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/earley/default.nix b/pkgs/development/ocaml-modules/earley/default.nix
-index 7154c0554055..6e027328c967 100644
---- a/pkgs/development/ocaml-modules/earley/default.nix
-+++ b/pkgs/development/ocaml-modules/earley/default.nix
-@@ -5,19 +5,16 @@
-   stdlib-shims,
+diff --git a/pkgs/development/ocaml-modules/gnuplot/default.nix b/pkgs/development/ocaml-modules/gnuplot/default.nix
+index 181366c22626..dace43ff644a 100644
+--- a/pkgs/development/ocaml-modules/gnuplot/default.nix
++++ b/pkgs/development/ocaml-modules/gnuplot/default.nix
+@@ -6,19 +6,15 @@
+   iso8601,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   version = "3.0.0";
-   pname = "earley";
-   src = fetchFromGitHub {
-     owner = "rlepigre";
-     repo = "ocaml-earley";
--    rev = version;
--    sha256 = "1vi58zdxchpw6ai0bz9h2ggcmg8kv57yk6qbx82lh47s5wb3mz5y";
-+    tag = finalAttrs.version;
-+    hash = "sha256-vvw6Fi/6EEgF6gub6U/ZE73K3hMw/QWiMvxC1ttHJe4=";
-   };
+   pname = "gnuplot";
+   version = "0.7";
  
--  minimalOCamlVersion = "4.07";
 -  useDune2 = true;
 -
-   buildInputs = [ stdlib-shims ];
+-  minimalOCamlVersion = "4.03";
+-
+   src = fetchFromGitHub {
+     owner = "c-cube";
+-    repo = "ocaml-${pname}";
+-    rev = "v${version}";
+-    sha256 = "02pzi3lb57ysrdsba743s3vmnapjbxgq8ynlzpxbbs6cn1jj6ch9";
++    repo = "ocaml-gnuplot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CTIjZbDM6LX6/dR6hF9f8ipb99CDHLV0y9qfsuiI/wo=";
+   };
  
-   doCheck = true;
-@@ -29,4 +26,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
-     mainProgram = "pa_ocaml";
+   propagatedBuildInputs = [
+@@ -26,10 +22,10 @@ buildDunePackage rec {
+     iso8601
+   ];
+ 
+-  meta = with lib; {
+-    inherit (src.meta) homepage;
+-    description = "Ocaml bindings to Gnuplot";
+-    maintainers = [ maintainers.bcdarwin ];
+-    license = licenses.lgpl21;
++  meta = {
++    homepage = "https://github.com/c-cube/ocaml-gnuplot";
++    description = "OCaml bindings to Gnuplot";
++    maintainers = [ lib.maintainers.bcdarwin ];
++    license = lib.licenses.lgpl21;
    };
 -}
 +})
