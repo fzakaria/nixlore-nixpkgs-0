@@ -1,34 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
-Date: Thu, 20 Nov 2025 20:30:24 +0000
-Message-ID: <463349.rc2547582016@nixpkgs.nixlore.dev>
-In-Reply-To: <463349.rc2545331874@nixpkgs.nixlore.dev>
-References: <463349@nixpkgs.nixlore.dev> <463349.rc2545331874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mhabit: 1.21.0+118 -> 1.21.1+120
+Date: Thu, 20 Nov 2025 20:31:23 +0000
+Message-ID: <463407.c3559939897@nixpkgs.nixlore.dev>
+In-Reply-To: <463407@nixpkgs.nixlore.dev>
+References: <463407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2547582016
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463407#issuecomment-3559939897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -194,12 +194,15 @@ stdenv.mkDerivation (finalAttrs: {
->        -o -name '*.target.mk' \
->      \) -exec rm -r {} +
->  
-> -    mkdir -p "$packageOut/build"
-> +    mkdir -p "$packageOut/build/corePlugin"
-> +    cp plugins/manifest.json "$packageOut/build/corePlugin"
+@yzhou216 wants to merge this PR.
 
-Right now extism-js fails to build with
-```
-error: couldn't read `/build/source/target/x86_64-unknown-linux-gnu/release/build/js-pdk-cli-4023f909fb8eb408/out/engine.wasm`: No such file or directory (os error 2)
-  --> crates/cli/src/main.rs:18:21
-   |
-18 | const CORE: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/engine.wasm"));
-   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzhou216 is a maintainer of all touched packages.
 
-error: could not compile `js-pdk-cli` (bin "extism-js") due to 1 previous error
-```
-I should be able to [specify `$EXTISM_ENGINE_PATH`](https://github.com/extism/js-pdk/blob/v1.5.1/crates/cli/build.rs#L26) but I'm honestly not sure where and how to obtain that file `engine.wasm`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
