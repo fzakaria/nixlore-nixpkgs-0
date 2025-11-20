@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencv: backport upstream fix for reproducible builds
-Date: Thu, 20 Nov 2025 05:50:37 +0000
-Message-ID: <463382.closed.1763617837@nixpkgs.nixlore.dev>
+Date: Thu, 20 Nov 2025 05:50:38 +0000
+Message-ID: <463382.reopened.1763617838@nixpkgs.nixlore.dev>
 In-Reply-To: <463382@nixpkgs.nixlore.dev>
 References: <463382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
