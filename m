@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Algunenano" <Algunenano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modest: init at 0-unstable-2021-08-03
-Date: Thu, 20 Nov 2025 19:05:23 +0000
-Message-ID: <462886.rc2547319850@nixpkgs.nixlore.dev>
-In-Reply-To: <462886.rc2543829589@nixpkgs.nixlore.dev>
-References: <462886@nixpkgs.nixlore.dev> <462886.rc2543829589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix darwin builds
+Date: Thu, 20 Nov 2025 19:06:57 +0000
+Message-ID: <463043.c3559615955@nixpkgs.nixlore.dev>
+In-Reply-To: <463043@nixpkgs.nixlore.dev>
+References: <463043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462886#discussion_r2547319850
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463043#issuecomment-3559615955
+X-GitHub-Login: Algunenano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/modest/package.nix b/pkgs/by-name/mo/modest/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Fast HTML renderer implemented as a pure C99 library with no outside dependencies";
-> +    homepage = "https://github.com/lexborisov/Modest";
-> +    license = lib.licenses.lgpl21;
-> +    maintainers = [ lib.maintainers.drupol ];
-> +    platforms = lib.platforms.all;
-
-I pushed an alternative based on what I found in `nixpkgs`, can you trigger a new build ?
+AFAICS the patch for `HAVE_STRCHRNUL` is no longer required so it's simpler to just remove complexity and leave the OSX  build the same as for Linux. I'll create a PR with the removal and backport it to 25.11 so the patch can be removed
