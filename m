@@ -1,24 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
+Subject: [PATCH 1/6] althttpd: unstable-2023-08-12 -> 0-unstable-2023-08-12
 Date: Thu, 20 Nov 2025 20:51:03 +0000
-Message-ID: <463349.rc2547635512@nixpkgs.nixlore.dev>
-In-Reply-To: <463349.rc2545331874@nixpkgs.nixlore.dev>
-References: <463349@nixpkgs.nixlore.dev> <463349.rc2545331874@nixpkgs.nixlore.dev>
+Message-ID: <463552.patch.ad7e2f0b135f@nixpkgs.nixlore.dev>
+In-Reply-To: <463552@nixpkgs.nixlore.dev>
+References: <463552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2547635512
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463552/commits/ad7e2f0b135fd24e143b038233ac3e24ca4b81ec
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -194,12 +194,15 @@ stdenv.mkDerivation (finalAttrs: {
->        -o -name '*.target.mk' \
->      \) -exec rm -r {} +
->  
-> -    mkdir -p "$packageOut/build"
-> +    mkdir -p "$packageOut/build/corePlugin"
-> +    cp plugins/manifest.json "$packageOut/build/corePlugin"
+---
+ pkgs/by-name/al/althttpd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Yeah, I'll have to figure out what buildRustPackage does here.
+diff --git a/pkgs/by-name/al/althttpd/package.nix b/pkgs/by-name/al/althttpd/package.nix
+index 2dd7f0439dcb..ecabafa8cfcb 100644
+--- a/pkgs/by-name/al/althttpd/package.nix
++++ b/pkgs/by-name/al/althttpd/package.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "althttpd";
+-  version = "unstable-2023-08-12";
++  version = "0-unstable-2023-08-12";
+ 
+   src = fetchfossil {
+     url = "https://sqlite.org/althttpd/";
