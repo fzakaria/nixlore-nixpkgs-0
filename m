@@ -1,29 +1,29 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.xopen: init at 2.0.2
-Date: Thu, 20 Nov 2025 21:06:21 +0000
-Message-ID: <463556.patch.1c3ef2e411e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.dnaio: init at 1.2.4
+Date: Thu, 20 Nov 2025 21:06:22 +0000
+Message-ID: <463556.patch.7da20060230d@nixpkgs.nixlore.dev>
 In-Reply-To: <463556@nixpkgs.nixlore.dev>
 References: <463556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463556/commits/1c3ef2e411e8e46c70a324397d11d5337045d7a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463556/commits/7da20060230d056e7d47aaae8b69c682233da396
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xopen/default.nix          | 60 +++++++++++++++++++
+ .../python-modules/dnaio/default.nix          | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/xopen/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dnaio/default.nix
 
-diff --git a/pkgs/development/python-modules/xopen/default.nix b/pkgs/development/python-modules/xopen/default.nix
+diff --git a/pkgs/development/python-modules/dnaio/default.nix b/pkgs/development/python-modules/dnaio/default.nix
 new file mode 100644
-index 000000000000..d0c7db1aed61
+index 000000000000..0a10885f49ac
 --- /dev/null
-+++ b/pkgs/development/python-modules/xopen/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/dnaio/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,68 +32,71 @@ index 000000000000..d0c7db1aed61
 +  # build-system
 +  setuptools,
 +  setuptools-scm,
++  cython,
 +
 +  # deps
-+  isal,
-+  zlib-ng,
++  xopen,
 +
 +  # tests
 +  pytestCheckHook,
-+  pytest-timeout,
 +
 +  # update
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xopen";
-+  version = "2.0.2";
++  pname = "dnaio";
++  version = "1.2.4";
 +  pyproject = true;
 +  build-system = [
 +    setuptools
 +    setuptools-scm
++    cython
 +  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "pycompression";
-+    repo = "xopen";
++    owner = "marcelm";
++    repo = "dnaio";
 +    tag = "v${version}";
-+    hash = "sha256-E2OggeShagKzRD4Aa7pk90CDD1QBqZvSd+q7xHldI/U=";
++    hash = "sha256-YNf4/hvwSkKqQA12+em62DyaUNK7ftOOIlOKwmCwRpU=";
 +  };
 +
-+  dependencies = [
-+    isal
-+    zlib-ng
-+  ];
++  dependencies = [ xopen ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-timeout
 +  ];
 +
-+  pythonImportsCheck = [ "xopen" ];
++  disabledTestPaths = [ ];
++
++  pythonImportsCheck = [ "dnaio" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Open compressed files transparently";
-+    homepage = "https://github.com/pycompression/xopen";
-+    downloadPage = "https://github.com/pycompression/xopen/tags";
-+    changelog = "https://github.com/pycompression/xopen#changelog";
++    description = "Read and write FASTA and FASTQ files efficiently";
++    longDescription = ''
++      Python 3 library for very efficient parsing and writing of FASTQ, FASTA
++      and parsing uBAM files. This allows reading ONT files from the dorado
++      basecaller directly
++    '';
++    homepage = "https://dnaio.readthedocs.io";
++    downloadPage = "https://github.com/marcelm/dnaio/tags";
++    changelog = "https://github.com/marcelm/dnaio/blob/main/CHANGES.rst";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kupac ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d08f34e023de..98048c78aa38 100644
+index 98048c78aa38..e5468db3362f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21319,6 +21319,8 @@ self: super: with self; {
+@@ -4521,6 +4521,8 @@ self: super: with self; {
  
-   xonsh = callPackage ../by-name/xo/xonsh/unwrapped.nix { };
+   dnachisel = callPackage ../development/python-modules/dnachisel { };
  
-+  xopen = callPackage ../development/python-modules/xopen { };
++  dnaio = callPackage ../development/python-modules/dnaio { };
 +
-   xpath-expressions = callPackage ../development/python-modules/xpath-expressions { };
+   dncil = callPackage ../development/python-modules/dncil { };
  
-   xpybutil = callPackage ../development/python-modules/xpybutil { };
+   dnf-plugins-core = callPackage ../development/python-modules/dnf-plugins-core { };
