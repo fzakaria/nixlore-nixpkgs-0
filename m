@@ -1,22 +1,23 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.5.4 -> 5.0.0
-Date: Thu, 20 Nov 2025 16:01:20 +0000
-Message-ID: <463011.c3558827640@nixpkgs.nixlore.dev>
-In-Reply-To: <463011@nixpkgs.nixlore.dev>
-References: <463011@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: turbo-unwrapped
+Date: Thu, 20 Nov 2025 16:30:39 +0000
+Message-ID: <462979.c3558977110@nixpkgs.nixlore.dev>
+In-Reply-To: <462979@nixpkgs.nixlore.dev>
+References: <462979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463011#issuecomment-3558827640
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462979#issuecomment-3558977110
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well for better or worse the merge queue failed due to an unrelated transient issue.
-> 
-> Anyway, I can see the same, apologies for missing that earlier. Will look into it but not sure if I will get to it till next week.
+To clear up the confusion: there was an experimental feature in rust called `let_chains` which were available in nightly (in nixpkgs using `env.RUSTC_BOOTSTRAP = 1`). A few weeks ago it was stabilized  and got released which means it's NOT available in nightly like before and the the opting-in to the features is redundant (`#![feature(let_chains)]` can be removed). However it's only available if the project uses at least the 2024 rust edition. See more at: https://github.com/rust-lang/rust/pull/132833.
 
-No problem. 👍
-I can also look into it if I find some time during the weekend.
+> Since the Modrinth breakage is already extant on nixos-unstable, can we merge this?
 
-There's also a blender related issue that I was working on but didn't get to finish it (https://github.com/NixOS/nixpkgs/pull/448512). I'll summarize the progress and ping you there.
+Unfortunately it needs extra changes, because that still fails on https://github.com/NixOS/nixpkgs/pull/457482.
+
+> (More precisely, I think it's in the blast radius of the same Rust change that causes this issue, but I haven't bisected on it so I can't be sure. If someone's feeling motivated, the working commit I have pre-update is 7241bcbb4f099a66aafca120d37c65e8dda32717)
+
+Caused by https://github.com/NixOS/nixpkgs/pull/451179
