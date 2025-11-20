@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-panel-colorizer: 5.3.0 -> 5.4.0
-Date: Thu, 20 Nov 2025 16:13:40 +0000
-Message-ID: <463515.patch.2b9511c52c0f@nixpkgs.nixlore.dev>
-In-Reply-To: <463515@nixpkgs.nixlore.dev>
-References: <463515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rospkg: Fix attribute typo
+Date: Thu, 20 Nov 2025 16:16:45 +0000
+Message-ID: <463507.c3558907433@nixpkgs.nixlore.dev>
+In-Reply-To: <463507@nixpkgs.nixlore.dev>
+References: <463507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463515/commits/2b9511c52c0f11ccf871e0a655fe8a3377e90948
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463507#issuecomment-3558907433
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-index 4d6b6c382823..10356dba4314 100644
---- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-+++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plasma-panel-colorizer";
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "plasma-panel-colorizer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hv0XBBeXjpwtjFuQ5RRFf/v3ygZbTfsKjWBsd7vs7ps=";
-+    hash = "sha256-8cjOyQzX3MOcXLux0raiAlx6kNreLa5jGdGQDlFNGiw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 463507`
+Commit: [`ca58ca64457523963d8be12f87da39ccf33e0686`](https://github.com/NixOS/nixpkgs/commit/ca58ca64457523963d8be12f87da39ccf33e0686) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca58ca64457523963d8be12f87da39ccf33e0686..pull/463507/head))
+Merge: [`2b16d190a8720e35ca2ab71e4d64d7dc166360ec`](https://github.com/NixOS/nixpkgs/commit/2b16d190a8720e35ca2ab71e4d64d7dc166360ec)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19543232139
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist
