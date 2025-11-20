@@ -1,24 +1,18 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: add frontend build support to fix missing app/dist (fixes darwin)
-Date: Thu, 20 Nov 2025 14:19:34 +0000
-Message-ID: <463322.rc2546247558@nixpkgs.nixlore.dev>
-In-Reply-To: <463322.patch.1ea9b6337cfc@nixpkgs.nixlore.dev>
-References: <463322@nixpkgs.nixlore.dev> <463322.patch.1ea9b6337cfc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.42.0 -> 2.43.0
+Date: Thu, 20 Nov 2025 14:20:00 +0000
+Message-ID: <463393.c3558312865@nixpkgs.nixlore.dev>
+In-Reply-To: <463393@nixpkgs.nixlore.dev>
+References: <463393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463322#discussion_r2546247558
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463393#issuecomment-3558312865
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -161,6 +171,8 @@ goBuild (finalAttrs: {
->    nativeBuildInputs = [
->      cmake
->      gitMinimal
-> +    nodejs
-> +    npmHooks.npmConfigHook
+Funnily enough, this PR comes in the same day that Kimai releases [2.44.0](https://github.com/kimai/kimai/releases/tag/2.44.0). Well... let's hope that the bot gets to it before 25.11 branch-off...
 
-```suggestion
-```
+Q: Why don't I open a PR myself then? \
+A: I'm not a committer. Waiting for the auto-update bot to open a PR then I "merge" it is faster than me opening PR and waiting for some committer to merge it.
