@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.aiosmb: 0.4.13 -> 0.4.14
-Date: Wed, 19 Nov 2025 16:41:30 +0000
-Message-ID: <457367.merged.1763570490@nixpkgs.nixlore.dev>
-In-Reply-To: <457367@nixpkgs.nixlore.dev>
-References: <457367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbench: 4.12.6 -> 5.0.3
+Date: Thu, 20 Nov 2025 01:24:00 +0000
+Message-ID: <457342.c3555329022@nixpkgs.nixlore.dev>
+In-Reply-To: <457342@nixpkgs.nixlore.dev>
+References: <457342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457367
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457342#issuecomment-3555329022
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcf4be4a957fc7fe6e632e70aee1918002e68976.
+Would be nice to also get https://github.com/JannisX11/blockbench/releases/tag/v5.0.4 in
