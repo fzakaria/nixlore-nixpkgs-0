@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
-Date: Thu, 20 Nov 2025 03:48:46 +0000
-Message-ID: <463361.closed.1763610526@nixpkgs.nixlore.dev>
+Date: Thu, 20 Nov 2025 03:48:47 +0000
+Message-ID: <463361.reopened.1763610527@nixpkgs.nixlore.dev>
 In-Reply-To: <463361@nixpkgs.nixlore.dev>
 References: <463361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
