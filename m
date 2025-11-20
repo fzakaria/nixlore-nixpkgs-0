@@ -1,63 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity: 1.11.2-6251250307170304 -> 1.11.3-6583016683339776
-Date: Thu, 20 Nov 2025 00:38:50 +0000
-Message-ID: <463334.patch.dd65866b509e@nixpkgs.nixlore.dev>
-In-Reply-To: <463334@nixpkgs.nixlore.dev>
-References: <463334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.libcst: fix build
+Date: Thu, 20 Nov 2025 00:39:46 +0000
+Message-ID: <463335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463334/commits/dd65866b509e1f43958d201bf42c676527a09b89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463335
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity/package.nix  |  2 +-
- pkgs/by-name/an/antigravity/sources.json | 16 ++++++++--------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+Broken on v3.14 because it expects normal pyyaml and not pyyaml-ft.
 
-diff --git a/pkgs/by-name/an/antigravity/package.nix b/pkgs/by-name/an/antigravity/package.nix
-index 6326a37f26ab..44d58b796fb4 100644
---- a/pkgs/by-name/an/antigravity/package.nix
-+++ b/pkgs/by-name/an/antigravity/package.nix
-@@ -15,7 +15,7 @@ let
-     (lib.importJSON ./sources.json)."${hostPlatform.system}"
-       or (throw "antigravity: unsupported system ${hostPlatform.system}");
- 
--  version = "1.11.2-6251250307170304";
-+  version = "1.11.3-6583016683339776";
-   vscodeVersion = "1.104.0";
- in
- callPackage vscode-generic {
-diff --git a/pkgs/by-name/an/antigravity/sources.json b/pkgs/by-name/an/antigravity/sources.json
-index 8e6d19778941..67d59f60d2d7 100644
---- a/pkgs/by-name/an/antigravity/sources.json
-+++ b/pkgs/by-name/an/antigravity/sources.json
-@@ -1,18 +1,18 @@
- {
-   "x86_64-linux": {
--    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.2-6251250307170304/linux-x64/Antigravity.tar.gz",
--    "hash": "sha256-0bERWudsJ1w3bqZg4eTS3CDrPnLWogawllBblEpfZLc="
-+    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.3-6583016683339776/linux-x64/Antigravity.tar.gz",
-+    "hash": "sha256-Al2lEvl5mnFU4sx1vAkIIBOCwazy6DePnaI1y4SlYVs="
-   },
-   "aarch64-linux": {
--    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.2-6251250307170304/linux-arm/Antigravity.tar.gz",
--    "hash": "sha256-UBVxx05mKcqdAy0Usc4heGCJ/UtK86+RSsQzgkngpx4="
-+    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.3-6583016683339776/linux-arm/Antigravity.tar.gz",
-+    "hash": "sha256-Mn9Zq2Fo3cLsJ/Ckx7IDOvSkThKREf5XLz3vSOu61TM="
-   },
-   "x86_64-darwin": {
--    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.2-6251250307170304/darwin-x64/Antigravity.zip",
--    "hash": "sha256-jrAUYtxPJqukW+SZK9oLFF0ewhDGOmJyV4ryflnyO+8="
-+    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.3-6583016683339776/darwin-x64/Antigravity.zip",
-+    "hash": "sha256-eNl0Z/+6G6B8vsx25KlaIpGIPkaOOisTH+k2viDKoqk="
-   },
-   "aarch64-darwin": {
--    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.2-6251250307170304/darwin-arm/Antigravity.zip",
--    "hash": "sha256-ZYlO1lZGQgTvbXgLTbEmh4A3HuCFgKTgWJfkMNyh4hw="
-+    "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/1.11.3-6583016683339776/darwin-arm/Antigravity.zip",
-+    "hash": "sha256-cjFFkvpz/YBY2c78RN0kYbhOAM1roPjujJ7e511kEng="
-   }
- }
+Fixes:
+```
+libcst> Checking runtime dependencies for libcst-1.8.6-cp314-cp314-linux_x86_64.whl
+libcst>   - pyyaml not installed
+```
+See also: https://github.com/Instagram/LibCST/blob/v1.8.6/pyproject.toml
+
+Tested by building for Python 3.12, 3.13, and 3.14 on both x86_64-linux and aarch64-linux, both at HEAD and based atop python-updates and 12aea66d5e2fa9d27b5190e5e732d9cf29e753a8. For the latter, I've also tested all 3 versions' passthru.tests on aarch64-linux.
+
+I've set the merge-base such that this can be merged to any of `python-updates`, `staging`, `staging-next`, and `master`, so feel free to change the base branch before merging if you like. But note that (at least currently) python-updates doesn't have 12aea66d5e2fa9d27b5190e5e732d9cf29e753a8, which this needs.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463335
+base-commit: 6f43491a45e5e7a0cc1341aa220e2f33fcfd3ccb
