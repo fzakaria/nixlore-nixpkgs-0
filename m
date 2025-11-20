@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spi-tools: init at 1.0.2
-Date: Thu, 20 Nov 2025 16:38:57 +0000
-Message-ID: <462036.c3559014680@nixpkgs.nixlore.dev>
-In-Reply-To: <462036@nixpkgs.nixlore.dev>
-References: <462036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.frozendict: 2.4.6 -> 2.4.7
+Date: Thu, 20 Nov 2025 16:57:24 +0000
+Message-ID: <461932.merged.1763657844@nixpkgs.nixlore.dev>
+In-Reply-To: <461932@nixpkgs.nixlore.dev>
+References: <461932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462036#issuecomment-3559014680
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461932
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6083
+Merged into master as 03c7b7fe7b269d9ef22fccd620a59b3b896d204c.
