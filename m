@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-25.05] obfs4: 0.4.0 -> 0.6.2, modernize, adopt
-Date: Thu, 20 Nov 2025 23:55:30 +0000
-Message-ID: <463509.merged.1763682930@nixpkgs.nixlore.dev>
-In-Reply-To: <463509@nixpkgs.nixlore.dev>
-References: <463509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
+Date: Thu, 20 Nov 2025 23:58:52 +0000
+Message-ID: <463430.rc2548088865@nixpkgs.nixlore.dev>
+In-Reply-To: <463430.patch.7014a7115579@nixpkgs.nixlore.dev>
+References: <463430@nixpkgs.nixlore.dev> <463430.patch.7014a7115579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463509
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#discussion_r2548088865
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 70fca9810d7049ec65e7aae5b885d7bde224f966.
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -196,6 +198,9 @@ in
+>          }
+>          // lib.optionalAttrs (cfg.rocmOverrideGfx != null) {
+>            HSA_OVERRIDE_GFX_VERSION = cfg.rocmOverrideGfx;
+> +        }
+> +        // lib.optionalAttrs (cfg.acceleration == "vulkan") {
+> +          OLLAMA_VULKAN = "1";
+
+I wonder if it might be better to add this to the `ollama-vulkan` wrapper instead, around [these lines](https://github.com/NixOS/nixpkgs/blob/baa40a5be0cd536fc753a74fe763a75476abb2a7/pkgs/by-name/ol/ollama/package.nix#L120-L122)? That way it should work the same for the service, but should additionally affect anyone running `ollama serve` without the service.
