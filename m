@@ -1,46 +1,31 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] cosmic-greeter: 1.0.0-beta.6 -> 1.0.0-beta.7
-Date: Thu, 20 Nov 2025 09:38:33 +0000
-Message-ID: <463426.patch.6cf81d0c1a34@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] cosmic-icons: 1.0.0-beta.6 -> 1.0.0-beta.7
+Date: Thu, 20 Nov 2025 09:38:34 +0000
+Message-ID: <463426.patch.593b3352af35@nixpkgs.nixlore.dev>
 In-Reply-To: <463426@nixpkgs.nixlore.dev>
 References: <463426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463426/commits/6cf81d0c1a34dd8b5f26a174a5b035b3a6789ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463426/commits/593b3352af35211216dd2ffb8b4f83b06fbed97a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-greeter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-icons/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-index 2ce1f95204b5..0720afaf9958 100644
---- a/pkgs/by-name/co/cosmic-greeter/package.nix
-+++ b/pkgs/by-name/co/cosmic-greeter/package.nix
-@@ -19,20 +19,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-greeter";
+diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
+index 09e071d72655..3a2f4630dfe3 100644
+--- a/pkgs/by-name/co/cosmic-icons/package.nix
++++ b/pkgs/by-name/co/cosmic-icons/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cosmic-icons";
 -  version = "1.0.0-beta.6";
 +  version = "1.0.0-beta.7";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-greeter";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-9nZ8e6xocz8HfTwTeHpYOi/ptljhhEENnbmnD/DeLEI=";
-+    hash = "sha256-r/xhJR3xtLxPusMUKzS2PGsS51m1jfoxZByJWcXLaoY=";
-   };
- 
-   cargoHash = "sha256-4yRBgFrH4RBpuvChTED+ynx+PyFumoT2Z+R1gXxF4Xc=";
- 
-   env = {
--    VERGEN_GIT_COMMIT_DATE = "2025-11-12";
-+    VERGEN_GIT_COMMIT_DATE = "2025-11-20";
-     VERGEN_GIT_SHA = finalAttrs.src.tag;
-   };
- 
