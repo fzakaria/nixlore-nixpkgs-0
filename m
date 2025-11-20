@@ -1,17 +1,27 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: winboat
-Date: Thu, 20 Nov 2025 18:53:40 +0000
-Message-ID: <462513.c3559572226@nixpkgs.nixlore.dev>
-In-Reply-To: <462513@nixpkgs.nixlore.dev>
-References: <462513@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
+Date: Thu, 20 Nov 2025 19:55:06 +0000
+Message-ID: <462407.rc2547487929@nixpkgs.nixlore.dev>
+In-Reply-To: <462407.patch.f8062ac096b2@nixpkgs.nixlore.dev>
+References: <462407@nixpkgs.nixlore.dev> <462407.patch.f8062ac096b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462513#issuecomment-3559572226
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407#discussion_r2547487929
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Earlier today I've tried to bump it to the latest commit (I believe they are about to make a new release) and it built succesfully after a minor fix. However, when I start it, while I don't see any error, the opened window is grey and empty.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3211,9 +3211,9 @@ with pkgs;
+> [...]
+>    nixnote2 = libsForQt5.callPackage ../applications/misc/nixnote2 { };
+>  
+> -  nodejs = nodejs_22;
+> -  nodejs-slim = nodejs-slim_22;
+> -  corepack = corepack_22;
+> +  nodejs = nodejs_24;
+> +  nodejs-slim = nodejs-slim_24;
+> +  corepack = corepack_24;
 
-Ran into the same testing the pre release, unsure if upstream is just borken or something needs to be done differently with the drv. I suppose its better to wait for the actual release.
+This will conflict with #455502; that's not blocking, but it'd be simpler if #455502 were to merge first
