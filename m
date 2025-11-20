@@ -1,17 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
-Date: Thu, 20 Nov 2025 19:55:10 +0000
-Message-ID: <462407.r3489688337@nixpkgs.nixlore.dev>
-In-Reply-To: <462407@nixpkgs.nixlore.dev>
-References: <462407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql_13: drop as it's EOL
+Date: Thu, 20 Nov 2025 20:47:54 +0000
+Message-ID: <462543.closed.1763671674@nixpkgs.nixlore.dev>
+In-Reply-To: <462543@nixpkgs.nixlore.dev>
+References: <462543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407#pullrequestreview-3489688337
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462543
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+Closed without merging.
