@@ -1,15 +1,22 @@
-From: "siphc" <siphc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [25.05] vscode-extensions.github.copilot-chat: 0.27.1 -> 0.33.1
-Date: Thu, 20 Nov 2025 02:11:37 +0000
-Message-ID: <463351.c3555453887@nixpkgs.nixlore.dev>
-In-Reply-To: <463351@nixpkgs.nixlore.dev>
-References: <463351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchnextcloudapp: allow convenient filtering in allowNonSourcePredicate
+Date: Thu, 20 Nov 2025 02:25:33 +0000
+Message-ID: <463347.rc2544132916@nixpkgs.nixlore.dev>
+In-Reply-To: <463347.patch.537ec3a93f7d@nixpkgs.nixlore.dev>
+References: <463347@nixpkgs.nixlore.dev> <463347.patch.537ec3a93f7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463351#issuecomment-3555453887
-X-GitHub-Login: siphc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463347#discussion_r2544132916
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Laurent2916 Please set up an [automatic backport](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests) after this PR is merged; you can do that on the commit that updates the extension to >0.34. I can do that too and add myself to the list of maintainers if that works.
+> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
+> @@ -28,6 +28,7 @@ applyPatches {
+>    inherit patches;
+>  
+>    src = (if unpack then fetchzip else fetchurl) {
+> +    ${if name == null then null else "name"} = name;
+
+This breaks the default unpack action based on the file extension...
