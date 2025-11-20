@@ -1,15 +1,29 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream: Add `passthru.updateScript` to package
-Date: Thu, 20 Nov 2025 01:01:37 +0000
-Message-ID: <462390.c3555278309@nixpkgs.nixlore.dev>
-In-Reply-To: <462390@nixpkgs.nixlore.dev>
-References: <462390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.duckdb: fix build
+Date: Thu, 20 Nov 2025 01:15:22 +0000
+Message-ID: <462370.rc2544022001@nixpkgs.nixlore.dev>
+In-Reply-To: <462370.patch.f7c0c9456e2b@nixpkgs.nixlore.dev>
+References: <462370@nixpkgs.nixlore.dev> <462370.patch.f7c0c9456e2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462390#issuecomment-3555278309
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462370#discussion_r2544022001
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that's unfortunate. I can't do this as I'm not a committer, but ideally I'd like to backport this to 25.05.
+> diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
+> @@ -79,12 +79,8 @@ buildPythonPackage rec {
+> [...]
+>        numpy
+> -    ]
+> -    ++ lib.optionals (pythonOlder "3.14") [
+> -      # https://github.com/duckdb/duckdb-python/blob/0ee500cfa35fc07bf81ed02e8ab6984ea1f665fd/pyproject.toml#L49-L51
+> -      # adbc_driver_manager noted for migration to duckdb C source
+>        pandas
+> -      pyarrow
+> +      pyarrow # included unconditionally, as it is needed on Python 3.14 too
+
+```suggestion
+      pyarrow 
+```
