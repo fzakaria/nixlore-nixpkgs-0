@@ -1,31 +1,45 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
-Date: Thu, 20 Nov 2025 12:55:18 +0000
-Message-ID: <461021.rc2545970352@nixpkgs.nixlore.dev>
-In-Reply-To: <461021.patch.6a4665cac71d@nixpkgs.nixlore.dev>
-References: <461021@nixpkgs.nixlore.dev> <461021.patch.6a4665cac71d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.78 -> 1.0.104
+Date: Thu, 20 Nov 2025 13:49:12 +0000
+Message-ID: <460710.c3558170138@nixpkgs.nixlore.dev>
+In-Reply-To: <460710@nixpkgs.nixlore.dev>
+References: <460710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2545970352
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#issuecomment-3558170138
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +  disabledTests = [
-> +    # AssertionError: Regex pattern did not match.
-> +    # The error message differs slightly from the expected pattern.
-> +    "test_incremental_fails_with_bad_source_ids"
-> +    # Network access (web.example.com)
-> +    "test_socket_disabled"
-> +  ];
-> +
+## `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-  pythonImportsCheck = [ "langchain_classic" ];
+Command: `nixpkgs-review pr 460710`
+Commit: [`bf0d01267c01b4af5741acbe23896a482587f7bd`](https://github.com/NixOS/nixpkgs/commit/bf0d01267c01b4af5741acbe23896a482587f7bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf0d01267c01b4af5741acbe23896a482587f7bd..pull/460710/head))
+Merge: [`27577d4b8d1f745655015a7c47c12ed17a0c196a`](https://github.com/NixOS/nixpkgs/commit/27577d4b8d1f745655015a7c47c12ed17a0c196a)
 
-```
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19538828041
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
