@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fabric-ai: 1.4.323 -> 1.4.328
-Date: Thu, 20 Nov 2025 11:15:13 +0000
-Message-ID: <463446.patch.cf42dbac1f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <463446@nixpkgs.nixlore.dev>
-References: <463446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
+Date: Thu, 20 Nov 2025 11:27:26 +0000
+Message-ID: <463349.rc2545618563@nixpkgs.nixlore.dev>
+In-Reply-To: <463349.rc2545331874@nixpkgs.nixlore.dev>
+References: <463349@nixpkgs.nixlore.dev> <463349.rc2545331874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463446/commits/cf42dbac1f5b4104fac6da9854ebf7555e22e4fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2545618563
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fabric-ai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -194,12 +194,15 @@ stdenv.mkDerivation (finalAttrs: {
+>        -o -name '*.target.mk' \
+>      \) -exec rm -r {} +
+>  
+> -    mkdir -p "$packageOut/build"
+> +    mkdir -p "$packageOut/build/corePlugin"
+> +    cp plugins/manifest.json "$packageOut/build/corePlugin"
 
-diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
-index 30b34799a7c4..4c75df83538e 100644
---- a/pkgs/by-name/fa/fabric-ai/package.nix
-+++ b/pkgs/by-name/fa/fabric-ai/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "fabric-ai";
--  version = "1.4.323";
-+  version = "1.4.328";
- 
-   src = fetchFromGitHub {
-     owner = "danielmiessler";
-     repo = "fabric";
-     tag = "v${version}";
--    hash = "sha256-1l0O6o6bFqfFjEAwgU8KM5K1Bx0BC654lSY+SmGUNu4=";
-+    hash = "sha256-s7XZDYD8y36zUw5StJnYMNxCkDiub3ubg7/I7AY91mE=";
-   };
- 
-   vendorHash = "sha256-bOA4vKwiRNRCyDWKCmzwLZlhsZwjSVe194Th6MNlwvM=";
+The problem with building the plugins is that it uses a separate `package-lock.json` for some reason. But yeah, I'll fix that.
