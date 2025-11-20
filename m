@@ -1,21 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] versionCheckHook: Check for --version first
-Date: Thu, 20 Nov 2025 06:22:21 +0000
-Message-ID: <463218.c3556104636@nixpkgs.nixlore.dev>
-In-Reply-To: <463218@nixpkgs.nixlore.dev>
-References: <463218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert: openssl: use --cross-compile-prefix to skip strerror tests
+Date: Thu, 20 Nov 2025 06:31:55 +0000
+Message-ID: <463254.c3556144333@nixpkgs.nixlore.dev>
+In-Reply-To: <463254@nixpkgs.nixlore.dev>
+References: <463254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463218#issuecomment-3556104636
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463254#issuecomment-3556144333
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm maybe we should remove the `versionCheckProgramArg = "--version";` lines now? We are targeting staging anyway so we can live with the large amount of rebuilds. This script can be used:
-
-```sh
-git grep -l 'versionCheckProgramArg = "--version";' | while read f; do
-  sed -i '/versionCheckProgramArg/d' "$f"
-done
-```
+Because `CC` and all the other toolchain env vars are already prefixed by stdenv.
