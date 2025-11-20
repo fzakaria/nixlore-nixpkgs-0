@@ -1,15 +1,16 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "dbdbc" <dbdbc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] knot-resolver{,-manager}_6: init at 6.0.16 and nixos/knot-resolver: init
-Date: Thu, 20 Nov 2025 13:04:42 +0000
-Message-ID: <463467.c3557960271@nixpkgs.nixlore.dev>
-In-Reply-To: <463467@nixpkgs.nixlore.dev>
-References: <463467@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nautilus: artifacts and crash after update to mesa 25.3.0, also affects other GTK4 applications
+Date: Thu, 20 Nov 2025 13:05:30 +0000
+Message-ID: <463220.c3557963579@nixpkgs.nixlore.dev>
+In-Reply-To: <463220@nixpkgs.nixlore.dev>
+References: <463220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467#issuecomment-3557960271
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463220#issuecomment-3557963579
+X-GitHub-Login: dbdbc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just used `warnAlias` wrong :facepalm:  will fix later when I'm at a computer again. In itself it's not a breaking change, at it _should_ just issue a warning, but still work.
+This issue may be related
+https://gitlab.freedesktop.org/mesa/mesa/-/issues/14303
