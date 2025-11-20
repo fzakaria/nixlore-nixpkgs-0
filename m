@@ -1,41 +1,17 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-browser: 15.0.1 -> 15.0.2
-Date: Thu, 20 Nov 2025 20:52:43 +0000
-Message-ID: <463555.patch.ff0f2865d36e@nixpkgs.nixlore.dev>
-In-Reply-To: <463555@nixpkgs.nixlore.dev>
-References: <463555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gate: 0.58.0 -> 0.58.1
+Date: Thu, 20 Nov 2025 20:53:44 +0000
+Message-ID: <463111.r3489894320@nixpkgs.nixlore.dev>
+In-Reply-To: <463111@nixpkgs.nixlore.dev>
+References: <463111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463555/commits/ff0f2865d36e8321faad4b02fe7dda14e3d20be4
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463111#pullrequestreview-3489894320
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/15.0.2
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index a31aa9b5fb18..b99df370bc72 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "15.0.1";
-+  version = "15.0.2";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-xnSi+0i5yG/sporHj+kIm39bE5KSpoBooFCpTcPfXiA=";
-+      hash = "sha256-/bA3oVGVqrADLWPegdMCKsePczEqEHNLrFtJ242o1rI=";
-     };
-   };
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
