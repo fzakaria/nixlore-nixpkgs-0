@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 25.2.6 -> 25.3.0
-Date: Thu, 20 Nov 2025 02:35:22 +0000
-Message-ID: <461866.c3555510151@nixpkgs.nixlore.dev>
-In-Reply-To: <461866@nixpkgs.nixlore.dev>
-References: <461866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2025.2.2.4 -> 2025.2.3.1
+Date: Thu, 20 Nov 2025 03:15:07 +0000
+Message-ID: <461632.merged.1763608507@nixpkgs.nixlore.dev>
+In-Reply-To: <461632@nixpkgs.nixlore.dev>
+References: <461632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461866#issuecomment-3555510151
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461632
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gnome-flickers-and-unresponsiveness-after-an-upgrade-to-kernel-version-6-17-8/72218/9
+Merged into master as e482c3b36810d292c55030248c545c656d9f3634.
