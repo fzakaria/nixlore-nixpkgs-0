@@ -1,17 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-25.05] obfs4: 0.4.0 -> 0.6.2, modernize, adopt
-Date: Thu, 20 Nov 2025 18:55:05 +0000
-Message-ID: <463509.r3489421670@nixpkgs.nixlore.dev>
-In-Reply-To: <463509@nixpkgs.nixlore.dev>
-References: <463509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 9.5.21 -> 10.0.156
+Date: Thu, 20 Nov 2025 18:57:34 +0000
+Message-ID: <463462.c3559584825@nixpkgs.nixlore.dev>
+In-Reply-To: <463462@nixpkgs.nixlore.dev>
+References: <463462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463509#pullrequestreview-3489421670
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463462#issuecomment-3559584825
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not sure why it says that `A test defined in passthru.tests did not pass.` - I've just checked (`NIXPKGS_ALLOW_UNFREE=1 nix-build -A nixosTests.unifi`) and it seems to work fine.
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Still, it's a major upgrade, so needs a bit more thorough look - I'll go back to it over the weekend.
