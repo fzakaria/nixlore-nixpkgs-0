@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runme: 3.16.1 -> 3.16.4
-Date: Thu, 20 Nov 2025 02:41:16 +0000
-Message-ID: <463354.patch.d5f35a5b3a17@nixpkgs.nixlore.dev>
-In-Reply-To: <463354@nixpkgs.nixlore.dev>
-References: <463354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.3.6 -> 3.4.0
+Date: Thu, 20 Nov 2025 02:42:08 +0000
+Message-ID: <463315.c3555522709@nixpkgs.nixlore.dev>
+In-Reply-To: <463315@nixpkgs.nixlore.dev>
+References: <463315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463354/commits/d5f35a5b3a17356b7e96b8f2a3910daa902b035c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463315#issuecomment-3555522709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@L-Trump wants to merge this PR.
 
-diff --git a/pkgs/by-name/ru/runme/package.nix b/pkgs/by-name/ru/runme/package.nix
-index c4db2753e748..0b58f28124cd 100644
---- a/pkgs/by-name/ru/runme/package.nix
-+++ b/pkgs/by-name/ru/runme/package.nix
-@@ -13,16 +13,16 @@
- 
- buildGoModule rec {
-   pname = "runme";
--  version = "3.16.1";
-+  version = "3.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "runmedev";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-cIlX2RvZ5jIdh7+EvjIb8KC4b/3rhkinUsomkJIBYMw=";
-+    hash = "sha256-2uJl7lfYS3b4SgiXLYmf6UcNnYDQMaVkfkhlLDqCukE=";
-   };
- 
--  vendorHash = "sha256-cGoeRjUB5py8yMvWrw2NaRaVb0kcYxXC1eD4cJNsqz8=";
-+  vendorHash = "sha256-msRPjX3oYRLRwK4j7WDtERYh+6b67QQEw/EDS3+bY8k=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
