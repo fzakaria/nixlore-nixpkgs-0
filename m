@@ -1,17 +1,19 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.11.2 -> 10.11.3
-Date: Thu, 20 Nov 2025 10:26:28 +0000
-Message-ID: <462581.c3557126304@nixpkgs.nixlore.dev>
-In-Reply-To: <462581@nixpkgs.nixlore.dev>
-References: <462581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.11.0 -> 0.11.2
+Date: Thu, 20 Nov 2025 10:30:58 +0000
+Message-ID: <463032.c3557153400@nixpkgs.nixlore.dev>
+In-Reply-To: <463032@nixpkgs.nixlore.dev>
+References: <463032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462581#issuecomment-3557126304
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463032#issuecomment-3557153400
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CI seems to be failing when trying checkout of this PR that's a first for me. I don't see where it could be coming from, have you tried rerunning?
+~Mind closing this in favour of https://github.com/NixOS/nixpkgs/pull/454872?~
 
-a rebase resolved this
+Edit: yours covers https://github.com/vllm-project/vllm/commit/bca74e32b7ef03515cda508ba88151e2e547bdc9 too.
+
+Look forward to reviewing.
