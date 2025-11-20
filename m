@@ -1,57 +1,99 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
-Date: Thu, 20 Nov 2025 01:42:36 +0000
-Message-ID: <463349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] extism-js: init at 1.5.1
+Date: Thu, 20 Nov 2025 01:42:37 +0000
+Message-ID: <463349.patch.936f1a6066df@nixpkgs.nixlore.dev>
+In-Reply-To: <463349@nixpkgs.nixlore.dev>
+References: <463349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349/commits/936f1a6066df7b5c4972e78cf3f1b7b9811c6d33
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/immich-app/immich/compare/v2.2.3...v2.3.1
-
-Changelog: https://github.com/immich-app/immich/releases/tag/v2.3.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ex/extism-js/package.nix | 74 +++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ex/extism-js/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463349
-base-commit: 957f81b18fc6631fe7a5d0a08d3f15647447eeda
+diff --git a/pkgs/by-name/ex/extism-js/package.nix b/pkgs/by-name/ex/extism-js/package.nix
+new file mode 100644
+index 000000000000..6c7d2e8d217c
+--- /dev/null
++++ b/pkgs/by-name/ex/extism-js/package.nix
+@@ -0,0 +1,74 @@
++# Building this from source requires cross-compiling Rust to wasm32-wasip1.
++# An attempt to do so was made in https://github.com/NixOS/nixpkgs/pull/463349.
++# FIXME revisit once https://github.com/NixOS/nixpkgs/pull/463720 is merged
++
++{
++  autoPatchelfHook,
++  fetchurl,
++  lib,
++  libgcc,
++  stdenvNoCC,
++  versionCheckHook,
++}:
++
++let
++  version = "1.5.1";
++  tag = "v${version}";
++  system = lib.replaceStrings [ "darwin" ] [ "macos" ] stdenvNoCC.hostPlatform.system;
++  hashes = {
++    aarch64-darwin = "sha256-BHld8Dwwd6fexc05oHOIawa5PtGZAI61wQGWE8T+iMs=";
++    aarch64-linux = "sha256-KM3/y31OdLmEAcc48TSLmXei2GD6FhOHYlD7W/ErP+I=";
++    x86_64-darwin = "sha256-cE0JJK92pTJyGnHEZ7wA6+dpMvVOTMzFM2Mkwfy5kbQ=";
++    x86_64-linux = "sha256-9qSjqPFmUaUnpGQ/ldIpyFSgTWbUYozcckpYxpm5PJU=";
++  };
++in
++stdenvNoCC.mkDerivation {
++  pname = "extism-js";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://github.com/extism/js-pdk/releases/download/${tag}/extism-js-${system}-${tag}.gz";
++    hash = hashes.${stdenvNoCC.hostPlatform.system};
++  };
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    gunzip -cf "$src" > extism-js
++
++    runHook postUnpack
++  '';
++
++  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++    autoPatchelfHook
++  ];
++
++  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++    libgcc
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dt $out/bin extism-js
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/extism/js-pdk/releases/tag/${tag}";
++    description = "Write Extism plugins in JavaScript & TypeScript";
++    homepage = "https://github.com/extism/js-pdk";
++    license = lib.licenses.bsd3;
++    mainProgram = "extism-js";
++    maintainers = [ lib.maintainers.dotlambda ];
++    platforms = lib.attrNames hashes;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++}
