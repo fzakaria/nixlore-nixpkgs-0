@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: rename montchr to astratagem
-Date: Thu, 20 Nov 2025 00:43:57 +0000
-Message-ID: <463152.c3555239415@nixpkgs.nixlore.dev>
-In-Reply-To: <463152@nixpkgs.nixlore.dev>
-References: <463152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.1.2 -> 3.1.3
+Date: Thu, 20 Nov 2025 00:44:12 +0000
+Message-ID: <463177.c3555240914@nixpkgs.nixlore.dev>
+In-Reply-To: <463177@nixpkgs.nixlore.dev>
+References: <463177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463152#issuecomment-3555239415
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463177#issuecomment-3555240914
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be `maintainers: rename montchr to astratagem`
+@NixOS/nixpkgs-merge-bot merge
