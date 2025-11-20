@@ -1,68 +1,33 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: fix eval for native LLVM
-Date: Thu, 20 Nov 2025 03:41:15 +0000
-Message-ID: <463361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages.bintools: add pname and version
+Date: Thu, 20 Nov 2025 03:41:16 +0000
+Message-ID: <463361.patch.6f5150d0db5e@nixpkgs.nixlore.dev>
+In-Reply-To: <463361@nixpkgs.nixlore.dev>
+References: <463361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361/commits/6f5150d0db5e7ad1ca84d8099e8f94ee42c8bbfb
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes evaluation of:
-```
-(import nixpkgs {
-  crossSystem = {
-    system = "aarch64-linux";
-    useLLVM = true;
-  };
-  localSystem = {
-    system = "aarch64-linux";
-    useLLVM = true;
-  };
-}).stdenv
-```
-This does not make it usable. Making it usable will be a follow up PR.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adds the pname & version since `pkgs/stdenv/linux/default.nix`
+inherits the version & appends a string to the name.
 ---
+ pkgs/development/compilers/llvm/common/bintools.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463361
-base-commit: 2eb9b17682a344837e946e242e16dcfb37539e70
+diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+index fa3228ecff28..4b02a86d1baa 100644
+--- a/pkgs/development/compilers/llvm/common/bintools.nix
++++ b/pkgs/development/compilers/llvm/common/bintools.nix
+@@ -15,6 +15,8 @@ let
+ in
+ runCommand "llvm-binutils-${version}"
+   {
++    pname = "llvm-binutils";
++    inherit version;
+     preferLocalBuild = true;
+     passthru = {
+       isLLVM = true;
