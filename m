@@ -1,39 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/29] cosmic-settings-daemon: 1.0.0-beta.6 -> 1.0.0-beta.7
-Date: Thu, 20 Nov 2025 09:38:45 +0000
-Message-ID: <463426.patch.911e3998d2fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/29] cosmic-settings: 1.0.0-beta.6 -> 1.0.0-beta.7
+Date: Thu, 20 Nov 2025 09:38:46 +0000
+Message-ID: <463426.patch.78ef3f22c386@nixpkgs.nixlore.dev>
 In-Reply-To: <463426@nixpkgs.nixlore.dev>
 References: <463426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463426/commits/911e3998d2fc1d7a657236e2b02b8e1d57c90bf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463426/commits/78ef3f22c386c45186563b3e14275bf55880a3e6
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings-daemon/package.nix | 4 ++--
+ pkgs/by-name/co/cosmic-settings/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index 2c2bc8519e4b..5680859fe516 100644
---- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -16,14 +16,14 @@
- 
+diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
+index 181a5eb64eb8..ef27d12bc7bd 100644
+--- a/pkgs/by-name/co/cosmic-settings/package.nix
++++ b/pkgs/by-name/co/cosmic-settings/package.nix
+@@ -28,14 +28,14 @@ let
+ in
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings-daemon";
+   pname = "cosmic-settings";
 -  version = "1.0.0-beta.6";
 +  version = "1.0.0-beta.7";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-settings-daemon";
+     repo = "cosmic-settings";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-WLZJx8FwseCD7hHU60+HekNBxUE6B/6HRhP8oqokTNI=";
-+    hash = "sha256-w+k0x+9GlbAEZshfwIcO6I8hVhHdARJn/CA7QBDOVCo=";
+-    hash = "sha256-mE5zcFBFHBLisxrBJRYC0C33MrW5dG0DyzKPJ5kgT1c=";
++    hash = "sha256-CIY7SAS6WCn41mM+MpKaCm08cfnVIqFl+/t5u5717Lw=";
    };
  
-   postPatch = ''
+   cargoHash = "sha256-Su+yAQLr3Us8YNU8z83XO1UDjjOY3SCGnkmwGaIGFho=";
