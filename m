@@ -1,45 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.78 -> 1.0.104
-Date: Thu, 20 Nov 2025 20:49:30 +0000
-Message-ID: <460710.c3559992138@nixpkgs.nixlore.dev>
-In-Reply-To: <460710@nixpkgs.nixlore.dev>
-References: <460710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
+Date: Thu, 20 Nov 2025 21:47:28 +0000
+Message-ID: <461021.rc2547772017@nixpkgs.nixlore.dev>
+In-Reply-To: <461021.rc2543509328@nixpkgs.nixlore.dev>
+References: <461021@nixpkgs.nixlore.dev> <461021.rc2543509328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#issuecomment-3559992138
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2547772017
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    pytest-xdist
+> +    pytestCheckHook
+> +    requests-mock
+> +    responses
+> +    syrupy
+> +    toml
+> +  ];
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 460710`
-Commit: [`0ea12a428c8d9595c73b62835361c77472b4251b`](https://github.com/NixOS/nixpkgs/commit/0ea12a428c8d9595c73b62835361c77472b4251b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ea12a428c8d9595c73b62835361c77472b4251b..pull/460710/head))
-Merge: [`6035553e8256db3f16f08b9a9c92efdc7652f2bb`](https://github.com/NixOS/nixpkgs/commit/6035553e8256db3f16f08b9a9c92efdc7652f2bb)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19550699445
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- opencode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I wound up bumping more than I thought I would (and the rest can go in new PRs). Bumped `langchain-core` and removed the test exclusion on `test_incremental_fails_with_bad_source_ids`
