@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mstflint: 4.34.0-1 -> 4.34.0-2
-Date: Thu, 20 Nov 2025 05:18:24 +0000
-Message-ID: <463380.patch.1999af8a1b35@nixpkgs.nixlore.dev>
-In-Reply-To: <463380@nixpkgs.nixlore.dev>
-References: <463380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] firewalld: 2.3.1 -> 2.4.0
+Date: Thu, 20 Nov 2025 05:19:50 +0000
+Message-ID: <463379.c3555868987@nixpkgs.nixlore.dev>
+In-Reply-To: <463379@nixpkgs.nixlore.dev>
+References: <463379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463380/commits/1999af8a1b35a5afb48377e1542af970774181fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463379#issuecomment-3555868987
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/mstflint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ms/mstflint/package.nix b/pkgs/by-name/ms/mstflint/package.nix
-index b3e6426eedd4..dd76b77d42db 100644
---- a/pkgs/by-name/ms/mstflint/package.nix
-+++ b/pkgs/by-name/ms/mstflint/package.nix
-@@ -28,11 +28,11 @@ stdenv.mkDerivation rec {
-   pname = "mstflint";
- 
-   # if you update the version of this package, also update the input hash in mstflint_access!
--  version = "4.34.0-1";
-+  version = "4.34.0-2";
- 
-   src = fetchurl {
-     url = "https://github.com/Mellanox/mstflint/releases/download/v${version}/mstflint-${version}.tar.gz";
--    hash = "sha256-MOFfbrjwnWXVskFCF2pgjf1Z8nkZV0l+CLfGWzxmmIg=";
-+    hash = "sha256-py9e/m9ZlyH4bCDgM/NfdVQDQrAnCtRGH6tx3VDn9u8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 463379`
+Commit: [`55b698ab40aabaf4e154a65ed08aaab4e3358014`](https://github.com/NixOS/nixpkgs/commit/55b698ab40aabaf4e154a65ed08aaab4e3358014) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55b698ab40aabaf4e154a65ed08aaab4e3358014..pull/463379/head))
+Merge: [`e858385d22ea027a583feb1041fd22561365e5b7`](https://github.com/NixOS/nixpkgs/commit/e858385d22ea027a583feb1041fd22561365e5b7)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/19526453696
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firewalld
+- firewalld-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firewalld
+- firewalld-gui
