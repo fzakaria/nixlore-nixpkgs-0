@@ -1,19 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] versionCheckHook: Check for --version first
-Date: Thu, 20 Nov 2025 13:14:43 +0000
-Message-ID: <463218.r3487811884@nixpkgs.nixlore.dev>
-In-Reply-To: <463218@nixpkgs.nixlore.dev>
-References: <463218@nixpkgs.nixlore.dev>
+Subject: Re: git.hq.sig7.se blocks connections due to overly strict rate limits
+Date: Thu, 20 Nov 2025 13:14:57 +0000
+Message-ID: <463147.c3558001133@nixpkgs.nixlore.dev>
+In-Reply-To: <463147@nixpkgs.nixlore.dev>
+References: <463147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463218#pullrequestreview-3487811884
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463147#issuecomment-3558001133
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> You certainly don't want to mirror this without automation.
 
-This looks good to me, but TBH I'm not sconfident enough to merge such tree wide changes . I hope we can get a few more eyes on this.
+This is not so clear: you only need to update the mirror when you update the package. 
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+> But when you mirror it to GitHub and implement automation in GHA - you are already blocked.
+
+(Update automation, if there is some, should do rare (daily?) `git remote update` of a persistent clone, probably)
