@@ -1,18 +1,26 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: fix build
-Date: Thu, 20 Nov 2025 07:43:44 +0000
-Message-ID: <462933.c3556397109@nixpkgs.nixlore.dev>
-In-Reply-To: <462933@nixpkgs.nixlore.dev>
-References: <462933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jami: fix build
+Date: Thu, 20 Nov 2025 07:59:17 +0000
+Message-ID: <462889.rc2544751425@nixpkgs.nixlore.dev>
+In-Reply-To: <462889.patch.d37882f2a0a9@nixpkgs.nixlore.dev>
+References: <462889@nixpkgs.nixlore.dev> <462889.patch.d37882f2a0a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462933#issuecomment-3556397109
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462889#discussion_r2544751425
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tjarrat It was a memory error, I could not see on my local machine as it was not filling up, but was on remote workers.
-It started failing on my end when I started having more apps running.
+> diff --git a/pkgs/by-name/ja/jami/package.nix b/pkgs/by-name/ja/jami/package.nix
+> @@ -127,14 +127,14 @@ stdenv.mkDerivation rec {
+>  
+>    dhtnet = stdenv.mkDerivation {
+>      pname = "dhtnet";
+> -    version = "unstable-2025-09-15";
+> +    version = "unstable-2025-11-15";
 
-@xiaoxiangmoe fixed the issue [here](https://github.com/NixOS/nixpkgs/pull/463227)!
+```diff
+-    version = "unstable-2025-09-15";
++   version = "unstable-2025-11-10";
+```
