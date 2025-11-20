@@ -1,45 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vue-language-server: 3.1.3 -> 3.1.4
-Date: Thu, 20 Nov 2025 07:44:30 +0000
-Message-ID: <463405.patch.d250a81fcf5c@nixpkgs.nixlore.dev>
-In-Reply-To: <463405@nixpkgs.nixlore.dev>
-References: <463405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.8 -> 1.2.9
+Date: Thu, 20 Nov 2025 07:44:52 +0000
+Message-ID: <463336.c3556400157@nixpkgs.nixlore.dev>
+In-Reply-To: <463336@nixpkgs.nixlore.dev>
+References: <463336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463405/commits/d250a81fcf5c82511e9fbb0c95ad7c6c63fd64ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463336#issuecomment-3556400157
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vue-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#463336](https://github.com/NixOS/nixpkgs/pull/463336)
 
-diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index a646b93cb859..faf0d5fe2728 100644
---- a/pkgs/by-name/vu/vue-language-server/package.nix
-+++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -9,19 +9,19 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vue-language-server";
--  version = "3.1.3";
-+  version = "3.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "vuejs";
-     repo = "language-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bzVqlO6Q3pgw9Kor6agpAlqyp3nj96+7f8j2nOzyEZ0=";
-+    hash = "sha256-E5YnfYDK3TOQ7ViCpCFXtJVWgyG95NhDTBSbUPgTMAg=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-VcQbzvPa5FL8OH4Sk0j64M9D4Si/N4rm9nvIAN/xODs=";
-+    hash = "sha256-urnzAHrhuqw/7UwryNnR/BCMyxbzGXKUx0PQ+oAd27o=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 463336`
+Commit: [`08307998f40e5e62cb83a8841ba44201e00543c0`](https://github.com/NixOS/nixpkgs/commit/08307998f40e5e62cb83a8841ba44201e00543c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08307998f40e5e62cb83a8841ba44201e00543c0..pull/463336/head))
+Merge: [`48b35cc54c014e67d2e1920af0972c2b5c94898a`](https://github.com/NixOS/nixpkgs/commit/48b35cc54c014e67d2e1920af0972c2b5c94898a)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/19529360818
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xapp-thumbnailers
