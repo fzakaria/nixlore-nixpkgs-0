@@ -1,15 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zapret: mention that `blockcheck` requires `nftables` or `iptables`
-Date: Wed, 19 Nov 2025 17:47:41 +0000
-Message-ID: <442016.c3553954128@nixpkgs.nixlore.dev>
-In-Reply-To: <442016@nixpkgs.nixlore.dev>
-References: <442016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dysk: Enable all platforms
+Date: Thu, 20 Nov 2025 01:00:32 +0000
+Message-ID: <441895.rc2543999016@nixpkgs.nixlore.dev>
+In-Reply-To: <441895.patch.c27fccfeb97c@nixpkgs.nixlore.dev>
+References: <441895@nixpkgs.nixlore.dev> <441895.patch.c27fccfeb97c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442016#issuecomment-3553954128
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441895#discussion_r2543999016
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got burned out + not qualified to review the functional changes themselves
+> diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
+> @@ -37,6 +37,6 @@ rustPlatform.buildRustPackage rec {
+>        koral
+>      ];
+>      mainProgram = "dysk";
+> -    platforms = platforms.linux;
+> +    platforms = platforms.all;
+
+```suggestion
+```
