@@ -1,17 +1,27 @@
-From: "tjarratt" <tjarratt@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: fix build
-Date: Wed, 19 Nov 2025 23:57:24 +0000
-Message-ID: <462933.c3555121668@nixpkgs.nixlore.dev>
-In-Reply-To: <462933@nixpkgs.nixlore.dev>
-References: <462933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: init at 1.7.0
+Date: Thu, 20 Nov 2025 00:08:10 +0000
+Message-ID: <462564.rc2543926829@nixpkgs.nixlore.dev>
+In-Reply-To: <462564.patch.dd97d6d4a55e@nixpkgs.nixlore.dev>
+References: <462564@nixpkgs.nixlore.dev> <462564.patch.dd97d6d4a55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462933#issuecomment-3555121668
-X-GitHub-Login: tjarratt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462564#discussion_r2543926829
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm there must be something funky going on then -- I've tried building it a dozen+ times with various permutations and haven't seen it succeed yet.
+> diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
+> +    "-X main.PolarOrgID="
+> +  ];
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/qui";
 
-@matteo-pacini I wonder if you've seen it passing locally because nix builds on darwin aren't fully sandboxed. I've seen nix builds on darwin be able to download resources from the internet whereas the same would fail on linux. I wonder in this case if you have a relevant node module installed globally, and that's what ends up getting linked against to build the extension 🤔
+`versionCheckProgram` is unneeded, because `meta.mainProgram` already sets this in a nicer manner
