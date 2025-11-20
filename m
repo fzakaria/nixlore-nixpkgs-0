@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bookstack: 25.11.1 -> 25.11.2
-Date: Thu, 20 Nov 2025 08:19:09 +0000
-Message-ID: <463412.patch.b900ff4d2907@nixpkgs.nixlore.dev>
-In-Reply-To: <463412@nixpkgs.nixlore.dev>
-References: <463412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-include-markdown-plugin: 7.1.6 -> 7.2.0
+Date: Thu, 20 Nov 2025 08:22:51 +0000
+Message-ID: <463339.r3486274957@nixpkgs.nixlore.dev>
+In-Reply-To: <463339@nixpkgs.nixlore.dev>
+References: <463339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463412/commits/b900ff4d2907de975b900801546051fd2851f886
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463339#pullrequestreview-3486274957
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bookstack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
-index 9350af25b54e..2c0031122167 100644
---- a/pkgs/by-name/bo/bookstack/package.nix
-+++ b/pkgs/by-name/bo/bookstack/package.nix
-@@ -8,16 +8,16 @@
- 
- php83.buildComposerProject2 (finalAttrs: {
-   pname = "bookstack";
--  version = "25.11.1";
-+  version = "25.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "bookstackapp";
-     repo = "bookstack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qRJBBas54x/IoLs97/SBQW1FvhI/HYXQ9etQ+2LUse8=";
-+    hash = "sha256-HHNiGnMVUtFWn2rexmbtbbKWtLs+og70sWYVtgw9Mas=";
-   };
- 
--  vendorHash = "sha256-cIkfYc078NMP7QAGuoC4f77SaVPEnQ3H4zqIU4P3wd8=";
-+  vendorHash = "sha256-sqoUGv4+WMblJAW2iJ80v89+dkvAlaNiDaTSCWcavy8=";
- 
-   passthru = {
-     phpPackage = php83;
+Reviewed-by: snue <snue@users.noreply.github.com>
