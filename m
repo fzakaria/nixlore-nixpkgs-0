@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
-Date: Thu, 20 Nov 2025 07:01:40 +0000
-Message-ID: <462254.c3556243159@nixpkgs.nixlore.dev>
-In-Reply-To: <462254@nixpkgs.nixlore.dev>
-References: <462254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] luksmeta: 9 -> 10
+Date: Thu, 20 Nov 2025 07:12:57 +0000
+Message-ID: <462299.merged.1763622777@nixpkgs.nixlore.dev>
+In-Reply-To: <462299@nixpkgs.nixlore.dev>
+References: <462299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#issuecomment-3556243159
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462299
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed :(. I experienced this issue with `hdfview` too:
-
-- https://github.com/NixOS/nixpkgs/issues/340048#issuecomment-3548556840
+Merged into release-25.05 as da2e50efbd0d9bdf65aaf5f024875da2bd39ddf5.
