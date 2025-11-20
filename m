@@ -1,38 +1,19 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: update dependencies
-Date: Thu, 20 Nov 2025 23:38:17 +0000
-Message-ID: <463583.c3560654545@nixpkgs.nixlore.dev>
-In-Reply-To: <463583@nixpkgs.nixlore.dev>
-References: <463583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valent: 1.0.0.alpha.48 -> 1.0.0.alpha.49
+Date: Thu, 20 Nov 2025 23:39:40 +0000
+Message-ID: <463558.r3490543807@nixpkgs.nixlore.dev>
+In-Reply-To: <463558@nixpkgs.nixlore.dev>
+References: <463558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463583#issuecomment-3560654545
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463558#pullrequestreview-3490543807
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM and it evidently builds.
 
-Command: `nixpkgs-review pr 463583`
-Commit: `73d68f90cf86fddf4460b7fb6ffebcc90ec6afd0`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-- python312Packages.syne-tune
-- python312Packages.syne-tune.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
-- python313Packages.ray
-- python313Packages.ray.dist
-- python313Packages.syne-tune
-- python313Packages.syne-tune.dist
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
