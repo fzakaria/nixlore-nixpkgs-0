@@ -1,31 +1,31 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] althttpd: unstable-2023-08-12 -> 0-unstable-2023-08-12
-Date: Thu, 20 Nov 2025 20:51:03 +0000
-Message-ID: <463552.patch.ad7e2f0b135f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] exifprobe: unstable-2018-06-19 -> 2.0.1-unstable-2018-06-19
+Date: Thu, 20 Nov 2025 20:51:04 +0000
+Message-ID: <463552.patch.77f42e1d96d0@nixpkgs.nixlore.dev>
 In-Reply-To: <463552@nixpkgs.nixlore.dev>
 References: <463552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463552/commits/ad7e2f0b135fd24e143b038233ac3e24ca4b81ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463552/commits/77f42e1d96d0fa36cf45f644fb8572341a130ebc
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/althttpd/package.nix | 2 +-
+ pkgs/by-name/ex/exifprobe/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/al/althttpd/package.nix b/pkgs/by-name/al/althttpd/package.nix
-index 2dd7f0439dcb..ecabafa8cfcb 100644
---- a/pkgs/by-name/al/althttpd/package.nix
-+++ b/pkgs/by-name/al/althttpd/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/ex/exifprobe/package.nix b/pkgs/by-name/ex/exifprobe/package.nix
+index 9e4ba63a1175..ed4e2737f102 100644
+--- a/pkgs/by-name/ex/exifprobe/package.nix
++++ b/pkgs/by-name/ex/exifprobe/package.nix
+@@ -6,7 +6,7 @@
  
  stdenv.mkDerivation {
-   pname = "althttpd";
--  version = "unstable-2023-08-12";
-+  version = "0-unstable-2023-08-12";
+   pname = "exifprobe";
+-  version = "unstable-2018-06-19";
++  version = "2.0.1-unstable-2018-06-19";
  
-   src = fetchfossil {
-     url = "https://sqlite.org/althttpd/";
+   src = fetchFromGitHub {
+     owner = "hfiguiere";
