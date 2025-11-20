@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.2.4 -> 1.2.5
-Date: Thu, 20 Nov 2025 09:33:13 +0000
-Message-ID: <463414.merged.1763631193@nixpkgs.nixlore.dev>
-In-Reply-To: <463414@nixpkgs.nixlore.dev>
-References: <463414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: 5.6.0 -> 5.7.2
+Date: Thu, 20 Nov 2025 09:36:46 +0000
+Message-ID: <463409.c3556891681@nixpkgs.nixlore.dev>
+In-Reply-To: <463409@nixpkgs.nixlore.dev>
+References: <463409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463414
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463409#issuecomment-3556891681
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7731ca410965d19a359c0252d53a2ce949ad4e6a.
+@NixOS/nixpkgs-merge-bot merge
