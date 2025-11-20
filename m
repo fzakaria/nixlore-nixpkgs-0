@@ -1,42 +1,108 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab-runner: 18.5.0 -> 18.6.0
-Date: Thu, 20 Nov 2025 16:25:45 +0000
-Message-ID: <463516.patch.dbb3a08e6f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <463516@nixpkgs.nixlore.dev>
-References: <463516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wagtail: switch back to fetching Pypi archive
+Date: Thu, 20 Nov 2025 16:29:08 +0000
+Message-ID: <463512.c3558969186@nixpkgs.nixlore.dev>
+In-Reply-To: <463512@nixpkgs.nixlore.dev>
+References: <463512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463516/commits/dbb3a08e6f8d46d8e0c7ef5740e0a44fdd676c38
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463512#issuecomment-3558969186
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-index 0592229902ec..4ebd67ead05d 100644
---- a/pkgs/by-name/gi/gitlab-runner/package.nix
-+++ b/pkgs/by-name/gi/gitlab-runner/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gitlab-runner";
--  version = "18.5.0";
-+  version = "18.6.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xuRYnK5Ev2M/vrVWMHcTcK7LLwlQ30MVadMjA67fHpY=";
-+    hash = "sha256-SpfmFpL4bZbzC3T77EEbOoV9dVY3tLgcuE0gN4x1168=";
-   };
- 
--  vendorHash = "sha256-5Gh9jQ4GkvtN8inEUphehbsnmfyQldvxjbxBkXQ63wc=";
-+  vendorHash = "sha256-9Ttmf/iTikSAlAIlmKSRMEDizPP4Iw0CttcR8oYLiMU=";
- 
-   # For patchShebangs
-   buildInputs = [ bash ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463512`
+Commit: `1cdbee6525fd9c9d7c00419a4777256224914f36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
