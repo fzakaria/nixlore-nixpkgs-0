@@ -1,15 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation/rosetta: Perserve ArgvZero to fix python virtualenv creation
-Date: Thu, 20 Nov 2025 09:25:56 +0000
-Message-ID: <463106.c3556847657@nixpkgs.nixlore.dev>
-In-Reply-To: <463106@nixpkgs.nixlore.dev>
-References: <463106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.2.4 -> 1.2.5
+Date: Thu, 20 Nov 2025 09:27:42 +0000
+Message-ID: <463414.r3486609377@nixpkgs.nixlore.dev>
+In-Reply-To: <463414@nixpkgs.nixlore.dev>
+References: <463414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463106#issuecomment-3556847657
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463414#pullrequestreview-3486609377
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping @qbisi @9999years @eclairevoyant - could you perhaps be so kind as to take a look at this pull request? I would really like to get this into 25.11, as that would un-break the review workflow for a lot of people who rely on VMs to check linux x86 binaries from darwin.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
