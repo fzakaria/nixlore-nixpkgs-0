@@ -1,17 +1,27 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] versionCheckHook: Check for --version first
-Date: Thu, 20 Nov 2025 13:02:42 +0000
-Message-ID: <463218.c3557948031@nixpkgs.nixlore.dev>
-In-Reply-To: <463218@nixpkgs.nixlore.dev>
-References: <463218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brutespray: 2.4.0 -> 2.4.1
+Date: Thu, 20 Nov 2025 13:04:37 +0000
+Message-ID: <463229.c3557959898@nixpkgs.nixlore.dev>
+In-Reply-To: <463229@nixpkgs.nixlore.dev>
+References: <463229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463218#issuecomment-3557948031
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463229#issuecomment-3557959898
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar The last `sed` removes double empty lines from the files as was the case when `versionCheckProgramArg` was floating by itself - you can look at `ahoy` for example in the diff.
+## `nixpkgs-review` result
 
-The pattern I just took from your command.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463229`
+Commit: `041b8cce93bc0b3197ee91ef34cd6e34a1de6eed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brutespray
