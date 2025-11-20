@@ -1,15 +1,15 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.42.0 -> 2.43.0
-Date: Thu, 20 Nov 2025 14:15:07 +0000
-Message-ID: <463393.c3558292123@nixpkgs.nixlore.dev>
-In-Reply-To: <463393@nixpkgs.nixlore.dev>
-References: <463393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.17.7 -> 6.17.8
+Date: Thu, 20 Nov 2025 14:15:08 +0000
+Message-ID: <463323.merged.1763648108@nixpkgs.nixlore.dev>
+In-Reply-To: <463323@nixpkgs.nixlore.dev>
+References: <463323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463393#issuecomment-3558292123
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463323
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7a2cb5e1a20ffdb63991c24ce60ddcca2e89b183.
