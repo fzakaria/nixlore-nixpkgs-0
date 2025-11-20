@@ -1,17 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] media-downloader: 5.4.4 -> 5.4.6
+Subject: [PATCH 3/6] mmixware: unstable-2021-06-18 -> 1.0-unstable-2021-06-18
 Date: Thu, 20 Nov 2025 20:51:05 +0000
-Message-ID: <463107.r3489887076@nixpkgs.nixlore.dev>
-In-Reply-To: <463107@nixpkgs.nixlore.dev>
-References: <463107@nixpkgs.nixlore.dev>
+Message-ID: <463552.patch.5da0c79907e1@nixpkgs.nixlore.dev>
+In-Reply-To: <463552@nixpkgs.nixlore.dev>
+References: <463552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463107#pullrequestreview-3489887076
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463552/commits/5da0c79907e1becbf876b27a56c5853229c3e0b4
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/by-name/mm/mmixware/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+diff --git a/pkgs/by-name/mm/mmixware/package.nix b/pkgs/by-name/mm/mmixware/package.nix
+index 3349f3fbc02a..93f7168c0f20 100644
+--- a/pkgs/by-name/mm/mmixware/package.nix
++++ b/pkgs/by-name/mm/mmixware/package.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "mmixware";
+-  version = "unstable-2021-06-18";
++  version = "1.0-unstable-2021-06-18";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.lrz.de";
