@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karmor: 1.4.4 -> 1.4.5
-Date: Thu, 20 Nov 2025 07:32:26 +0000
-Message-ID: <463403.patch.1dcf35f355fd@nixpkgs.nixlore.dev>
-In-Reply-To: <463403@nixpkgs.nixlore.dev>
-References: <463403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.46 -> 2.0.47
+Date: Thu, 20 Nov 2025 07:35:42 +0000
+Message-ID: <463396.c3556366060@nixpkgs.nixlore.dev>
+In-Reply-To: <463396@nixpkgs.nixlore.dev>
+References: <463396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463403/commits/1dcf35f355fdc27c7280d5ac1aa86684401464bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463396#issuecomment-3556366060
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karmor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/karmor/package.nix b/pkgs/by-name/ka/karmor/package.nix
-index 35b72678adea..1de29e287079 100644
---- a/pkgs/by-name/ka/karmor/package.nix
-+++ b/pkgs/by-name/ka/karmor/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "karmor";
--  version = "1.4.4";
-+  version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "kubearmor";
-     repo = "kubearmor-client";
-     rev = "v${version}";
--    hash = "sha256-BlMWbd+c/dW3nrG9mQn4lfyXvauJ4GCcJypp+SMfAuY=";
-+    hash = "sha256-coZYcLhY9KW1LsjRP7nJkjWW7lXZBO5Asgx0nSaVG9M=";
-   };
- 
--  vendorHash = "sha256-SZAJsstFUtZi+/sSkgmvFSjd4115YKsPuPEksWxE9D0=";
-+  vendorHash = "sha256-FL5WL44dsM0uPYXMNfYKRd37umId21rMGvj84rYTU3A=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 463396`
+Commit: [`c4f0a66c5887f8d5493a6f6759bad686d279c2e8`](https://github.com/NixOS/nixpkgs/commit/c4f0a66c5887f8d5493a6f6759bad686d279c2e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4f0a66c5887f8d5493a6f6759bad686d279c2e8..pull/463396/head))
+Merge: [`54fcb38aeae8c06970d21113577c070d3eb8958c`](https://github.com/NixOS/nixpkgs/commit/54fcb38aeae8c06970d21113577c070d3eb8958c)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/19529040151
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
