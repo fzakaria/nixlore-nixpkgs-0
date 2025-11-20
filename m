@@ -1,17 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation/rosetta: Perserve ArgvZero to fix python virtualenv creation
-Date: Thu, 20 Nov 2025 20:25:19 +0000
-Message-ID: <463106.c3559918447@nixpkgs.nixlore.dev>
-In-Reply-To: <463106@nixpkgs.nixlore.dev>
-References: <463106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] gitlab: 18.5.2 -> 18.6.0
+Date: Thu, 20 Nov 2025 20:25:33 +0000
+Message-ID: <463535.merged.1763670333@nixpkgs.nixlore.dev>
+In-Reply-To: <463535@nixpkgs.nixlore.dev>
+References: <463535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463106#issuecomment-3559918447
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463535
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review pr 463106` says "nothing to be built" for me, which is odd.
-
-Edit: I'm on aarch64-darwin, not x86_64-darwin or Rosetta x86_64-darwin, so maybe that makes sense?
+Merged into release-25.05 as 669b5e325f837125745d6f428bef9d4bf1be8ac9.
