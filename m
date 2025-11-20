@@ -1,53 +1,87 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "Notarin Steele" <424c414e4b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mew: init at 1.0-unstable-2025-06-20
-Date: Thu, 20 Nov 2025 04:28:33 +0000
-Message-ID: <463370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mew: init at 1.0-unstable-2025-06-20
+Date: Thu, 20 Nov 2025 04:28:34 +0000
+Message-ID: <463370.patch.935631dc4dc6@nixpkgs.nixlore.dev>
+In-Reply-To: <463370@nixpkgs.nixlore.dev>
+References: <463370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463370/commits/935631dc4dc6a53420b59a9b0d7c1c0ef13af708
 X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/mew/package.nix | 62 +++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/me/mew/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463370
-base-commit: b4066f229b7bd3532589f26f7ec236f7ebbe41e8
+diff --git a/pkgs/by-name/me/mew/package.nix b/pkgs/by-name/me/mew/package.nix
+new file mode 100644
+index 000000000000..ea7345ccfa51
+--- /dev/null
++++ b/pkgs/by-name/me/mew/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitea,
++
++  # nativeBuildInputs
++  pkg-config,
++
++  # buildInputs
++  fcft,
++  libxkbcommon,
++  pixman,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++}:
++stdenv.mkDerivation {
++  pname = "mew";
++  version = "1.0-unstable-2025-06-20";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "sewn";
++    repo = "mew";
++    rev = "af6440da8fe6683cf0b873e0a98c293bf02c3447";
++    hash = "sha256-NbpYITHO81fnaDY0dtolaUBdRqQNKwHQz/lBQMOHM5c=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    fcft
++    libxkbcommon
++    pixman
++    wayland
++    wayland-protocols
++    wayland-scanner
++  ];
++
++  makeFlags = [
++    # The PREFIX var is hardcoded in the makefile.
++    "PREFIX=$(out)"
++  ];
++
++  postFixup = ''
++    substituteInPlace $out/bin/mew-run \
++      --replace-fail \
++        'path | mew -e "$@"' \
++        'path | ${placeholder "out"}/bin/mew -e "$@"'
++  '';
++
++  meta = {
++    description = "Efficient dynamic menu for Wayland, an effective port of dmenu to Wayland";
++    homepage = "https://codeberg.org/sewn/mew";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Notarin ];
++    platforms = lib.platforms.linux;
++    mainProgram = "mew";
++  };
++}
