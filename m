@@ -1,53 +1,40 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "Dvd-Znf" <email@dvdznf.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] visual-paradigm-ce: 17.3.20251156 -> 17.3.20251162
-Date: Thu, 20 Nov 2025 19:35:07 +0000
-Message-ID: <463540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] visual-paradigm-ce: 17.3.20251156 -> 17.3.20251162
+Date: Thu, 20 Nov 2025 19:35:08 +0000
+Message-ID: <463540.patch.b0232a0020d9@nixpkgs.nixlore.dev>
+In-Reply-To: <463540@nixpkgs.nixlore.dev>
+References: <463540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463540/commits/b0232a0020d950588a03ae4e5ed02d139691c091
 X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/visual-paradigm-ce/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463540
-base-commit: 6bea46b6c2b16063fc256d7bdcb11d5e9b410de5
+diff --git a/pkgs/by-name/vi/visual-paradigm-ce/package.nix b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
+index ac6f321e0a87..4028578e3a98 100644
+--- a/pkgs/by-name/vi/visual-paradigm-ce/package.nix
++++ b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "visual-paradigm-ce";
+-  version = "17.3.20251156";
++  version = "17.3.20251162";
+ 
+   src =
+     let
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://eu10-dl.visual-paradigm.com/visual-paradigm/vpce${majorMinor}/${suffix}/Visual_Paradigm_CE_${
+         builtins.replaceStrings [ "." ] [ "_" ] majorMinor
+       }_${suffix}_Linux64_InstallFree.tar.gz";
+-      hash = "sha256-ow5Phzw4mK/sWR/42eoqPjWX0gL9OiovzLrnqrYVGuk=";
++      hash = "sha256-Af1aYb00OOsPP0vRqExr40GcvZQv5OZ2LJye8HOof1U=";
+     };
+ 
+   nativeBuildInputs = [
