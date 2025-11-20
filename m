@@ -1,28 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 5.3.0 -> 5.4.0
+Subject: [PATCH 3/8] sentry-cli: use tag in fetchFromGitHub
 Date: Thu, 20 Nov 2025 17:06:06 +0000
-Message-ID: <463515.c3559128783@nixpkgs.nixlore.dev>
-In-Reply-To: <463515@nixpkgs.nixlore.dev>
-References: <463515@nixpkgs.nixlore.dev>
+Message-ID: <463522.patch.4678086c6e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <463522@nixpkgs.nixlore.dev>
+References: <463522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463515#issuecomment-3559128783
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463522/commits/4678086c6e3f81790f9eff533a548f1588fe6343
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HeitorAugustoLN wants to merge this PR.
+---
+ pkgs/by-name/se/sentry-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/se/sentry-cli/package.nix b/pkgs/by-name/se/sentry-cli/package.nix
+index bdde039f70c0..9581aae333eb 100644
+--- a/pkgs/by-name/se/sentry-cli/package.nix
++++ b/pkgs/by-name/se/sentry-cli/package.nix
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "getsentry";
+     repo = "sentry-cli";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-8fz8bSQxqylTQ7mD/QbQ6gc8qlEdx/SDCjaB3uqFnGA=";
+   };
+   doCheck = false;
