@@ -1,49 +1,43 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wagtail: switch back to fetching Pypi archive
-Date: Thu, 20 Nov 2025 16:00:19 +0000
-Message-ID: <463512.patch.1cdbee6525fd@nixpkgs.nixlore.dev>
-In-Reply-To: <463512@nixpkgs.nixlore.dev>
-References: <463512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gswatcher: 1.7.3 -> 1.7.5
+Date: Thu, 20 Nov 2025 16:00:24 +0000
+Message-ID: <463421.r3488633971@nixpkgs.nixlore.dev>
+In-Reply-To: <463421@nixpkgs.nixlore.dev>
+References: <463421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463512/commits/1cdbee6525fd9c9d7c00419a4777256224914f36
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463421#pullrequestreview-3488633971
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wagtail/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index e7fba326c845..5f569085bdc6 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchPypi,
- 
-   # build-system
-   setuptools,
-@@ -35,11 +35,12 @@ buildPythonPackage rec {
-   version = "7.2";
-   pyproject = true;
- 
--  src = fetchFromGitHub {
--    owner = "wagtail";
--    repo = "wagtail";
--    tag = "v${version}";
--    hash = "sha256-o/4jn32ffR3BPVNwtFKJ6PowXYi7SpjBqghdeZIl5tM=";
-+  # The GitHub source requires some assets to be compiled, which in turn
-+  # requires fixing the upstream package lock. We need to use the PyPI release
-+  # until https://github.com/wagtail/wagtail/pull/13136 gets merged.
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ijnfkIvWSrAp4IvxkfR19UzJFPhKpB6a55tBv0HVXsM=";
-   };
- 
-   build-system = [
+Working as expected
+
+## `nixpkgs-review` result for [#463421](https://github.com/NixOS/nixpkgs/pull/463421)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 463421`
+Commit: [`399bd939248eeb95de408955a584bc5f9cc98812`](https://github.com/NixOS/nixpkgs/commit/399bd939248eeb95de408955a584bc5f9cc98812) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/399bd939248eeb95de408955a584bc5f9cc98812..pull/463421/head))
+Merge: [`dfa3eeb13335d5cc83cf7110244a85d11ed31da2`](https://github.com/NixOS/nixpkgs/commit/dfa3eeb13335d5cc83cf7110244a85d11ed31da2)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/19542887040
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gswatcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gswatcher
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
