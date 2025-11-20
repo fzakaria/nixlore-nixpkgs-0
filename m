@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron-{source,bin,chromedriver}: updates
-Date: Thu, 20 Nov 2025 10:17:21 +0000
-Message-ID: <463431.c3557073580@nixpkgs.nixlore.dev>
-In-Reply-To: <463431@nixpkgs.nixlore.dev>
-References: <463431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
+Date: Thu, 20 Nov 2025 10:18:11 +0000
+Message-ID: <463430.c3557078293@nixpkgs.nixlore.dev>
+In-Reply-To: <463430@nixpkgs.nixlore.dev>
+References: <463430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463431#issuecomment-3557073580
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#issuecomment-3557078293
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on `aarch64-linux` ...
+ping @6543 @oliverbestmann @prusnak from  https://github.com/NixOS/nixpkgs/pull/456459
