@@ -1,300 +1,251 @@
 From: "Leona Maroni" <lm@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] knot-resolver{,-manager}_6: init at 6.0.17
-Date: Thu, 20 Nov 2025 12:41:52 +0000
-Message-ID: <463467.patch.ce141e72be64@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/knot-resolver: init
+Date: Thu, 20 Nov 2025 12:41:53 +0000
+Message-ID: <463467.patch.fd66108af069@nixpkgs.nixlore.dev>
 In-Reply-To: <463467@nixpkgs.nixlore.dev>
 References: <463467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467/commits/ce141e72be64bfae5f878e2905d49beb6e35cdd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467/commits/fd66108af069817c76061218f6791289a7607b75
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We decided to split the NixOS modules for knot-resolver 5 and 6. For >=6
+we also go forward with the (now standard) name knot-resolver.
+This change also adds a warning to services.kresd if users try to use it
+with a knot-resolver 6 package.
+
 Co-Authored-By: Vladimír Čunát <v@cunat.cz>
 ---
- .../kn/knot-resolver-manager_6/package.nix    |  56 ++++++
- .../rewrap-supervisor.patch                   |  14 ++
- pkgs/by-name/kn/knot-resolver_6/package.nix   | 188 ++++++++++++++++++
- 3 files changed, 258 insertions(+)
- create mode 100644 pkgs/by-name/kn/knot-resolver-manager_6/package.nix
- create mode 100644 pkgs/by-name/kn/knot-resolver-manager_6/rewrap-supervisor.patch
- create mode 100644 pkgs/by-name/kn/knot-resolver_6/package.nix
+ .../manual/release-notes/rl-2605.section.md   |   2 +-
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/knot-resolver.nix     | 153 ++++++++++++++++++
+ nixos/modules/services/networking/kresd.nix   |   6 +-
+ pkgs/by-name/kn/knot-resolver_6/package.nix   |   1 +
+ 5 files changed, 161 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/services/networking/knot-resolver.nix
 
-diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index ce2cb43eef21..ab81b72aaa61 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -10,7 +10,7 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+-- Create the first release note entry in this section!
++- [knot-resolver](https://www.knot-resolver.cz/) in version 6. Available as `services.knot-resolver`. A module for knot-resolver 5 was already available as `services.kresd`.
+ 
+ ## Backward Incompatibilities {#sec-release-26.05-incompatibilities}
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e70f9d0675bb..7d79b5132253 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1231,6 +1231,7 @@
+   ./services/networking/keepalived/default.nix
+   ./services/networking/keybase.nix
+   ./services/networking/kismet.nix
++  ./services/networking/knot-resolver.nix
+   ./services/networking/knot.nix
+   ./services/networking/kresd.nix
+   ./services/networking/lambdabot.nix
+diff --git a/nixos/modules/services/networking/knot-resolver.nix b/nixos/modules/services/networking/knot-resolver.nix
 new file mode 100644
-index 000000000000..851dec44dfa1
+index 000000000000..f669aa3db383
 --- /dev/null
-+++ b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-@@ -0,0 +1,56 @@
++++ b/nixos/modules/services/networking/knot-resolver.nix
+@@ -0,0 +1,153 @@
 +{
-+  knot-resolver_6,
-+  writeText,
-+  python3Packages,
-+}:
-+
-+python3Packages.buildPythonPackage {
-+  pname = "knot-resolver-manager_6";
-+  inherit (knot-resolver_6) version src;
-+  pyproject = true;
-+
-+  patches = [
-+    # Rewrap the two supervisor's binaries, so that they obtain access to python modules
-+    # defined in the manager.  Those are then used as extensions of supervisord.
-+    # Manager needs this fixed bin/supervisord on its $PATH.
-+    ./rewrap-supervisor.patch
-+  ];
-+
-+  # Propagate meson config from the C part to the python part.
-+  # But the install-time etc differs from a sensible run-time etc.
-+  postPatch = ''
-+    substitute '${knot-resolver_6.config_py}'/knot_resolver/constants.py ./python/knot_resolver/constants.py \
-+      --replace-fail '${knot-resolver_6.out}/etc' '/etc'
-+  '';
-+
-+  build-system = with python3Packages; [
-+    poetry-core
-+    setuptools
-+  ];
-+
-+  # Deps can be seen in ${src}/pyproject.toml
-+  propagatedBuildInputs = with python3Packages; [
-+    aiohttp
-+    jinja2
-+    pyyaml
-+    prometheus-client
-+    supervisor
-+    typing-extensions
-+  ];
-+
-+  doCheck = false; # FIXME
-+  checkInputs = with python3Packages; [
-+    python3Packages.augeas
-+    dnspython
-+    lief
-+    pytestCheckHook
-+    pytest-asyncio
-+    pyroute2
-+    pyparsing
-+    toml
-+  ];
-+
-+  meta = knot-resolver_6.meta // {
-+    mainProgram = "knot-resolver";
-+  };
-+}
-diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/rewrap-supervisor.patch b/pkgs/by-name/kn/knot-resolver-manager_6/rewrap-supervisor.patch
-new file mode 100644
-index 000000000000..5569059cefec
---- /dev/null
-+++ b/pkgs/by-name/kn/knot-resolver-manager_6/rewrap-supervisor.patch
-@@ -0,0 +1,14 @@
-+diff --git a/pyproject.toml b/pyproject.toml
-+index 22d6ca5b0d..15acfb3c6c 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -71,6 +71,9 @@
-+ [tool.poetry.scripts]
-+ kresctl = 'knot_resolver.client.main:main'
-+ knot-resolver = 'knot_resolver.manager.main:main'
-++supervisord = 'supervisor.supervisord:main'
-++supervisorctl = 'supervisor.supervisorctl:main'
-++
-+
-+ [tool.poe.tasks]
-+ # tasks runed through scripts located in 'scripts/poe-tasks/'
-diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-new file mode 100644
-index 000000000000..2215d7a597fc
---- /dev/null
-+++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
-@@ -0,0 +1,188 @@
-+{
++  config,
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  # native deps.
-+  runCommand,
-+  pkg-config,
-+  meson,
-+  ninja,
-+  makeWrapper,
-+  # build+runtime deps.
-+  knot-dns,
-+  luajitPackages,
-+  libuv,
-+  gnutls,
-+  lmdb,
-+  jemalloc,
-+  systemdMinimal,
-+  libcap_ng,
-+  dns-root-data,
-+  nghttp2, # optionals, in principle
-+  fstrm,
-+  protobufc, # more optionals
-+  # test-only deps.
-+  cmocka,
-+  which,
-+  cacert,
-+  extraFeatures ? false, # catch-all if defaults aren't enough
++  pkgs,
++  ...
 +}:
 +let
-+  result = if extraFeatures then wrapped-full else unwrapped;
-+
-+  inherit (lib) optional optionals optionalString;
-+  lua = luajitPackages;
-+
-+  unwrapped = stdenv.mkDerivation (finalAttrs: {
-+    pname = "knot-resolver_6";
-+    version = "6.0.17";
-+
-+    src = fetchurl {
-+      url = "https://secure.nic.cz/files/knot-resolver/knot-resolver-${finalAttrs.version}.tar.xz";
-+      hash = "sha256-E9RJbvh66y+9OwBX4iEdRYUgUkHlCaDNQ0Hb5ejLXBw=";
-+    };
-+
-+    outputs = [
-+      "out"
-+      "dev"
-+      "config_py"
-+    ];
-+
-+    # Path fixups for the NixOS service.
-+    # systemd Exec* options are difficult to override in NixOS *if present*, so we drop them.
-+    postPatch = ''
-+      patch meson.build <<EOF
-+      @@ -50,2 +50,3 @@
-+      -systemd_work_dir = prefix / get_option('localstatedir') / 'lib' / 'knot-resolver'
-+      -systemd_cache_dir = prefix / get_option('localstatedir') / 'cache' / 'knot-resolver'
-+      +systemd_work_dir  = '/var/lib/knot-resolver'
-+      +systemd_cache_dir = '/var/cache/knot-resolver'
-+      +run_dir = '/run/knot-resolver'
-+      EOF
-+
-+      sed -e '/^ExecStart=/d' -e '/^ExecReload=/d' \
-+        -i systemd/knot-resolver.service.in
-+    ''
-+    # some tests have issues with network sandboxing, apparently
-+    + optionalString finalAttrs.doInstallCheck ''
-+      echo 'os.exit(77)' > daemon/lua/trust_anchors.test/bootstrap.test.lua
-+      sed -E '/^[[:blank:]]*test_(dstaddr|headers),?$/d' -i \
-+        tests/config/doh2.test.lua modules/http/http_doh.test.lua
-+    '';
-+
-+    preConfigure = ''
-+      patchShebangs scripts/
-+    '';
-+
-+    nativeBuildInputs = [
-+      pkg-config
-+      meson
-+      ninja
-+    ];
-+
-+    # http://knot-resolver.readthedocs.io/en/latest/build.html#requirements
-+    buildInputs = [
-+      knot-dns
-+      lua.lua
-+      libuv
-+      gnutls
-+      lmdb
-+    ]
-+    ## the rest are optional dependencies
-+    ++ optionals stdenv.hostPlatform.isLinux [
-+      # lib
-+      systemdMinimal
-+      libcap_ng
-+    ]
-+    ++ [
-+      jemalloc
-+      nghttp2
-+    ]
-+    ++ [
-+      fstrm
-+      protobufc
-+    ] # dnstap support
-+    ;
-+
-+    mesonFlags = [
-+      "-Dkeyfile_default=${dns-root-data}/root.ds"
-+      "-Droot_hints=${dns-root-data}/root.hints"
-+      "-Dinstall_kresd_conf=disabled" # not really useful; examples are inside share/doc/
-+      "-Dmalloc=jemalloc"
-+      "--default-library=static" # not used by anyone
-+    ]
-+    ++ optional finalAttrs.doInstallCheck "-Dunit_tests=enabled"
-+    ++ optional finalAttrs.doInstallCheck "-Dconfig_tests=enabled"
-+    ++ optional stdenv.hostPlatform.isLinux "-Dsystemd_files=enabled" # used by NixOS service
-+    #"-Dextra_tests=enabled" # not suitable as in-distro tests; many deps, too.
-+    ;
-+
-+    postInstall = ''
-+      cp -r ./python "$config_py"
-+      rm "$out"/lib/libkres.a
-+    ''
-+    + optionalString stdenv.hostPlatform.isLinux ''
-+      rm -r "$out"/lib/sysusers.d/ # ATM more likely to harm than help
-+    '';
-+
-+    doInstallCheck = with stdenv; hostPlatform == buildPlatform;
-+    nativeInstallCheckInputs = [
-+      cmocka
-+      which
-+      cacert
-+      lua.cqueues
-+      lua.basexx
-+      lua.http
-+    ];
-+    installCheckPhase = ''
-+      meson test --print-errorlogs --no-suite snowflake
-+    '';
-+
-+    meta = with lib; {
-+      description = "Caching validating DNS resolver, from .cz domain registry";
-+      homepage = "https://knot-resolver.cz";
-+      license = licenses.gpl3Plus;
-+      platforms = platforms.unix;
-+      maintainers = [
-+        maintainers.vcunat # upstream developer
-+      ];
-+      mainProgram = "kresd";
-+    };
-+  });
-+
-+  wrapped-full =
-+    runCommand unwrapped.name
++  cfg = config.services.knot-resolver;
++  # pkgs.writers.yaml_1_1.generate with additional kresctl validate
++  configFile =
++    pkgs.runCommandLocal "knot-resolver.yaml"
 +      {
-+        nativeBuildInputs = [ makeWrapper ];
-+        buildInputs = with luajitPackages; [
-+          # For http module, prefill module, trust anchor bootstrap.
-+          # It brings lots of deps; some are useful elsewhere (e.g. cqueues).
-+          http
-+          # used by policy.slice_randomize_psl()
-+          psl
-+        ];
-+        preferLocalBuild = true;
-+        allowSubstitutes = false;
-+        inherit (unwrapped) meta;
++        nativeBuildInputs = [ pkgs.remarshal_0_17 ];
++        value = builtins.toJSON cfg.settings;
++        passAsFile = [ "value" ];
 +      }
-+      (
-+        ''
-+          mkdir -p "$out"/bin
-+          makeWrapper '${unwrapped}/bin/kresd' "$out"/bin/kresd \
-+            --set LUA_PATH  "$LUA_PATH" \
-+            --set LUA_CPATH "$LUA_CPATH"
-+
-+          ln -sr '${unwrapped}/bin/kres-cache-gc' "$out"/bin/
-+          ln -sr '${unwrapped}/share' "$out"/
-+          ln -sr '${unwrapped}/lib'   "$out"/ # useful in NixOS service
-+          ln -sr "$out"/{bin,sbin}
-+        ''
-+        + lib.optionalString unwrapped.doInstallCheck ''
-+          echo "Checking that 'http' module loads, i.e. lua search paths work:"
-+          echo "modules.load('http')" > test-http.lua
-+          echo -e 'quit()' | env -i "$out"/bin/kresd -a 127.0.0.1#53535 -c test-http.lua
-+        ''
-+      );
-+
++      ''
++        json2yaml "$valuePath" "$out"
++        ${cfg.managerPackage}/bin/kresctl validate "$out"
++      '';
 +in
-+result
++{
++  meta.maintainers = [
++    lib.maintainers.vcunat # upstream developer
++  ]
++  ++ lib.teams.flyingcircus.members;
++
++  ###### interface
++  options.services.knot-resolver = {
++    enable = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to enable knot-resolver (version 6) domain name server.
++        DNSSEC validation is turned on by default.
++        If you want to use knot-resolver 5, please use services.kresd.
++      '';
++    };
++    package = lib.mkPackageOption pkgs "knot-resolver_6" {
++      example = "knot-resolver_6.override { extraFeatures = true; }";
++    };
++    managerPackage = lib.mkPackageOption pkgs "knot-resolver-manager_6" { };
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = (pkgs.formats.yaml { }).type;
++        options = {
++          network.listen = lib.mkOption {
++            type = lib.types.listOf (
++              lib.types.submodule {
++                freeformType = (pkgs.formats.yaml { }).type;
++              }
++            );
++            description = "List of interfaces to listen to and its configuration.";
++            default = [
++              {
++                interface = [ "127.0.0.1" ];
++                kind = "dns";
++                freebind = false;
++              }
++            ]
++            ++ lib.optionals config.networking.enableIPv6 [
++              {
++                interface = [ "::1" ];
++                kind = "dns";
++                freebind = false;
++              }
++            ];
++            defaultText = lib.literalExpression ''
++              [
++                {
++                  interface = [ "127.0.0.1" ];
++                  kind = "dns";
++                  freebind = false;
++                }
++              ]
++              ++ lib.optionals config.networking.enableIPv6 [
++                {
++                  interface = [ "::1" ];
++                  kind = "dns";
++                  freebind = false;
++                }
++               ];
++            '';
++          };
++          workers = lib.mkOption {
++            type = lib.types.oneOf [
++              (lib.types.enum [ "auto" ])
++              lib.types.ints.unsigned
++            ];
++            default = 1;
++            description = ''
++              The number of running kresd (Knot Resolver daemon) workers. If set to 'auto', it is equal to number of CPUs available.
++            '';
++          };
++        };
++      };
++      default = { };
++      description = ''
++        Nix-based (RFC 42) configuration for Knot Resolver.
++        For configuration reference (described as YAML) see
++        <https://www.knot-resolver.cz/documentation/latest/config-overview.html>
++      '';
++    };
++  };
++
++  ###### implementation
++  config = lib.mkIf cfg.enable {
++    users.users.knot-resolver = {
++      isSystemUser = true;
++      group = "knot-resolver";
++      description = "Knot-resolver daemon user";
++    };
++    users.groups.knot-resolver = { };
++    networking.resolvconf.useLocalResolver = lib.mkDefault true;
++    assertions = lib.optionals (lib.versions.major cfg.package.version == 5) [
++      "services.knot-resolver only works with knot-resolver 6 or later. Please use services.kresd for knot-resolver 5."
++    ];
++
++    environment = {
++      etc."knot-resolver/config.yaml".source = configFile;
++      systemPackages = [
++        # We just avoid including the other binaries, e.g. supervisorctl.
++        (pkgs.runCommandLocal "knot-resolver-cmds" { } ''
++          mkdir -p "$out/bin"
++          ln -s '${cfg.managerPackage}/bin/kresctl' "$out/bin/"
++        '')
++      ];
++    };
++
++    systemd.packages = [ cfg.package ]; # the unit gets patched a bit just below
++    systemd.services."knot-resolver" = {
++      wantedBy = [ "multi-user.target" ];
++      path = [ (lib.getBin cfg.package) ];
++      stopIfChanged = false;
++      reloadTriggers = [
++        configFile
++      ];
++      serviceConfig = {
++        ExecStart = "${cfg.managerPackage}/bin/knot-resolver";
++        ExecReload = "${cfg.managerPackage}/bin/kresctl reload";
++
++        StateDirectory = "knot-resolver";
++        StateDirectoryMode = "0770";
++
++        RuntimeDirectory = "knot-resolver";
++        RuntimeDirectoryMode = "0770";
++
++        CacheDirectory = "knot-resolver";
++        CacheDirectoryMode = "0770";
++      };
++    };
++  };
++}
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+index f3cf1947d32e..88f6526d19d7 100644
+--- a/nixos/modules/services/networking/kresd.nix
++++ b/nixos/modules/services/networking/kresd.nix
+@@ -66,9 +66,10 @@ in
+       type = lib.types.bool;
+       default = false;
+       description = ''
+-        Whether to enable knot-resolver domain name server.
++        Whether to enable knot-resolver (version 5) domain name server.
+         DNSSEC validation is turned on by default.
+         You can run `kresd-cli 1` and give commands interactively to kresd@1.service.
++        If you want to user knot-resolver 6, please use services.knot-resolver.
+       '';
+     };
+     package = lib.mkPackageOption pkgs "knot-resolver_5" {
+@@ -134,6 +135,9 @@ in
+ 
+   ###### implementation
+   config = lib.mkIf cfg.enable {
++    assertions = lib.optionals (lib.versions.major cfg.package.version > 5) [
++      "services.kresd only works with knot-resolver 5. Please use services.knot-resolver for knot-resolver 6 and newer."
++    ];
+     environment = {
+       etc."knot-resolver/kresd.conf".source = configFile; # not required
+       systemPackages = [
+diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
+index 2215d7a597fc..21fa65aab9fa 100644
+--- a/pkgs/by-name/kn/knot-resolver_6/package.nix
++++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
+@@ -146,6 +146,7 @@ let
+       maintainers = [
+         maintainers.vcunat # upstream developer
+       ];
++      teams = [ teams.flyingcircus ];
+       mainProgram = "kresd";
+     };
+   });
