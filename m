@@ -1,28 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.1.5.11-31899 -> 4.1.5.17-31953 for darwin
-Date: Thu, 20 Nov 2025 15:08:58 +0000
-Message-ID: <463501.c3558564398@nixpkgs.nixlore.dev>
-In-Reply-To: <463501@nixpkgs.nixlore.dev>
-References: <463501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
+Date: Thu, 20 Nov 2025 15:10:34 +0000
+Message-ID: <463361.rc2546463865@nixpkgs.nixlore.dev>
+In-Reply-To: <463361.rc2546241634@nixpkgs.nixlore.dev>
+References: <463361@nixpkgs.nixlore.dev> <463361.rc2546241634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463501#issuecomment-3558564398
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2546463865
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 wants to merge this PR.
+> diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+> @@ -15,6 +15,8 @@ let
+>  in
+>  runCommand "llvm-binutils-${version}"
+>    {
+> +    pname = "llvm-binutils";
+> +    inherit version;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Prince213 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+Because the nixpkgs configuration fails here with missing attribute errors and it's needed for #463395
+https://github.com/NixOS/nixpkgs/blob/411faf46e2c88c284c8ecaee890d61eab4c28f83/pkgs/stdenv/linux/default.nix#L559-L560
