@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woof-doom: 15.2.0 -> 15.3.0
-Date: Thu, 20 Nov 2025 22:18:24 +0000
-Message-ID: <457971.merged.1763677104@nixpkgs.nixlore.dev>
-In-Reply-To: <457971@nixpkgs.nixlore.dev>
-References: <457971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cypari2: 2.2.2 -> 2.2.4
+Date: Thu, 20 Nov 2025 23:30:44 +0000
+Message-ID: <457799.c3560629410@nixpkgs.nixlore.dev>
+In-Reply-To: <457799@nixpkgs.nixlore.dev>
+References: <457799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457971
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457799#issuecomment-3560629410
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ec65be192f0dbf68233abc0d5eee0425e50a6bd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457799`
+Commit: `1fc84d7db0a64bc256c124f32d0184abec597df8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.cypari2
+- python312Packages.cypari2.dist
+- python313Packages.cypari2
+- python313Packages.cypari2.dist
+- sage
+- sageWithDoc
