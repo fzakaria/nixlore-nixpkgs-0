@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] grafana: 12.0.6 -> 12.0.7
-Date: Thu, 20 Nov 2025 20:36:51 +0000
-Message-ID: <463487.merged.1763671011@nixpkgs.nixlore.dev>
-In-Reply-To: <463487@nixpkgs.nixlore.dev>
-References: <463487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuttl: 0.22.0 -> 0.24.0
+Date: Thu, 20 Nov 2025 20:36:53 +0000
+Message-ID: <463210.r3489846573@nixpkgs.nixlore.dev>
+In-Reply-To: <463210@nixpkgs.nixlore.dev>
+References: <463210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463487
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463210#pullrequestreview-3489846573
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ac0e5aa8a287cbd0609f8593467f53a63900c55d.
+`ldflags` needs an update.
