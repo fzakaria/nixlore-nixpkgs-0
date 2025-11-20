@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
-Date: Thu, 20 Nov 2025 21:13:07 +0000
-Message-ID: <463349.rc2547688787@nixpkgs.nixlore.dev>
-In-Reply-To: <463349.rc2545331874@nixpkgs.nixlore.dev>
-References: <463349@nixpkgs.nixlore.dev> <463349.rc2545331874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.entsoe-apy: 0.5.1 -> 0.6.1
+Date: Thu, 20 Nov 2025 21:13:53 +0000
+Message-ID: <463341.merged.1763673233@nixpkgs.nixlore.dev>
+In-Reply-To: <463341@nixpkgs.nixlore.dev>
+References: <463341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2547688787
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463341
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -194,12 +194,15 @@ stdenv.mkDerivation (finalAttrs: {
->        -o -name '*.target.mk' \
->      \) -exec rm -r {} +
->  
-> -    mkdir -p "$packageOut/build"
-> +    mkdir -p "$packageOut/build/corePlugin"
-> +    cp plugins/manifest.json "$packageOut/build/corePlugin"
-
-Never mind, I need rustc of course, not cargo.
+Merged into master as 7b0ba885cfc0d7b89d64b536525142b7b51aea31.
