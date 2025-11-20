@@ -1,46 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheSast" <TheSast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jsonschema-rs: 0.33.0 -> 0.37.4
-Date: Thu, 20 Nov 2025 22:01:21 +0000
-Message-ID: <463567.patch.971504d8171b@nixpkgs.nixlore.dev>
-In-Reply-To: <463567@nixpkgs.nixlore.dev>
-References: <463567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nano: refactor EDITOR out of nixos/environment
+Date: Thu, 20 Nov 2025 22:03:59 +0000
+Message-ID: <463568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463567/commits/971504d8171b45ce59dce4af997d7f31e40e660e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463568
+X-GitHub-Login: TheSast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonschema-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Moved the line setting `EDITOR` to `nano` out of nixos/environment into nixos/nano so that it is only set when it's available on the system. Tried to stay consistent with nixos/vim.
+`nano.defaultEditor` defaults to `nano.enable` instead of `true` so that there won't be an error in current configs if `nano.enable` is `false` while still throwing an error if the former is explicitly set to `true` while the latter to `false`.
 
-diff --git a/pkgs/development/python-modules/jsonschema-rs/default.nix b/pkgs/development/python-modules/jsonschema-rs/default.nix
-index 18fe43fef07f..9edefcca3db2 100644
---- a/pkgs/development/python-modules/jsonschema-rs/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-rs/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonschema-rs";
--  version = "0.33.0";
-+  version = "0.37.4";
- 
-   pyproject = true;
- 
-@@ -21,12 +21,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "jsonschema_rs";
--    hash = "sha256-PRi2xwfGra6cgSynLldOHp+HKeVPwAFGFYintXfUPc8=";
-+    hash = "sha256-Z/NvHERccPmXXReoTON/eVk/YjTX6ykoMNd0nl+lj/Q=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-P305DiFzU4UfD1PLLU4ayCfLS714VzkWlB3AM4U5ovk=";
-+    hash = "sha256-4M20NK2d2NfWr0P1GUSjukOWyDwzvUAexSH+1k7eS1Y=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+supersedes https://github.com/NixOS/nixpkgs/pull/330325
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463568
+base-commit: 930bfa77d4825bcfc391f022fed6f462eb999482
