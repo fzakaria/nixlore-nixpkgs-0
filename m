@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetraproc: 0.9.2 -> 0.10.0
-Date: Thu, 20 Nov 2025 02:42:09 +0000
-Message-ID: <463342.c3555522736@nixpkgs.nixlore.dev>
-In-Reply-To: <463342@nixpkgs.nixlore.dev>
-References: <463342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.3.6 -> 3.4.0
+Date: Thu, 20 Nov 2025 02:47:36 +0000
+Message-ID: <463315.merged.1763606856@nixpkgs.nixlore.dev>
+In-Reply-To: <463315@nixpkgs.nixlore.dev>
+References: <463315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463342#issuecomment-3555522736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463315
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 25b66bd33f137e5cdc209d955410f8d342bb0fb3.
