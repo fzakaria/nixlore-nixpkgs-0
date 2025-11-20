@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] knot-resolver{,-manager}_6: init at 6.0.16 and nixos/knot-resolver: init
-Date: Thu, 20 Nov 2025 15:02:09 +0000
-Message-ID: <463467.c3558523919@nixpkgs.nixlore.dev>
-In-Reply-To: <463467@nixpkgs.nixlore.dev>
-References: <463467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
+Date: Thu, 20 Nov 2025 15:06:29 +0000
+Message-ID: <463361.rc2546446913@nixpkgs.nixlore.dev>
+In-Reply-To: <463361.rc2546241634@nixpkgs.nixlore.dev>
+References: <463361@nixpkgs.nixlore.dev> <463361.rc2546241634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467#issuecomment-3558523919
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2546446913
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though there's a caveat that some (unusual) changes aren't allowed to do by a reload, and you need to restart the service in that case.  (location of management API, garbage collector config, graphite bridge)
+> diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+> @@ -15,6 +15,8 @@ let
+>  in
+>  runCommand "llvm-binutils-${version}"
+>    {
+> +    pname = "llvm-binutils";
+> +    inherit version;
+
+But why?
