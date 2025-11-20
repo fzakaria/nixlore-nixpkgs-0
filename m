@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockbench: 4.12.6 -> 5.0.3
-Date: Thu, 20 Nov 2025 01:24:00 +0000
-Message-ID: <457342.c3555329022@nixpkgs.nixlore.dev>
-In-Reply-To: <457342@nixpkgs.nixlore.dev>
-References: <457342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: 5.2.0 -> 5.3.0
+Date: Thu, 20 Nov 2025 07:30:23 +0000
+Message-ID: <457476.c3556349237@nixpkgs.nixlore.dev>
+In-Reply-To: <457476@nixpkgs.nixlore.dev>
+References: <457476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457342#issuecomment-3555329022
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457476#issuecomment-3556349237
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice to also get https://github.com/JannisX11/blockbench/releases/tag/v5.0.4 in
+Thanks for catching this @Ramblurr. I totally missed it. Done.
