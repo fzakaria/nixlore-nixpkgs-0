@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nut: configure the user and group nut should be built with
-Date: Thu, 20 Nov 2025 11:55:47 +0000
-Message-ID: <460445.c3557615810@nixpkgs.nixlore.dev>
+Date: Thu, 20 Nov 2025 12:02:33 +0000
+Message-ID: <460445.c3557653271@nixpkgs.nixlore.dev>
 In-Reply-To: <460445@nixpkgs.nixlore.dev>
 References: <460445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460445#issuecomment-3557615810
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460445#issuecomment-3557653271
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do you think we should handle that if at all?
+Thank, yeah that makes sense.
 
-Oh, I didn't think of that!
+I've never made a PR in nixpkgs that deprecates an option (mainly only done package version updates) so I'm not entirely sure how this process is done.
+Is this something that you could do or would be able to point me in the direction of? :)
 
-As long as NUT upstream encodes the runtime user at configure/build time, I think the best thing we can do in NixOS is to disable allowing *runtime* configuration of the user. IOW, remove the `power.ups.upsmon.user` (and group) options.
+WRT this PR and setting the user and group, it should be ready to be merged whenever.
