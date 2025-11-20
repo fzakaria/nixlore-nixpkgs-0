@@ -1,32 +1,70 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "TheSast" <27977196+TheSast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jesec-rtorrent: drop
+Subject: [PATCH 1/1] nixos/nano: refactor EDITOR out of nixos/environment
 Date: Thu, 20 Nov 2025 22:04:00 +0000
-Message-ID: <463566.c3560249809@nixpkgs.nixlore.dev>
-In-Reply-To: <463566@nixpkgs.nixlore.dev>
-References: <463566@nixpkgs.nixlore.dev>
+Message-ID: <463568.patch.464644d598f3@nixpkgs.nixlore.dev>
+In-Reply-To: <463568@nixpkgs.nixlore.dev>
+References: <463568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463566#issuecomment-3560249809
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463568/commits/464644d598f3b945c848bbdfe39fa44952775963
+X-GitHub-Login: TheSast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 463566`
-Commit: [`3275d9f4192eb2fca91d19dcbf2675f89b8a6c13`](https://github.com/NixOS/nixpkgs/commit/3275d9f4192eb2fca91d19dcbf2675f89b8a6c13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3275d9f4192eb2fca91d19dcbf2675f89b8a6c13..pull/463566/head))
-Merge: [`f398bfb4511c1388856b72282be48dacd0c34baa`](https://github.com/NixOS/nixpkgs/commit/f398bfb4511c1388856b72282be48dacd0c34baa)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/19552641398
-
-
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+ nixos/modules/programs/environment.nix |  1 -
+ nixos/modules/programs/nano.nix        | 14 +++++++++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index a19320059160..5c2661da0edf 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -16,7 +16,6 @@ in
+ 
+     environment.variables = {
+       NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+-      EDITOR = lib.mkDefault "nano";
+     };
+ 
+     environment.profiles = lib.mkAfter [
+diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
+index 2b92d01b1b1c..9b164a0c4149 100644
+--- a/nixos/modules/programs/nano.nix
++++ b/nixos/modules/programs/nano.nix
+@@ -16,6 +16,11 @@ in
+         default = true;
+       };
+ 
++      defaultEditor = lib.mkEnableOption "nano as the default editor" // {
++        default = cfg.enable;
++        defaultText = lib.literalExpression "config.programs.nano.enable";
++      };
++
+       package = lib.mkPackageOption pkgs "nano" { };
+ 
+       nanorc = lib.mkOption {
+@@ -40,7 +45,13 @@ in
+     };
+   };
+ 
+-  config = lib.mkIf cfg.enable {
++  config = lib.mkIf (cfg.enable || cfg.defaultEditor) {
++    assertions = [
++      {
++        assertion = cfg.defaultEditor -> cfg.enable;
++        message = "{option}`programs.nano.defaultEditor` requires {option}`programs.nano.enable` to be set to true.";
++      }
++    ];
+     environment = {
+       etc.nanorc.text =
+         (lib.optionalString cfg.syntaxHighlight ''
+@@ -50,6 +61,7 @@ in
+         '')
+         + cfg.nanorc;
+       systemPackages = [ cfg.package ];
++      variables.EDITOR = lib.mkIf cfg.defaultEditor (lib.mkDefault "nano");
+       pathsToLink = [ "/share/nano" ];
+     };
+   };
