@@ -1,56 +1,36 @@
-From: "jaanonim" <jaanonim@users.noreply.github.com>
+From: "jaanonim" <mat8mro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chuffed: init at 0.13.2
-Date: Thu, 20 Nov 2025 20:09:51 +0000
-Message-ID: <463547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jaanonim
+Date: Thu, 20 Nov 2025 20:09:52 +0000
+Message-ID: <463547.patch.8f05b9313aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <463547@nixpkgs.nixlore.dev>
+References: <463547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463547/commits/8f05b9313aeb791410c2852ef078a0b9dc54681d
 X-GitHub-Login: jaanonim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chuffed is CP solver. It's used with eg. MiniZinc.
-Homepage: https://github.com/chuffed/chuffed
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463547
-base-commit: 2ac8b8ee243d52c2a4b429307c23fb72cac43a5c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4c9c963d7a66..8f6394d80d58 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11498,6 +11498,13 @@
+     githubId = 49811314;
+     keys = [ { fingerprint = "CC36 4CF4 32DD 443F 27FC  033C 3475 AA20 D72F 6A93"; } ];
+   };
++  jaanonim = {
++    name = "Jaanonim";
++    email = "mat8mro@gmail.com";
++    github = "jaanonim";
++    githubId = 28810058;
++    keys = [ { fingerprint = "5C4A 273F 5F11 3DF7 ECDF  0AD7 933A F32D 3ABD 5CAF"; } ];
++  };
+   jab = {
+     name = "Joshua Bronson";
+     email = "jabronson@gmail.com";
