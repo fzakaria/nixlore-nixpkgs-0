@@ -1,19 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: enable firewalld support
-Date: Thu, 20 Nov 2025 15:01:32 +0000
-Message-ID: <463498.c3558521062@nixpkgs.nixlore.dev>
-In-Reply-To: <463498@nixpkgs.nixlore.dev>
-References: <463498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
+Date: Thu, 20 Nov 2025 15:01:45 +0000
+Message-ID: <463361.rc2546426388@nixpkgs.nixlore.dev>
+In-Reply-To: <463361.rc2546241634@nixpkgs.nixlore.dev>
+References: <463361@nixpkgs.nixlore.dev> <463361.rc2546241634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463498#issuecomment-3558521062
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2546426388
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The effect of enabling this option is installing this zone file (Edit: it adds other firewalld integration as well):
+> diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+> @@ -15,6 +15,8 @@ let
+>  in
+>  runCommand "llvm-binutils-${version}"
+>    {
+> +    pname = "llvm-binutils";
+> +    inherit version;
 
-https://github.com/NetworkManager/NetworkManager/blob/main/data/nm-shared.xml
-
-If nm applies this zone by itself, this may break the user's assumption of network sharing, which is our current mutually accessible mode.
+It makes the expression I mentioned actually evaluate.
