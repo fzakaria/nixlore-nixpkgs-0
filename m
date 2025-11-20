@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cboecking" <cboecking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.27.0 -> 4.29.0
-Date: Thu, 20 Nov 2025 15:41:55 +0000
-Message-ID: <459026.c3558733529@nixpkgs.nixlore.dev>
-In-Reply-To: <459026@nixpkgs.nixlore.dev>
-References: <459026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] http-nu: init at 0.5.0
+Date: Thu, 20 Nov 2025 16:56:13 +0000
+Message-ID: <458947.c3559086722@nixpkgs.nixlore.dev>
+In-Reply-To: <458947@nixpkgs.nixlore.dev>
+References: <458947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459026#issuecomment-3558733529
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458947#issuecomment-3559086722
+X-GitHub-Login: cboecking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably want to update to 4.28.1 .
+Rebased and reordered commits as requested. The commits are now:
+1. maintainers: add cablehead
+2. maintainers: add cboecking
+3. http-nu: init at 0.5.0 (with maintainers squashed in)
