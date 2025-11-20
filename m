@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
-Date: Thu, 20 Nov 2025 15:35:28 +0000
-Message-ID: <458935.rc2546560066@nixpkgs.nixlore.dev>
-In-Reply-To: <458935.rc2546551793@nixpkgs.nixlore.dev>
-References: <458935@nixpkgs.nixlore.dev> <458935.rc2546551793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.27.0 -> 4.29.0
+Date: Thu, 20 Nov 2025 15:41:55 +0000
+Message-ID: <459026.c3558733529@nixpkgs.nixlore.dev>
+In-Reply-To: <459026@nixpkgs.nixlore.dev>
+References: <459026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#discussion_r2546560066
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459026#issuecomment-3558733529
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
-> @@ -51,8 +51,10 @@ let
->    + lib.optionalString (stdenv.hostPlatform.gcc.float or "" == "soft") ''
->      UCLIBC_HAS_FPU n
->    ''
-> -  + lib.optionalString (stdenv.hostPlatform.isAarch32 && isCross) ''
-> +  + lib.optionalString (lib.hasInfix "uclibceabi" stdenv.hostPlatform.config) ''
-
-It might be better to introduce an isEabi predicate in lib.systems if we don't already have one?
+We probably want to update to 4.28.1 .
