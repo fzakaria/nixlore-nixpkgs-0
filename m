@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.2.9 -> 1.2.10
-Date: Thu, 20 Nov 2025 13:19:35 +0000
-Message-ID: <463279.merged.1763644775@nixpkgs.nixlore.dev>
-In-Reply-To: <463279@nixpkgs.nixlore.dev>
-References: <463279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lxmf: 0.9.2 -> 0.9.3
+Date: Thu, 20 Nov 2025 13:20:18 +0000
+Message-ID: <463419.r3487834923@nixpkgs.nixlore.dev>
+In-Reply-To: <463419@nixpkgs.nixlore.dev>
+References: <463419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463419#pullrequestreview-3487834923
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea0352c001c2f8b5a8908aecda88c56b1b05e47a.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
