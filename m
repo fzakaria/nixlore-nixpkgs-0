@@ -1,99 +1,121 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] extism-js: init at 1.5.1
-Date: Thu, 20 Nov 2025 01:42:37 +0000
-Message-ID: <463349.patch.936f1a6066df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] immich: 2.2.3 -> 2.3.1
+Date: Thu, 20 Nov 2025 01:42:38 +0000
+Message-ID: <463349.patch.9e758ac3ffa0@nixpkgs.nixlore.dev>
 In-Reply-To: <463349@nixpkgs.nixlore.dev>
 References: <463349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349/commits/936f1a6066df7b5c4972e78cf3f1b7b9811c6d33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349/commits/9e758ac3ffa04001edc24ade64c2e96b74d516b1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/extism-js/package.nix | 74 +++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/ex/extism-js/package.nix
+Diff: https://github.com/immich-app/immich/compare/v2.2.3...v2.3.1
 
-diff --git a/pkgs/by-name/ex/extism-js/package.nix b/pkgs/by-name/ex/extism-js/package.nix
-new file mode 100644
-index 000000000000..6c7d2e8d217c
---- /dev/null
-+++ b/pkgs/by-name/ex/extism-js/package.nix
-@@ -0,0 +1,74 @@
-+# Building this from source requires cross-compiling Rust to wasm32-wasip1.
-+# An attempt to do so was made in https://github.com/NixOS/nixpkgs/pull/463349.
-+# FIXME revisit once https://github.com/NixOS/nixpkgs/pull/463720 is merged
+Changelog: https://github.com/immich-app/immich/releases/tag/v2.3.0
+           https://github.com/immich-app/immich/releases/tag/v2.3.1
+---
+ pkgs/by-name/im/immich-cli/package.nix |  2 +-
+ pkgs/by-name/im/immich/package.nix     | 40 ++++++++++++++++++++++++--
+ 2 files changed, 38 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/im/immich-cli/package.nix b/pkgs/by-name/im/immich-cli/package.nix
+index 8d65760c9002..f3346434bef2 100644
+--- a/pkgs/by-name/im/immich-cli/package.nix
++++ b/pkgs/by-name/im/immich-cli/package.nix
+@@ -12,7 +12,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "immich-cli";
+-  version = "2.2.101";
++  version = "2.2.103";
+   inherit (immich) src pnpmDeps;
+ 
+   postPatch = ''
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 10b20b16b3fd..d2ee584fba9b 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -12,8 +12,10 @@
+   # build-time deps
+   pkg-config,
+   makeWrapper,
++  binaryen,
+   curl,
+   cacert,
++  extism-js,
+   unzip,
+   # runtime deps
+   cairo,
+@@ -111,20 +113,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "immich";
+-  version = "2.2.3";
++  version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OoToTRDPXWOa7d1j1xvkZt+vKWBX4eHDiIsFs3bIlvw=";
++    hash = "sha256-K/E5bQraTlvNx1Cd0bKyY6ZhesafGccqVZ9Mu6Q0pZ0=";
+   };
+ 
+   pnpmDeps = pnpm.fetchDeps {
+     pname = "immich";
+     inherit (finalAttrs) version src;
+     fetcherVersion = 2;
+-    hash = "sha256-igkO0ID0/9uPtFAXL2v5bcFbCpZK2lcYEctWBKtFKdU=";
++    hash = "sha256-i0JHKjsQcdDUrDLK0hJGOvVRh/aOyvms/k+6WEPbyh8=";
+   };
+ 
+   postPatch = ''
+@@ -195,6 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
+     \) -exec rm -r {} +
+ 
+     mkdir -p "$packageOut/build"
++    ln -s '${finalAttrs.passthru.plugins}' "$packageOut/build/corePlugin"
+     ln -s '${finalAttrs.passthru.web}' "$packageOut/build/www"
+     ln -s '${geodata}' "$packageOut/build/geodata"
+ 
+@@ -228,6 +231,37 @@ stdenv.mkDerivation (finalAttrs: {
+       immich = finalAttrs.finalPackage;
+     };
+ 
++    plugins = stdenv.mkDerivation {
++      pname = "immich-plugins";
++      inherit (finalAttrs) version src pnpmDeps;
 +
-+{
-+  autoPatchelfHook,
-+  fetchurl,
-+  lib,
-+  libgcc,
-+  stdenvNoCC,
-+  versionCheckHook,
-+}:
++      nativeBuildInputs = [
++        binaryen
++        extism-js
++        nodejs
++        pnpm
++        pnpm.configHook
++      ];
 +
-+let
-+  version = "1.5.1";
-+  tag = "v${version}";
-+  system = lib.replaceStrings [ "darwin" ] [ "macos" ] stdenvNoCC.hostPlatform.system;
-+  hashes = {
-+    aarch64-darwin = "sha256-BHld8Dwwd6fexc05oHOIawa5PtGZAI61wQGWE8T+iMs=";
-+    aarch64-linux = "sha256-KM3/y31OdLmEAcc48TSLmXei2GD6FhOHYlD7W/ErP+I=";
-+    x86_64-darwin = "sha256-cE0JJK92pTJyGnHEZ7wA6+dpMvVOTMzFM2Mkwfy5kbQ=";
-+    x86_64-linux = "sha256-9qSjqPFmUaUnpGQ/ldIpyFSgTWbUYozcckpYxpm5PJU=";
-+  };
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "extism-js";
-+  inherit version;
++      buildPhase = ''
++        runHook preBuild
 +
-+  src = fetchurl {
-+    url = "https://github.com/extism/js-pdk/releases/download/${tag}/extism-js-${system}-${tag}.gz";
-+    hash = hashes.${stdenvNoCC.hostPlatform.system};
-+  };
++        pnpm --filter plugins build
 +
-+  unpackPhase = ''
-+    runHook preUnpack
++        runHook postBuild
++      '';
 +
-+    gunzip -cf "$src" > extism-js
++      installPhase = ''
++        runHook preInstall
 +
-+    runHook postUnpack
-+  '';
++        cd plugins
++        mkdir $out
++        cp -r dist manifest.json $out
 +
-+  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    autoPatchelfHook
-+  ];
++        runHook postInstall
++      '';
++    };
 +
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    libgcc
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dt $out/bin extism-js
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/extism/js-pdk/releases/tag/${tag}";
-+    description = "Write Extism plugins in JavaScript & TypeScript";
-+    homepage = "https://github.com/extism/js-pdk";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "extism-js";
-+    maintainers = [ lib.maintainers.dotlambda ];
-+    platforms = lib.attrNames hashes;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+}
+     web = stdenv.mkDerivation {
+       pname = "immich-web";
+       inherit (finalAttrs) version src pnpmDeps;
