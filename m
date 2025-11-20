@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rasdaemon: 0.8.3 -> 0.8.4
-Date: Thu, 20 Nov 2025 11:38:43 +0000
-Message-ID: <463451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rasdaemon: 0.8.3 -> 0.8.4
+Date: Thu, 20 Nov 2025 11:38:44 +0000
+Message-ID: <463451.patch.d0a2d04016c9@nixpkgs.nixlore.dev>
+In-Reply-To: <463451@nixpkgs.nixlore.dev>
+References: <463451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463451/commits/d0a2d04016c9067e29467639244fcd787c680ba4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,59 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mchehab/rasdaemon/compare/v0.8.3...v0.8.4
 
 Changelog: https://github.com/mchehab/rasdaemon/releases/tag/v0.8.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ra/rasdaemon/package.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463451
-base-commit: 0441ffc921a7354db54d0f2eee28a57187aceb4f
+diff --git a/pkgs/by-name/ra/rasdaemon/package.nix b/pkgs/by-name/ra/rasdaemon/package.nix
+index 8a58170589fe..07cbc1bf030a 100644
+--- a/pkgs/by-name/ra/rasdaemon/package.nix
++++ b/pkgs/by-name/ra/rasdaemon/package.nix
+@@ -1,11 +1,11 @@
+ {
+   autoreconfHook,
+   fetchFromGitHub,
+-  fetchpatch,
+   lib,
+   libtraceevent,
+   nix-update-script,
+   nixosTests,
++  pciutils,
+   perl,
+   pkg-config,
+   sqlite,
+@@ -17,24 +17,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rasdaemon";
+-  version = "0.8.3";
++  version = "0.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mchehab";
+     repo = "rasdaemon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SpMNkeJkjaWteWsIScRnzNILf+PtVu1sX9e6ctwm3G0=";
++    hash = "sha256-rk4CZrWQRe2wsx8/eXP0BIeaU/Gxmcb+Kry5F8t4YKQ=";
+   };
+ 
+-  patches = [
+-    # https://github.com/mchehab/rasdaemon/pull/212
+-    (fetchpatch {
+-      name = "fix_buffer_overflow_in_add_event_handler_read.patch";
+-      url = "https://github.com/mchehab/rasdaemon/commit/46bed1b6845bcb560d760b4cacea7df67cd6d1fd.patch";
+-      hash = "sha256-5T5U2i0i/7MpHzqpPq6mn2ghSUj9O6BzY11VcySgCMo=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   enableParallelBuilding = true;
+@@ -51,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+         DBDSQLite
+       ]
+     ))
++    pciutils
+     sqlite
+   ]
+   ++ lib.optionals enableDmidecode [
