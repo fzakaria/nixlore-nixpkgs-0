@@ -1,15 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.47.59 -> 4.46.101
-Date: Thu, 20 Nov 2025 04:16:47 +0000
-Message-ID: <463139.c3555688827@nixpkgs.nixlore.dev>
-In-Reply-To: <463139@nixpkgs.nixlore.dev>
-References: <463139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] antigravity: init at 1.11.2-6251250307170304
+Date: Thu, 20 Nov 2025 04:24:25 +0000
+Message-ID: <463368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463139#issuecomment-3555688827
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463368
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/461692
+Bot-based backport to `release-25.05`, triggered by a label in #462960.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463368
+base-commit: f6af808f2d4b1d2feb64ec2d9901b322e980938a
