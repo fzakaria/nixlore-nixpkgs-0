@@ -1,77 +1,15 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlogue: init at 0.3.0
-Date: Thu, 20 Nov 2025 02:50:14 +0000
-Message-ID: <463356.patch.3d7eae5f0f5e@nixpkgs.nixlore.dev>
-In-Reply-To: <463356@nixpkgs.nixlore.dev>
-References: <463356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanche-cli: 1.9.3 -> 1.9.4
+Date: Thu, 20 Nov 2025 02:58:21 +0000
+Message-ID: <463301.c3555554325@nixpkgs.nixlore.dev>
+In-Reply-To: <463301@nixpkgs.nixlore.dev>
+References: <463301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463356/commits/3d7eae5f0f5e58415ec47fb6b3796a9c3c48a81b
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463301#issuecomment-3555554325
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlogue/package.nix | 52 ++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitlogue/package.nix
-
-diff --git a/pkgs/by-name/gi/gitlogue/package.nix b/pkgs/by-name/gi/gitlogue/package.nix
-new file mode 100644
-index 000000000000..fef1bced93c1
---- /dev/null
-+++ b/pkgs/by-name/gi/gitlogue/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  libgit2,
-+  libssh2,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "gitlogue";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "unhappychoice";
-+    repo = "gitlogue";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-IKCjv33I6bM5PSp1IBXEArHgNF1hV9J+Zko0uV2OPZA=";
-+  };
-+
-+  cargoHash = "sha256-j8h+EI+vOf8nN69ROFiwuUBRi84T/QdhbdMpAMupkoM=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    openssl
-+    libgit2
-+    libssh2
-+  ];
-+
-+  env = {
-+    OPENSSL_NO_VENDOR = 1;
-+    LIBGIT2_NO_VENDOR = 1;
-+    LIBSSH2_SYS_USE_PKG_CONFIG = 1;
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Cinematic Git commit replay tool for the terminal";
-+    longDescription = ''
-+      A cinematic Git commit replay tool for the terminal, turning your Git history into a living, animated story.
-+    '';
-+    homepage = "https://github.com/unhappychoice/gitlogue";
-+    changelog = "https://github.com/unhappychoice/gitlogue/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ chillcicada ];
-+    mainProgram = "gitlogue";
-+  };
-+})
+@NixOS/nixpkgs-merge-bot merge
