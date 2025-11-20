@@ -1,38 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DemiMarie" <DemiMarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libphonenumber: 9.0.18 -> 9.0.19
-Date: Thu, 20 Nov 2025 20:32:00 +0000
-Message-ID: <463549.patch.7b889b0f167b@nixpkgs.nixlore.dev>
-In-Reply-To: <463549@nixpkgs.nixlore.dev>
-References: <463549@nixpkgs.nixlore.dev>
+Subject: nixos/modules/system/boot/loader/grub/grub.nix: fails to honor boot.kernelParams
+Date: Thu, 20 Nov 2025 20:33:01 +0000
+Message-ID: <463550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463549/commits/7b889b0f167b8d98f9a2d62b9524f210f8671cb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463550
+X-GitHub-Login: DemiMarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libphonenumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libphonenumber/package.nix b/pkgs/by-name/li/libphonenumber/package.nix
-index 508eb3d507df..dfd54c06efad 100644
---- a/pkgs/by-name/li/libphonenumber/package.nix
-+++ b/pkgs/by-name/li/libphonenumber/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libphonenumber";
--  version = "9.0.18";
-+  version = "9.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "libphonenumber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u+2QN72ZvsfpKAsU9R94cq+S7aKSwZtIsg+uUz/sDtU=";
-+    hash = "sha256-mAf4jgI8aum/XbO8OKOoLCMWxwUMee5erDocxV8/TMA=";
-   };
- 
-   patches = [
+- Unstable (25.11)
+
+### Describe the bug
+
+When using the GRUB bootloader, `boot.kernelParams` is ignored.  This makes it very difficult to use a serial console.
+
+### Steps to reproduce
+
+Set `boot.kernelParams = [ "console=ttyS0" ]` and `boot.loader.grub.enable = true`.
+
+### Expected behaviour
+
+`console=ttyS0` added to kernel command line.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This makes it very hard to use serial consoles provided by recovery environments, such as serial-over-LAN.
+
+### System metadata
+
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.31.2, channels(root): "nixos, nixpkgs", nixpkgs: /nix/store/nwkl6qniwivgslnp5mg4mj1m0aagpm25-nixos/nixos
+
+
+### Notify maintainers
+
+Not sure if there are any.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/463550
