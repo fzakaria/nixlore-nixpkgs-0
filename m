@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleitk: 2.5.2 -> 2.5.3
-Date: Fri, 21 Nov 2025 19:57:23 +0000
-Message-ID: <463840.r3494177269@nixpkgs.nixlore.dev>
-In-Reply-To: <463840@nixpkgs.nixlore.dev>
-References: <463840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 142.0.7444.162-1 -> 142.0.7444.175-1
+Date: Fri, 21 Nov 2025 19:58:40 +0000
+Message-ID: <463798.merged.1763755120@nixpkgs.nixlore.dev>
+In-Reply-To: <463798@nixpkgs.nixlore.dev>
+References: <463798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463840#pullrequestreview-3494177269
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463798
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into release-25.05 as a16e3059a4d1279af2c5c4f3e7e5f63f2c63d1a1.
