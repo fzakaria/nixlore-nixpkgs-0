@@ -1,29 +1,15 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cutadapt: init at 5.2
-Date: Fri, 21 Nov 2025 11:52:45 +0000
-Message-ID: <463556.rc2549517824@nixpkgs.nixlore.dev>
-In-Reply-To: <463556.patch.2e34091d91ad@nixpkgs.nixlore.dev>
-References: <463556@nixpkgs.nixlore.dev> <463556.patch.2e34091d91ad@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 11:52:57 +0000
+Message-ID: <463556.r3492254746@nixpkgs.nixlore.dev>
+In-Reply-To: <463556@nixpkgs.nixlore.dev>
+References: <463556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463556#discussion_r2549517824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463556#pullrequestreview-3492254746
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cutadapt/package.nix b/pkgs/by-name/cu/cutadapt/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    setuptools-scm
-> +    cython
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "marcelm";
-> +    repo = pname;
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+same for the rest of the packages
