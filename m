@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 8.3.27 -> 8.3.28, 8.4.14 -> 8.4.15
-Date: Fri, 21 Nov 2025 20:36:27 +0000
-Message-ID: <463686.c3564518733@nixpkgs.nixlore.dev>
-In-Reply-To: <463686@nixpkgs.nixlore.dev>
-References: <463686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lnkparse3: 1.5.2 -> 1.5.3
+Date: Fri, 21 Nov 2025 20:36:34 +0000
+Message-ID: <463637.r3494284384@nixpkgs.nixlore.dev>
+In-Reply-To: <463637@nixpkgs.nixlore.dev>
+References: <463637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463686#issuecomment-3564518733
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463637#pullrequestreview-3494284384
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this looks like a CI problem to me.
+Approved.
 
-Yeah, it's not supposed to happen. But at least I know why the old bash code to handle reviewers had some code to lower-case all github handles before comparison (which ofc, I didn't bring over to the JavaScript part, yet :see_no_evil:): Your username on GitHub is `Ma27` and in `ci/OWNERS` it is `ma27`.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
