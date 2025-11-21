@@ -1,84 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python3Packages.python-awair: 0.2.4 -> 0.2.5
-Date: Fri, 21 Nov 2025 23:27:14 +0000
-Message-ID: <463875.patch.43ea47d605d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python3Packages.tplink-omada-client: 1.4.4 -> 1.5.3
+Date: Fri, 21 Nov 2025 23:27:15 +0000
+Message-ID: <463875.patch.82c16dfc9cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <463875@nixpkgs.nixlore.dev>
 References: <463875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875/commits/43ea47d605d065f76179490c12dfc6ba13db7f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875/commits/82c16dfc9cb769400dbab85d23f45bd6d9b2fca8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ahayworth/python_awair/compare/0.2.4...0.2.5
-
-Changelog: https://github.com/ahayworth/python_awair/releases/tag/0.2.5
 ---
- .../python-modules/python-awair/default.nix   | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ .../python-modules/tplink-omada-client/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-awair/default.nix b/pkgs/development/python-modules/python-awair/default.nix
-index 21d946e89d62..d4a04a62a4f0 100644
---- a/pkgs/development/python-modules/python-awair/default.nix
-+++ b/pkgs/development/python-modules/python-awair/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
-+  pytest-asyncio,
-   pytest-aiohttp,
-   pytestCheckHook,
-   pythonOlder,
-@@ -13,39 +14,37 @@
+diff --git a/pkgs/development/python-modules/tplink-omada-client/default.nix b/pkgs/development/python-modules/tplink-omada-client/default.nix
+index 16cecf66048b..35d35abef9e5 100644
+--- a/pkgs/development/python-modules/tplink-omada-client/default.nix
++++ b/pkgs/development/python-modules/tplink-omada-client/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "python-awair";
--  version = "0.2.4";
--  format = "pyproject";
--  disabled = pythonOlder "3.6";
-+  version = "0.2.5";
-+  pyproject = true;
+   pname = "tplink-omada-client";
+-  version = "1.4.4";
++  version = "1.5.3";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "ahayworth";
-     repo = "python_awair";
--    rev = version;
--    hash = "sha256-zdZyA6adM4bfEYupdZl7CzMjwyfRkQBrntNh0MusynE=";
-+    tag = version;
-+    hash = "sha256-ZET24T6MeCPPL1V84538U6Fb/ZVGv1hwcdTQi3Q+yMY=";
+   disabled = pythonOlder "3.9";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "tplink_omada_client";
+     inherit version;
+-    hash = "sha256-6MiPgseHrqgD+DGth5rJ03HK+0YfBpmDPXybzrTDeeA=";
++    hash = "sha256-JcH39WqEk0HNQIQ6jiN2Ml3PEX+mNLBVSaRENiut29A=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     voluptuous
-   ];
- 
--  # Failed: async def functions are not natively supported.
--  doCheck = false;
--
-   nativeCheckInputs = [
-     pytest-aiohttp
-+    pytest-asyncio
-     pytestCheckHook
-     vcrpy
-   ];
- 
-   pythonImportsCheck = [ "python_awair" ];
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/ahayworth/python_awair/releases/tag/${src.tag}";
-     description = "Python library for the Awair API";
-     homepage = "https://github.com/ahayworth/python_awair";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
+   build-system = [ hatchling ];
