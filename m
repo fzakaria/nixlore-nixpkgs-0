@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: 15.0.1 -> 15.0.2
-Date: Fri, 21 Nov 2025 08:08:36 +0000
-Message-ID: <463555.c3561892185@nixpkgs.nixlore.dev>
-In-Reply-To: <463555@nixpkgs.nixlore.dev>
-References: <463555@nixpkgs.nixlore.dev>
+Subject: Re: firehol: Add ipsetSupport option to enable update-ipsets and ipset dependency
+Date: Fri, 21 Nov 2025 08:52:19 +0000
+Message-ID: <463089.c3562025260@nixpkgs.nixlore.dev>
+In-Reply-To: <463089@nixpkgs.nixlore.dev>
+References: <463089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463555#issuecomment-3561892185
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463089#issuecomment-3562025260
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #463678
+Honestly, shortly after packaging firehol eight years ago[^0], I have stopped using it. Thus, I would say go for whatever you want to do and feel free to add yourself as a maintainer :)
+
+[^0]: Time flies, holy cow.
