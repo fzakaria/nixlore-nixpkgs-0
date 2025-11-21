@@ -1,31 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchnextcloudapp: allow convenient filtering in allowNonSourcePredicate
-Date: Fri, 21 Nov 2025 13:54:19 +0000
-Message-ID: <463347.r3492862497@nixpkgs.nixlore.dev>
-In-Reply-To: <463347@nixpkgs.nixlore.dev>
-References: <463347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
+Date: Fri, 21 Nov 2025 13:55:36 +0000
+Message-ID: <463430.rc2549841618@nixpkgs.nixlore.dev>
+In-Reply-To: <463430.rc2549662540@nixpkgs.nixlore.dev>
+References: <463430@nixpkgs.nixlore.dev> <463430.rc2549662540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463347#pullrequestreview-3492862497
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#discussion_r2549841618
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
 
-Can't you work around this with `parseDrvName`?
-
-The problem is now that `pname` is
-
-```
-      "pname": "nextcloud-app-notify_push-1.2.1",
-```
-
-whereas
-
-```
-      "name": "notify_push-v1.2.1.tar.gz",
-```
-
-I think it's not only pretty awkward that pname isn't a prefix of name, I'm also not sure if this would break implicit assumptions somewhere.
+it's my fault, i forgot about all the boilerplate that was needed to connect everything
