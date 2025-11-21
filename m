@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: patch imports for langchain v1
-Date: Fri, 21 Nov 2025 19:35:23 +0000
-Message-ID: <463538.c3564353917@nixpkgs.nixlore.dev>
-In-Reply-To: <463538@nixpkgs.nixlore.dev>
-References: <463538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/vte: restore lightweight shell integration, build without app; nixos/gdm: generate users
+Date: Fri, 21 Nov 2025 19:46:22 +0000
+Message-ID: <463526.r3494146378@nixpkgs.nixlore.dev>
+In-Reply-To: <463526@nixpkgs.nixlore.dev>
+References: <463526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463538#issuecomment-3564353917
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463526#pullrequestreview-3494146378
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you have a bad rebase as it's picking up changes to #461021 (unmerged).
+Approved.
 
-If you haven't met the `jujutsu` vcs  (which can use git as its backend storage), it can make your life easier. https://github.com/jj-vcs/jj
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
