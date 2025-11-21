@@ -1,15 +1,23 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gdal: 3.11.4 -> 3.12.0
-Date: Fri, 21 Nov 2025 08:02:58 +0000
-Message-ID: <462971.c3561874943@nixpkgs.nixlore.dev>
-In-Reply-To: <462971@nixpkgs.nixlore.dev>
-References: <462971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow-datasets: fetch patch to fix pillow 12 compat
+Date: Fri, 21 Nov 2025 08:08:09 +0000
+Message-ID: <463025.rc2548886060@nixpkgs.nixlore.dev>
+In-Reply-To: <463025.rc2541304405@nixpkgs.nixlore.dev>
+References: <463025@nixpkgs.nixlore.dev> <463025.rc2541304405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971#issuecomment-3561874943
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463025#discussion_r2548886060
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream `rasterio` [is failing with GDAL 3.12](https://github.com/rasterio/rasterio/pull/3429) as well (see for example https://github.com/rasterio/rasterio/actions/runs/19213951427/job/54920418029?pr=3429)
+> diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+> @@ -143,6 +143,16 @@ buildPythonPackage rec {
+>      # RuntimeError: Unable to pickle fn CallableWrapperDoFn...: maximum recursion depth exceeded
+>      # https://github.com/tensorflow/datasets/issues/11055
+>      "test_download_and_prepare_as_dataset"
+> +
+> +    # TypeError: Cannot handle this data type: (1, 1, 4), <u2
+
+Done!
