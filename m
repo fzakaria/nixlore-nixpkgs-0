@@ -1,40 +1,64 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql_13: remove unused nix expression
-Date: Fri, 21 Nov 2025 14:56:08 +0000
-Message-ID: <463773.patch.359b5456448a@nixpkgs.nixlore.dev>
-In-Reply-To: <463773@nixpkgs.nixlore.dev>
-References: <463773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xdg.portal.wlr: fix screensharing chooser_cmd example
+Date: Fri, 21 Nov 2025 14:57:17 +0000
+Message-ID: <463774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463773/commits/359b5456448a7d42b8f39813875933d3c4f2d97e
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463774
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/13.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
- delete mode 100644 pkgs/servers/sql/postgresql/13.nix
+Without this change, screensharing on e.g. `sway` with `xdg-desktop-portal-wlr` 0.8.0 will fail with:
+```
+xdg-desktop-portal-wlr[13010]: 2025/11/21 12:34:11 [ERROR] - wlroots: chooser /nix/store/yxm4cyg5b4m5l65gsa15ymw4sx1dbfnx-slurp-1.5.0/bin/slurp -f %o -or selected unknown target: HDMI-A-1
+xdg-desktop-portal-wlr[13010]: 2025/11/21 12:34:11 [ERROR] - wlroots: no output found
+```
+Upstream sets this as the default when `chooser_cmd` is unset:
+https://github.com/emersion/xdg-desktop-portal-wlr/blob/v0.8.0/src/screencast/chooser.c#L212
 
-diff --git a/pkgs/servers/sql/postgresql/13.nix b/pkgs/servers/sql/postgresql/13.nix
-deleted file mode 100644
-index 8f2892d4ee08..000000000000
---- a/pkgs/servers/sql/postgresql/13.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--import ./generic.nix {
--  version = "13.23";
--  rev = "refs/tags/REL_13_23";
--  hash = "sha256-GSIHFSt2wzaI3HkA3yX/gZZF+LKwODHYislagdhQjmE=";
--  muslPatches = {
--    disable-test-collate-icu-utf8 = {
--      url = "https://git.alpinelinux.org/aports/plain/main/postgresql13/disable-test-collate.icu.utf8.patch?id=69faa146ec9fff3b981511068f17f9e629d4688b";
--      hash = "sha256-jS/qxezaiaKhkWeMCXwpz1SDJwUWn9tzN0uKaZ3Ph2Y=";
--    };
--    dont-use-locale-a = {
--      url = "https://git.alpinelinux.org/aports/plain/main/postgresql13/dont-use-locale-a-on-musl.patch?id=69faa146ec9fff3b981511068f17f9e629d4688b";
--      hash = "sha256-fk+y/SvyA4Tt8OIvDl7rje5dLs3Zw+Ln1oddyYzerOo=";
--    };
--  };
--}
+See: https://github.com/emersion/xdg-desktop-portal-wlr/issues/350
+Related PR which updated `xdg-desktop-portal-wlr`: https://github.com/NixOS/nixpkgs/pull/454287
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463774
+base-commit: 080ccc8ba97ed2f19930fd004fa5f287e26e12c0
