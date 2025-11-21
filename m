@@ -1,29 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchtune: init at 0.6.1
-Date: Thu, 20 Nov 2025 23:40:53 +0000
-Message-ID: <460933.rc2548060162@nixpkgs.nixlore.dev>
-In-Reply-To: <460933.patch.f81081372e42@nixpkgs.nixlore.dev>
-References: <460933@nixpkgs.nixlore.dev> <460933.patch.f81081372e42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ansible-compat: 25.1.5 -> 25.8.1
+Date: Fri, 21 Nov 2025 01:04:05 +0000
+Message-ID: <460755.r3490726178@nixpkgs.nixlore.dev>
+In-Reply-To: <460755@nixpkgs.nixlore.dev>
+References: <460755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460933#discussion_r2548060162
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460755#pullrequestreview-3490726178
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchtune/default.nix b/pkgs/development/python-modules/torchtune/default.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    tiktoken
-> +    tokenizers
-> +    torch
-> +    torchao
-> +    torchdata
-> +    torchvision
-> +    tqdm
-> +  ];
+Approved.
 
-Missing `huggingface_hub[hf_transfer]`?
+Is compatible with the Ansible stack on 25.05 and works. Can be merged.
 
-Also maybe add comments near `torchao` and `torchvision` saying that while they are not in the dependencies array they are imported in the code.
+Reviewed-by: HarisDotParis <HarisDotParis@users.noreply.github.com>
