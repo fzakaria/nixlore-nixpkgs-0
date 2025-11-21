@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh-vault: 1.1.4 -> 1.1.5
-Date: Fri, 21 Nov 2025 16:15:00 +0000
-Message-ID: <463795.patch.5e022956da48@nixpkgs.nixlore.dev>
-In-Reply-To: <463795@nixpkgs.nixlore.dev>
-References: <463795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 13.0.2 -> 13.0.3, forgejo-lts: 11.0.7 -> 11.0.8
+Date: Fri, 21 Nov 2025 16:16:14 +0000
+Message-ID: <463758.c3563732461@nixpkgs.nixlore.dev>
+In-Reply-To: <463758@nixpkgs.nixlore.dev>
+References: <463758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463795/commits/5e022956da488ae34893dc389ab6915f03195a36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463758#issuecomment-3563732461
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/ssh-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ss/ssh-vault/package.nix b/pkgs/by-name/ss/ssh-vault/package.nix
-index c64780fb1cdf..6082aa062fc5 100644
---- a/pkgs/by-name/ss/ssh-vault/package.nix
-+++ b/pkgs/by-name/ss/ssh-vault/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ssh-vault";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "ssh-vault";
-     repo = "ssh-vault";
-     tag = finalAttrs.version;
--    hash = "sha256-qAALDpspHR2pHo8T1QgHrazO128u9CqoibwIzmgAj1s=";
-+    hash = "sha256-po0Zb52TVfqHxqlHPmBCqr5zgj49Ks5n0rZDiOvixcM=";
-   };
- 
--  cargoHash = "sha256-uEucFplvFZNTJU/PmyLsehYmlxTvBW4lUNG6pKu6EhM=";
-+  cargoHash = "sha256-pd52vYtN4JmOyDstNBX7ssJk/IpiGnekc7L+knf+RzQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463758 --checkout commit --additional-package forgejo.tests --additional-package forgejo-lts.tests`
+Commit: `74a394b6f2777b94114165d2bfe7458418713d3b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.data
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.data
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
