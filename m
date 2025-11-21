@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: init at 1.7.0
-Date: Fri, 21 Nov 2025 16:59:59 +0000
-Message-ID: <462564.merged.1763744399@nixpkgs.nixlore.dev>
-In-Reply-To: <462564@nixpkgs.nixlore.dev>
-References: <462564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 4.5.4 -> 5.0.0
+Date: Fri, 21 Nov 2025 17:07:30 +0000
+Message-ID: <463011.c3563919293@nixpkgs.nixlore.dev>
+In-Reply-To: <463011@nixpkgs.nixlore.dev>
+References: <463011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463011#issuecomment-3563919293
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9dde7e8840b35c080c390a9b36dbf9bbb0286e0.
+@amarshall wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: amarshall is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amarshall is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
