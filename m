@@ -1,35 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: diffoscope: eval failure on aarch64-linux
-Date: Fri, 21 Nov 2025 23:51:23 +0000
-Message-ID: <463873.c3565020909@nixpkgs.nixlore.dev>
-In-Reply-To: <463873@nixpkgs.nixlore.dev>
-References: <463873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: do not use read-only bind on /nix
+Date: Fri, 21 Nov 2025 23:52:18 +0000
+Message-ID: <463881.r3494760930@nixpkgs.nixlore.dev>
+In-Reply-To: <463881@nixpkgs.nixlore.dev>
+References: <463881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463873#issuecomment-3565020909
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463881#pullrequestreview-3494760930
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> lib.meta.availableOn "aarch64-linux" aapt
-false
-```
+Approved.
 
-
-What's your `nixpkgs.hostPlatform` set to?
-
-EDIT: maybe I tested that incorrectly 🤔 
-
-EDIT2:
-
-```
-nix-repl> lib.meta.availableOn (lib.systems.elaborate "aarch64-linux") aapt
-false
-
-nix-repl> lib.meta.availableOn (lib.systems.elaborate "x86_64-linux") aapt
-true
-```
-
-the filter should be fine given it's using the elaborated system...
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
