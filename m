@@ -1,55 +1,67 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mkdocs: fix build with click 8.3.1
-Date: Fri, 21 Nov 2025 21:22:55 +0000
-Message-ID: <463864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mkdocs: fix build with click 8.3.1
+Date: Fri, 21 Nov 2025 21:22:56 +0000
+Message-ID: <463864.patch.4a8512d344fd@nixpkgs.nixlore.dev>
+In-Reply-To: <463864@nixpkgs.nixlore.dev>
+References: <463864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463864/commits/4a8512d344fd879bf1ee2f41ec3584b121870358
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This applies https://github.com/mkdocs/mkdocs/pull/4065 in order to fix https://github.com/NixOS/nixpkgs/pull/454434#issuecomment-3564024069.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../mkdocs/click-8.3.0-compat.patch           | 25 +++++++++++++++++++
+ .../python-modules/mkdocs/default.nix         |  5 ++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocs/click-8.3.0-compat.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463864
-base-commit: 02a1a87fa1ee1c8c6803521b5287c557bcee395c
+diff --git a/pkgs/development/python-modules/mkdocs/click-8.3.0-compat.patch b/pkgs/development/python-modules/mkdocs/click-8.3.0-compat.patch
+new file mode 100644
+index 000000000000..5cfabfd9ec26
+--- /dev/null
++++ b/pkgs/development/python-modules/mkdocs/click-8.3.0-compat.patch
+@@ -0,0 +1,25 @@
++diff --git a/mkdocs/__main__.py b/mkdocs/__main__.py
++index c8d40969..3432ff40 100644
++--- a/mkdocs/__main__.py
+++++ b/mkdocs/__main__.py
++@@ -253,8 +253,8 @@ def cli():
++ @cli.command(name="serve")
++ @click.option('-a', '--dev-addr', help=dev_addr_help, metavar='<IP:PORT>')
++ @click.option('-o', '--open', 'open_in_browser', help=serve_open_help, is_flag=True)
++-@click.option('--no-livereload', 'livereload', flag_value=False, help=no_reload_help)
++-@click.option('--livereload', 'livereload', flag_value=True, default=True, hidden=True)
+++@click.option('--no-livereload', is_flag=True, help=no_reload_help)
+++@click.option('--livereload', is_flag=True, hidden=True)
++ @click.option('--dirtyreload', 'build_type', flag_value='dirty', hidden=True)
++ @click.option('--dirty', 'build_type', flag_value='dirty', help=serve_dirty_help)
++ @click.option('-c', '--clean', 'build_type', flag_value='clean', help=serve_clean_help)
++@@ -268,6 +268,9 @@ def serve_command(**kwargs):
++     """Run the builtin development server."""
++     from mkdocs.commands import serve
++ 
+++    kwargs['livereload'] = kwargs['livereload'] or not kwargs['no_livereload']
+++    del kwargs['no_livereload']
+++
++     _enable_warnings()
++     serve.serve(**kwargs)
++ 
+diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+index 469780d1eaa5..67187308573f 100644
+--- a/pkgs/development/python-modules/mkdocs/default.nix
++++ b/pkgs/development/python-modules/mkdocs/default.nix
+@@ -48,6 +48,11 @@ buildPythonPackage rec {
+     hash = "sha256-JQSOgV12iYE6FubxdoJpWy9EHKFxyKoxrm/7arCn9Ak=";
+   };
+ 
++  patches = [
++    # https://github.com/mkdocs/mkdocs/pull/4065
++    ./click-8.3.0-compat.patch
++  ];
++
+   build-system = [
+     hatchling
+     # babel, setuptools required as "build hooks"
