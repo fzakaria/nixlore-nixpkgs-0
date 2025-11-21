@@ -1,78 +1,74 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.apeye: init at 1.4.1
-Date: Fri, 21 Nov 2025 18:05:59 +0000
-Message-ID: <463822.patch.0899bab49672@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.autodocsumm: init at 0.2.14
+Date: Fri, 21 Nov 2025 18:06:00 +0000
+Message-ID: <463822.patch.de00cd00a68b@nixpkgs.nixlore.dev>
 In-Reply-To: <463822@nixpkgs.nixlore.dev>
 References: <463822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463822/commits/0899bab49672bfc8b81368ef02363c0472c05bb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463822/commits/de00cd00a68b62bab5e0027953b2c37d89b8381a
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apeye/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/apeye/default.nix
+ .../python-modules/autodocsumm/default.nix    | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/autodocsumm/default.nix
 
-diff --git a/pkgs/development/python-modules/apeye/default.nix b/pkgs/development/python-modules/apeye/default.nix
+diff --git a/pkgs/development/python-modules/autodocsumm/default.nix b/pkgs/development/python-modules/autodocsumm/default.nix
 new file mode 100644
-index 000000000000..e35db7a04ab5
+index 000000000000..0b576f6bc422
 --- /dev/null
-+++ b/pkgs/development/python-modules/apeye/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/autodocsumm/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  buildPythonPackage,
 +  fetchPypi,
-+  flit-core,
-+  apeye-core,
-+  domdf-python-tools,
-+  platformdirs,
-+  requests,
++  setuptools,
++  versioneer,
++  sphinx,
 +  lib,
 +}:
 +buildPythonPackage rec {
-+  pname = "apeye";
-+  version = "1.4.1";
++  pname = "autodocsumm";
++  version = "0.2.14";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "apeye";
-+    hash = "sha256-FOpUL61onjv9vaIYmjVKSQjpCu5L+EwVq3XWhFPXajY=";
++    pname = "autodocsumm";
++    hash = "sha256-KDmp1PrMPE7M0wbAhpVUCREEK0bur83DID5tC6tAvHc=";
 +  };
 +
-+  build-system = [ flit-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    apeye-core
-+    domdf-python-tools
-+    platformdirs
-+    requests
++    versioneer
++    sphinx
 +  ];
 +
-+  pythonImportsCheck = [ "apeye" ];
++  pythonImportsCheck = [ "autodocsumm" ];
 +
 +  meta = {
-+    description = "Handy tools for working with URLs and APIs";
-+    homepage = "https://github.com/domdfcoding/apeye";
-+    license = lib.licenses.gpl3Plus;
++    description = "Extended sphinx autodoc including automatic autosummaries";
++    homepage = "https://github.com/Chilipp/autodocsumm";
++    license = lib.licenses.asl20;
 +    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ebb31fc32b0..e4a9f53b0cde 100644
+index e4a9f53b0cde..c236dae77d52 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -778,6 +778,8 @@ self: super: with self; {
+@@ -1180,6 +1180,8 @@ self: super: with self; {
  
-   apcaccess = callPackage ../development/python-modules/apcaccess { };
+   autocommand = callPackage ../development/python-modules/autocommand { };
  
-+  apeye = callPackage ../development/python-modules/apeye { };
++  autodocsumm = callPackage ../development/python-modules/autodocsumm { };
 +
-   apeye-core = callPackage ../development/python-modules/apeye-core { };
+   autofaiss = callPackage ../development/python-modules/autofaiss { };
  
-   apipkg = callPackage ../development/python-modules/apipkg { };
+   autoflake = callPackage ../development/python-modules/autoflake { };
