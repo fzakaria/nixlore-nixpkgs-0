@@ -1,17 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/vte: restore lightweight shell integration, build without app; nixos/gdm: generate users
-Date: Fri, 21 Nov 2025 18:26:37 +0000
-Message-ID: <463526.c3564168965@nixpkgs.nixlore.dev>
-In-Reply-To: <463526@nixpkgs.nixlore.dev>
-References: <463526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchnextcloudapp: allow convenient filtering in allowNonSourcePredicate
+Date: Fri, 21 Nov 2025 18:32:03 +0000
+Message-ID: <463347.c3564182279@nixpkgs.nixlore.dev>
+In-Reply-To: <463347@nixpkgs.nixlore.dev>
+References: <463347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463526#issuecomment-3564168965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463347#issuecomment-3564182279
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because it was relatively big, had no justification in the commit message and seemed unrelated to the issue at hand?
+> Can't you work around this with `parseDrvName`?
 
-It is only big because it changes indentation and moves a few things around because you cannot define multiple options like ``user.users =`` at the same level. It reduces the copy paste of the same thing and also fell out of the gnome 49 update.
+I think that doesn't work because of `-v` and then only coming the version.
+
+From the docs:
+
+> The package name is everything up to but not including the first dash not followed by a letter, and the version is everything following that dash.
+
+I am using getName right now as shown in the example snippet how to fix the problem and that already tries to use parseDrvName https://github.com/NixOS/nixpkgs/blob/d792a6e0cd4ba35c90ea787b717d72410f56dc40/lib/strings.nix#L2005-L2009
