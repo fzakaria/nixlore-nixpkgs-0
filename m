@@ -1,15 +1,21 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet: 0.25.2 -> 0.26.2
-Date: Fri, 21 Nov 2025 09:13:50 +0000
-Message-ID: <461571.c3562095529@nixpkgs.nixlore.dev>
-In-Reply-To: <461571@nixpkgs.nixlore.dev>
-References: <461571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: enable vulkan support on darwin
+Date: Fri, 21 Nov 2025 09:25:53 +0000
+Message-ID: <462017.c3562139465@nixpkgs.nixlore.dev>
+In-Reply-To: <462017@nixpkgs.nixlore.dev>
+References: <462017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461571#issuecomment-3562095529
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462017#issuecomment-3562139465
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some gnunet packages (like [gnunet-gtk](https://git.gnunet.org/gnunet-gtk.git)) have been updated in their respective git repositories, but those versions are [missing from mirrors](https://ftp.rediris.es/mirror/GNU/gnunet/)
+> What's the benefit of this? GTK4 already supports metal
+
+This is the first time I'm hearing about GTK supporting metal directly. For me, inspector was showing OpenGL. 
+
+> while moltenvk doesn't seem like officially supported
+
+https://docs.gtk.org/gtk4/osx.html#vulkan-support
