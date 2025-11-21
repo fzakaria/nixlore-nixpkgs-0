@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ndossche" <ndossche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versitygw: 1.0.18 -> 1.0.19
-Date: Fri, 21 Nov 2025 17:25:39 +0000
-Message-ID: <463622.c3563981666@nixpkgs.nixlore.dev>
-In-Reply-To: <463622@nixpkgs.nixlore.dev>
-References: <463622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php84: enable reproducible phars
+Date: Fri, 21 Nov 2025 17:27:40 +0000
+Message-ID: <463814.c3563988591@nixpkgs.nixlore.dev>
+In-Reply-To: <463814@nixpkgs.nixlore.dev>
+References: <463814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463622#issuecomment-3563981666
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463814#issuecomment-3563988591
+X-GitHub-Login: ndossche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This won't be upstreamed. Ubuntu or Debian has similar patches and then we get bug reports of people who are confused why the timestamps don't work.
