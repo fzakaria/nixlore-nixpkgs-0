@@ -1,28 +1,55 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reproducible builds: QML cachegen
-Date: Fri, 21 Nov 2025 10:25:08 +0000
-Message-ID: <463706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wealthfolio: 1.2.3 -> 2.1.0
+Date: Fri, 21 Nov 2025 10:27:54 +0000
+Message-ID: <463707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463706
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463707
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt's QML AOT compiler qmlcachegen generates inconsistent symbol tables across rebuilds.
+- https://github.com/afadil/wealthfolio/releases/tag/v2.0.0
+- https://github.com/afadil/wealthfolio/releases/tag/v2.1.0
 
-We have tested that this affects the reproducibility of a number of our qt/kde packages by building them without QML cachegen using the cmake flag `-DQT_QML_NO_CACHEGEN=TRUE`.
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-~Looks like when it encounters Math.floor(), it sometimes optimizes it to use the C standard library floor() function, but not always.~ (see below)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-See related:
-* https://bugreports.qt.io/browse/QTBUG-121643
-* https://bugreports.qt.io/browse/QTBUG-115159
-
-And this is likely https://bugreports.qt.io/browse/QTBUG-137440
-
-We don't want to disable QML caches, it'd be great to help get this fixed upstream.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/463706
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463707
+base-commit: 88709c9e6bf73ff86bf3b7b38e8b645f2bc417d2
