@@ -1,15 +1,21 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "cboecking" <cboecking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] http-nu: init at 0.5.0
-Date: Thu, 20 Nov 2025 18:51:24 +0000
-Message-ID: <458947.r3489365345@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 02:04:06 +0000
+Message-ID: <458947.c3560995927@nixpkgs.nixlore.dev>
 In-Reply-To: <458947@nixpkgs.nixlore.dev>
 References: <458947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458947#pullrequestreview-3489365345
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458947#issuecomment-3560995927
+X-GitHub-Login: cboecking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the review! I've applied the requested changes:
+
+- Added `versionCheckHook` and `nix-update-script` to function parameters
+- Added install check configuration with `doInstallCheck`, `nativeInstallCheckInputs`, and `versionCheckProgramArg`
+- Added `passthru.updateScript`
+
+Build verified successfully with version checking working as expected.
