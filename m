@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxflat: relax pygobject dependency
-Date: Fri, 21 Nov 2025 07:45:36 +0000
-Message-ID: <462349.merged.1763711136@nixpkgs.nixlore.dev>
-In-Reply-To: <462349@nixpkgs.nixlore.dev>
-References: <462349@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.pykrige:_1.7.2_=E2=86=92_1.7.3?=
+Date: Fri, 21 Nov 2025 08:07:29 +0000
+Message-ID: <462338.r3491621341@nixpkgs.nixlore.dev>
+In-Reply-To: <462338@nixpkgs.nixlore.dev>
+References: <462338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462349
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462338#pullrequestreview-3491621341
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21450a50f2d2b49c8f7634251848005ac1a0b057.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
