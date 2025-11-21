@@ -1,10 +1,12 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/espanso: start with graphical-session.target
-Date: Fri, 21 Nov 2025 15:13:46 +0000
-Message-ID: <463783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/espanso: start with graphical-session.target
+Date: Fri, 21 Nov 2025 15:13:47 +0000
+Message-ID: <463783.patch.f9e7ce39fa9d@nixpkgs.nixlore.dev>
+In-Reply-To: <463783@nixpkgs.nixlore.dev>
+References: <463783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463783/commits/f9e7ce39fa9d54349dd19704b996f3ed315d2f6f
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,45 +20,20 @@ Starting with graphical-session.target waits until we have something
 espanso can work with.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/463578
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/desktops/espanso.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463783
-base-commit: 0f6e6ecec6414f0bb8e601bcd6254f84b32f6f53
+diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
+index 5dd9ed080001..c2c2c2ca4d41 100644
+--- a/nixos/modules/services/desktops/espanso.nix
++++ b/nixos/modules/services/desktops/espanso.nix
+@@ -44,7 +44,7 @@ in
+         } daemon";
+         Restart = "on-failure";
+       };
+-      wantedBy = [ "default.target" ];
++      wantedBy = [ "graphical-session.target" ];
+     };
+ 
+     environment.systemPackages = [ cfg.package ];
