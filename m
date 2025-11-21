@@ -1,60 +1,19 @@
-From: "BopReznole" <BopReznole@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_drawio_26.1.1_=E2=86=92_29.0.3?=
-Date: Fri, 21 Nov 2025 21:31:40 +0000
-Message-ID: <463868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolfinx: 0.10.0.post2 -> 0.10.0.post3
+Date: Fri, 21 Nov 2025 21:31:44 +0000
+Message-ID: <463859.r3494421781@nixpkgs.nixlore.dev>
+In-Reply-To: <463859@nixpkgs.nixlore.dev>
+References: <463859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463868
-X-GitHub-Login: BopReznole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463859#pullrequestreview-3494421781
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.11)
+I don't know why this regression is not catched by nixpkgs maybe we don't cover pytest prefixing with mpirun.
 
-### Package name
-
-drawio
-
-### Upstream version
-
-29.0.3
-
-### Nixpkgs version
-
-26.1.1
-
-### Changelog
-
-https://github.com/jgraph/drawio-desktop/releases/tag/v29.0.3
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@DarkOnion0
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/463868
+Reviewed-by: qbisi <qbisi@users.noreply.github.com>
