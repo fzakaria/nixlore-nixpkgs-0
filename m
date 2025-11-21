@@ -1,67 +1,387 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] giac: 1.9.0-993 -> 2.0.0-19
-Date: Fri, 21 Nov 2025 16:39:49 +0000
-Message-ID: <463804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] giac: 1.9.0-993 -> 2.0.0-19
+Date: Fri, 21 Nov 2025 16:39:50 +0000
+Message-ID: <463804.patch.f4ea475cfc23@nixpkgs.nixlore.dev>
+In-Reply-To: <463804@nixpkgs.nixlore.dev>
+References: <463804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463804/commits/f4ea475cfc2373946240f4ce46746aff1232eed9
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Feyorsh I deleted your patch because the source now uses `std::function` conditionally, as in:
-```
-#ifdef CPP11
-    std::function<bool(const monomial<T> &, const monomial<T> &)> strictly_greater ;
-    sort_helper(const std::function<bool(const monomial<T> &, const monomial<T> &)> is_strictly_greater):strictly_greater(is_strictly_greater) {};
-    sort_helper():strictly_greater(m_lex_is_strictly_greater<T>) {};
-#else
-    std::pointer_to_binary_function < const monomial<T> &, const monomial<T> &, bool> strictly_greater ;
-    sort_helper(const std::pointer_to_binary_function < const monomial<T> &, const monomial<T> &, bool> is_strictly_greater):strictly_greater(is_strictly_greater) {};
-    sort_helper():strictly_greater(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>)) {};
-#endif
-```
-Can you check if this still builds? Thanks.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gi/giac/package.nix              |  33 +-
+ .../giac/remove-old-functional-patterns.patch | 294 ------------------
+ 2 files changed, 9 insertions(+), 318 deletions(-)
+ delete mode 100644 pkgs/by-name/gi/giac/remove-old-functional-patterns.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463804
-base-commit: d844a3bc280fee349c892033977bb109dcdd543a
+diff --git a/pkgs/by-name/gi/giac/package.nix b/pkgs/by-name/gi/giac/package.nix
+index 1a6153dd213f..82a80810c255 100644
+--- a/pkgs/by-name/gi/giac/package.nix
++++ b/pkgs/by-name/gi/giac/package.nix
+@@ -38,45 +38,27 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "giac${lib.optionalString enableGUI "-with-xcas"}";
+-  version = "1.9.0-993"; # TODO try to remove preCheck phase on upgrade
++  version = "2.0.0-19"; # TODO try to remove preCheck phase on upgrade
+ 
+   src = fetchurl {
+-    url = "https://www-fourier.ujf-grenoble.fr/~parisse/debian/dists/stable/main/source/giac_${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-pqytFWrSWfEwQqRdRbaigGCq68s8mdgj2j8M+kclslE=";
++    url = "https://www-fourier.univ-grenoble-alpes.fr/~parisse/debian/dists/stable/main/source/giac_${finalAttrs.version}.tar.gz";
++    hash = "sha256-7fuKV8xNlDyN9ha1+NNHUjFPhEP0NZ3thwRXL1kcA5E=";
+   };
+ 
+   patches = [
+-    ./remove-old-functional-patterns.patch
+     ./fix-fltk-guard.patch
+ 
+     (fetchpatch {
+       name = "pari_2_15.patch";
+       url = "https://raw.githubusercontent.com/sagemath/sage/07a2afd65fb4b0a1c9cbc43ede7d4a18c921a000/build/pkgs/giac/patches/pari_2_15.patch";
+-      sha256 = "sha256-Q3xBFED7XEAyNz6AHjzt63XtospmdGAIdS6iPq1C2UE=";
+-    })
+-
+-    (fetchpatch {
+-      name = "infinity.patch";
+-      url = "https://github.com/geogebra/giac/commit/851c2cd91e879c79d6652f8a5d5bed03b65c6d39.patch";
+-      sha256 = "sha256-WJRT2b8I9kgAkRuIugMiXoF4hT7yR7qyad8A6IspNTM=";
+-      stripLen = 5;
+-      extraPrefix = "/src/";
+-      excludes = [ "src/kdisplay.cc" ];
+-    })
+-
+-    # giac calls scanf/printf with non-constant first arguments, which
+-    # the compiler rightfully warns about (with an error nowadays).
+-    (fetchpatch {
+-      name = "fix-string-compiler-error.patch";
+-      url = "https://salsa.debian.org/science-team/giac/-/raw/9ca8dbf4bb16d9d96948aa4024326d32485d7917/debian/patches/fix-string-compiler-error.patch";
+-      sha256 = "sha256-r+M+9MRPRqhHcdhYWI6inxyNvWbXUbBcPCeDY7aulvk=";
++      hash = "sha256-Q3xBFED7XEAyNz6AHjzt63XtospmdGAIdS6iPq1C2UE=";
+     })
+ 
+     # issue with include path precedence
+     (fetchpatch {
+       name = "fix_implicit_declaration.patch";
+       url = "https://salsa.debian.org/science-team/giac/-/raw/c05ae9b9e74d3c6ee6411d391071989426a76201/debian/patches/fix_implicit_declaration.patch";
+-      sha256 = "sha256-ompUceYJLiL0ftfjBkIMcYvX1YqG2/XA7e1yDyFY0IY=";
++      hash = "sha256-ompUceYJLiL0ftfjBkIMcYvX1YqG2/XA7e1yDyFY0IY=";
+     })
+   ]
+   ++ lib.optionals (!enableGUI) [
+@@ -85,7 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (fetchpatch {
+       name = "nofltk-check.patch";
+       url = "https://raw.githubusercontent.com/sagemath/sage/7553a3c8dfa7bcec07241a07e6a4e7dcf5bb4f26/build/pkgs/giac/patches/nofltk-check.patch";
+-      sha256 = "sha256-nAl5q3ufLjK3X9s0qMlGNowdRRf3EaC24eVtJABzdXY=";
++      hash = "sha256-eA0S+pEgllv77+KIpMvZgjz99jlbnreVvtNqNXs2HvI=";
++      postFetch = ''
++        substituteInPlace "$out" --replace-quiet periode Periode
++      '';
+     })
+   ];
+ 
+diff --git a/pkgs/by-name/gi/giac/remove-old-functional-patterns.patch b/pkgs/by-name/gi/giac/remove-old-functional-patterns.patch
+deleted file mode 100644
+index 95f6efe119fc..000000000000
+--- a/pkgs/by-name/gi/giac/remove-old-functional-patterns.patch
++++ /dev/null
+@@ -1,294 +0,0 @@
+-From f1c5309d5b815acc2616cd9fbb5182b1e64d225f Mon Sep 17 00:00:00 2001
+-From: George Huebner <george@feyor.sh>
+-Date: Wed, 17 Jul 2024 18:12:36 -0500
+-Subject: [PATCH 1/4] remove old <functional> patterns
+-
+-pointer_to_binary_function and ptr_fun are holdovers from pre c++11,
+-and can be replaced or entirely removed. This allows Giac to compile
+-with Clang 16>=.
+----
+- src/all_global_var |  2 +-
+- src/gausspol.cc    |  2 +-
+- src/gausspol.h     |  2 +-
+- src/gen.cc         |  2 +-
+- src/gen.h          |  4 ++--
+- src/maple.cc       |  2 +-
+- src/monomial.h     | 16 ++++++++--------
+- src/plot.cc        |  2 +-
+- src/poly.h         | 17 +++++++++--------
+- src/solve.cc       | 18 +++++++++---------
+- src/usual.cc       |  2 +-
+- 11 files changed, 35 insertions(+), 34 deletions(-)
+-
+-diff --git a/src/all_global_var b/src/all_global_var
+-index 7d75d73..55f4782 100644
+---- a/src/all_global_var
+-+++ b/src/all_global_var
+-@@ -16,7 +16,7 @@ Relatif a l'evaluation du tableur
+- // File Eqw.cc
+-   vector<string> completion_tab;
+- // File alg_ext.cc
+--  rootmap symbolic_rootof_list(ptr_fun(islesscomplex));
+-+  rootmap symbolic_rootof_list(islesscomplex);
+- // File derive.cc
+- // File desolve.cc
+-   identificateur laplace_var(" s");
+-diff --git a/src/gausspol.cc b/src/gausspol.cc
+-index 8fbd581..2f2121f 100644
+---- a/src/gausspol.cc
+-+++ b/src/gausspol.cc
+-@@ -855,7 +855,7 @@ namespace giac {
+- 		 std::vector< monomial<gen> >::const_iterator & itb_end,
+- 		 std::vector< monomial<gen> > & new_coord,
+- 		 bool (* is_strictly_greater)( const index_m &, const index_m &),
+--		 const std::pointer_to_binary_function < const monomial<gen> &, const monomial<gen> &, bool> m_is_strictly_greater
+-+		 const std::function<bool(const monomial<gen> &, const monomial<gen> &)> m_is_strictly_greater
+- 	     ) {
+-     if (ita==ita_end || itb==itb_end){
+-       new_coord.clear();
+-diff --git a/src/gausspol.h b/src/gausspol.h
+-index b5d214b..e6c7e0c 100644
+---- a/src/gausspol.h
+-+++ b/src/gausspol.h
+-@@ -93,7 +93,7 @@ namespace giac {
+- 		 std::vector< monomial<gen> >::const_iterator & itb_end,
+- 		 std::vector< monomial<gen> > & new_coord,
+- 		 bool (* is_strictly_greater)( const index_t &, const index_t &),
+--		 const std::pointer_to_binary_function < const monomial<gen> &, const monomial<gen> &, bool> m_is_greater
+-+         const std::function<bool(const monomial<gen> &, const monomial<gen> &)> m_is_greater
+- 		 ) ;
+-   void mulpoly(const polynome & th,const gen & fact,polynome & res);
+-   polynome operator * (const polynome & th, const gen & fact) ;
+-diff --git a/src/gen.cc b/src/gen.cc
+-index 7d4874c..0b64afe 100644
+---- a/src/gen.cc
+-+++ b/src/gen.cc
+-@@ -1126,7 +1126,7 @@ namespace giac {
+- #if 1 // def NSPIRE
+-       g.__MAPptr = new ref_gen_map;
+- #else
+--    g.__MAPptr = new ref_gen_map(ptr_fun(islesscomplexthanf));
+-+    g.__MAPptr = new ref_gen_map(islesscomplexthanf);
+- #endif
+- #endif
+-     g.type=_MAP;
+-diff --git a/src/gen.h b/src/gen.h
+-index 04d70af..496b25d 100644
+---- a/src/gen.h
+-+++ b/src/gen.h
+-@@ -443,7 +443,7 @@ namespace giac {
+-   };
+-   typedef std::map<gen,gen,comparegen> gen_map;
+- #else
+--  typedef std::map<gen,gen,const std::pointer_to_binary_function < const gen &, const gen &, bool> > gen_map;
+-+    typedef std::map<gen,gen,const std::function<bool(const gen &, const gen &)> > gen_map;
+- #endif
+-   struct ref_gen_map;
+- 
+-@@ -902,7 +902,7 @@ namespace giac {
+- #if 1 // def NSPIRE
+-     ref_gen_map(): ref_count(1),m() {}
+- #else
+--    ref_gen_map(const std::pointer_to_binary_function < const gen &, const gen &, bool> & p): ref_count(1),m(p) {}
+-+    ref_gen_map(const std::function<bool(const gen &, const gen &)> & p): ref_count(1),m(p) {}
+- #endif
+-     ref_gen_map(const gen_map & M):ref_count(1),m(M) {}
+-   };
+-diff --git a/src/maple.cc b/src/maple.cc
+-index 3b33da8..d57a170 100644
+---- a/src/maple.cc
+-+++ b/src/maple.cc
+-@@ -3626,7 +3626,7 @@ namespace giac {
+- #if 1 // def NSPIRE
+-     gen_map m;
+- #else
+--    gen_map m(ptr_fun(islessthanf));
+-+    gen_map m(islessthanf);
+- #endif
+-     int s=int(args.size());
+-     vector<int> indexbegin,indexsize;
+-diff --git a/src/monomial.h b/src/monomial.h
+-index 6e606d0..637a76c 100644
+---- a/src/monomial.h
+-+++ b/src/monomial.h
+-@@ -338,9 +338,9 @@ namespace giac {
+- 
+-   template<class T> class sort_helper {
+-   public:
+--    std::pointer_to_binary_function < const monomial<T> &, const monomial<T> &, bool> strictly_greater ;
+--    sort_helper(const std::pointer_to_binary_function < const monomial<T> &, const monomial<T> &, bool> is_strictly_greater):strictly_greater(is_strictly_greater) {};
+--    sort_helper():strictly_greater(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>)) {};
+-+    std::function<bool(const monomial<T> &, const monomial<T> &)> strictly_greater ;
+-+      sort_helper(const std::function<bool(const monomial<T> &, const monomial<T> &)> is_strictly_greater):strictly_greater(is_strictly_greater) {};
+-+    sort_helper():strictly_greater(m_lex_is_strictly_greater<T>) {};
+-     bool operator () (const monomial<T> & a, const monomial<T> & b){ return strictly_greater(a,b);}
+-   };
+- 
+-@@ -677,7 +677,7 @@ namespace giac {
+- 	     typename std::vector< monomial<T> >::const_iterator & itb_end,
+- 	     std::vector< monomial<T> > & new_coord,
+- 	     bool (* is_strictly_greater)( const index_m &, const index_m &),
+--	     const std::pointer_to_binary_function < const monomial<T> &, const monomial<T> &, bool> m_is_strictly_greater
+-+	     const std::function<bool(const monomial<T> &, const monomial<T> &)> m_is_strictly_greater
+- 	     ) {
+-     if (ita==ita_end || itb==itb_end){
+-       new_coord.clear();
+-@@ -726,8 +726,8 @@ namespace giac {
+- #endif
+- #ifndef NSPIRE
+-     /* other algorithm using a map to avoid reserving too much space */
+--    typedef std::map< index_t,T,const std::pointer_to_binary_function < const index_m &, const index_m &, bool> > application;
+--    application produit(std::ptr_fun(is_strictly_greater));
+-+    typedef std::map< index_t,T,const std::function<bool(const index_m &, const index_m &)> > application;
+-+    application produit(is_strictly_greater);
+-     // typedef std::map<index_t,T> application;
+-     // application produit;
+-     index_t somme(ita->index.size());
+-@@ -848,7 +848,7 @@ namespace giac {
+-     typename std::vector< monomial<T> >::const_iterator a=v.begin(), a_end=v.end();
+-     typename std::vector< monomial<T> >::const_iterator b=w.begin(), b_end=w.end();
+-     std::vector< monomial<T> > res;
+--    Mul(a,a_end,b,b_end,res,i_lex_is_strictly_greater,std::ptr_fun< const monomial<T> &, const monomial<T> &, bool >((m_lex_is_strictly_greater<T>)));
+-+    Mul(a,a_end,b,b_end,res,i_lex_is_strictly_greater,m_lex_is_strictly_greater<T>);
+-     return res ;
+-   }
+- 
+-@@ -856,7 +856,7 @@ namespace giac {
+-   std::vector< monomial<T> > & operator *= (std::vector< monomial<T> > & v,const std::vector< monomial<T> > & w){
+-     typename std::vector< monomial<T> >::const_iterator a=v.begin(), a_end=v.end();
+-     typename std::vector< monomial<T> >::const_iterator b=w.begin(), b_end=w.end();
+--    Mul(a,a_end,b,b_end,v,i_lex_is_strictly_greater,std::ptr_fun< const monomial<T> &, const monomial<T> &, bool >((m_lex_is_strictly_greater<T>)));
+-+    Mul(a,a_end,b,b_end,v,i_lex_is_strictly_greater,m_lex_is_strictly_greater<T>);
+-     return v;
+-   }
+- 
+-diff --git a/src/plot.cc b/src/plot.cc
+-index 288a1b5..ac85c9a 100755
+---- a/src/plot.cc
+-+++ b/src/plot.cc
+-@@ -11886,7 +11886,7 @@ static vecteur densityscale(double xmin,double xmax,double ymin,double ymax,doub
+- #if 1 // def NSPIRE
+-     gen_map m;
+- #else
+--    gen_map m(ptr_fun(islesscomplexthanf));
+-+    gen_map m(islesscomplexthanf);
+- #endif
+-     int taille;
+-     is >> taille;
+-diff --git a/src/poly.h b/src/poly.h
+-index 7d64e2c..d9ff991 100644
+---- a/src/poly.h
+-+++ b/src/poly.h
+-@@ -40,23 +40,24 @@ namespace giac {
+-     // T zero;
+-     // functional object sorting function for monomial ordering
+-     bool (* is_strictly_greater)( const index_m &, const index_m &);
+--    std::pointer_to_binary_function < const monomial<T> &, const monomial<T> &, bool> m_is_strictly_greater ;
+-+    std::function<bool(const monomial<T> &, const monomial<T> &)> m_is_strictly_greater ;
+-     // constructors
+-     tensor(const tensor<T> & t) : dim(t.dim), coord(t.coord), is_strictly_greater(t.is_strictly_greater), m_is_strictly_greater(t.m_is_strictly_greater) { }
+-     tensor(const tensor<T> & t, const std::vector< monomial<T> > & v) : dim(t.dim), coord(v), is_strictly_greater(t.is_strictly_greater), m_is_strictly_greater(t.m_is_strictly_greater) { }
+-     // warning: this constructor prohibits construction of tensor from a value
+-     // of type T if this value is an int, except by using tensor<T>(T(int))
+--    tensor() : dim(0), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>)) { }
+--    explicit tensor(int d) : dim(d), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>)) { }
+-+    // DANGER
+-+    tensor() : dim(0), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(m_lex_is_strictly_greater<T>) { }
+-+    explicit tensor(int d) : dim(d), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(m_lex_is_strictly_greater<T>) { }
+-     explicit tensor(int d,const tensor<T> & t) : dim(d),is_strictly_greater(t.is_strictly_greater), m_is_strictly_greater(t.m_is_strictly_greater)  { }
+--    tensor(const monomial<T> & v) : dim(int(v.index.size())), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>)) { 
+-+    tensor(const monomial<T> & v) : dim(int(v.index.size())), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(m_lex_is_strictly_greater<T>) { 
+-       coord.push_back(v);
+-     }
+--    tensor(const T & v, int d) : dim(d), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>)) {
+-+    tensor(const T & v, int d) : dim(d), is_strictly_greater(i_lex_is_strictly_greater), m_is_strictly_greater(m_lex_is_strictly_greater<T>) {
+-       if (!is_zero(v))
+- 	coord.push_back(monomial<T>(v,0,d));
+-     }
+--    tensor(int d,const std::vector< monomial<T> > & c) : dim(d), coord(c), is_strictly_greater(i_lex_is_strictly_greater),m_is_strictly_greater(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>)) { }
+-+    tensor(int d,const std::vector< monomial<T> > & c) : dim(d), coord(c), is_strictly_greater(i_lex_is_strictly_greater),m_is_strictly_greater(m_lex_is_strictly_greater<T>) { }
+-     ~tensor() { coord.clear(); }
+-     // member functions
+-     // ordering monomials in the tensor
+-@@ -519,10 +520,10 @@ namespace giac {
+-   template <class T>
+-   void lexsort(std::vector < monomial<T> > & v){
+- #if 1 // def NSPIRE
+--    sort_helper<T> M(std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>));
+-+    sort_helper<T> M(m_lex_is_strictly_greater<T>);
+-     sort(v.begin(),v.end(),M);
+- #else
+--    sort(v.begin(),v.end(),std::ptr_fun<const monomial<T> &, const monomial<T> &, bool>(m_lex_is_strictly_greater<T>));
+-+    sort(v.begin(),v.end(),m_lex_is_strictly_greater<T>);
+- #endif
+-   }
+- 
+-diff --git a/src/solve.cc b/src/solve.cc
+-index 889f824..2a51ab8 100755
+---- a/src/solve.cc
+-+++ b/src/solve.cc
+-@@ -8684,39 +8684,39 @@ namespace giac {
+-     switch (order.val){
+-     case _PLEX_ORDER: 
+-       p.is_strictly_greater=i_lex_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_lex_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_lex_is_strictly_greater<gen>;
+-       break;
+-     case _REVLEX_ORDER: 
+-       p.is_strictly_greater=i_total_revlex_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_total_revlex_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_total_revlex_is_strictly_greater<gen>;
+-       break;
+-     case _TDEG_ORDER:
+-       p.is_strictly_greater=i_total_lex_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_total_lex_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_total_lex_is_strictly_greater<gen>;
+-       break;
+-     case _3VAR_ORDER:
+-       p.is_strictly_greater=i_3var_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_3var_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_3var_is_strictly_greater<gen>;
+-       break;      
+-     case _7VAR_ORDER:
+-       p.is_strictly_greater=i_7var_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_7var_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_7var_is_strictly_greater<gen>;
+-       break;      
+-     case _11VAR_ORDER:
+-       p.is_strictly_greater=i_11var_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_11var_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_11var_is_strictly_greater<gen>;
+-       break;      
+-     case _16VAR_ORDER:
+-       p.is_strictly_greater=i_16var_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_16var_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_16var_is_strictly_greater<gen>;
+-       break;      
+-     case _32VAR_ORDER:
+-       p.is_strictly_greater=i_32var_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_32var_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_32var_is_strictly_greater<gen>;
+-       break;      
+-     case _64VAR_ORDER:
+-       p.is_strictly_greater=i_64var_is_strictly_greater;
+--      p.m_is_strictly_greater=std::ptr_fun(m_64var_is_strictly_greater<gen>);
+-+      p.m_is_strictly_greater=m_64var_is_strictly_greater<gen>;
+-       break;      
+-     }
+-     p.tsort();
+-diff --git a/src/usual.cc b/src/usual.cc
+-index fddede6..eb7ae5e 100755
+---- a/src/usual.cc
+-+++ b/src/usual.cc
+-@@ -5950,7 +5950,7 @@ namespace giac {
+- #if 1 // def NSPIRE
+-     gen_map m;
+- #else
+--    gen_map m(ptr_fun(islesscomplexthanf));
+-+    gen_map m(islesscomplexthanf);
+- #endif
+-     for (;it!=itend;++it){
+-       if (is_equal(*it) || it->is_symb_of_sommet(at_deuxpoints)){
+--- 
+-2.44.1
+-
