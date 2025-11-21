@@ -1,15 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.117 -> 3.118
-Date: Fri, 21 Nov 2025 09:36:58 +0000
-Message-ID: <463150.merged.1763717818@nixpkgs.nixlore.dev>
-In-Reply-To: <463150@nixpkgs.nixlore.dev>
-References: <463150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
+Date: Fri, 21 Nov 2025 09:49:01 +0000
+Message-ID: <463430.rc2549155825@nixpkgs.nixlore.dev>
+In-Reply-To: <463430.rc2548001992@nixpkgs.nixlore.dev>
+References: <463430@nixpkgs.nixlore.dev> <463430.rc2548001992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463150
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#discussion_r2549155825
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f4a1ba196ca209036ca32dfcd812229bcc9fa6e.
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -119,6 +120,7 @@ in
+>              - may require overriding gpu type with `services.ollama.rocmOverrideGfx`
+>                if rocm doesn't detect your AMD gpu
+>            - `"cuda"`: supported by most modern NVIDIA GPUs
+> +          - `"vulkan"`: supported most modern GPUs on Linux
+
+that's a typo, I'll add the "by"
