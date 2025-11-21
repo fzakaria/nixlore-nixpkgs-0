@@ -1,31 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tandoor-recipes: fix update script
-Date: Fri, 21 Nov 2025 09:58:49 +0000
-Message-ID: <463701.patch.563f10c0bb5d@nixpkgs.nixlore.dev>
-In-Reply-To: <463701@nixpkgs.nixlore.dev>
-References: <463701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] gtk4: 4.20.2 -> 4.20.3
+Date: Fri, 21 Nov 2025 09:58:50 +0000
+Message-ID: <463695.merged.1763719130@nixpkgs.nixlore.dev>
+In-Reply-To: <463695@nixpkgs.nixlore.dev>
+References: <463695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463701/commits/563f10c0bb5d2a6ded7202c92126478a7e0e0dac
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463695
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tandoor-recipes/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ta/tandoor-recipes/update.sh b/pkgs/by-name/ta/tandoor-recipes/update.sh
-index ee0d655b89db..7b5c3a5df9b1 100755
---- a/pkgs/by-name/ta/tandoor-recipes/update.sh
-+++ b/pkgs/by-name/ta/tandoor-recipes/update.sh
-@@ -29,7 +29,7 @@ tmpdir=$(mktemp -d)
- trap 'rm -rf "$tmpdir"' EXIT
- 
- pushd "$tmpdir"
--wget "${TOKEN_ARGS[@]}" "$package_src/vue/yarn.lock"
-+wget "${TOKEN_ARGS[@]}" "$package_src/vue3/yarn.lock"
- yarn_hash=$(prefetch-yarn-deps yarn.lock)
- popd
- 
+Merged into staging-next as 0eeb803c51bab9c317ceb43f4c0ff51bf1a67cf0.
