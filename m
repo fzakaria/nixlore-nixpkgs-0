@@ -1,19 +1,34 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.wasi32.buildPackages.rustc
-Date: Fri, 21 Nov 2025 11:17:11 +0000
-Message-ID: <463589.c3562571675@nixpkgs.nixlore.dev>
-In-Reply-To: <463589@nixpkgs.nixlore.dev>
-References: <463589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsCross.wasi32.buildPackages.rustc: fix build
+Date: Fri, 21 Nov 2025 11:19:13 +0000
+Message-ID: <463720.rc2549432005@nixpkgs.nixlore.dev>
+In-Reply-To: <463720.patch.45e3996b16cb@nixpkgs.nixlore.dev>
+References: <463720@nixpkgs.nixlore.dev> <463720.patch.45e3996b16cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463589#issuecomment-3562571675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#discussion_r2549432005
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to get this to build over at https://github.com/NixOS/nixpkgs/pull/463720
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -250,6 +251,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      ]
+> +    ++ optionals stdenv.targetPlatform.isWasi (
+> +      let
+> +        wasiSysRoot = runCommand "wasi-sysroot" { } ''
+> +          mkdir -p $out/lib
+> +          ln -s ${pkgsBuildTarget.targetPackages.stdenv.cc.libc}/lib $out/lib/wasm32-wasip1
+> +        '';
+> +      in
 
-We should find a proper solution for `wasi-sysroot` tho, I don't think it should stay like that, but we can discuss that in the PR.
+This is ugly and definitely should not be here, but not sure where to put it. I'm also unsure if `wasmlibc` is actually building `wasm32-wasip1` or another target :/
 
-I tried to use it to build js-pdk (by cloning the repo manually), but it failed, perhaps it needs some additional flags. I'll play around with your derivation to see if I can get it to work.
+Related code:
+https://github.com/NixOS/nixpkgs/blob/a99e109b4a4b0af18351d1a52dfcc1057b8b1681/pkgs/build-support/build-mozilla-mach/default.nix#L240-L248
+
+Here I had to perform the symlink in the directory because rustc complained there was a symlink in the resulting tarball
+
+(more info in the issue linked to this PR)
