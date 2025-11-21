@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: enable firewalld support
-Date: Fri, 21 Nov 2025 04:33:55 +0000
-Message-ID: <463498.merged.1763699635@nixpkgs.nixlore.dev>
-In-Reply-To: <463498@nixpkgs.nixlore.dev>
-References: <463498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-fhs: support auto-discovery of google-chrome/chromium
+Date: Fri, 21 Nov 2025 05:01:14 +0000
+Message-ID: <463233.c3561399467@nixpkgs.nixlore.dev>
+In-Reply-To: <463233@nixpkgs.nixlore.dev>
+References: <463233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463498
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463233#issuecomment-3561399467
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b60ce0e7830d1c7d9363d1fba9b7553104f72841.
+@kirillrdy can you help get this merged?
