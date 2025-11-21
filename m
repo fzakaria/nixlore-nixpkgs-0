@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cyrtranslit: 1.1.1 -> 1.2.0
-Date: Fri, 21 Nov 2025 11:13:33 +0000
-Message-ID: <463719.patch.c7ffc5e0b12d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] weblate: unpin cyrtranslit
+Date: Fri, 21 Nov 2025 11:13:34 +0000
+Message-ID: <463719.patch.931601871067@nixpkgs.nixlore.dev>
 In-Reply-To: <463719@nixpkgs.nixlore.dev>
 References: <463719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463719/commits/c7ffc5e0b12d14e50a87970f9b4a5984b5d269ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463719/commits/931601871067e736da323cbb5edc7535aced652b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cyrtranslit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/weblate/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/cyrtranslit/default.nix b/pkgs/development/python-modules/cyrtranslit/default.nix
-index 6631f1a19680..13cb468bf827 100644
---- a/pkgs/development/python-modules/cyrtranslit/default.nix
-+++ b/pkgs/development/python-modules/cyrtranslit/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+index 3295df657819..453af2429e53 100644
+--- a/pkgs/by-name/we/weblate/package.nix
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -65,6 +65,7 @@ python.pkgs.buildPythonApplication rec {
  
- buildPythonPackage rec {
-   pname = "cyrtranslit";
--  version = "1.1.1";
-+  version = "1.2.0";
-   pyproject = true;
+   pythonRelaxDeps = [
+     "certifi"
++    "cyrtranslit"
+     "django-appconf"
+   ];
  
-   # Pypi tarball doesn't contain tests/
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "opendatakosovo";
-     repo = "cyrillic-transliteration";
-     tag = "v${version}";
--    hash = "sha256-t8UTOmjGqjmxU7+Po0/HmOPWAvcgZibaUC9dMlttA/0=";
-+    hash = "sha256-hE5fru9Y5gU4zG2Kz76w5HbVXKBua/cJdhItz3ou0kY=";
-   };
- 
-   build-system = [ setuptools ];
