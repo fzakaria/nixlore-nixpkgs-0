@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_13: remove unused nix expression
-Date: Fri, 21 Nov 2025 16:09:18 +0000
-Message-ID: <463773.c3563701281@nixpkgs.nixlore.dev>
-In-Reply-To: <463773@nixpkgs.nixlore.dev>
-References: <463773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] draupnir: remove usage of mkYarnPackage, modernize
+Date: Fri, 21 Nov 2025 16:10:02 +0000
+Message-ID: <463630.rc2550268055@nixpkgs.nixlore.dev>
+In-Reply-To: <463630.rc2549370153@nixpkgs.nixlore.dev>
+References: <463630@nixpkgs.nixlore.dev> <463630.rc2549370153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463773#issuecomment-3563701281
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463630#discussion_r2550268055
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dang, how was I able to miss *this*. :D
+> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+> @@ -1,107 +1,111 @@
+> [...]
+> -    tag = "v${version}";
+> +    tag = "v${finalAttrs.version}";
+>      hash = "sha256-PJg+ybWe7mtLgqrBZP0xKeKWc2FPv7koyjsHyK5uRKs=";
+>    };
+>  
+>    nativeBuildInputs = [
+> -    makeWrapper
+> +    makeBinaryWrapper
+
+Binary wrappers are faster than the normal shell-based wrappers(its not really noticable but its a free performance benefit so 🤷 )
