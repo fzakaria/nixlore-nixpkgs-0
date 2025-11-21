@@ -1,28 +1,28 @@
-From: =?utf-8?q?Gr=C3=A9gory_marti?= <greg.marti@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fetch instance-id in ec2 metadata fetcher
-Date: Fri, 21 Nov 2025 08:10:05 +0000
-Message-ID: <463679.patch.54bcbeac5aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <463679@nixpkgs.nixlore.dev>
-References: <463679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stasis: 0.6.1 -> 0.6.2
+Date: Fri, 21 Nov 2025 08:14:38 +0000
+Message-ID: <463631.c3561910473@nixpkgs.nixlore.dev>
+In-Reply-To: <463631@nixpkgs.nixlore.dev>
+References: <463631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463679/commits/54bcbeac5aaf6c5a7538b7795a07d4006f48542a
-X-GitHub-Login: gmarti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463631#issuecomment-3561910473
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/ec2-metadata-fetcher.sh | 1 +
- 1 file changed, 1 insertion(+)
+@nartsisss wants to merge this PR.
 
-diff --git a/nixos/modules/virtualisation/ec2-metadata-fetcher.sh b/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
-index 66a05e7a436f..e08deea997f3 100644
---- a/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
-+++ b/nixos/modules/virtualisation/ec2-metadata-fetcher.sh
-@@ -64,4 +64,5 @@ get_imds() {
- get_imds -o "$metaDir/ami-manifest-path" http://169.254.169.254/1.0/meta-data/ami-manifest-path
- (umask 077 && get_imds -o "$metaDir/user-data" http://169.254.169.254/1.0/user-data)
- get_imds -o "$metaDir/hostname" http://169.254.169.254/1.0/meta-data/hostname
-+get_imds -o "$metaDir/instance-id" http://169.254.169.254/1.0/meta-data/instance-id
- get_imds -o "$metaDir/public-keys-0-openssh-key" http://169.254.169.254/1.0/meta-data/public-keys/0/openssh-key
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nartsisss is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
