@@ -1,53 +1,51 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] htop-vim: replace `systemd` with `systemdLibs`
-Date: Fri, 21 Nov 2025 14:40:01 +0000
-Message-ID: <463764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htop-vim: replace `systemd` with `systemdLibs`
+Date: Fri, 21 Nov 2025 14:40:02 +0000
+Message-ID: <463764.patch.85f309369598@nixpkgs.nixlore.dev>
+In-Reply-To: <463764@nixpkgs.nixlore.dev>
+References: <463764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463764/commits/85f3093695985c11c7c9648718ba23841bf70b9c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ht/htop-vim/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463764
-base-commit: 74a942bf9feeb335e52eacff5b0b5497628ef20c
+diff --git a/pkgs/by-name/ht/htop-vim/package.nix b/pkgs/by-name/ht/htop-vim/package.nix
+index ad177ae75139..dc0c7b87c5ee 100644
+--- a/pkgs/by-name/ht/htop-vim/package.nix
++++ b/pkgs/by-name/ht/htop-vim/package.nix
+@@ -10,8 +10,8 @@
+   libnl,
+   sensorsSupport ? stdenv.hostPlatform.isLinux,
+   lm_sensors,
+-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  systemd,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
++  systemdLibs,
+ }:
+ 
+ assert systemdSupport -> stdenv.hostPlatform.isLinux;
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+     libnl
+   ]
+   ++ lib.optional sensorsSupport lm_sensors
+-  ++ lib.optional systemdSupport systemd;
++  ++ lib.optional systemdSupport systemdLibs;
+ 
+   configureFlags = [
+     "--enable-unicode"
+@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
+     in
+     lib.optionalString (!stdenv.hostPlatform.isStatic) ''
+       ${optionalPatch sensorsSupport "${lib.getLib lm_sensors}/lib/libsensors.so"}
+-      ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
++      ${optionalPatch systemdSupport "${systemdLibs}/lib/libsystemd.so"}
+     '';
+ 
+   meta = with lib; {
