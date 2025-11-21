@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud: build from source
-Date: Fri, 21 Nov 2025 13:38:01 +0000
-Message-ID: <442910.rc2549792966@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 13:44:07 +0000
+Message-ID: <442910.rc2549810658@nixpkgs.nixlore.dev>
 In-Reply-To: <442910.patch.dbc8bbd921c2@nixpkgs.nixlore.dev>
 References: <442910@nixpkgs.nixlore.dev> <442910.patch.dbc8bbd921c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#discussion_r2549792966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#discussion_r2549810658
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/nextcloud/build-nextcloud-app.nix b/pkgs/build-support/nextcloud/build-nextcloud-app.nix
 > @@ -0,0 +1,184 @@
 > [...]
-> +
-> +        patchPhase = ''
-> +          runHook prePatch
-> +
-> +          rm -f Makefile
-> +
-> +          runHook postPatch
-> +        '';
+> +        installPhase = ''
+> +          mkdir $out
+> +          if [ -d js ]; then
+> +            cp -r js $out
+> +          fi
+> +          if [ -d css ]; then
+> +            cp -r css $out
+> +          fi
 
 ```suggestion
-        postPatch = ''
-          rm -f Makefile
-        '';
+          for dir in css js; do
+            if [ -d $dir ]; then
+              cp -r $dir $out
+            fi
+          done
 ```
