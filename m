@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/28] python312Packages.mypy-boto3-datasync: 1.41.0 -> 1.41.1
-Date: Fri, 21 Nov 2025 15:54:08 +0000
-Message-ID: <463790.patch.570d9eff956e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/28] python312Packages.mypy-boto3-devicefarm: 1.41.0 -> 1.41.1
+Date: Fri, 21 Nov 2025 15:54:09 +0000
+Message-ID: <463790.patch.6edc749b554e@nixpkgs.nixlore.dev>
 In-Reply-To: <463790@nixpkgs.nixlore.dev>
 References: <463790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463790/commits/570d9eff956e68d9bb744c592aa1bb3adffcfdb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463790/commits/6edc749b554eb50b051e53abaac61476bfda4357
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 0df4141364e4..bcae2e1e3fc8 100644
+index bcae2e1e3fc8..dff83fac8cee 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -382,8 +382,8 @@ in
-       "sha256-e/bO3WVgx9LsA7qvlI/A26pqwtREkyB9AMhRiqxPNE0=";
+@@ -394,8 +394,8 @@ in
+       "sha256-kA5DMRWtDouDlnmbeitWxzvcqA9wHVHgtouDhuIADXc=";
  
-   mypy-boto3-datasync =
--    buildMypyBoto3Package "datasync" "1.41.0"
--      "sha256-AG2BiSvd3Z3bhlT486OjiZd522b7rbTi0BJBZP2w0p8=";
-+    buildMypyBoto3Package "datasync" "1.41.1"
-+      "sha256-soc/b4zlSAvvUsy5/7Qa53XGCv3xrt1BtiYH+ZrT+fA=";
+   mypy-boto3-devicefarm =
+-    buildMypyBoto3Package "devicefarm" "1.41.0"
+-      "sha256-Ie1BSBlKkV79MV1qeQPMtlY8ZJEEdM2Twj/vhXJFbUA=";
++    buildMypyBoto3Package "devicefarm" "1.41.1"
++      "sha256-gZOpY/F1Rmo/po2KpILBh+BMueHDN/Bny+8HNkYk3L8=";
  
-   mypy-boto3-dax =
-     buildMypyBoto3Package "dax" "1.41.0"
+   mypy-boto3-devops-guru =
+     buildMypyBoto3Package "devops-guru" "1.41.0"
