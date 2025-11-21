@@ -1,19 +1,37 @@
-From: "powerofthe69" <powerofthe69@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google Chrome: Stopped rendering CJK characters
-Date: Fri, 21 Nov 2025 13:43:19 +0000
-Message-ID: <463615.c3563086839@nixpkgs.nixlore.dev>
-In-Reply-To: <463615@nixpkgs.nixlore.dev>
-References: <463615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmat-oss: fix build on darwin
+Date: Fri, 21 Nov 2025 13:44:43 +0000
+Message-ID: <463604.c3563091069@nixpkgs.nixlore.dev>
+In-Reply-To: <463604@nixpkgs.nixlore.dev>
+References: <463604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463615#issuecomment-3563086839
-X-GitHub-Login: powerofthe69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463604#issuecomment-3563091069
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tried installing some CJK fonts to your system? https://nixos.wiki/wiki/Fonts
+## `nixpkgs-review` result
 
-I have tried installing and configuring `fontconfig` around the `noto cjk serif` and `sans` packages and had no change in outcome even when setting the CJK fonts to be preferred in `fontconfig`. They wouldn't even display on Chrome's font page for selection, despite `fontconfig` displaying one of the CJK fonts as the one it would select and render for the Japanese language.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-That upstream bug seems like it could be the key and I was leaning towards an upstream issue when I looked at the commit history. If that's the case though, wouldn't you be affected by the issue as well?
+Command: `nixpkgs-review pr 463604 -p hmat-oss`
+Commit: [`dd92b9d35cf38cf6bad1c70456b5f6218585eb5f`](https://github.com/NixOS/nixpkgs/commit/dd92b9d35cf38cf6bad1c70456b5f6218585eb5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd92b9d35cf38cf6bad1c70456b5f6218585eb5f..pull/463604/head))
+Merge: [`3fbd5d055cf8a961aa9c3becc415b4fd3493bf4d`](https://github.com/NixOS/nixpkgs/commit/3fbd5d055cf8a961aa9c3becc415b4fd3493bf4d)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19572133275
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- hmat-oss
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- hmat-oss
