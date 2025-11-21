@@ -1,19 +1,202 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: Improve sourcing
-Date: Fri, 21 Nov 2025 22:19:53 +0000
-Message-ID: <463332.c3564814552@nixpkgs.nixlore.dev>
-In-Reply-To: <463332@nixpkgs.nixlore.dev>
-References: <463332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flax: 0.12.0 -> 0.12.1
+Date: Fri, 21 Nov 2025 23:01:42 +0000
+Message-ID: <463316.c3564922425@nixpkgs.nixlore.dev>
+In-Reply-To: <463316@nixpkgs.nixlore.dev>
+References: <463316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463332#issuecomment-3564814552
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463316#issuecomment-3564922425
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think still don't really want to cause a rebuild of the world (or, well, the reasonable chunk of the world that cacert affects) if NSS changes if the actual cacerts haven't changed; that's why the update script is as complicated as it is. Realistically, the update script is only run by maintainers or automation outside the build loop, so it doesn't matter if it takes a bit. We already get enough people bumping cacert for no reason as is. IMO: if we remove this bit, we may as well just point cacert.version to nss_latest.version directly rather than having the indirection via update.sh; nss/latest.nix will also need an update to stop telling people to run the cacert update script.
+## `nixpkgs-review` result
 
-The other thing is: it probably makes more sense as GitHub longer term; https://hg-edge.mozilla.org/projects/nss/file/tip/readme.md points out the 'first' clone location is github.com/nss-dev/nss.git (with a 'can also be cloned from Mercurial' note); this does, of course, not preclude moving to using https://github.com/nss-dev/nss/raw/refs/tags/NSS_3_118_RTM/lib/ckfw/builtins/certdata.txt as the source of truth rather than hg-web.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Other than that, I don't have a strong opinion on where we pull the data from. I'll defer to @mweinelt. It's probably worth checking with the Mozilla folks whether it's OK to pull files from hg-central than this.
+Command: `nixpkgs-review pr 463316`
+Commit: `3aae229dceae009db3c62ebc263592cd1a68371f`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+
+  :white_check_mark: 80 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.flaxlib
+- python313Packages.flaxlib.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+
+  :white_check_mark: 76 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.flaxlib
+- python313Packages.flaxlib.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
