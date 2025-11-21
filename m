@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apachetomcatscanner: 3.8.0 -> 3.8.2
-Date: Fri, 21 Nov 2025 12:32:23 +0000
-Message-ID: <463592.r3492570433@nixpkgs.nixlore.dev>
-In-Reply-To: <463592@nixpkgs.nixlore.dev>
-References: <463592@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-container-toolkit: Boot deadlock with udev and wait-for-nvidia-devices in 1.18.0
+Date: Fri, 21 Nov 2025 12:33:31 +0000
+Message-ID: <463645.c3562839618@nixpkgs.nixlore.dev>
+In-Reply-To: <463645@nixpkgs.nixlore.dev>
+References: <463645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463592#pullrequestreview-3492570433
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463645#issuecomment-3562839618
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I am sorry for the breakage. I created a linked PR to fix this.
