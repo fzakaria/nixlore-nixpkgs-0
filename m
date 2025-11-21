@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] gitlab-runner: apply patch for file variable handling
-Date: Fri, 21 Nov 2025 12:21:04 +0000
-Message-ID: <463733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: apply patch for file variable handling
+Date: Fri, 21 Nov 2025 12:21:05 +0000
+Message-ID: <463714.c3562794554@nixpkgs.nixlore.dev>
+In-Reply-To: <463714@nixpkgs.nixlore.dev>
+References: <463714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463714#issuecomment-3562794554
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #463714.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463733
-base-commit: c8d67322835c517c6ef696a681bead266f5caa5f
+Successfully created backport PR for `release-25.05`:
+- #463733
