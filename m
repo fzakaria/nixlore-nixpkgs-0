@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] azure-cli-extensions: add acrcssc, aksarc, alias, aosm, arcappliance, arcdata, attestation, cloud-service, connectedk8s, and more
-Date: Wed, 19 Nov 2025 16:24:41 +0000
-Message-ID: <443796.merged.1763569481@nixpkgs.nixlore.dev>
-In-Reply-To: <443796@nixpkgs.nixlore.dev>
-References: <443796@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Release_schedule?=
+Date: Fri, 21 Nov 2025 13:31:18 +0000
+Message-ID: <443568.c3563049113@nixpkgs.nixlore.dev>
+In-Reply-To: <443568@nixpkgs.nixlore.dev>
+References: <443568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443568#issuecomment-3563049113
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b0ef756b45b02b50e5d68782d3c9bbe6bfb2b90.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/home-manager-and-nixpkgs-mismatched-versions/72375/5
