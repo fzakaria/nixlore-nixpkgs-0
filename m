@@ -1,57 +1,62 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipmiview: 2.21.0 -> 2.23.0; enable TLSv1 for older hosts
-Date: Fri, 21 Nov 2025 04:09:34 +0000
-Message-ID: <463634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipmiview: 2.21.0 -> 2.23.0; enable TLSv1 for older hosts
+Date: Fri, 21 Nov 2025 04:09:35 +0000
+Message-ID: <463634.patch.d8a986d7fb94@nixpkgs.nixlore.dev>
+In-Reply-To: <463634@nixpkgs.nixlore.dev>
+References: <463634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463634/commits/d8a986d7fb940ad399c50fda867b799e55a2d283
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `ipmiview` package to latest version, and also fix hash mismatch in the process.
-
-Also enable TLSv1 in `ipmiview`'s Java config to connect to older hosts. IMO `ipmiview` is mostly used for older IPMI with older SSL config, as newer IPMIs come with HTML5 console and do not need `ipmiview` to connect.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ip/ipmiview/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463634
-base-commit: 2513177fd138046b1abec0399d6b6ec556e13620
+diff --git a/pkgs/by-name/ip/ipmiview/package.nix b/pkgs/by-name/ip/ipmiview/package.nix
+index 82c1de7528b8..6fcb79244f51 100644
+--- a/pkgs/by-name/ip/ipmiview/package.nix
++++ b/pkgs/by-name/ip/ipmiview/package.nix
+@@ -16,12 +16,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "IPMIView";
+-  version = "2.21.0";
+-  buildVersion = "221118";
++  version = "2.23.0";
++  buildVersion = "250519";
+ 
+   src = fetchurl {
+-    url = "https://www.supermicro.com/wftp/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
+-    hash = "sha256-ZN0vadGbjGj9U2wPqvHLjS9fsk3DNCbXoNvzUfnn8IM=";
++    url = "https://www.supermicro.com/Bios/sw_download/960/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
++    hash = "sha256-MpgBReek891jBgbX7HvNAKzBqwKMO2qdkuqrEV90oI0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -55,6 +55,10 @@ stdenv.mkDerivation rec {
+       patchelf --set-rpath "${gcc.cc}/lib:$out/jre/lib/jli" --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" ./jre/bin/java
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" ./BMCSecurity/${stunnelBinary}
+ 
++      # Enable TLSv1 to connect to older hosts
++      substituteInPlace jre/conf/security/java.security \
++        --replace-fail "SSLv3, TLSv1, TLSv1.1," "SSLv3,"
++
+       runHook postBuild
+     '';
+ 
+@@ -101,7 +105,10 @@ stdenv.mkDerivation rec {
+       binaryNativeCode
+     ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ vlaci ];
++    maintainers = with maintainers; [
++      vlaci
++      xddxdd
++    ];
+     platforms = [
+       "x86_64-linux"
+       "i686-linux"
