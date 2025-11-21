@@ -1,51 +1,22 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htop-vim: replace `systemd` with `systemdLibs`
-Date: Fri, 21 Nov 2025 14:40:02 +0000
-Message-ID: <463764.patch.85f309369598@nixpkgs.nixlore.dev>
-In-Reply-To: <463764@nixpkgs.nixlore.dev>
-References: <463764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: add optional FFmpeg support
+Date: Fri, 21 Nov 2025 14:40:34 +0000
+Message-ID: <463682.rc2549983814@nixpkgs.nixlore.dev>
+In-Reply-To: <463682.r3493047906@nixpkgs.nixlore.dev>
+References: <463682@nixpkgs.nixlore.dev> <463682.r3493047906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463764/commits/85f3093695985c11c7c9648718ba23841bf70b9c
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463682#discussion_r2549983814
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htop-vim/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
+> @@ -112,6 +112,7 @@ in
+>          ProtectProc = "invisible";
+>          ProtectHostname = true;
+>          ProcSubset = "pid";
+> +        WorkingDirectory = "/tmp";
 
-diff --git a/pkgs/by-name/ht/htop-vim/package.nix b/pkgs/by-name/ht/htop-vim/package.nix
-index ad177ae75139..dc0c7b87c5ee 100644
---- a/pkgs/by-name/ht/htop-vim/package.nix
-+++ b/pkgs/by-name/ht/htop-vim/package.nix
-@@ -10,8 +10,8 @@
-   libnl,
-   sensorsSupport ? stdenv.hostPlatform.isLinux,
-   lm_sensors,
--  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
--  systemd,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-+  systemdLibs,
- }:
- 
- assert systemdSupport -> stdenv.hostPlatform.isLinux;
-@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
-     libnl
-   ]
-   ++ lib.optional sensorsSupport lm_sensors
--  ++ lib.optional systemdSupport systemd;
-+  ++ lib.optional systemdSupport systemdLibs;
- 
-   configureFlags = [
-     "--enable-unicode"
-@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
-     in
-     lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-       ${optionalPatch sensorsSupport "${lib.getLib lm_sensors}/lib/libsensors.so"}
--      ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
-+      ${optionalPatch systemdSupport "${systemdLibs}/lib/libsystemd.so"}
-     '';
- 
-   meta = with lib; {
+Please don't change another module in a whisper-cpp PR.
