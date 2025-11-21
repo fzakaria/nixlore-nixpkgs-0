@@ -1,157 +1,55 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "echozio" <echozio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.sylkserver: init
-Date: Fri, 21 Nov 2025 06:39:07 +0000
-Message-ID: <463656.patch.b943a178fb6b@nixpkgs.nixlore.dev>
-In-Reply-To: <463656@nixpkgs.nixlore.dev>
-References: <463656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wf-recorder: 0.5.0 -> 0.6.0
+Date: Fri, 21 Nov 2025 06:40:22 +0000
+Message-ID: <463657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463656/commits/b943a178fb6b482a6bf0c00b70b6e87d6b9dba5f
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463657
+X-GitHub-Login: echozio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix              |  1 +
- nixos/tests/sylkserver.nix             | 80 ++++++++++++++++++++++++++
- pkgs/by-name/sy/sylkserver/package.nix | 13 +++++
- 3 files changed, 94 insertions(+)
- create mode 100644 nixos/tests/sylkserver.nix
+Removed the patch since that's in 0.6.0 already.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 40f6d0afbf65..c6782c675e53 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1446,6 +1446,7 @@ in
-   swayfx = runTest ./swayfx.nix;
-   switchTest = runTest ./switch-test.nix;
-   sx = runTest ./sx.nix;
-+  sylkserver = runTest ./sylkserver.nix;
-   sympa = runTest ./sympa.nix;
-   syncthing = runTest ./syncthing/main.nix;
-   syncthing-folders = runTest ./syncthing/folders.nix;
-diff --git a/nixos/tests/sylkserver.nix b/nixos/tests/sylkserver.nix
-new file mode 100644
-index 000000000000..68c576bef8f9
---- /dev/null
-+++ b/nixos/tests/sylkserver.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  ...
-+}:
-+
-+let
-+  ports = {
-+    sip = 5060;
-+    xmpp = 5269;
-+    web = 10888;
-+  };
-+in
-+
-+{
-+  name = "sylkserver";
-+  meta.maintainers = lib.teams.ngi.members;
-+
-+  nodes.machine =
-+    { config, ... }:
-+    {
-+      services.sylkserver.enable = true;
-+
-+      services.sylkserver.settings.config.SIP.local_tcp_port = ports.sip;
-+      services.sylkserver.settings.config.WebServer.public_port = ports.web;
-+      services.sylkserver.settings.xmppgateway.general.local_port = ports.xmpp;
-+
-+      services.sylkserver.settings.config.SIP.local_ip = "0.0.0.0";
-+      services.sylkserver.settings.config.WebServer.hostname = "0.0.0.0";
-+      services.sylkserver.settings.xmppgateway.general.local_ip = "0.0.0.0";
-+    };
-+
-+  testScript =
-+    { nodes, ... }:
-+    # python
-+    ''
-+      machine.start()
-+      machine.wait_for_unit("sylkserver.service")
-+      machine.wait_for_open_port(${toString ports.sip})
-+
-+      machine.wait_for_console_text("Web server listening for requests")
-+      machine.succeed("""
-+        curl http://0.0.0.0:${toString ports.web} \
-+          --fail \
-+          --connect-timeout 2
-+      """)
-+    '';
-+
-+  # for debugging
-+  interactive.sshBackdoor.enable = true;
-+  interactive.nodes = {
-+    machine =
-+      { pkgs, lib, ... }:
-+      {
-+        imports = [
-+          # enable graphical session + users (alice, bob)
-+          ./common/x11.nix
-+          ./common/user-account.nix
-+        ];
-+
-+        # forward ports from VM to host
-+        virtualisation.forwardPorts = lib.mapAttrsToList (_: port: {
-+          from = "host";
-+          host = { inherit port; };
-+          guest = { inherit port; };
-+        }) ports;
-+
-+        services.xserver.enable = true;
-+        test-support.displayManager.auto.user = "alice";
-+
-+        networking.firewall.enable = false;
-+
-+        # TODO: connect client to server
-+        environment.systemPackages = with pkgs; [
-+          sylk
-+          freetalk
-+          pidgin
-+        ];
-+      };
-+  };
-+}
-diff --git a/pkgs/by-name/sy/sylkserver/package.nix b/pkgs/by-name/sy/sylkserver/package.nix
-index 6b3357f9ecc7..1bc0ecf673b5 100644
---- a/pkgs/by-name/sy/sylkserver/package.nix
-+++ b/pkgs/by-name/sy/sylkserver/package.nix
-@@ -4,6 +4,7 @@
-   python3Packages,
-   versionCheckHook,
-   fetchpatch2,
-+  nixosTests,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -26,6 +27,14 @@ python3Packages.buildPythonApplication rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    # "value must be a string"
-+    substituteInPlace \
-+      sylk/configuration/__init__.py \
-+      sylk/applications/xmppgateway/configuration.py \
-+        --replace-fail "host.default_ip" "host.default_ip or '127.0.0.1'"
-+  '';
-+
-   build-system = [ python3Packages.setuptools ];
- 
-   dependencies = with python3Packages; [
-@@ -58,6 +67,10 @@ python3Packages.buildPythonApplication rec {
-     done
-   '';
- 
-+  passthru = {
-+    tests = nixosTests.sylkserver;
-+  };
-+
-   meta = {
-     description = "SIP/XMPP/WebRTC Application Server";
-     homepage = "https://sylkserver.com/";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463657
+base-commit: 7a474e7fcb3ca4023b20703c40de832c803819d9
