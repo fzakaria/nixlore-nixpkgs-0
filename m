@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockbench: 5.0.3 -> 5.0.4
-Date: Fri, 21 Nov 2025 18:51:01 +0000
-Message-ID: <463383.merged.1763751061@nixpkgs.nixlore.dev>
-In-Reply-To: <463383@nixpkgs.nixlore.dev>
-References: <463383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: patch imports for langchain v1
+Date: Fri, 21 Nov 2025 19:35:23 +0000
+Message-ID: <463538.c3564353917@nixpkgs.nixlore.dev>
+In-Reply-To: <463538@nixpkgs.nixlore.dev>
+References: <463538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463383
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463538#issuecomment-3564353917
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c10100a5c17d4b8cda7591b5edf164209d0bbe46.
+I think you have a bad rebase as it's picking up changes to #461021 (unmerged).
+
+If you haven't met the `jujutsu` vcs  (which can use git as its backend storage), it can make your life easier. https://github.com/jj-vcs/jj
