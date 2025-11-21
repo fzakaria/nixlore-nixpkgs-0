@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openstack-rs: 0.13.2 -> 0.13.3
-Date: Fri, 21 Nov 2025 10:36:03 +0000
-Message-ID: <463564.c3562420931@nixpkgs.nixlore.dev>
-In-Reply-To: <463564@nixpkgs.nixlore.dev>
-References: <463564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 4.0.15.2941 -> 4.0.16.2944
+Date: Fri, 21 Nov 2025 10:41:12 +0000
+Message-ID: <463588.c3562448290@nixpkgs.nixlore.dev>
+In-Reply-To: <463588@nixpkgs.nixlore.dev>
+References: <463588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463564#issuecomment-3562420931
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463588#issuecomment-3562448290
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lykos153 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Lykos153 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 463588`
+Commit: `e9a6f320c08199693a03a00662141897cd3c79ce`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sonarr
