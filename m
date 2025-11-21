@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python313Packages.ohme: 1.5.2 -> 1.6.0
-Date: Fri, 21 Nov 2025 23:28:09 +0000
-Message-ID: <462944.reopened.1763767689@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 23:28:31 +0000
+Message-ID: <462944.merged.1763767711@nixpkgs.nixlore.dev>
 In-Reply-To: <462944@nixpkgs.nixlore.dev>
 References: <462944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462944
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into wip-home-assistant as .
