@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lowdown: 2.0.2 -> 2.0.4
-Date: Fri, 21 Nov 2025 14:29:32 +0000
-Message-ID: <462187.closed.1763735372@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 14:29:34 +0000
+Message-ID: <462187.reopened.1763735374@nixpkgs.nixlore.dev>
 In-Reply-To: <462187@nixpkgs.nixlore.dev>
 References: <462187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
