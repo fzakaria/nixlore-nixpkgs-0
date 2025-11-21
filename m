@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: 2.51.1 -> 2.52.0
-Date: Fri, 21 Nov 2025 23:28:28 +0000
-Message-ID: <463861.rc2551203354@nixpkgs.nixlore.dev>
-In-Reply-To: <463861.rc2551196503@nixpkgs.nixlore.dev>
-References: <463861@nixpkgs.nixlore.dev> <463861.rc2551196503@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope: eval failure on aarch64-linux
+Date: Fri, 21 Nov 2025 23:30:55 +0000
+Message-ID: <463873.c3564982120@nixpkgs.nixlore.dev>
+In-Reply-To: <463873@nixpkgs.nixlore.dev>
+References: <463873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463861#discussion_r2551203354
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463873#issuecomment-3564982120
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
+Seems expected given
 
-Done! Forgot to check optional deps...
+https://github.com/NixOS/nixpkgs/blob/e3b90fb7b1c58469b522faa2095706d59df2adb1/pkgs/by-name/aa/aapt/package.nix#L56-L59
+
+You'll have to use `diffoscopeMinimal` for now
