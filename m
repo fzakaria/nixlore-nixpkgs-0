@@ -1,15 +1,15 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supernovas: init at 1.5.0
-Date: Thu, 20 Nov 2025 03:15:41 +0000
-Message-ID: <437400.c3555587761@nixpkgs.nixlore.dev>
-In-Reply-To: <437400@nixpkgs.nixlore.dev>
-References: <437400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] gitlab-runner: 18.1.2 -> 18.3.0
+Date: Fri, 21 Nov 2025 07:36:58 +0000
+Message-ID: <437437.closed.1763710618@nixpkgs.nixlore.dev>
+In-Reply-To: <437437@nixpkgs.nixlore.dev>
+References: <437437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437400#issuecomment-3555587761
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437437
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent! Thank you! Now for the hard part of finding someone with merge access haha.
+Closed without merging.
