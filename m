@@ -1,30 +1,32 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chuffed: init at 0.13.2
-Date: Fri, 21 Nov 2025 12:18:41 +0000
-Message-ID: <463547.rc2549583351@nixpkgs.nixlore.dev>
-In-Reply-To: <463547.patch.2a4cf2bdd13c@nixpkgs.nixlore.dev>
-References: <463547@nixpkgs.nixlore.dev> <463547.patch.2a4cf2bdd13c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.findimports: 2.6.0 -> 2.7.0
+Date: Fri, 21 Nov 2025 12:26:30 +0000
+Message-ID: <463524.c3562815711@nixpkgs.nixlore.dev>
+In-Reply-To: <463524@nixpkgs.nixlore.dev>
+References: <463524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463547#discussion_r2549583351
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463524#issuecomment-3562815711
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chuffed/package.nix b/pkgs/by-name/ch/chuffed/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/chuffed/chuffed";
-> +    description = "The Chuffed CP solver";
-> +    longDescription = "Chuffed is a state of the art lazy clause solver designed from the ground up with lazy clause generation in mind.";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ jaanonim ];
-> +    platforms = with lib.platforms; linux;
+## `nixpkgs-review` result
 
-the upstream supports mac and windows too, let's change it to all, if smth doesn't build, we'll exclude it
-```suggestion
-    platforms = lib.platforms.all;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463524`
+Commit: `e5fa6c67a5bcdd59b9fd868876878a03a99f1e22`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- circup
+- circup.dist
+- python312Packages.findimports
+- python312Packages.findimports.dist
+- python313Packages.findimports
+- python313Packages.findimports.dist
