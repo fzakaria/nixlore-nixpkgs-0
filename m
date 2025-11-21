@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 2.6.3 -> 2.8.0
-Date: Thu, 20 Nov 2025 00:31:10 +0000
-Message-ID: <446721.merged.1763598670@nixpkgs.nixlore.dev>
-In-Reply-To: <446721@nixpkgs.nixlore.dev>
-References: <446721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: 3.2.1 -> 3.2.2
+Date: Fri, 21 Nov 2025 20:17:34 +0000
+Message-ID: <446931.c3564463098@nixpkgs.nixlore.dev>
+In-Reply-To: <446931@nixpkgs.nixlore.dev>
+References: <446931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446721
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446931#issuecomment-3564463098
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81bf56c39a02afde96c36e4ba44d3241dca4bf1.
+Apparently this fixes an out-of-bounds read, hence marking as security https://github.com/malaterre/GDCM/commit/5829c95c8ac3afa9a3a3413675e948959c28a789
