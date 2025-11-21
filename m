@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsl2-ssh-agent: init at 0.9.6
-Date: Thu, 20 Nov 2025 11:37:05 +0000
-Message-ID: <444409.c3557527268@nixpkgs.nixlore.dev>
-In-Reply-To: <444409@nixpkgs.nixlore.dev>
-References: <444409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.79.3 -> 2.81.10
+Date: Fri, 21 Nov 2025 02:56:07 +0000
+Message-ID: <444337.r3490994109@nixpkgs.nixlore.dev>
+In-Reply-To: <444337@nixpkgs.nixlore.dev>
+References: <444337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444409#issuecomment-3557527268
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444337#pullrequestreview-3490994109
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6081
+Per your nixpkgs-review and the Ofborg results, this breaks Darwin. It builds without this PR on Hydra (https://hydra.nixos.org/build/313318701 and https://hydra.nixos.org/build/313318699), so we should not merge this without a fix.
