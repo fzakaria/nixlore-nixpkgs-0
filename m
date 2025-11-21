@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] victoriametrics: 1.129.1 -> 1.130.0
-Date: Fri, 21 Nov 2025 07:51:12 +0000
-Message-ID: <463293.merged.1763711472@nixpkgs.nixlore.dev>
-In-Reply-To: <463293@nixpkgs.nixlore.dev>
-References: <463293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: 15.0.1 -> 15.0.2
+Date: Fri, 21 Nov 2025 08:00:32 +0000
+Message-ID: <463555.r3491602562@nixpkgs.nixlore.dev>
+In-Reply-To: <463555@nixpkgs.nixlore.dev>
+References: <463555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463293
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463555#pullrequestreview-3491602562
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8f246d914f13e6927578f404fb344b5f024b75f2.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
