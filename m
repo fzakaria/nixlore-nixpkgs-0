@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] happy: fix for justStaticExecutables
-Date: Fri, 21 Nov 2025 20:45:52 +0000
-Message-ID: <463718.merged.1763757952@nixpkgs.nixlore.dev>
-In-Reply-To: <463718@nixpkgs.nixlore.dev>
-References: <463718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.csv2md: 1.4.0 -> 1.5.0
+Date: Fri, 21 Nov 2025 20:46:03 +0000
+Message-ID: <463607.merged.1763757963@nixpkgs.nixlore.dev>
+In-Reply-To: <463607@nixpkgs.nixlore.dev>
+References: <463607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463718
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463607
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 2db559d0ef0cd131b1c8041e847499630882a6b0.
+Merged into master as 5e054428eb3b58a2db7443c02936e4bc8c8496d2.
