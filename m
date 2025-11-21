@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetragon: 1.5.0 -> 1.6.0
-Date: Fri, 21 Nov 2025 16:41:09 +0000
-Message-ID: <463805.patch.fdbb242e65ba@nixpkgs.nixlore.dev>
-In-Reply-To: <463805@nixpkgs.nixlore.dev>
-References: <463805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8-unstable-2025-11-07 -> 1.8.1-unstable-2025-11-16
+Date: Fri, 21 Nov 2025 16:44:06 +0000
+Message-ID: <463726.c3563830089@nixpkgs.nixlore.dev>
+In-Reply-To: <463726@nixpkgs.nixlore.dev>
+References: <463726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463805/commits/fdbb242e65ba2dc66e356cdf72c317fdf8b02d77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463726#issuecomment-3563830089
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tetragon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
-index c19b2e55f29c..448ad44a3e93 100644
---- a/pkgs/by-name/te/tetragon/package.nix
-+++ b/pkgs/by-name/te/tetragon/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tetragon";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = "tetragon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-riuSByvMpbukA+pwbzecnyUvZGtPR6lLEA1s2oBnI+A=";
-+    hash = "sha256-A6a7yjxenB/7sfdfoIaJAxdkw0ouNinZtahNMRAytwA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463726`
+Commit: `b225b41754063db323ec0c78afa07977de80e20e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- direwolf-unstable
