@@ -1,86 +1,108 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.sphinx-jinja2-compat: init at 0.4.1
-Date: Fri, 21 Nov 2025 18:06:02 +0000
-Message-ID: <463822.patch.fd35d151d5ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.sphinx-toolbox: init at 4.0.0
+Date: Fri, 21 Nov 2025 18:06:03 +0000
+Message-ID: <463822.patch.0706b8a27f16@nixpkgs.nixlore.dev>
 In-Reply-To: <463822@nixpkgs.nixlore.dev>
 References: <463822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463822/commits/fd35d151d5ed41913af71ba41f2919ac81f09b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463822/commits/0706b8a27f163dbe1cc0bafd560617a48bb9a2d6
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-jinja2-compat/default.nix          | 47 +++++++++++++++++++
+ .../python-modules/sphinx-toolbox/default.nix | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-jinja2-compat/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-toolbox/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-jinja2-compat/default.nix b/pkgs/development/python-modules/sphinx-jinja2-compat/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-toolbox/default.nix b/pkgs/development/python-modules/sphinx-toolbox/default.nix
 new file mode 100644
-index 000000000000..35a2fa063a94
+index 000000000000..0e7a6a91e2ab
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-jinja2-compat/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/sphinx-toolbox/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  buildPythonPackage,
 +  fetchPypi,
-+  whey,
-+  whey-pth,
-+  jinja2,
-+  markupsafe,
-+  standard-imghdr,
 +  lib,
++  whey,
++  sphinx,
++  apeye,
++  autodocsumm,
++  beautifulsoup4,
++  cachecontrol,
++  dict2css,
++  filelock,
++  html5lib,
++  ruamel-yaml,
++  sphinx-autodoc-typehints,
++  sphinx-jinja2-compat,
++  sphinx-prompt,
++  sphinx-tabs,
++  tabulate,
++  python,
 +}:
 +buildPythonPackage rec {
-+  pname = "sphinx-jinja2-compat";
-+  version = "0.4.1";
++  pname = "sphinx-toolbox";
++  version = "4.0.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "sphinx_jinja2_compat";
-+    hash = "sha256-AYjwgC1Cw9pymXUztVoAgVZZp40/gdS0dHsfsVpXKOY=";
++    pname = "sphinx_toolbox";
++    hash = "sha256-SMMUUdsuLYxxwDk55yoZ73vJLKeFCmLbY/x7uDlbZ4U=";
 +  };
 +
 +  patchPhase = ''
 +    substituteInPlace \
 +      requirements.txt PKG-INFO pyproject.toml \
-+      --replace-fail "standard-imghdr==3.10.14" "standard-imghdr"
++      --replace-fail "sphinx-tabs<3.4.7,>=1.2.1" "sphinx-tabs<=3.4.7,>=1.2.1"
 +  '';
 +
-+  build-system = [
-+    whey
-+    whey-pth
-+  ];
++  build-system = [ whey ];
 +
 +  dependencies = [
-+    jinja2
-+    markupsafe
-+    standard-imghdr
++    sphinx
++    apeye
++    autodocsumm
++    beautifulsoup4
++    cachecontrol
++    dict2css
++    filelock
++    html5lib
++    ruamel-yaml
++    sphinx-autodoc-typehints
++    sphinx-jinja2-compat
++    sphinx-prompt
++    sphinx-tabs
++    tabulate
 +  ];
 +
-+  pythonImportsCheck = [ "sphinx_jinja2_compat" ];
++  # Not PEP420 compliant, some variables are imported from within the package.
++  postFixup = ''
++    echo '__version__: str = "${version}"' > $out/${python.sitePackages}/sphinx_toolbox/__init__.py
++  '';
 +
 +  meta = {
-+    description = "Patches Jinja2 v3 to restore compatibility with earlier Sphinx versions";
-+    homepage = "https://github.com/sphinx-toolbox/sphinx-jinja2-compat";
++    description = "Box of handy tools for Sphinx";
++    homepage = "https://github.com/sphinx-toolbox/sphinx-toolbox";
 +    license = lib.licenses.mit;
 +    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a669a90bdc26..bceb8fef5661 100644
+index bceb8fef5661..4e391047a997 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17535,6 +17535,8 @@ self: super: with self; {
+@@ -17587,6 +17587,8 @@ self: super: with self; {
  
-   sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
+   sphinx-togglebutton = callPackage ../development/python-modules/sphinx-togglebutton { };
  
-+  sphinx-jinja2-compat = callPackage ../development/python-modules/sphinx-jinja2-compat { };
++  sphinx-toolbox = callPackage ../development/python-modules/sphinx-toolbox { };
 +
-   sphinx-jupyterbook-latex = callPackage ../development/python-modules/sphinx-jupyterbook-latex { };
+   sphinx-version-warning = callPackage ../development/python-modules/sphinx-version-warning { };
  
-   sphinx-last-updated-by-git =
+   sphinx-versions = callPackage ../development/python-modules/sphinx-versions { };
