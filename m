@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lowdown: 2.0.2 -> 2.0.4
-Date: Fri, 21 Nov 2025 14:29:58 +0000
-Message-ID: <462187.c3563262649@nixpkgs.nixlore.dev>
-In-Reply-To: <462187@nixpkgs.nixlore.dev>
-References: <462187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: update dependency
+Date: Fri, 21 Nov 2025 14:50:14 +0000
+Message-ID: <462542.c3563335705@nixpkgs.nixlore.dev>
+In-Reply-To: <462542@nixpkgs.nixlore.dev>
+References: <462542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462187#issuecomment-3563262649
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462542#issuecomment-3563335705
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed the update to 2.0.4 which solves the dylib issues on darwin: https://github.com/kristapsdz/lowdown/releases/tag/VERSION_2_0_4
+I think so, their solution seems more proper and only one PR is needed.
