@@ -1,74 +1,70 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.autodocsumm: init at 0.2.14
-Date: Fri, 21 Nov 2025 18:06:00 +0000
-Message-ID: <463822.patch.de00cd00a68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.dict2css: init at 0.3.0.post1
+Date: Fri, 21 Nov 2025 18:06:01 +0000
+Message-ID: <463822.patch.ddc81a564b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <463822@nixpkgs.nixlore.dev>
 References: <463822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463822/commits/de00cd00a68b62bab5e0027953b2c37d89b8381a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463822/commits/ddc81a564b2c3e7e0c4b917c3944ad909187a2e6
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/autodocsumm/default.nix    | 35 +++++++++++++++++++
+ .../python-modules/dict2css/default.nix       | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/autodocsumm/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dict2css/default.nix
 
-diff --git a/pkgs/development/python-modules/autodocsumm/default.nix b/pkgs/development/python-modules/autodocsumm/default.nix
+diff --git a/pkgs/development/python-modules/dict2css/default.nix b/pkgs/development/python-modules/dict2css/default.nix
 new file mode 100644
-index 000000000000..0b576f6bc422
+index 000000000000..17689e20acf0
 --- /dev/null
-+++ b/pkgs/development/python-modules/autodocsumm/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/dict2css/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  buildPythonPackage,
 +  fetchPypi,
-+  setuptools,
-+  versioneer,
-+  sphinx,
++  whey,
++  cssutils,
 +  lib,
 +}:
 +buildPythonPackage rec {
-+  pname = "autodocsumm";
-+  version = "0.2.14";
++  pname = "dict2css";
++  version = "0.3.0.post1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "autodocsumm";
-+    hash = "sha256-KDmp1PrMPE7M0wbAhpVUCREEK0bur83DID5tC6tAvHc=";
++    pname = "dict2css";
++    hash = "sha256-icVEwhxMp0csP/+50309km9gYymv23Udwd5npBG3Bxk=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ whey ];
 +
-+  dependencies = [
-+    versioneer
-+    sphinx
-+  ];
++  dependencies = [ cssutils ];
 +
-+  pythonImportsCheck = [ "autodocsumm" ];
++  pythonImportsCheck = [ "dict2css" ];
 +
 +  meta = {
-+    description = "Extended sphinx autodoc including automatic autosummaries";
-+    homepage = "https://github.com/Chilipp/autodocsumm";
-+    license = lib.licenses.asl20;
++    description = "μ-library for constructing cascading style sheets from Python dictionaries";
++    homepage = "https://github.com/sphinx-toolbox/dict2css";
++    license = lib.licenses.mit;
 +    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4a9f53b0cde..c236dae77d52 100644
+index c236dae77d52..a669a90bdc26 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1180,6 +1180,8 @@ self: super: with self; {
+@@ -3745,6 +3745,8 @@ self: super: with self; {
  
-   autocommand = callPackage ../development/python-modules/autocommand { };
+   dicomweb-client = callPackage ../development/python-modules/dicomweb-client { };
  
-+  autodocsumm = callPackage ../development/python-modules/autodocsumm { };
++  dict2css = callPackage ../development/python-modules/dict2css { };
 +
-   autofaiss = callPackage ../development/python-modules/autofaiss { };
+   dict2xml = callPackage ../development/python-modules/dict2xml { };
  
-   autoflake = callPackage ../development/python-modules/autoflake { };
+   dictdiffer = callPackage ../development/python-modules/dictdiffer { };
