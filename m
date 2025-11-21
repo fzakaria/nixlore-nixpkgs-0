@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grass: 8.4.1 -> 8.4.2
-Date: Fri, 21 Nov 2025 20:06:22 +0000
-Message-ID: <463849.patch.1392b4225304@nixpkgs.nixlore.dev>
-In-Reply-To: <463849@nixpkgs.nixlore.dev>
-References: <463849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-language-server: 5.1.2 -> 5.1.3
+Date: Fri, 21 Nov 2025 20:08:02 +0000
+Message-ID: <463734.merged.1763755682@nixpkgs.nixlore.dev>
+In-Reply-To: <463734@nixpkgs.nixlore.dev>
+References: <463734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463849/commits/1392b42253043eaf19cbcd559e004513fb6dc81c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grass/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gr/grass/package.nix b/pkgs/by-name/gr/grass/package.nix
-index 2843a22a57c0..d6f0ee5e71d4 100644
---- a/pkgs/by-name/gr/grass/package.nix
-+++ b/pkgs/by-name/gr/grass/package.nix
-@@ -40,13 +40,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "grass";
--  version = "8.4.1";
-+  version = "8.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "grass";
-     rev = finalAttrs.version;
--    hash = "sha256-q1jOimQi+24I1ZBf6Z0cvAyXcBFBpT5aWSNeG6n6y0k=";
-+    hash = "sha256-DEbJZlnq9o+5BYQBXL6wJIVJ9c7HOBLQDMrsiMcaPgk=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 68a4b041815a08a0fd3614deece09b5988a24636.
