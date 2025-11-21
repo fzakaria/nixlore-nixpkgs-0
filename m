@@ -1,17 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: do not use read-only bind on /nix
-Date: Fri, 21 Nov 2025 23:52:18 +0000
-Message-ID: <463881.r3494760930@nixpkgs.nixlore.dev>
-In-Reply-To: <463881@nixpkgs.nixlore.dev>
-References: <463881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffoscope: fix aarch64-linux eval
+Date: Fri, 21 Nov 2025 23:53:05 +0000
+Message-ID: <463877.rc2551287421@nixpkgs.nixlore.dev>
+In-Reply-To: <463877.rc2551260605@nixpkgs.nixlore.dev>
+References: <463877@nixpkgs.nixlore.dev> <463877.rc2551260605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463881#pullrequestreview-3494760930
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463877#discussion_r2551287421
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/aa/aapt/package.nix b/pkgs/by-name/aa/aapt/package.nix
+> @@ -52,11 +52,7 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+>      maintainers = with lib.maintainers; [ linsui ];
+>      teams = [ lib.teams.android ];
+> -    platforms = lib.platforms.unix;
+> -    badPlatforms = [
+> -      # The linux executable only supports x86_64
+> -      "aarch64-linux"
+> -    ];
+> +    platforms = [ "x86_64-linux" ];
 
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Fixed
