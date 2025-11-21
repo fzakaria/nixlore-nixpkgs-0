@@ -1,53 +1,112 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spectralsuite: init at 2.2.0
-Date: Fri, 21 Nov 2025 06:28:08 +0000
-Message-ID: <463653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spectralsuite: init at 2.2.0
+Date: Fri, 21 Nov 2025 06:28:09 +0000
+Message-ID: <463653.patch.a778ae832ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <463653@nixpkgs.nixlore.dev>
+References: <463653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463653/commits/a778ae832ea16e095dfafc925f03394371c25331
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/spectralsuite/package.nix | 87 +++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spectralsuite/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463653
-base-commit: 44a82496654b6f74ee79095df40369974db66343
+diff --git a/pkgs/by-name/sp/spectralsuite/package.nix b/pkgs/by-name/sp/spectralsuite/package.nix
+new file mode 100644
+index 000000000000..7c7edd2b4afb
+--- /dev/null
++++ b/pkgs/by-name/sp/spectralsuite/package.nix
+@@ -0,0 +1,87 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  ninja,
++  pkg-config,
++  libx11,
++  libxrandr,
++  libxinerama,
++  libxext,
++  libxcursor,
++  freetype,
++  fontconfig,
++  expat,
++  alsa-lib,
++  juce,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "spectralsuite";
++  version = "2.2.0";
++
++  # don't forget to update plugin list in installPhase
++  src = fetchFromGitHub {
++    owner = "andrewreeman";
++    repo = "SpectralSuite";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CqnmF+i7JoAaKQHVx9SwgA566TV0M5BdjibE8ik9AHk=";
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "juce::juce_recommended_lto_flags" "# no lto"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    libx11
++    libxcursor
++    libxrandr
++    libxinerama
++    libxext
++    freetype
++    fontconfig
++    expat
++    alsa-lib
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JUCE" "${juce.src}")
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=float-equal"
++    "-Wno-error=overloaded-virtual="
++    "-Wno-error=shadow"
++    "-Wno-error=catch-value="
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/vst3
++    for plugin in BinScrambler FrequencyMagnet FrequencyShift Morph PhaseLock SinusoidalShapedFilter SpectralGate; do
++      cp -r $plugin/*_artefacts/Release/VST3/*.vst3 $out/lib/vst3
++    done
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Collection of audio plugins for spectral manipulation";
++    longDescription = "Collection of audio plugins that utilise the FFT algorithm to manipulate the spectral components of the input audio";
++    homepage = "https://github.com/andrewreeman/spectralsuite";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = [ lib.licenses.unlicense ];
++    maintainers = [ lib.maintainers.mrtnvgr ];
++  };
++})
