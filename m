@@ -1,32 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
-Date: Fri, 21 Nov 2025 18:26:06 +0000
-Message-ID: <463349.rc2550625276@nixpkgs.nixlore.dev>
-In-Reply-To: <463349.rc2550501093@nixpkgs.nixlore.dev>
-References: <463349@nixpkgs.nixlore.dev> <463349.rc2550501093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/vte: restore lightweight shell integration, build without app; nixos/gdm: generate users
+Date: Fri, 21 Nov 2025 18:26:37 +0000
+Message-ID: <463526.c3564168965@nixpkgs.nixlore.dev>
+In-Reply-To: <463526@nixpkgs.nixlore.dev>
+References: <463526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2550625276
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463526#issuecomment-3564168965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/extism-js/package.nix b/pkgs/by-name/ex/extism-js/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  buildInputs = [
-> +    libgcc
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dt $out/bin extism-js
+> because it was relatively big, had no justification in the commit message and seemed unrelated to the issue at hand?
 
-It's not:
-```
-$ ls -l result/bin
-total 7729
--r-xr-xr-x 1 root root 21231944 Dec 31  1969 extism-js
-```
+It is only big because it changes indentation and moves a few things around because you cannot define multiple options like ``user.users =`` at the same level. It reduces the copy paste of the same thing and also fell out of the gnome 49 update.
