@@ -1,19 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chuffed: init at 0.13.2
-Date: Fri, 21 Nov 2025 12:41:34 +0000
-Message-ID: <463547.r3492610998@nixpkgs.nixlore.dev>
-In-Reply-To: <463547@nixpkgs.nixlore.dev>
-References: <463547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
+Date: Fri, 21 Nov 2025 12:49:06 +0000
+Message-ID: <463430.rc2549662540@nixpkgs.nixlore.dev>
+In-Reply-To: <463430.patch.b0369b28e34e@nixpkgs.nixlore.dev>
+References: <463430@nixpkgs.nixlore.dev> <463430.patch.b0369b28e34e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463547#pullrequestreview-3492610998
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#discussion_r2549662540
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Sorry, also here
