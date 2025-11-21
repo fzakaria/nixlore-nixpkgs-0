@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.5.4 -> 5.0.0
-Date: Fri, 21 Nov 2025 17:07:30 +0000
-Message-ID: <463011.c3563919293@nixpkgs.nixlore.dev>
-In-Reply-To: <463011@nixpkgs.nixlore.dev>
-References: <463011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.64.2 -> 2.65.0
+Date: Fri, 21 Nov 2025 17:08:53 +0000
+Message-ID: <462629.c3563924914@nixpkgs.nixlore.dev>
+In-Reply-To: <462629@nixpkgs.nixlore.dev>
+References: <462629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463011#issuecomment-3563919293
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462629#issuecomment-3563924914
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amarshall wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: amarshall is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: amarshall is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I rebased it on top of the other commit, gonna build it now and hope it works
