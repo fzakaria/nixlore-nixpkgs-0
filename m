@@ -1,28 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: patch imports for langchain v1
-Date: Fri, 21 Nov 2025 20:24:45 +0000
-Message-ID: <463538.c3564482534@nixpkgs.nixlore.dev>
-In-Reply-To: <463538@nixpkgs.nixlore.dev>
-References: <463538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gswatcher: 1.7.3 -> 1.7.5
+Date: Fri, 21 Nov 2025 20:25:29 +0000
+Message-ID: <463421.merged.1763756729@nixpkgs.nixlore.dev>
+In-Reply-To: <463421@nixpkgs.nixlore.dev>
+References: <463421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463538#issuecomment-3564482534
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463421
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 463538`
-Commit: `5ed4406ebbd444752df36172fbe2f23ccdbb727d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- open-webui
-- open-webui.dist
+Merged into master as 3d2ccec525b7b3206c15e0244a2f2846df11fd70.
