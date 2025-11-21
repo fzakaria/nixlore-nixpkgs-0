@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lowdown: 2.0.2 -> 2.0.4
-Date: Fri, 21 Nov 2025 14:29:34 +0000
-Message-ID: <462187.reopened.1763735374@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 14:29:58 +0000
+Message-ID: <462187.c3563262649@nixpkgs.nixlore.dev>
 In-Reply-To: <462187@nixpkgs.nixlore.dev>
 References: <462187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462187
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462187#issuecomment-3563262649
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I've pushed the update to 2.0.4 which solves the dylib issues on darwin: https://github.com/kristapsdz/lowdown/releases/tag/VERSION_2_0_4
