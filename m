@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enzyme: 0.0.215 -> 0.0.217
-Date: Fri, 21 Nov 2025 07:50:53 +0000
-Message-ID: <463675.patch.6a21643a1dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <463675@nixpkgs.nixlore.dev>
-References: <463675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sylkserver: init module
+Date: Fri, 21 Nov 2025 07:50:56 +0000
+Message-ID: <463656.rc2548848031@nixpkgs.nixlore.dev>
+In-Reply-To: <463656.rc2548758204@nixpkgs.nixlore.dev>
+References: <463656@nixpkgs.nixlore.dev> <463656.rc2548758204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463675/commits/6a21643a1dc0feccd13e23d7392ce074a2a55cee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463656#discussion_r2548848031
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enzyme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sy/sylkserver/package.nix b/pkgs/by-name/sy/sylkserver/package.nix
+> @@ -50,6 +52,17 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +  postInstall = ''
+> +    for file in *.ini.sample; do
+> +      install -Dm0644 $file $out/share/sylkserver/examples/''${file%.*}
+> +    done
+> +  '';
+> +
+> +  passthru = {
+> +    tests = nixosTests.sylkserver;
 
-diff --git a/pkgs/by-name/en/enzyme/package.nix b/pkgs/by-name/en/enzyme/package.nix
-index 273b9283d5cb..1888d2e71d57 100644
---- a/pkgs/by-name/en/enzyme/package.nix
-+++ b/pkgs/by-name/en/enzyme/package.nix
-@@ -7,13 +7,13 @@
- }:
- llvmPackages.stdenv.mkDerivation rec {
-   pname = "enzyme";
--  version = "0.0.215";
-+  version = "0.0.217";
- 
-   src = fetchFromGitHub {
-     owner = "EnzymeAD";
-     repo = "Enzyme";
-     rev = "v${version}";
--    hash = "sha256-XK3d47Q/6+sJ2RL+on483z9PvZrdaKxIT9/GUQuLPl8=";
-+    hash = "sha256-CKNwTuR0sP8U1TrFqZipZcymObMtpw4qrOkGqQn3GX0=";
-   };
- 
-   postPatch = ''
+I don't want to waste time arguing about a small detail, but inheriting individual tests seems counter-productive to me when you can use the whole attrset.
+
+```nix
+nix-repl> nixosTests = { sylkserver = { a = "hello"; b = "world"; }; }
+
+nix-repl> tests = nixosTests.sylkserver                                
+
+nix-repl> tests
+{
+  a = "hello";
+  b = "world";
+}
+```
+
+vs
+
+```nix
+nix-repl> nixosTests = { sylkserver-a = "hello"; sylkserver-b = "world"; }  
+
+nix-repl> tests = { inherit (nixosTests) sylkserver-a sylkserver-b; }
+
+nix-repl> tests
+{
+  sylkserver-a = "hello";
+  sylkserver-b = "world";
+}
+```
+
+Just because some pattern is used more than another doesn't make it the preferred one.
+
+**PS:** we could call `a` and `b`, `sylkserver-a` and `sylkserver-b` respectively in the first example and the result would be exactly the same.
