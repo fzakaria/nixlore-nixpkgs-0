@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: 5.1.2 -> 5.1.3
-Date: Fri, 21 Nov 2025 20:08:54 +0000
-Message-ID: <463734.c3564439512@nixpkgs.nixlore.dev>
-In-Reply-To: <463734@nixpkgs.nixlore.dev>
-References: <463734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: remove unused `systemd` parameter
+Date: Fri, 21 Nov 2025 20:09:41 +0000
+Message-ID: <463766.c3564441510@nixpkgs.nixlore.dev>
+In-Reply-To: <463766@nixpkgs.nixlore.dev>
+References: <463766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463734#issuecomment-3564439512
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463766#issuecomment-3564441510
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-463734-to-release-25.05 origin/release-25.05
-cd .worktree/backport-463734-to-release-25.05
-git switch --create backport-463734-to-release-25.05
-git cherry-pick -x 9a0d08cbc5c5118e3adb38688c1a39c87b234281
-```
+Thanks!
