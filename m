@@ -1,59 +1,53 @@
-From: "argosnothing" <argosnothing@users.noreply.github.com>
+From: "salivala" <argosnothing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wf-recorder 0.5.0 -> 0.6.0
-Date: Fri, 21 Nov 2025 16:49:16 +0000
-Message-ID: <463806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wf-recorder 0.5.0 -> 0.6.0
+Date: Fri, 21 Nov 2025 16:49:17 +0000
+Message-ID: <463806.patch.c33cbbb45b6f@nixpkgs.nixlore.dev>
+In-Reply-To: <463806@nixpkgs.nixlore.dev>
+References: <463806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463806/commits/c33cbbb45b6ff8365b76a3e79255bbff1eef9e39
 X-GitHub-Login: argosnothing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs/wf-recorder 0.5.0 -> 0.6.0
-This also fixes https://github.com/NixOS/nixpkgs/issues/461996#issuecomment-3554768665
-
-## Things done
-removed patch used in previous version ( no longer applies )
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wf/wf-recorder/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463806
-base-commit: 84bf85e36fb239b01f8b8e508a7961b71a0a90e1
+diff --git a/pkgs/by-name/wf/wf-recorder/package.nix b/pkgs/by-name/wf/wf-recorder/package.nix
+index 94957e0b341b..365b905c1b50 100644
+--- a/pkgs/by-name/wf/wf-recorder/package.nix
++++ b/pkgs/by-name/wf/wf-recorder/package.nix
+@@ -14,28 +14,19 @@
+   libpulseaudio,
+   pipewire,
+   libgbm,
+-  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wf-recorder";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ammen99";
+     repo = "wf-recorder";
+     rev = "v${version}";
+-    hash = "sha256-7/fQOkfAw5v3irD5blJOdq88j0VBrPVQQufdt9wsACk=";
++    hash = "sha256-CY0pci2LNeQiojyeES5323tN3cYfS3m4pECK85fpn5I=";
+   };
+ 
+-  patches = [
+-    # compile fixes from upstream, remove when they stop applying
+-    (fetchpatch {
+-      url = "https://github.com/ammen99/wf-recorder/commit/560bb92d3ddaeb31d7af77d22d01b0050b45bebe.diff";
+-      sha256 = "sha256-7jbX5k8dh4dWfolMkZXiERuM72zVrkarsamXnd+1YoI=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
