@@ -1,29 +1,48 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectralsuite: init at 2.2.0
-Date: Fri, 21 Nov 2025 09:58:20 +0000
-Message-ID: <463653.rc2549191444@nixpkgs.nixlore.dev>
-In-Reply-To: <463653.patch.a778ae832ea1@nixpkgs.nixlore.dev>
-References: <463653@nixpkgs.nixlore.dev> <463653.patch.a778ae832ea1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-do: 0.1.11 -> 0.1.12
+Date: Fri, 21 Nov 2025 09:58:33 +0000
+Message-ID: <463696.c3562267467@nixpkgs.nixlore.dev>
+In-Reply-To: <463696@nixpkgs.nixlore.dev>
+References: <463696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463653#discussion_r2549191444
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463696#issuecomment-3562267467
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spectralsuite/package.nix b/pkgs/by-name/sp/spectralsuite/package.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  name = "SpectralSuite";
-> +  version = "2.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "andrewreeman";
-> +    repo = "SpectralSuite";
-> +    rev = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463696`
+Commit: `f1e8b5721a96e1266fef14c5a68934b052246b4e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
