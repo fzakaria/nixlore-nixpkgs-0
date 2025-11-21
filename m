@@ -1,15 +1,20 @@
-From: "dcarosone" <dcarosone@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nautilus: artifacts and crash after update to mesa 25.3.0, also affects other GTK4 applications
-Date: Fri, 21 Nov 2025 20:34:53 +0000
-Message-ID: <463220.c3564512126@nixpkgs.nixlore.dev>
-In-Reply-To: <463220@nixpkgs.nixlore.dev>
-References: <463220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: patch imports for langchain v1
+Date: Fri, 21 Nov 2025 20:37:04 +0000
+Message-ID: <463538.c3564520354@nixpkgs.nixlore.dev>
+In-Reply-To: <463538@nixpkgs.nixlore.dev>
+References: <463538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463220#issuecomment-3564512126
-X-GitHub-Login: dcarosone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463538#issuecomment-3564520354
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gtk 4.20.3 update in staging-next seems to fix it for me
+I went looking for a Hydra failure (so you could file as ZHF), but couldn't find one. Package builds fine on `master` and returns a cached build from Hydra: `/nix/store/vnrs2ba100i38jv41x177giyhck71rgh-open-webui-0.6.36` 
+I even double checked (`nix-build -A open-webui --check`) and got the same result.
+
+~~You should be able to close this, and #461605 is no longer true when using `nixpkgs-unstable`.~~
+
+~~Correction: let's rename this PR as "open-webui.tests: patch imports for langchain v1" and file upstream if you can.~~
