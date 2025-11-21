@@ -1,15 +1,15 @@
-From: "Acture" <Acture@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flang: update support and add flang-rt
-Date: Thu, 20 Nov 2025 15:00:21 +0000
-Message-ID: <452306.c3558513880@nixpkgs.nixlore.dev>
-In-Reply-To: <452306@nixpkgs.nixlore.dev>
-References: <452306@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: kdePackages.qtvirtualkeyboard
+Date: Fri, 21 Nov 2025 12:49:52 +0000
+Message-ID: <452272.c3562897065@nixpkgs.nixlore.dev>
+In-Reply-To: <452272@nixpkgs.nixlore.dev>
+References: <452272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452306#issuecomment-3558513880
-X-GitHub-Login: Acture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452272#issuecomment-3562897065
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-let me know if there's anything else I could do to move this forward.
+this seems like a duplicate of #436698
