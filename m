@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: set ffmpeg to version 7
-Date: Fri, 21 Nov 2025 09:49:18 +0000
-Message-ID: <463692.merged.1763718558@nixpkgs.nixlore.dev>
-In-Reply-To: <463692@nixpkgs.nixlore.dev>
-References: <463692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.132.0 -> 2.133.0
+Date: Fri, 21 Nov 2025 09:49:20 +0000
+Message-ID: <463625.r3491957307@nixpkgs.nixlore.dev>
+In-Reply-To: <463625@nixpkgs.nixlore.dev>
+References: <463625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463692
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463625#pullrequestreview-3491957307
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0b9313a072cd5828f0a6456d8b738afeab7d3f8.
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
