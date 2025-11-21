@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.50.0 -> 1.50.1
-Date: Fri, 21 Nov 2025 10:21:49 +0000
-Message-ID: <463648.merged.1763720509@nixpkgs.nixlore.dev>
-In-Reply-To: <463648@nixpkgs.nixlore.dev>
-References: <463648@nixpkgs.nixlore.dev>
+Subject: Reproducible builds: QML cachegen
+Date: Fri, 21 Nov 2025 10:25:08 +0000
+Message-ID: <463706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463648
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463706
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a758a0bb05f1846850a0c589e0a9cac690dd81f5.
+Qt's QML AOT compiler qmlcachegen generates inconsistent symbol tables across rebuilds.
+
+We have tested that this affects the reproducibility of a number of our qt/kde packages by building them without QML cachegen using the cmake flag `-DQT_QML_NO_CACHEGEN=TRUE`.
+
+~Looks like when it encounters Math.floor(), it sometimes optimizes it to use the C standard library floor() function, but not always.~ (see below)
+
+See related:
+* https://bugreports.qt.io/browse/QTBUG-121643
+* https://bugreports.qt.io/browse/QTBUG-115159
+
+And this is likely https://bugreports.qt.io/browse/QTBUG-137440
+
+We don't want to disable QML caches, it'd be great to help get this fixed upstream.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/463706
