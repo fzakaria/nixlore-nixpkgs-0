@@ -1,23 +1,39 @@
-From: "ngavalas" <ngavalas@users.noreply.github.com>
+From: "aware70" <aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unzip: inline patch files from dead sources
-Date: Fri, 21 Nov 2025 17:45:22 +0000
-Message-ID: <463819.c3564040660@nixpkgs.nixlore.dev>
-In-Reply-To: <463819@nixpkgs.nixlore.dev>
-References: <463819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2geometry: fix build with abseil-cpp_202407 pin
+Date: Fri, 21 Nov 2025 17:46:56 +0000
+Message-ID: <463818.c3564044883@nixpkgs.nixlore.dev>
+In-Reply-To: <463818@nixpkgs.nixlore.dev>
+References: <463818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463819#issuecomment-3564040660
-X-GitHub-Login: ngavalas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463818#issuecomment-3564044883
+X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the commit noise -- forgot to `git add` the patch files (of course) in the process of making sure I was following all of the commit etiquette. One of those days. 😅 
+## `nixpkgs-review` result
 
-edit: It occurred to me after making this PR that I don't actually know how many other packages do this (I only observed `unzip` failing for me yesterday):
-```
- git:(unzip-rehome-patches) rg web.archive.org/web | wc -l
-     209
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Sign. Maybe there's a broader discussion to be had here; the intention isn't to single out the `unzip` package.
+Command: `nixpkgs-review pr 463818`
+Commit: [`8d882e002f30190219c8a3d44161bb9bce1cf756`](https://github.com/NixOS/nixpkgs/commit/8d882e002f30190219c8a3d44161bb9bce1cf756) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d882e002f30190219c8a3d44161bb9bce1cf756..pull/463818/head))
+Merge: [`be640c98049ecf0834177fc9b3b5ba8e093b1e73`](https://github.com/NixOS/nixpkgs/commit/be640c98049ecf0834177fc9b3b5ba8e093b1e73)
+
+Logs: https://github.com/aware70/nixpkgs-review-gha/actions/runs/19578709616
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pure-maps
+- s2geometry
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pure-maps
+- s2geometry
