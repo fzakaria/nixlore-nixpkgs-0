@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: patch imports for langchain v1
-Date: Fri, 21 Nov 2025 13:29:19 +0000
-Message-ID: <463538.c3563042905@nixpkgs.nixlore.dev>
-In-Reply-To: <463538@nixpkgs.nixlore.dev>
-References: <463538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runme: 3.15.4 -> 3.16.1, adopted by 7karni
+Date: Fri, 21 Nov 2025 13:36:02 +0000
+Message-ID: <463360.merged.1763732162@nixpkgs.nixlore.dev>
+In-Reply-To: <463360@nixpkgs.nixlore.dev>
+References: <463360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463538#issuecomment-3563042905
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463360
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have these patches been submitted upstream?
-
-AFAIK no, but I'm not sure this would be very helpful as upstream specifically pins to older `langchain-*` versions and the patch is literally just shuffling namespaces around.
+Merged into master as 313b2c0365b3d524c436799c8613a5ebd511661c.
