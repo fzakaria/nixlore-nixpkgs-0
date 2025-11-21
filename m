@@ -1,62 +1,38 @@
 From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-mockery: 3.5.5 -> 3.6.1
-Date: Fri, 21 Nov 2025 08:44:23 +0000
-Message-ID: <461036.c3562002291@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 09:15:49 +0000
+Message-ID: <461036.c3562103151@nixpkgs.nixlore.dev>
 In-Reply-To: <461036@nixpkgs.nixlore.dev>
 References: <461036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461036#issuecomment-3562002291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461036#issuecomment-3562103151
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I'm getting when building `opencloud` with this update:
-```shell
-protogen:
----------------------------
-make[1]: Entering directory '/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/protogen'
-- generate-prod: no action required
+The last time we had such an issue was with a major version. Back then a mockery_v2 was provided for a limited time. In this case it's a minor version upgrade.
 
-mockery
-2025-11-21T08:43:49.217697000Z INF Starting mockery config-file=/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/protogen/.mockery.yaml version=v3.6.1
-2025-11-21T08:43:49.217739000Z INF Parsing configured packages... version=v3.6.1
-2025-11-21T08:43:49.461797000Z INF Done parsing configured packages. version=v3.6.1
-2025-11-21T08:43:49.461835000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=ThumbnailService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/thumbnails/v0 version=v3.6.1
-2025-11-21T08:43:49.461847000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=EventHistoryService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/eventhistory/v0 version=v3.6.1
-2025-11-21T08:43:49.461856000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=PoliciesProviderService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/policies/v0 version=v3.6.1
-2025-11-21T08:43:49.461865000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=SearchProviderService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/search/v0 version=v3.6.1
-2025-11-21T08:43:49.461872000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=ValueService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/settings/v0 version=v3.6.1
-make[1]: *** [Makefile:11: go-generate] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/protogen'
-make: *** [Makefile:148: generate-prod] Error 1
-error: builder for '/nix/store/6psilgv3qgpxpn81620m6v3fir3vf84r-opencloud-3.7.0.drv' failed with exit code 2;
-       last 25 log lines:
-       > 2025-11-21T08:43:48.897187000Z INF Starting mockery config-file=/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/pkg/.mockery.yaml version=v3.6.1
-       > 2025-11-21T08:43:48.897224000Z INF Parsing configured packages... version=v3.6.1
-       > 2025-11-21T08:43:49.144127000Z INF Done parsing configured packages. version=v3.6.1
-       > 2025-11-21T08:43:49.144294000Z INF adding interface to collection collection=/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/pkg/oidc/mocks/oidc_client.go interface=OIDCClient package-path=github.com/opencloud-eu/opencloud/pkg/oidc version=v3.6.1
-       > 2025-11-21T08:43:49.144476000Z INF Executing template file=/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/pkg/oidc/mocks/oidc_client.go version=v3.6.1
-       > 2025-11-21T08:43:49.146148000Z INF Writing template to file file=/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/pkg/oidc/mocks/oidc_client.go version=v3.6.1
-       > make[1]: Leaving directory '/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/pkg'
-       >
-       > protogen:
-       > ---------------------------
-       > make[1]: Entering directory '/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/protogen'
-       > - generate-prod: no action required
-       >
-       > mockery
-       > 2025-11-21T08:43:49.217697000Z INF Starting mockery config-file=/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/protogen/.mockery.yaml version=v3.6.1
-       > 2025-11-21T08:43:49.217739000Z INF Parsing configured packages... version=v3.6.1
-       > 2025-11-21T08:43:49.461797000Z INF Done parsing configured packages. version=v3.6.1
-       > 2025-11-21T08:43:49.461835000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=ThumbnailService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/thumbnails/v0 version=v3.6.1
-       > 2025-11-21T08:43:49.461847000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=EventHistoryService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/eventhistory/v0 version=v3.6.1
-       > 2025-11-21T08:43:49.461856000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=PoliciesProviderService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/policies/v0 version=v3.6.1
-       > 2025-11-21T08:43:49.461865000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=SearchProviderService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/search/v0 version=v3.6.1
-       > 2025-11-21T08:43:49.461872000Z ERR interface not found in source. View the linked documentation for possible reasons why this might occur. docs-url=https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source interface=ValueService package-path=github.com/opencloud-eu/opencloud/protogen/gen/opencloud/services/settings/v0 version=v3.6.1
-       > make[1]: *** [Makefile:11: go-generate] Error 1
-       > make[1]: Leaving directory '/private/tmp/nix-build-opencloud-3.7.0.drv-0/source/protogen'
-       > make: *** [Makefile:148: generate-prod] Error 1
-       For full logs, run 'nix log /nix/store/6psilgv3qgpxpn81620m6v3fir3vf84r-opencloud-3.7.0.drv'.
+In this case, this tiny patch does the trick:
+```diff
+diff --git pkgs/by-name/op/opencloud/package.nix pkgs/by-name/op/opencloud/package.nix
+index efb29b0847ec..82d49056b57f 100644
+--- pkgs/by-name/op/opencloud/package.nix
++++ pkgs/by-name/op/opencloud/package.nix
+@@ -40,6 +40,8 @@ buildGoModule rec {
+   postPatch = ''
+     echo "${bingoBinsMakefile}" >.bingo/Variables.mk
+ 
++    echo "include-auto-generated: true" >> protogen/.mockery.yaml
++
+     # tries to build web assets, done separately
+     substituteInPlace services/idp/Makefile \
+       --replace-fail 'node-generate-prod: assets' 'node-generate-prod:'
 ```
+
+It's simply applying the fix [suggested by Mockery](https://vektra.github.io/mockery/v3.6/faq/#error-interface-not-found-in-source). 
+
+I don't know anything about `opencloud` but I tried to quickly see if I can reproduce the issue in the source by bumping the Mockery dependency but the project isn't trivial to run in 10min before work.
+
+CC @K900 @christoph-heiss
