@@ -1,60 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python313Packages.ohme: 1.5.2 -> 1.6.0
-Date: Fri, 21 Nov 2025 23:17:18 +0000
-Message-ID: <462944.c3564958677@nixpkgs.nixlore.dev>
-In-Reply-To: <462944@nixpkgs.nixlore.dev>
-References: <462944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.tplink-omada-client: 1.4.4 -> 1.5.3
+Date: Fri, 21 Nov 2025 23:27:59 +0000
+Message-ID: <462841.closed.1763767679@nixpkgs.nixlore.dev>
+In-Reply-To: <462841@nixpkgs.nixlore.dev>
+References: <462841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462944#issuecomment-3564958677
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462841
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462944`
-Commit: `d4c12262462b2bbf51bf07b529f7b4041731cbb7`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.ohme
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ohme
-- python312Packages.ohme.dist
-- python313Packages.ohme
-- python313Packages.ohme.dist
-
----
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.ohme
-<pre>ERROR tests/components/ohme/test_init.py::test_load_unload_config_entry - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_init.py::test_device - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_number.py::test_numbers - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_number.py::test_set_number - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_select.py::test_selects - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_select.py::test_select_option - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_select.py::test_select_unavailable - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_sensor.py::test_sensors - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_sensor.py::test_sensors_unavailable - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_services.py::test_list_charge_slots - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_services.py::test_set_price_cap - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_services.py::test_list_charge_slots_exception - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_switch.py::test_switches - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_switch.py::test_cap_switch_on - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_switch.py::test_cap_switch_off - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_switch.py::test_config_switch_on - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_switch.py::test_config_switch_off - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_time.py::test_time - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-ERROR tests/components/ohme/test_time.py::test_set_time - TypeError: ChargerPower.__init__() takes 4 positional arguments but 5 were ...
-========================= 1 passed, 32 errors in 2.81s =========================</pre>
+Closed without merging.
