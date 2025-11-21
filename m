@@ -1,19 +1,15 @@
-From: "urocylus" <urocylus@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-clicker: 0.3.1 -> 0.4
-Date: Fri, 21 Nov 2025 16:35:44 +0000
-Message-ID: <463112.r3493546980@nixpkgs.nixlore.dev>
-In-Reply-To: <463112@nixpkgs.nixlore.dev>
-References: <463112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.79.0 -> 7.80.0
+Date: Fri, 21 Nov 2025 16:41:08 +0000
+Message-ID: <463404.merged.1763743268@nixpkgs.nixlore.dev>
+In-Reply-To: <463404@nixpkgs.nixlore.dev>
+References: <463404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463112#pullrequestreview-3493546980
-X-GitHub-Login: urocylus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463404
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good from testing on x86_64-linux
-
-Reviewed-by: urocylus <urocylus@users.noreply.github.com>
+Merged into master as 84bf85e36fb239b01f8b8e508a7961b71a0a90e1.
