@@ -1,74 +1,77 @@
-From: "MOIS3Y" <MOIS3Y@users.noreply.github.com>
+From: "MOIS3Y" <stepan@zhukovsky.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-typer: init at 4.1.1
-Date: Fri, 21 Nov 2025 06:22:14 +0000
-Message-ID: <463651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-typer: init at 4.1.1
+Date: Fri, 21 Nov 2025 06:22:15 +0000
+Message-ID: <463651.patch.3da1a52bae4e@nixpkgs.nixlore.dev>
+In-Reply-To: <463651@nixpkgs.nixlore.dev>
+References: <463651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463651/commits/3da1a52bae4e470c7f6e5f60f37d5ab0e98c6b9c
 X-GitHub-Login: MOIS3Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`django-typer`: A Django integration for `Typer` that allows using static typing to define CLI interfaces for Django management commands. Provides a `TyperCommand` class that maps Typer's interface onto Django's familiar class-based command system,
-serving as a drop-in replacement for `BaseCommand`.
-
-Homepage: [django-typer](https://django-typer.readthedocs.io/)
-
-#### Additional testing performed:
-
-- [x]  Code formatting applied: nix fmt
-- [x]  Package builds successfully: `nix-build -A python3Packages.django-typer --check`
-- [x]  Python module imports correctly and version matches: `python3Packages.django-typer v3.3.2`
-```console
-nix-shell -I nixpkgs=. -p python3Packages.django-typer --run "python -c '
-import django_typer
-print(\"Package:\", django_typer.__name__)
-print(\"Version:\", getattr(django_typer, \"__version__\", \"not specified\"))
-print(\"File:\", django_typer.__file__)
-'"
-Package: django_typer
-Version: 3.3.2
-File: /nix/store/gcgibbfzfyq6ma2rq9apa7660vn6ks8v-python3.13-django-typer-3.3.2/lib/python3.13/site-packages/django_typer/__init__.py
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/django-typer/default.nix   | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-typer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463651
-base-commit: 3a740d481af408c8a587d626516e1a96e80d0375
+diff --git a/pkgs/development/python-modules/django-typer/default.nix b/pkgs/development/python-modules/django-typer/default.nix
+new file mode 100644
+index 000000000000..49ea986b29d3
+--- /dev/null
++++ b/pkgs/development/python-modules/django-typer/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  django,
++  typer,
++}:
++
++buildPythonPackage rec {
++  pname = "django-typer";
++  version = "4.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "django-commons";
++    repo = pname;
++    tag = "v${version}";
++    hash = "sha256-CULobWIZu3txvpjVHE78leTPUHyPxiSfoWRJbemif1A=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    django
++    typer
++  ];
++
++  pythonImportsCheck = [ "django_typer" ];
++
++  meta = {
++    description = "Define Django management commands with Typer";
++    homepage = "https://django-typer.readthedocs.io";
++    changelog = "https://django-typer.readthedocs.io/en/stable/changelog.html";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02eeba3d28cf..733cf8fbbddc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4963,6 +4963,8 @@ self: super: with self; {
+ 
+   django-two-factor-auth = callPackage ../development/python-modules/django-two-factor-auth { };
+ 
++  django-typer = callPackage ../development/python-modules/django-typer { };
++
+   django-types = callPackage ../development/python-modules/django-types { };
+ 
+   django-user-sessions = callPackage ../development/python-modules/django-user-sessions { };
