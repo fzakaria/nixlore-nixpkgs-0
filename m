@@ -1,13 +1,13 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 580.94.10 -> 580.94.11
-Date: Fri, 21 Nov 2025 22:49:30 +0000
-Message-ID: <463870.c3564892713@nixpkgs.nixlore.dev>
-In-Reply-To: <463870@nixpkgs.nixlore.dev>
-References: <463870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-11-21
+Date: Fri, 21 Nov 2025 22:56:01 +0000
+Message-ID: <463869.c3564909250@nixpkgs.nixlore.dev>
+In-Reply-To: <463869@nixpkgs.nixlore.dev>
+References: <463869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463870#issuecomment-3564892713
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463869#issuecomment-3564909250
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,66 +16,170 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 463870 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit --skip-package-regex .+_libre.+`
-Commit: `5cfe2dde88507fa6c821dfd26daf488acb4b00e8`
+Command: `nixpkgs-review pr 463869`
+Commit: `2eb9a106acb0ce4efd095f21f92a696d33e4eab6`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 55 packages built:
+  :white_check_mark: 34 packages built:
 
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
-- linuxPackages.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta)
-- linuxPackages.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.bin)
-- linuxPackages.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta_open)
-- linuxPackages_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta)
-- linuxPackages_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_17.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
-- linuxPackages_lqx.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta_open)
-- linuxPackages_zen.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta)
-- linuxPackages_zen.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_zen.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_zen.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_zen.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open)
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.csv
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.hack
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.hyprlang
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.psv
+- vimPlugins.nvim-treesitter-parsers.rbs
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsv
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 33 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.csv
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.hack
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.hyprlang
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.psv
+- vimPlugins.nvim-treesitter-parsers.rbs
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsv
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.vectorcode-nvim
+
+  :white_check_mark: 33 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.csv
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.hack
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.hyprlang
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.psv
+- vimPlugins.nvim-treesitter-parsers.rbs
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsv
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.vectorcode-nvim
+
+  :white_check_mark: 33 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.csv
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.hack
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.hyprlang
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.psv
+- vimPlugins.nvim-treesitter-parsers.rbs
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsv
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
