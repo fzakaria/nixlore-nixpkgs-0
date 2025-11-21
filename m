@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python3Packages.aiounifi: 87 -> 88
-Date: Fri, 21 Nov 2025 23:27:09 +0000
-Message-ID: <463875.patch.c89a12a75d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python3Packages.go2rtc-client: 0.2.1 -> 0.3.0
+Date: Fri, 21 Nov 2025 23:27:10 +0000
+Message-ID: <463875.patch.17a4dd8cd184@nixpkgs.nixlore.dev>
 In-Reply-To: <463875@nixpkgs.nixlore.dev>
 References: <463875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875/commits/c89a12a75d6f08c92cca0b648958e86e23516433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875/commits/17a4dd8cd18413ca93d1f3e5eb57d75d3f518d8d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kane610/aiounifi/compare/v87...v88
+Diff: https://github.com/home-assistant-libs/python-go2rtc-client/compare/0.2.1...0.3.0
 
-Changelog: https://github.com/Kane610/aiounifi/releases/tag/v88
+Changelog: https://github.com/home-assistant-libs/python-go2rtc-client/releases/tag/0.3.0
 ---
- pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
+ pkgs/development/python-modules/go2rtc-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index e616ce98ea3b..1bb53a6763df 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/go2rtc-client/default.nix b/pkgs/development/python-modules/go2rtc-client/default.nix
+index 1638f63db509..3a269871b6c3 100644
+--- a/pkgs/development/python-modules/go2rtc-client/default.nix
++++ b/pkgs/development/python-modules/go2rtc-client/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "87";
-+  version = "88";
+   pname = "go2rtc-client";
+-  version = "0.2.1";
++  version = "0.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "aiounifi";
-     tag = "v${version}";
--    hash = "sha256-+aObnX82erFXAdQ5hdj/ebMj9Xm5ZCooprt+UensDpM=";
-+    hash = "sha256-nMx2mygHn27Y1LbTZR30lQ5p4LmEt5FxOAKr6rF82JI=";
+   disabled = pythonOlder "3.12";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "python-go2rtc-client";
+     tag = version;
+-    hash = "sha256-d5N9IEmxCDKqDv4lD9tYyTPWtR6d86iCZzucx3Pbx7Y=";
++    hash = "sha256-TJl4797z1q4fbjTX7d+KyWJukn6SwMwGUsNzuQg8hmc=";
    };
  
    postPatch = ''
