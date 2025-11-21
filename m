@@ -1,12 +1,12 @@
 From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
-Date: Fri, 21 Nov 2025 08:36:14 +0000
-Message-ID: <458935.rc2548953072@nixpkgs.nixlore.dev>
-In-Reply-To: <458935.rc2546551665@nixpkgs.nixlore.dev>
-References: <458935@nixpkgs.nixlore.dev> <458935.rc2546551665@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 08:36:17 +0000
+Message-ID: <458935.rc2548953178@nixpkgs.nixlore.dev>
+In-Reply-To: <458935.rc2546551793@nixpkgs.nixlore.dev>
+References: <458935@nixpkgs.nixlore.dev> <458935.rc2546551793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#discussion_r2548953072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#discussion_r2548953178
 X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,11 @@ Content-Transfer-Encoding: 8bit
 >    ''
 > -  + lib.optionalString (stdenv.hostPlatform.isAarch32 && isCross) ''
 > +  + lib.optionalString (lib.hasInfix "uclibceabi" stdenv.hostPlatform.config) ''
->      CONFIG_ARM_EABI y
-> +  ''
-> +  + lib.optionalString (stdenv.hostPlatform.isAarch32) ''
 
-To be honest I have no idea why `isCross` was there. The oldest reference to check if we're cross compiling dates back to d65fe65616f28b60102fd9d05e593676e5a75555.
+> Will it never be set to e.g. "uclibcgnueabi"?
 
-The whole handling of `uclibc` for ARM seemed to be targeting a very specific device the original developer had in mind.
+I'll give it a shot. I'm open to add support for additional configurations, but only if I manage to build a working toolchain for such configurations.
 
-Shall I add a comment on the commit message on the line "This commit also removes isCross which was there for unclear reasons."?
+> It might be better to introduce an isEabi predicate in lib.systems if we don't already have one?
+
+ACK, will take a look.
