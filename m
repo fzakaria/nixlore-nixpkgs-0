@@ -1,42 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.universal-silabs-flasher: 0.0.37 -> 0.1.2
-Date: Fri, 21 Nov 2025 23:27:16 +0000
-Message-ID: <463875.patch.94976281f884@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] home-assistant.frontend: 20251105.0 -> 20251105.1
+Date: Fri, 21 Nov 2025 23:27:17 +0000
+Message-ID: <463875.patch.e9eb49adb323@nixpkgs.nixlore.dev>
 In-Reply-To: <463875@nixpkgs.nixlore.dev>
 References: <463875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875/commits/94976281f8846c72d70ac6f6fc9211ef693f9120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875/commits/e9eb49adb32363ce0932d71c4d8d9d73c68a3b10
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NabuCasa/universal-silabs-flasher/compare/v0.0.37...v0.1.2
-
-Changelog: https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.1.2
+Changelog: https://github.com/home-assistant/frontend/releases/tag/20251105.1
 ---
- .../python-modules/universal-silabs-flasher/default.nix       | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-index 222ef7b64123..ef748c1ac104 100644
---- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index b5b26971c652..ec20d1ea367b 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -8,7 +8,7 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20251105.0";
++  version = "20251105.1";
+   format = "wheel";
  
- buildPythonPackage rec {
-   pname = "universal-silabs-flasher";
--  version = "0.0.37";
-+  version = "0.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "universal-silabs-flasher";
-     tag = "v${version}";
--    hash = "sha256-XvDzv39at+6h1Q2tmiYiNsLpcMTx+sOd958K+PB0WSc=";
-+    hash = "sha256-Qeudh75PzIxI4vr3H4nBULhM2X8WSPF8hrT2uMWopHQ=";
+   src = fetchPypi {
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-sQp23ibdVQHEuP016pA1E1xxXB275YNPvDqEFfI15nk=";
++    hash = "sha256-keqQTQyo06xMUsZLf920n1eyu/iPrI2cNkXYMThhGFI=";
    };
  
-   postPatch = ''
+   # there is nothing to strip in this package
