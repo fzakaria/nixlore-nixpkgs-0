@@ -1,15 +1,17 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "govindsi" <govindsi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.34.0 -> 0.43.1
-Date: Fri, 21 Nov 2025 10:45:17 +0000
-Message-ID: <458544.c3562464960@nixpkgs.nixlore.dev>
-In-Reply-To: <458544@nixpkgs.nixlore.dev>
-References: <458544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.morse-driver: init at 1.16.4
+Date: Fri, 21 Nov 2025 12:24:24 +0000
+Message-ID: <458358.c3562807272@nixpkgs.nixlore.dev>
+In-Reply-To: <458358@nixpkgs.nixlore.dev>
+References: <458358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458544#issuecomment-3562464960
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458358#issuecomment-3562807272
+X-GitHub-Login: govindsi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This https://github.com/facebook/pyrefly/pull/1651 fixes two failing tests _outside_ of a nix build (i.e. running `cargo test` in a dev env), but still can't quite figure out why its failing in the nix build
+> Okay, the package looks fine, but the patch is quite big, and the fact that they haven't managed to update to support Linux 6.12 a year after it was released does not fill me with confidence for the future maintainability of this package, so I'll wait for a second opinion on whether this is something we feel we can maintain in Nixpkgs.
+
+Thanks @alyssais for the review comments. Right now I am keeping a downstream derivation and hoping to fetch from upstream Nixpkgs soon. As per Morsemicro, they will get this merged in upcoming release updates. @Ma27 @NeQuissimus and others any feedback, much appreciated.
