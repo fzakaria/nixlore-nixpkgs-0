@@ -1,64 +1,59 @@
 From: "fettgoenner" <paulmatti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] scipopt-gcg: 372 -> 4.0.0
-Date: Fri, 21 Nov 2025 18:31:03 +0000
-Message-ID: <463827.patch.6fe574fcfec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] scipopt-ug: 1.0.0-beta6 -> 1.0.0
+Date: Fri, 21 Nov 2025 18:31:04 +0000
+Message-ID: <463827.patch.043eccbedd90@nixpkgs.nixlore.dev>
 In-Reply-To: <463827@nixpkgs.nixlore.dev>
 References: <463827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827/commits/6fe574fcfec78719d6f17f6de81620ff872e7b0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827/commits/043eccbedd904fad6262643d43aa35d452b8f2a0
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scipopt-gcg/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/by-name/sc/scipopt-ug/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scipopt-gcg/package.nix b/pkgs/by-name/sc/scipopt-gcg/package.nix
-index faae8574e8a7..44458717c88a 100644
---- a/pkgs/by-name/sc/scipopt-gcg/package.nix
-+++ b/pkgs/by-name/sc/scipopt-gcg/package.nix
-@@ -9,17 +9,18 @@
-   gmp,
-   bliss,
-   nauty,
+diff --git a/pkgs/by-name/sc/scipopt-ug/package.nix b/pkgs/by-name/sc/scipopt-ug/package.nix
+index 96b9ae0d34de..b1b2cc77fd19 100644
+--- a/pkgs/by-name/sc/scipopt-ug/package.nix
++++ b/pkgs/by-name/sc/scipopt-ug/package.nix
+@@ -6,21 +6,21 @@
+   scipopt-scip,
+   zlib,
+   mpi,
++  gmp,
 +  mpfr,
  }:
  
  stdenv.mkDerivation rec {
-   pname = "scipopt-gcg";
--  version = "372-unstable-2025-10-11";
-+  version = "4.0.0";
+   pname = "scipopt-ug";
+-  version = "1.0.0-beta6";
++  version = "1.0.0";
  
-   src = fetchFromGitHub {
-     owner = "scipopt";
-     repo = "gcg";
--    rev = "83a2d210a03f920dd941d547da94867deb504882";
--    hash = "sha256-wbzknCmwDhJ38gItA3DppJxSJfNK7NeIkxZVRd2kmp0=";
-+    tag = "v${version}";
-+    hash = "sha256-HMhb35Zkjt3yzYk6X1OfigZjJrLuelrkQyCBs/UpFjc=";
+   # To correlate scipVersion and version, check: https://scipopt.org/#news
+-  scipVersion = "9.2.4";
++  scipVersion = "10.0.0";
+ 
+   # Take the SCIPOptSuite source since no other source exists publicly.
+   src = fetchzip {
+-    url = "https://github.com/scipopt/scip/releases/download/v${
+-      lib.replaceStrings [ "." ] [ "" ] scipVersion
+-    }/scipoptsuite-${scipVersion}.tgz";
+-    hash = "sha256-ZFgHaC4JL0eFt/do0ucGkarmfL1WdGEecrE1iPBpFh0=";
++    url = "https://github.com/scipopt/scip/releases/download/v${scipVersion}/scipoptsuite-${scipVersion}.tgz";
++    hash = "sha256-Nskb8quLsox7igz1UZCfd+VjR9Q8/oa8dZBYjAdc1EU=";
    };
  
-   nativeBuildInputs = [
-@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
-     gmp
-     bliss
-     nauty
+   sourceRoot = "${src.name}/ug";
+@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
+     scipopt-scip
+     mpi
+     zlib
++    gmp
 +    mpfr
    ];
  
-   # Fixing the error
-@@ -51,11 +53,6 @@ stdenv.mkDerivation rec {
-   '';
-   doCheck = true;
- 
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.3)" "cmake_minimum_required(VERSION 3.10)"
--  '';
--
    meta = {
-     maintainers = with lib.maintainers; [ fettgoenner ];
-     changelog = "https://gcg.or.rwth-aachen.de/doc-3.5.0/RN${lib.versions.major version}${lib.versions.minor version}.html";
