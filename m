@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcp: 0.10.0 -> 0.11.0
-Date: Fri, 21 Nov 2025 00:43:01 +0000
-Message-ID: <463579.merged.1763685781@nixpkgs.nixlore.dev>
-In-Reply-To: <463579@nixpkgs.nixlore.dev>
-References: <463579@nixpkgs.nixlore.dev>
+Subject: Re: nixos/espanso: service requires restart after login
+Date: Fri, 21 Nov 2025 00:47:49 +0000
+Message-ID: <463578.c3560824033@nixpkgs.nixlore.dev>
+In-Reply-To: <463578@nixpkgs.nixlore.dev>
+References: <463578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463579
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463578#issuecomment-3560824033
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 973aa8bc477258a3ba53f5173ee1c2b1f3092979.
+No your initial diagnosis is definitely correct:
+
+https://github.com/NixOS/nixpkgs/blob/89c2b2330e733d6cdb5eae7b899326930c2c0648/nixos/modules/services/desktops/espanso.nix#L34
+
+`default.target` is also a totally ambiguous target since it can mean anything. This service really should be changed to bind on `graphical-session.target`.
