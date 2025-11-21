@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jjyr" <jjyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.basswood-av: drop
-Date: Thu, 20 Nov 2025 01:04:05 +0000
-Message-ID: <430780.r3485265446@nixpkgs.nixlore.dev>
-In-Reply-To: <430780@nixpkgs.nixlore.dev>
-References: <430780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ckb: init at 0.202.0
+Date: Fri, 21 Nov 2025 00:50:38 +0000
+Message-ID: <430842.closed.1763686238@nixpkgs.nixlore.dev>
+In-Reply-To: <430842@nixpkgs.nixlore.dev>
+References: <430842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430780#pullrequestreview-3485265446
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430842
+X-GitHub-Login: jjyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `pkgs/top-level/python-aliases.nix`
+Closed without merging.
