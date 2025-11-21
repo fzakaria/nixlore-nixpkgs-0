@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ifstate: wait for udev to settle
-Date: Fri, 21 Nov 2025 20:07:16 +0000
-Message-ID: <460075.c3564434491@nixpkgs.nixlore.dev>
-In-Reply-To: <460075@nixpkgs.nixlore.dev>
-References: <460075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyroute2: 0.9.4 -> 0.9.5
+Date: Fri, 21 Nov 2025 20:25:21 +0000
+Message-ID: <460103.c3564484189@nixpkgs.nixlore.dev>
+In-Reply-To: <460103@nixpkgs.nixlore.dev>
+References: <460103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460075#issuecomment-3564434491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460103#issuecomment-3564484189
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2025-11-21T19%3A59%3A59Z#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-460075-to-release-25.05 origin/release-25.05
-cd .worktree/backport-460075-to-release-25.05
-git switch --create backport-460075-to-release-25.05
-git cherry-pick -x 3e3c37a7dcfc0ee5f1ea89d1ead1fedc9f230c01
-```
+There seems nothing to do, because there are no merge conflicts with staging. Thx for updating the target branch.
