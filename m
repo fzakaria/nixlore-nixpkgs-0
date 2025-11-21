@@ -1,21 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git.hq.sig7.se blocks connections due to overly strict rate limits
-Date: Fri, 21 Nov 2025 19:54:41 +0000
-Message-ID: <463147.c3564403767@nixpkgs.nixlore.dev>
-In-Reply-To: <463147@nixpkgs.nixlore.dev>
-References: <463147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: patch imports for langchain v1
+Date: Fri, 21 Nov 2025 19:58:36 +0000
+Message-ID: <463538.c3564412920@nixpkgs.nixlore.dev>
+In-Reply-To: <463538@nixpkgs.nixlore.dev>
+References: <463538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463147#issuecomment-3564403767
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463538#issuecomment-3564412920
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are archives, this is the code the package currently uses: https://git.hq.sig7.se/ir.lv2.git/snapshot/1d4a4f9b1aad6223d541ebb0c16d85d527478222.tar.gz
+> I think you have a bad rebase as it's picking up changes to #461021 (unmerged).
+> 
+> If you haven't met the `jujutsu` vcs (which can use git as its backend storage), it can make your life easier. https://github.com/jj-vcs/jj
 
-> Maybe we can pipe that through web.archive.org
-
-Not sure what you mean.
-I tried putting the above URL in the archive search and it's (unsurprisingly) not archived:
-http://web.archive.org/web/20250000000000*/https://git.hq.sig7.se/ir.lv2.git/snapshot/1d4a4f9b1aad6223d541ebb0c16d85d527478222.tar.gz
+Thanks, but this was intentional to make it easier to test the changes made in this PR on top of #461021 while #461021 was unmerged (and this PR was a draft anyway).
