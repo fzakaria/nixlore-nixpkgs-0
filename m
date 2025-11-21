@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: 2025/09/22 -> 2025/11/20
-Date: Fri, 21 Nov 2025 14:29:46 +0000
-Message-ID: <463517.merged.1763735386@nixpkgs.nixlore.dev>
-In-Reply-To: <463517@nixpkgs.nixlore.dev>
-References: <463517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/send: change type of passwordFile to str
+Date: Fri, 21 Nov 2025 14:49:16 +0000
+Message-ID: <463212.rc2550009073@nixpkgs.nixlore.dev>
+In-Reply-To: <463212.rc2542719825@nixpkgs.nixlore.dev>
+References: <463212@nixpkgs.nixlore.dev> <463212.rc2542719825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463517
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463212#discussion_r2550009073
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28175d50b3eba9e1ed1206876bf09ddd16721c1e.
+> diff --git a/nixos/modules/services/web-servers/send.nix b/nixos/modules/services/web-servers/send.nix
+> @@ -112,11 +112,11 @@ in
+>          };
+>  
+>          passwordFile = mkOption {
+> -          type = types.nullOr types.path;
+> +          type = types.nullOr types.str;
+
+Done. Thanks!
