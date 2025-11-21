@@ -1,39 +1,38 @@
 From: "fettgoenner" <paulmatti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] scipopt-soplex: 7.1.6 -> 8.0.0
-Date: Fri, 21 Nov 2025 18:31:00 +0000
-Message-ID: <463827.patch.e51580aed9e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] scipopt-papilo: 2.4.4 -> 3.0.0
+Date: Fri, 21 Nov 2025 18:31:01 +0000
+Message-ID: <463827.patch.bcabab5a610f@nixpkgs.nixlore.dev>
 In-Reply-To: <463827@nixpkgs.nixlore.dev>
 References: <463827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827/commits/e51580aed9e85045683844730fb7b5bbbb245fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827/commits/bcabab5a610f904eb39e1926304155ecad856044
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scipopt-soplex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scipopt-papilo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scipopt-soplex/package.nix b/pkgs/by-name/sc/scipopt-soplex/package.nix
-index 73ec17db904b..43c949d740bb 100644
---- a/pkgs/by-name/sc/scipopt-soplex/package.nix
-+++ b/pkgs/by-name/sc/scipopt-soplex/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/sc/scipopt-papilo/package.nix b/pkgs/by-name/sc/scipopt-papilo/package.nix
+index 42d7e2948ea1..e5a9dbc3edd2 100644
+--- a/pkgs/by-name/sc/scipopt-papilo/package.nix
++++ b/pkgs/by-name/sc/scipopt-papilo/package.nix
+@@ -12,13 +12,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scipopt-soplex";
--  version = "7.1.6";
-+  version = "8.0.0";
+ stdenv.mkDerivation rec {
+   pname = "scipopt-papilo";
+-  version = "2.4.4";
++  version = "3.0.0";
  
    src = fetchFromGitHub {
      owner = "scipopt";
-     repo = "soplex";
--    rev = "release-${builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version}";
--    hash = "sha256-v2lDtnY3O1nP8RYALqpeO8q4b3bUAKZe4b3QhtnGiGg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AppJUule+0x23gF/PwjDMsZ194aqK91UTevQgjPZIgc=";
+     repo = "papilo";
+     tag = "v${version}";
+-    hash = "sha256-VHOwr3uIhurab1zI9FeecBXZIp1ee2pk8fhVak6H0+A=";
++    hash = "sha256-oxuXv/xWQiApxrrVdH3aEUOp40Em6kCz/DJXXpCxdzs=";
    };
  
    nativeBuildInputs = [ cmake ];
