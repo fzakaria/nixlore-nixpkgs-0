@@ -1,52 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musikcube: replace `systemd` with `systemdLibs`
-Date: Fri, 21 Nov 2025 14:41:43 +0000
-Message-ID: <463765.patch.b2b8f2d1477b@nixpkgs.nixlore.dev>
-In-Reply-To: <463765@nixpkgs.nixlore.dev>
-References: <463765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nvidia-container-toolkit: wait for all device nodes to be present"
+Date: Fri, 21 Nov 2025 14:41:53 +0000
+Message-ID: <463702.r3493052475@nixpkgs.nixlore.dev>
+In-Reply-To: <463702@nixpkgs.nixlore.dev>
+References: <463702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463765/commits/b2b8f2d1477bbfe4a6289ab65726d5c2af2233ed
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463702#pullrequestreview-3493052475
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/musikcube/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mu/musikcube/package.nix b/pkgs/by-name/mu/musikcube/package.nix
-index b63be60731c8..1b5b833052c3 100644
---- a/pkgs/by-name/mu/musikcube/package.nix
-+++ b/pkgs/by-name/mu/musikcube/package.nix
-@@ -24,9 +24,8 @@
-   pulseaudio,
-   sndioSupport ? true,
-   sndio,
--  systemd,
--  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
--  coreaudioSupport ? stdenv.hostPlatform.isDarwin,
-+  systemdLibs,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
- }:
- 
- let
-@@ -39,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "clangen";
-     repo = "musikcube";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha512-qmoFMDmI4rvb5PrGgGoPlMwllG9H0B5uL4Xve/yQ8reQvQKIOWnt9e9oMm7gKO8eFAvFXiJLWUTpD3lTxZk1mQ==";
-   };
- 
-@@ -68,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     portaudio
-     taglib
-   ]
--  ++ lib.optionals systemdSupport [ systemd ]
-+  ++ lib.optionals systemdSupport [ systemdLibs ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     alsa-lib
-     pulseaudio
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
