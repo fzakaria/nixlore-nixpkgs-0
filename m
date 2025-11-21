@@ -1,38 +1,17 @@
-From: "emilylange" <git@emilylange.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] forgejo-lts: 11.0.7 -> 11.0.8
-Date: Fri, 21 Nov 2025 14:25:15 +0000
-Message-ID: <463758.patch.74a394b6f277@nixpkgs.nixlore.dev>
-In-Reply-To: <463758@nixpkgs.nixlore.dev>
-References: <463758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.5.1 -> 4.5.2
+Date: Fri, 21 Nov 2025 14:27:17 +0000
+Message-ID: <463722.r3492988359@nixpkgs.nixlore.dev>
+In-Reply-To: <463722@nixpkgs.nixlore.dev>
+References: <463722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463758/commits/74a394b6f2777b94114165d2bfe7458418713d3b
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463722#pullrequestreview-3492988359
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v11.0.8
+Approved.
 
-https://codeberg.org/forgejo/forgejo/src/commit/f4e3c0aaacd6a483f60115ac76dc3fcc29812116/release-notes-published/11.0.8.md
----
- pkgs/by-name/fo/forgejo/lts.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-index 74fd06a8370b..fed399a9e8f6 100644
---- a/pkgs/by-name/fo/forgejo/lts.nix
-+++ b/pkgs/by-name/fo/forgejo/lts.nix
-@@ -1,8 +1,8 @@
- import ./generic.nix {
--  version = "11.0.7";
--  hash = "sha256-svNysySAE50rgTXTyPiZDv0lQfYGgdgoc5+9GXxv3Bw=";
--  npmDepsHash = "sha256-1lY08jBTx3DRhoaup02076EL9n85y57WCsS/cNcM4aw=";
--  vendorHash = "sha256-Jh8u+iCBhYdKcLj4IzcKtJBnzvclvUeYbR/hjMN+cPs=";
-+  version = "11.0.8";
-+  hash = "sha256-KwVk4kRvrPQWsDWxX5L9pKjC+VwywLKKd2oYH+vlg74=";
-+  npmDepsHash = "sha256-Qs1aZxgjlsjdxfBpa4pOrwEfDfb/96L49uJd29Ysn/I=";
-+  vendorHash = "sha256-TVp4WxrGBlKVaPIbsj4EP/3pt5iseXLY7xIVum71ZXU=";
-   lts = true;
-   nixUpdateExtraArgs = [
-     "--override-filename"
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
