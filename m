@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] assorted UI applications: add man output
-Date: Wed, 19 Nov 2025 02:16:28 +0000
-Message-ID: <459890.merged.1763518588@nixpkgs.nixlore.dev>
-In-Reply-To: <459890@nixpkgs.nixlore.dev>
-References: <459890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/notify_push: add release notes entry
+Date: Fri, 21 Nov 2025 20:03:31 +0000
+Message-ID: <460044.merged.1763755411@nixpkgs.nixlore.dev>
+In-Reply-To: <460044@nixpkgs.nixlore.dev>
+References: <460044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460044
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f09e2335e49f8ab3a5c5f5deb72cb3834c16ef11.
+Merged into master as a1621a64af716b29e8065354defd3a938dafa623.
