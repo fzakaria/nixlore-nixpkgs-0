@@ -1,22 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
-Date: Fri, 21 Nov 2025 17:06:52 +0000
-Message-ID: <461021.rc2550434067@nixpkgs.nixlore.dev>
-In-Reply-To: <461021.rc2549637442@nixpkgs.nixlore.dev>
-References: <461021@nixpkgs.nixlore.dev> <461021.rc2549637442@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 17:18:28 +0000
+Message-ID: <461021.rc2550464579@nixpkgs.nixlore.dev>
+In-Reply-To: <461021.rc2549618216@nixpkgs.nixlore.dev>
+References: <461021@nixpkgs.nixlore.dev> <461021.rc2549618216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2550434067
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2550464579
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8121,6 +8123,10 @@ self: super: with self; {
+> diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+> @@ -64,20 +78,25 @@ buildPythonPackage rec {
 >  
->    langgraph-checkpoint = callPackage ../development/python-modules/langgraph-checkpoint { };
+>    enabledTestPaths = [ "tests/unit_tests" ];
 >  
-> +  langgraph-checkpoint-mongodb =
+> +  disabledTestPaths = [
+> +    # Expects a MongoDB cluster and are very slow
+> +    "tests/unit_tests/test_index.py"
 
-Re "don't add bloat" and "don't add if they have no consumers", see #387072
+Huh, they pass for me on `x86_64-linux`.
