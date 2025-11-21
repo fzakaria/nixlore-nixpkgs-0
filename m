@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 9.0.18 -> 9.0.19
-Date: Fri, 21 Nov 2025 20:11:55 +0000
-Message-ID: <463549.r3494218474@nixpkgs.nixlore.dev>
-In-Reply-To: <463549@nixpkgs.nixlore.dev>
-References: <463549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.prisma.prisma: 6.19.0 -> 7.0.0
+Date: Fri, 21 Nov 2025 20:12:52 +0000
+Message-ID: <463460.r3494221045@nixpkgs.nixlore.dev>
+In-Reply-To: <463460@nixpkgs.nixlore.dev>
+References: <463460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463549#pullrequestreview-3494218474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463460#pullrequestreview-3494221045
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
