@@ -1,15 +1,15 @@
-From: "ruiiiijiiiiang" <ruiiiijiiiiang@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] noxdir: 0.9.0 -> 0.10.0
-Date: Fri, 21 Nov 2025 02:57:27 +0000
-Message-ID: <463081.closed.1763693847@nixpkgs.nixlore.dev>
-In-Reply-To: <463081@nixpkgs.nixlore.dev>
-References: <463081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: enable firewalld support
+Date: Fri, 21 Nov 2025 03:02:58 +0000
+Message-ID: <463498.c3561119280@nixpkgs.nixlore.dev>
+In-Reply-To: <463498@nixpkgs.nixlore.dev>
+References: <463498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463081
-X-GitHub-Login: ruiiiijiiiiang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463498#issuecomment-3561119280
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Here shows it only has 374 rebuilds https://github.com/NixOS/nixpkgs/actions/runs/19540922250
