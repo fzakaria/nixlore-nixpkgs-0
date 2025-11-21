@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rendercanvas: 2.4.1 -> 2.4.2
-Date: Fri, 21 Nov 2025 20:33:09 +0000
-Message-ID: <463690.merged.1763757189@nixpkgs.nixlore.dev>
-In-Reply-To: <463690@nixpkgs.nixlore.dev>
-References: <463690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier: 9.10.3 -> 9.11.0
+Date: Fri, 21 Nov 2025 20:33:15 +0000
+Message-ID: <463597.c3564506812@nixpkgs.nixlore.dev>
+In-Reply-To: <463597@nixpkgs.nixlore.dev>
+References: <463597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463690
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463597#issuecomment-3564506812
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b95c8bdb49c8890257bbb7b93c3d99af4ba16ab.
+I don't know why the package continues to not operate properly under the `nixpkgs-review` shell, but pulling the branch directly the build and run stage works.
