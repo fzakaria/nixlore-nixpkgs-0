@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-playwright: 0.7.1 -> 0.7.2
-Date: Fri, 21 Nov 2025 20:46:19 +0000
-Message-ID: <463854.patch.7865b142d914@nixpkgs.nixlore.dev>
-In-Reply-To: <463854@nixpkgs.nixlore.dev>
-References: <463854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple-pictures: 1.2.0 -> 1.2.1
+Date: Fri, 21 Nov 2025 20:47:28 +0000
+Message-ID: <463835.r3494311154@nixpkgs.nixlore.dev>
+In-Reply-To: <463835@nixpkgs.nixlore.dev>
+References: <463835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463854/commits/7865b142d914f849fc8f3d188476525d911ad614
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463835#pullrequestreview-3494311154
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-playwright/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pytest-playwright/default.nix b/pkgs/development/python-modules/pytest-playwright/default.nix
-index a3e5c0e4035c..718f691f6b20 100644
---- a/pkgs/development/python-modules/pytest-playwright/default.nix
-+++ b/pkgs/development/python-modules/pytest-playwright/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-playwright";
--  version = "0.7.1";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "playwright-pytest";
-     tag = "v${version}";
--    hash = "sha256-5QkqOTS8+wMMJ3U8oKX9aQ6hwIChCYNojLqWpZVluXw=";
-+    hash = "sha256-FAG+lpo4cdfHSqQ1k0U2U0agTpUkEUIV+4veFijwR9A=";
-   };
- 
-   postPatch = ''
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
