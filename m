@@ -1,8 +1,8 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] greetd: only define legacy passthrus on `allowAliases`
-Date: Fri, 21 Nov 2025 18:58:27 +0000
-Message-ID: <462786.reopened.1763751507@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 19:11:11 +0000
+Message-ID: <462786.merged.1763752271@nixpkgs.nixlore.dev>
 In-Reply-To: <462786@nixpkgs.nixlore.dev>
 References: <462786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 9c22455a2dd6fd1e090241c53d49c9937845c797.
