@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprwire: 0.1.0 -> 0.1.1
-Date: Fri, 21 Nov 2025 11:33:18 +0000
-Message-ID: <462908.merged.1763724798@nixpkgs.nixlore.dev>
-In-Reply-To: <462908@nixpkgs.nixlore.dev>
-References: <462908@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merges failing repeatedly
+Date: Fri, 21 Nov 2025 12:48:05 +0000
+Message-ID: <462696.c3562891970@nixpkgs.nixlore.dev>
+In-Reply-To: <462696@nixpkgs.nixlore.dev>
+References: <462696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462908
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462696#issuecomment-3562891970
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b21a03ab75e7495625492c7fbc477a174337813.
+It's unclear why the periodic merges are working again right now. It could be that GitHub fixed this on their side, but didn't tell us (yet). Closing for now, we can re-open when the problem comes up again.
