@@ -1,39 +1,64 @@
 From: "fettgoenner" <paulmatti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] scipopt-scip: 9.2.4 -> 10.0.0
-Date: Fri, 21 Nov 2025 18:31:02 +0000
-Message-ID: <463827.patch.b80f23075dad@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] scipopt-gcg: 372 -> 4.0.0
+Date: Fri, 21 Nov 2025 18:31:03 +0000
+Message-ID: <463827.patch.6fe574fcfec7@nixpkgs.nixlore.dev>
 In-Reply-To: <463827@nixpkgs.nixlore.dev>
 References: <463827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827/commits/b80f23075dad2c7e90df9716f7ca4c5bc075e255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827/commits/6fe574fcfec78719d6f17f6de81620ff872e7b0b
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scipopt-scip/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scipopt-gcg/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scipopt-scip/package.nix b/pkgs/by-name/sc/scipopt-scip/package.nix
-index 6b07a7fe84b3..5636692d7c82 100644
---- a/pkgs/by-name/sc/scipopt-scip/package.nix
-+++ b/pkgs/by-name/sc/scipopt-scip/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/by-name/sc/scipopt-gcg/package.nix b/pkgs/by-name/sc/scipopt-gcg/package.nix
+index faae8574e8a7..44458717c88a 100644
+--- a/pkgs/by-name/sc/scipopt-gcg/package.nix
++++ b/pkgs/by-name/sc/scipopt-gcg/package.nix
+@@ -9,17 +9,18 @@
+   gmp,
+   bliss,
+   nauty,
++  mpfr,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "scipopt-scip";
--  version = "9.2.4";
-+  version = "10.0.0";
+   pname = "scipopt-gcg";
+-  version = "372-unstable-2025-10-11";
++  version = "4.0.0";
  
    src = fetchFromGitHub {
      owner = "scipopt";
-     repo = "scip";
--    tag = "v${lib.replaceStrings [ "." ] [ "" ] version}";
--    hash = "sha256-nwFRtP63/HPfk9JhcyLKApicgqE9IF+7s5MGGrVJrpM=";
+     repo = "gcg";
+-    rev = "83a2d210a03f920dd941d547da94867deb504882";
+-    hash = "sha256-wbzknCmwDhJ38gItA3DppJxSJfNK7NeIkxZVRd2kmp0=";
 +    tag = "v${version}";
-+    hash = "sha256-KW7N2ORspzkaR/gdU//p38BV4GyuhoSIVb6q9RTrCYQ=";
++    hash = "sha256-HMhb35Zkjt3yzYk6X1OfigZjJrLuelrkQyCBs/UpFjc=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+     gmp
+     bliss
+     nauty
++    mpfr
+   ];
+ 
+   # Fixing the error
+@@ -51,11 +53,6 @@ stdenv.mkDerivation rec {
+   '';
+   doCheck = true;
+ 
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 3.3)" "cmake_minimum_required(VERSION 3.10)"
+-  '';
+-
+   meta = {
+     maintainers = with lib.maintainers; [ fettgoenner ];
+     changelog = "https://gcg.or.rwth-aachen.de/doc-3.5.0/RN${lib.versions.major version}${lib.versions.minor version}.html";
