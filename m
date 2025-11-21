@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
-Date: Fri, 21 Nov 2025 07:45:49 +0000
-Message-ID: <463673.patch.1ba2f5bf9c01@nixpkgs.nixlore.dev>
-In-Reply-To: <463673@nixpkgs.nixlore.dev>
-References: <463673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: improve cache directory patch
+Date: Fri, 21 Nov 2025 07:46:37 +0000
+Message-ID: <463671.c3561835055@nixpkgs.nixlore.dev>
+In-Reply-To: <463671@nixpkgs.nixlore.dev>
+References: <463671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463673/commits/1ba2f5bf9c015a04571ffd14920d4f7358a96a19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463671#issuecomment-3561835055
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datalad-gooey/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tagging @jwiegley, @tandy-1000, and @Peronia . Thanks for reporting / reacting to the issues I mentioned above. Would you be able to test the changes to confirm they work in your setups? 
 
-diff --git a/pkgs/development/python-modules/datalad-gooey/default.nix b/pkgs/development/python-modules/datalad-gooey/default.nix
-index aa3fbd19957e..091f82ba47df 100644
---- a/pkgs/development/python-modules/datalad-gooey/default.nix
-+++ b/pkgs/development/python-modules/datalad-gooey/default.nix
-@@ -17,7 +17,7 @@
- buildPythonPackage {
-   pname = "datalad-gooey";
-   # many bug fixes on `master` but no new release
--  version = "unstable-2024-02-20";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Thanks!
