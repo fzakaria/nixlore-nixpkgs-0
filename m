@@ -1,13 +1,13 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud: build from source
-Date: Fri, 21 Nov 2025 14:30:53 +0000
-Message-ID: <442910.rc2549950872@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 16:58:55 +0000
+Message-ID: <442910.rc2550411844@nixpkgs.nixlore.dev>
 In-Reply-To: <442910.rc2549745530@nixpkgs.nixlore.dev>
 References: <442910@nixpkgs.nixlore.dev> <442910.rc2549745530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#discussion_r2549950872
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#discussion_r2550411844
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "refs/tags/v${version}";
 > +    fetchSubmodules = true;
 
-https://github.com/nextcloud/documentation/blob/stable31/.gitmodules, so we can remove that once 31 is dropped.
+Ah, nice. Lets add a comment so that we remember.
