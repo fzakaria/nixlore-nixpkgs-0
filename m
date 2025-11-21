@@ -1,17 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.pykrige:_1.7.2_=E2=86=92_1.7.3?=
-Date: Fri, 21 Nov 2025 08:07:29 +0000
-Message-ID: <462338.r3491621341@nixpkgs.nixlore.dev>
-In-Reply-To: <462338@nixpkgs.nixlore.dev>
-References: <462338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: pin GitHub source URLs to commits
+Date: Fri, 21 Nov 2025 08:16:38 +0000
+Message-ID: <462290.r3491647793@nixpkgs.nixlore.dev>
+In-Reply-To: <462290@nixpkgs.nixlore.dev>
+References: <462290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462338#pullrequestreview-3491621341
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462290#pullrequestreview-3491647793
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
