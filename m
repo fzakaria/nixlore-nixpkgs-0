@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
-Date: Fri, 21 Nov 2025 13:23:19 +0000
-Message-ID: <460529.rc2549752201@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 13:25:21 +0000
+Message-ID: <460529.rc2549757838@nixpkgs.nixlore.dev>
 In-Reply-To: <460529.patch.2718336490b5@nixpkgs.nixlore.dev>
 References: <460529@nixpkgs.nixlore.dev> <460529.patch.2718336490b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#discussion_r2549752201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#discussion_r2549757838
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
 > @@ -978,6 +978,126 @@ in
 > [...]
-> +              Use the string null to send no mails (disable mail delivery). This can be useful if mails should be sent via APIs and rendering messages is not necessary.
-> +            '';
 > +          };
-> +          mail_smtphost = lib.mkOption {
-> +            type = lib.types.str;
-> +            default = "127.0.0.1";
+> +          mail_smtpdebug = lib.mkOption {
+> +            type = lib.types.bool;
+> +            default = false;
 > +            description = ''
-> +              This depends on `mail_smtpmode`. Specify the IP address of your mail server host. This may contain multiple hosts separated by a semicolon. If you need to specify the port number, append it to the IP address separated by a colon, like this: `127.0.0.1:24`.
+> +              Enable SMTP class debugging.
+> +              `loglevel` will likely need to be adjusted too. See docs:
+> +              https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/email_configuration.html#enabling-debug-mode
 
-Uhm, what will happen if you specify both `mail_smtpport` and `127.0.0.1:24` as smtphost?
+Specifying it like this results in a non-clickable link in the rendered manual.
+I think wrapping in `<`/`>` is an option (or use proper markdown links which is probably nicer anyways given the length of the URL).
