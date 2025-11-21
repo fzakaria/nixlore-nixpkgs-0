@@ -1,46 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecspresso: 2.6.3 -> 2.6.4
-Date: Fri, 21 Nov 2025 20:37:31 +0000
-Message-ID: <463853.patch.fc69d3a8b279@nixpkgs.nixlore.dev>
-In-Reply-To: <463853@nixpkgs.nixlore.dev>
-References: <463853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cutadapt: init at 5.2
+Date: Fri, 21 Nov 2025 20:38:47 +0000
+Message-ID: <463556.c3564526502@nixpkgs.nixlore.dev>
+In-Reply-To: <463556@nixpkgs.nixlore.dev>
+References: <463556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463853/commits/fc69d3a8b27958e4e87bbf26b1c789f5915940ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463556#issuecomment-3564526502
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecspresso/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ec/ecspresso/package.nix b/pkgs/by-name/ec/ecspresso/package.nix
-index c05d90e3f81b..a081936553e9 100644
---- a/pkgs/by-name/ec/ecspresso/package.nix
-+++ b/pkgs/by-name/ec/ecspresso/package.nix
-@@ -7,20 +7,20 @@
- 
- buildGoModule rec {
-   pname = "ecspresso";
--  version = "2.6.3";
-+  version = "2.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "kayac";
-     repo = "ecspresso";
-     tag = "v${version}";
--    hash = "sha256-ZruQx2Nm/1An9yGNhQ/2Kbah4eSFBD/pp3c6WZIBGXA=";
-+    hash = "sha256-7Lli3PQZDmMBzgVbHy8ayweK+yn23IVqPTI6M+Un5i0=";
-   };
- 
-   subPackages = [
-     "cmd/ecspresso"
-   ];
- 
--  vendorHash = "sha256-oq2BOzSHwAq/gNBknwm1LXUKu+est/kjM1jlVBvQZbg=";
-+  vendorHash = "sha256-UkfkCEyHwxOEEVcxtsMdeRuJhQqW3vLHEDf8+O82zs4=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 463556`
+Commit: [`54d34e210907a49bb8377a4eb9e107e4f51308fe`](https://github.com/NixOS/nixpkgs/commit/54d34e210907a49bb8377a4eb9e107e4f51308fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54d34e210907a49bb8377a4eb9e107e4f51308fe..pull/463556/head))
+Merge: [`229044384ef272e11491e3df85b50906b6d58bec`](https://github.com/NixOS/nixpkgs/commit/229044384ef272e11491e3df85b50906b6d58bec)
+
+Logs: https://github.com/Kupac/nixpkgs-review-gha/actions/runs/19582673661
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- cutadapt
+- cutadapt.dist
+- python312Packages.dnaio
+- python312Packages.dnaio.dist
+- python312Packages.xopen
+- python312Packages.xopen.dist
+- python313Packages.dnaio
+- python313Packages.dnaio.dist
+- python313Packages.xopen
+- python313Packages.xopen.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- cutadapt
+- cutadapt.dist
+- python312Packages.dnaio
+- python312Packages.dnaio.dist
+- python312Packages.xopen
+- python312Packages.xopen.dist
+- python313Packages.dnaio
+- python313Packages.dnaio.dist
+- python313Packages.xopen
+- python313Packages.xopen.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- cutadapt
+- cutadapt.dist
+- python312Packages.dnaio
+- python312Packages.dnaio.dist
+- python312Packages.xopen
+- python312Packages.xopen.dist
+- python313Packages.dnaio
+- python313Packages.dnaio.dist
+- python313Packages.xopen
+- python313Packages.xopen.dist
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
