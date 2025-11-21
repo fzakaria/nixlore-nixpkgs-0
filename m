@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: 5.1.2 -> 5.1.3
-Date: Fri, 21 Nov 2025 20:08:02 +0000
-Message-ID: <463734.merged.1763755682@nixpkgs.nixlore.dev>
-In-Reply-To: <463734@nixpkgs.nixlore.dev>
-References: <463734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: remove unused `systemd` parameter
+Date: Fri, 21 Nov 2025 20:08:52 +0000
+Message-ID: <463766.r3494209156@nixpkgs.nixlore.dev>
+In-Reply-To: <463766@nixpkgs.nixlore.dev>
+References: <463766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463734
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463766#pullrequestreview-3494209156
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68a4b041815a08a0fd3614deece09b5988a24636.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
