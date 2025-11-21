@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeone: 1.11.3 -> 1.12.1
-Date: Fri, 21 Nov 2025 19:50:45 +0000
-Message-ID: <463843.patch.30509365484e@nixpkgs.nixlore.dev>
-In-Reply-To: <463843@nixpkgs.nixlore.dev>
-References: <463843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 142.0.7444.162-1 -> 142.0.7444.175-1
+Date: Fri, 21 Nov 2025 19:52:54 +0000
+Message-ID: <463798.r3494164790@nixpkgs.nixlore.dev>
+In-Reply-To: <463798@nixpkgs.nixlore.dev>
+References: <463798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463843/commits/30509365484ea52e66b427b8e079879d6a7e6809
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463798#pullrequestreview-3494164790
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubeone/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ku/kubeone/package.nix b/pkgs/by-name/ku/kubeone/package.nix
-index 58da9e54c13b..7bb52508115d 100644
---- a/pkgs/by-name/ku/kubeone/package.nix
-+++ b/pkgs/by-name/ku/kubeone/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "kubeone";
--  version = "1.11.3";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubermatic";
-     repo = "kubeone";
-     rev = "v${version}";
--    hash = "sha256-afAyjBalBdWAnTAedAYh3GslLx//aAHQAsEbBIpiczg=";
-+    hash = "sha256-X2OJZMuj+GxoApaHJSIBbanYXebnU7w+Gq1fHDvpxbw=";
-   };
- 
--  vendorHash = "sha256-Wnnwp1GRlE1q8MSc23pOmSn9fKu5uHVzkivfuF2lnEk=";
-+  vendorHash = "sha256-4thcMvdS2oxBai+3aOUPXd5T6f2DcW0Mm1d3y/DMGFc=";
- 
-   ldflags = [
-     "-s"
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/l90m0ychv2nz8y74bbak236pkrdvq3d7-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463798`
+Commit: `2204bad64ddb5eda941b139cfc6e0e582407bd8f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
