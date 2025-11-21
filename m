@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twilio-cli: 6.2.0 -> 6.2.1
-Date: Fri, 21 Nov 2025 20:19:58 +0000
-Message-ID: <463464.merged.1763756398@nixpkgs.nixlore.dev>
-In-Reply-To: <463464@nixpkgs.nixlore.dev>
-References: <463464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: 0.1.33494 -> 0.1.33721
+Date: Fri, 21 Nov 2025 20:20:34 +0000
+Message-ID: <463450.r3494240161@nixpkgs.nixlore.dev>
+In-Reply-To: <463450@nixpkgs.nixlore.dev>
+References: <463450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463450#pullrequestreview-3494240161
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bac36623b9ec9b8492e33bb3e599e4dfe094d0a4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
