@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.1.4 -> 3.1.5
-Date: Fri, 21 Nov 2025 20:45:02 +0000
-Message-ID: <463586.merged.1763757902@nixpkgs.nixlore.dev>
-In-Reply-To: <463586@nixpkgs.nixlore.dev>
-References: <463586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] happy: fix for justStaticExecutables
+Date: Fri, 21 Nov 2025 20:45:52 +0000
+Message-ID: <463718.merged.1763757952@nixpkgs.nixlore.dev>
+In-Reply-To: <463718@nixpkgs.nixlore.dev>
+References: <463718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463586
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463718
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7369f1fa0a630d533c34b3d767db6eb3c1562a35.
+Merged into staging-25.11 as 2db559d0ef0cd131b1c8041e847499630882a6b0.
