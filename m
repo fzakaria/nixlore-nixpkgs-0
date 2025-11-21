@@ -1,48 +1,16 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Sposito" <Sposito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grafana: turn off vendor telemetry
-Date: Fri, 21 Nov 2025 14:11:36 +0000
-Message-ID: <463756.patch.556233cc554d@nixpkgs.nixlore.dev>
-In-Reply-To: <463756@nixpkgs.nixlore.dev>
-References: <463756@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-container-toolkit: Boot deadlock with udev and wait-for-nvidia-devices in 1.18.0
+Date: Fri, 21 Nov 2025 14:14:20 +0000
+Message-ID: <463645.c3563196227@nixpkgs.nixlore.dev>
+In-Reply-To: <463645@nixpkgs.nixlore.dev>
+References: <463645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463756/commits/556233cc554d8737d1909da5e9cdf668a2e364c5
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463645#issuecomment-3563196227
+X-GitHub-Login: Sposito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should really be opt-in rather than opt-out.
-
-Closes #463514
----
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- nixos/modules/services/monitoring/grafana.nix     | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 142679661d68..cc16360be7ea 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -475,6 +475,8 @@ and [release notes for v18](https://goteleport.com/docs/changelog/#1800-070325).
- 
- - `services.restic.backups` now includes a `command` option for passing a command to the [--stdin-from-command](https://github.com/restic/restic/pull/4410) flag.
- 
-+- `services.grafana` does no longer send usage statistics by default.
-+
- - `services.postsrsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.postsrsd.configurePostfix](#opt-services.postsrsd.configurePostfix) option.
- 
- - `services.pfix-srsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.pfix-srsd.configurePostfix](#opt-services.pfix-srsd.configurePostfix) option.
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 46da20bec8ad..edcfc592d0d1 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -1267,7 +1267,7 @@ in
-                 No IP addresses are being tracked, only simple counters to track running instances, versions, dashboard and error counts.
-                 Counters are sent every 24 hours.
-               '';
--              default = true;
-+              default = false;
-               type = types.bool;
-             };
- 
+Lucky me a fix is already available, I was having this issue at boot here just this morning  [Ryzen 7 5700G + B450m + RTX 3090]
+[Rebuilding now ](https://git.sr.ht/~sposito/nix-conf/commit/114cadcd647a8b99fb2409558949cfbe18269499) with c94dd0f69e216e2e71b7661119d96daec1bcc583   ,  I can report any logs if it would help at any capacity, cheers!
