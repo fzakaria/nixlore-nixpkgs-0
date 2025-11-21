@@ -1,30 +1,28 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nextcloud30: mark as eol
-Date: Fri, 21 Nov 2025 15:51:06 +0000
-Message-ID: <463789.patch.bee8b571d14b@nixpkgs.nixlore.dev>
-In-Reply-To: <463789@nixpkgs.nixlore.dev>
-References: <463789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: fix build
+Date: Fri, 21 Nov 2025 15:51:19 +0000
+Message-ID: <463744.c3563611470@nixpkgs.nixlore.dev>
+In-Reply-To: <463744@nixpkgs.nixlore.dev>
+References: <463744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463789/commits/bee8b571d14b3bbf8a965354e9e85df74f29787c
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463744#issuecomment-3563611470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index c8f4237f642a..2bfb1a34e6f3 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -63,6 +63,7 @@ in
-     version = "30.0.17";
-     hash = "sha256-r6VXKO0KFyV4A9Njc1UfD+Qp3RSr6kEKJGJubKQkIxs=";
-     packages = nextcloud30Packages;
-+    eol = true;
-   };
- 
-   nextcloud31 = generic {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
