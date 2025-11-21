@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mrtg: gcc14 broke detection of print format specifiers
-Date: Tue, 18 Nov 2025 22:47:50 +0000
-Message-ID: <453032.c3549748123@nixpkgs.nixlore.dev>
-In-Reply-To: <453032@nixpkgs.nixlore.dev>
-References: <453032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kikoplay: 1.0.3 -> 2.0.0
+Date: Fri, 21 Nov 2025 07:36:47 +0000
+Message-ID: <452830.c3561811010@nixpkgs.nixlore.dev>
+In-Reply-To: <452830@nixpkgs.nixlore.dev>
+References: <452830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453032#issuecomment-3549748123
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452830#issuecomment-3561811010
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #463027
+I notice nothing blocking this.
