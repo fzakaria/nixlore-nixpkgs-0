@@ -1,51 +1,80 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.22.2390 -> 0.24.420
-Date: Fri, 21 Nov 2025 03:05:37 +0000
-Message-ID: <457986.c3561123659@nixpkgs.nixlore.dev>
-In-Reply-To: <457986@nixpkgs.nixlore.dev>
-References: <457986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mkdocs-glightbox 0.4.0 -> 0.5.2
+Date: Fri, 21 Nov 2025 09:27:42 +0000
+Message-ID: <457858.c3562145314@nixpkgs.nixlore.dev>
+In-Reply-To: <457858@nixpkgs.nixlore.dev>
+References: <457858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457986#issuecomment-3561123659
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457858#issuecomment-3562145314
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 457986`
-Commit: [`34d7c66d2fd32ddef6832a94f64a8e2564093dc8`](https://github.com/NixOS/nixpkgs/commit/34d7c66d2fd32ddef6832a94f64a8e2564093dc8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34d7c66d2fd32ddef6832a94f64a8e2564093dc8..pull/457986/head))
-Merge: [`f440c8e1e26f859c3290fafbea95871b7d1988bd`](https://github.com/NixOS/nixpkgs/commit/f440c8e1e26f859c3290fafbea95871b7d1988bd)
-
-Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/19557441854
+Command: `nixpkgs-review pr 457858`
+Commit: `9fd2a267b7a1f6e867e7894752f7d27be531f0e8`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- jackett
+- lexbor
+- python312Packages.mkdocs-glightbox
+- python312Packages.mkdocs-glightbox.dist
+- python312Packages.selectolax
+- python312Packages.selectolax.dist
+- python313Packages.mkdocs-glightbox
+- python313Packages.mkdocs-glightbox.dist
+- python313Packages.selectolax
+- python313Packages.selectolax.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- jackett
+- lexbor
+- python312Packages.mkdocs-glightbox
+- python312Packages.mkdocs-glightbox.dist
+- python312Packages.selectolax
+- python312Packages.selectolax.dist
+- python313Packages.mkdocs-glightbox
+- python313Packages.mkdocs-glightbox.dist
+- python313Packages.selectolax
+- python313Packages.selectolax.dist
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- jackett
+- lexbor
+- python312Packages.mkdocs-glightbox
+- python312Packages.mkdocs-glightbox.dist
+- python312Packages.selectolax
+- python312Packages.selectolax.dist
+- python313Packages.mkdocs-glightbox
+- python313Packages.mkdocs-glightbox.dist
+- python313Packages.selectolax
+- python313Packages.selectolax.dist
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 9 packages built:
 
-- jackett
+- lexbor
+- python312Packages.mkdocs-glightbox
+- python312Packages.mkdocs-glightbox.dist
+- python312Packages.selectolax
+- python312Packages.selectolax.dist
+- python313Packages.mkdocs-glightbox
+- python313Packages.mkdocs-glightbox.dist
+- python313Packages.selectolax
+- python313Packages.selectolax.dist
