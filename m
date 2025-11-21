@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchnextcloudapp: allow convenient filtering in allowNonSourcePredicate
-Date: Fri, 21 Nov 2025 18:36:44 +0000
-Message-ID: <463347.c3564193722@nixpkgs.nixlore.dev>
-In-Reply-To: <463347@nixpkgs.nixlore.dev>
-References: <463347@nixpkgs.nixlore.dev>
+Subject: Re: git.hq.sig7.se blocks connections due to overly strict rate limits
+Date: Fri, 21 Nov 2025 18:38:46 +0000
+Message-ID: <463147.c3564198555@nixpkgs.nixlore.dev>
+In-Reply-To: <463147@nixpkgs.nixlore.dev>
+References: <463147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463347#issuecomment-3564193722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463147#issuecomment-3564198555
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can replace name with appName which would be less confusing overall I hope.
-
-Edit:
-
-```
-       Alternatively you can configure a predicate to allow specific packages:
-         { nixpkgs.config.allowNonSourcePredicate = pkg: builtins.elem (lib.getName pkg) [
-             "notify_push"
-           ];
-         }
-```
+🤔 do they have a download archive or snapshot? That would download less. Maybe we can pipe that through web.archive.org ?
