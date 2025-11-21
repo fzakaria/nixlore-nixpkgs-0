@@ -1,17 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-deepseek: 1.0.0 -> 1.0.1
-Date: Fri, 21 Nov 2025 22:48:28 +0000
-Message-ID: <462264.r3494619922@nixpkgs.nixlore.dev>
-In-Reply-To: <462264@nixpkgs.nixlore.dev>
-References: <462264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librechat: init
+Date: Fri, 21 Nov 2025 23:28:29 +0000
+Message-ID: <462287.rc2551203366@nixpkgs.nixlore.dev>
+In-Reply-To: <462287.patch.911e4c6578a3@nixpkgs.nixlore.dev>
+References: <462287@nixpkgs.nixlore.dev> <462287.patch.911e4c6578a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462264#pullrequestreview-3494619922
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#discussion_r2551203366
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
+> @@ -0,0 +1,232 @@
+> [...]
+> +      group = "librechat";
+> +      description = "LibreChat server user";
+> +    };
+> +
+> +    users.groups.librechat = lib.mkIf (cfg.user == "librechat") { };
+> +
+> +    # TODO: can we get the port using nix? where is the port even defined, what if the user change it?
+> +    services.librechat.env.MONGO_URI = lib.mkIf cfg.enableLocalDB "mongodb://localhost:27017";
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+> can we get the port using nix?
+
+You should be able to if you use ferretdb instead, it seems the option is exposed.
