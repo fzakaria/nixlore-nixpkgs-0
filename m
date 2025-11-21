@@ -1,28 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-vault: 1.1.4 -> 1.1.5
-Date: Fri, 21 Nov 2025 23:50:51 +0000
-Message-ID: <463795.c3565020034@nixpkgs.nixlore.dev>
-In-Reply-To: <463795@nixpkgs.nixlore.dev>
-References: <463795@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope: eval failure on aarch64-linux
+Date: Fri, 21 Nov 2025 23:51:23 +0000
+Message-ID: <463873.c3565020909@nixpkgs.nixlore.dev>
+In-Reply-To: <463873@nixpkgs.nixlore.dev>
+References: <463873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463795#issuecomment-3565020034
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463873#issuecomment-3565020909
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 wants to merge this PR.
+```
+nix-repl> lib.meta.availableOn "aarch64-linux" aapt
+false
+```
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yzhou216 is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+What's your `nixpkgs.hostPlatform` set to?
+
+EDIT: maybe I tested that incorrectly 🤔 
+
+EDIT2:
+
+```
+nix-repl> lib.meta.availableOn (lib.systems.elaborate "aarch64-linux") aapt
+false
+
+nix-repl> lib.meta.availableOn (lib.systems.elaborate "x86_64-linux") aapt
+true
+```
+
+the filter should be fine given it's using the elaborated system...
