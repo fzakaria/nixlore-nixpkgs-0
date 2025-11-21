@@ -1,42 +1,27 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyiceberg: update dependencies
-Date: Fri, 21 Nov 2025 15:32:58 +0000
-Message-ID: <463779.c3563525469@nixpkgs.nixlore.dev>
-In-Reply-To: <463779@nixpkgs.nixlore.dev>
-References: <463779@nixpkgs.nixlore.dev>
+Subject: Re: nixos/espanso: service requires restart after login
+Date: Fri, 21 Nov 2025 15:32:59 +0000
+Message-ID: <463578.c3563525561@nixpkgs.nixlore.dev>
+In-Reply-To: <463578@nixpkgs.nixlore.dev>
+References: <463578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463779#issuecomment-3563525469
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463578#issuecomment-3563525561
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The behavior in sway is actually much more weird and interesting than I had recognized.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The video below shows it's actually working in *every other* Wayland window (in this case Alacritty) that pops up.
 
-Command: `nixpkgs-review pr 463779`
-Commit: `2b2fb1c1dbc9ecc68d2ef2000d426b61f76b3fe4`
+https://github.com/user-attachments/assets/b98b8ab0-851d-4ed2-a045-2c0fb233a82a
 
----
-### `aarch64-linux`
+This one shows the same behavior with anyrun:
 
-  :white_check_mark: 5 packages built:
+https://github.com/user-attachments/assets/d3a4e057-9f86-4666-bd5b-d63b8f0b58b0
 
-- nixpkgs-manual
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
+Very bizarre, likely an upstream issue would be my guess (I'll start an issue there).
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
+Regardless, the associated PR should fix issues in most cases outside of sway.
