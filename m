@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: 1.11.0 -> 1.12.0
-Date: Fri, 21 Nov 2025 22:39:17 +0000
-Message-ID: <461796.r3494604284@nixpkgs.nixlore.dev>
-In-Reply-To: <461796@nixpkgs.nixlore.dev>
-References: <461796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubebuilder: 4.9.0 -> 4.10.1
+Date: Fri, 21 Nov 2025 22:42:55 +0000
+Message-ID: <461583.merged.1763764975@nixpkgs.nixlore.dev>
+In-Reply-To: <461583@nixpkgs.nixlore.dev>
+References: <461583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461796#pullrequestreview-3494604284
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461583
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into master as ef975de5ac44726dfd4b078658ad044f73c5e338.
