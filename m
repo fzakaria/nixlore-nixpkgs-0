@@ -1,27 +1,30 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
-Date: Fri, 21 Nov 2025 18:01:04 +0000
-Message-ID: <461021.rc2550564829@nixpkgs.nixlore.dev>
-In-Reply-To: <461021.rc2549597915@nixpkgs.nixlore.dev>
-References: <461021@nixpkgs.nixlore.dev> <461021.rc2549597915@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 18:18:44 +0000
+Message-ID: <461021.rc2550608631@nixpkgs.nixlore.dev>
+In-Reply-To: <461021.patch.fc3a6f76fe0f@nixpkgs.nixlore.dev>
+References: <461021@nixpkgs.nixlore.dev> <461021.patch.fc3a6f76fe0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2550564829
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2550608631
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-> @@ -56,6 +63,13 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
->      langchain
-> +    langchain-classic
-> +    langchain-community
-> +    langchain-ollama
-> +    langchain-openai
-> +    langchain-tests
-> +    lark
-> +    mongomock
+> +
+> +  # no pythonImportsCheck as this package does not provide any direct imports
+> +  pythonImportsCheck = [ "langgraph.checkpoint.mongodb" ];
+> +
+> +  meta = {
+> +    description = "Integrations between MongoDB, Atlas, LangChain, and LangGraph";
+> +    homepage = "https://github.com/langchain-ai/langchain-mongodb/tree/main/libs/langgraph-checkpoint-mongodb";
+> +    changelog = "https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/${src.tag}";
 
-And now I'm wondering how `pythonImportsCheck` missed these.
+
+```suggestion
+    changelog = "https://github.com/langchain-ai/langchain-mongodb/releases/tag/${src.tag}";
+```
