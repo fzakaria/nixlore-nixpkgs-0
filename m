@@ -1,37 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.vulkan_beta: 580.94.10 -> 580.94.11
-Date: Fri, 21 Nov 2025 22:09:21 +0000
-Message-ID: <463870.patch.5cfe2dde8850@nixpkgs.nixlore.dev>
-In-Reply-To: <463870@nixpkgs.nixlore.dev>
-References: <463870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabalSdist: remove ghc workaround
+Date: Fri, 21 Nov 2025 22:09:46 +0000
+Message-ID: <463824.r3494538445@nixpkgs.nixlore.dev>
+In-Reply-To: <463824@nixpkgs.nixlore.dev>
+References: <463824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463870/commits/5cfe2dde88507fa6c821dfd26daf488acb4b00e8
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463824#pullrequestreview-3494538445
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index a7ed20f09ea9..ba2a6be25cc7 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -121,11 +121,11 @@ rec {
-   # Vulkan developer beta driver
-   # See here for more information: https://developer.nvidia.com/vulkan-driver
-   vulkan_beta = generic rec {
--    version = "580.94.10";
-+    version = "580.94.11";
-     persistencedVersion = "580.95.05";
-     settingsVersion = "580.95.05";
--    sha256_64bit = "sha256-Wybq98YiRN93EXs+KAcvxpZFcEdMTGEr7igGOYy9nAg=";
--    openSha256 = "sha256-OIN6JkveBGTJ4MpLiBy/+NOXz9yIkB23rY2OTTddYWg=";
-+    sha256_64bit = "sha256-zcyK5mz8XubxdjdNbTJvaIHW1ehyV4jKZ8kNByKNDQU=";
-+    openSha256 = "sha256-Eb6RJo4u08lWp1cs8WBThPH7r90Pj6MPtUYI5N3rOEI=";
-     settingsSha256 = "sha256-F2wmUEaRrpR1Vz0TQSwVK4Fv13f3J9NJLtBe4UP2f14=";
-     persistencedSha256 = "sha256-QCwxXQfG/Pa7jSTBB0xD3lsIofcerAWWAHKvWjWGQtg=";
-     url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
