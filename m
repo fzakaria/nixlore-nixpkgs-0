@@ -1,13 +1,13 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
-Date: Fri, 21 Nov 2025 14:47:08 +0000
-Message-ID: <460529.rc2550002687@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 15:32:28 +0000
+Message-ID: <460529.rc2550148598@nixpkgs.nixlore.dev>
 In-Reply-To: <460529.rc2549752201@nixpkgs.nixlore.dev>
 References: <460529@nixpkgs.nixlore.dev> <460529.rc2549752201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#discussion_r2550002687
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#discussion_r2550148598
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            description = ''
 > +              This depends on `mail_smtpmode`. Specify the IP address of your mail server host. This may contain multiple hosts separated by a semicolon. If you need to specify the port number, append it to the IP address separated by a colon, like this: `127.0.0.1:24`.
 
-TBH I have no idea, this is just copied from the sample config docs. I suppose the mail_smtpport would act as a default and with the colon it would be possible to override it for each server.
+OK I see.
+
+We don't have much of a choice anyways.
