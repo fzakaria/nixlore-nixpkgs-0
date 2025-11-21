@@ -1,17 +1,17 @@
-From: "govindsi" <govindsi@users.noreply.github.com>
+From: "sdaqo" <sdaqo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.morse-driver: init at 1.16.4
-Date: Fri, 21 Nov 2025 12:24:24 +0000
-Message-ID: <458358.c3562807272@nixpkgs.nixlore.dev>
-In-Reply-To: <458358@nixpkgs.nixlore.dev>
-References: <458358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwsgi, nixos/librespeed: Replace lib.elem with lib.any for predicate matching
+Date: Fri, 21 Nov 2025 16:46:56 +0000
+Message-ID: <458135.r3493589226@nixpkgs.nixlore.dev>
+In-Reply-To: <458135@nixpkgs.nixlore.dev>
+References: <458135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458358#issuecomment-3562807272
-X-GitHub-Login: govindsi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458135#pullrequestreview-3493589226
+X-GitHub-Login: sdaqo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, the package looks fine, but the patch is quite big, and the fact that they haven't managed to update to support Linux 6.12 a year after it was released does not fill me with confidence for the future maintainability of this package, so I'll wait for a second opinion on whether this is something we feel we can maintain in Nixpkgs.
+Approved.
 
-Thanks @alyssais for the review comments. Right now I am keeping a downstream derivation and hoping to fetch from upstream Nixpkgs soon. As per Morsemicro, they will get this merged in upcoming release updates. @Ma27 @NeQuissimus and others any feedback, much appreciated.
+Reviewed-by: sdaqo <sdaqo@users.noreply.github.com>
