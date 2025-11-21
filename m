@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] networkmanager: enable firewalld support
-Date: Fri, 21 Nov 2025 03:11:03 +0000
-Message-ID: <463498.closed.1763694663@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 03:11:04 +0000
+Message-ID: <463498.reopened.1763694664@nixpkgs.nixlore.dev>
 In-Reply-To: <463498@nixpkgs.nixlore.dev>
 References: <463498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
