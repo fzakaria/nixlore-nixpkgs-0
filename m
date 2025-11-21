@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: broken after staging-next 2025-11-02 merge
-Date: Fri, 21 Nov 2025 03:48:39 +0000
-Message-ID: <461890.c3561260119@nixpkgs.nixlore.dev>
-In-Reply-To: <461890@nixpkgs.nixlore.dev>
-References: <461890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: enable vulkan support on darwin
+Date: Fri, 21 Nov 2025 06:33:17 +0000
+Message-ID: <462017.c3561617173@nixpkgs.nixlore.dev>
+In-Reply-To: <462017@nixpkgs.nixlore.dev>
+References: <462017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461890#issuecomment-3561260119
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462017#issuecomment-3561617173
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also able to reproduce the issue that @sableseyler is seeing, not able to find a workaround so far.
+What's the benefit of this? GTK4 already supports metal, while moltenvk doesn't seem like officially supported
