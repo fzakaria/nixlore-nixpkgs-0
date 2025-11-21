@@ -1,10 +1,12 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtvirtualkeyboard: cap build parallelism to 4
-Date: Fri, 21 Nov 2025 13:54:00 +0000
-Message-ID: <463753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.virtualkeyboard: cap build parallelism to 4
+Date: Fri, 21 Nov 2025 13:54:01 +0000
+Message-ID: <463753.patch.a9a250b78db3@nixpkgs.nixlore.dev>
+In-Reply-To: <463753@nixpkgs.nixlore.dev>
+References: <463753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463753/commits/a9a250b78db3b1168305db13e316281f99b9a260
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Possible workaround for https://github.com/NixOS/nixpkgs/issues/436698
 
-My (admittedly nonscientific) tests suggest the nondeterminism doesn't show up with up to 4 cores, and the additional benefit of more cores probably starts to taper off at that point anyway.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+My (admittedly nonscientific) tests suggest the nondeterminism
+doesn't show up with up to 4 cores, and the additional benefit
+of more cores probably starts to taper off at that point anyway.
 ---
+ pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463753
-base-commit: ce5cf49ad2bb5a60624a67a869994cabc3869b5d
+diff --git a/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix b/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
+index 4c9f449f5a19..038a868e8b14 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
+@@ -16,4 +16,8 @@ qtModule {
+     hunspell
+   ];
+   nativeBuildInputs = [ pkg-config ];
++  preBuild = ''
++    # Max 4 cores as workaround for https://github.com/NixOS/nixpkgs/issues/463706
++    NIX_BUILD_CORES=$(echo -ne "$NIX_BUILD_CORES\n4" | sort -n | head -1)
++  '';
+ }
