@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffoscope: fix aarch64-linux eval
-Date: Fri, 21 Nov 2025 23:53:05 +0000
-Message-ID: <463877.rc2551287421@nixpkgs.nixlore.dev>
-In-Reply-To: <463877.rc2551260605@nixpkgs.nixlore.dev>
-References: <463877@nixpkgs.nixlore.dev> <463877.rc2551260605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hercules-ci-agent: Fix build on aarch64-darwin
+Date: Fri, 21 Nov 2025 23:54:05 +0000
+Message-ID: <463879.closed.1763769245@nixpkgs.nixlore.dev>
+In-Reply-To: <463879@nixpkgs.nixlore.dev>
+References: <463879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463877#discussion_r2551287421
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aa/aapt/package.nix b/pkgs/by-name/aa/aapt/package.nix
-> @@ -52,11 +52,7 @@ stdenvNoCC.mkDerivation rec {
-> [...]
->      maintainers = with lib.maintainers; [ linsui ];
->      teams = [ lib.teams.android ];
-> -    platforms = lib.platforms.unix;
-> -    badPlatforms = [
-> -      # The linux executable only supports x86_64
-> -      "aarch64-linux"
-> -    ];
-> +    platforms = [ "x86_64-linux" ];
-
-Fixed
+Closed without merging.
