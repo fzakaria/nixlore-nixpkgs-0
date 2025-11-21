@@ -1,17 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
-Date: Fri, 21 Nov 2025 10:24:10 +0000
-Message-ID: <463430.rc2549272954@nixpkgs.nixlore.dev>
-In-Reply-To: <463430.patch.b0369b28e34e@nixpkgs.nixlore.dev>
-References: <463430@nixpkgs.nixlore.dev> <463430.patch.b0369b28e34e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chuffed: init at 0.13.2
+Date: Fri, 21 Nov 2025 10:42:04 +0000
+Message-ID: <463547.rc2549330948@nixpkgs.nixlore.dev>
+In-Reply-To: <463547.patch.2a4cf2bdd13c@nixpkgs.nixlore.dev>
+References: <463547@nixpkgs.nixlore.dev> <463547.patch.2a4cf2bdd13c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#discussion_r2549272954
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463547#discussion_r2549330948
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> diff --git a/pkgs/by-name/ch/chuffed/package.nix b/pkgs/by-name/ch/chuffed/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    cmake --build build -j $NIX_BUILD_CORES
+> +  '';
+> +
+> +  installPhase = ''
+> +    cmake --build build --target install
+> +  '';
 
-Put this in another commit. Others fine
+```suggestion
+```
+already default values when Cmake is in native inputs
