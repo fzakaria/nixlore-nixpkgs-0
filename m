@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1491 -> 3.1.1
-Date: Fri, 21 Nov 2025 16:27:30 +0000
-Message-ID: <463782.merged.1763742450@nixpkgs.nixlore.dev>
-In-Reply-To: <463782@nixpkgs.nixlore.dev>
-References: <463782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.35 -> 0.2.36
+Date: Fri, 21 Nov 2025 16:28:06 +0000
+Message-ID: <463785.r3493517030@nixpkgs.nixlore.dev>
+In-Reply-To: <463785@nixpkgs.nixlore.dev>
+References: <463785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463782
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463785#pullrequestreview-3493517030
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd22392ae1322533f3c30250f99eee81d3df279d.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
