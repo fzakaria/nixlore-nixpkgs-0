@@ -1,48 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.plexapi: modernize
-Date: Fri, 21 Nov 2025 14:58:04 +0000
-Message-ID: <463775.patch.b8a681ecf252@nixpkgs.nixlore.dev>
-In-Reply-To: <463775@nixpkgs.nixlore.dev>
-References: <463775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.*: refactor to modern conventions
+Date: Fri, 21 Nov 2025 14:58:14 +0000
+Message-ID: <463772.rc2550038524@nixpkgs.nixlore.dev>
+In-Reply-To: <463772.patch.d0ff9e414d5f@nixpkgs.nixlore.dev>
+References: <463772@nixpkgs.nixlore.dev> <463772.patch.d0ff9e414d5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463775/commits/b8a681ecf2520793b1924fcda78315a909403d8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463772#discussion_r2550038524
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plexapi/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/development/tcl-modules/by-name/it/itktcl/package.nix b/pkgs/development/tcl-modules/by-name/it/itktcl/package.nix
+> @@ -42,11 +42,11 @@ mkTclDerivation rec {
+> [...]
+>      homepage = "https://incrtcl.sourceforge.net/";
+>      description = "Mega-widget toolkit for incr Tk";
+> -    license = licenses.tcltk;
+> -    platforms = platforms.unix;
+> -    maintainers = with maintainers; [ thoughtpolice ];
+> +    license = lib.licenses.tcltk;
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [ thoughtpolice ];
 
-diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
-index c17dd19df0f2..fb3599fca048 100644
---- a/pkgs/development/python-modules/plexapi/default.nix
-+++ b/pkgs/development/python-modules/plexapi/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   requests,
-   setuptools,
-   tqdm,
-@@ -14,8 +13,6 @@ buildPythonPackage rec {
-   version = "4.17.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "pkkid";
-     repo = "python-plexapi";
-@@ -39,7 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python bindings for the Plex API";
-     homepage = "https://github.com/pkkid/python-plexapi";
--    changelog = "https://github.com/pkkid/python-plexapi/releases/tag/${version}";
-+    changelog = "https://github.com/pkkid/python-plexapi/releases/tag/${src.tag}";
-     license = licenses.bsd3;
-     maintainers = [ ];
-   };
+For consistency with the PR's goal of eliminating `with` statements from meta blocks, the maintainers field should be fully qualified as `lib.maintainers` instead of using `with lib.maintainers;`. Change to: `maintainers = [ lib.maintainers.thoughtpolice ];`
+```suggestion
+    maintainers = [ lib.maintainers.thoughtpolice ];
+```
