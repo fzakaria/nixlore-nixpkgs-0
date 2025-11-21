@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-do: 0.1.11 -> 0.1.12
-Date: Fri, 21 Nov 2025 10:03:53 +0000
-Message-ID: <463696.merged.1763719433@nixpkgs.nixlore.dev>
-In-Reply-To: <463696@nixpkgs.nixlore.dev>
-References: <463696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectralsuite: init at 2.2.0
+Date: Fri, 21 Nov 2025 10:03:54 +0000
+Message-ID: <463653.rc2549212245@nixpkgs.nixlore.dev>
+In-Reply-To: <463653@nixpkgs.nixlore.dev>
+References: <463653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463696
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463653#discussion_r2549212245
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a99e109b4a4b0af18351d1a52dfcc1057b8b1681.
+> diff --git a/pkgs/by-name/sp/SpectralSuite/package.nix b/pkgs/by-name/sp/SpectralSuite/package.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Collection of audio plugins for spectral manipulation";
+> +    longDescription = "Collection of audio plugins that utilise the FFT algorithm to manipulate the spectral components of the input audio";
+> +    homepage = "https://github.com/andrewreeman/spectralsuite";
+> +    platforms = [ "x86_64-linux" ];
+
+the upstream supports Mac btw. set this to `lib.platforms.linux ++ lib.platforms.darwin`, so that Ofborg or anyone with Nixpkgs-review could build it without manually editing this line. if some arch fails, only then remove it
