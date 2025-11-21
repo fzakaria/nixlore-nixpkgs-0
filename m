@@ -1,15 +1,27 @@
-From: "aashish2057" <aashish2057@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.78 -> 1.0.104
-Date: Fri, 21 Nov 2025 12:23:25 +0000
-Message-ID: <460710.c3562803390@nixpkgs.nixlore.dev>
-In-Reply-To: <460710@nixpkgs.nixlore.dev>
-References: <460710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
+Date: Fri, 21 Nov 2025 12:24:31 +0000
+Message-ID: <461021.rc2549597915@nixpkgs.nixlore.dev>
+In-Reply-To: <461021.patch.59ae77c9e1a3@nixpkgs.nixlore.dev>
+References: <461021@nixpkgs.nixlore.dev> <461021.patch.59ae77c9e1a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#issuecomment-3562803390
-X-GitHub-Login: aashish2057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#discussion_r2549597915
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there was a work around found in the nix-ai-tools [repo](https://github.com/numtide/nix-ai-tools/pull/1032/files)
+> diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+> @@ -56,6 +63,13 @@ buildPythonPackage rec {
+> [...]
+>      langchain
+> +    langchain-classic
+> +    langchain-community
+> +    langchain-ollama
+> +    langchain-openai
+> +    langchain-tests
+> +    lark
+> +    mongomock
+
+A few of these need to go in `dependencies`. Please check https://github.com/langchain-ai/langchain-mongodb/blob/libs/langchain-mongodb/v0.8.0/libs/langchain-mongodb/pyproject.toml.
