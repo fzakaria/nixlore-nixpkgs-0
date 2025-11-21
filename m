@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: add darwin support
-Date: Fri, 21 Nov 2025 13:52:10 +0000
-Message-ID: <442932.rc2549832428@nixpkgs.nixlore.dev>
-In-Reply-To: <442932.patch.b031816f58e7@nixpkgs.nixlore.dev>
-References: <442932@nixpkgs.nixlore.dev> <442932.patch.b031816f58e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: build from source
+Date: Fri, 21 Nov 2025 14:30:53 +0000
+Message-ID: <442910.rc2549950872@nixpkgs.nixlore.dev>
+In-Reply-To: <442910.rc2549745530@nixpkgs.nixlore.dev>
+References: <442910@nixpkgs.nixlore.dev> <442910.rc2549745530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442932#discussion_r2549832428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#discussion_r2549950872
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-> @@ -21,97 +21,139 @@
+> diff --git a/pkgs/servers/nextcloud/documentation.nix b/pkgs/servers/nextcloud/documentation.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +  undmg,
-> +  makeWrapper,
->  }:
-> -
-> -stdenv.mkDerivation (finalAttrs: {
-> +let
->    pname = "nextcloud-talk-desktop";
->    version = "2.0.3";
+> +  name = "nextcloud-documentation";
+> +
+> +  src = fetchFromGitHub {
+> +    inherit hash;
+> +    owner = "nextcloud";
+> +    repo = "documentation";
+> +    rev = "refs/tags/v${version}";
+> +    fetchSubmodules = true;
 
-```suggestion
-  version = "2.0.3";
-
-```
-please keep some new lines to make the code more readable
+https://github.com/nextcloud/documentation/blob/stable31/.gitmodules, so we can remove that once 31 is dropped.
