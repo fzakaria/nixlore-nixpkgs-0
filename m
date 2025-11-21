@@ -1,17 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: build from source
-Date: Fri, 21 Nov 2025 13:47:11 +0000
-Message-ID: <442910.c3563098471@nixpkgs.nixlore.dev>
-In-Reply-To: <442910@nixpkgs.nixlore.dev>
-References: <442910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: add darwin support
+Date: Fri, 21 Nov 2025 13:50:25 +0000
+Message-ID: <442932.rc2549827550@nixpkgs.nixlore.dev>
+In-Reply-To: <442932.patch.b031816f58e7@nixpkgs.nixlore.dev>
+References: <442932@nixpkgs.nixlore.dev> <442932.patch.b031816f58e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#issuecomment-3563098471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442932#discussion_r2549827550
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure why the eval is failing in CI, locally it's fine. Is this because of the IFD for catching missing hashes? I think I can remove it at this point, because the generate script will do everything correctly and the throws were only there to catch human mistakes.
+> diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
+> @@ -21,97 +21,139 @@
+> [...]
+> +
+> +    installPhase = ''
+> +      runHook preInstall
+> +
+> +      mkdir -p $out/{Applications,bin}
+> +      mv Nextcloud\ Talk.app/Contents $out/Applications/
+> +
+> +      makeWrapper $out/Applications/Contents/MacOS/Nextcloud\ Talk $out/bin/${pname}
 
-Yep, sounds plausible to me.
+```suggestion
+      makeWrapper $out/Applications/Contents/MacOS/Nextcloud\ Talk $out/bin/nextcloud-talk-desktop
+```
+this is an anti pattern we do not want to continue keep using
