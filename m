@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 25.40.35563.4 -> 25.44.36015.5
-Date: Fri, 21 Nov 2025 13:21:29 +0000
-Message-ID: <463626.merged.1763731289@nixpkgs.nixlore.dev>
-In-Reply-To: <463626@nixpkgs.nixlore.dev>
-References: <463626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] bcc: 0.34.0 -> 0.35.0
+Date: Fri, 21 Nov 2025 13:22:46 +0000
+Message-ID: <463745.c3563015785@nixpkgs.nixlore.dev>
+In-Reply-To: <463745@nixpkgs.nixlore.dev>
+References: <463745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463626
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463745#issuecomment-3563015785
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2dc0348d06156c6bbf7beedc26d5f6401b534c7.
+This fixes #463712 (running bcc with a recent kernel)
