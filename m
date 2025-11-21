@@ -1,30 +1,30 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tclPackages.*: refactor to modern conventions
-Date: Fri, 21 Nov 2025 14:58:14 +0000
-Message-ID: <463772.rc2550038524@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 14:58:15 +0000
+Message-ID: <463772.rc2550038551@nixpkgs.nixlore.dev>
 In-Reply-To: <463772.patch.d0ff9e414d5f@nixpkgs.nixlore.dev>
 References: <463772@nixpkgs.nixlore.dev> <463772.patch.d0ff9e414d5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463772#discussion_r2550038524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463772#discussion_r2550038551
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/it/itktcl/package.nix b/pkgs/development/tcl-modules/by-name/it/itktcl/package.nix
-> @@ -42,11 +42,11 @@ mkTclDerivation rec {
+> diff --git a/pkgs/development/tcl-modules/critcl/default.nix b/pkgs/development/tcl-modules/critcl/default.nix
+> @@ -37,12 +37,12 @@ mkTclDerivation rec {
 > [...]
->      homepage = "https://incrtcl.sourceforge.net/";
->      description = "Mega-widget toolkit for incr Tk";
+>      description = "Easily embed C code in Tcl";
+>      homepage = "https://andreas-kupries.github.io/critcl/";
 > -    license = licenses.tcltk;
-> -    platforms = platforms.unix;
-> -    maintainers = with maintainers; [ thoughtpolice ];
 > +    license = lib.licenses.tcltk;
-> +    platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [ thoughtpolice ];
+>      mainProgram = "critcl";
+> -    maintainers = with maintainers; [ fgaz ];
+> -    platforms = platforms.all;
+> +    maintainers = with lib.maintainers; [ fgaz ];
 
-For consistency with the PR's goal of eliminating `with` statements from meta blocks, the maintainers field should be fully qualified as `lib.maintainers` instead of using `with lib.maintainers;`. Change to: `maintainers = [ lib.maintainers.thoughtpolice ];`
+For consistency with the PR's goal of eliminating `with` statements from meta blocks, the maintainers field should be fully qualified as `lib.maintainers` instead of using `with lib.maintainers;`. Change to: `maintainers = [ lib.maintainers.fgaz ];`
 ```suggestion
-    maintainers = [ lib.maintainers.thoughtpolice ];
+    maintainers = [ lib.maintainers.fgaz ];
 ```
