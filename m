@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] bcc: 0.34.0 -> 0.35.0
-Date: Sat, 22 Nov 2025 06:18:36 +0000
-Message-ID: <463745.c3565795022@nixpkgs.nixlore.dev>
-In-Reply-To: <463745@nixpkgs.nixlore.dev>
-References: <463745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-assistant: 2025.11.2 -> 2025.11.3
+Date: Sat, 22 Nov 2025 06:22:50 +0000
+Message-ID: <463875.merged.1763792570@nixpkgs.nixlore.dev>
+In-Reply-To: <463875@nixpkgs.nixlore.dev>
+References: <463875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463745#issuecomment-3565795022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@martinetd wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: martinetd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: martinetd is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+Merged into master as f10d7b49e743fe1117d59a6ddeb23b5a4d4f49c5.
