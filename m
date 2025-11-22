@@ -1,58 +1,48 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/programs/fish: use `runCommandLocal` consistently
-Date: Sat, 22 Nov 2025 18:31:32 +0000
-Message-ID: <464063.patch.deecb455feb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/programs/fish: cleanup formatting
+Date: Sat, 22 Nov 2025 18:31:33 +0000
+Message-ID: <464063.patch.713857fff6a5@nixpkgs.nixlore.dev>
 In-Reply-To: <464063@nixpkgs.nixlore.dev>
 References: <464063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464063/commits/deecb455feb32d3e19eaa8723d55bd88cf55bfc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464063/commits/713857fff6a57661fca973a5a3a72b8a66e41b62
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/fish.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ nixos/modules/programs/fish.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index e641167099be..b6d523d52f57 100644
+index b6d523d52f57..288e2875586d 100644
 --- a/nixos/modules/programs/fish.nix
 +++ b/nixos/modules/programs/fish.nix
-@@ -30,7 +30,7 @@ let
-   # See https://github.com/fish-shell/fish-shell/issues/12079
-   indentFishFile =
-     name: text:
--    pkgs.runCommand name {
-+    pkgs.runCommandLocal name {
-       nativeBuildInputs = [ cfg.package ];
-       inherit text;
-       passAsFile = [ "text" ];
-@@ -49,8 +49,7 @@ let
+@@ -7,7 +7,6 @@
  
-   babelfishTranslate =
-     path: name:
--    pkgs.runCommand "${name}.fish" {
--      preferLocalBuild = true;
-+    pkgs.runCommandLocal "${name}.fish" {
+ let
+   cfge = config.environment;
+-
+   cfg = config.programs.fish;
+ 
+   fishAbbrs = lib.concatStringsSep "\n" (
+@@ -21,9 +20,7 @@ let
+   );
+ 
+   envShellInit = pkgs.writeText "shellInit" cfge.shellInit;
+-
+   envLoginShellInit = pkgs.writeText "loginShellInit" cfge.loginShellInit;
+-
+   envInteractiveShellInit = pkgs.writeText "interactiveShellInit" cfge.interactiveShellInit;
+ 
+   # Need to use --no-config to prevent fish_indent from trying to read from config
+@@ -52,7 +49,6 @@ let
+     pkgs.runCommandLocal "${name}.fish" {
        nativeBuildInputs = [ pkgs.babelfish ];
      } "babelfish < ${path} > $out;";
- 
-@@ -275,7 +274,7 @@ in
-             };
-             generateCompletions =
-               package:
--              pkgs.runCommand
-+              pkgs.runCommandLocal
-                 (
-                   with lib.strings;
-                   let
-@@ -287,7 +286,6 @@ in
-                 (
-                   {
-                     inherit package;
--                    preferLocalBuild = true;
-                   }
-                   // lib.optionalAttrs (package ? meta.priority) { meta.priority = package.meta.priority; }
-                 )
+-
+ in
+ {
+   options = {
