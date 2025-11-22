@@ -1,59 +1,106 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "kosumi" <chankocyo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] replibyte: fix build
-Date: Sat, 22 Nov 2025 15:32:00 +0000
-Message-ID: <464027@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] code-rs: init at 0.5.2
+Date: Sat, 22 Nov 2025 15:32:01 +0000
+Message-ID: <464026.patch.70541d97ff8b@nixpkgs.nixlore.dev>
+In-Reply-To: <464026@nixpkgs.nixlore.dev>
+References: <464026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464027
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464026/commits/70541d97ff8b9ab8167fd17a78ba2db9ede4bc36
+X-GitHub-Login: kosumic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
--  replibyte: fix build failure due to undefined __rust_probestack
-
-Also applied prior work from #408913 to simplify the derivation.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/457852
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/co/code-rs/package.nix | 81 +++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/co/code-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464027
-base-commit: 2af3b5346fb5c8d06d7af9c381754c20f7181e49
+diff --git a/pkgs/by-name/co/code-rs/package.nix b/pkgs/by-name/co/code-rs/package.nix
+new file mode 100644
+index 000000000000..cae6df54f8a4
+--- /dev/null
++++ b/pkgs/by-name/co/code-rs/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  makeBinaryWrapper,
++  nix-update-script,
++  pkg-config,
++  openssl,
++  ripgrep,
++  versionCheckHook,
++  installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "code-rs";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "just-every";
++    repo = "code";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-YKzhP3ARVb4pmpDYGshIPwcF68D9WazTTuynaz46414=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/code-rs";
++
++  cargoHash = "sha256-EbiVllbKe1qgYlqCB/Dk4KS+/7O0yeDJbwhsM9hS4FE=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeBinaryWrapper
++    pkg-config
++  ];
++
++  buildInputs = [ openssl ];
++
++  # NOTE: part of the test suite requires access to networking, local shells,
++  # apple system configuration, etc. since this is a very fast moving target
++  # (for now), with releases happening every other day, constantly figuring out
++  # which tests need to be skipped, or finding workarounds, was too burdensome,
++  # and in practice not adding any real value. this decision may be reversed in
++  # the future once this software stabilizes.
++  doCheck = false;
++
++  postInstall = lib.optionalString installShellCompletions ''
++    mv $out/bin/code $out/bin/coder
++    installShellCompletion --cmd coder \
++      --bash <($out/bin/coder completion bash) \
++      --fish <($out/bin/coder completion fish) \
++      --zsh <($out/bin/coder completion zsh)
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/coder --prefix PATH : ${lib.makeBinPath [ ripgrep ]}
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ ];
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^rust-v(\\d+\\.\\d+\\.\\d+)$"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Lightweight coding agent that runs in your terminal";
++    homepage = "https://github.com/just-every/code";
++    changelog = "https://raw.githubusercontent.com/just-every/code/refs/tags/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    mainProgram = "coder";
++    maintainers = with lib.maintainers; [
++      kosumi
++    ];
++    platforms = lib.platforms.unix;
++  };
++})
