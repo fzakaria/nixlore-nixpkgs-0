@@ -1,33 +1,57 @@
-From: "Ivan Kovalev" <ivan4kovalev@gmail.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/cloudflare-ddns: fix module description
-Date: Sat, 22 Nov 2025 11:49:04 +0000
-Message-ID: <463976.patch.15e8c15c75c1@nixpkgs.nixlore.dev>
-In-Reply-To: <463976@nixpkgs.nixlore.dev>
-References: <463976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] detect: init at 0.3.0
+Date: Sat, 22 Nov 2025 11:50:14 +0000
+Message-ID: <463977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463976/commits/15e8c15c75c19424927d58fc07c9b1cbec656550
-X-GitHub-Login: shokerplz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463977
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/cloudflare-ddns.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+`detect` is a replacement for find/grep using an expression language.
 
-diff --git a/nixos/modules/services/networking/cloudflare-ddns.nix b/nixos/modules/services/networking/cloudflare-ddns.nix
-index dce267cce03b..438794dc5dd7 100644
---- a/nixos/modules/services/networking/cloudflare-ddns.nix
-+++ b/nixos/modules/services/networking/cloudflare-ddns.nix
-@@ -22,9 +22,8 @@ in
-       description = ''
-         Path to a file containing the Cloudflare API authentication token.
-         The file content should be in the format `CLOUDFLARE_API_TOKEN=YOUR_SECRET_TOKEN`.
--        The service user `${cfg.user}` needs read access to this file.
-+        The service user needs read access to this file.
-         Ensure permissions are secure (e.g., `0400` or `0440`) and ownership is appropriate
--        (e.g., `owner = root`, `group = ${cfg.group}`).
-         Using `CLOUDFLARE_API_TOKEN` is preferred over the deprecated `CF_API_TOKEN`.
-       '';
-       example = "/run/secrets/cloudflare-ddns-token";
+https://github.com/inanna-malick/detect/
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463977
+base-commit: c32b27acd5b8d6817fc23d8915d3015cf9231b2d
