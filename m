@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/github-script/bot: skip expired artifacts, log PR author; ci/github-script/reviewers: convert all usernames to lowercase
-Date: Sat, 22 Nov 2025 20:20:54 +0000
-Message-ID: <464046.c3567020048@nixpkgs.nixlore.dev>
-In-Reply-To: <464046@nixpkgs.nixlore.dev>
-References: <464046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blosc2: 3.11.0 -> 3.11.1
+Date: Sat, 22 Nov 2025 20:22:09 +0000
+Message-ID: <463938.merged.1763842929@nixpkgs.nixlore.dev>
+In-Reply-To: <463938@nixpkgs.nixlore.dev>
+References: <463938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464046#issuecomment-3567020048
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463938
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow, thanks GitHub. I would have *really* expected the merge queue to be cancelled on another push...
-
-I agree this change makes sense additionally, if you could open another PR that would be great. I'll fix the backport in the meantime.
+Merged into master as f4842ba943599148d5746fc4879cd6887d92c2cd.
