@@ -1,15 +1,27 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.2.35 -> 0.2.36
-Date: Sat, 22 Nov 2025 11:17:44 +0000
-Message-ID: <463785.c3566580236@nixpkgs.nixlore.dev>
-In-Reply-To: <463785@nixpkgs.nixlore.dev>
-References: <463785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hercules-ci-agent: Fix build on aarch64-darwin
+Date: Sat, 22 Nov 2025 11:25:13 +0000
+Message-ID: <463879.rc2553063154@nixpkgs.nixlore.dev>
+In-Reply-To: <463879.rc2552823055@nixpkgs.nixlore.dev>
+References: <463879@nixpkgs.nixlore.dev> <463879.rc2552823055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463785#issuecomment-3566580236
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463879#discussion_r2553063154
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -277,6 +277,20 @@
+> [...]
+> +      # it during Template Haskell compilation on Darwin.
+> +      # See https://github.com/NixOS/nixpkgs/issues/461651
+> +      ++
+> +        lib.optionals
+> +          (
+> +            stdenv.targetPlatform.isDarwin
+> +            && lib.versionAtLeast version "9.10"
+> +            && lib.versionOlder version "9.11"
+
+I was mostly trying to avoid more rebuilds. I'll try 9.12
