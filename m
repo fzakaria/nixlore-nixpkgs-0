@@ -1,47 +1,19 @@
-From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: add missing runtime geo deps
-Date: Sat, 22 Nov 2025 14:11:43 +0000
-Message-ID: <464007.patch.b7e4c0b382f6@nixpkgs.nixlore.dev>
-In-Reply-To: <464007@nixpkgs.nixlore.dev>
-References: <464007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-awscrt: 0.28.4 -> 0.29.0
+Date: Sat, 22 Nov 2025 14:12:00 +0000
+Message-ID: <463984.r3496772320@nixpkgs.nixlore.dev>
+In-Reply-To: <463984@nixpkgs.nixlore.dev>
+References: <463984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464007/commits/b7e4c0b382f6ffdbb8a3f3795ebed956f3a7c8ea
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463984#pullrequestreview-3496772320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This solves the following error when opening location picker:
+Approved.
 
-```
-Could not load 'libgeoclue-2.so.0'! Error: libgeoclue-2.so.0: cannot open shared object file: No such file or directory
-```
----
- .../telegram/telegram-desktop/default.nix                   | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Change looks good to me.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 96b84b979a89..85597e015e99 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -14,6 +14,7 @@
-   libjxl,
-   wrapGAppsHook3,
-   wrapQtAppsHook,
-+  geoclue2,
-   glib-networking,
-   webkitgtk_4_1,
-   withWebkit ? true,
-@@ -53,7 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "--prefix"
-     "LD_LIBRARY_PATH"
-     ":"
--    (lib.makeLibraryPath [ webkitgtk_4_1 ])
-+    (lib.makeLibraryPath [
-+      geoclue2
-+      webkitgtk_4_1
-+    ])
-   ];
- 
-   dontUnpack = true;
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
