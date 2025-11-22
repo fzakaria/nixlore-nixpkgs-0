@@ -1,34 +1,36 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.licenses.x11NoPermitPersons: add
-Date: Sat, 22 Nov 2025 21:31:40 +0000
-Message-ID: <464106.patch.7e68960d7ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libxinerama: resolve license todo
+Date: Sat, 22 Nov 2025 21:31:41 +0000
+Message-ID: <464106.patch.37a749b64acc@nixpkgs.nixlore.dev>
 In-Reply-To: <464106@nixpkgs.nixlore.dev>
 References: <464106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464106/commits/7e68960d7ca1b5a78352d5b3786a3409f832e809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464106/commits/37a749b64acca6046a3b0d84493323fd0a77b620
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+X11-no-permit-persons got accepted upstream:
+https://github.com/spdx/license-list-XML/pull/2877
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/li/libxinerama/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 5dcf1a781f4f..b67421054e8b 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -1520,6 +1520,11 @@ lib.mapAttrs mkLicense (
-       fullName = "X11 License";
-     };
- 
-+    x11NoPermitPersons = {
-+      spdxId = "X11-no-permit-persons";
-+      fullName = "X11 no permit persons clause";
-+    };
-+
-     xerox = {
-       spdxId = "Xerox";
-       fullName = "Xerox License";
+diff --git a/pkgs/by-name/li/libxinerama/package.nix b/pkgs/by-name/li/libxinerama/package.nix
+index 8708e49b3dec..824fc9e937d6 100644
+--- a/pkgs/by-name/li/libxinerama/package.nix
++++ b/pkgs/by-name/li/libxinerama/package.nix
+@@ -57,10 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = with lib.licenses; [
+       mit
+       mitOpenGroup
+-      # TODO: change this to a new license depending on if this
+-      # https://github.com/spdx/license-list-XML/issues/2831
+-      # actually creates a new license or just new markup for X11
+-      x11
++      x11NoPermitPersons
+     ];
+     maintainers = [ ];
+     pkgConfigModules = [ "xinerama" ];
