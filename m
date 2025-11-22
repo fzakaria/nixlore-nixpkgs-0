@@ -1,23 +1,60 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "AleAndForCode" <AleAndForCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] equibop: 2.1.7 -> 3.1.7
-Date: Sat, 22 Nov 2025 18:24:44 +0000
-Message-ID: <456790.c3566947248@nixpkgs.nixlore.dev>
-In-Reply-To: <456790@nixpkgs.nixlore.dev>
-References: <456790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electrum: fix building, update 4.6.0 -> 4.6.2
+Date: Sat, 22 Nov 2025 21:10:24 +0000
+Message-ID: <456881.c3567051951@nixpkgs.nixlore.dev>
+In-Reply-To: <456881@nixpkgs.nixlore.dev>
+References: <456881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456790#issuecomment-3566947248
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456881#issuecomment-3567051951
+X-GitHub-Login: AleAndForCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've locally rebased on top of the lastest nixos-unstable commit and this resulted in a new hash for the FOD :/
-I'll be taking a closer look at what's changed and how I can avoid this
+In case anyone else is blocked by this, here's a workaround I've been using successfully. It defines a custom Electrum package (version 4.6.2) until the PR is merged.
 
-UPDATE 1:  how, why.
+Just add this to your NixOS configuration or Home-Manager conf:
 ```
-Files /nix/store/7zqfkay4ckcwivxrg56b6dn2d0d2sai0-equibop-modules-3.1.0/.bin/esbuild and /nix/store/h177lq68qzrdqi2c4219prvq1lqjiyx3-equibop-modules-3.1.0/.bin/esbuild differ
+let
+  electrum-version = "4.6.2";
+  electrum-custom = pkgs.unstable.electrum.overridePythonAttrs (old: rec {
+    version = electrum-version;
+    src = pkgs.fetchurl {
+      url = "https://download.electrum.org/${electrum-version}/Electrum-${electrum-version}.tar.gz";
+      hash = "sha256-ZrwzAeeMNrs6KzLGDg5oBF7E+GGLYCVczO6R18TKRuE=";
+    };
+    dependencies = with pkgs.unstable.python3.pkgs; [
+      aiohttp
+      aiohttp-socks
+      aiorpcx
+      attrs
+      bitstring
+      cryptography
+      dnspython
+      jsonrpclib-pelix
+      matplotlib
+      pbkdf2
+      protobuf
+      pysocks
+      qrcode
+      requests
+      certifi
+      jsonpatch
+      electrum-aionostr
+      electrum-ecc
+      cbor2
+      pyserial
+      pyqt6
+      qdarkstyle
+    ];
+  });
+in
+{
+...
+packages = with pkgs; [
+      electrum-custom
+]
+...
+}
 ```
-
-back to draft we go. Force pushed to 3.1.3 + rebased to latest nixos-unstable rev.
