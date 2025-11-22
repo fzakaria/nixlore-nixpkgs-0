@@ -1,26 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ci/github-script/bot: skip expired artifacts, log PR author; ci/github-script/reviewers: convert all usernames to lowercase
-Date: Sat, 22 Nov 2025 18:49:09 +0000
-Message-ID: <464046.rc2553300442@nixpkgs.nixlore.dev>
-In-Reply-To: <464046.patch.1c38eed6aeb0@nixpkgs.nixlore.dev>
-References: <464046@nixpkgs.nixlore.dev> <464046.patch.1c38eed6aeb0@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 18:52:42 +0000
+Message-ID: <464046.c3566965507@nixpkgs.nixlore.dev>
+In-Reply-To: <464046@nixpkgs.nixlore.dev>
+References: <464046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464046#discussion_r2553300442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464046#issuecomment-3566965507
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-> @@ -43,9 +43,9 @@ async function handleReviewers({
->  
->    const users = new Set([
->      ...(await Promise.all(
-> -      maintainers.map(async (id) => (await getUser(id)).login),
-> +      maintainers.map(async (id) => (await getUser(id)).login.toLowerCase()),
->      )),
-> -    ...owners.filter((handle) => handle && !handle.includes('/')),
-> +    ...owners.filter((handle) => handle.toLowerCase() && !handle.includes('/')),
-
-Not needed here, because this is just a filter for a bool-ish value.
+Thank you very much for looking at this. It's really annoying that I don't get a notification for the bot failure anymore. GitHub used to send this to whoever touched the scheduled workflow last, but it doesn't anymore, apparently. We might need something that posts a comment about the error in a tracking issue, so that the CI team can follow that issue for notifications or so... but that's out of scope here.
