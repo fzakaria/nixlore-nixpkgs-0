@@ -1,12 +1,12 @@
 From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
-Date: Sat, 22 Nov 2025 22:00:58 +0000
-Message-ID: <458935.rc2553374893@nixpkgs.nixlore.dev>
-In-Reply-To: <458935.rc2546551665@nixpkgs.nixlore.dev>
-References: <458935@nixpkgs.nixlore.dev> <458935.rc2546551665@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 22:01:14 +0000
+Message-ID: <458935.rc2553375000@nixpkgs.nixlore.dev>
+In-Reply-To: <458935.rc2546551793@nixpkgs.nixlore.dev>
+References: <458935@nixpkgs.nixlore.dev> <458935.rc2546551793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#discussion_r2553374893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#discussion_r2553375000
 X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >    ''
 > -  + lib.optionalString (stdenv.hostPlatform.isAarch32 && isCross) ''
 > +  + lib.optionalString (lib.hasInfix "uclibceabi" stdenv.hostPlatform.config) ''
->      CONFIG_ARM_EABI y
-> +  ''
-> +  + lib.optionalString (stdenv.hostPlatform.isAarch32) ''
 
-Moved to a separate commit.
+I introduced `isEabi`, which uses `lib.systems.parse.abis`.
