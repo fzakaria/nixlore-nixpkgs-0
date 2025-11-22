@@ -1,15 +1,28 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-container-toolkit: wait for all device nodes to be present
-Date: Fri, 21 Nov 2025 09:53:45 +0000
-Message-ID: <452645.c3562247394@nixpkgs.nixlore.dev>
-In-Reply-To: <452645@nixpkgs.nixlore.dev>
-References: <452645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] safeeyes: 2.2.3 -> 3.2.0
+Date: Sat, 22 Nov 2025 16:51:26 +0000
+Message-ID: <452727.rc2553240734@nixpkgs.nixlore.dev>
+In-Reply-To: <452727.rc2441846875@nixpkgs.nixlore.dev>
+References: <452727@nixpkgs.nixlore.dev> <452727.rc2441846875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452645#issuecomment-3562247394
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452727#discussion_r2553240734
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the heads up @bachp. Given this issue open and that it has a number of thumbs up I don't think it's even worth for me to look for the issue. Let's just revert it. Opening a PR.
+> diff --git a/pkgs/by-name/sa/safeeyes/package.nix b/pkgs/by-name/sa/safeeyes/package.nix
+> @@ -75,13 +75,23 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      homepage = "http://slgobinath.github.io/SafeEyes";
+> -    description = "Protect your eyes from eye strain using this simple and beautiful, yet extensible break reminder. A Free and Open Source Linux alternative to EyeLeo";
+> -    license = licenses.gpl3;
+> -    platforms = platforms.linux;
+> +    description = "Free GNU/Linux alternative to EyeLeo";
+
+In general it is good to avoid marketing speak, but I agree that a comparison is non-descriptive.
+I think it should say "Break reminder to prevent eye strain."
