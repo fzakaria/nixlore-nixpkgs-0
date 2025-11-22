@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diebahn: 2.9.2 -> 2.9.3
-Date: Sat, 22 Nov 2025 04:56:46 +0000
-Message-ID: <463899.merged.1763787406@nixpkgs.nixlore.dev>
-In-Reply-To: <463899@nixpkgs.nixlore.dev>
-References: <463899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs: fix build with click 8.3.1
+Date: Sat, 22 Nov 2025 05:01:05 +0000
+Message-ID: <463864.rc2552124348@nixpkgs.nixlore.dev>
+In-Reply-To: <463864.rc2552099867@nixpkgs.nixlore.dev>
+References: <463864@nixpkgs.nixlore.dev> <463864.rc2552099867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463899
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463864#discussion_r2552124348
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 957f81b18fc6631fe7a5d0a08d3f15647447eeda.
+> diff --git a/pkgs/development/python-modules/mkdocs/test.patch b/pkgs/development/python-modules/mkdocs/test.patch
+
+Oops, leftover from testing.
