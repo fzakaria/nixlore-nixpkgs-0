@@ -1,21 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] ci/github-script/bot: skip expired artifacts, log PR author; ci/github-script/reviewers: convert all usernames to lowercase
-Date: Sat, 22 Nov 2025 20:08:30 +0000
-Message-ID: <464086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ci/github-script/bot: skip expired artifacts
+Date: Sat, 22 Nov 2025 20:08:31 +0000
+Message-ID: <464086.patch.3710a79f3838@nixpkgs.nixlore.dev>
+In-Reply-To: <464086@nixpkgs.nixlore.dev>
+References: <464086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464086/commits/3710a79f3838dce9720bebb8e4c27cf9b29122d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #464046.
+Should prevent "Unhandled error: HttpError: Artifact has expired", as was
+present in e.g. https://github.com/NixOS/nixpkgs/actions/runs/19594659032.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ce3d5505568c2b8cc6a0d05b908bdf1be302a1dd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464086
-base-commit: 4e6b1877f4013248083e7932099ce967724235f5
+ ci/github-script/bot.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index d14096add651..feab0629527b 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -46,7 +46,7 @@ module.exports = async ({ github, context, core, dry }) => {
+           name: 'maintainers',
+         })
+       ).data.artifacts[0]
+-      if (!artifact) continue
++      if (!artifact || artifact.expired) continue
+ 
+       await artifactClient.downloadArtifact(artifact.id, {
+         findBy: {
