@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-nuke: 3.55.0 -> 3.61.0
-Date: Sat, 22 Nov 2025 22:30:28 +0000
-Message-ID: <464125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-nuke: 3.55.0 -> 3.61.0
+Date: Sat, 22 Nov 2025 22:30:29 +0000
+Message-ID: <464125.patch.3831560d7604@nixpkgs.nixlore.dev>
+In-Reply-To: <464125@nixpkgs.nixlore.dev>
+References: <464125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464125/commits/3831560d760476adf53cacee9338048d925ca3f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,54 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ekristen/aws-nuke/compare/v3.55.0...v3.61.0
 
 Changelog: https://github.com/ekristen/aws-nuke/releases/tag/v3.61.0
-
-Closes #462443
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/aw/aws-nuke/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464125
-base-commit: 9e388ba3382fd385dd0d7cbc970fd2549249a85b
+diff --git a/pkgs/by-name/aw/aws-nuke/package.nix b/pkgs/by-name/aw/aws-nuke/package.nix
+index 14c387f45645..c00dfb60bac3 100644
+--- a/pkgs/by-name/aw/aws-nuke/package.nix
++++ b/pkgs/by-name/aw/aws-nuke/package.nix
+@@ -10,29 +10,23 @@
+ 
+ buildGoModule rec {
+   pname = "aws-nuke";
+-  version = "3.55.0";
++  version = "3.61.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ekristen";
+     repo = "aws-nuke";
+     tag = "v${version}";
+-    hash = "sha256-wqUKI8FvQrSs0Lz6YXdieh6I5QccQEtXUMEOtB8angs=";
++    hash = "sha256-XP/bJfrzo2GxjHyqcapCVteNlAzzL5Fn5XF1wPF50G8=";
+   };
+ 
+-  vendorHash = "sha256-QbZuOnlN9GC1cMMoOrUcFxkJx8y4Iz+JpeBtkpv1s4s=";
+-
+-  overrideModAttrs = _: {
+-    preBuild = ''
+-      go generate ./...
+-    '';
+-  };
++  vendorHash = "sha256-4/FHINd+xeHgaJmEP54KiP2AQo+3L4p4/QO0GqIspvQ=";
+ 
+   subPackages = [ "." ];
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/ekristen/aws-nuke/v${lib.versions.major version}/pkg/common.SUMMARY=${version}"
++    "-X=github.com/ekristen/aws-nuke/v${lib.versions.major version}/pkg/common.SUMMARY=${version}"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -63,7 +57,7 @@ buildGoModule rec {
+   meta = {
+     description = "Remove all the resources from an AWS account";
+     homepage = "https://github.com/ekristen/aws-nuke";
+-    changelog = "https://github.com/ekristen/aws-nuke/releases/tag/v${version}";
++    changelog = "https://github.com/ekristen/aws-nuke/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ grahamc ];
+     mainProgram = "aws-nuke";
