@@ -1,11 +1,11 @@
-From: "pceiley" <pceiley@users.noreply.github.com>
+From: "azizsayfiddin" <azizsayfiddin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_immich_2.2.3_=E2=86=92_2.3.1?=
-Date: Sat, 22 Nov 2025 04:16:59 +0000
-Message-ID: <463923@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_windsurf_1.12.32_=E2=86=92_1.12.35?=
+Date: Sat, 22 Nov 2025 04:19:15 +0000
+Message-ID: <463924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463923
-X-GitHub-Login: pceiley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463924
+X-GitHub-Login: azizsayfiddin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,39 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-immich
+windsurf
 
 ### Upstream version
 
-2.3.1
+1.12.35
 
 ### Nixpkgs version
 
-2.2.3
+1.12.32
 
 ### Changelog
 
-https://github.com/immich-app/immich/releases/tag/v2.3.1
+https://windsurf.com/changelog
 
 ### Additional context
 
-The current version hangs when logging onto the web interface as an admin user. This only started recently when version 2.3 was released.
-
-As per the message on the immich discord:
-
-> Hello @everyone, unfortunately we just found a really cursed issue with the version announcement feature on the web application today. 
-> 
-> It affects admins using the web application in version v2.2.3 and is an issue whenever an update becomes available. 
-> 
-> The fix for it is fortunately simple, by updating to the latest version v2.3.1. 
-> 
-> If you have any issue updating, please don't hesitate to reach out to us.
-> 
-> Sorry for the inconvenience!
+_No response_
 
 ### Notify maintainers
 
-@dotlambda @jvanbruegge @Scrumplex @Titaniumtown 
+@sarahec
+@xiaoxiangmoe
 
 ---
 
@@ -69,4 +58,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/463923
+GitHub: https://github.com/NixOS/nixpkgs/issues/463924
