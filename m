@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpng: 1.6.50 -> 1.6.51
-Date: Sat, 22 Nov 2025 13:47:53 +0000
-Message-ID: <463987.closed.1763819273@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 13:47:54 +0000
+Message-ID: <463987.reopened.1763819274@nixpkgs.nixlore.dev>
 In-Reply-To: <463987@nixpkgs.nixlore.dev>
 References: <463987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
