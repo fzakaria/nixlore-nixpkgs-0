@@ -1,15 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.youtube: 7.2.0.3 -> 7.3.0
-Date: Sat, 22 Nov 2025 02:55:04 +0000
-Message-ID: <463898.merged.1763780104@nixpkgs.nixlore.dev>
-In-Reply-To: <463898@nixpkgs.nixlore.dev>
-References: <463898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winchecksec: init at 3.1.0
+Date: Sat, 22 Nov 2025 02:56:18 +0000
+Message-ID: <463906.rc2551839207@nixpkgs.nixlore.dev>
+In-Reply-To: <463906.patch.589f25bdf7f7@nixpkgs.nixlore.dev>
+References: <463906@nixpkgs.nixlore.dev> <463906.patch.589f25bdf7f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463898
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463906#discussion_r2551839207
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2babad958655cb04f74e1b54df45fd4fe5d5c231.
+> diff --git a/pkgs/by-name/wi/winchecksec/package.nix b/pkgs/by-name/wi/winchecksec/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  cmake,
+> +  pe-parse,
+> +  uthenticode,
+> +  openssl,
+> +  gtest,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+Prefer `finalAttrs` over `rec`
+- https://github.com/NixOS/nixpkgs/issues/315337
