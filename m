@@ -1,37 +1,28 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot: don't attempt to fetch pagination cursor if it's expired
-Date: Sat, 22 Nov 2025 20:46:44 +0000
-Message-ID: <464098.patch.0eb7f2db8d86@nixpkgs.nixlore.dev>
-In-Reply-To: <464098@nixpkgs.nixlore.dev>
-References: <464098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antimatter-dimensions: 0-unstable-2025-09-17 -> 0-unstable-2025-11-20
+Date: Sat, 22 Nov 2025 20:52:48 +0000
+Message-ID: <464078.c3567040388@nixpkgs.nixlore.dev>
+In-Reply-To: <464078@nixpkgs.nixlore.dev>
+References: <464078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464098/commits/0eb7f2db8d864865fdae18f37a7421e0dbfe5bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464078#issuecomment-3567040388
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed this for the maintainer maps, but the artifact that was causing the
-particular issue that prompted me to try to fix it was actually the
-pagination cursor. So fix that too.
+@amozeo wants to merge this PR.
 
-Related: #464046.
-(cherry picked from commit 74c008760e7b971fc6ca4f2cd1aafdceec431187)
----
- ci/github-script/bot.js | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: amozeo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amozeo is a maintainer of all touched packages.
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index 7d279c42c46e..f178b6028783 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -609,7 +609,7 @@ module.exports = async ({ github, context, core, dry }) => {
-         ).data.artifacts[0]
- 
-         // If the artifact is not available, the next iteration starts at the beginning.
--        if (artifact) {
-+        if (artifact && !artifact.expired) {
-           stats.artifacts++
- 
-           const { downloadPath } = await artifactClient.downloadArtifact(
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
