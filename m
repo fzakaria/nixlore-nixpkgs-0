@@ -1,165 +1,57 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] python312Packages.mypy-boto3-*: updates
-Date: Sat, 22 Nov 2025 14:37:51 +0000
-Message-ID: <463983.c3566764268@nixpkgs.nixlore.dev>
-In-Reply-To: <463983@nixpkgs.nixlore.dev>
-References: <463983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.asdf-astropy: 0.8.0 -> 0.9.0
+Date: Sat, 22 Nov 2025 14:38:40 +0000
+Message-ID: <464013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463983#issuecomment-3566764268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464013
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/astropy/asdf-astropy/compare/0.8.0...0.9.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/astropy/asdf-astropy/blob/0.9.0/CHANGES.rst
 
-Command: `nixpkgs-review pr 463983`
-Commit: `ebb6a3f50b16f00b6451a6236a5c23ed09de82ec`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :x: 2 packages failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- aws-sam-cli
-- aws-sam-cli.dist
-
-  :white_check_mark: 108 packages built:
-
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-apigateway
-- python312Packages.mypy-boto3-apigateway.dist
-- python312Packages.mypy-boto3-athena
-- python312Packages.mypy-boto3-athena.dist
-- python312Packages.mypy-boto3-cloudformation
-- python312Packages.mypy-boto3-cloudformation.dist
-- python312Packages.mypy-boto3-connect
-- python312Packages.mypy-boto3-connect.dist
-- python312Packages.mypy-boto3-controltower
-- python312Packages.mypy-boto3-controltower.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-ecr
-- python312Packages.mypy-boto3-ecr.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-elbv2
-- python312Packages.mypy-boto3-elbv2.dist
-- python312Packages.mypy-boto3-kinesisvideo
-- python312Packages.mypy-boto3-kinesisvideo.dist
-- python312Packages.mypy-boto3-kms
-- python312Packages.mypy-boto3-kms.dist
-- python312Packages.mypy-boto3-lambda
-- python312Packages.mypy-boto3-lambda.dist
-- python312Packages.mypy-boto3-lexv2-models
-- python312Packages.mypy-boto3-lexv2-models.dist
-- python312Packages.mypy-boto3-marketplace-entitlement
-- python312Packages.mypy-boto3-marketplace-entitlement.dist
-- python312Packages.mypy-boto3-mediapackagev2
-- python312Packages.mypy-boto3-mediapackagev2.dist
-- python312Packages.mypy-boto3-meteringmarketplace
-- python312Packages.mypy-boto3-meteringmarketplace.dist
-- python312Packages.mypy-boto3-organizations
-- python312Packages.mypy-boto3-organizations.dist
-- python312Packages.mypy-boto3-quicksight
-- python312Packages.mypy-boto3-quicksight.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
-- python312Packages.mypy-boto3-redshift
-- python312Packages.mypy-boto3-redshift-serverless
-- python312Packages.mypy-boto3-redshift-serverless.dist
-- python312Packages.mypy-boto3-redshift.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.mypy-boto3-sesv2
-- python312Packages.mypy-boto3-sesv2.dist
-- python312Packages.mypy-boto3-transfer
-- python312Packages.mypy-boto3-transfer.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-apigateway
-- python313Packages.mypy-boto3-apigateway.dist
-- python313Packages.mypy-boto3-athena
-- python313Packages.mypy-boto3-athena.dist
-- python313Packages.mypy-boto3-cloudformation
-- python313Packages.mypy-boto3-cloudformation.dist
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-connect.dist
-- python313Packages.mypy-boto3-controltower
-- python313Packages.mypy-boto3-controltower.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-ecr
-- python313Packages.mypy-boto3-ecr.dist
-- python313Packages.mypy-boto3-eks
-- python313Packages.mypy-boto3-eks.dist
-- python313Packages.mypy-boto3-elbv2
-- python313Packages.mypy-boto3-elbv2.dist
-- python313Packages.mypy-boto3-kinesisvideo
-- python313Packages.mypy-boto3-kinesisvideo.dist
-- python313Packages.mypy-boto3-kms
-- python313Packages.mypy-boto3-kms.dist
-- python313Packages.mypy-boto3-lambda
-- python313Packages.mypy-boto3-lambda.dist
-- python313Packages.mypy-boto3-lexv2-models
-- python313Packages.mypy-boto3-lexv2-models.dist
-- python313Packages.mypy-boto3-marketplace-entitlement
-- python313Packages.mypy-boto3-marketplace-entitlement.dist
-- python313Packages.mypy-boto3-mediapackagev2
-- python313Packages.mypy-boto3-mediapackagev2.dist
-- python313Packages.mypy-boto3-meteringmarketplace
-- python313Packages.mypy-boto3-meteringmarketplace.dist
-- python313Packages.mypy-boto3-organizations
-- python313Packages.mypy-boto3-organizations.dist
-- python313Packages.mypy-boto3-quicksight
-- python313Packages.mypy-boto3-quicksight.dist
-- python313Packages.mypy-boto3-rds
-- python313Packages.mypy-boto3-rds.dist
-- python313Packages.mypy-boto3-redshift
-- python313Packages.mypy-boto3-redshift-serverless
-- python313Packages.mypy-boto3-redshift-serverless.dist
-- python313Packages.mypy-boto3-redshift.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.mypy-boto3-sesv2
-- python313Packages.mypy-boto3-sesv2.dist
-- python313Packages.mypy-boto3-transfer
-- python313Packages.mypy-boto3-transfer.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-aws-sam-cli
-<pre>adding 'samcli/vendor/serverlessrepo/publish.py'
-adding 'aws_sam_cli-1.143.0.dist-info/METADATA'
-adding 'aws_sam_cli-1.143.0.dist-info/WHEEL'
-adding 'aws_sam_cli-1.143.0.dist-info/entry_points.txt'
-adding 'aws_sam_cli-1.143.0.dist-info/top_level.txt'
-adding 'aws_sam_cli-1.143.0.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-Successfully built aws_sam_cli-1.143.0-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/aws_sam_cli-1.143.0...OK
-Repacking wheel as ./aws_sam_cli-1.143.0-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for aws_sam_cli-1.143.0-py3-none-any.whl
-  - click==8.1.8 not satisfied by version 8.2.1
-  - aws-lambda-builders==1.57.0 not satisfied by version 1.58.0</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464013
+base-commit: f1250bf16729e8ca54f9687320f0ca971e4ad8eb
