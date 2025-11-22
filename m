@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: dev-2025-10 -> dev-2025-11
-Date: Sat, 22 Nov 2025 20:54:26 +0000
-Message-ID: <458842.c3567041352@nixpkgs.nixlore.dev>
-In-Reply-To: <458842@nixpkgs.nixlore.dev>
-References: <458842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
+Date: Sat, 22 Nov 2025 22:00:58 +0000
+Message-ID: <458935.rc2553374893@nixpkgs.nixlore.dev>
+In-Reply-To: <458935.rc2546551665@nixpkgs.nixlore.dev>
+References: <458935@nixpkgs.nixlore.dev> <458935.rc2546551665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458842#issuecomment-3567041352
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#discussion_r2553374893
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diniamo looks like you missed the invite to the maintainers team when you became a maintainer. We recently changed the merge-bot to test for membership in that team as well. Please request another invite as described at: https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers
+> diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
+> @@ -51,8 +51,10 @@ let
+>    + lib.optionalString (stdenv.hostPlatform.gcc.float or "" == "soft") ''
+>      UCLIBC_HAS_FPU n
+>    ''
+> -  + lib.optionalString (stdenv.hostPlatform.isAarch32 && isCross) ''
+> +  + lib.optionalString (lib.hasInfix "uclibceabi" stdenv.hostPlatform.config) ''
+>      CONFIG_ARM_EABI y
+> +  ''
+> +  + lib.optionalString (stdenv.hostPlatform.isAarch32) ''
+
+Moved to a separate commit.
