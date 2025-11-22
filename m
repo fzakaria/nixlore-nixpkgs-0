@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sylkserver: init module
-Date: Sat, 22 Nov 2025 18:17:27 +0000
-Message-ID: <463656.c3566942545@nixpkgs.nixlore.dev>
-In-Reply-To: <463656@nixpkgs.nixlore.dev>
-References: <463656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pyfa: 2.64.2 -> 2.65.0
+Date: Sat, 22 Nov 2025 18:19:18 +0000
+Message-ID: <463959.c3566943735@nixpkgs.nixlore.dev>
+In-Reply-To: <463959@nixpkgs.nixlore.dev>
+References: <463959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463656#issuecomment-3566942545
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463959#issuecomment-3566943735
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg is [failing to build the test](https://github.com/NixOS/nixpkgs/pull/463656/checks?check_run_id=56113470623) as well.
+@NixOS/nixpkgs-merge-bot merge
