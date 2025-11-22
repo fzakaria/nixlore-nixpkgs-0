@@ -1,53 +1,156 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "Stefan Wiehler" <stefan.wiehler@nokia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qb64pe: init at 4.2.0
-Date: Sat, 22 Nov 2025 16:23:09 +0000
-Message-ID: <464040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qb64pe: init at 4.2.0
+Date: Sat, 22 Nov 2025 16:23:10 +0000
+Message-ID: <464040.patch.9b07a8499427@nixpkgs.nixlore.dev>
+In-Reply-To: <464040@nixpkgs.nixlore.dev>
+References: <464040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464040/commits/9b07a84994271b5ea78263a4c0945a2e59a22b9d
 X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qb/qb64pe/package.nix | 131 +++++++++++++++++++++++++++++
+ 1 file changed, 131 insertions(+)
+ create mode 100644 pkgs/by-name/qb/qb64pe/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464040
-base-commit: be93c311d21f8ecf3659ff8d0a45e81afaf91314
+diff --git a/pkgs/by-name/qb/qb64pe/package.nix b/pkgs/by-name/qb/qb64pe/package.nix
+new file mode 100644
+index 000000000000..6199d78cb65f
+--- /dev/null
++++ b/pkgs/by-name/qb/qb64pe/package.nix
+@@ -0,0 +1,131 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  curl,
++  libpng,
++  libxcb,
++  libGLU,
++  libX11,
++  copyDesktopItems,
++  installShellFiles,
++  makeDesktopItem,
++  makeWrapper,
++  gcc,
++  gnumake,
++  kdePackages,
++  yad,
++  zenity,
++  dialogPkg ? zenity,
++}:
++
++assert lib.elem dialogPkg [
++  kdePackages.kdialog
++  yad
++  zenity
++];
++
++stdenv.mkDerivation rec {
++  pname = "qb64pe";
++  version = "4.2.0";
++
++  src = fetchFromGitHub {
++    owner = "QB64-Phoenix-Edition";
++    repo = "QB64pe";
++    tag = "v${version}";
++    sha256 = "sha256-Iw/hasKW0+9aq7Ld195NlIUpTVqaSZxDQ13vjO+XExE=";
++  };
++
++  buildInputs = [
++    curl
++    libpng
++    libxcb
++    libGLU
++    libX11
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    installShellFiles
++    makeWrapper
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "qb64pe";
++      desktopName = "QB64-PE Programming IDE";
++      genericName = "Programming IDE";
++      icon = "qb64pe";
++      exec = "qb64pe";
++      terminal = false;
++      type = "Application";
++      categories = [
++        "Development"
++        "IDE"
++      ];
++      startupNotify = false;
++    })
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    patchShebangs --build setup_lnx.sh
++    ./setup_lnx.sh
++
++    runHook postBuild
++  '';
++
++  # The executable writes into the internal folder and stores settings relative
++  # to the executable, so we have to run it from a copy in XDG_DATA_HOME
++  installPhase = ''
++          runHook preInstall
++
++          find internal -name '*.a' -or -name '*.o' | xargs rm
++
++          install -d $out/share/qb64pe
++          cp -r Makefile qb64pe internal $out/share/qb64pe
++          installManPage qb64pe.1
++          install -D -m 444 -t $out/share/icons source/qb64pe.png
++
++          install -d $out/bin
++          cat << EOF > $out/bin/qb64pe
++    #! /bin/sh
++
++    XDG_DATA_HOME="\$HOME/.local/share"
++    QB64PE_DATA_HOME="\$XDG_DATA_HOME/qb64pe"
++
++    cp -r $out/share/qb64pe "\$XDG_DATA_HOME"
++    chmod -R +w "\$QB64PE_DATA_HOME"
++
++    cd "\$QB64PE_DATA_HOME"
++    ./qb64pe \$@
++    EOF
++          chmod +x $out/bin/qb64pe
++
++          # e.g. NIX_CC_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu
++          nix_cc_wrapper_target_host="$(printenv | grep ^NIX_CC_WRAPPER_TARGET_HOST | sed 's/=.*//')"
++          wrapProgram  $out/bin/qb64pe \
++            --prefix PATH : ${
++              lib.makeBinPath [
++                gcc
++                gnumake
++                dialogPkg
++              ]
++            } \
++            --set NIX_CFLAGS_COMPILE "$NIX_CFLAGS_COMPILE" \
++            --set NIX_LDFLAGS "$NIX_LDFLAGS" \
++            --set "$nix_cc_wrapper_target_host" "''${!nix_cc_wrapper_target_host}" \
++
++          runHook postInstall
++  '';
++
++  meta = rec {
++    description = "Modern Cross-Platform BASIC compatible with QBasic and QuickBASIC 4.5";
++    homepage = "https://www.qb64phoenix.com/";
++    downloadPage = "https://github.com/QB64-Phoenix-Edition/QB64pe";
++    changelog = "${downloadPage}/releases/tag/${src.tag}";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ sephalon ];
++  };
++}
