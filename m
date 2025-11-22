@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.2 -> 1.3.3
-Date: Sat, 22 Nov 2025 09:23:45 +0000
-Message-ID: <463953.c3566287531@nixpkgs.nixlore.dev>
-In-Reply-To: <463953@nixpkgs.nixlore.dev>
-References: <463953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hikari: fix build
+Date: Sat, 22 Nov 2025 09:23:52 +0000
+Message-ID: <463930.merged.1763803432@nixpkgs.nixlore.dev>
+In-Reply-To: <463930@nixpkgs.nixlore.dev>
+References: <463930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463953#issuecomment-3566287531
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463930
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on `x86_64-linux`
+Merged into master as 016abbdd52acd14e92ac015e63a3994d29b341f9.
