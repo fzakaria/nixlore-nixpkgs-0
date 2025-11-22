@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman: use `finalAttrs` pattern
-Date: Sat, 22 Nov 2025 16:59:32 +0000
-Message-ID: <462057.rc2553247051@nixpkgs.nixlore.dev>
-In-Reply-To: <462057.rc2553179784@nixpkgs.nixlore.dev>
-References: <462057@nixpkgs.nixlore.dev> <462057.rc2553179784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/umap: init
+Date: Sat, 22 Nov 2025 18:50:08 +0000
+Message-ID: <462231.c3566963888@nixpkgs.nixlore.dev>
+In-Reply-To: <462231@nixpkgs.nixlore.dev>
+References: <462231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462057#discussion_r2553247051
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462231#issuecomment-3566963888
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-> @@ -74,14 +73,14 @@ let
->      ++ extraRuntimes;
->    };
-
-Good idea, thanks for that !
-
-Just did it.
+FYI I will probably continue work on this next year. Feel free, if anyone else wants to continue in the mean time.
