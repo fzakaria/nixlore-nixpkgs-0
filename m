@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.11.3 -> 7.12.0
-Date: Sat, 22 Nov 2025 01:57:05 +0000
-Message-ID: <462992.c3565290051@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 02:34:00 +0000
+Message-ID: <462992.c3565364305@nixpkgs.nixlore.dev>
 In-Reply-To: <462992@nixpkgs.nixlore.dev>
 References: <462992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462992#issuecomment-3565290051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462992#issuecomment-3565364305
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -350,18 +350,18 @@ E   ImportError: cannot import name &#x27;quadrature&#x27; from &#x27;scipy.inte
 =========================== short test summary info ============================
 ERROR ../python_package/tests/test_galario.py
 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 1.48s ===============================
+=============================== 1 error in 1.86s ===============================
 
 67% tests passed, 1 tests failed out of 3
 
 Label Time Summary:
-pytest    =   2.69 sec*proc (1 test)
-python    =   2.69 sec*proc (1 test)
+pytest    =   3.13 sec*proc (1 test)
+python    =   3.13 sec*proc (1 test)
 
-Total Test time (real) =   2.71 sec
+Total Test time (real) =   3.14 sec
 
 The following tests FAILED:
-          3 - galario (Failed)                                  pytest python
+	  3 - galario (Failed)                                  pytest python
 Errors while running CTest
 make: *** [Makefile:71: test] Error 8</pre>
 
@@ -388,26 +388,26 @@ Extension modules: yaml._yaml, numpy._core._multiarray_umath, numpy.linalg._umat
 /nix/store/3c17amb5ssq1zcpb0lmkr8n2h50i2km9-pytest-check-hook/nix-support/setup-hook: line 23:   674 Segmentation fault         (core dumped) /nix/store/mivp9xhnigjrjb0rfvlzhv80abnmp5jm-python3-3.12.12/bin/python3.12 &quot;${flagsArray[@]}&quot;</pre>
 
 python312Packages.syne-tune
-<pre>FAILED tst/experiments/test_plotting.py::test_filter_final_row_per_trial - Failed: Timeout (&gt;1.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/gpautograd/test_posterior_state.py::test_incremental_update - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_cei.py::test_numerical_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_cei.py::test_value_same_as_with_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_sanity_check - Failed: Timeout (&gt;1.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_optimization_improves - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_numerical_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_value_same_as_with_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_eipu.py::test_best_value - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_eipu.py::test_numerical_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_eipu.py::test_value_same_as_with_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_gaussproc.py::test_gp_fit - Failed: Timeout (&gt;1.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_gaussproc.py::test_gp_mcmc_fit - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_gaussproc.py::test_current_best - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/test_legacy_searchers.py::test_allow_duplicates_or_not[tpl19-tpl29] - Failed: Timeout (&gt;12.0s) from pytest-timeout.
-FAILED tst/schedulers/test_legacy_searchers.py::test_allow_duplicates_or_not[tpl110-tpl210] - Failed: Timeout (&gt;12.0s) from pytest-timeout.
+<pre>tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[True-task_id_list2]
+  /build/source/tst/schedulers/test_botorch_transfer.py:44: DeprecationWarning: Bitwise inversion &#x27;~&#x27; on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the &#x27;not&#x27; operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+    return ((encoding &gt;= 0) &amp; (encoding &lt;= 1) &amp; ~pd.isna(encoding)).all()
+
+tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[False-task_id_list0]
+tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[False-task_id_list1]
+tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[True-task_id_list2]
+  /build/source/tst/schedulers/test_botorch_transfer.py:95: DeprecationWarning: __array__ implementation doesn&#x27;t accept a copy keyword, so passing copy=False failed. __array__ must implement &#x27;dtype&#x27; and &#x27;copy&#x27; keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+    for encoding in np.array(scheduler.searcher._config_to_feature_matrix(old_confs)):
+
+tst/test_config_space.py::test_convert_config_space
+tst/test_config_space.py::test_convert_config_space
+  /nix/store/a278apq640q4pzrqdh45839rkk1rbdl9-python3.12-ray-2.51.1/lib/python3.12/site-packages/ray/tune/search/sample.py:178: RayDeprecationWarning: The `base` argument is deprecated. Please remove it as it is not actually needed in this method.
+    _warn_for_base()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tst/experiments/test_plotting.py::test_filter_final_row_per_trial - Failed: Timeout (&gt;1.0s) from pytest-timeout.
 FAILED tst/trial_backend/test_local_trial_backend.py::test_local_backend_checkpoint - Failed: Timeout (&gt;7.0s) from pytest-timeout.
-FAILED tst/trial_backend/test_python_backend.py::test_python_backend - Failed: Timeout (&gt;5.0s) from pytest-timeout.
-FAILED tst/tuners/test_wait_trial_completion_when_stopping.py::test_tuner_wait_trial_completion_when_stopping[True-Completed] - Failed: Timeout (&gt;5.0s) from pytest-timeout.
-= 19 failed, 535 passed, 87 skipped, 4 deselected, 21 warnings in 322.01s (0:05:22) =</pre>
+= 2 failed, 552 passed, 87 skipped, 4 deselected, 21 warnings in 152.05s (0:02:32) =</pre>
 
 python313Packages.mmengine
 <pre>  File &quot;/nix/store/5bhzpq0n9rfpnxh4ni91cn4rw1wwprvd-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
@@ -432,26 +432,26 @@ Extension modules: yaml._yaml, numpy._core._multiarray_umath, numpy.linalg._umat
 /nix/store/ab4v2qp7q426zrizz38d4jfx025xifdf-pytest-check-hook/nix-support/setup-hook: line 23:   674 Segmentation fault         (core dumped) /nix/store/7gl4khq26h625mpqzkiiqsify3hclar1-python3-3.13.9/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
 
 python313Packages.syne-tune
-<pre>    _warn_for_base()
+<pre>  /build/source/tst/schedulers/test_botorch_transfer.py:44: DeprecationWarning: Bitwise inversion &#x27;~&#x27; on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the &#x27;not&#x27; operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+    return ((encoding &gt;= 0) &amp; (encoding &lt;= 1) &amp; ~pd.isna(encoding)).all()
+
+tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[False-task_id_list0]
+tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[False-task_id_list1]
+tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[True-task_id_list2]
+  /build/source/tst/schedulers/test_botorch_transfer.py:95: DeprecationWarning: __array__ implementation doesn&#x27;t accept a copy keyword, so passing copy=False failed. __array__ must implement &#x27;dtype&#x27; and &#x27;copy&#x27; keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+    for encoding in np.array(scheduler.searcher._config_to_feature_matrix(old_confs)):
+
+tst/test_config_space.py::test_convert_config_space
+tst/test_config_space.py::test_convert_config_space
+  /nix/store/ngcg2ghrjs77rx72lmg8k3q5x2524dbp-python3.13-ray-2.51.1/lib/python3.13/site-packages/ray/tune/search/sample.py:178: RayDeprecationWarning: The `base` argument is deprecated. Please remove it as it is not actually needed in this method.
+    _warn_for_base()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 FAILED tst/experiments/test_plotting.py::test_filter_final_row_per_trial - Failed: Timeout (&gt;1.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_cei.py::test_value_same_as_with_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_best_value - Failed: Timeout (&gt;10.0s) from pytest-timeout.
 FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_optimization_improves - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_numerical_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_value_same_as_with_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_eipu.py::test_best_value - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_eipu.py::test_numerical_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
 FAILED tst/schedulers/bayesopt/test_bayesopt_eipu.py::test_value_same_as_with_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_gaussproc.py::test_gp_mcmc_fit - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_gaussproc.py::test_current_best - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/test_legacy_searchers.py::test_allow_duplicates_or_not[tpl110-tpl210] - Failed: Timeout (&gt;12.0s) from pytest-timeout.
-FAILED tst/trial_backend/test_local_trial_backend.py::test_local_backend_checkpoint - Failed: Timeout (&gt;7.0s) from pytest-timeout.
-FAILED tst/trial_backend/test_python_backend.py::test_python_backend - Failed: Timeout (&gt;5.0s) from pytest-timeout.
-FAILED tst/tuners/test_wait_trial_completion_when_stopping.py::test_tuner_wait_trial_completion_when_stopping[True-Completed] - Failed: Timeout (&gt;5.0s) from pytest-timeout.
-= 15 failed, 539 passed, 87 skipped, 4 deselected, 21 warnings in 300.64s (0:05:00) =</pre>
+= 3 failed, 551 passed, 87 skipped, 4 deselected, 20 warnings in 236.44s (0:03:56) =</pre>
 
 scriv
 <pre>FAILED tests/test_ghrel.py::test_check_links - TypeError: CliRunner.__init__() got an unexpected keyword argument &#x27;mix_std...
@@ -473,26 +473,26 @@ FAILED tests/test_print.py::test_print_changelog_output[\r\n] - TypeError: CliRu
 FAILED tests/test_print.py::test_print_changelog_output[\n] - TypeError: CliRunner.__init__() got an unexpected keyword argument &#x27;mix_std...
 FAILED tests/test_print.py::test_print_no_fragments - TypeError: CliRunner.__init__() got an unexpected keyword argument &#x27;mix_std...
 FAILED tests/test_print.py::test_print_version_not_in_changelog - TypeError: CliRunner.__init__() got an unexpected keyword argument &#x27;mix_std...
-================= 61 failed, 190 passed, 3 deselected in 4.69s =================</pre>
+================= 61 failed, 190 passed, 3 deselected in 4.15s =================</pre>
 
 snowflake-cli
-<pre>    &#x27;&#x27;&#x27;
-FAILED tests/test_init.py::test_rename_project - AssertionError: optional_int [4]:Aborted.
+<pre>  Enter port:
+  Enter region:
+  Enter authenticator:
+  Enter workload identity provider:
+  Enter private key file: ~/path/to/file
+  Enter token file path:Aborted.
+
+assert 1 == 2
+ +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+FAILED tests/test_connection.py::test_connection_can_be_added_with_existing_paths_in_arguments[-t] - AssertionError: Enter password:
+
+  Aborted.
 
 assert 1 == 0
  +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
-FAILED tests/test_init.py::test_variables_flags - AssertionError: Testing prompt of a string [default value for string]:Aborted.
-
-assert 1 == 0
+FAILED tests/test_connection.py::test_if_password_callback_is_called_only_once_from_prompt - assert 1 == 0
  +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
-FAILED tests/auth/test_auth.py::test_rotate_only_public_key_set - AssertionError: assert [+ received] == [- snapshot]
-    &#x27;&#x27;&#x27;
-    Enter key length [2048]: 4096
-  - Enter private key passphrase []:
-  + Enter private key passphrase:
-    Rotate completed.
-    ...
-    &#x27;&#x27;&#x27;
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 25 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 28 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!! xdist.dsession.Interrupted: stopping after 10 failures !!!!!!!!!!!!
-= 25 failed, 2471 passed, 15 skipped, 1 xfailed, 114599 warnings in 471.13s (0:07:51) =</pre>
+= 28 failed, 1723 passed, 3 skipped, 1 xfailed, 82512 warnings in 248.80s (0:04:08) =</pre>
