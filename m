@@ -1,18 +1,27 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Maintainers: Add myself as a potential maintainer.
-Date: Sat, 22 Nov 2025 23:49:02 +0000
-Message-ID: <463919.c3567157106@nixpkgs.nixlore.dev>
-In-Reply-To: <463919@nixpkgs.nixlore.dev>
-References: <463919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc-overlay: pad the mode when building the composefs dump
+Date: Sat, 22 Nov 2025 23:49:34 +0000
+Message-ID: <464031.rc2553477395@nixpkgs.nixlore.dev>
+In-Reply-To: <464031.rc2553204038@nixpkgs.nixlore.dev>
+References: <464031@nixpkgs.nixlore.dev> <464031.rc2553204038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463919#issuecomment-3567157106
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464031#discussion_r2553477395
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've noticed you contributed to `bzip2` and `ipfs`. You probably want to add your maintainer entry in those packages' meta.maintainers attribute.
+> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+> @@ -61,7 +61,17 @@ def __init__(
+> [...]
+> +
+> +        # We need to pad the mode, because we will later use the concatentation
+> +        # filetype|mode, which assumes that the mode has a length of 4.
+> +        match len(mode):
+> +            case 3:
+> +                self.mode = "0" + mode
+> +            case 4:
+> +                self.mode = mode
 
-Oh, I was doing this in preparation to write a new package. I thought it had to be in the maintainers file.
-I'm not particularly familiar with the `bzip2` and `ipfs` packages. I'd rather own what I understand in more depth.
+Done!
