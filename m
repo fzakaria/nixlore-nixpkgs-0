@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] intelephense: update lockfile and dependencies
-Date: Sat, 22 Nov 2025 15:25:28 +0000
-Message-ID: <464025.c3566803165@nixpkgs.nixlore.dev>
-In-Reply-To: <464025@nixpkgs.nixlore.dev>
-References: <464025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylacus: 1.19.1 -> 1.20.0
+Date: Sat, 22 Nov 2025 15:26:04 +0000
+Message-ID: <464017.r3496804888@nixpkgs.nixlore.dev>
+In-Reply-To: <464017@nixpkgs.nixlore.dev>
+References: <464017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464025#issuecomment-3566803165
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464017#pullrequestreview-3496804888
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, looks like I never backported this. If merged, this should make #463918 automatically backportable.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
