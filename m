@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/github-script/bot: don't attempt to fetch pagination cursor if it's expired
-Date: Sat, 22 Nov 2025 20:59:00 +0000
-Message-ID: <464098.merged.1763845140@nixpkgs.nixlore.dev>
-In-Reply-To: <464098@nixpkgs.nixlore.dev>
-References: <464098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: add `-F` convenience flag for `--flake`
+Date: Sat, 22 Nov 2025 21:03:44 +0000
+Message-ID: <464073.closed.1763845424@nixpkgs.nixlore.dev>
+In-Reply-To: <464073@nixpkgs.nixlore.dev>
+References: <464073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464098
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464073
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d20f025296df84f7d97dee7c1a069bea8b17c8f2.
+Closed without merging.
