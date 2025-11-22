@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 10.3.0 -> 10.3.1, install shell completions
-Date: Sat, 22 Nov 2025 22:55:36 +0000
-Message-ID: <463562.c3567117363@nixpkgs.nixlore.dev>
-In-Reply-To: <463562@nixpkgs.nixlore.dev>
-References: <463562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2025.10.5 -> 2025.11.0
+Date: Sat, 22 Nov 2025 22:57:57 +0000
+Message-ID: <463886.c3567119580@nixpkgs.nixlore.dev>
+In-Reply-To: <463886@nixpkgs.nixlore.dev>
+References: <463886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463562#issuecomment-3567117363
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463886#issuecomment-3567119580
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is equirosa being removed as a maintainer in this PR? He tested and approved croc just a few months ago: #444994
+As @emilylange pointed out she sees the issue only on the first try. And after switching to another machine I can confirm that I only see it on the first try, too.
 
-I just looked at the commits done and there where none.
+The question now remains what state would affect that for me. I''ve removed `~/.platformio` and `.esphome` so far w/o any change.
