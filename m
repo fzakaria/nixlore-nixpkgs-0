@@ -1,46 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "briancarbone" <briancarbone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter338: 3.38.1 -> 3.38.3
-Date: Sat, 22 Nov 2025 00:41:22 +0000
-Message-ID: <463845.c3565133988@nixpkgs.nixlore.dev>
-In-Reply-To: <463845@nixpkgs.nixlore.dev>
-References: <463845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tofu-ls: generate schemes in preBuild
+Date: Sat, 22 Nov 2025 00:46:47 +0000
+Message-ID: <463723.c3565154677@nixpkgs.nixlore.dev>
+In-Reply-To: <463723@nixpkgs.nixlore.dev>
+References: <463723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463845#issuecomment-3565133988
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463723#issuecomment-3565154677
+X-GitHub-Login: briancarbone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It doesn't seem to fix the issue I reported where completions fail to work in nested modules. In that issue thread, he seemed to think it was related to the schema not being available globally (due to the missing 'generate' command). I just tested and the schema is still not found.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 463845`
-Commit: `821d61ca9befb3b36c0bcb6132264f1fb18cfbb2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- flutter (flutter338, flutterPackages-bin.stable, flutterPackages-bin.v3_38, flutterPackages.stable, flutterPackages.v3_38)
-- flutterPackages-source.v3_38 (flutterPackages-source.stable)
-- hover
-- kazumi
-- kazumi.debug
-- kazumi.pubcache
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- flutter (flutter338, flutterPackages-bin.stable, flutterPackages-bin.v3_38, flutterPackages.stable, flutterPackages.v3_38)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- flutter (flutter338, flutterPackages-bin.stable, flutterPackages-bin.v3_38, flutterPackages.stable, flutterPackages.v3_38)
+Do completions work in nested modules for you?
