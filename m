@@ -1,21 +1,25 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: patch imports for langchain v1
-Date: Sat, 22 Nov 2025 09:17:39 +0000
-Message-ID: <463538.c3566272167@nixpkgs.nixlore.dev>
-In-Reply-To: <463538@nixpkgs.nixlore.dev>
-References: <463538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
+Date: Sat, 22 Nov 2025 09:20:15 +0000
+Message-ID: <463430.rc2552714381@nixpkgs.nixlore.dev>
+In-Reply-To: <463430.rc2551737116@nixpkgs.nixlore.dev>
+References: <463430@nixpkgs.nixlore.dev> <463430.rc2551737116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463538#issuecomment-3566272167
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#discussion_r2552714381
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not upstream the patch and link to the PR here? I would assume they would want to migrate at some point
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -268,10 +270,11 @@ goBuild (finalAttrs: {
+>        inherit ollama;
+>      }
+>      // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+> -      inherit ollama-rocm ollama-cuda;
+> +      inherit ollama-rocm ollama-cuda ollama-vulkan;
 
-I doubt this will be very useful to them as they seem to be very specific about the dependencies they pin.
+I think there's a circular dependency between those changes but it shouldn't matter because I'm pretty sure this PR will end up as an "atomic" merge commit in master's history.
 
-Despite that, I went ahead and tried to upstream the patch anyway, but the dependencies they specify don't even resolve for me, neither on `main` nor on `dev`, as some of their pins seem to be mutually incompatible.
-
-And after having a closer look at their [licensing terms](https://github.com/open-webui/open-webui/blob/e0d5de16978786b8a7538adf1efcde5258f38faf/LICENSE) (that led us to mark this package as unfree) and more importantly their [CLA](https://github.com/open-webui/open-webui/blob/e0d5de16978786b8a7538adf1efcde5258f38faf/CONTRIBUTOR_LICENSE_AGREEMENT) (which AFAICT doesn't even guarantee that contributions to this project will receive the freedoms granted by the licensing terms), I certainly won't put any more effort into contributing to upstream. I hope that's understandable.
+Then, bisecting master should therefore take this PR whole or none of it.
