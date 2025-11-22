@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.asdf-astropy: 0.8.0 -> 0.9.0
-Date: Sat, 22 Nov 2025 14:38:40 +0000
-Message-ID: <464013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.asdf-astropy: 0.8.0 -> 0.9.0
+Date: Sat, 22 Nov 2025 14:38:41 +0000
+Message-ID: <464013.patch.4f3a63a527be@nixpkgs.nixlore.dev>
+In-Reply-To: <464013@nixpkgs.nixlore.dev>
+References: <464013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464013/commits/4f3a63a527bec2130ad0bd12ffcafe594b9df659
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/astropy/asdf-astropy/compare/0.8.0...0.9.0
 
 Changelog: https://github.com/astropy/asdf-astropy/blob/0.9.0/CHANGES.rst
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/asdf-astropy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464013
-base-commit: f1250bf16729e8ca54f9687320f0ca971e4ad8eb
+diff --git a/pkgs/development/python-modules/asdf-astropy/default.nix b/pkgs/development/python-modules/asdf-astropy/default.nix
+index 92c8ce75b908..4f3afbb2f50c 100644
+--- a/pkgs/development/python-modules/asdf-astropy/default.nix
++++ b/pkgs/development/python-modules/asdf-astropy/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "asdf-astropy";
+-  version = "0.8.0";
++  version = "0.9.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astropy";
+     repo = "asdf-astropy";
+     tag = version;
+-    hash = "sha256-CCLoG3zV34kmdGYN6RLi5u2v0RDvEqVN6VcdrX7L4uY=";
++    hash = "sha256-JYzC1dEnq1caNSPffWCgk7c3mgUERywP0ladS+RwEnk=";
+   };
+ 
+   build-system = [
