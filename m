@@ -1,55 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simdutf: 7.6.0 -> 7.7.0
-Date: Sat, 22 Nov 2025 13:10:10 +0000
-Message-ID: <463994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simdutf: 7.6.0 -> 7.7.0
+Date: Sat, 22 Nov 2025 13:10:11 +0000
+Message-ID: <463994.patch.67fe3faca7ea@nixpkgs.nixlore.dev>
+In-Reply-To: <463994@nixpkgs.nixlore.dev>
+References: <463994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463994/commits/67fe3faca7ead2b6754a327980e2fe2b065b2720
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/simdutf/simdutf/releases/tag/v7.7.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/si/simdutf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463994
-base-commit: 5c1cbe07259af51c56ca1b67dfc3a39e1d0283a5
+diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
+index 10ac2ceef4de..05a2a15e1b6b 100644
+--- a/pkgs/by-name/si/simdutf/package.nix
++++ b/pkgs/by-name/si/simdutf/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "simdutf";
+-  version = "7.6.0";
++  version = "7.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "simdutf";
+     repo = "simdutf";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mhzyJCgFJC3K4o5vMy71hhIqsS/L7ts9+bSL5v0RMQI=";
++    hash = "sha256-OjQHPxk4lH+h48HfkJmiWY6nnGZd/bhUcZPW7NkF5jg=";
+   };
+ 
+   # Fix build on darwin
