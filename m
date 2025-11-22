@@ -1,41 +1,15 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpng: 1.6.50 -> 1.6.51
-Date: Sat, 22 Nov 2025 12:44:59 +0000
-Message-ID: <463987.patch.2a692fcc8236@nixpkgs.nixlore.dev>
-In-Reply-To: <463987@nixpkgs.nixlore.dev>
-References: <463987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpinator: 1.8.10 -> 2.0.0
+Date: Sat, 22 Nov 2025 12:47:57 +0000
+Message-ID: <463846.merged.1763815677@nixpkgs.nixlore.dev>
+In-Reply-To: <463846@nixpkgs.nixlore.dev>
+References: <463846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463987/commits/2a692fcc8236ff07268d909f89f14d47d5618588
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463846
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a security release and the APNG patch applies as is without
-modification from 1.6.50
-
-Link: https://www.openwall.com/lists/oss-security/2025/11/22/1
-Fixes: CVE-2025-64505, CVE-2025-64506, CVE-2025-64720, CVE-2025-65018
----
- pkgs/development/libraries/libpng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index f7e71d872ca0..d0a5b5d6a83c 100644
---- a/pkgs/development/libraries/libpng/default.nix
-+++ b/pkgs/development/libraries/libpng/default.nix
-@@ -20,11 +20,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpng" + whenPatched "-apng";
--  version = "1.6.50";
-+  version = "1.6.51";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
--    hash = "sha256-TfOWUYYgp6o2UUQ+h9Gyhi5OiMrRNai5NCPgFwYjIwc=";
-+    hash = "sha256-oFCoktO0p7sBDDqVxzAeSWVtcqZPH8cJqQuK3tGSvtI=";
-   };
-   postPatch =
-     whenPatched "gunzip < ${patch_src} | patch -Np1"
+Merged into master as 02d61f0c0c3455c7e20b51e21296b11312e9471c.
