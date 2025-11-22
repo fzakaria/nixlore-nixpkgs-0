@@ -1,93 +1,63 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] par-lang: init at 0-unstable-2025-11-20
-Date: Sat, 22 Nov 2025 23:51:57 +0000
-Message-ID: <464135.c3567159239@nixpkgs.nixlore.dev>
-In-Reply-To: <464135@nixpkgs.nixlore.dev>
-References: <464135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] {bitmap,editres,fonttosfnt,iceauth,oclock,setxkbmap}: refactor & move to pkgs/by-name from xorg namespace
+Date: Sat, 22 Nov 2025 23:53:09 +0000
+Message-ID: <464137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464135#issuecomment-3567159239
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464137
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+    - [x] pkgs
+    - [x] pkgsStatic (except bitmap, which is broken on static)
+    - [x] pkgsCross.aarch64-multiplatform
+    - [x] pkgsCross.aarch64-multiplatform.pkgsStatic (except bitmap)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`. (none)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] bitmap (-version & -help output, i don't know how to use this program)
+  - [x] editres
+  - [x] fonttosfnt (converting one pcf font)
+  - [x] iceauth (through xwayland, just the help and info output, idc enough to understand iceauthority to test this properly)
+  - [x] oclock
+  - [x] setxkbmap (on xwayland, keyboard switching works (`env WAYLAND_DISPLAY= alacritty` successfully types with the switched layout)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 464135`
-Commit: [`38d38eb9e02633196ee0c8fe0cdc24d13385300b`](https://github.com/NixOS/nixpkgs/commit/38d38eb9e02633196ee0c8fe0cdc24d13385300b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38d38eb9e02633196ee0c8fe0cdc24d13385300b..pull/464135/head))
-Merge: [`89257da4ca9d3a6de7aa4667d9b8166b94e33e7b`](https://github.com/NixOS/nixpkgs/commit/89257da4ca9d3a6de7aa4667d9b8166b94e33e7b)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/19602767948
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-464135-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/28mgcwc7ci8hrcylf4fg0kh7qcjvpam9-par-lang-0-unstable-2025-11-20
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-464135-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/rchb8wq8nypjjb6apykh411p28l3rnb1-par-lang-0-unstable-2025-11-20
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-464135-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/k4fq1z1waj4jh7pjnm1ikcshkwczsfb0-par-lang-0-unstable-2025-11-20
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-464135-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/8jabrld3i37vblzc51r7afabn2rnvf01-par-lang-0-unstable-2025-11-20
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- par-lang
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- par-lang
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- par-lang
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- par-lang
+GitHub: https://github.com/NixOS/nixpkgs/pull/464137
+base-commit: 4e352d9d1dc98415ceebe829dd8e9e02e1e4b5c6
