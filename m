@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.93.8 -> 0.93.10
-Date: Sat, 22 Nov 2025 05:20:23 +0000
-Message-ID: <463929.patch.9178681c062e@nixpkgs.nixlore.dev>
-In-Reply-To: <463929@nixpkgs.nixlore.dev>
-References: <463929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-assistant: 2025.11.2 -> 2025.11.3
+Date: Sat, 22 Nov 2025 05:23:55 +0000
+Message-ID: <463875.c3565690825@nixpkgs.nixlore.dev>
+In-Reply-To: <463875@nixpkgs.nixlore.dev>
+References: <463875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463929/commits/9178681c062e9114a73c85e251bde8ceef8aca19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875#issuecomment-3565690825
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> ❌ 1 package failed to build:
+> 
+>     * home-assistant-component-tests.tuya
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index 2db4ae45c337..bbfa4234fcae 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGo125Module (finalAttrs: {
-   pname = "terragrunt";
--  version = "0.93.8";
-+  version = "0.93.10";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "terragrunt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kjGkazi9jjsdht7jvxI/HUXb4urBLpCQdkEfSaX0k+M=";
-+    hash = "sha256-aq3Q+PsKtkFXvBxZ1dpXsXWcQFEBTR1T/q/svWsEljg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -25,7 +25,7 @@ buildGo125Module (finalAttrs: {
-     make generate-mocks
-   '';
- 
--  vendorHash = "sha256-nUiXlkJKFiKlZkXoMfwysedyX0//GtNVB/fyR3sBWEU=";
-+  vendorHash = "sha256-SLRWtOBPa2jVWTHVYfjlEEfK+I/ZKA3ls/LLV5/oLfQ=";
- 
-   doCheck = false;
- 
+I won't fix that snapshot because https://github.com/home-assistant/core/commit/f2ef0503a010d19ffe0f3526b1d04dbcd63de6d7 doesn't apply cleanly.
