@@ -1,55 +1,65 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] stdenv/darwin: remove workarounds and do cleanup
-Date: Sat, 22 Nov 2025 01:41:09 +0000
-Message-ID: <463900@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] stdenv/darwin: overlay llvmLibrariesDarwinDepsNoCC where needed
+Date: Sat, 22 Nov 2025 01:41:10 +0000
+Message-ID: <463900.patch.21f149763ff5@nixpkgs.nixlore.dev>
+In-Reply-To: <463900@nixpkgs.nixlore.dev>
+References: <463900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463900/commits/21f149763ff502f9e7b24128157efdfad88524a7
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow up to https://github.com/NixOS/nixpkgs/pull/445668. Many thanks to @LunNova for her work on that PR and to @RossComputerGuy for the initial work in https://github.com/NixOS/nixpkgs/pull/436350. Even though there are not as many deletions as I’d have liked, it has still allowed for a lot of cruft to be removed from the Darwin bootstrap.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/stdenv/darwin/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463900
-base-commit: cfb62ff751fba505b6b91eabb899c41f0d01c14b
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index a63e0c9b074b..13b2f8e25fef 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -657,7 +657,9 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+         xar = super.xarMinimal;
+ 
+         darwin = super.darwin.overrideScope (
+-          selfDarwin: superDarwin: {
++          selfDarwin: superDarwin:
++          llvmLibrariesDarwinDepsNoCC prevStage
++          // {
+             signingUtils = prevStage.darwin.signingUtils.override { inherit (selfDarwin) sigtool; };
+ 
+             # Rewrap binutils with the real libSystem
+@@ -820,6 +822,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+             darwin = super.darwin.overrideScope (
+               selfDarwin: superDarwin:
+               darwinPackages prevStage
++              // llvmLibrariesDarwinDepsNoCC prevStage
+               // {
+                 inherit (prevStage.darwin) binutils-unwrapped;
+                 # Rewrap binutils so it uses the rebuilt Libsystem.
+@@ -903,6 +906,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               selfDarwin: superDarwin:
+               darwinPackages prevStage
+               // sdkDarwinPackages prevStage
++              // llvmLibrariesDarwinDepsNoCC prevStage
+               # Rebuild darwin.binutils with the new LLVM, so only inherit libSystem from the previous stage.
+               // {
+                 inherit (prevStage.darwin) libSystem;
+@@ -977,6 +981,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+             darwin = super.darwin.overrideScope (
+               _: superDarwin:
+               sdkDarwinPackages prevStage
++              // llvmLibrariesDarwinDepsNoCC prevStage
+               // {
+                 inherit (prevStage.darwin) binutils-unwrapped libSystem;
+                 binutils = superDarwin.binutils.override {
+@@ -1217,6 +1222,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               darwin = super.darwin.overrideScope (
+                 _: _:
+                 sdkDarwinPackages prevStage
++                // llvmLibrariesDarwinDepsNoCC prevStage
+                 // {
+                   inherit (prevStage.darwin) libSystem locale sigtool;
+                 }
