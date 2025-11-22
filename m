@@ -1,15 +1,27 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.8 -> 0.5.0-rc.8.1
-Date: Sat, 22 Nov 2025 03:01:38 +0000
-Message-ID: <462795.c3565411764@nixpkgs.nixlore.dev>
-In-Reply-To: <462795@nixpkgs.nixlore.dev>
-References: <462795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.20.0 -> 1.21.0
+Date: Sat, 22 Nov 2025 05:31:21 +0000
+Message-ID: <463053.c3565703270@nixpkgs.nixlore.dev>
+In-Reply-To: <463053@nixpkgs.nixlore.dev>
+References: <463053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462795#issuecomment-3565411764
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463053#issuecomment-3565703270
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to add the "ldap" feature to buildFeatures? It has been added several version ago but the nix package has never been updated to take this change into account
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463053`
+Commit: `7a4fd62112f67934ffaab5a9049e616976b25cf6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gh-gei
