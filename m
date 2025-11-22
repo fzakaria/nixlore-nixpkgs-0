@@ -1,21 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc-overlay: pad the mode when building the composefs dump
-Date: Sat, 22 Nov 2025 16:49:35 +0000
-Message-ID: <464031.c3566877848@nixpkgs.nixlore.dev>
-In-Reply-To: <464031@nixpkgs.nixlore.dev>
-References: <464031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: maintenance updates for multiple packages
+Date: Sat, 22 Nov 2025 16:50:02 +0000
+Message-ID: <464036.r3496842276@nixpkgs.nixlore.dev>
+In-Reply-To: <464036@nixpkgs.nixlore.dev>
+References: <464036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464031#issuecomment-3566877848
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464036#pullrequestreview-3496842276
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> >  A numeric mode is from one to four octal digits (0-7), derived by adding up the bits with values 4, 2, and 1. Omitted digits are assumed to be leading zeros.
-> 
-> from chmod(1)
-> 
-> I think just padding is fine as it's what the chmod command does (and thus what setup-etc.pl does as well).
+Approved.
 
-Ok, let's go with simple padding then and only throw if we get more than 4 chars.
+Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>
