@@ -1,30 +1,50 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx-sso: fix '/run' mode
-Date: Sat, 22 Nov 2025 22:40:09 +0000
-Message-ID: <464126.patch.1ec792c5c2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <464126@nixpkgs.nixlore.dev>
-References: <464126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.84 -> 0.85
+Date: Sat, 22 Nov 2025 22:41:41 +0000
+Message-ID: <464121.c3567104896@nixpkgs.nixlore.dev>
+In-Reply-To: <464121@nixpkgs.nixlore.dev>
+References: <464121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464126/commits/1ec792c5c2fcfba24afdb16c564ac8e2566d7779
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464121#issuecomment-3567104896
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/nginx-sso.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
-index 437eb0c62796..f6e3b5deef1d 100644
---- a/nixos/modules/services/security/nginx-sso.nix
-+++ b/nixos/modules/services/security/nginx-sso.nix
-@@ -65,6 +65,7 @@ in
-         StateDirectory = "nginx-sso";
-         WorkingDirectory = "/var/lib/nginx-sso";
-         RuntimeDirectory = "nginx-sso";
-+        RuntimeDirectoryMode = "0700"; # Contains secrets
-         ExecStart = ''
-           ${lib.getExe cfg.package} \
-             --config ${configPath} \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464121`
+Commit: `cd389091321ee3507ff5e11697a2d71eef8259ed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- arelle (python313Packages.arelle)
+- arelle.dist (python313Packages.arelle.dist)
+- arelle.doc (python313Packages.arelle.doc)
+- calcure
+- calcure.dist
+- home-assistant-component-tests.holiday
+- home-assistant-component-tests.workday
+- python312Packages.arelle
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.arelle.dist
+- python312Packages.arelle.doc
+- python312Packages.holidays
+- python312Packages.holidays.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python313Packages.arelle-headless
+- python313Packages.arelle-headless.dist
+- python313Packages.arelle-headless.doc
+- python313Packages.holidays
+- python313Packages.holidays.dist
+- python313Packages.prophet
+- python313Packages.prophet.dist
