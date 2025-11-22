@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2025.2.2.5 -> 2025.2.2.6
-Date: Sat, 22 Nov 2025 11:26:45 +0000
-Message-ID: <463946.merged.1763810805@nixpkgs.nixlore.dev>
-In-Reply-To: <463946@nixpkgs.nixlore.dev>
-References: <463946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: 1.9.0-993 -> 2.0.0-19
+Date: Sat, 22 Nov 2025 11:28:46 +0000
+Message-ID: <463804.c3566610519@nixpkgs.nixlore.dev>
+In-Reply-To: <463804@nixpkgs.nixlore.dev>
+References: <463804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463946
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463804#issuecomment-3566610519
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 153d92a285560c7ef715c9c754e6ffa215ff3d80.
+I'm investigating further, the crash seems to be happening in `smallmodrref_upper` (with `N : vector< vector<int>>`).
