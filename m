@@ -1,29 +1,27 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrsc-launcher: init at 5.29.0
-Date: Sat, 22 Nov 2025 03:49:58 +0000
-Message-ID: <460098.rc2551951365@nixpkgs.nixlore.dev>
-In-Reply-To: <460098.patch.8476942144c7@nixpkgs.nixlore.dev>
-References: <460098@nixpkgs.nixlore.dev> <460098.patch.8476942144c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mathics3: init at 10.0.1, python3Packages.mathics3-scanner: init at 10.0.1, python3Packages.timed-threads: init at 2.0.0
+Date: Sat, 22 Nov 2025 09:27:00 +0000
+Message-ID: <460470.rc2552733618@nixpkgs.nixlore.dev>
+In-Reply-To: <460470@nixpkgs.nixlore.dev>
+References: <460470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460098#discussion_r2551951365
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460470#discussion_r2552733618
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrsc-launcher/package.nix b/pkgs/by-name/op/openrsc-launcher/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/development/python-modules/mathics-scanner/default.nix b/pkgs/development/python-modules/mathics-scanner/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
+> +    pyyaml
+> +  ];
 > +
-> +  meta = {
-> +    description = "Free, open-source launcher for various Classic (2001-2004) RSC servers";
-> +    homepage = "https://rsc.vet/";
-> +    license = lib.licenses.agpl3Only;
-> +    platforms = jdk8.meta.platforms;
-> +    mainProgram = "openrsc";
+> +  optional-dependencies = {
+> +    dev = [ pytest ];
+> +    full = [ ujson ];
 > +  };
+> +
 
-Add yourself to meta.maintainers :3
-You'll have to make a separate commit to also add yourself to `maintainer-list.nix` before the init commit
-Look for the relevant sections in contributing docs
+Please try to run tests https://github.com/Mathics3/mathics-scanner
