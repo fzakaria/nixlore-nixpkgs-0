@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AWildLeon" <AWildLeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ptpython: 3.0.30 -> 3.0.32
-Date: Sat, 22 Nov 2025 16:55:03 +0000
-Message-ID: <464045.patch.e77cd351d8f1@nixpkgs.nixlore.dev>
-In-Reply-To: <464045@nixpkgs.nixlore.dev>
-References: <464045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 14.0.0 -> 14.2.0
+Date: Sat, 22 Nov 2025 16:55:47 +0000
+Message-ID: <463999.rc2553244637@nixpkgs.nixlore.dev>
+In-Reply-To: <463999.rc2553171174@nixpkgs.nixlore.dev>
+References: <463999@nixpkgs.nixlore.dev> <463999.rc2553171174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464045/commits/e77cd351d8f174f2240d9db7c658d9bddf1b0a14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463999#discussion_r2553244637
+X-GitHub-Login: AWildLeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ptpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+> @@ -7,13 +7,13 @@
+>  }:
+>  buildDotnetModule rec {
+>    pname = "technitium-dns-server-library";
+> -  version = "dns-server-v14.0.0";
+> +  version = "dns-server-v14.2.0";
 
-diff --git a/pkgs/development/python-modules/ptpython/default.nix b/pkgs/development/python-modules/ptpython/default.nix
-index 2d6a19ca74ef..a15354b1dd11 100644
---- a/pkgs/development/python-modules/ptpython/default.nix
-+++ b/pkgs/development/python-modules/ptpython/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "ptpython";
--  version = "3.0.30";
-+  version = "3.0.32";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UaB/m46/hDWlqusigxzKSlLocCl3GiY33ydjx509h3Y=";
-+    hash = "sha256-EWUXeCNt6VxYK0JzcpTlCma6SiH6AcAJDqcIFa9Hj+A=";
-   };
- 
-   build-system = [ setuptools ];
+I’d like to keep this PR on its scope. This is just a version bump. My infrastructure depends on the new release, so I updated it. There’s already a PR to re-merge the packages (see #365428), so any broader structural or style discussions really belong there.
+
+If there are concerns about the tag/version format, that should go into an issue and be directed at the actual maintainer (@fabianrig). I’m not maintaining this package; I simply updated the existing version reference.
+
+The update bot handles this tag format fine; I was just quicker this time. What actually causes trouble for the bot is the current split between the two packages.
+
+I can also just keep this bump in my own flake. I don’t depend on this PR being merged. I opened it because I assumed upstreaming the update would be useful for others, not because I’m looking to take ownership of this package.
