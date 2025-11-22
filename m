@@ -1,30 +1,15 @@
 From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] winchecksec: init at 3.1.0
-Date: Sat, 22 Nov 2025 02:56:31 +0000
-Message-ID: <463906.rc2551839561@nixpkgs.nixlore.dev>
-In-Reply-To: <463906.patch.589f25bdf7f7@nixpkgs.nixlore.dev>
-References: <463906@nixpkgs.nixlore.dev> <463906.patch.589f25bdf7f7@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 02:58:11 +0000
+Message-ID: <463906.r3495313544@nixpkgs.nixlore.dev>
+In-Reply-To: <463906@nixpkgs.nixlore.dev>
+References: <463906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463906#discussion_r2551839561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463906#pullrequestreview-3495313544
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/winchecksec/package.nix b/pkgs/by-name/wi/winchecksec/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +    mkdir -p $out/bin
-> +    install -Dm555 winchecksec $out/bin/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = {
-```
-- https://github.com/NixOS/nixpkgs/issues/371862
+Changes requested.
