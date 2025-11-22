@@ -1,53 +1,48 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-analyzer-unwrapped: Add versionCheckHook
-Date: Sat, 22 Nov 2025 11:08:03 +0000
-Message-ID: <463968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-analyzer-unwrapped: Add versionCheckHook
+Date: Sat, 22 Nov 2025 11:08:04 +0000
+Message-ID: <463968.patch.cda6eb1147ed@nixpkgs.nixlore.dev>
+In-Reply-To: <463968@nixpkgs.nixlore.dev>
+References: <463968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463968/commits/cda6eb1147edad546b5fc0c4513e2307594e84d1
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463968
-base-commit: 242fe64f9ec6dbb41bb3413a0613f4de6b8dcf8f
+diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+index 8c0705762c6a..c73792ab8c99 100644
+--- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
++++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+@@ -8,6 +8,7 @@
+   useMimalloc ? false,
+   doCheck ? true,
+   nix-update-script,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -55,14 +56,10 @@ rustPlatform.buildRustPackage rec {
+     export RUST_SRC_PATH=${rustPlatform.rustLibSrc}
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
+   doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    versionOutput="$($out/bin/rust-analyzer --version)"
+-    echo "'rust-analyzer --version' returns: $versionOutput"
+-    [[ "$versionOutput" == "rust-analyzer ${version}" ]]
+-    runHook postInstallCheck
+-  '';
+ 
+   passthru = {
+     updateScript = nix-update-script { };
