@@ -1,83 +1,59 @@
-From: "Johan Thomsen" <write@ownrisk.dk>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dockerTools: xattrs support test
-Date: Sat, 22 Nov 2025 12:44:12 +0000
-Message-ID: <463986.patch.3b0a8196659b@nixpkgs.nixlore.dev>
-In-Reply-To: <463986@nixpkgs.nixlore.dev>
-References: <463986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpng: 1.6.50 -> 1.6.51
+Date: Sat, 22 Nov 2025 12:44:58 +0000
+Message-ID: <463987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463986/commits/3b0a8196659bc4641cfb147f4f8dadfc1a78d3c9
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463987
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+This is a security release and the APNG patch applies as is without modification from 1.6.50
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 239f82690581..d288a612aaa4 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -1,4 +1,5 @@
- {
-+  attr,
-   bash,
-   buildPackages,
-   cacert,
-@@ -115,6 +116,20 @@ let
-     compressors.${compressor}
-       or (throw "in docker image ${imageName}: compressor must be one of: [${toString (builtins.attrNames compressors)}]");
- 
-+  xAttrSupportTest = p: ''
-+    # Verify xattrs support upfront. Without this check, a script that silently
-+    # tolerates missing xattrs would cause a build impurity: the output depends
-+    # on whether the filesystem supports xattrs.
-+    (
-+      test_file="${p}/.nix-xattr-test-$RANDOM$RANDOM"
-+      touch "$test_file"
-+      if ! ${attr}/bin/setfattr -n user.nixtest -v 1 "$test_file" 2>/dev/null; then
-+        echo "error: preserveXAttrsInRootLayer=true but xattrs not supported" >&2
-+        exit 1
-+      fi
-+      rm "$test_file"
-+    )
-+  '';
- in
- rec {
-   examples = callPackage ./examples.nix {
-@@ -538,6 +553,8 @@ rec {
-       postMount = ''
-         mkdir -p mnt/{dev,proc,sys,tmp} mnt${storeDir}
- 
-+        ${lib.optionalString preserveXAttrsInRootLayer (xAttrSupportTest "mnt")}
-+
-         # Mount /dev, /sys and the nix store as shared folders.
-         mount --rbind /dev mnt/dev
-         mount --rbind /sys mnt/sys
-@@ -565,7 +582,7 @@ rec {
- 
-         echo "Packing layer..."
-         mkdir -p $out
--        tarhash=$(tar ${lib.optionalString preserveXAttrsInRootLayer ''--xattrs --xattrs-include='*' ''}-C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf - . |
-+        tarhash=$(tar ${lib.optionalString preserveXAttrsInRootLayer "--xattrs --xattrs-include='*' "}-C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf - . |
-                     tee -p $out/layer.tar |
-                     ${lib.getExe tarsum})
- 
-@@ -1096,6 +1113,7 @@ rec {
-                 proot -r $PWD/old_out ${bind-paths} --pwd=/ fakeroot bash -e -c '
-                   if [ -e "$NIX_ATTRS_SH_FILE" ]; then . "$NIX_ATTRS_SH_FILE"; fi
-                   source $stdenv/setup
-+                  ${lib.optionalString preserveXAttrsInRootLayer (xAttrSupportTest ".")}
-                   eval "$fakeRootCommands"
-                   tar \
-                     ${lib.optionalString preserveXAttrsInRootLayer ''--xattrs --xattrs-include='"'"'*'"'"' ''}\
-@@ -1116,6 +1134,7 @@ rec {
-                   if [ -e "$NIX_ATTRS_SH_FILE" ]; then . "$NIX_ATTRS_SH_FILE"; fi
-                   source $stdenv/setup
-                   cd old_out
-+                  ${lib.optionalString preserveXAttrsInRootLayer (xAttrSupportTest ".")}
-                   eval "$fakeRootCommands"
-                   tar \
-                     ${lib.optionalString preserveXAttrsInRootLayer ''--xattrs --xattrs-include='"'"'*'"'"' ''}\
+Link: https://www.openwall.com/lists/oss-security/2025/11/22/1
+Fixes: CVE-2025-64505, CVE-2025-64506, CVE-2025-64720, CVE-2025-65018
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463987
+base-commit: d2fd141b06b5a064c92b779343ad61f7ef91b9c4
