@@ -1,27 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fava-investor: init at 1.0.1
-Date: Sat, 22 Nov 2025 10:11:38 +0000
-Message-ID: <461746.rc2552860547@nixpkgs.nixlore.dev>
-In-Reply-To: <461746.rc2551575053@nixpkgs.nixlore.dev>
-References: <461746@nixpkgs.nixlore.dev> <461746.rc2551575053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-11-08 -> 0-unstable-2025-11-19
+Date: Sat, 22 Nov 2025 12:05:42 +0000
+Message-ID: <461855.r3496723674@nixpkgs.nixlore.dev>
+In-Reply-To: <461855@nixpkgs.nixlore.dev>
+References: <461855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461746#discussion_r2552860547
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461855#pullrequestreview-3496723674
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fava-investor/default.nix b/pkgs/development/python-modules/fava-investor/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Comprehensive set of reports, analyses, and tools for investments, for Beancount and Fava";
-> +    homepage = "https://github.com/redstreet/fava_investor";
-> +    changelog = "https://github.com/redstreet/fava_investor/blob/main/CHANGELOG.md";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ ambroisie ];
-> +  };
+Approved.
 
-Is there a main one?
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
