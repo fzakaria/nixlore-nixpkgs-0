@@ -1,19 +1,26 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpegli: init at 0-unstable-2025-02-11
-Date: Sat, 22 Nov 2025 16:14:47 +0000
-Message-ID: <462987.r3496823670@nixpkgs.nixlore.dev>
-In-Reply-To: <462987@nixpkgs.nixlore.dev>
-References: <462987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {millisecond,passes}: add pythonEnv to buildInputs
+Date: Sat, 22 Nov 2025 16:50:48 +0000
+Message-ID: <462943.rc2553239765@nixpkgs.nixlore.dev>
+In-Reply-To: <462943.patch.ff05d7315937@nixpkgs.nixlore.dev>
+References: <462943@nixpkgs.nixlore.dev> <462943.patch.ff05d7315937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462987#pullrequestreview-3496823670
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462943#discussion_r2553239765
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/passes/package.nix b/pkgs/by-name/pa/passes/package.nix
+> @@ -42,23 +44,24 @@ stdenv.mkDerivation (finalAttrs: {
+>      meson
+>      ninja
+>      pkg-config
+> -    (python3.withPackages (pp: [ pp.pygobject3 ]))
+> +    pythonEnv
 
-LGTM, thanks again for picking this up!
-
-Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
+```suggestion
+    python3
+```
+is not enough at build time?
