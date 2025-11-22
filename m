@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duplicity: 3.0.5.1 -> 3.0.6.2
-Date: Sat, 22 Nov 2025 15:53:11 +0000
-Message-ID: <464034.patch.40d3d95af172@nixpkgs.nixlore.dev>
-In-Reply-To: <464034@nixpkgs.nixlore.dev>
-References: <464034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaimgui: init at 0.10.0.2
+Date: Sat, 22 Nov 2025 15:53:15 +0000
+Message-ID: <464016.rc2553207273@nixpkgs.nixlore.dev>
+In-Reply-To: <464016.patch.c2e057c630e0@nixpkgs.nixlore.dev>
+References: <464016@nixpkgs.nixlore.dev> <464016.patch.c2e057c630e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464034/commits/40d3d95af1720371070d13e909e8a198c3523f27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464016#discussion_r2553207273
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duplicity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/reaimgui/package.nix b/pkgs/by-name/re/reaimgui/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +  mesonFlags = [
+> +    (lib.mesonEnable "tests" false)
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/UserPlugins
+> +    install -Dm755 reaper_imgui-x86_64.so $out/UserPlugins
 
-diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
-index 42907aa7d1a4..2370e7b79704 100644
---- a/pkgs/by-name/du/duplicity/package.nix
-+++ b/pkgs/by-name/du/duplicity/package.nix
-@@ -22,14 +22,14 @@
- let
-   self = python3.pkgs.buildPythonApplication rec {
-     pname = "duplicity";
--    version = "3.0.5.1";
-+    version = "3.0.6.2";
-     format = "setuptools";
- 
-     src = fetchFromGitLab {
-       owner = "duplicity";
-       repo = "duplicity";
-       rev = "rel.${version}";
--      hash = "sha256-fL4rvXcLKfEXuy5LKpFjFu+P3be7/T342+BgeO/dfp8=";
-+      hash = "sha256-S0bfE7ddfUsqhobbldu8RSVsOKHtq2ijL/PgDB5e+sw=";
-     };
- 
-     patches = [
+`stdenv.hostPlatform.parsed.cpu.name`?
