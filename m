@@ -1,15 +1,42 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 2.2 -> 2.3
-Date: Sat, 22 Nov 2025 14:27:19 +0000
-Message-ID: <463981.merged.1763821639@nixpkgs.nixlore.dev>
-In-Reply-To: <463981@nixpkgs.nixlore.dev>
-References: <463981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drawio: 26.1.1 -> 29.0.3, move to by-name, modernize
+Date: Sat, 22 Nov 2025 14:31:17 +0000
+Message-ID: <464002.r3496778146@nixpkgs.nixlore.dev>
+In-Reply-To: <464002@nixpkgs.nixlore.dev>
+References: <464002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463981
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464002#pullrequestreview-3496778146
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08c46fe7ae3a3c90c72bf05749f9f3aa4781c942.
+Approved.
+
+Build and `drawio` runs well (I haven't tried the others), thanks for your work :+1:!
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464002`
+Commit: `496f17b057f277700fab20b5bace5346e9ab76e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- python313Packages.mkdocs-drawio-exporter
+- python313Packages.mkdocs-drawio-exporter.dist
+
+Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>
