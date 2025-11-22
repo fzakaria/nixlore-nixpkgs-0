@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filera: init at 0.4.6
-Date: Sat, 22 Nov 2025 01:13:57 +0000
-Message-ID: <458290.r3495024113@nixpkgs.nixlore.dev>
-In-Reply-To: <458290@nixpkgs.nixlore.dev>
-References: <458290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.34.0 -> 0.43.1
+Date: Sat, 22 Nov 2025 08:28:32 +0000
+Message-ID: <458544.c3566093302@nixpkgs.nixlore.dev>
+In-Reply-To: <458544@nixpkgs.nixlore.dev>
+References: <458544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458290#pullrequestreview-3495024113
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458544#issuecomment-3566093302
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+still trying (with no success) to figure out why its failing when built with nix. feel like its one of those simple things where im gonna be mad when i or someone else figures it out lol
