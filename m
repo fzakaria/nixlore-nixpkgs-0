@@ -1,57 +1,27 @@
-From: "Jade Lovelace" <jadel@mercury.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: export build flags as a shell variable
-Date: Sat, 22 Nov 2025 00:21:41 +0000
-Message-ID: <463887.patch.2a9345daf190@nixpkgs.nixlore.dev>
-In-Reply-To: <463887@nixpkgs.nixlore.dev>
-References: <463887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-assistant: 2025.11.2 -> 2025.11.3
+Date: Sat, 22 Nov 2025 00:34:34 +0000
+Message-ID: <463875.rc2551434623@nixpkgs.nixlore.dev>
+In-Reply-To: <463875.patch.0b9349139d18@nixpkgs.nixlore.dev>
+References: <463875@nixpkgs.nixlore.dev> <463875.patch.0b9349139d18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463887/commits/2a9345daf1902801373d754d54da29dddccffad1
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463875#discussion_r2551434623
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful so that you can call `Setup build` on other targets e.g.
-for code generation while still having the same flags.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -305,13 +305,13 @@ let
+> [...]
+> +  hassVersion = "2025.11.3";
+>  
+>  in
+>  python.pkgs.buildPythonApplication rec {
+>    pname = "homeassistant";
+>    version =
+> -    assert (componentPackages.version == hassVersion);
+> +    #assert (componentPackages.version == hassVersion);
 
-The context that led me to write this patch is that we have HIE file
-generation in an overlay at work and I was packaging Glean, which
-requires a code gen component get built, and it was building twice due
-to the hie flags not getting propagated to the Setup build commands I
-was running manually.
----
- pkgs/development/haskell-modules/generic-builder.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 5cebe4aec5d0..6e3994c54a24 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -302,8 +302,6 @@ let
- 
-   makeGhcOptions = opts: lib.concatStringsSep " " (map (opt: "--ghc-option=${opt}") opts);
- 
--  buildFlagsString = optionalString (buildFlags != [ ]) (" " + concatStringsSep " " buildFlags);
--
-   defaultConfigureFlags = [
-     "--verbose"
-     "--prefix=$out"
-@@ -735,7 +733,7 @@ lib.fix (
- 
-       # Cabal takes flags like `--configure-option=--host=...` instead
-       configurePlatforms = [ ];
--      inherit configureFlags;
-+      inherit configureFlags buildFlags;
- 
-       # Note: the options here must be always added, regardless of whether the
-       # package specifies `hardeningDisable`.
-@@ -769,7 +767,7 @@ lib.fix (
-         find dist/build -exec touch -d '1970-01-01T00:00:00Z' {} +
-       ''
-       + ''
--        ${setupCommand} build ${buildTarget}${buildFlagsString}
-+        ${setupCommand} build ${buildTarget} $buildFlags
-         runHook postBuild
-       '';
- 
+stray change
