@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub2: apply November security fixes
-Date: Sat, 22 Nov 2025 14:50:55 +0000
-Message-ID: <463308.closed.1763823055@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 14:50:56 +0000
+Message-ID: <463308.reopened.1763823056@nixpkgs.nixlore.dev>
 In-Reply-To: <463308@nixpkgs.nixlore.dev>
 References: <463308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
