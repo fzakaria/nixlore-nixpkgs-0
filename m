@@ -1,15 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/37] staging-nixos merge for 2025-11-22
-Date: Sat, 22 Nov 2025 18:15:44 +0000
-Message-ID: <464060@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/37] ruff: 0.14.4 -> 0.14.5
+Date: Sat, 22 Nov 2025 18:15:45 +0000
+Message-ID: <464060.patch.05e5be1a53f5@nixpkgs.nixlore.dev>
+In-Reply-To: <464060@nixpkgs.nixlore.dev>
+References: <464060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464060/commits/05e5be1a53f522d8c978d664237b1417310a4085
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.14.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464060
-base-commit: f04cb2ce24525ac95426ab0e0be99d785275d9bf
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 78619c4d6bee..3d712dca878c 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,18 +16,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.14.4";
++  version = "0.14.5";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-jRH7OOT03MDomZAJM20+J4y5+xjN1ZAV27Z44O1qCEQ=";
++    hash = "sha256-oABi0FnI09TCm++rUPPZeeKEFLWFRQMhTawYE/DLB9k=";
+   };
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-eY7QnKVrkXaNRWMaTxigNo0kf0oK9DQU4z9x4wC3Npw=";
++  cargoHash = "sha256-8YjIGdtxlbLhJkz1HAwEkCgLpvQda1CoYsvoJY+4LVo=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
