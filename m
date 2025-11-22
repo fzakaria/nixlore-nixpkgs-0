@@ -1,47 +1,53 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wf-recorder 0.5.0 -> 0.6.0
-Date: Sat, 22 Nov 2025 14:26:05 +0000
-Message-ID: <463806.c3566755922@nixpkgs.nixlore.dev>
-In-Reply-To: <463806@nixpkgs.nixlore.dev>
-References: <463806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] telegram-desktop: 6.3.1 -> 6.3.4, update forks
+Date: Sat, 22 Nov 2025 14:26:24 +0000
+Message-ID: <464010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463806#issuecomment-3566755922
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464010
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 463806`
-Commit: [`c33cbbb45b6ff8365b76a3e79255bbff1eef9e39`](https://github.com/NixOS/nixpkgs/commit/c33cbbb45b6ff8365b76a3e79255bbff1eef9e39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c33cbbb45b6ff8365b76a3e79255bbff1eef9e39..pull/463806/head))
-Merge: [`727870fb3cb979706fc62a481012fe473644fe14`](https://github.com/NixOS/nixpkgs/commit/727870fb3cb979706fc62a481012fe473644fe14)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19596760749
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- CuboCore.coretoppings
-- wf-recorder
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- CuboCore.coretoppings
-- wf-recorder
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/464010
+base-commit: ff26b9894309d26227bbc7a18cf1b02f5468ad43
