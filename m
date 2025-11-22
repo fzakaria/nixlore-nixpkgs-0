@@ -1,17 +1,27 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: maintenance updates for multiple packages
-Date: Sat, 22 Nov 2025 16:50:02 +0000
-Message-ID: <464036.r3496842276@nixpkgs.nixlore.dev>
-In-Reply-To: <464036@nixpkgs.nixlore.dev>
-References: <464036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc-overlay: pad the mode when building the composefs dump
+Date: Sat, 22 Nov 2025 16:50:35 +0000
+Message-ID: <464031.rc2553239592@nixpkgs.nixlore.dev>
+In-Reply-To: <464031.rc2553204038@nixpkgs.nixlore.dev>
+References: <464031@nixpkgs.nixlore.dev> <464031.rc2553204038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464036#pullrequestreview-3496842276
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464031#discussion_r2553239592
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+> @@ -61,7 +61,17 @@ def __init__(
+> [...]
+> +
+> +        # We need to pad the mode, because we will later use the concatentation
+> +        # filetype|mode, which assumes that the mode has a length of 4.
+> +        match len(mode):
+> +            case 3:
+> +                self.mode = "0" + mode
+> +            case 4:
+> +                self.mode = mode
 
-Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>
+but that man-page implies a mode of one digit is entirely valid, and currently this padding logic doesn't cover that case (it'd be silly, but it does seem valid)
