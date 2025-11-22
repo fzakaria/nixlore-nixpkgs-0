@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-deepseek: 1.0.0 -> 1.0.1
-Date: Sat, 22 Nov 2025 09:34:10 +0000
-Message-ID: <462264.merged.1763804050@nixpkgs.nixlore.dev>
-In-Reply-To: <462264@nixpkgs.nixlore.dev>
-References: <462264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librechat: init
+Date: Sat, 22 Nov 2025 09:37:49 +0000
+Message-ID: <462287.rc2552769209@nixpkgs.nixlore.dev>
+In-Reply-To: <462287.rc2551203366@nixpkgs.nixlore.dev>
+References: <462287@nixpkgs.nixlore.dev> <462287.rc2551203366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462264
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#discussion_r2552769209
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 172599283c9322f0ee73a950a0a834ced23f8717.
+> diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
+> @@ -0,0 +1,232 @@
+> [...]
+> +      group = "librechat";
+> +      description = "LibreChat server user";
+> +    };
+> +
+> +    users.groups.librechat = lib.mkIf (cfg.user == "librechat") { };
+> +
+> +    # TODO: can we get the port using nix? where is the port even defined, what if the user change it?
+> +    services.librechat.env.MONGO_URI = lib.mkIf cfg.enableLocalDB "mongodb://localhost:27017";
+
+Thanks, this sounds awesome :)
+
+I started working on it but it's not functional yet, will get back to this in a few hours.
