@@ -1,27 +1,17 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yafu: init at 3.0
-Date: Sat, 22 Nov 2025 16:02:08 +0000
-Message-ID: <463065.rc2553212914@nixpkgs.nixlore.dev>
-In-Reply-To: <463065.rc2553191887@nixpkgs.nixlore.dev>
-References: <463065@nixpkgs.nixlore.dev> <463065.rc2553191887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 2.2.3 -> 2.3.1
+Date: Sat, 22 Nov 2025 16:35:30 +0000
+Message-ID: <463349.c3566866481@nixpkgs.nixlore.dev>
+In-Reply-To: <463349@nixpkgs.nixlore.dev>
+References: <463349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463065#discussion_r2553212914
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463349#issuecomment-3566866481
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yafu/package.nix b/pkgs/by-name/ya/yafu/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      factorization tool that uses several factoring algorithms including
-> +      SIQS, ECM, and NFS. It can factor integers of varying sizes using
-> +      different strategies optimized for the size of the number.
-> +    '';
-> +    homepage = "https://github.com/bbuhrow/yafu";
-> +    license = lib.licenses.publicDomain;
-> +    maintainers = with lib.maintainers; [ brubsby ];
-> +    platforms = lib.platforms.unix;
+> If you are setting your config declaratively, you should set `services.immich.settings.newVersionCheck.enabled = false;`
 
-Since it only builds on x86 Linux
+That's actually the default if you use a declarative config, i.e., if `services.immich.setting` isn't `null`.
