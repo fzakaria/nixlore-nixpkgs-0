@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.14.1 -> 0.16.1
-Date: Fri, 21 Nov 2025 23:07:37 +0000
-Message-ID: <461325.closed.1763766457@nixpkgs.nixlore.dev>
-In-Reply-To: <461325@nixpkgs.nixlore.dev>
-References: <461325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gscan2pdf: 2.13.4 -> 2.13.5 (and fix build with imagemagick7)
+Date: Sat, 22 Nov 2025 00:16:18 +0000
+Message-ID: <461292.c3565070616@nixpkgs.nixlore.dev>
+In-Reply-To: <461292@nixpkgs.nixlore.dev>
+References: <461292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461325
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461292#issuecomment-3565070616
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
