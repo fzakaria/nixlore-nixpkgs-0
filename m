@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitra: 4.13.0 -> 4.13.1
-Date: Sat, 22 Nov 2025 03:11:28 +0000
-Message-ID: <463796.c3565431903@nixpkgs.nixlore.dev>
-In-Reply-To: <463796@nixpkgs.nixlore.dev>
-References: <463796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickjs: fix cross compilation
+Date: Sat, 22 Nov 2025 03:11:43 +0000
+Message-ID: <463874.merged.1763781103@nixpkgs.nixlore.dev>
+In-Reply-To: <463874@nixpkgs.nixlore.dev>
+References: <463874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463796#issuecomment-3565431903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463874
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@haruki7049 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: haruki7049 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: haruki7049 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as ab3696d5624ad476e1fdb36fe971eb2e444a6254.
