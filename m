@@ -1,41 +1,81 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.anthropic: 0.71.0 -> 0.75.0
-Date: Sat, 22 Nov 2025 18:19:15 +0000
-Message-ID: <464062.patch.fb86236f64e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.langchain-anthropic: 1.0.0 -> 1.2.0
+Date: Sat, 22 Nov 2025 18:19:16 +0000
+Message-ID: <464062.patch.d189fa26822c@nixpkgs.nixlore.dev>
 In-Reply-To: <464062@nixpkgs.nixlore.dev>
 References: <464062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464062/commits/fb86236f64e373c5ec236478f14627907c3a4c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464062/commits/d189fa26822cf466b1d789a6f6302ddb40b933a0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CHANGELOG: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.75.0
-DIFF: https://github.com/anthropics/anthropic-sdk-python/compare/v0.71.0...v0.75.0
+CHANGELOG: https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.2.0
+DIFF: https://github.com/langchain-ai/langchain/compare/langchain-anthropic%3D%3D1.0.0...langchain-anthropic%3D%3D1.2.0
 ---
- pkgs/development/python-modules/anthropic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../langchain-anthropic/default.nix           | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index 696115fc61b9..6c1ed7d2b848 100644
---- a/pkgs/development/python-modules/anthropic/default.nix
-+++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/development/python-modules/langchain-anthropic/default.nix b/pkgs/development/python-modules/langchain-anthropic/default.nix
+index 7c78e8547902..d6fdece359b6 100644
+--- a/pkgs/development/python-modules/langchain-anthropic/default.nix
++++ b/pkgs/development/python-modules/langchain-anthropic/default.nix
+@@ -12,6 +12,7 @@
+   pydantic,
+ 
+   # tests
++  blockbuster,
+   langchain,
+   langchain-tests,
+   pytest-asyncio,
+@@ -23,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "anthropic";
--  version = "0.71.0";
-+  version = "0.75.0";
+   pname = "langchain-anthropic";
+-  version = "1.0.0";
++  version = "1.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "anthropic-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-n8hu2RFuZN0ojHhhU4qPQaT2DUvqSglFhBo2ORln/mc=";
-+    hash = "sha256-wwaH9/o7qr8eXKvmKpj+/ubOdDydcXId/qiA6dXpd2I=";
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-anthropic==${version}";
+-    hash = "sha256-3kW5w98t5F199k14MoCY2dZGrC/HdBzKuRpM37EY3LQ=";
++    hash = "sha256-dmuDgKQW1yAz/8tjQx7LaUiuz5Sh4cAyd9nt33mCPbI=";
    };
  
-   postPatch = ''
+   sourceRoot = "${src.name}/libs/partners/anthropic";
+@@ -43,21 +44,23 @@ buildPythonPackage rec {
+     pydantic
+   ];
+ 
+-  pythonRelaxDeps = [
+-    # Each component release requests the exact latest core.
+-    # That prevents us from updating individual components.
+-    "langchain-core"
+-  ];
+-
+   nativeCheckInputs = [
++    blockbuster
+     langchain
+     langchain-tests
+     pytest-asyncio
+     pytestCheckHook
+   ];
+ 
+-  disabledTestPaths = [
+-    "tests/integration_tests"
++  enabledTestPaths = [
++    "tests/unit_tests"
++  ];
++
++  disabledTests = [
++    # TypeError from Pydantic
++    # https://github.com/langchain-ai/langchain/issues/34068
++    "test_creates_bash_tool"
++    "test_replaces_tool_with_claude_descriptor"
+   ];
+ 
+   pythonImportsCheck = [ "langchain_anthropic" ];
