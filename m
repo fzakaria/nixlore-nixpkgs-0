@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chroma-hnswlib: 0.7.6 -> 0.8.2; python3Packages.chromadb: 1.2.2 -> 1.3.5
-Date: Sat, 22 Nov 2025 23:08:14 +0000
-Message-ID: <464109.merged.1763852894@nixpkgs.nixlore.dev>
-In-Reply-To: <464109@nixpkgs.nixlore.dev>
-References: <464109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.84 -> 0.85
+Date: Sat, 22 Nov 2025 23:08:59 +0000
+Message-ID: <464121.merged.1763852939@nixpkgs.nixlore.dev>
+In-Reply-To: <464121@nixpkgs.nixlore.dev>
+References: <464121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464121
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a7b648e09f424a7a881f2166e0b1da808d9fd11.
+Merged into master as 08818db93a4b1b1cd5fe71995d8430d7223dbea7.
