@@ -1,20 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: build failures
-Date: Sat, 22 Nov 2025 13:28:57 +0000
-Message-ID: <461605.c3566716158@nixpkgs.nixlore.dev>
-In-Reply-To: <461605@nixpkgs.nixlore.dev>
-References: <461605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guvcview: 2.2.1 -> 2.2.2
+Date: Sat, 22 Nov 2025 13:30:19 +0000
+Message-ID: <461936.merged.1763818219@nixpkgs.nixlore.dev>
+In-Reply-To: <461936@nixpkgs.nixlore.dev>
+References: <461936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3566716158
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461936
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > error: Cannot build '/nix/store/aa5pkwqgkaaw35hb12kasa0pcfvy1q77-python3.13-rapidocr-onnxruntime-1.4.4.drv'.
-> 
-> Not seeing this on `x86_64-linux` and `master`. How can we reproduce this?
-
-I have nothing special here:
-https://github.com/spiage/nixos-config/blob/ddcf5d3e0fc27acd683a92d675aa4e6798cf15f6/machines/i9.nix#L386-L398
+Merged into master as f26b576029d979b1834a2de3c60f065f49a21f06.
