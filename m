@@ -1,15 +1,34 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] asciidoctor: move to by-name
-Date: Sat, 22 Nov 2025 15:29:19 +0000
-Message-ID: <464023.c3566806314@nixpkgs.nixlore.dev>
-In-Reply-To: <464023@nixpkgs.nixlore.dev>
-References: <464023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aiormq: 6.8.1 -> 6.9.2
+Date: Sat, 22 Nov 2025 15:31:54 +0000
+Message-ID: <464019.c3566808289@nixpkgs.nixlore.dev>
+In-Reply-To: <464019@nixpkgs.nixlore.dev>
+References: <464019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464023#issuecomment-3566806314
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464019#issuecomment-3566808289
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting this in order to make backporting #463913 easier. Should be 0 rebuilds, and backwards-compatible.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464019`
+Commit: `1767ae8132e3f45b49906b343e910044537b179d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiormq
+- python312Packages.aiormq.dist
+- python313Packages.aio-pika
+- python313Packages.aio-pika.dist
+- python313Packages.aiormq
+- python313Packages.aiormq.dist
