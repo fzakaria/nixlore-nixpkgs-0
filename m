@@ -1,112 +1,79 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Oleksandr Usov" <a.s.usov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] code: init at 0.2.188
-Date: Sat, 22 Nov 2025 20:23:09 +0000
-Message-ID: <464088.patch.484adace3718@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] mrtg: gcc14 broke detection of print format specifiers
+Date: Sat, 22 Nov 2025 20:23:10 +0000
+Message-ID: <464088.patch.3ab5301a92ac@nixpkgs.nixlore.dev>
 In-Reply-To: <464088@nixpkgs.nixlore.dev>
 References: <464088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464088/commits/484adace3718b39b83af920a419aa21fbb147adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464088/commits/3ab5301a92ac53f10663507b68b9e534269fbb7f
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 173b795a64cd2710a98be5636dc54922e8097ed4)
+(cherry picked from commit fb8e1da05b9208836512e79d29a1fa2f035e2cbf)
 ---
- pkgs/by-name/co/code/package.nix | 86 ++++++++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/co/code/package.nix
+ .../mrtg/configure-long-long-format-gcc14.patch | 10 ++++++++++
+ pkgs/by-name/mr/mrtg/package.nix                | 17 +++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch
 
-diff --git a/pkgs/by-name/co/code/package.nix b/pkgs/by-name/co/code/package.nix
+diff --git a/pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch b/pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch
 new file mode 100644
-index 000000000000..e1159348038b
+index 000000000000..6159854d4d91
 --- /dev/null
-+++ b/pkgs/by-name/co/code/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  bash,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  lib,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenvNoCC,
-+  versionCheckHook,
-+}:
++++ b/pkgs/by-name/mr/mrtg/configure-long-long-format-gcc14.patch
+@@ -0,0 +1,10 @@
++--- mrtg-2.17.10/configure.bak	2025-10-17 20:44:24.878718603 +0100
+++++ mrtg-2.17-10/configure	2025-10-17 20:44:40.343747835 +0100
++@@ -3664,6 +3664,7 @@
++   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
++ /* end confdefs.h.  */
++ #include <stdio.h>
+++#include <stdlib.h>
++             int main()
++             {
++                 long long b, a = -0x3AFAFAFAFAFAFAFALL;
+diff --git a/pkgs/by-name/mr/mrtg/package.nix b/pkgs/by-name/mr/mrtg/package.nix
+index 9c5e89f7bd74..7cc2b9095fa4 100644
+--- a/pkgs/by-name/mr/mrtg/package.nix
++++ b/pkgs/by-name/mr/mrtg/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  makeWrapper,
+   fetchurl,
+   perl,
+   gd,
+@@ -24,6 +25,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-x/EcteIXpQDYfuO10mxYqGUu28DTKRaIu3krAQ+uQ6w=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "code";
-+  version = "0.2.188";
-+
-+  src = fetchFromGitHub {
-+    owner = "just-every";
-+    repo = "code";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xUhgA4poybzFehVgVWHKx1ejhncvYAnug2oxLwGNrk0=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/code-rs";
-+
-+  postPatch = ''
-+    # shell::tests::test_run_with_profile_bash_escaping_and_execution
-+    substituteInPlace core/src/shell.rs \
-+      --replace-fail '"/bin/bash"' '"${lib.getExe bash}"'
-+  '';
-+
-+  cargoHash = "sha256-wQHcwfBJE/qGXHgLDQ1NfBpgFdmQhuHCvfAG8KV+MHM=";
-+
-+  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    pkg-config
+   buildInputs = [
+     # add support for ipv6 snmp:
+     # https://github.com/oetiker/mrtg/blob/433ebfa5fc043971b46a5cd975fb642c76e3e49d/src/bin/mrtg#L331-L341
+@@ -32,6 +35,20 @@ stdenv.mkDerivation rec {
+     rrdtool
+   ];
+ 
++  patches = [
++    # gcc14 broke detection of printf format specifiers
++    # building from master seems to be fixed upstream, so next release can (likely) drop the patch
++    # just keep the CFLAGS below
++    ./configure-long-long-format-gcc14.patch
 +  ];
-+
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    openssl
-+  ];
-+
-+  CODE_VERSION = finalAttrs.version;
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "code"
-+    "--bin"
-+    "code-tui"
-+    "--bin"
-+    "code-exec"
-+  ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  checkFlags = [
-+    # pty_error: No such file or directory (os error 2)
-+    "--skip=exec_command::session_manager::tests::session_manager_streams_and_truncates_from_now"
-+    "--skip=unified_exec::tests::multi_unified_exec_sessions"
-+    "--skip=unified_exec::tests::reusing_completed_session_returns_unknown_session"
-+    "--skip=unified_exec::tests::unified_exec_persists_across_requests_jif"
-+    "--skip=unified_exec::tests::unified_exec_timeouts"
-+  ];
++  env.NIX_CFLAGS_COMPILE = "-Werror";
++  env.NIX_CFLAGS_LINK = "-lm";
 +
 +  postInstall = ''
-+    ln -s $out/bin/code $out/bin/coder
++    # mrtg wants plain C locale
++    wrapProgram $out/bin/mrtg  --set LANG C
 +  '';
 +
-+  meta = {
-+    description = "Fast, effective, mind-blowing, coding CLI";
-+    homepage = "https://github.com/just-every/code";
-+    downloadPage = "https://github.com/just-every/code/releases";
-+    changelog = "https://github.com/just-every/code/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ prince213 ];
-+    mainProgram = "code";
-+    priority = 10;
-+  };
-+})
+   meta = with lib; {
+     description = "Multi Router Traffic Grapher";
+     homepage = "https://oss.oetiker.ch/mrtg/";
