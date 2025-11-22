@@ -1,49 +1,64 @@
 From: "clerie" <git@clerie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] casilda: 0.9.1 -> 1.0.0
-Date: Sat, 22 Nov 2025 19:19:25 +0000
-Message-ID: <464076.patch.335a0e3380c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cambalache: 0.94.1 -> 0.99.3
+Date: Sat, 22 Nov 2025 19:19:26 +0000
+Message-ID: <464076.patch.478905061ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <464076@nixpkgs.nixlore.dev>
 References: <464076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464076/commits/335a0e3380c67160e4ec6d116832122953773264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464076/commits/478905061ab6258d34bcb726e5c2c8d87174af4f
 X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/casilda/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cambalache/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/casilda/package.nix b/pkgs/by-name/ca/casilda/package.nix
-index a33a2b0233fa..2521497a1e91 100644
---- a/pkgs/by-name/ca/casilda/package.nix
-+++ b/pkgs/by-name/ca/casilda/package.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/ca/cambalache/package.nix b/pkgs/by-name/ca/cambalache/package.nix
+index 0e10ba9b654e..984ea63e4c20 100644
+--- a/pkgs/by-name/ca/cambalache/package.nix
++++ b/pkgs/by-name/ca/cambalache/package.nix
+@@ -15,6 +15,7 @@
+   gtksourceview5,
+   libadwaita,
+   libhandy,
++  libxml2,
+   webkitgtk_4_1,
+   webkitgtk_6_0,
+   nix-update-script,
+@@ -23,7 +24,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "casilda";
--  version = "0.9.1";
-+  version = "1.0.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cambalache";
+-  version = "0.94.1";
++  version = "0.99.3";
+   pyproject = false;
  
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Did not fetch submodule since it is only for tests we don't run.
+@@ -32,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
      owner = "jpu";
-     repo = "casilda";
-     tag = finalAttrs.version;
--    hash = "sha256-7A3XzfUALsmkykwOqF/8fg7T7LoVzwk1+7TmRkh1Wys=";
-+    hash = "sha256-KXICqldEJC3xKc0bd1X4O2glLeipzqHE1cGle7TKvAw=";
+     repo = "cambalache";
+     tag = version;
+-    hash = "sha256-dX9YiBCBG/ALWX0W1CjvdUlOCQ6UulnQCiYUscRMKWk=";
++    hash = "sha256-1X7fXYSIXoj8qhQLIfz2gMrCnNBZ7OJCeMykBSpnYD4=";
    };
  
-   depsBuildBuild = [ pkg-config ];
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://gitlab.gnome.org/jpu/casilda";
-     description = "Simple Wayland compositor widget for Gtk 4 which can be used to embed other processes windows in Gtk 4 application";
--    maintainers = [ ];
+   nativeBuildInputs = [
+@@ -60,6 +61,7 @@ python3.pkgs.buildPythonApplication rec {
+     # For extra widgets support.
+     libadwaita
+     libhandy
++    libxml2
+     casilda
+   ];
+ 
+@@ -88,6 +90,7 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://gitlab.gnome.org/jpu/cambalache";
+     description = "RAD tool for GTK 4 and 3 with data model first philosophy";
+     mainProgram = "cambalache";
 +    maintainers = with lib.maintainers; [ clerie ];
-     license = lib.licenses.lgpl21Plus;
-     platforms = lib.platforms.unix;
-   };
+     teams = [ lib.teams.gnome ];
+     license = with lib.licenses; [
+       lgpl21Only # Cambalache
