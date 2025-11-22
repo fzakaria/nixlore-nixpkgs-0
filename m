@@ -1,156 +1,19 @@
-From: "Stefan Wiehler" <stefan.wiehler@nokia.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qb64pe: init at 4.2.0
-Date: Sat, 22 Nov 2025 16:23:10 +0000
-Message-ID: <464040.patch.9b07a8499427@nixpkgs.nixlore.dev>
-In-Reply-To: <464040@nixpkgs.nixlore.dev>
-References: <464040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] image/repart: add image.repart.imageSize for --size
+Date: Sat, 22 Nov 2025 16:23:14 +0000
+Message-ID: <463697.r3496829726@nixpkgs.nixlore.dev>
+In-Reply-To: <463697@nixpkgs.nixlore.dev>
+References: <463697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464040/commits/9b07a84994271b5ea78263a4c0945a2e59a22b9d
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463697#pullrequestreview-3496829726
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qb/qb64pe/package.nix | 131 +++++++++++++++++++++++++++++
- 1 file changed, 131 insertions(+)
- create mode 100644 pkgs/by-name/qb/qb64pe/package.nix
+Changes requested.
 
-diff --git a/pkgs/by-name/qb/qb64pe/package.nix b/pkgs/by-name/qb/qb64pe/package.nix
-new file mode 100644
-index 000000000000..6199d78cb65f
---- /dev/null
-+++ b/pkgs/by-name/qb/qb64pe/package.nix
-@@ -0,0 +1,131 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  curl,
-+  libpng,
-+  libxcb,
-+  libGLU,
-+  libX11,
-+  copyDesktopItems,
-+  installShellFiles,
-+  makeDesktopItem,
-+  makeWrapper,
-+  gcc,
-+  gnumake,
-+  kdePackages,
-+  yad,
-+  zenity,
-+  dialogPkg ? zenity,
-+}:
-+
-+assert lib.elem dialogPkg [
-+  kdePackages.kdialog
-+  yad
-+  zenity
-+];
-+
-+stdenv.mkDerivation rec {
-+  pname = "qb64pe";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "QB64-Phoenix-Edition";
-+    repo = "QB64pe";
-+    tag = "v${version}";
-+    sha256 = "sha256-Iw/hasKW0+9aq7Ld195NlIUpTVqaSZxDQ13vjO+XExE=";
-+  };
-+
-+  buildInputs = [
-+    curl
-+    libpng
-+    libxcb
-+    libGLU
-+    libX11
-+  ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    installShellFiles
-+    makeWrapper
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "qb64pe";
-+      desktopName = "QB64-PE Programming IDE";
-+      genericName = "Programming IDE";
-+      icon = "qb64pe";
-+      exec = "qb64pe";
-+      terminal = false;
-+      type = "Application";
-+      categories = [
-+        "Development"
-+        "IDE"
-+      ];
-+      startupNotify = false;
-+    })
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    patchShebangs --build setup_lnx.sh
-+    ./setup_lnx.sh
-+
-+    runHook postBuild
-+  '';
-+
-+  # The executable writes into the internal folder and stores settings relative
-+  # to the executable, so we have to run it from a copy in XDG_DATA_HOME
-+  installPhase = ''
-+          runHook preInstall
-+
-+          find internal -name '*.a' -or -name '*.o' | xargs rm
-+
-+          install -d $out/share/qb64pe
-+          cp -r Makefile qb64pe internal $out/share/qb64pe
-+          installManPage qb64pe.1
-+          install -D -m 444 -t $out/share/icons source/qb64pe.png
-+
-+          install -d $out/bin
-+          cat << EOF > $out/bin/qb64pe
-+    #! /bin/sh
-+
-+    XDG_DATA_HOME="\$HOME/.local/share"
-+    QB64PE_DATA_HOME="\$XDG_DATA_HOME/qb64pe"
-+
-+    cp -r $out/share/qb64pe "\$XDG_DATA_HOME"
-+    chmod -R +w "\$QB64PE_DATA_HOME"
-+
-+    cd "\$QB64PE_DATA_HOME"
-+    ./qb64pe \$@
-+    EOF
-+          chmod +x $out/bin/qb64pe
-+
-+          # e.g. NIX_CC_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu
-+          nix_cc_wrapper_target_host="$(printenv | grep ^NIX_CC_WRAPPER_TARGET_HOST | sed 's/=.*//')"
-+          wrapProgram  $out/bin/qb64pe \
-+            --prefix PATH : ${
-+              lib.makeBinPath [
-+                gcc
-+                gnumake
-+                dialogPkg
-+              ]
-+            } \
-+            --set NIX_CFLAGS_COMPILE "$NIX_CFLAGS_COMPILE" \
-+            --set NIX_LDFLAGS "$NIX_LDFLAGS" \
-+            --set "$nix_cc_wrapper_target_host" "''${!nix_cc_wrapper_target_host}" \
-+
-+          runHook postInstall
-+  '';
-+
-+  meta = rec {
-+    description = "Modern Cross-Platform BASIC compatible with QBasic and QuickBASIC 4.5";
-+    homepage = "https://www.qb64phoenix.com/";
-+    downloadPage = "https://github.com/QB64-Phoenix-Edition/QB64pe";
-+    changelog = "${downloadPage}/releases/tag/${src.tag}";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ sephalon ];
-+  };
-+}
+Strongly against this. The `virtualisation.*` namespace should not leak at all into the image building interface. We should add an option to the image builder and then somewhere else we can set this to `virtualistion.diskSize`. I think in the normal case you want to build a minimal repart image and then wrap it into a writable qcow image. I've not yet encountered a use case for a larger than necessary raw image.
+
+We have seen how the `qemu-vm.nix` module became hard to maintain because it's leaking abstraction layers everywhere.
