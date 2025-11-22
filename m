@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waagent: 2.14.0.1 -> 2.15.0.1
-Date: Sat, 22 Nov 2025 13:12:27 +0000
-Message-ID: <463995.patch.713237421b66@nixpkgs.nixlore.dev>
-In-Reply-To: <463995@nixpkgs.nixlore.dev>
-References: <463995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 2.2.15 -> 2.2.16
+Date: Sat, 22 Nov 2025 13:13:09 +0000
+Message-ID: <463996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463995/commits/713237421b66f29a9841ba7dc6de10c12a59aefb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463996
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waagent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes: https://gitlab.com/muttmua/mutt/-/blob/mutt-2-2-16-rel/UPDATING?ref_type=tags
 
-diff --git a/pkgs/by-name/wa/waagent/package.nix b/pkgs/by-name/wa/waagent/package.nix
-index 2804923a182d..64b9783d7ee3 100644
---- a/pkgs/by-name/wa/waagent/package.nix
-+++ b/pkgs/by-name/wa/waagent/package.nix
-@@ -15,14 +15,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "waagent";
--  version = "2.14.0.1";
-+  version = "2.15.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "WALinuxAgent";
-     tag = "v${version}";
--    hash = "sha256-1q/buJSVaxu2ZTpDAw5slgQIJ0pih2i6nA42hgKqJ5I=";
-+    hash = "sha256-P+jxn0W8LaTxDcvKlWjCK1Z9X1l/jf1s41bO9N34N0Q=";
-   };
-   patches = [
-     # Suppress the following error when waagent tries to configure sshd:
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463996
+base-commit: 5c1cbe07259af51c56ca1b67dfc3a39e1d0283a5
