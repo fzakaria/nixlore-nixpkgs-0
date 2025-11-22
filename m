@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: 0.15.0 -> 0.15.1
-Date: Sat, 22 Nov 2025 20:20:37 +0000
-Message-ID: <463769.merged.1763842837@nixpkgs.nixlore.dev>
-In-Reply-To: <463769@nixpkgs.nixlore.dev>
-References: <463769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/bot: skip expired artifacts, log PR author; ci/github-script/reviewers: convert all usernames to lowercase
+Date: Sat, 22 Nov 2025 20:20:54 +0000
+Message-ID: <464046.c3567020048@nixpkgs.nixlore.dev>
+In-Reply-To: <464046@nixpkgs.nixlore.dev>
+References: <464046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463769
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464046#issuecomment-3567020048
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20a739ba08f21ccf6854da0d3199ecf73987bec.
+Oh wow, thanks GitHub. I would have *really* expected the merge queue to be cancelled on another push...
+
+I agree this change makes sense additionally, if you could open another PR that would be great. I'll fix the backport in the meantime.
