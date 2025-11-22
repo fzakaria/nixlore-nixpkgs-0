@@ -1,27 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hercules-ci-agent: Fix build on aarch64-darwin
-Date: Sat, 22 Nov 2025 10:00:14 +0000
-Message-ID: <463879.rc2552823055@nixpkgs.nixlore.dev>
-In-Reply-To: <463879@nixpkgs.nixlore.dev>
-References: <463879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Maintainers: Add myself as a potential maintainer.
+Date: Sat, 22 Nov 2025 10:02:47 +0000
+Message-ID: <463919.rc2552833852@nixpkgs.nixlore.dev>
+In-Reply-To: <463919.rc2551943925@nixpkgs.nixlore.dev>
+References: <463919@nixpkgs.nixlore.dev> <463919.rc2551943925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463879#discussion_r2552823055
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463919#discussion_r2552833852
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -277,6 +277,20 @@
-> [...]
-> +      # it during Template Haskell compilation on Darwin.
-> +      # See https://github.com/NixOS/nixpkgs/issues/461651
-> +      ++
-> +        lib.optionals
-> +          (
-> +            stdenv.targetPlatform.isDarwin
-> +            && lib.versionAtLeast version "9.10"
-> +            && lib.versionOlder version "9.11"
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6409,6 +6409,12 @@
+>      github = "dietmarw";
+>      githubId = 9332;
+>    };
+> +  Dietr1ch = {
 
-What changes in 9.12 to make this work again?
+No need to worry about sorting it manually; just run `nix fmt`. `keep-sorted` will sort the file for you, and the CI will pass.
