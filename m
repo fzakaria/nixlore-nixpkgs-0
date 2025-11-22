@@ -1,38 +1,69 @@
 From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] umu-launcher-unwrapped: 1.2.9 -> 1.3.0
-Date: Sat, 22 Nov 2025 04:32:48 +0000
-Message-ID: <463925.patch.8c7fd42030c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] umu-launcher-unwrapped: cleanup
+Date: Sat, 22 Nov 2025 04:32:49 +0000
+Message-ID: <463925.patch.000e91bec443@nixpkgs.nixlore.dev>
 In-Reply-To: <463925@nixpkgs.nixlore.dev>
 References: <463925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463925/commits/8c7fd42030c87953872dea57a22f232151ac4889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463925/commits/000e91bec443da979729db023b98e6f04f0870f9
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/um/umu-launcher-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../um/umu-launcher-unwrapped/package.nix      | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/um/umu-launcher-unwrapped/package.nix b/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
-index 8fd010e52852..1e29df3f704a 100644
+index 1e29df3f704a..a6956822da8e 100644
 --- a/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
 +++ b/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
-@@ -13,13 +13,13 @@
+@@ -3,13 +3,14 @@
+   cargo,
+   fetchFromGitHub,
+   lib,
+-  nix-update-script,
+   python3Packages,
+   rustPlatform,
+   scdoc,
+   writableTmpDirAsHomeHook,
+   withTruststore ? true,
+   withDeltaUpdates ? true,
++  versionCheckHook,
++  nix-update-script,
  }:
  python3Packages.buildPythonPackage rec {
    pname = "umu-launcher-unwrapped";
--  version = "1.2.9";
-+  version = "1.3.0";
+@@ -34,13 +35,15 @@ python3Packages.buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "Open-Wine-Components";
-     repo = "umu-launcher";
-     tag = version;
--    hash = "sha256-nqI2XmMS28dvYrgD9kh7Xc510CvG7ifIybj+HlrU3qI=";
-+    hash = "sha256-ELFOffP3KabvyOu4Fl7Z4zvPhamZrmhuuqz1aTYdbnE=";
-   };
+   nativeBuildInputs = [
+     cargo
+-    python3Packages.build
+-    python3Packages.installer
+-    python3Packages.hatchling
+-    python3Packages.hatch-vcs
+     rustPlatform.cargoSetupHook
+     scdoc
+-  ];
++  ]
++  ++ (with python3Packages; [
++    build
++    hatchling
++    hatch-vcs
++    installer
++  ]);
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+   pythonPath =
+     with python3Packages;
+@@ -84,6 +87,9 @@ python3Packages.buildPythonPackage rec {
+     "test_parse_args_noopts"
+   ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
