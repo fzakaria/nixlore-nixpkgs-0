@@ -1,64 +1,62 @@
-From: "Varun Narravula" <varun@snare.dev>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legcord: 1.1.5 -> 1.1.6
-Date: Sat, 22 Nov 2025 12:42:31 +0000
-Message-ID: <463985.patch.daf16ea229c8@nixpkgs.nixlore.dev>
-In-Reply-To: <463985@nixpkgs.nixlore.dev>
-References: <463985@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_dockerTools:_preserve_xattrs_from_buildImage_root-l?= =?utf-8?q?ayer_and_layeredIm=E2=80=A6?=
+Date: Sat, 22 Nov 2025 12:44:09 +0000
+Message-ID: <463986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463985/commits/daf16ea229c8e0cc97db930f5b40c888feab8a17
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463986
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Legcord/Legcord/compare/v1.1.5...v1.1.6
-(cherry picked from commit cdc7e5b42ea1e2ba1e749f2a67e408a9b493e40c)
----
- pkgs/by-name/le/legcord/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Docker build preserves xattrs from RUN-statements:
+https://github.com/moby/moby/pull/47175
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 8ad3d679fd84..0a56c3f14dee 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "legcord";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "Legcord";
-     repo = "Legcord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6egqI1JhnRc8YwzAvyy4Xg9Z9dEfG7wIbMfUgQ+4IBA=";
-+    hash = "sha256-AHqaC0N+5grBDixP+wXAzKdOTgohgwP4HbAPEZEVXKQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-nobOORfhwlGEvNt+MfDKd3rXor6tJHDulz5oD1BGY4I=";
-+    hash = "sha256-D+GPJn3qpIax+YNcLqLX71bobDdfQXyGiJ6b5PiJqC4=";
-   };
- 
-   buildPhase = ''
-@@ -58,6 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
-     cp ./node_modules/@vencord/venmic/prebuilds/venmic-addon-linux-x64/node-napi-v7.node ./dist/venmic-x64.node
-     cp ./node_modules/@vencord/venmic/prebuilds/venmic-addon-linux-arm64/node-napi-v7.node ./dist/venmic-arm64.node
- 
-+    # Remove unnecessary koffi prebuilds, otherwise unsupported platforms
-+    # (OpenBSD, FreeBSD, Linux musl builds) will cause autoPatchelf to not
-+    # be able to find the required libraries and fail.
-+    find ./node_modules/koffi/build/koffi -mindepth 1 -maxdepth 1 \
-+      ! -name linux_x64 \
-+      ! -name linux_arm64 \
-+      -type d -exec rm -rf {} +
-+
-     # Patch venmic before putting it into the ASAR archive
-     autoPatchelf ./dist
- 
+One usecase is adding effective file caps, e.g.: https://github.com/coredns/coredns/blob/master/Dockerfile#L9
+
+Currently there's no way to do this with dockerTools. Afaik, you cannot add security wrappers to images.
+
+This PR adds preservation of xattrs in the tar'ed layers from `runAsRoot` and `fakeRootCommands`.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463986
+base-commit: ccb55fd4aade4c1436ae219fc6e1dd2695a18dc6
