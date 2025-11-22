@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gnuvalerie" <gnuvalerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python313Pakcages.types-aiobotocore-*: 2.25.1 -> 2.25.2
-Date: Sat, 22 Nov 2025 18:09:28 +0000
-Message-ID: <464043.merged.1763834968@nixpkgs.nixlore.dev>
-In-Reply-To: <464043@nixpkgs.nixlore.dev>
-References: <464043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Maintainers: Add myself as an maintainer.
+Date: Sat, 22 Nov 2025 18:09:56 +0000
+Message-ID: <464041.c3566937298@nixpkgs.nixlore.dev>
+In-Reply-To: <464041@nixpkgs.nixlore.dev>
+References: <464041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464043
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464041#issuecomment-3566937298
+X-GitHub-Login: gnuvalerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f04cb2ce24525ac95426ab0e0be99d785275d9bf.
+like to add that to maintainers list on the another pull?
