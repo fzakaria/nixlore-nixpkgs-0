@@ -1,23 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/github-script/bot: skip expired artifacts, log PR author; ci/github-script/reviewers: convert all usernames to lowercase
-Date: Sat, 22 Nov 2025 20:32:43 +0000
-Message-ID: <464046.rc2553341294@nixpkgs.nixlore.dev>
-In-Reply-To: <464046.rc2553299830@nixpkgs.nixlore.dev>
-References: <464046@nixpkgs.nixlore.dev> <464046.rc2553299830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drawio: 26.1.1 -> 29.0.3, move to by-name, modernize
+Date: Sat, 22 Nov 2025 20:35:29 +0000
+Message-ID: <464002.r3496937358@nixpkgs.nixlore.dev>
+In-Reply-To: <464002@nixpkgs.nixlore.dev>
+References: <464002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464046#discussion_r2553341294
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464002#pullrequestreview-3496937358
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-> @@ -46,7 +46,7 @@ module.exports = async ({ github, context, core, dry }) => {
->            name: 'maintainers',
->          })
->        ).data.artifacts[0]
-> -      if (!artifact) continue
-> +      if (!artifact || artifact.expired) continue
+Approved.
 
-This doesn't seem to work, yet. We still get the same error, which is... really odd, to say the least.
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
