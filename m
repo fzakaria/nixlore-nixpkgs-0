@@ -1,28 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenspect: 1.0.2 -> 1.0.3
-Date: Sat, 22 Nov 2025 07:18:57 +0000
-Message-ID: <463932.c3565916373@nixpkgs.nixlore.dev>
-In-Reply-To: <463932@nixpkgs.nixlore.dev>
-References: <463932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sylkserver: init module
+Date: Sat, 22 Nov 2025 07:20:05 +0000
+Message-ID: <463656.c3565918245@nixpkgs.nixlore.dev>
+In-Reply-To: <463656@nixpkgs.nixlore.dev>
+References: <463656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463932#issuecomment-3565916373
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463656#issuecomment-3565918245
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RoGreat wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: RoGreat is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 463656`
+Commit: [`89479e661c7b7f208839f6a06f784249e9c582af`](https://github.com/NixOS/nixpkgs/commit/89479e661c7b7f208839f6a06f784249e9c582af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89479e661c7b7f208839f6a06f784249e9c582af..pull/463656/head))
+Merge: [`b4744093c5ceb79a09ea8d651843cb03da94cc09`](https://github.com/NixOS/nixpkgs/commit/b4744093c5ceb79a09ea8d651843cb03da94cc09)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19592127392
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- sylkserver
+- sylkserver.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- sylkserver
+- sylkserver.dist
