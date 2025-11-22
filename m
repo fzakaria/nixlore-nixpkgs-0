@@ -1,59 +1,57 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: export build flags as a shell variable
-Date: Sat, 22 Nov 2025 00:21:40 +0000
-Message-ID: <463887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: export build flags as a shell variable
+Date: Sat, 22 Nov 2025 00:21:41 +0000
+Message-ID: <463887.patch.2a9345daf190@nixpkgs.nixlore.dev>
+In-Reply-To: <463887@nixpkgs.nixlore.dev>
+References: <463887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463887/commits/2a9345daf1902801373d754d54da29dddccffad1
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful so that you can call `Setup build` on other targets e.g. for code generation while still having the same flags.
+This is useful so that you can call `Setup build` on other targets e.g.
+for code generation while still having the same flags.
 
-The context that led me to write this patch is that we have HIE file generation in an overlay at work and I was packaging Glean, which requires a code gen component get built, and it was building twice due to the hie flags not getting propagated to the Setup build commands I was running manually. I had to do some silliness with `old.buildFlags` in nix language rather than just using a shell variable, which seemed a little silly.
-
-I've sent off a build up to `haskellPackages.aeson` to confirm this isn't blatantly broken.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The context that led me to write this patch is that we have HIE file
+generation in an overlay at work and I was packaging Glean, which
+requires a code gen component get built, and it was building twice due
+to the hie flags not getting propagated to the Setup build commands I
+was running manually.
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/463887
-base-commit: c1c47d4ab245a83613d4e3b78bb0adb0834448f2
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 5cebe4aec5d0..6e3994c54a24 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -302,8 +302,6 @@ let
+ 
+   makeGhcOptions = opts: lib.concatStringsSep " " (map (opt: "--ghc-option=${opt}") opts);
+ 
+-  buildFlagsString = optionalString (buildFlags != [ ]) (" " + concatStringsSep " " buildFlags);
+-
+   defaultConfigureFlags = [
+     "--verbose"
+     "--prefix=$out"
+@@ -735,7 +733,7 @@ lib.fix (
+ 
+       # Cabal takes flags like `--configure-option=--host=...` instead
+       configurePlatforms = [ ];
+-      inherit configureFlags;
++      inherit configureFlags buildFlags;
+ 
+       # Note: the options here must be always added, regardless of whether the
+       # package specifies `hardeningDisable`.
+@@ -769,7 +767,7 @@ lib.fix (
+         find dist/build -exec touch -d '1970-01-01T00:00:00Z' {} +
+       ''
+       + ''
+-        ${setupCommand} build ${buildTarget}${buildFlagsString}
++        ${setupCommand} build ${buildTarget} $buildFlags
+         runHook postBuild
+       '';
+ 
