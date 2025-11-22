@@ -1,35 +1,56 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/systemd/initrd: warning for satisfying dependencies
-Date: Sat, 22 Nov 2025 01:16:02 +0000
-Message-ID: <463894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luau: 0.700 -> 0.701
+Date: Sat, 22 Nov 2025 01:20:53 +0000
+Message-ID: <463895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463894
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463895
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I enabled `boot.initrd.systemd.enable`, because I wanted to try out the perlless activation stuff. However, doing so came with a warning on rebuild:
+Release notes:
+- https://github.com/luau-lang/luau/releases/tag/0.701
 
-```
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/libnss_files.so.2"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/lg2d61sdx975f1brx00bc9fahj2hvr2a-kbd-2.9.0/bin/setfont"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/lg2d61sdx975f1brx00bc9fahj2hvr2a-kbd-2.9.0/bin/loadkeys"
-initrd-linux> Warning: Couldn't satisfy dependency ld-linux-x86-64.so.2 for "/nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/libc.so.6"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/libdl.so.2"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/libm.so.6"
-initrd-linux> Warning: Couldn't satisfy dependency ld-linux-x86-64.so.2 for "/nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/libm.so.6"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/libpthread.so.0"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/lg2d61sdx975f1brx00bc9fahj2hvr2a-kbd-2.9.0/lib/libkbdfile.so.1.0.0"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/lg2d61sdx975f1brx00bc9fahj2hvr2a-kbd-2.9.0/lib/libkeymap.so.1.0.0"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/l1q4cdis5blgij8ac1cwwmxgm4kl62ab-gcc-14.3.0-libgcc/lib/libgcc_s.so.1"
-initrd-linux> Warning: Couldn't satisfy dependency ld-linux-x86-64.so.2 for "/nix/store/l1q4cdis5blgij8ac1cwwmxgm4kl62ab-gcc-14.3.0-libgcc/lib/libgcc_s.so.1"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/7p6xwm1aip6s2p6y6iz1i5qj23ycvx04-libidn2-2.3.8/lib/libidn2.so.0.4.0"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/libresolv.so.2"
-initrd-linux> Warning: Couldn't satisfy dependency libc.so.6 for "/nix/store/4hym1sjgn93x4m0jvnsk473559vi3hrj-libunistring-1.4.1/lib/libunistring.so.5.2.1"
-```
-I don't have the time to look deeply into this, or I would debug further. There are a few other issues, such as #399281, which have similar warnings - but those are specifically for other filesystems, and I wanted to get something up for `boot.initrd.systemd.enable` specifically. These can all be moved to a mega-issue if it's discovered that there's a single cause.
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/463894
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463895
+base-commit: 8a7cf7e9e18384533d9ecd0bfbcf475ac1dc497e
