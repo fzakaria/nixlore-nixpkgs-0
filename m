@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-awscrt: 0.28.4 -> 0.29.0
-Date: Sat, 22 Nov 2025 14:17:23 +0000
-Message-ID: <463984.merged.1763821043@nixpkgs.nixlore.dev>
-In-Reply-To: <463984@nixpkgs.nixlore.dev>
-References: <463984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.readabilipy: regenerate lockfile
+Date: Sat, 22 Nov 2025 14:17:33 +0000
+Message-ID: <464008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 280b3f45e9b3553bf712e463a6d10f9d1e4687b5.
+Bot-based backport to `release-25.05`, triggered by a label in #463916.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464008
+base-commit: c123ab6bf1ec274eca86acbb5b9e874f941bf403
