@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonraker: 0.9.3-unstable-2025-11-10 -> 0.9.3-unstable-2025-11-16
-Date: Sat, 22 Nov 2025 07:17:41 +0000
-Message-ID: <463942.patch.f89e0239802e@nixpkgs.nixlore.dev>
-In-Reply-To: <463942@nixpkgs.nixlore.dev>
-References: <463942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenspect: 1.0.2 -> 1.0.3
+Date: Sat, 22 Nov 2025 07:18:57 +0000
+Message-ID: <463932.c3565916373@nixpkgs.nixlore.dev>
+In-Reply-To: <463932@nixpkgs.nixlore.dev>
+References: <463932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463942/commits/f89e0239802ee9728a6883237099bf188a486416
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463932#issuecomment-3565916373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonraker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@RoGreat wants to merge this PR.
 
-diff --git a/pkgs/by-name/mo/moonraker/package.nix b/pkgs/by-name/mo/moonraker/package.nix
-index 27511eddd42d..75765521f1ee 100644
---- a/pkgs/by-name/mo/moonraker/package.nix
-+++ b/pkgs/by-name/mo/moonraker/package.nix
-@@ -35,13 +35,13 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "moonraker";
--  version = "0.9.3-unstable-2025-11-10";
-+  version = "0.9.3-unstable-2025-11-16";
- 
-   src = fetchFromGitHub {
-     owner = "Arksine";
-     repo = "moonraker";
--    rev = "abd2026b90d86fb738c6619be3ceefcedee2006c";
--    sha256 = "sha256-Vmrvpj5Bdhn9czrswqtFiRL7GoplMcBvVs1FJTZwQxs=";
-+    rev = "3129d89f0f951d475aa86f303c1ef9b6a612cb73";
-+    sha256 = "sha256-lKuoHWonAA/DBuLNsySyxohZPnEB4SrkpVZvECQtjA8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
