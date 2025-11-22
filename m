@@ -1,37 +1,55 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.28 -> 0.4.29
-Date: Sat, 22 Nov 2025 18:33:45 +0000
-Message-ID: <464061.c3566953360@nixpkgs.nixlore.dev>
-In-Reply-To: <464061@nixpkgs.nixlore.dev>
-References: <464061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.radicle: Allow null values for publicKey and privateKeyFile
+Date: Sat, 22 Nov 2025 18:39:44 +0000
+Message-ID: <464064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464061#issuecomment-3566953360
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464064
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Refactor publicKey and privateKeyFile options to allow null values, enabling external handling of keys. This is especially useful if you want to use sops-nix and/or want to use the radicle CLI
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 464061`
-Commit: [`c2bb5d3f01cfc6c51919ddea0571a405c0b29081`](https://github.com/NixOS/nixpkgs/commit/c2bb5d3f01cfc6c51919ddea0571a405c0b29081) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2bb5d3f01cfc6c51919ddea0571a405c0b29081..pull/464061/head))
-Merge: [`e8c436be4d51e01797271c02c8a3460bbae40cfc`](https://github.com/NixOS/nixpkgs/commit/e8c436be4d51e01797271c02c8a3460bbae40cfc)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/19599424664
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- openrct2
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openrct2
+GitHub: https://github.com/NixOS/nixpkgs/pull/464064
+base-commit: 050e09e091117c3d7328c7b2b7b577492c43c134
