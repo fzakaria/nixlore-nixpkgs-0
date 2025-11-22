@@ -1,42 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-sqlalchemy-lite: 0.2.0 -> 0.2.1
-Date: Sat, 22 Nov 2025 01:46:26 +0000
-Message-ID: <463902.patch.86405da0fc87@nixpkgs.nixlore.dev>
-In-Reply-To: <463902@nixpkgs.nixlore.dev>
-References: <463902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eslint: 9.35.0 -> 9.39.1
+Date: Sat, 22 Nov 2025 01:47:50 +0000
+Message-ID: <463903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463902/commits/86405da0fc87822de3f99dd0b8ace7bd4ff0589d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463903
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pallets-eco/flask-sqlalchemy-lite/compare/0.2.0...0.2.1
+This PR fixes CVE-2025-64756 and CVE-2025-64718 in dependencies.
 
-Changelog: https://github.com/pallets-eco/flask-sqlalchemy-lite/blob/0.2.1/CHANGES.md
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/flask-sqlalchemy-lite/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix b/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
-index df55e53a65b6..fb1ae3e73aac 100644
---- a/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
-+++ b/pkgs/development/python-modules/flask-sqlalchemy-lite/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "flask-sqlalchemy-lite";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pallets-eco";
-     repo = "flask-sqlalchemy-lite";
-     tag = version;
--    hash = "sha256-c7lTxihlW48bj9+pU2uq2V/dQrZCi5kq2gWdFhipQGE=";
-+    hash = "sha256-KX4kpqgvNlcAe4NSWaSkcgtPQINmeQOx46/4uFM8q8A=";
-   };
- 
-   build-system = [ flit-core ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/463903
+base-commit: 8a7cf7e9e18384533d9ecd0bfbcf475ac1dc497e
