@@ -1,20 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow disabling compatibility symlinks for ImageMagick7
-Date: Sat, 22 Nov 2025 17:53:17 +0000
-Message-ID: <464055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scuba: 2.14.0 -> 2.14.1
+Date: Sat, 22 Nov 2025 17:59:11 +0000
+Message-ID: <464029.c3566929134@nixpkgs.nixlore.dev>
+In-Reply-To: <464029@nixpkgs.nixlore.dev>
+References: <464029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464055
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464029#issuecomment-3566929134
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ImageMagick 7 makes all separate utilities outdated and makes them a simple symlink to main utility. They are still there for compatibility but for end user who wants only imagemagick itself it is namespace cluttering. I would like to see two packages one minimal and one with symlinks so user would be able to choose
+For packages you maintain, you can use `@NixOS/nixpkgs-merge-bot merge`. 
+It will fail as the PR was not created by r-ryantm but will put it will get on the failed invocation list which usually helps to get these merge faster
 
-@dotlambda
-@rhendric
-@faukah
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/464055
+for basic version bumps, just wait for a committer to approve and merge (merge bot helps)
