@@ -1,13 +1,13 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud-spreed-signaling: init module
-Date: Sat, 22 Nov 2025 13:12:06 +0000
-Message-ID: <458884.rc2553131698@nixpkgs.nixlore.dev>
-In-Reply-To: <458884.patch.fd676936a36e@nixpkgs.nixlore.dev>
-References: <458884@nixpkgs.nixlore.dev> <458884.patch.fd676936a36e@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 13:19:11 +0000
+Message-ID: <458884.rc2553136348@nixpkgs.nixlore.dev>
+In-Reply-To: <458884.rc2553131698@nixpkgs.nixlore.dev>
+References: <458884@nixpkgs.nixlore.dev> <458884.rc2553131698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#discussion_r2553131698
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#discussion_r2553136348
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +                  If no key is specified, data will NOT be encrypted (not recommended).
 
-This description line is not really necessary for this module, because the option is accessed unconditionally, so one has to always configure a secret. I think you might want to change it so that no blockkey is allowed, even though it's not a good idea generally.
+I think I prefer the current logic; I've adjusted the description to match.
+
+The reasoning behind this is that I don't want users to accidentally enable this module with insecure defaults. Removing `default` would work, requiring users to either explicitly set `null` or provide a path, but I think `pkgs.writeText` is already a better alternative than sending _completely_ unencrypted traffic.
