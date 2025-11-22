@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] knot-resolver{,-manager}_6: init at 6.0.16 and nixos/knot-resolver: init
-Date: Sat, 22 Nov 2025 19:42:11 +0000
-Message-ID: <463467.rc2553322115@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 19:43:44 +0000
+Message-ID: <463467.rc2553322659@nixpkgs.nixlore.dev>
 In-Reply-To: <463467.rc2553321476@nixpkgs.nixlore.dev>
 References: <463467@nixpkgs.nixlore.dev> <463467.rc2553321476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467#discussion_r2553322115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467#discussion_r2553322659
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Environment = "KRES_LOGGING_TARGET=syslog";
 > +        ExecStart = "${cfg.managerPackage}/bin/knot-resolver --config=/etc/knot-resolver/config.yaml";
 
-No.  Not unless we shuffle the names around.
+For simplicity the build of the python parts is a separate nix derivation.  (and bin/knot-resolver is a python script)
