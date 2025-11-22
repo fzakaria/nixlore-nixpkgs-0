@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.spectacle: segfault upon saving video recording
-Date: Sat, 22 Nov 2025 16:18:26 +0000
-Message-ID: <464035.c3566851538@nixpkgs.nixlore.dev>
-In-Reply-To: <464035@nixpkgs.nixlore.dev>
-References: <464035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollum: regenerate lockfiles
+Date: Sat, 22 Nov 2025 16:18:31 +0000
+Message-ID: <464032.c3566851668@nixpkgs.nixlore.dev>
+In-Reply-To: <464032@nixpkgs.nixlore.dev>
+References: <464032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464035#issuecomment-3566851538
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464032#issuecomment-3566851668
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like the obvious culprit would be the Qt 6.10 upgrade. Unfortunately can't find any relevant issues on the Qt JIRA instance, but this may be due to the ongoing data migration.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464032`
+Commit: `5aaf0fb3a92706228350705a32b15ffa383d4dcd`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gollum
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gollum
