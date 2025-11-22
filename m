@@ -1,39 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.certipy: remove disabled
-Date: Sat, 22 Nov 2025 19:43:59 +0000
-Message-ID: <464081.patch.cf61b76ac346@nixpkgs.nixlore.dev>
-In-Reply-To: <464081@nixpkgs.nixlore.dev>
-References: <464081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.amqplib: remove
+Date: Sat, 22 Nov 2025 19:49:03 +0000
+Message-ID: <464082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464081/commits/cf61b76ac346b3b2f5ec45d4eaf662755d62ccde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464082
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/certipy/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Unmaintained upstream
 
-diff --git a/pkgs/development/python-modules/certipy/default.nix b/pkgs/development/python-modules/certipy/default.nix
-index e29ba1230a8a..4f7f8f0d5057 100644
---- a/pkgs/development/python-modules/certipy/default.nix
-+++ b/pkgs/development/python-modules/certipy/default.nix
-@@ -5,7 +5,6 @@
-   fetchPypi,
-   flask,
-   pytestCheckHook,
--  pythonOlder,
-   requests,
-   setuptools-scm,
- }:
-@@ -15,8 +14,6 @@ buildPythonPackage rec {
-   version = "0.2.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-/vHz2IGe4pxMZ3GRccmIMCgj3+C2z7tH0knzdICboF4=";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464082
+base-commit: 2f9dd3856b3c4eecb9eb4f21dfbdf340c9021169
