@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.inkbird-ble: 1.1.0 -> 1.1.1
-Date: Sat, 22 Nov 2025 00:09:37 +0000
-Message-ID: <463883.patch.49f2ba029ea3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.inkbird-ble: remove disabled
+Date: Sat, 22 Nov 2025 00:09:38 +0000
+Message-ID: <463883.patch.c01ae2ea3019@nixpkgs.nixlore.dev>
 In-Reply-To: <463883@nixpkgs.nixlore.dev>
 References: <463883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463883/commits/49f2ba029ea37df02fae1180282ccce1164f175f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463883/commits/c01ae2ea3019e094f701559ef9455538217fc00a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/inkbird-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/inkbird-ble/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/inkbird-ble/default.nix b/pkgs/development/python-modules/inkbird-ble/default.nix
-index 4d507af22ac1..8d9719627073 100644
+index 8d9719627073..f8b3b054bcfa 100644
 --- a/pkgs/development/python-modules/inkbird-ble/default.nix
 +++ b/pkgs/development/python-modules/inkbird-ble/default.nix
-@@ -15,7 +15,7 @@
+@@ -9,7 +9,6 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+   sensor-state-data,
+ }:
  
- buildPythonPackage rec {
-   pname = "inkbird-ble";
--  version = "1.1.0";
-+  version = "1.1.1";
+@@ -18,8 +17,6 @@ buildPythonPackage rec {
+   version = "1.1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.11";
+-
+   src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
      repo = "inkbird-ble";
-     tag = "v${version}";
--    hash = "sha256-Dwp65FKtqJbgux+T3Ql09sDy6m8CCeK26aDKM3I3eJo=";
-+    hash = "sha256-Brib9OMI6LRS3GopiOsJijY/gpvv7j47OTQN8tTcqLo=";
-   };
- 
-   build-system = [ poetry-core ];
