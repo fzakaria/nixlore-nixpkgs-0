@@ -1,39 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gammaray: add changelog to meta
-Date: Sat, 22 Nov 2025 20:07:17 +0000
-Message-ID: <464085.patch.39dfbd441f68@nixpkgs.nixlore.dev>
-In-Reply-To: <464085@nixpkgs.nixlore.dev>
-References: <464085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] ci/github-script/bot: skip expired artifacts, log PR author; ci/github-script/reviewers: convert all usernames to lowercase
+Date: Sat, 22 Nov 2025 20:08:30 +0000
+Message-ID: <464086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464085/commits/39dfbd441f68c27daf2132076383b098a2fa8f52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464086
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gammaray/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #464046.
 
-diff --git a/pkgs/development/tools/gammaray/default.nix b/pkgs/development/tools/gammaray/default.nix
-index 55826d050ff9..8058fd231650 100644
---- a/pkgs/development/tools/gammaray/default.nix
-+++ b/pkgs/development/tools/gammaray/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "KDAB";
-     repo = pname;
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-CJKb7H77PjPwCGW4fqLSJw1mhSweuFYlDE/7RyVDcT0=";
-   };
- 
-@@ -63,6 +63,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Software introspection tool for Qt applications developed by KDAB";
-     homepage = "https://github.com/KDAB/GammaRay";
-+    changelog = "https://github.com/KDAB/GammaRay/releases/tag/${src.tag}";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ wineee ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464086
+base-commit: 4e6b1877f4013248083e7932099ce967724235f5
