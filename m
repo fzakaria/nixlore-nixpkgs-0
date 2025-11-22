@@ -1,27 +1,31 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Add ProjT Launcher
-Date: Sat, 22 Nov 2025 19:31:13 +0000
-Message-ID: <463237.rc2553317889@nixpkgs.nixlore.dev>
-In-Reply-To: <463237.rc2543714502@nixpkgs.nixlore.dev>
-References: <463237@nixpkgs.nixlore.dev> <463237.rc2543714502@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 19:32:45 +0000
+Message-ID: <463237.rc2553318418@nixpkgs.nixlore.dev>
+In-Reply-To: <463237.r3496918951@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev> <463237.r3496918951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2553317889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#discussion_r2553318418
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projtlauncher/package.nix b/pkgs/by-name/pr/projtlauncher/package.nix
-> @@ -0,0 +1,134 @@
+> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +) "textToSpeechSupport only has an effect on Linux.";
-> +
-> +let
-> +  projtlauncher' = projtlauncher-unwrapped.override { inherit msaClientID gamemodeSupport; };
+> +    hash = "sha256-yy0q+bky80LtK1GWzz7qpM+aAGrOqLuewbid8WT1ilk=";
+> +  };
 > +in
-> +
-> +symlinkJoin {
-> +  pname = "projtlauncher";
+> +assert lib.assertMsg (
+> +  gamemodeSupport -> stdenv.hostPlatform.isLinux
+> +) "gamemodeSupport is only available on Linux.";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "projtlauncher-unwrapped";
 
-There's no confusion I've seen with other wrappers. I don't understand why it shouldn't be suffixed with `-wrapper`. It's a very common thing to have with wrappers.
+```suggestion
+  pname = "projtlauncher";
+```
+
+No need to have unwrapped in the name.
