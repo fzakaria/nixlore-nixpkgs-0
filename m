@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkd3d: 1.17 -> 1.18
-Date: Sat, 22 Nov 2025 09:40:57 +0000
-Message-ID: <463601.r3496365549@nixpkgs.nixlore.dev>
-In-Reply-To: <463601@nixpkgs.nixlore.dev>
-References: <463601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "typstPackages: 2025/09/22 -> 2025/11/20"
+Date: Sat, 22 Nov 2025 09:41:22 +0000
+Message-ID: <463960.merged.1763804482@nixpkgs.nixlore.dev>
+In-Reply-To: <463960@nixpkgs.nixlore.dev>
+References: <463960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463601#pullrequestreview-3496365549
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463960
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 49118fdfb658807eb6d0daee0ac3bd02e189a228.
