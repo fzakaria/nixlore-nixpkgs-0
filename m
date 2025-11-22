@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 2.2 -> 2.3
-Date: Sat, 22 Nov 2025 14:12:18 +0000
-Message-ID: <463981.r3496772405@nixpkgs.nixlore.dev>
-In-Reply-To: <463981@nixpkgs.nixlore.dev>
-References: <463981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: add missing runtime geo deps
+Date: Sat, 22 Nov 2025 14:13:18 +0000
+Message-ID: <464007.c3566747260@nixpkgs.nixlore.dev>
+In-Reply-To: <464007@nixpkgs.nixlore.dev>
+References: <464007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463981#pullrequestreview-3496772405
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464007#issuecomment-3566747260
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Not sure whether the deps should be under withWebKit or not given that location picker is webkit-based but generally the geolocation code isn't webkit-based and _theoretically_ could be used without webkit in the future... geocode-glib does HTTP requests via libsoup what requires gapps hook and glib-networking.
