@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gonic: 0.18.0 -> 0.19.0
-Date: Fri, 21 Nov 2025 20:07:29 +0000
-Message-ID: <451920.c3564434997@nixpkgs.nixlore.dev>
-In-Reply-To: <451920@nixpkgs.nixlore.dev>
-References: <451920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] code: init at 0.2.188
+Date: Sat, 22 Nov 2025 05:52:44 +0000
+Message-ID: <451565.c3565741082@nixpkgs.nixlore.dev>
+In-Reply-To: <451565@nixpkgs.nixlore.dev>
+References: <451565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451920#issuecomment-3564434997
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451565#issuecomment-3565741082
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/451920/commits/8c0f2d94254f713ef9b8c53b7d8d37b21bd00edb didn't work out as it seems.
-
-The nixosTest for this is also [failing in the CI of this PR](https://github.com/NixOS/nixpkgs/runs/53077256555) and [is since broken](https://hydra.nixos.org/build/314012751). I tried a fix in https://github.com/NixOS/nixpkgs/pull/463848, but it looks like doing this with DynamicUser might not be possible at all.
+@NixOS/nixpkgs-merge-bot merge
