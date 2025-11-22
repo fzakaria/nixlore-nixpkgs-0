@@ -1,16 +1,17 @@
-From: "parisseb" <parisseb@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: 1.9.0-993 -> 2.0.0-19
-Date: Sat, 22 Nov 2025 11:13:01 +0000
-Message-ID: <463804.c3566566734@nixpkgs.nixlore.dev>
-In-Reply-To: <463804@nixpkgs.nixlore.dev>
-References: <463804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.35 -> 0.2.36
+Date: Sat, 22 Nov 2025 11:17:15 +0000
+Message-ID: <463785.r3496661007@nixpkgs.nixlore.dev>
+In-Reply-To: <463785@nixpkgs.nixlore.dev>
+References: <463785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463804#issuecomment-3566566734
-X-GitHub-Login: parisseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463785#pullrequestreview-3496661007
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a check with valgrind on debian 11 x86_64 without memory error reported. chk_cas does not crash on debian arm64 in UTM on my Mac (make check works ok).
-Is aarch64-darwin/clang equivalent to a native build on Mac OS? If so, I can check next week with my own builds of Giac/Xcas for Mac.
+Approved.
+
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
