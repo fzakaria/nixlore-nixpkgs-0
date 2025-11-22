@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dissect-volume: 3.16 -> 3.17
-Date: Sat, 22 Nov 2025 12:28:53 +0000
-Message-ID: <463935.merged.1763814533@nixpkgs.nixlore.dev>
-In-Reply-To: <463935@nixpkgs.nixlore.dev>
-References: <463935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {_64gram,kotatogram-desktop}: fix dependency conditions
+Date: Sat, 22 Nov 2025 12:29:45 +0000
+Message-ID: <463972.c3566674563@nixpkgs.nixlore.dev>
+In-Reply-To: <463972@nixpkgs.nixlore.dev>
+References: <463972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463935
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463972#issuecomment-3566674563
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6490d6ab48e45a4d5318732e9aa379bb50e861f5.
+@clot27 can you review 64gram changes?
