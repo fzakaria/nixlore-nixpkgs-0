@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] knot-resolver{,-manager}_6: init at 6.0.16 and nixos/knot-resolver: init
-Date: Sat, 22 Nov 2025 19:55:56 +0000
-Message-ID: <463467.c3567004679@nixpkgs.nixlore.dev>
-In-Reply-To: <463467@nixpkgs.nixlore.dev>
-References: <463467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: 3.8.10 -> 3.8.11
+Date: Sat, 22 Nov 2025 20:00:22 +0000
+Message-ID: <463470.r3496927674@nixpkgs.nixlore.dev>
+In-Reply-To: <463470@nixpkgs.nixlore.dev>
+References: <463470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467#issuecomment-3567004679
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463470#pullrequestreview-3496927674
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, that was a leftover from debugging. Removed it.
+Approved.
+
+Good on aarch64-linux, probably should merge this soon
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
