@@ -1,50 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.volkswagencarnet: 5.0.2 -> 5.0.3
-Date: Sat, 22 Nov 2025 16:19:40 +0000
-Message-ID: <464039.patch.354834023295@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.volkswagencarnet: 5.0.3 -> 5.0.4
+Date: Sat, 22 Nov 2025 16:19:41 +0000
+Message-ID: <464039.patch.86eb7257e2dc@nixpkgs.nixlore.dev>
 In-Reply-To: <464039@nixpkgs.nixlore.dev>
 References: <464039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464039/commits/3548340232954e4d33ab0096f49c94cfb5f6afd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464039/commits/86eb7257e2dc4f3f746b8c92bb26beb24b996bca
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/robinostlund/volkswagencarnet/compare/v5.0.2...v5.0.3
+Diff: https://github.com/robinostlund/homeassistant-volkswagencarnet/compare/v5.0.3...v5.0.4
 
-Changelog: https://github.com/robinostlund/volkswagencarnet/releases/tag/v5.0.3
+Changelog: https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/v5.0.4
 ---
- pkgs/development/python-modules/volkswagencarnet/default.nix | 5 +++--
+ .../custom-components/volkswagencarnet/package.nix           | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/volkswagencarnet/default.nix b/pkgs/development/python-modules/volkswagencarnet/default.nix
-index d497921be410..1cce2d92b9ae 100644
---- a/pkgs/development/python-modules/volkswagencarnet/default.nix
-+++ b/pkgs/development/python-modules/volkswagencarnet/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "volkswagencarnet";
--  version = "5.0.2";
-+  version = "5.0.3";
-   pyproject = true;
+diff --git a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
+index d3971cddc9bc..a0ce02cf33dd 100644
+--- a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
+@@ -10,13 +10,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "robinostlund";
+   domain = "volkswagencarnet";
+-  version = "5.0.3";
++  version = "5.0.4";
  
    src = fetchFromGitHub {
      owner = "robinostlund";
-     repo = "volkswagencarnet";
+     repo = "homeassistant-volkswagencarnet";
      tag = "v${version}";
--    hash = "sha256-NpfkhFGxd3VjLjQ8pPpamYgwc5zqWt5CojONe4L1s4s=";
-+    hash = "sha256-OMbPLY6TUMCuvhwj1tGSNwruUpB7n5Tyjp7AhsD1948=";
+-    hash = "sha256-3wykS2TYjr9hoQSPc1F3m5aDiLW1tzvQfjfjnr4N2Y0=";
++    hash = "sha256-DhvbPIL/2l0GJIKdHnAGf+ldPslnVeT30FjIYsyeCoA=";
    };
  
-   postPatch = ''
-@@ -47,6 +47,7 @@ buildPythonPackage rec {
-   ];
+   dependencies = [ volkswagencarnet ];
+@@ -30,6 +30,7 @@ buildHomeAssistantComponent rec {
+   doCheck = false;
  
    meta = {
-+    changelog = "https://github.com/robinostlund/volkswagencarnet/releases/tag/${src.tag}";
-     description = "Python library for volkswagen carnet";
-     homepage = "https://github.com/robinostlund/volkswagencarnet";
++    changelog = "https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/${src.tag}";
+     description = "Volkswagen Connect component for Home Assistant";
+     homepage = "https://github.com/robinostlund/homeassistant-volkswagencarnet";
      license = lib.licenses.gpl3Only;
