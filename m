@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.84 -> 0.85
-Date: Sat, 22 Nov 2025 22:41:41 +0000
-Message-ID: <464121.c3567104896@nixpkgs.nixlore.dev>
-In-Reply-To: <464121@nixpkgs.nixlore.dev>
-References: <464121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dissect-xfs: 3.12 -> 3.13
+Date: Sat, 22 Nov 2025 22:43:10 +0000
+Message-ID: <464115.c3567105721@nixpkgs.nixlore.dev>
+In-Reply-To: <464115@nixpkgs.nixlore.dev>
+References: <464115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464121#issuecomment-3567104896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464115#issuecomment-3567105721
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 464121`
-Commit: `cd389091321ee3507ff5e11697a2d71eef8259ed`
+Command: `nixpkgs-review pr 464115`
+Commit: `d53ebb3de65c0839b74e4c5e1bb857600d0e1c1c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 24 packages built:
+  :white_check_mark: 10 packages built:
 
-- arelle (python313Packages.arelle)
-- arelle.dist (python313Packages.arelle.dist)
-- arelle.doc (python313Packages.arelle.doc)
-- calcure
-- calcure.dist
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python312Packages.arelle
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.dist
-- python312Packages.arelle-headless.doc
-- python312Packages.arelle.dist
-- python312Packages.arelle.doc
-- python312Packages.holidays
-- python312Packages.holidays.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- python313Packages.arelle-headless
-- python313Packages.arelle-headless.dist
-- python313Packages.arelle-headless.doc
-- python313Packages.holidays
-- python313Packages.holidays.dist
-- python313Packages.prophet
-- python313Packages.prophet.dist
+- acquire (python313Packages.acquire)
+- acquire.dist (python313Packages.acquire.dist)
+- python312Packages.dissect-xfs
+- python312Packages.dissect-xfs.dist
+- python313Packages.dissect
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect-xfs
+- python313Packages.dissect-xfs.dist
+- python313Packages.dissect.dist
