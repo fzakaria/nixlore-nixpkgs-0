@@ -1,57 +1,68 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulkan-caps-viewer: fix build on Darwin
-Date: Sat, 22 Nov 2025 20:36:13 +0000
-Message-ID: <464095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulkan-caps-viewer: fix build on Darwin
+Date: Sat, 22 Nov 2025 20:36:14 +0000
+Message-ID: <464095.patch.b67674e45a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <464095@nixpkgs.nixlore.dev>
+References: <464095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464095/commits/b67674e45a2a5392108487cc9c2a9afa6ce4e47f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here’s a screenshot of vulkanCapsViewer working with KosmicKrisp from Mesa HEAD.
-
-https://github.com/user-attachments/assets/0ee90ad3-bdd4-4122-b053-af5d81aeacc1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/graphics/vulkan-caps-viewer/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464095
-base-commit: ae6aee066fabe99323631d84723ff16ab2324ce6
+diff --git a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
+index 29478c872a2f..0bccbbe0a6ae 100644
+--- a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
++++ b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
+@@ -6,7 +6,7 @@
+   vulkan-loader,
+   wayland,
+   wrapQtAppsHook,
+-  x11Support ? true,
++  x11Support ? !stdenv.hostPlatform.isDarwin,
+   qtx11extras,
+ }:
+ 
+@@ -32,13 +32,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     vulkan-loader
+-    wayland
+   ]
++  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform wayland) [ wayland ]
+   ++ lib.lists.optionals x11Support [ qtx11extras ];
+ 
+   patchPhase = ''
+     substituteInPlace vulkanCapsViewer.pro \
+-      --replace '/usr/' "/"
++      --replace-fail '/usr/' "/" \
++      --replace-fail '$(VULKAN_SDK)/lib/libvulkan.dylib' '${lib.getLib vulkan-loader}/lib/libvulkan.dylib'
+   '';
+ 
+   qmakeFlags = [
+@@ -47,6 +48,11 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "INSTALL_ROOT=$(out)" ];
+ 
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p "$out/Applications"
++    cp -r vulkanCapsViewer.app "$out/Applications"
++  '';
++
+   meta = with lib; {
+     mainProgram = "vulkanCapsViewer";
+     description = "Vulkan hardware capability viewer";
+@@ -59,7 +65,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ pedrohlc ];
+     changelog = "https://github.com/SaschaWillems/VulkanCapsViewer/releases/tag/${version}";
+-    # never built on aarch64-darwin, x86_64-darwin since first introduction in nixpkgs
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
