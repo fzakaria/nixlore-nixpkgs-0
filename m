@@ -1,19 +1,17 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/suwayomi-server: use LoadCredential to load password
-Date: Sat, 22 Nov 2025 13:18:47 +0000
-Message-ID: <461794.r3496751202@nixpkgs.nixlore.dev>
-In-Reply-To: <461794@nixpkgs.nixlore.dev>
-References: <461794@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: build failures
+Date: Sat, 22 Nov 2025 13:24:16 +0000
+Message-ID: <461605.c3566713415@nixpkgs.nixlore.dev>
+In-Reply-To: <461605@nixpkgs.nixlore.dev>
+References: <461605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461794#pullrequestreview-3496751202
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3566713415
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> error: Cannot build '/nix/store/aa5pkwqgkaaw35hb12kasa0pcfvy1q77-python3.13-rapidocr-onnxruntime-1.4.4.drv'.
 
-The tests pass so good for me
-
-Reviewed-by: RatCornu <RatCornu@users.noreply.github.com>
+Not seeing this on `x86_64-linux` and `master`. How can we reproduce this?
