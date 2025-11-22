@@ -1,40 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.aioitertools: 0.12.0 -> 0.13.0
-Date: Sat, 22 Nov 2025 15:16:52 +0000
-Message-ID: <464020.patch.788c9ebf0b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.aioitertools: remove disabled
+Date: Sat, 22 Nov 2025 15:16:53 +0000
+Message-ID: <464020.patch.27c39e081aad@nixpkgs.nixlore.dev>
 In-Reply-To: <464020@nixpkgs.nixlore.dev>
 References: <464020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464020/commits/788c9ebf0b749096e78ef7b524fe4102279368ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464020/commits/27c39e081aad79ebb5f642f462e493468d9fd7de
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/omnilib/aioitertools/blob/v0.13.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/aioitertools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioitertools/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aioitertools/default.nix b/pkgs/development/python-modules/aioitertools/default.nix
-index 793d8fb2a9a4..23bb50492d82 100644
+index 23bb50492d82..5d0da62eb151 100644
 --- a/pkgs/development/python-modules/aioitertools/default.nix
 +++ b/pkgs/development/python-modules/aioitertools/default.nix
-@@ -16,14 +16,14 @@
+@@ -2,14 +2,10 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonOlder,
  
- buildPythonPackage rec {
-   pname = "aioitertools";
--  version = "0.12.0";
-+  version = "0.13.0";
+   # native
+   flit-core,
+ 
+-  # propagates
+-  typing-extensions,
+-
+   # tests
+   unittestCheckHook,
+ }:
+@@ -19,8 +15,6 @@ buildPythonPackage rec {
+   version = "0.13.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
+-  disabled = pythonOlder "3.8";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-wqkFW0+7dwX1YbnYYFPor10QzIRdIsMgCMQ0kLLY3Ws=";
-+    hash = "sha256-YgvSQazAu7nsgZ8ashWGaHG0u9H3ODalX3mSAO6GlQw=";
-   };
+     hash = "sha256-YgvSQazAu7nsgZ8ashWGaHG0u9H3ODalX3mSAO6GlQw=";
+@@ -28,8 +22,6 @@ buildPythonPackage rec {
  
    build-system = [ flit-core ];
+ 
+-  dependencies = lib.optionals (pythonOlder "3.10") [ typing-extensions ];
+-
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
+   pythonImportsCheck = [ "aioitertools" ];
