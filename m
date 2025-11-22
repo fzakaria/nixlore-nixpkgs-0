@@ -1,35 +1,69 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ci/github-script/bot: log author of pull request
-Date: Sat, 22 Nov 2025 20:08:32 +0000
-Message-ID: <464086.patch.89b28eb26c36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ci/github-script/reviewers: convert all usernames to lowercase
+Date: Sat, 22 Nov 2025 20:08:33 +0000
+Message-ID: <464086.patch.619cecbc8711@nixpkgs.nixlore.dev>
 In-Reply-To: <464086@nixpkgs.nixlore.dev>
 References: <464086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464086/commits/89b28eb26c366a39adc130452b1db18edf1bcdf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464086/commits/619cecbc871111dd768acadbfa26870ee412c074
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should help debug "Review cannot be requested from pull request author."
-in https://github.com/NixOS/nixpkgs/actions/runs/19591357890/job/56110301046#step:6:4726.
+Should fix https://github.com/nixos/nixpkgs/pull/463686#issuecomment-3563126753
 
-(cherry picked from commit 040aeda1e718341d559cdacccbf9c6178f78ddc5)
+(cherry picked from commit a88711a02d21b2ee88911034cefe0c6165d46f4d)
 ---
- ci/github-script/bot.js | 2 ++
- 1 file changed, 2 insertions(+)
+ ci/github-script/reviewers.js | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index feab0629527b..7d279c42c46e 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -152,6 +152,8 @@ module.exports = async ({ github, context, core, dry }) => {
-       })
-     ).data
+diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+index 07a77a5fec0d..7210a1b60224 100644
+--- a/ci/github-script/reviewers.js
++++ b/ci/github-script/reviewers.js
+@@ -14,7 +14,7 @@ async function handleReviewers({
+   const pull_number = pull_request.number
  
-+    log('author', pull_request.user?.login)
-+
-     const maintainers = await getMaintainerMap(pull_request.base.ref)
+   const requested_reviewers = new Set(
+-    pull_request.requested_reviewers.map(({ login }) => login),
++    pull_request.requested_reviewers.map(({ login }) => login.toLowerCase()),
+   )
+   log(
+     'reviewers - requested_reviewers',
+@@ -22,7 +22,7 @@ async function handleReviewers({
+   )
  
-     const merge_bot_eligible = await handleMerge({
+   const existing_reviewers = new Set(
+-    reviews.map(({ user }) => user?.login).filter(Boolean),
++    reviews.map(({ user }) => user?.login.toLowerCase()).filter(Boolean),
+   )
+   log(
+     'reviewers - existing_reviewers',
+@@ -43,7 +43,7 @@ async function handleReviewers({
+ 
+   const users = new Set([
+     ...(await Promise.all(
+-      maintainers.map(async (id) => (await getUser(id)).login),
++      maintainers.map(async (id) => (await getUser(id)).login.toLowerCase()),
+     )),
+     ...owners.filter((handle) => handle && !handle.includes('/')),
+   ])
+@@ -60,14 +60,14 @@ async function handleReviewers({
+   const team_members = new Set(
+     (await Promise.all(Array.from(teams, getTeamMembers)))
+       .flat(1)
+-      .map(({ login }) => login),
++      .map(({ login }) => login.toLowerCase()),
+   )
+   log('reviewers - team_members', Array.from(team_members).join(', '))
+ 
+   const new_reviewers = users
+     .union(team_members)
+     // We can't request a review from the author.
+-    .difference(new Set([pull_request.user?.login]))
++    .difference(new Set([pull_request.user?.login.toLowerCase()]))
+   log('reviewers - new_reviewers', Array.from(new_reviewers).join(', '))
+ 
+   // Filter users to repository collaborators. If they're not, they can't be requested
