@@ -1,15 +1,29 @@
-From: "vitor-mariano" <vitor-mariano@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regex-tui: 0.2.0 -> 0.6.0
-Date: Sat, 22 Nov 2025 10:19:12 +0000
-Message-ID: <463635.c3566421435@nixpkgs.nixlore.dev>
-In-Reply-To: <463635@nixpkgs.nixlore.dev>
-References: <463635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages: update on 2025-11-21
+Date: Sat, 22 Nov 2025 10:20:46 +0000
+Message-ID: <463867.c3566424843@nixpkgs.nixlore.dev>
+In-Reply-To: <463867@nixpkgs.nixlore.dev>
+References: <463867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#issuecomment-3566421435
-X-GitHub-Login: vitor-mariano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463867#issuecomment-3566424843
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 I suspect it's a problem with ELF header. We may prevent this setting `CGO_ENABLED = 0;` to `buildGoModule` in `package.nix`. Can you make this change?
+`telescope-nvim` regression:
+```
+structuredAttrs is enabled
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/qx4b9zc5w5r7fj3bbkgxbnvaiakq3skn-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+substituteStream() in derivation lua5.1-telescope.nvim-scm-1: ERROR: pattern \'autoload\'\, doesn't match anything in file '/build/telescope.nvim-scm-1.rockspec'
+```
