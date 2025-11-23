@@ -1,27 +1,55 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeysAudio: 11.86 -> 11.87
-Date: Sun, 23 Nov 2025 15:07:13 +0000
-Message-ID: <464274.rc2554138372@nixpkgs.nixlore.dev>
-In-Reply-To: <464274.patch.a22cb31c9f40@nixpkgs.nixlore.dev>
-References: <464274@nixpkgs.nixlore.dev> <464274.patch.a22cb31c9f40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.70.1 -> 3.71.0
+Date: Sun, 23 Nov 2025 15:08:07 +0000
+Message-ID: <464285.c3568052968@nixpkgs.nixlore.dev>
+In-Reply-To: <464285@nixpkgs.nixlore.dev>
+References: <464285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464274#discussion_r2554138372
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464285#issuecomment-3568052968
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-> @@ -6,12 +6,19 @@
-> [...]
->    pname = "monkeys-audio";
->  
->    src = fetchzip {
-> -    url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
-> -    hash = "sha256-YFw8TC38Nmdy37Bzo6p43+Ykt9fmvtAcJmZubsFqJHE=";
-> +    urls =
-> +      let
-> +        fileName = "MAC_${lib.concatStringsSep "" (lib.splitString "." finalAttrs.version)}_SDK.zip";
+## `nixpkgs-review` result for [#464285](https://github.com/NixOS/nixpkgs/pull/464285)
 
-It'd be nicer I think to use the `url` here, and use it for the web.archive.org link to.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464285`
+Commit: [`3b2ab537ce1e99e30a63d81b2bc330b851c8c41d`](https://github.com/NixOS/nixpkgs/commit/3b2ab537ce1e99e30a63d81b2bc330b851c8c41d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b2ab537ce1e99e30a63d81b2bc330b851c8c41d..pull/464285/head))
+Merge: [`94a29afd3f783f4d697ab4d7f32c8ac7b1d69875`](https://github.com/NixOS/nixpkgs/commit/94a29afd3f783f4d697ab4d7f32c8ac7b1d69875)
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/19612851009
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
