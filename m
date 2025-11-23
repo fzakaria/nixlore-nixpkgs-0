@@ -1,28 +1,17 @@
 From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-mit: 5.14.4 -> 6.0.11
-Date: Sun, 23 Nov 2025 03:24:35 +0000
-Message-ID: <463455.c3567429682@nixpkgs.nixlore.dev>
+Date: Sun, 23 Nov 2025 03:24:42 +0000
+Message-ID: <463455.r3497340770@nixpkgs.nixlore.dev>
 In-Reply-To: <463455@nixpkgs.nixlore.dev>
 References: <463455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463455#issuecomment-3567429682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463455#pullrequestreview-3497340770
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 463455`
-Commit: `836225e06803e222acf642fa2eae220dadb818bc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- git-mit
-- nixpkgs-manual
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
