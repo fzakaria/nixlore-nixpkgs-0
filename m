@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography{,.vectors}: 46.0.2 -> 46.0.3
-Date: Sun, 23 Nov 2025 21:11:52 +0000
-Message-ID: <464380.closed.1763932312@nixpkgs.nixlore.dev>
-In-Reply-To: <464380@nixpkgs.nixlore.dev>
-References: <464380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.{avante-nvim,blink-cmp, blink-pairs, codesnap-nvim, fff-nvim}: fix darwin build
+Date: Sun, 23 Nov 2025 21:12:27 +0000
+Message-ID: <464350.merged.1763932347@nixpkgs.nixlore.dev>
+In-Reply-To: <464350@nixpkgs.nixlore.dev>
+References: <464350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464380
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464350
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f8bb36ddd52437ec1aeaf873f0404fa8b66de92c.
