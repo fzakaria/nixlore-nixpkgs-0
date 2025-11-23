@@ -1,37 +1,45 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deconz: 2.30.2 -> 2.31.2
-Date: Sun, 23 Nov 2025 18:20:55 +0000
-Message-ID: <464343.patch.807aec71e26c@nixpkgs.nixlore.dev>
-In-Reply-To: <464343@nixpkgs.nixlore.dev>
-References: <464343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prmers: init at 4.15.35-alpha
+Date: Sun, 23 Nov 2025 18:22:30 +0000
+Message-ID: <464328.c3568216838@nixpkgs.nixlore.dev>
+In-Reply-To: <464328@nixpkgs.nixlore.dev>
+References: <464328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464343/commits/807aec71e26cdd709c8d52e586d3d1b6257a2b6e
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464328#issuecomment-3568216838
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/dresden-elektronik/deconz-rest-plugin/releases/tag/v2.31.2
----
- pkgs/servers/deconz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#464328](https://github.com/NixOS/nixpkgs/pull/464328)
 
-diff --git a/pkgs/servers/deconz/default.nix b/pkgs/servers/deconz/default.nix
-index 6482c367d8ef..783133f06319 100644
---- a/pkgs/servers/deconz/default.nix
-+++ b/pkgs/servers/deconz/default.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deconz";
--  version = "2.30.2";
-+  version = "2.31.2";
- 
-   src = fetchurl {
-     url = "https://deconz.dresden-elektronik.de/ubuntu/beta/deconz-${version}-qt5.deb";
--    sha256 = "sha256-exkelou1xgFEtW3vUqMZFc4AqXruzMRD9n23WmUFr3k=";
-+    sha256 = "sha256-FiZFi7nRVn4i4KEAFc0P+5MPNw/DzBTds06jXvC7qGg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464328`
+Commit: [`29c75e10e49a4c2c2fb894eecdbc232d9858ecab`](https://github.com/NixOS/nixpkgs/commit/29c75e10e49a4c2c2fb894eecdbc232d9858ecab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29c75e10e49a4c2c2fb894eecdbc232d9858ecab..pull/464328/head))
+Merge: [`b4b8f23d42aabe95068a8ceb70dbfe3457ce1553`](https://github.com/NixOS/nixpkgs/commit/b4b8f23d42aabe95068a8ceb70dbfe3457ce1553)
+
+Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/19615288700
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prmers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prmers
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
