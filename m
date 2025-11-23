@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-11-09 -> 0.2.0-nightly-2025-11-16
-Date: Sun, 23 Nov 2025 00:48:47 +0000
-Message-ID: <462288.merged.1763858927@nixpkgs.nixlore.dev>
-In-Reply-To: <462288@nixpkgs.nixlore.dev>
-References: <462288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cef-binary: 141.0.7 -> 142.0.10
+Date: Sun, 23 Nov 2025 03:04:11 +0000
+Message-ID: <462117.rc2553721565@nixpkgs.nixlore.dev>
+In-Reply-To: <462117.patch.fd1394e0d705@nixpkgs.nixlore.dev>
+References: <462117@nixpkgs.nixlore.dev> <462117.patch.fd1394e0d705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462288
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462117#discussion_r2553721565
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f567ec5814ac523348f79eab8956bd6b18974bd.
+> diff --git a/pkgs/by-name/ce/cef-binary/update.sh b/pkgs/by-name/ce/cef-binary/update.sh
+> @@ -30,14 +30,5 @@ update_nix_value version "$cef_version"
+> [...]
+> -for platform in "${platforms[@]}"; do
+> -    read -r system arch <<< "$platform"
+> -    url="https://cef-builds.spotifycdn.com/cef_binary_${cef_version}+g${git_revision}+chromium-${chromium_version}_linux${arch}_minimal.tar.bz2"
+> -    hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$(nix-prefetch-url --quiet "$url")")
+> -    update-source-version cef-binary "$cef_version" "$hash" --system="$system" --ignore-same-version
+> -done
+> +nix-update pkgsCross.gnu64.cef-binary --version skip
+> +nix-update pkgsCross.aarch64-multiplatform.cef-binary --version skip
+
+Do we really need to update those through cross? Is there not something like --system?
