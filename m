@@ -1,39 +1,38 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] woeusb: no with lib; in meta
-Date: Sun, 23 Nov 2025 10:36:41 +0000
-Message-ID: <464221.patch.e3f8fee83f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] woeusb-ng: no with lib; in meta
+Date: Sun, 23 Nov 2025 10:36:42 +0000
+Message-ID: <464221.patch.eafaf6e3a59d@nixpkgs.nixlore.dev>
 In-Reply-To: <464221@nixpkgs.nixlore.dev>
 References: <464221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464221/commits/e3f8fee83f046b730f5f49403176fa39145544e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464221/commits/eafaf6e3a59dd66171c9c624f86a6079adb9708b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wo/woeusb/package.nix | 8 ++++----
+ pkgs/by-name/wo/woeusb-ng/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/wo/woeusb/package.nix b/pkgs/by-name/wo/woeusb/package.nix
-index 0478b5d5680e..34fd54407223 100644
---- a/pkgs/by-name/wo/woeusb/package.nix
-+++ b/pkgs/by-name/wo/woeusb/package.nix
-@@ -78,12 +78,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   doInstallCheck = true;
+diff --git a/pkgs/by-name/wo/woeusb-ng/package.nix b/pkgs/by-name/wo/woeusb-ng/package.nix
+index 05b8442b856e..962b49a8434b 100644
+--- a/pkgs/by-name/wo/woeusb-ng/package.nix
++++ b/pkgs/by-name/wo/woeusb-ng/package.nix
+@@ -48,11 +48,11 @@ buildPythonApplication rec {
+   # Unable to access the X Display, is $DISPLAY set properly?
+   doCheck = false;
  
 -  meta = with lib; {
 +  meta = {
-     description = "Create bootable USB disks from Windows ISO images";
-     homepage = "https://github.com/WoeUSB/WoeUSB";
+     description = "Tool to create a Windows USB stick installer from a real Windows DVD or image";
+     homepage = "https://github.com/WoeUSB/WoeUSB-ng";
 -    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ bjornfor ];
+-    maintainers = with maintainers; [ stunkymonkey ];
 -    platforms = platforms.linux;
 +    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ bjornfor ];
++    maintainers = with lib.maintainers; [ stunkymonkey ];
 +    platforms = lib.platforms.linux;
-     mainProgram = "woeusb";
    };
- })
+ }
