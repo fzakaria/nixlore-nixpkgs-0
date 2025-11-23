@@ -1,53 +1,44 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unixODBCDrivers.sqlite: 0.9993 -> 0.99991
-Date: Sun, 23 Nov 2025 13:07:52 +0000
-Message-ID: <464263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unixODBCDrivers.sqlite: 0.9993 -> 0.99991
+Date: Sun, 23 Nov 2025 13:07:53 +0000
+Message-ID: <464263.patch.90fe3be1224c@nixpkgs.nixlore.dev>
+In-Reply-To: <464263@nixpkgs.nixlore.dev>
+References: <464263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464263/commits/90fe3be1224c85e5b610145a3821f6ab000ca292
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/unixODBCDrivers/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464263
-base-commit: 61fccdd160ab74223547c9ce9cd4d8ae40962054
+diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+index fbef1b9ce460..f966d8e06922 100644
+--- a/pkgs/development/libraries/unixODBCDrivers/default.nix
++++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
+@@ -104,11 +104,11 @@
+ 
+   sqlite = stdenv.mkDerivation rec {
+     pname = "sqlite-connector-odbc";
+-    version = "0.9993";
++    version = "0.99991";
+ 
+     src = fetchurl {
+       url = "http://www.ch-werner.de/sqliteodbc/sqliteodbc-${version}.tar.gz";
+-      sha256 = "0dgsj28sc7f7aprmdd0n5a1rmcx6pv7170c8dfjl0x1qsjxim6hs";
++      hash = "sha256-TZStuNPN4fqUoorrDfzHvnMUW8383z1eIlQ02zHcilw=";
+     };
+ 
+     buildInputs = [
+@@ -140,6 +140,7 @@
+     meta = with lib; {
+       description = "ODBC driver for SQLite";
+       homepage = "http://www.ch-werner.de/sqliteodbc";
++      changelog = "http://www.ch-werner.de/sqliteodbc/html/index.html#changelog";
+       license = licenses.bsd2;
+       platforms = platforms.unix;
+       maintainers = with maintainers; [ vlstill ];
