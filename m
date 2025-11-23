@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.23.0 -> 1.24.0
-Date: Sun, 23 Nov 2025 22:56:33 +0000
-Message-ID: <464161.merged.1763938593@nixpkgs.nixlore.dev>
-In-Reply-To: <464161@nixpkgs.nixlore.dev>
-References: <464161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper, libswell: fix directory opening
+Date: Sun, 23 Nov 2025 23:02:07 +0000
+Message-ID: <464248.r3498063605@nixpkgs.nixlore.dev>
+In-Reply-To: <464248@nixpkgs.nixlore.dev>
+References: <464248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464161
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464248#pullrequestreview-3498063605
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d321a04f4576d5cb0456cefe9b370ca17a829d76.
+Changes requested.
+
+Mainly some modernization/convention stuff, and a couple of small fixes to the phases. Looks like we're also missing `PRELOAD_GDK=1` in the make flags, which cfillion mentions in the original thread where we got the patch https://forum.cockos.com/showthread.php?p=2808822
