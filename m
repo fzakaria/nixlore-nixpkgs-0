@@ -1,55 +1,55 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "Evelyn Chance" <6444703+drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-config-inspect: init at 0-unstable-2025-08-28
-Date: Sun, 23 Nov 2025 19:21:19 +0000
-Message-ID: <464352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-config-inspect: init at 0-unstable-2025-08-28
+Date: Sun, 23 Nov 2025 19:21:20 +0000
+Message-ID: <464352.patch.9e9d21de59d2@nixpkgs.nixlore.dev>
+In-Reply-To: <464352@nixpkgs.nixlore.dev>
+References: <464352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464352/commits/9e9d21de59d2e286b5401fa7bc9a00e885aa117c
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`terraform-config-inspect` is a helper library and CLI for shallow inspection of Terraform configurations.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../te/terraform-config-inspect/package.nix   | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/te/terraform-config-inspect/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464352
-base-commit: ba01df3d3dee93b2fe7af9e2c3f20653bc861575
+diff --git a/pkgs/by-name/te/terraform-config-inspect/package.nix b/pkgs/by-name/te/terraform-config-inspect/package.nix
+new file mode 100644
+index 000000000000..bc9f140fb378
+--- /dev/null
++++ b/pkgs/by-name/te/terraform-config-inspect/package.nix
+@@ -0,0 +1,30 @@
++{
++  pkgs,
++  buildGoModule,
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++buildGoModule {
++  pname = "terraform-config-inspect";
++  version = "0-unstable-2025-08-28";
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = "terraform-config-inspect";
++    rev = "225c06ed5fd99341e37f199aed9c91e829c14be1";
++    hash = "sha256-3zl2rGij/DBwFOKCLQIkadgKhHYOA+e7v5qrU2qbd+g=";
++  };
++
++  vendorHash = "sha256-iYrSk9JqxvhYSJuSv/nhZep41gRr644ZzGFWXMGQgyc=";
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    mainProgram = "terraform-config-inspect";
++    description = "CLI for shallow inspection of Terraform configurations";
++    homepage = "https://github.com/hashicorp/terraform-config-inspect";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ drakon64 ];
++  };
++}
