@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: Pass migrated_fynedo tag to go build
-Date: Sun, 23 Nov 2025 01:01:32 +0000
-Message-ID: <459911.c3567265200@nixpkgs.nixlore.dev>
-In-Reply-To: <459911@nixpkgs.nixlore.dev>
-References: <459911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.initrd-secrets.*: mark broken on aarch64-linux
+Date: Sun, 23 Nov 2025 04:04:12 +0000
+Message-ID: <459745.merged.1763870652@nixpkgs.nixlore.dev>
+In-Reply-To: <459745@nixpkgs.nixlore.dev>
+References: <459745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459911#issuecomment-3567265200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459745
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternatively, if it is possible for the package to invoke `make build` as a build command instead of directly invoking go build, the Makefile upstream will always have the most up-to-date and appropriate build command.
-
-No, not really. Nix usually has its wrappers around the standard build tools for languages like go or rust.
+Merged into master as 5364619555a8e1a6763d84232c6e048c8799dece.
