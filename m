@@ -1,17 +1,15 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: racket(-minimal): libedit.so.3 missing
-Date: Sun, 23 Nov 2025 03:04:57 +0000
-Message-ID: <464051.c3567415069@nixpkgs.nixlore.dev>
-In-Reply-To: <464051@nixpkgs.nixlore.dev>
-References: <464051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord{,-ptb,-canary,-development}: bump linux versions
+Date: Sun, 23 Nov 2025 03:16:27 +0000
+Message-ID: <463736.merged.1763867787@nixpkgs.nixlore.dev>
+In-Reply-To: <463736@nixpkgs.nixlore.dev>
+References: <463736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464051#issuecomment-3567415069
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this, either.
-
-https://github.com/user-attachments/assets/7170cf1c-cea2-457e-a42e-9087aeaa9b90
+Merged into master as 9027bf51907493023180d701fb65c7cf3f463d37.
