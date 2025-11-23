@@ -1,27 +1,30 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc-overlay: pad the mode when building the composefs dump
-Date: Sat, 22 Nov 2025 23:49:34 +0000
-Message-ID: <464031.rc2553477395@nixpkgs.nixlore.dev>
-In-Reply-To: <464031.rc2553204038@nixpkgs.nixlore.dev>
-References: <464031@nixpkgs.nixlore.dev> <464031.rc2553204038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tofu-ls: generate schemes in preBuild
+Date: Sun, 23 Nov 2025 00:41:41 +0000
+Message-ID: <463723.rc2553583728@nixpkgs.nixlore.dev>
+In-Reply-To: <463723.patch.57c530e41b0a@nixpkgs.nixlore.dev>
+References: <463723@nixpkgs.nixlore.dev> <463723.patch.57c530e41b0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464031#discussion_r2553477395
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463723#discussion_r2553583728
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
-> @@ -61,7 +61,17 @@ def __init__(
-> [...]
-> +
-> +        # We need to pad the mode, because we will later use the concatentation
-> +        # filetype|mode, which assumes that the mode has a length of 4.
-> +        match len(mode):
-> +            case 3:
-> +                self.mode = "0" + mode
-> +            case 4:
-> +                self.mode = mode
+> diff --git a/pkgs/by-name/to/tofu-ls/package.nix b/pkgs/by-name/to/tofu-ls/package.nix
+> @@ -23,6 +23,12 @@ buildGoModule (finalAttrs: {
+>      "-s"
+>    ];
+>  
+> +  # Generate schema
+> +  # https://github.com/opentofu/tofu-ls/issues/129#issuecomment-3457512823
+> +  preBuild = ''
+> +    go generate .
 
-Done!
+Should be:
+```suggestion
+    go generate ./...
+```
+
+But it isn't going to work because it wants network access.
