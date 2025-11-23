@@ -1,53 +1,151 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {apulse,libpressureaudio}: move to pkgs/by-name
-Date: Sun, 23 Nov 2025 21:54:55 +0000
-Message-ID: <464395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apulse: move to pkgs/by-name
+Date: Sun, 23 Nov 2025 21:54:56 +0000
+Message-ID: <464395.patch.ea96ca78927e@nixpkgs.nixlore.dev>
+In-Reply-To: <464395@nixpkgs.nixlore.dev>
+References: <464395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464395/commits/ea96ca78927e5948602bc9613f2d5b23fbfa1d43
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ap/apulse/package.nix | 52 ++++++++++++++++++++++++++++++
+ pkgs/misc/apulse/default.nix       | 52 ------------------------------
+ pkgs/top-level/all-packages.nix    |  2 --
+ 3 files changed, 52 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/ap/apulse/package.nix
+ delete mode 100644 pkgs/misc/apulse/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464395
-base-commit: 583a5b7a7b7b6ae519bc6e3535db03e61bee820a
+diff --git a/pkgs/by-name/ap/apulse/package.nix b/pkgs/by-name/ap/apulse/package.nix
+new file mode 100644
+index 000000000000..ac2ab9763b6f
+--- /dev/null
++++ b/pkgs/by-name/ap/apulse/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  alsa-lib,
++  cmake,
++  pkg-config,
++  glib,
++  tracingSupport ? true,
++  logToStderr ? true,
++}:
++
++let
++  oz = x: if x then "1" else "0";
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "apulse";
++  version = "0.1.14";
++
++  src = fetchFromGitHub {
++    owner = "i-rinat";
++    repo = "apulse";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SWvQvS9QBOevOSRpjY3XpyhzWoHAkXzkk8Mh4ovltNI=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    alsa-lib
++    glib
++  ];
++
++  cmakeFlags = [
++    "-DWITH_TRACE=${oz tracingSupport}"
++    "-DLOG_TO_STDERR=${oz logToStderr}"
++  ];
++
++  meta = {
++    description = "PulseAudio emulation for ALSA";
++    homepage = "https://github.com/i-rinat/apulse";
++    changelog = "https://github.com/i-rinat/apulse/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.jagajaga ];
++    mainProgram = "apulse";
++  };
++})
+diff --git a/pkgs/misc/apulse/default.nix b/pkgs/misc/apulse/default.nix
+deleted file mode 100644
+index ac2ab9763b6f..000000000000
+--- a/pkgs/misc/apulse/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  alsa-lib,
+-  cmake,
+-  pkg-config,
+-  glib,
+-  tracingSupport ? true,
+-  logToStderr ? true,
+-}:
+-
+-let
+-  oz = x: if x then "1" else "0";
+-in
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "apulse";
+-  version = "0.1.14";
+-
+-  src = fetchFromGitHub {
+-    owner = "i-rinat";
+-    repo = "apulse";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-SWvQvS9QBOevOSRpjY3XpyhzWoHAkXzkk8Mh4ovltNI=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    glib
+-  ];
+-
+-  cmakeFlags = [
+-    "-DWITH_TRACE=${oz tracingSupport}"
+-    "-DLOG_TO_STDERR=${oz logToStderr}"
+-  ];
+-
+-  meta = {
+-    description = "PulseAudio emulation for ALSA";
+-    homepage = "https://github.com/i-rinat/apulse";
+-    changelog = "https://github.com/i-rinat/apulse/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.jagajaga ];
+-    mainProgram = "apulse";
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15d6f79d95a0..0da1385b6946 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9412,8 +9412,6 @@ with pkgs;
+     libOnly = true;
+   };
+ 
+-  apulse = callPackage ../misc/apulse { };
+-
+   libpressureaudio = callPackage ../misc/apulse/pressureaudio.nix { };
+ 
+   tomcat-native = callPackage ../servers/http/tomcat/tomcat-native.nix { };
