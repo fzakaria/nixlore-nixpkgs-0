@@ -1,30 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.monai: 1.5.0 -> 1.5.1
-Date: Sat, 22 Nov 2025 15:11:24 +0000
-Message-ID: <445297.c3566790787@nixpkgs.nixlore.dev>
-In-Reply-To: <445297@nixpkgs.nixlore.dev>
-References: <445297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.12.3 -> 0.12.9
+Date: Sun, 23 Nov 2025 11:58:50 +0000
+Message-ID: <445185.c3567874821@nixpkgs.nixlore.dev>
+In-Reply-To: <445185@nixpkgs.nixlore.dev>
+References: <445185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445297#issuecomment-3566790787
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445185#issuecomment-3567874821
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445297`
-Commit: `5ea93c6cfd715cc2809d1dd40e069c35b81256f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.monai
-- python312Packages.monai.dist
-- python313Packages.monai
-- python313Packages.monai.dist
+outdated
