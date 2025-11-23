@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/power-management: add bootCommands and pre-shutdown hooks
-Date: Sun, 23 Nov 2025 01:56:27 +0000
-Message-ID: <447426.rc2553701104@nixpkgs.nixlore.dev>
-In-Reply-To: <447426.patch.59aab770201b@nixpkgs.nixlore.dev>
-References: <447426@nixpkgs.nixlore.dev> <447426.patch.59aab770201b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infat: init at 3.0.3
+Date: Sun, 23 Nov 2025 04:01:45 +0000
+Message-ID: <447113.merged.1763870505@nixpkgs.nixlore.dev>
+In-Reply-To: <447113@nixpkgs.nixlore.dev>
+References: <447113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447426#discussion_r2553701104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447113
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
-> @@ -70,31 +91,60 @@ in
-> [...]
-> +          "shutdown.target"
-> +        ];
-> +        before = [
-> +          "shutdown.target"
-> +        ];
-> +        script = ''
-> +          ${cfg.powerDownCommands}
-> +        '';
-
-```suggestion
-        script = cfg.powerDownCommands;
-```
+Merged into master as 3f435a5ae7026dcb95e3c81c51d0c69e312a2d6f.
