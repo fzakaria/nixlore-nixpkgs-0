@@ -1,131 +1,49 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scaleway-cli: 2.42.0 -> 2.46.0
-Date: Sun, 23 Nov 2025 16:31:06 +0000
-Message-ID: <464313.patch.4dd90b206aa1@nixpkgs.nixlore.dev>
-In-Reply-To: <464313@nixpkgs.nixlore.dev>
-References: <464313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity: 1.11.3 -> 1.11.5
+Date: Sun, 23 Nov 2025 16:33:04 +0000
+Message-ID: <464198.c3568132741@nixpkgs.nixlore.dev>
+In-Reply-To: <464198@nixpkgs.nixlore.dev>
+References: <464198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464313/commits/4dd90b206aa13c7267b2ac1adc275e5cc34a8d7f
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464198#issuecomment-3568132741
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scaleway-cli/package.nix | 77 ++++++++++++------------
- 1 file changed, 39 insertions(+), 38 deletions(-)
+@Zaczero Because shell script lack type check and doc here.
 
-diff --git a/pkgs/by-name/sc/scaleway-cli/package.nix b/pkgs/by-name/sc/scaleway-cli/package.nix
-index d4ea3049fe43..2ceadef98100 100644
---- a/pkgs/by-name/sc/scaleway-cli/package.nix
-+++ b/pkgs/by-name/sc/scaleway-cli/package.nix
-@@ -1,69 +1,70 @@
- {
-+  stdenv,
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  installShellFiles,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "scaleway-cli";
--  version = "2.42.0";
-+  version = "2.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "scaleway";
-     repo = "scaleway-cli";
--    rev = "v${version}";
--    sha256 = "sha256-bLttAE8IXTeIZ70wxBGxwozI2DVrdFnHdrCS3PL9UHA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kmLXChIzz3VRnD6zw0JrPMIRpkVsderd2CC0ytwx47k=";
-   };
- 
--  vendorHash = "sha256-ivjTL/eiQmj8228VYlgoRzjw9pt6QiwnsXKyjIXfc3M=";
-+  vendorHash = "sha256-PBHsVMWamtAdojBicxshwilrETrP9hyy9Vq8YRMVzyM=";
-+
-+  env.CGO_ENABLED = 0;
- 
-   ldflags = [
-+    "-s"
-     "-w"
--    "-extldflags"
--    "-static"
--    "-X main.Version=${version}"
--    "-X main.GitCommit=ref/tags/${version}"
-+    "-X main.Version=${finalAttrs.src.tag}"
-+    "-X main.GitCommit=${finalAttrs.src.rev}"
-     "-X main.GitBranch=HEAD"
--    "-X main.BuildDate=unknown"
-+    "-X main.BuildDate=1970-01-01T00:00:00Z"
-+  ];
-+
-+  subPackages = [
-+    "cmd/scw"
-+    "commands/..."
-+    "core/..."
-+    "internal/..."
-   ];
- 
--  doCheck = true;
-+  nativeBuildInputs = [ installShellFiles ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
--  # Some tests require access to scaleway's API, failing when sandboxed
--  preCheck = ''
--    substituteInPlace core/bootstrap_test.go \
--      --replace-warn "TestInterruptError" "SkipInterruptError"
--    substituteInPlace internal/e2e/errors_test.go \
--      --replace-warn "TestStandardErrors" "SkipStandardErrors"
--    substituteInPlace internal/e2e/human_test.go \
--      --replace-warn "TestTestCommand" "SkipTestCommand" \
--      --replace-warn "TestHumanCreate" "SkipHumanCreate" \
--      --replace-warn "TestHumanList" "SkipHumanList" \
--      --replace-warn "TestHumanUpdate" "SkipHumanUpdate" \
--      --replace-warn "TestHumanGet" "SkipHumanGet" \
--      --replace-warn "TestHumanDelete" "SkipHumanDelete"
--    substituteInPlace internal/e2e/sdk_errors_test.go \
--      --replace-warn "TestSdkStandardErrors" "SkipSdkStandardErrors"
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    $out/bin/scw autocomplete script basename=scw shell=bash >scw.bash
-+    $out/bin/scw autocomplete script basename=scw shell=fish >scw.fish
-+    echo '#compdef scw' >scw.zsh
-+    $out/bin/scw autocomplete script basename=scw shell=zsh >>scw.zsh
-+    installShellCompletion scw.{bash,fish,zsh}
-   '';
- 
-   doInstallCheck = true;
-+  versionCheckProgramArg = "version";
- 
--  installCheckPhase = ''
--    runHook preInstallCheck
--
--    $out/bin/scw --help
--
--    runHook postInstallCheck
--  '';
-+  __darwinAllowLocalNetworking = true;
- 
--  meta = with lib; {
--    description = "Interact with Scaleway API from the command line";
-+  meta = {
-+    description = "Command Line Interface for Scaleway";
-     homepage = "https://github.com/scaleway/scaleway-cli";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       nickhu
-       techknowlogick
-       kashw2
-     ];
-+    mainProgram = "scw";
-   };
--}
-+})
+https://github.com/user-attachments/assets/00b4f449-8089-4e7b-985e-245fa7528652
+
+https://github.com/user-attachments/assets/85fe5fbb-c227-4538-83b3-dc310fceb9ae
+
+If you use open the update script in antigravity, it will have a better experience.
+
+If you want to remove type check, it will be more simple than use jq magic command
+```js
+#!/usr/bin/env -S nix shell .#cacert .#nodejs --command node
+import * as fs from "node:fs";
+
+let version = "";
+let vscodeVersion = "";
+async function getLatestInformation(targetSystem) {
+  const latestInfo = await (await fetch(`https://antigravity-auto-updater-974169037036.us-central1.run.app/api/update/${targetSystem}/stable/latest`)).json();
+  version = /\/antigravity\/stable\/([\d.]+)-[\d]+/.exec(latestInfo.url)?.[1] ?? "";
+  vscodeVersion = latestInfo.productVersion;
+  return {
+    url: latestInfo.url,
+    sha256: latestInfo.sha256,
+  };
+}
+const sources = {
+  "x86_64-linux": await getLatestInformation("linux-x64"),
+  "aarch64-linux": await getLatestInformation("linux-arm64"),
+  "x86_64-darwin": await getLatestInformation("darwin"),
+  "aarch64-darwin": await getLatestInformation("darwin-arm64"),
+};
+const information = { version, vscodeVersion, sources };
+fs.writeFileSync(import.meta.dirname + "/information.json", JSON.stringify(information, null, 2) + "\n", "utf-8");
+console.log(`[update] Updating Antigravity complete, version: ${version}, vscodeVersion: ${vscodeVersion}`);
+```
+Only 23 line here
