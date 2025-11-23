@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdfried: 0.14.5 -> 0.14.6
-Date: Sun, 23 Nov 2025 17:03:38 +0000
-Message-ID: <464315.c3568156105@nixpkgs.nixlore.dev>
-In-Reply-To: <464315@nixpkgs.nixlore.dev>
-References: <464315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minijail,minijail-tools: refactor and migrate to by-name
+Date: Sun, 23 Nov 2025 17:05:00 +0000
+Message-ID: <464292.rc2554206609@nixpkgs.nixlore.dev>
+In-Reply-To: <464292.patch.7492ee15732c@nixpkgs.nixlore.dev>
+References: <464292@nixpkgs.nixlore.dev> <464292.patch.7492ee15732c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464315#issuecomment-3568156105
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464292#discussion_r2554206609
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benjajaja wants to merge this PR.
+> diff --git a/pkgs/by-name/mi/minijail-tools/package.nix b/pkgs/by-name/mi/minijail-tools/package.nix
+> @@ -1,34 +1,37 @@
+> [...]
+> +python3Packages.buildPythonApplication {
+> +  pyproject = true;
+>    pname = "minijail-tools";
+>    inherit (minijail) version src;
+>  
+>    postPatch = ''
+> -    substituteInPlace Makefile --replace /bin/echo echo
+> +    substituteInPlace Makefile --replace-fail /bin/echo ${lib.getExe' coreutils "echo"}
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: benjajaja is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: benjajaja is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+What was wrong with getting it from PATH?
