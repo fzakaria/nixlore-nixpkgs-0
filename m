@@ -1,17 +1,27 @@
-From: "aionescu" <aionescu@users.noreply.github.com>
+From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
-Date: Sun, 23 Nov 2025 16:21:45 +0000
-Message-ID: <457679.c3568123457@nixpkgs.nixlore.dev>
-In-Reply-To: <457679@nixpkgs.nixlore.dev>
-References: <457679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-credential-email: init at 5.5.2
+Date: Sun, 23 Nov 2025 17:02:09 +0000
+Message-ID: <457641.rc2554205285@nixpkgs.nixlore.dev>
+In-Reply-To: <457641.rc2553767093@nixpkgs.nixlore.dev>
+References: <457641@nixpkgs.nixlore.dev> <457641.rc2553767093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679#issuecomment-3568123457
-X-GitHub-Login: aionescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457641#discussion_r2554205285
+X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000! I amended the commits with the requested changes (and also took the opportunity to rebase against `master`).
+> diff --git a/pkgs/by-name/gi/git-credential-email/package.nix b/pkgs/by-name/gi/git-credential-email/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  installPhase = ''
+> +    install -D -t $out/bin ${lib.concatStringsSep " " scripts}
+> +  '';
+> +
+> +  meta = rec {
+> +    inherit description license;
+> +    homepage = "https://github.com/AdityaGarg8/git-credential-email";
+> +    changelog = "${homepage}/releases/tag/${src.tag}";
 
-See my replies about `libredirect` and `branchName`.
+Ok, but would you please elaborate why I should not do this? I've seen this pattern in other packages.
