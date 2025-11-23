@@ -1,19 +1,31 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackbox-terminal: 0.14.0 -> 0.14.0-unstable-2025-08-29
-Date: Sun, 23 Nov 2025 20:06:10 +0000
-Message-ID: <464357.r3497970292@nixpkgs.nixlore.dev>
-In-Reply-To: <464357@nixpkgs.nixlore.dev>
-References: <464357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.358 -> 0.0.362
+Date: Sun, 23 Nov 2025 20:06:45 +0000
+Message-ID: <464216.c3568290481@nixpkgs.nixlore.dev>
+In-Reply-To: <464216@nixpkgs.nixlore.dev>
+References: <464216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464357#pullrequestreview-3497970292
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464216#issuecomment-3568290481
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@dbreyfogle wants to merge this PR.
 
-Yep, I don't use this anymore. Thanks for taking over it. :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: dbreyfogle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dbreyfogle is a maintainer of all touched packages.
 
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
