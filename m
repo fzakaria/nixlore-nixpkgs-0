@@ -1,15 +1,15 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update r4v3n6101
-Date: Sun, 23 Nov 2025 07:35:59 +0000
-Message-ID: <464184.c3567583883@nixpkgs.nixlore.dev>
-In-Reply-To: <464184@nixpkgs.nixlore.dev>
-References: <464184@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule: publish is unconditional even when multitargeting
+Date: Sun, 23 Nov 2025 07:39:35 +0000
+Message-ID: <464128.c3567585795@nixpkgs.nixlore.dev>
+In-Reply-To: <464128@nixpkgs.nixlore.dev>
+References: <464128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464184#issuecomment-3567583883
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464128#issuecomment-3567585795
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, my bad, I've mixed up my main and sub- keys. Fix that for now
+Yeah, that would be enough for me, I'm pretty sure!
