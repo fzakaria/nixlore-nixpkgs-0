@@ -1,15 +1,15 @@
-From: "Dry-Leaf" <Dry-Leaf@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waifu2x-ncnn-vulkan init at 20250915
-Date: Sun, 23 Nov 2025 08:41:54 +0000
-Message-ID: <464203.closed.1763887314@nixpkgs.nixlore.dev>
-In-Reply-To: <464203@nixpkgs.nixlore.dev>
-References: <464203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsv: 7.1.0 -> 9.1.0
+Date: Sun, 23 Nov 2025 08:42:08 +0000
+Message-ID: <464195.merged.1763887328@nixpkgs.nixlore.dev>
+In-Reply-To: <464195@nixpkgs.nixlore.dev>
+References: <464195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464203
-X-GitHub-Login: Dry-Leaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464195
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 55393296c8ddb05334788de6e007c701fcc58cf8.
