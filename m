@@ -1,22 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-utils: add unpackVsixSetupHook
-Date: Sun, 23 Nov 2025 10:13:55 +0000
-Message-ID: <464215.r3497631115@nixpkgs.nixlore.dev>
-In-Reply-To: <464215@nixpkgs.nixlore.dev>
-References: <464215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.timezonefinder: 8.0.0 -> 8.1.0
+Date: Sun, 23 Nov 2025 10:14:30 +0000
+Message-ID: <464127.rc2553961042@nixpkgs.nixlore.dev>
+In-Reply-To: <464127.rc2553408015@nixpkgs.nixlore.dev>
+References: <464127@nixpkgs.nixlore.dev> <464127.rc2553408015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464215#pullrequestreview-3497631115
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464127#discussion_r2553961042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 45 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 4b7db3f5d07b0d06a7839cc747df8192976befd7 5e275c364965c82420dc5c21cc5d1ff8d722dd6e
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/development/python-modules/timezonefinder/default.nix b/pkgs/development/python-modules/timezonefinder/default.nix
+> @@ -2,26 +2,27 @@
+> [...]
+>    h3,
+> -  numba,
+>    numpy,
+> -  poetry-core,
+> +  numba,
+> +  pydantic,
+>    pytestCheckHook,
+> -  setuptools,
+
+> Well, I think that's opinionated. I ordered it based on the order it's used below.
+
+As the maintainer of this package I want it keep it alphabetically ordered to be able to do it automatically with editors. If there is tooling in place that can do the ordering without manual interaction then will rethink about this.
