@@ -1,49 +1,40 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "aionescu" <aionescu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cryptography{,.vectors}: 46.0.2 -> 46.0.3
-Date: Sun, 23 Nov 2025 21:04:29 +0000
-Message-ID: <464380.patch.57ee9932c255@nixpkgs.nixlore.dev>
-In-Reply-To: <464380@nixpkgs.nixlore.dev>
-References: <464380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add rule for `pam_umask`
+Date: Sun, 23 Nov 2025 21:06:03 +0000
+Message-ID: <464322.c3568336348@nixpkgs.nixlore.dev>
+In-Reply-To: <464322@nixpkgs.nixlore.dev>
+References: <464322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464380/commits/57ee9932c255154c47826e63fa01c1ed8603c6ea
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464322#issuecomment-3568336348
+X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyca/cryptography/compare/46.0.2...46.0.3
+## `nixpkgs-review` result
 
-Changelog: https://cryptography.io/en/latest/changelog/#v46-0-3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464322`
+Commit: `b5b04136bad5f7306e3c7f06142009eb20d0d960`
+
 ---
- pkgs/development/python-modules/cryptography/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index d9b3a68715ae..15016552b3d4 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "46.0.2";
-+  version = "46.0.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -31,12 +31,12 @@ buildPythonPackage rec {
-     owner = "pyca";
-     repo = "cryptography";
-     tag = version;
--    hash = "sha256-gsEHKEYiMw2eliEpxwzFGDetOp77PivlMoBD3HBbbFA=";
-+    hash = "sha256-6t7f/BaMkA24MY05B7aYa0myxnCjrCsh1qk6RgAjeQc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-aCQzY2gBjVVwiqlqAxkH4y6yf4lqdQuSEnQSIjLPRJg=";
-+    hash = "sha256-5ElDEl7MdcQfu/hy+POSBcvkNCFAMo6La5s6uRhZ/fM=";
-   };
- 
-   postPatch = ''
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 5 packages built:
+
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
