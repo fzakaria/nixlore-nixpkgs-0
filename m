@@ -1,59 +1,195 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blackbox-terminal: 0.14.0 -> 0.14.0-unstable-2025-08-29
-Date: Sun, 23 Nov 2025 19:31:41 +0000
-Message-ID: <464357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blackbox-terminal: 0.14.0 -> 0.14.0-unstable-2025-08-29
+Date: Sun, 23 Nov 2025 19:31:42 +0000
+Message-ID: <464357.patch.c8868f74a448@nixpkgs.nixlore.dev>
+In-Reply-To: <464357@nixpkgs.nixlore.dev>
+References: <464357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464357/commits/c8868f74a448319e1c6f3ab88327dbf9496cc96a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build on master, blackbox has not seen a major release in nearly 2 years but the upstream author is still patching it for newer GNOME releases and misc. bugfixes.
-
-GNOME users should probably be using ptyxis at this point, but this patch ensures that blackbox still remains a usable option.
-
-I've also removed @linsui from the maintainers list, if both maintainers are not available or not interested in maintaining this package then I can add myself to the maintainers list.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+While blackbox-terminal has not seen a release in nearly two years,
+there is still maintenance activity upstream which allows us to drop
+patches and simplify the derivation.
 ---
+ pkgs/by-name/bl/blackbox-terminal/marble.nix  | 46 -------------
+ pkgs/by-name/bl/blackbox-terminal/package.nix | 64 ++++---------------
+ 2 files changed, 11 insertions(+), 99 deletions(-)
+ delete mode 100644 pkgs/by-name/bl/blackbox-terminal/marble.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464357
-base-commit: 798535eaf8dcaad7688ebead49efc333910daf51
+diff --git a/pkgs/by-name/bl/blackbox-terminal/marble.nix b/pkgs/by-name/bl/blackbox-terminal/marble.nix
+deleted file mode 100644
+index 01a3f2362814..000000000000
+--- a/pkgs/by-name/bl/blackbox-terminal/marble.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  vala,
+-  gobject-introspection,
+-  gtk4,
+-  gtk3,
+-  desktop-file-utils,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "marble";
+-  version = "unstable-2023-05-11";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "raggesilver";
+-    repo = "marble";
+-    # the same used on flatpak
+-    rev = "f240b2ec7d5cdacb8fdcc553703420dc5101ffdb";
+-    sha256 = "sha256-obtz7zOyEZPgi/NNjtLr6aFm/1UVTzjTdJpN3JQfpUs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-    gtk3 # For gtk-update-icon-cache
+-    desktop-file-utils # For update-desktop-database
+-    gobject-introspection # For g-ir-compiler
+-  ];
+-  buildInputs = [ gtk4 ];
+-
+-  meta = with lib; {
+-    description = "Raggesilver's GTK library";
+-    homepage = "https://gitlab.gnome.org/raggesilver/marble";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ chuangzhu ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/bl/blackbox-terminal/package.nix b/pkgs/by-name/bl/blackbox-terminal/package.nix
+index 60c8e647791b..03c8e47ed744 100644
+--- a/pkgs/by-name/bl/blackbox-terminal/package.nix
++++ b/pkgs/by-name/bl/blackbox-terminal/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
+-  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -13,48 +12,26 @@
+   sassc,
+   libadwaita,
+   pcre2,
+-  libsixel,
+   libxml2,
+   librsvg,
+   libgee,
+-  callPackage,
+   python3,
+   desktop-file-utils,
+   wrapGAppsHook4,
+-  sixelSupport ? false,
+ }:
+ 
+-let
+-  marble = callPackage ./marble.nix { };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "blackbox";
+-  version = "0.14.0";
++stdenv.mkDerivation {
++  pname = "blackbox-terminal";
++  version = "0.14.0-unstable-2025-08-29";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "raggesilver";
+     repo = "blackbox";
+-    rev = "v${version}";
+-    hash = "sha256-ebwh9WTooJuvYFIygDBn9lYC7+lx9P1HskvKU8EX9jw=";
++    rev = "9290c2feddc4415752afd1b03c82a1d82a6b3392";
++    hash = "sha256-s1e9zS4ijsa3+zxlsdxlqTzR1Rnb4hxjwlqYEhtvy5g=";
+   };
+ 
+-  patches = [
+-    # Fix closing confirmation dialogs not showing
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/raggesilver/blackbox/-/commit/3978c9b666d27adba835dd47cf55e21515b6d6d9.patch";
+-      hash = "sha256-L/Ci4YqYNzb3F49bUwEWSjzr03MIPK9A5FEJCCct+7A=";
+-    })
+-
+-    # Fix build with GCC 14
+-    # https://gitlab.gnome.org/GNOME/vala/-/merge_requests/369#note_1986032
+-    # https://gitlab.gnome.org/raggesilver/blackbox/-/merge_requests/143
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/raggesilver/blackbox/-/commit/2f45717f1c18f710d9b9fbf21830027c8f0794e7.patch";
+-      hash = "sha256-VlXttqOTbhD6Rp7ZODgsafOjeY+Lb5sZP277bC9ENXU=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace build-aux/meson/postinstall.py \
+       --replace-fail 'gtk-update-icon-cache' 'gtk4-update-icon-cache'
+@@ -73,28 +50,8 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     gtk4
+-    (vte-gtk4.overrideAttrs (
+-      old:
+-      {
+-        src = fetchFromGitLab {
+-          domain = "gitlab.gnome.org";
+-          owner = "GNOME";
+-          repo = "vte";
+-          rev = "3c8f66be867aca6656e4109ce880b6ea7431b895";
+-          hash = "sha256-vz9ircmPy2Q4fxNnjurkgJtuTSS49rBq/m61p1B43eU=";
+-        };
+-        patches = lib.optional (old ? patches) (lib.head old.patches);
+-        postPatch = (old.postPatch or "") + ''
+-          patchShebangs src/box_drawing_generate.sh
+-        '';
+-      }
+-      // lib.optionalAttrs sixelSupport {
+-        buildInputs = old.buildInputs ++ [ libsixel ];
+-        mesonFlags = old.mesonFlags ++ [ "-Dsixel=true" ];
+-      }
+-    ))
++    vte-gtk4
+     json-glib
+-    marble
+     libadwaita
+     pcre2
+     libxml2
+@@ -102,18 +59,19 @@ stdenv.mkDerivation rec {
+     libgee
+   ];
+ 
+-  mesonFlags = [ "-Dblackbox_is_flatpak=false" ];
++  mesonFlags = [
++    (lib.mesonBool "blackbox_is_flatpak" false)
++  ];
+ 
+   meta = {
+-    description = "Beautiful GTK 4 terminal";
+-    mainProgram = "blackbox";
++    description = "Elegant and customizable terminal for GNOME";
+     homepage = "https://gitlab.gnome.org/raggesilver/blackbox";
+-    changelog = "https://gitlab.gnome.org/raggesilver/blackbox/-/raw/v${version}/CHANGELOG.md";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       chuangzhu
+       linsui
+     ];
++    mainProgram = "blackbox";
+     platforms = lib.platforms.linux;
+   };
+ }
