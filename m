@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.yamale: 6.0.0 -> 6.1.0
-Date: Sun, 23 Nov 2025 13:17:20 +0000
-Message-ID: <464265.patch.4604411adddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.yamale: remove disabled
+Date: Sun, 23 Nov 2025 13:17:21 +0000
+Message-ID: <464265.patch.ca308c8c56c6@nixpkgs.nixlore.dev>
 In-Reply-To: <464265@nixpkgs.nixlore.dev>
 References: <464265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464265/commits/4604411adddb4d3c24e2c135eb6ffee20186f51b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464265/commits/ca308c8c56c601e312cf9b1b8fec90c5db66431f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yamale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yamale/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/yamale/default.nix b/pkgs/development/python-modules/yamale/default.nix
-index 6f386f1ccec5..dd36daaf0d82 100644
+index dd36daaf0d82..50fbfdce9253 100644
 --- a/pkgs/development/python-modules/yamale/default.nix
 +++ b/pkgs/development/python-modules/yamale/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "yamale";
--  version = "6.0.0";
-+  version = "6.1.0";
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+   pytestCheckHook,
+   pyyaml,
+   ruamel-yaml,
+@@ -14,8 +13,6 @@ buildPythonPackage rec {
+   version = "6.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
+-
+   src = fetchFromGitHub {
      owner = "23andMe";
      repo = "yamale";
-     tag = version;
--    hash = "sha256-Ij9jhGMYHUStZ/xR5GUg/eF6YQdtIfpLU7g1pev6wJU=";
-+    hash = "sha256-+UZJhZLJEZVGPF9D9B8blGh4pLszQnDoOl5xQMpvVl0=";
-   };
- 
-   build-system = [ setuptools ];
