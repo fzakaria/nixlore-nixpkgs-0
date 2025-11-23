@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {tango-idl, tango-cpp, tango-database, jive}: init
-Date: Fri, 21 Nov 2025 14:21:59 +0000
-Message-ID: <435928.c3563225228@nixpkgs.nixlore.dev>
-In-Reply-To: <435928@nixpkgs.nixlore.dev>
-References: <435928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newdoc: init at 2.18.5
+Date: Sun, 23 Nov 2025 01:45:11 +0000
+Message-ID: <435757.merged.1763862311@nixpkgs.nixlore.dev>
+In-Reply-To: <435757@nixpkgs.nixlore.dev>
+References: <435757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928#issuecomment-3563225228
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435757
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6084
+Merged into master as c661dc49c5702f73d22cf854d7e633519966f6e9.
