@@ -1,15 +1,15 @@
-From: "tuxy" <tuxy@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-11-13 -> 0-unstable-2025-11-22
-Date: Sun, 23 Nov 2025 20:22:46 +0000
-Message-ID: <464281.c3568302710@nixpkgs.nixlore.dev>
-In-Reply-To: <464281@nixpkgs.nixlore.dev>
-References: <464281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.9.5 -> 0.9.6
+Date: Sun, 23 Nov 2025 20:23:24 +0000
+Message-ID: <464339.r3497975996@nixpkgs.nixlore.dev>
+In-Reply-To: <464339@nixpkgs.nixlore.dev>
+References: <464339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464281#issuecomment-3568302710
-X-GitHub-Login: tuxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464339#pullrequestreview-3497975996
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks for the PR. All good.
