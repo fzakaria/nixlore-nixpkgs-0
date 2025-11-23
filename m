@@ -1,67 +1,131 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scaleway-cli: 2.42.0 -> 2.46.0
-Date: Sun, 23 Nov 2025 16:31:05 +0000
-Message-ID: <464313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scaleway-cli: 2.42.0 -> 2.46.0
+Date: Sun, 23 Nov 2025 16:31:06 +0000
+Message-ID: <464313.patch.4dd90b206aa1@nixpkgs.nixlore.dev>
+In-Reply-To: <464313@nixpkgs.nixlore.dev>
+References: <464313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464313/commits/4dd90b206aa13c7267b2ac1adc275e5cc34a8d7f
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Update to latest version
-* Install shell completions
-* Add missing leading `v` to version string
-* Update build config to match closer to [upstream](https://github.com/scaleway/scaleway-cli/blob/cd6f77fb085f4ffb92f1e7ddc0e76c8030ba15cf/.goreleaser.yml#L9-L30)
-  * Disable CGo
-  * Only build `scw` command (other commands are dev/test commands, not intended to the end-users)
-* Remove usage of `rec`
-* Reduce usage of `with`
-* Set `meta.mainProgram`
-* Add `versionCheckProgramArg`
-* Remove outdated `substitueInPlace` to skip tests, these tests have been disabled upstream ([scaleway/scaleway-cli#3692](https://redirect.github.com/scaleway/scaleway-cli/pull/3692)). If ever they come back, they should be skipped by passing the [`-skip` flag](https://pkg.go.dev/cmd/go/internal/test#HelpTestflag) via the [`checkFlagArray`](https://nixos.org/manual/nixpkgs/stable/#var-stdenv-checkFlags) attribute imo
-
-Closes #445594
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sc/scaleway-cli/package.nix | 77 ++++++++++++------------
+ 1 file changed, 39 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464313
-base-commit: 9bcd78c74fe5652ed0cdfedc3c2e4b5cc60957b0
+diff --git a/pkgs/by-name/sc/scaleway-cli/package.nix b/pkgs/by-name/sc/scaleway-cli/package.nix
+index d4ea3049fe43..2ceadef98100 100644
+--- a/pkgs/by-name/sc/scaleway-cli/package.nix
++++ b/pkgs/by-name/sc/scaleway-cli/package.nix
+@@ -1,69 +1,70 @@
+ {
++  stdenv,
+   lib,
+   fetchFromGitHub,
+   buildGoModule,
++  installShellFiles,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "scaleway-cli";
+-  version = "2.42.0";
++  version = "2.46.0";
+ 
+   src = fetchFromGitHub {
+     owner = "scaleway";
+     repo = "scaleway-cli";
+-    rev = "v${version}";
+-    sha256 = "sha256-bLttAE8IXTeIZ70wxBGxwozI2DVrdFnHdrCS3PL9UHA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kmLXChIzz3VRnD6zw0JrPMIRpkVsderd2CC0ytwx47k=";
+   };
+ 
+-  vendorHash = "sha256-ivjTL/eiQmj8228VYlgoRzjw9pt6QiwnsXKyjIXfc3M=";
++  vendorHash = "sha256-PBHsVMWamtAdojBicxshwilrETrP9hyy9Vq8YRMVzyM=";
++
++  env.CGO_ENABLED = 0;
+ 
+   ldflags = [
++    "-s"
+     "-w"
+-    "-extldflags"
+-    "-static"
+-    "-X main.Version=${version}"
+-    "-X main.GitCommit=ref/tags/${version}"
++    "-X main.Version=${finalAttrs.src.tag}"
++    "-X main.GitCommit=${finalAttrs.src.rev}"
+     "-X main.GitBranch=HEAD"
+-    "-X main.BuildDate=unknown"
++    "-X main.BuildDate=1970-01-01T00:00:00Z"
++  ];
++
++  subPackages = [
++    "cmd/scw"
++    "commands/..."
++    "core/..."
++    "internal/..."
+   ];
+ 
+-  doCheck = true;
++  nativeBuildInputs = [ installShellFiles ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
+-  # Some tests require access to scaleway's API, failing when sandboxed
+-  preCheck = ''
+-    substituteInPlace core/bootstrap_test.go \
+-      --replace-warn "TestInterruptError" "SkipInterruptError"
+-    substituteInPlace internal/e2e/errors_test.go \
+-      --replace-warn "TestStandardErrors" "SkipStandardErrors"
+-    substituteInPlace internal/e2e/human_test.go \
+-      --replace-warn "TestTestCommand" "SkipTestCommand" \
+-      --replace-warn "TestHumanCreate" "SkipHumanCreate" \
+-      --replace-warn "TestHumanList" "SkipHumanList" \
+-      --replace-warn "TestHumanUpdate" "SkipHumanUpdate" \
+-      --replace-warn "TestHumanGet" "SkipHumanGet" \
+-      --replace-warn "TestHumanDelete" "SkipHumanDelete"
+-    substituteInPlace internal/e2e/sdk_errors_test.go \
+-      --replace-warn "TestSdkStandardErrors" "SkipSdkStandardErrors"
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    $out/bin/scw autocomplete script basename=scw shell=bash >scw.bash
++    $out/bin/scw autocomplete script basename=scw shell=fish >scw.fish
++    echo '#compdef scw' >scw.zsh
++    $out/bin/scw autocomplete script basename=scw shell=zsh >>scw.zsh
++    installShellCompletion scw.{bash,fish,zsh}
+   '';
+ 
+   doInstallCheck = true;
++  versionCheckProgramArg = "version";
+ 
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-
+-    $out/bin/scw --help
+-
+-    runHook postInstallCheck
+-  '';
++  __darwinAllowLocalNetworking = true;
+ 
+-  meta = with lib; {
+-    description = "Interact with Scaleway API from the command line";
++  meta = {
++    description = "Command Line Interface for Scaleway";
+     homepage = "https://github.com/scaleway/scaleway-cli";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       nickhu
+       techknowlogick
+       kashw2
+     ];
++    mainProgram = "scw";
+   };
+-}
++})
