@@ -1,46 +1,56 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] webkitgtk: Fix RiscV cross-compilation
-Date: Sun, 23 Nov 2025 14:04:20 +0000
-Message-ID: <464279.patch.8e290107e2b6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_webkitgtk=5F6=5F0:_2.50.1_=E2=86=92_2.50.2?=
+Date: Sun, 23 Nov 2025 14:04:21 +0000
+Message-ID: <464279.patch.8849fa810326@nixpkgs.nixlore.dev>
 In-Reply-To: <464279@nixpkgs.nixlore.dev>
 References: <464279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464279/commits/8e290107e2b65a0d9029fbfac3eabc5f1dbdda7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464279/commits/8849fa810326bb7172b4d30e5c9699e4baf519a1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 299041e0f5ab6526fc7e9820a4331c11aaa597ae)
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.1...webkitgtk-2.50.2
+https://webkitgtk.org/security/WSA-2025-0008.html
+https://webkitgtk.org/2025/11/19/webkitgtk2.50.2-released.html
+(cherry picked from commit 1cc22a05155ee90d0257f11839a34beb08bd730c)
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/libraries/webkitgtk/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 01daf10cae82..f332ae14b9eb 100644
+index f332ae14b9eb..f706d72e1553 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -76,6 +76,7 @@
-   withLibsecret ? true,
-   systemdSupport ? lib.meta.availableOn clangStdenv.hostPlatform systemd,
-   testers,
-+  fetchpatch,
- }:
+@@ -90,7 +90,7 @@ in
+ # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.50.1";
++  version = "2.50.2";
+   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
  
- let
-@@ -112,6 +113,15 @@ clangStdenv.mkDerivation (finalAttrs: {
-       inherit (builtins) storeDir;
-       inherit (addDriverRunpath) driverLink;
+   outputs = [
+@@ -105,7 +105,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-M+kS7m4820uYA3FfUGhq+Fpgr0fxz3KmrMai2xuz2f4=";
++    hash = "sha256-Gath8tROYs1ENnOUPS1TQbhNCEBfZ6fDe3p3rTVQ+IA=";
+   };
+ 
+   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+@@ -122,6 +122,12 @@ clangStdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-MgaSpXq9l6KCLQdQyel6bQFHG53l3GY277WePpYXdjA=";
+       name = "fix_ftbfs_riscv64.patch";
      })
 +
-+    # Workaround to fix cross-compilation for RiscV
-+    # error: ‘toB3Type’ was not declared in this scope
-+    # See: https://bugs.webkit.org/show_bug.cgi?id=271371
++    # Remove the CustomToJSObject flag to avoid a link error due to an undefined toJS() symbol
 +    (fetchpatch {
-+      url = "https://salsa.debian.org/webkit-team/webkit/-/raw/debian/2.44.1-1/debian/patches/fix-ftbfs-riscv64.patch";
-+      hash = "sha256-MgaSpXq9l6KCLQdQyel6bQFHG53l3GY277WePpYXdjA=";
-+      name = "fix_ftbfs_riscv64.patch";
++      url = "https://github.com/WebKit/WebKit/commit/730bffd856d2a1e56dd3bd2a0702282f19c5242a.patch";
++      hash = "sha256-QRgYzr1Flk9BOV74/H7/38sRwc44BFFBhnX+xODgYX4=";
 +    })
    ];
  
