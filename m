@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gftools: 0.9.95 -> 0.9.97
-Date: Sun, 23 Nov 2025 21:28:08 +0000
-Message-ID: <464386.patch.1e9442c1de49@nixpkgs.nixlore.dev>
-In-Reply-To: <464386@nixpkgs.nixlore.dev>
-References: <464386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeshift: move to pkgs/by-name & refactor a bit
+Date: Sun, 23 Nov 2025 21:30:53 +0000
+Message-ID: <464332.c3568355469@nixpkgs.nixlore.dev>
+In-Reply-To: <464332@nixpkgs.nixlore.dev>
+References: <464332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464386/commits/1e9442c1de49d5b7adaec1b1de457247b439bbde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464332#issuecomment-3568355469
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gftools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gftools/default.nix b/pkgs/development/python-modules/gftools/default.nix
-index aaff7981fa1c..f281bb362cd2 100644
---- a/pkgs/development/python-modules/gftools/default.nix
-+++ b/pkgs/development/python-modules/gftools/default.nix
-@@ -62,14 +62,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "gftools";
--  version = "0.9.95";
-+  version = "0.9.97";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "gftools";
-     tag = "v${version}";
--    hash = "sha256-BbATdzHESpGRqrkpCgCCbQTaodJu26R4aodJJBBzpOc=";
-+    hash = "sha256-HMMPkX1jmQu1wBG/24svs3p8HPljykyvbZszGaEgb/8=";
-   };
- 
-   postPatch = ''
+This PR seems to revert a recent change from @SuperSandro2000.
