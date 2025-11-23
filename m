@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] files-cli: 2.15.139 -> 2.15.152
-Date: Sun, 23 Nov 2025 08:12:09 +0000
-Message-ID: <464197.patch.f4768073aa17@nixpkgs.nixlore.dev>
-In-Reply-To: <464197@nixpkgs.nixlore.dev>
-References: <464197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par-lang: init at 0-unstable-2025-11-20
+Date: Sun, 23 Nov 2025 08:15:28 +0000
+Message-ID: <464135.rc2553865281@nixpkgs.nixlore.dev>
+In-Reply-To: <464135.rc2553833995@nixpkgs.nixlore.dev>
+References: <464135@nixpkgs.nixlore.dev> <464135.rc2553833995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464197/commits/f4768073aa1786b7ad8627ae014cdcfb7715a41a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464135#discussion_r2553865281
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/files-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pa/par-lang/package.nix b/pkgs/by-name/pa/par-lang/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +        xorg.libX11
+> +        xorg.libXcursor
+> +        xorg.libXi
+> +        xorg.libXrandr
+> +      ];
+> +    in
+> +    lib.optionalString stdenv.hostPlatform.isLinux ''
+> +      patchelf --add-rpath ${lib.makeLibraryPath runtimeDependencies} $out/bin/par-lang
 
-diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
-index d6e2c5927d82..359e81225772 100644
---- a/pkgs/by-name/fi/files-cli/package.nix
-+++ b/pkgs/by-name/fi/files-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "files-cli";
--  version = "2.15.139";
-+  version = "2.15.152";
- 
-   src = fetchFromGitHub {
-     repo = "files-cli";
-     owner = "files-com";
-     rev = "v${version}";
--    hash = "sha256-4G0obQC2USQY9dGdLoOhfp6OvUYXRk/CsGeZHLpoMjg=";
-+    hash = "sha256-0rXDVLr1V54+nXiqzhRsQJhF1JSreyQC9GcW3Sj2IcM=";
-   };
- 
--  vendorHash = "sha256-doL9LiFwPQ1RO6ZJzIQ4IBol2/J+Tc7e8dGDEVdpMQo=";
-+  vendorHash = "sha256-BijznllCTXFgjADT/OZrgNYRM4aRXhxsIQu+jZngcFM=";
- 
-   ldflags = [
-     "-s"
+That doesn't work unfortunately, seems to be the same problem as in the `uiua` package for example. Iirc the `fixupPhase` would remove them from the rpath again.
