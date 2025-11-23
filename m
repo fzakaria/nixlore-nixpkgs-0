@@ -1,27 +1,19 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.78 -> 1.0.104
-Date: Sun, 23 Nov 2025 17:10:57 +0000
-Message-ID: <460710.rc2554209196@nixpkgs.nixlore.dev>
-In-Reply-To: <460710.rc2554135458@nixpkgs.nixlore.dev>
-References: <460710@nixpkgs.nixlore.dev> <460710.rc2554135458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs30-small: init at 30.2
+Date: Sun, 23 Nov 2025 17:13:27 +0000
+Message-ID: <460970.c3568164279@nixpkgs.nixlore.dev>
+In-Reply-To: <460970@nixpkgs.nixlore.dev>
+References: <460970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#discussion_r2554209196
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460970#issuecomment-3568164279
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -125,19 +144,53 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> -  postInstall = ''
-> -    wrapProgram $out/bin/opencode \
-> +    mkdir -p $out/lib/opencode
-> +    # Copy the bundled dist directory
-> +    cp -r dist $out/lib/opencode/
-> +
-> +    # Fix WASM paths in worker.ts - use absolute paths to the installed location
-> +    # Main wasm is tree-sitter-<hash>.wasm, language wasms are tree-sitter-<lang>-<hash>.wasm
+If it really doesn't meet the new package requirement, then I'm fine with just keeping this idea out-of-tree. 
 
-Ah, it was from https://github.com/numtide/nix-ai-tools/commit/4bc719bcd0d7db0686bc25c68f4232eaf91eafc8
+> These align with the [ban of overrideAttrs in new code](https://github.com/NixOS/nixpkgs/blob/f4fcd1be6c1c695a2c2933e1483f3f44ac773393/pkgs/README.md?plain=1#L525-L540).
+
+Slight correction, `overrideAttrs` is not banned (restricted outright) in-tree, it is discouraged as there are numerous caveats to its use, but I agree now that `overrideAttrs` wasn't a good approach.
