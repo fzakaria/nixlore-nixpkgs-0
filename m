@@ -1,40 +1,21 @@
-From: "cr0n" <cr0n@cypherpunks.cc>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] necesse-server: 1.0.2-20750801 -> 1.0.3-20875636
-Date: Sun, 23 Nov 2025 00:59:45 +0000
-Message-ID: <464149.patch.4b2bc85956d6@nixpkgs.nixlore.dev>
-In-Reply-To: <464149@nixpkgs.nixlore.dev>
-References: <464149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {bitmap,editres,fonttosfnt,iceauth,oclock,setxkbmap}: refactor & move to pkgs/by-name from xorg namespace
+Date: Sun, 23 Nov 2025 01:00:14 +0000
+Message-ID: <464137.c3567263186@nixpkgs.nixlore.dev>
+In-Reply-To: <464137@nixpkgs.nixlore.dev>
+References: <464137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464149/commits/4b2bc85956d66a06cfb9a9cb8356d48789ed0be9
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464137#issuecomment-3567263186
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
-index 46b5e137c71d..67fc6827b8b2 100644
---- a/pkgs/by-name/ne/necesse-server/package.nix
-+++ b/pkgs/by-name/ne/necesse-server/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "1.0.2-20750801";
-+  version = "1.0.3-20875636";
-   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
- 
- in
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://necessegame.com/content/server/${urlVersion}/necesse-server-linux64-${urlVersion}.zip";
--    hash = "sha256-5c+DyHLS2uveSwORpWYVGWLXdLRW1qhJPRXpGjI+T3s=";
-+    hash = "sha256-CB8i/0Yr948kCkzQX6xmzt4NKbTPCzi5uYe5O2s5B2o=";
-   };
- 
-   # removing packaged jre since we use our own
+eeek
+```
+$ git blame nixos/modules/services/x11/xserver.nix -L 838,838
+Blaming lines: 100% (1/1), done.
+6920f43f1cc6d modules/services/x11/xserver/default.nix (Eelco Dolstra 2009-09-10 12:37:33 +0000 838)         xorg.iceauth # required for KDE applications (it's called by dcopserver)
+```
+dcopserver hasn't been around since the end of kde3 (2008)
