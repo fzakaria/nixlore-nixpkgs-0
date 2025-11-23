@@ -1,47 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: 1.53.1 -> 1.53.2
-Date: Sun, 23 Nov 2025 02:29:31 +0000
-Message-ID: <464162.patch.cfb2675cfdc0@nixpkgs.nixlore.dev>
-In-Reply-To: <464162@nixpkgs.nixlore.dev>
-References: <464162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {bitmap,editres,fonttosfnt,iceauth,oclock,setxkbmap}: refactor & move to pkgs/by-name from xorg namespace
+Date: Sun, 23 Nov 2025 02:35:49 +0000
+Message-ID: <464137.c3567399914@nixpkgs.nixlore.dev>
+In-Reply-To: <464137@nixpkgs.nixlore.dev>
+References: <464137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464162/commits/cfb2675cfdc06d4d02a39e8da6a91b3aae30d802
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464137#issuecomment-3567399914
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/deck/package.nix b/pkgs/by-name/de/deck/package.nix
-index 09f7a7062d44..0a98d6e14a5d 100644
---- a/pkgs/by-name/de/deck/package.nix
-+++ b/pkgs/by-name/de/deck/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "deck";
--  version = "1.53.1";
-+  version = "1.53.2";
- 
-   src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
-     tag = "v${version}";
--    hash = "sha256-uLT/VTO3+KVfAvnFnsyFo9oRwkxA0wgUDmRgQwhXLfY=";
-+    hash = "sha256-txALVamKm1ADwSsSNei04LNqKr5lkEYB4OyxpjvMk90=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ buildGoModule rec {
-   ];
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-EygCZy0IXvqr2874nKFQTi+Pm56J75cpQUrPo7JGUNc=";
-+  vendorHash = "sha256-eg9Ks3IGNzGIanY3jsGtAPb/iYYDitskt0slaX8b+qs=";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd deck \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464137`
+Commit: `972e54f0326141fd0dd26745df110619ec5809f4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 51 packages built:
+
+- bitmap (xorg.bitmap)
+- calamares
+- calamares-nixos
+- calamares.debug
+- cherry
+- clearlyU
+- console-setup
+- creep
+- dina-font
+- dina-font.bdf
+- editres (xorg.editres)
+- efont-unicode
+- efont-unicode.bdf
+- envypn-font
+- fonttosfnt (xorg.fonttosfnt)
+- gohufont
+- grub2 (grub2_light)
+- grub2.debug (grub2_light.debug)
+- grub2_efi
+- grub2_efi.debug
+- grub2_pvgrub_image
+- grub2_pvhgrub_image
+- grub2_xen
+- grub2_xen_pvh
+- grub2_xen_pvh.debug
+- iceauth (xorg.iceauth)
+- oclock (xorg.oclock)
+- os-prober
+- siji
+- siji.bdf
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- tewi-font
+- timeshift
+- timeshift.man
+- ucs-fonts
+- ucs-fonts.bdf
+- uni-vga
+- uni-vga.bdf
+- unifont
+- uw-ttyp0
+- woeusb
+- woeusb-ng
+- woeusb-ng.dist
+- xfce.xfce4-session
+- xfce.xfce4-session.dev
+- xsm (xorg.xsm)
+- zutty
