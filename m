@@ -1,60 +1,32 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: cmake 4.1.2 -> 4.1.3
-Date: Sun, 23 Nov 2025 11:44:56 +0000
-Message-ID: <464241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 22.6.0 -> 22.7.0
+Date: Sun, 23 Nov 2025 11:48:32 +0000
+Message-ID: <464208.c3567867077@nixpkgs.nixlore.dev>
+In-Reply-To: <464208@nixpkgs.nixlore.dev>
+References: <464208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464241
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464208#issuecomment-3567867077
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-cmake
-
-### Upstream version
-
-4.1.3
-
-### Nixpkgs version
-
-4.1.2
-
-### Changelog
-
-https://cmake.org/cmake/help/latest/release/4.1.html#id3
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@ttuegel @LnL7
+Command: `nixpkgs-review pr 464208`
+Commit: `4581acd3f2dd81b3cc316bf62ba9d23b87d1307f`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
+- asterisk (asterisk-lts, asterisk_22)
+- asterisk-ldap
+- asterisk_20 (asterisk-stable)
+- asterisk_23
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/464241
+asterisk 21 is EOL
