@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallia: relax uv-build
-Date: Sun, 23 Nov 2025 11:03:17 +0000
-Message-ID: <464225.c3567827388@nixpkgs.nixlore.dev>
-In-Reply-To: <464225@nixpkgs.nixlore.dev>
-References: <464225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 2.84.29 -> 2.85.9
+Date: Sun, 23 Nov 2025 11:04:05 +0000
+Message-ID: <464217.merged.1763895845@nixpkgs.nixlore.dev>
+In-Reply-To: <464217@nixpkgs.nixlore.dev>
+References: <464217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464225#issuecomment-3567827388
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464217
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464225`
-Commit: `e8765c3e8ac52b9a23f2fa521f783ecfac1c1abb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gallia
-- gallia.dist
+Merged into master as a24003e9e3922a859a9c7a89db348911f11e9b07.
