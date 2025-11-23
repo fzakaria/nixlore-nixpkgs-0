@@ -1,44 +1,27 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "Tom94" <Tom94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unixODBCDrivers.sqlite: 0.9993 -> 0.99991
-Date: Sun, 23 Nov 2025 13:07:53 +0000
-Message-ID: <464263.patch.90fe3be1224c@nixpkgs.nixlore.dev>
-In-Reply-To: <464263@nixpkgs.nixlore.dev>
-References: <464263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tev: 2.6.0 -> 2.6.1
+Date: Sun, 23 Nov 2025 13:08:20 +0000
+Message-ID: <464255.c3567939386@nixpkgs.nixlore.dev>
+In-Reply-To: <464255@nixpkgs.nixlore.dev>
+References: <464255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464263/commits/90fe3be1224c85e5b610145a3821f6ab000ca292
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464255#issuecomment-3567939386
+X-GitHub-Login: Tom94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/unixODBCDrivers/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-index fbef1b9ce460..f966d8e06922 100644
---- a/pkgs/development/libraries/unixODBCDrivers/default.nix
-+++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
-@@ -104,11 +104,11 @@
- 
-   sqlite = stdenv.mkDerivation rec {
-     pname = "sqlite-connector-odbc";
--    version = "0.9993";
-+    version = "0.99991";
- 
-     src = fetchurl {
-       url = "http://www.ch-werner.de/sqliteodbc/sqliteodbc-${version}.tar.gz";
--      sha256 = "0dgsj28sc7f7aprmdd0n5a1rmcx6pv7170c8dfjl0x1qsjxim6hs";
-+      hash = "sha256-TZStuNPN4fqUoorrDfzHvnMUW8383z1eIlQ02zHcilw=";
-     };
- 
-     buildInputs = [
-@@ -140,6 +140,7 @@
-     meta = with lib; {
-       description = "ODBC driver for SQLite";
-       homepage = "http://www.ch-werner.de/sqliteodbc";
-+      changelog = "http://www.ch-werner.de/sqliteodbc/html/index.html#changelog";
-       license = licenses.bsd2;
-       platforms = platforms.unix;
-       maintainers = with maintainers; [ vlstill ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464255`
+Commit: `042ca0de284cea85a0c5baadfc692dfcceb7da6e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tev
