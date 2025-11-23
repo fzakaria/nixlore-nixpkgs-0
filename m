@@ -1,36 +1,34 @@
-From: =?utf-8?q?Jaakko_Sir=C3=A9n?= <jaakko.s@iki.fi>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli-bin: 0.16.0 -> 0.17.1
-Date: Sun, 23 Nov 2025 12:02:03 +0000
-Message-ID: <464246.patch.5d7b157f6283@nixpkgs.nixlore.dev>
-In-Reply-To: <464246@nixpkgs.nixlore.dev>
-References: <464246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.entry-points-txt: 0.2.1 -> 0.3.0
+Date: Sun, 23 Nov 2025 12:05:15 +0000
+Message-ID: <464236.c3567880075@nixpkgs.nixlore.dev>
+In-Reply-To: <464236@nixpkgs.nixlore.dev>
+References: <464236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464246/commits/5d7b157f6283e068334f23d8255a2405b9590280
-X-GitHub-Login: Jaakkonen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464236#issuecomment-3567880075
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index 45132b79ec46..3f7780ef1564 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -8,11 +8,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.16.0";
-+  version = "0.17.1";
- 
-   src = fetchurl {
-     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini.js";
--    hash = "sha256-BL+qIQgqqVuOQzCVjS9lnExijM0XDj5v3+RPkbspw9Q=";
-+    hash = "sha256-TKuI7UC9ofUzRZFqdjY2LEiagjdE2IC471iXkhUCAyw=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464236`
+Commit: `a05886d68218be4ccdb85ee3e84d9dcba2a2329c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.entry-points-txt
+- python312Packages.entry-points-txt.dist
+- python312Packages.wheel-inspect
+- python312Packages.wheel-inspect.dist
+- python313Packages.entry-points-txt
+- python313Packages.entry-points-txt.dist
+- python313Packages.wheel-inspect
+- python313Packages.wheel-inspect.dist
