@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pur: disable failing test
-Date: Sun, 23 Nov 2025 11:01:17 +0000
-Message-ID: <464224.c3567824063@nixpkgs.nixlore.dev>
-In-Reply-To: <464224@nixpkgs.nixlore.dev>
-References: <464224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] php: 8.3.27 -> 8.3.28, 8.4.14 -> 8.4.15
+Date: Sun, 23 Nov 2025 11:02:07 +0000
+Message-ID: <464200.merged.1763895727@nixpkgs.nixlore.dev>
+In-Reply-To: <464200@nixpkgs.nixlore.dev>
+References: <464200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464224#issuecomment-3567824063
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464200
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464224`
-Commit: `63b8efbc2b36c9eddc34aae7b05cc0005d60fd45`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pur
-- pur.dist
+Merged into release-25.05 as a45f40e08331a7584d8f70ad647c8458f041fbd1.
