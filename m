@@ -1,26 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: build failures
-Date: Sun, 23 Nov 2025 17:14:29 +0000
-Message-ID: <461605.c3568165109@nixpkgs.nixlore.dev>
-In-Reply-To: <461605@nixpkgs.nixlore.dev>
-References: <461605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0.1.0-unstable-2025-09-10 -> 0.1.0-unstable-2025-11-08
+Date: Sun, 23 Nov 2025 17:27:57 +0000
+Message-ID: <461952.merged.1763918877@nixpkgs.nixlore.dev>
+In-Reply-To: <461952@nixpkgs.nixlore.dev>
+References: <461952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3568165109
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461952
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spiage wrote:
-> but ollama's response without nixpkgs.config.cudaSupport = true is too slow I think I need to open a new issue about python3.13-rapidocr-onnxruntime build failure
-
-My workaround is to enable CUDA on ollama specifically:
-```sh
-  services.ollama = {
-    enable = true;
-    acceleration = "cuda";
-  };
-```
-
-Then I set `nixpkgs.config.cudaSupport = false` to avoid build issues.
+Merged into master as 83633d71660f104d7f0ab4c3ec1595ff181a6cb0.
