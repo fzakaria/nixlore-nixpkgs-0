@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ollama: add `syncModels` to remove models not defined in `loadModels`
-Date: Sun, 23 Nov 2025 17:09:05 +0000
-Message-ID: <463358.rc2554208396@nixpkgs.nixlore.dev>
-In-Reply-To: <463358.patch.b61914ea6eec@nixpkgs.nixlore.dev>
-References: <463358@nixpkgs.nixlore.dev> <463358.patch.b61914ea6eec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-runtime-inmem: 0.14.1 -> 0.18.0
+Date: Sun, 23 Nov 2025 17:22:49 +0000
+Message-ID: <463441.merged.1763918569@nixpkgs.nixlore.dev>
+In-Reply-To: <463441@nixpkgs.nixlore.dev>
+References: <463441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463358#discussion_r2554208396
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463441
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -11,6 +11,7 @@ let
->    ollamaPackage = cfg.package.override { inherit (cfg) acceleration; };
->  
->    staticUser = cfg.user != null && cfg.group != null;
-> +  loadModels = builtins.filter (model: model != "") cfg.loadModels;
-
-I'm wondering if there's a way to add this validation in the mkOption definition.
+Merged into master as 1886124834b012fd7df8cfc2ba0a4b29407edcc7.
