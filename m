@@ -1,41 +1,15 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davmail: Use `nix-update-script` for package updates
-Date: Sun, 23 Nov 2025 13:05:33 +0000
-Message-ID: <464261.patch.9358219a8e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <464261@nixpkgs.nixlore.dev>
-References: <464261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] woeusb-ng: add meta.mainProgram
+Date: Sun, 23 Nov 2025 13:06:15 +0000
+Message-ID: <464221.merged.1763903175@nixpkgs.nixlore.dev>
+In-Reply-To: <464221@nixpkgs.nixlore.dev>
+References: <464221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464261/commits/9358219a8e6aed7a8b0c67f8405e5fd132bc9db4
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464221
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the `nix-update-script` passthru script for package updates using
-the bot infrastructure.
----
- pkgs/by-name/da/davmail/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
-index 5dd8ca419701..7c922069c831 100644
---- a/pkgs/by-name/da/davmail/package.nix
-+++ b/pkgs/by-name/da/davmail/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   fetchFromGitHub,
-   lib,
-+  nix-update-script,
-   makeWrapper,
-   glib,
-   gtk2,
-@@ -76,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Java application which presents a Microsoft Exchange server as local CALDAV, IMAP and SMTP servers";
-     homepage = "https://davmail.sourceforge.net/";
+Merged into master as a3d4d6a3d9a04f14c3aec11d6b78f14ce429d1d3.
