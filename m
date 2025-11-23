@@ -1,21 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc15: fix build on aarch64-darwin
-Date: Sun, 23 Nov 2025 02:30:24 +0000
-Message-ID: <461497.c3567397117@nixpkgs.nixlore.dev>
-In-Reply-To: <461497@nixpkgs.nixlore.dev>
-References: <461497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.6.2 -> 5.7.0
+Date: Sun, 23 Nov 2025 03:02:19 +0000
+Message-ID: <461494.c3567413682@nixpkgs.nixlore.dev>
+In-Reply-To: <461494@nixpkgs.nixlore.dev>
+References: <461494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461497#issuecomment-3567397117
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461494#issuecomment-3567413682
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat seems to build for me via Rosetta 2
-
-```
-$ nix build .\#legacyPackages.x86_64-darwin.gcc15 -L --print-out-paths 
-/nix/store/lxa0hqazmrq0829iplg1b44hn1j9w1qs-gcc-wrapper-15.2.0-man
-/nix/store/xdyarnp6miv5gn2xqbhk1sh1r31igv5k-gcc-wrapper-15.2.0
-```
+I see, I've made a new issue for that: #464167
