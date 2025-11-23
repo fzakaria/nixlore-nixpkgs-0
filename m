@@ -1,52 +1,21 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dprint-plugins.dprint-plugin-biome: 0.11.4 -> 0.11.6
-Date: Sun, 23 Nov 2025 04:35:52 +0000
-Message-ID: <464102.r3497379614@nixpkgs.nixlore.dev>
-In-Reply-To: <464102@nixpkgs.nixlore.dev>
-References: <464102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] nixosTestRunner: cache store path length to avoid useless calls
+Date: Sun, 23 Nov 2025 04:39:36 +0000
+Message-ID: <464173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464102#pullrequestreview-3497379614
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464173
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-25.11`, triggered by a label in #442793.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464102`
-Commit: `4ba90ecaf18d141311cafd49ab20cfe383ab15b6`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-biome
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/464173
+base-commit: 1dfd24b904521e5ff0b237f2c625d72b841e753b
