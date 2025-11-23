@@ -1,43 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oauth2-proxy: 7.12.0 -> 7.13.0
-Date: Sun, 23 Nov 2025 01:08:06 +0000
-Message-ID: <464151.patch.9924ee2aef44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oauth2-proxy: use go 1.25 to unbreak build
+Date: Sun, 23 Nov 2025 01:08:07 +0000
+Message-ID: <464151.patch.2ece605eddfd@nixpkgs.nixlore.dev>
 In-Reply-To: <464151@nixpkgs.nixlore.dev>
 References: <464151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464151/commits/9924ee2aef44a68e9d493a94bf1605de6d821530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464151/commits/2ece605eddfd0a78b9f4f87909b283a5f8a566ca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2491402788e312f5bce848a75011346843f7846c)
 ---
- pkgs/by-name/oa/oauth2-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/oa/oauth2-proxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
-index 13014d7663eb..7107165889fb 100644
+index 7107165889fb..81ad7c00d67b 100644
 --- a/pkgs/by-name/oa/oauth2-proxy/package.nix
 +++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
-@@ -7,16 +7,16 @@
+@@ -1,11 +1,11 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+   versionCheckHook,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGo125Module rec {
    pname = "oauth2-proxy";
--  version = "7.12.0";
-+  version = "7.13.0";
+   version = "7.13.0";
  
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "oauth2-proxy";
--    sha256 = "sha256-rUjdyGv7mua/bfcxbbQQXrXiJndK3HiyNyjLVnRbuG4=";
-+    sha256 = "sha256-o5wJVi8TJ7Qfzn2JzoMSLNhDWSRC7HcrfrQOlMlQr/0=";
-     rev = "v${version}";
-   };
- 
--  vendorHash = "sha256-6Asydomg4Xz0JciRnODJSqVBtFAmpfMjDnr1JKr222o=";
-+  vendorHash = "sha256-35eJ+vw8V5/nSYsBjlkWvQg2xyvmT5PTDtzZA7b/KkU=";
- 
-   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
-   ldflags = [ "-X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v${version}" ];
