@@ -1,19 +1,25 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.18.1 -> 1.18.2
-Date: Sun, 23 Nov 2025 07:13:22 +0000
-Message-ID: <463710.r3497449627@nixpkgs.nixlore.dev>
-In-Reply-To: <463710@nixpkgs.nixlore.dev>
-References: <463710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 14.0.0 -> 14.2.0
+Date: Sun, 23 Nov 2025 07:28:54 +0000
+Message-ID: <463999.rc2553843413@nixpkgs.nixlore.dev>
+In-Reply-To: <463999.rc2553171174@nixpkgs.nixlore.dev>
+References: <463999@nixpkgs.nixlore.dev> <463999.rc2553171174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463710#pullrequestreview-3497449627
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463999#discussion_r2553843413
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+> @@ -7,13 +7,13 @@
+>  }:
+>  buildDotnetModule rec {
+>    pname = "technitium-dns-server-library";
+> -  version = "dns-server-v14.0.0";
+> +  version = "dns-server-v14.2.0";
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Thank you very much for your PR @AWildLeon! I fully agree with you -- should be kept as is. The update script is broken anyway (because two packages need to be updated simultaneously).
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Best regards!
