@@ -1,125 +1,267 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ant-nebula-theme: move to pkgs/by-name
-Date: Sun, 23 Nov 2025 19:24:27 +0000
-Message-ID: <464354.patch.fd16bd530dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] plata-theme: move to pkgs/by-name
+Date: Sun, 23 Nov 2025 19:24:28 +0000
+Message-ID: <464354.patch.b7bc4555f64b@nixpkgs.nixlore.dev>
 In-Reply-To: <464354@nixpkgs.nixlore.dev>
 References: <464354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464354/commits/fd16bd530dc420d305c3ad7ed98deec126113852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464354/commits/b7bc4555f64b3115616fca5d514ad518b3e6edba
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ant-nebula-theme/package.nix | 39 ++++++++++++++++++++
- pkgs/data/themes/ant-theme/ant-nebula.nix    | 39 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 39 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/an/ant-nebula-theme/package.nix
- delete mode 100644 pkgs/data/themes/ant-theme/ant-nebula.nix
+ pkgs/by-name/pl/plata-theme/package.nix | 109 ++++++++++++++++++++++++
+ pkgs/data/themes/plata/default.nix      | 109 ------------------------
+ pkgs/top-level/all-packages.nix         |   4 -
+ 3 files changed, 109 insertions(+), 113 deletions(-)
+ create mode 100644 pkgs/by-name/pl/plata-theme/package.nix
+ delete mode 100644 pkgs/data/themes/plata/default.nix
 
-diff --git a/pkgs/by-name/an/ant-nebula-theme/package.nix b/pkgs/by-name/an/ant-nebula-theme/package.nix
+diff --git a/pkgs/by-name/pl/plata-theme/package.nix b/pkgs/by-name/pl/plata-theme/package.nix
 new file mode 100644
-index 000000000000..8e3f0be4b441
+index 000000000000..23a82e148f61
 --- /dev/null
-+++ b/pkgs/by-name/an/ant-nebula-theme/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/pl/plata-theme/package.nix
+@@ -0,0 +1,109 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
++  fetchFromGitLab,
++  autoreconfHook,
++  pkg-config,
++  parallel,
++  sassc,
++  inkscape,
++  libxml2,
++  glib,
++  gtk_engines,
 +  gtk-engine-murrine,
++  cinnamonSupport ? true,
++  gnomeFlashbackSupport ? true,
++  gnomeShellSupport ? true,
++  openboxSupport ? true,
++  xfceSupport ? true,
++  mateSupport ? true,
++  gtk3,
++  mate,
++  gtkNextSupport ? false,
++  plankSupport ? false,
++  steamSupport ? false,
++  telegramSupport ? false,
++  zip,
++  tweetdeckSupport ? false,
++  selectionColor ? null, # Primary color for 'selected-items' (Default: #3F51B5 = Indigo500)
++  accentColor ? null, # Secondary color for notifications and OSDs (Default: #7986CB = Indigo300)
++  suggestionColor ? null, # Secondary color for 'suggested' buttons (Default: #673AB7 = DPurple500)
++  destructionColor ? null, # Tertiary color for 'destructive' buttons (Default: #F44336 = Red500)
 +}:
 +
-+let
-+  themeName = "Ant-Nebula";
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ant-nebula-theme";
-+  version = "1.3.0";
++  pname = "plata-theme";
++  version = "0.9.9";
 +
-+  src = fetchurl {
-+    url = "https://github.com/EliverLara/${themeName}/releases/download/v${finalAttrs.version}/${themeName}.tar";
-+    hash = "sha256-f8lkJrUN8bBuqdMz+7IGJqr2wN5bvHpImfJVe07h7/Y=";
++  src = fetchFromGitLab {
++    owner = "tista500";
++    repo = "plata-theme";
++    rev = finalAttrs.version;
++    hash = "sha256-08Xsnef7LU5NFiDC8Jdve9zqFJYbgKX+cl5mhtOmm8c=";
 +  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    parallel
++    sassc
++    inkscape
++    libxml2
++    glib
++  ]
++  ++ lib.optionals mateSupport [
++    gtk3
++    mate.marco
++  ]
++  ++ lib.optional telegramSupport zip;
++
++  buildInputs = [ gtk_engines ];
 +
 +  propagatedUserEnvPkgs = [
 +    gtk-engine-murrine
 +  ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/themes/${themeName}
-+    cp -a * $out/share/themes/${themeName}
-+    rm -r $out/share/themes/${themeName}/{Art,LICENSE,README.md,gtk-2.0/render-assets.sh}
-+    runHook postInstall
++  postPatch = "patchShebangs .";
++
++  configureFlags =
++    let
++      inherit (lib) enableFeature optional;
++      withOptional = value: feat: optional (value != null) "--with-${feat}=${value}";
++    in
++    [
++      "--enable-parallel"
++      (enableFeature cinnamonSupport "cinnamon")
++      (enableFeature gnomeFlashbackSupport "flashback")
++      (enableFeature gnomeShellSupport "gnome")
++      (enableFeature openboxSupport "openbox")
++      (enableFeature xfceSupport "xfce")
++      (enableFeature mateSupport "mate")
++      (enableFeature gtkNextSupport "gtk_next")
++      (enableFeature plankSupport "plank")
++      (enableFeature steamSupport "airforsteam")
++      (enableFeature telegramSupport "telegram")
++      (enableFeature tweetdeckSupport "tweetdeck")
++    ]
++    ++ (withOptional selectionColor "selection_color")
++    ++ (withOptional accentColor "accent_color")
++    ++ (withOptional suggestionColor "suggestion_color")
++    ++ (withOptional destructionColor "destruction_color");
++
++  postInstall = ''
++    for dest in $out/share/gtksourceview-{3.0,4}/styles; do
++      mkdir -p $dest
++      cp $out/share/themes/Plata-{Noir,Lumine}/gtksourceview/*.xml $dest
++    done
 +  '';
 +
 +  meta = {
-+    description = "Nebula variant of the Ant theme";
-+    homepage = "https://github.com/EliverLara/${themeName}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ alexarice ];
++    description = "GTK theme based on Material Design Refresh";
++    homepage = "https://gitlab.com/tista500/plata-theme";
++    license = with lib.licenses; [
++      gpl2Plus
++      cc-by-sa-40
++    ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ tadfisher ];
 +  };
 +})
-diff --git a/pkgs/data/themes/ant-theme/ant-nebula.nix b/pkgs/data/themes/ant-theme/ant-nebula.nix
+diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
 deleted file mode 100644
-index 3e7a31902cc2..000000000000
---- a/pkgs/data/themes/ant-theme/ant-nebula.nix
+index 405c818d7ff9..000000000000
+--- a/pkgs/data/themes/plata/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,109 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
+-  fetchFromGitLab,
+-  autoreconfHook,
+-  pkg-config,
+-  parallel,
+-  sassc,
+-  inkscape,
+-  libxml2,
+-  glib,
+-  gtk_engines,
 -  gtk-engine-murrine,
+-  cinnamonSupport ? true,
+-  gnomeFlashbackSupport ? true,
+-  gnomeShellSupport ? true,
+-  openboxSupport ? true,
+-  xfceSupport ? true,
+-  mateSupport ? true,
+-  gtk3,
+-  marco,
+-  gtkNextSupport ? false,
+-  plankSupport ? false,
+-  steamSupport ? false,
+-  telegramSupport ? false,
+-  zip,
+-  tweetdeckSupport ? false,
+-  selectionColor ? null, # Primary color for 'selected-items' (Default: #3F51B5 = Indigo500)
+-  accentColor ? null, # Secondary color for notifications and OSDs (Default: #7986CB = Indigo300)
+-  suggestionColor ? null, # Secondary color for 'suggested' buttons (Default: #673AB7 = DPurple500)
+-  destructionColor ? null, # Tertiary color for 'destructive' buttons (Default: #F44336 = Red500)
 -}:
 -
--let
--  themeName = "Ant-Nebula";
--in
 -stdenv.mkDerivation rec {
--  pname = "ant-nebula-theme";
--  version = "1.3.0";
+-  pname = "plata-theme";
+-  version = "0.9.9";
 -
--  src = fetchurl {
--    url = "https://github.com/EliverLara/${themeName}/releases/download/v${version}/${themeName}.tar";
--    sha256 = "1xpgw577nmgjk547mg2vvv0gdai60srgncykm5pb1w8dnlk69jbz";
+-  src = fetchFromGitLab {
+-    owner = "tista500";
+-    repo = "plata-theme";
+-    rev = version;
+-    sha256 = "1iwvlv9qcrjyfbzab00vjqafmp3vdybz1hi02r6lwbgvwyfyrifk";
 -  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    parallel
+-    sassc
+-    inkscape
+-    libxml2
+-    glib
+-  ]
+-  ++ lib.optionals mateSupport [
+-    gtk3
+-    marco
+-  ]
+-  ++ lib.optional telegramSupport zip;
+-
+-  buildInputs = [ gtk_engines ];
 -
 -  propagatedUserEnvPkgs = [
 -    gtk-engine-murrine
 -  ];
 -
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/share/themes/${themeName}
--    cp -a * $out/share/themes/${themeName}
--    rm -r $out/share/themes/${themeName}/{Art,LICENSE,README.md,gtk-2.0/render-assets.sh}
--    runHook postInstall
+-  postPatch = "patchShebangs .";
+-
+-  configureFlags =
+-    let
+-      inherit (lib) enableFeature optional;
+-      withOptional = value: feat: optional (value != null) "--with-${feat}=${value}";
+-    in
+-    [
+-      "--enable-parallel"
+-      (enableFeature cinnamonSupport "cinnamon")
+-      (enableFeature gnomeFlashbackSupport "flashback")
+-      (enableFeature gnomeShellSupport "gnome")
+-      (enableFeature openboxSupport "openbox")
+-      (enableFeature xfceSupport "xfce")
+-      (enableFeature mateSupport "mate")
+-      (enableFeature gtkNextSupport "gtk_next")
+-      (enableFeature plankSupport "plank")
+-      (enableFeature steamSupport "airforsteam")
+-      (enableFeature telegramSupport "telegram")
+-      (enableFeature tweetdeckSupport "tweetdeck")
+-    ]
+-    ++ (withOptional selectionColor "selection_color")
+-    ++ (withOptional accentColor "accent_color")
+-    ++ (withOptional suggestionColor "suggestion_color")
+-    ++ (withOptional destructionColor "destruction_color");
+-
+-  postInstall = ''
+-    for dest in $out/share/gtksourceview-{3.0,4}/styles; do
+-      mkdir -p $dest
+-      cp $out/share/themes/Plata-{Noir,Lumine}/gtksourceview/*.xml $dest
+-    done
 -  '';
 -
 -  meta = with lib; {
--    description = "Nebula variant of the Ant theme";
--    homepage = "https://github.com/EliverLara/${themeName}";
--    license = licenses.gpl3;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ alexarice ];
+-    description = "GTK theme based on Material Design Refresh";
+-    homepage = "https://gitlab.com/tista500/plata-theme";
+-    license = with licenses; [
+-      gpl2
+-      cc-by-sa-40
+-    ];
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.tadfisher ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35b3ac1278d1..13e6e35d8b7a 100644
+index 13e6e35d8b7a..67a873a46d68 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10337,8 +10337,6 @@ with pkgs;
+@@ -10499,10 +10499,6 @@ with pkgs;
  
-   andromeda-gtk-theme = libsForQt5.callPackage ../data/themes/andromeda-gtk-theme { };
+   papis = with python3Packages; toPythonApplication papis;
  
--  ant-nebula-theme = callPackage ../data/themes/ant-theme/ant-nebula.nix { };
+-  plata-theme = callPackage ../data/themes/plata {
+-    inherit (mate) marco;
+-  };
 -
-   bibata-cursors-translucent = callPackage ../data/icons/bibata-cursors/translucent.nix { };
+   polychromatic = qt6Packages.callPackage ../applications/misc/polychromatic { };
  
-   dejavu_fonts = lowPrio (callPackage ../data/fonts/dejavu-fonts { });
+   qogir-kde = libsForQt5.callPackage ../data/themes/qogir-kde { };
