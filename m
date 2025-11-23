@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-runtime-inmem: 0.14.1 -> 0.18.0
-Date: Sun, 23 Nov 2025 17:22:49 +0000
-Message-ID: <463441.merged.1763918569@nixpkgs.nixlore.dev>
-In-Reply-To: <463441@nixpkgs.nixlore.dev>
-References: <463441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity: disable update checks
+Date: Sun, 23 Nov 2025 17:26:01 +0000
+Message-ID: <463388.c3568173709@nixpkgs.nixlore.dev>
+In-Reply-To: <463388@nixpkgs.nixlore.dev>
+References: <463388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463441
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463388#issuecomment-3568173709
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1886124834b012fd7df8cfc2ba0a4b29407edcc7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463388`
+Commit: `59fd60b59444fafd64584bc47c228743972fb14d`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- antigravity
