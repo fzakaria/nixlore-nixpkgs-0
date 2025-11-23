@@ -1,21 +1,19 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minijail,minijail-tools: refactor and migrate to by-name
-Date: Sun, 23 Nov 2025 15:25:14 +0000
-Message-ID: <464292.r3497844189@nixpkgs.nixlore.dev>
-In-Reply-To: <464292@nixpkgs.nixlore.dev>
-References: <464292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.urwid: 3.0.2 -> 3.0.3
+Date: Sun, 23 Nov 2025 15:26:28 +0000
+Message-ID: <464070.r3497845253@nixpkgs.nixlore.dev>
+In-Reply-To: <464070@nixpkgs.nixlore.dev>
+References: <464070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464292#pullrequestreview-3497844189
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464070#pullrequestreview-3497845253
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+Approved.
 
-Copilot reviewed 3 out of 3 changed files in this pull request and generated no new comments.
+LGTM, all failing packages are failing on Hydra already.
 
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
