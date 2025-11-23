@@ -1,183 +1,100 @@
-From: "David Wolff" <nixpkgs@dav.dev>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] immich: use finalAttrs.src for all immich derivations
-Date: Sun, 23 Nov 2025 12:28:29 +0000
-Message-ID: <464249.patch.4daa3398d182@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] extism-js: init at 1.5.1
+Date: Sun, 23 Nov 2025 12:28:30 +0000
+Message-ID: <464249.patch.12d62591c846@nixpkgs.nixlore.dev>
 In-Reply-To: <464249@nixpkgs.nixlore.dev>
 References: <464249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464249/commits/4daa3398d182409faa2c83d9e11ea0d10b27d9f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464249/commits/12d62591c846ad36b85b53b39467dec593261d6f
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using finalAttrs.src for all derivations makes it
-possible to override the source using overrideAttrs
-without having to reimplement part of the logic
-within the immich package.
-Using finalAttrs.passthru.web in the installPhase additionally
-makes it possible to override only the web derivation.
-Overriding immich in passthru.machine-learning makes
-sure that the exposed immich-machine-learning also
-uses the updated src.
-
-(cherry picked from commit 70b94cbb0b99ba59ecc943d2c38394b4cc67f75c)
+(cherry picked from commit 936f1a6066df7b5c4972e78cf3f1b7b9811c6d33)
 ---
- nixos/modules/services/web-apps/immich.nix |  2 +-
- pkgs/by-name/im/immich/package.nix         | 83 +++++++++++-----------
- 2 files changed, 42 insertions(+), 43 deletions(-)
+ pkgs/by-name/ex/extism-js/package.nix | 74 +++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ex/extism-js/package.nix
 
-diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index 415a79790519..f1c88c1e2ff6 100644
---- a/nixos/modules/services/web-apps/immich.nix
-+++ b/nixos/modules/services/web-apps/immich.nix
-@@ -404,7 +404,7 @@ in
-       wantedBy = [ "multi-user.target" ];
-       inherit (cfg.machine-learning) environment;
-       serviceConfig = commonServiceConfig // {
--        ExecStart = lib.getExe (cfg.package.machine-learning.override { immich = cfg.package; });
-+        ExecStart = lib.getExe cfg.package.machine-learning;
-         Slice = "system-immich.slice";
-         CacheDirectory = "immich";
-         User = cfg.user;
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index 5adde1118fde..6997cafe315c 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -34,7 +34,6 @@
- }:
- let
-   pnpm = pnpm_10;
--  version = "2.2.3";
- 
-   esbuild' = buildPackages.esbuild.override {
-     buildGoModule =
-@@ -103,54 +102,25 @@ let
-         unzip ./cities500.zip -d $out/
-         echo "${date}" > $out/geodata-date.txt
-       '';
+diff --git a/pkgs/by-name/ex/extism-js/package.nix b/pkgs/by-name/ex/extism-js/package.nix
+new file mode 100644
+index 000000000000..6c7d2e8d217c
+--- /dev/null
++++ b/pkgs/by-name/ex/extism-js/package.nix
+@@ -0,0 +1,74 @@
++# Building this from source requires cross-compiling Rust to wasm32-wasip1.
++# An attempt to do so was made in https://github.com/NixOS/nixpkgs/pull/463349.
++# FIXME revisit once https://github.com/NixOS/nixpkgs/pull/463720 is merged
++
++{
++  autoPatchelfHook,
++  fetchurl,
++  lib,
++  libgcc,
++  stdenvNoCC,
++  versionCheckHook,
++}:
++
++let
++  version = "1.5.1";
++  tag = "v${version}";
++  system = lib.replaceStrings [ "darwin" ] [ "macos" ] stdenvNoCC.hostPlatform.system;
++  hashes = {
++    aarch64-darwin = "sha256-BHld8Dwwd6fexc05oHOIawa5PtGZAI61wQGWE8T+iMs=";
++    aarch64-linux = "sha256-KM3/y31OdLmEAcc48TSLmXei2GD6FhOHYlD7W/ErP+I=";
++    x86_64-darwin = "sha256-cE0JJK92pTJyGnHEZ7wA6+dpMvVOTMzFM2Mkwfy5kbQ=";
++    x86_64-linux = "sha256-9qSjqPFmUaUnpGQ/ldIpyFSgTWbUYozcckpYxpm5PJU=";
++  };
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "immich";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "immich-app";
-     repo = "immich";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-OoToTRDPXWOa7d1j1xvkZt+vKWBX4eHDiIsFs3bIlvw=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     pname = "immich";
--    inherit version src;
-+    inherit (finalAttrs) version src;
-     fetcherVersion = 2;
-     hash = "sha256-igkO0ID0/9uPtFAXL2v5bcFbCpZK2lcYEctWBKtFKdU=";
-   };
- 
--  web = stdenv.mkDerivation {
--    pname = "immich-web";
--    inherit version src pnpmDeps;
--
--    nativeBuildInputs = [
--      nodejs
--      pnpm
--      pnpm.configHook
--    ];
--
--    buildPhase = ''
--      runHook preBuild
--
--      pnpm --filter @immich/sdk build
--      pnpm --filter immich-web build
--
--      runHook postBuild
--    '';
--
--    installPhase = ''
--      runHook preInstall
--
--      cd web
--      cp -r build $out
--
--      runHook postInstall
--    '';
--  };
--in
--stdenv.mkDerivation {
--  pname = "immich";
--  inherit version src pnpmDeps;
--
-   postPatch = ''
-     # pg_dumpall fails without database root access
-     # see https://github.com/immich-app/immich/issues/13971
-@@ -219,7 +189,7 @@ stdenv.mkDerivation {
-     \) -exec rm -r {} +
- 
-     mkdir -p "$packageOut/build"
--    ln -s '${web}' "$packageOut/build/www"
-+    ln -s '${finalAttrs.passthru.web}' "$packageOut/build/www"
-     ln -s '${geodata}' "$packageOut/build/geodata"
- 
-     echo '${builtins.toJSON buildLock}' > "$packageOut/build/build-lock.json"
-@@ -248,18 +218,47 @@ stdenv.mkDerivation {
-       inherit (nixosTests) immich immich-vectorchord-migration;
-     };
- 
--    machine-learning = immich-machine-learning;
-+    machine-learning = immich-machine-learning.override {
-+      immich = finalAttrs.finalPackage;
-+    };
++stdenvNoCC.mkDerivation {
++  pname = "extism-js";
++  inherit version;
 +
-+    web = stdenv.mkDerivation {
-+      pname = "immich-web";
-+      inherit (finalAttrs) version src pnpmDeps;
++  src = fetchurl {
++    url = "https://github.com/extism/js-pdk/releases/download/${tag}/extism-js-${system}-${tag}.gz";
++    hash = hashes.${stdenvNoCC.hostPlatform.system};
++  };
 +
-+      nativeBuildInputs = [
-+        nodejs
-+        pnpm
-+        pnpm.configHook
-+      ];
++  unpackPhase = ''
++    runHook preUnpack
 +
-+      buildPhase = ''
-+        runHook preBuild
++    gunzip -cf "$src" > extism-js
 +
-+        pnpm --filter @immich/sdk build
-+        pnpm --filter immich-web build
++    runHook postUnpack
++  '';
 +
-+        runHook postBuild
-+      '';
++  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++    autoPatchelfHook
++  ];
 +
-+      installPhase = ''
-+        runHook preInstall
++  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++    libgcc
++  ];
 +
-+        cd web
-+        cp -r build $out
++  installPhase = ''
++    runHook preInstall
 +
-+        runHook postInstall
-+      '';
-+    };
- 
-     inherit
--      src
--      web
-       geodata
-       pnpm
-       ;
-   };
- 
-   meta = {
--    changelog = "https://github.com/immich-app/immich/releases/tag/${src.tag}";
-+    changelog = "https://github.com/immich-app/immich/releases/tag/${finalAttrs.src.tag}";
-     description = "Self-hosted photo and video backup solution";
-     homepage = "https://immich.app/";
-     license = with lib.licenses; [
-@@ -275,4 +274,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-     mainProgram = "server";
-   };
--}
-+})
++    install -Dt $out/bin extism-js
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/extism/js-pdk/releases/tag/${tag}";
++    description = "Write Extism plugins in JavaScript & TypeScript";
++    homepage = "https://github.com/extism/js-pdk";
++    license = lib.licenses.bsd3;
++    mainProgram = "extism-js";
++    maintainers = [ lib.maintainers.dotlambda ];
++    platforms = lib.attrNames hashes;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++}
