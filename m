@@ -1,13 +1,13 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 1.0.78 -> 1.0.104
-Date: Sun, 23 Nov 2025 17:03:05 +0000
-Message-ID: <460710.rc2554205735@nixpkgs.nixlore.dev>
+Date: Sun, 23 Nov 2025 17:10:57 +0000
+Message-ID: <460710.rc2554209196@nixpkgs.nixlore.dev>
 In-Reply-To: <460710.rc2554135458@nixpkgs.nixlore.dev>
 References: <460710@nixpkgs.nixlore.dev> <460710.rc2554135458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#discussion_r2554205735
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#discussion_r2554209196
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fix WASM paths in worker.ts - use absolute paths to the installed location
 > +    # Main wasm is tree-sitter-<hash>.wasm, language wasms are tree-sitter-<lang>-<hash>.wasm
 
-That one isn't actually from me 🙄
+Ah, it was from https://github.com/numtide/nix-ai-tools/commit/4bc719bcd0d7db0686bc25c68f4232eaf91eafc8
