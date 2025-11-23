@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zeus-x99" <zeus-x99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alcom: 1.1.4 -> 1.1.5
-Date: Sun, 23 Nov 2025 06:01:55 +0000
-Message-ID: <464180.patch.84f2755238e2@nixpkgs.nixlore.dev>
-In-Reply-To: <464180@nixpkgs.nixlore.dev>
-References: <464180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.61.0 -> 0.63.0
+Date: Sun, 23 Nov 2025 06:10:34 +0000
+Message-ID: <464181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464180/commits/84f2755238e2d669b9aefeac3935d1a14019b20c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464181
+X-GitHub-Login: zeus-x99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alcom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates codex from version 0.61.0 to 0.63.0.
 
-diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-index f4905db6beda..fb58e6d60d59 100644
---- a/pkgs/by-name/al/alcom/package.nix
-+++ b/pkgs/by-name/al/alcom/package.nix
-@@ -18,13 +18,13 @@
- }:
- let
-   pname = "alcom";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "vrc-get";
-     repo = "vrc-get";
-     tag = "gui-v${version}";
--    hash = "sha256-pGWDMQIS2WgtnqRoOXRZrc25kJ5c6TY6UE2aZtpxN/s=";
-+    hash = "sha256-xucU8nXskniHOiuwrtVoZM2FIKNKU45i4DNo6iLjZvM=";
-   };
- 
-   subdir = "vrc-get-gui";
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-     webkitgtk_4_1
-   ];
- 
--  cargoHash = "sha256-JuZHfpOYuLNdb03srECx73GK5ajgL6bHlbKbiuMN2NE=";
-+  cargoHash = "sha256-MeCx3BoEXckMZfecyBcwwVE8+6V9Di6ULkIhUvUFZIA=";
-   buildAndTestSubdir = subdir;
- 
-   npmDeps = fetchNpmDeps {
+## Changes
+- Updated version to 0.63.0
+- Updated source hash
+- Updated cargoHash
+
+## Testing
+Built and tested successfully on Linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464181
+base-commit: 4b7db3f5d07b0d06a7839cc747df8192976befd7
