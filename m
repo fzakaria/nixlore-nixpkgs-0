@@ -1,69 +1,62 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] chawan: 0.2.2 -> 0.3.0
-Date: Sun, 23 Nov 2025 12:45:41 +0000
-Message-ID: <464253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] chawan: 0.2.2 -> 0.3.0
+Date: Sun, 23 Nov 2025 12:45:42 +0000
+Message-ID: <464253.patch.9452a29d2347@nixpkgs.nixlore.dev>
+In-Reply-To: <464253@nixpkgs.nixlore.dev>
+References: <464253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464253/commits/9452a29d2347a6700d33fae8fe952178c90c6aed
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://git.sr.ht/~bptato/chawan/tree/v0.3.0/item/NEWS#L1-92
-```bash
-./result/bin/cha https://nix.dev/tutorials/first-steps/
-```
-https://github.com/user-attachments/assets/648ee56a-8999-4a69-a701-e816d039c4b0
-```bash
-./result/bin/mancha fzf
-```
-https://github.com/user-attachments/assets/507ab6f5-0558-40b0-9a95-2de716fe2c3d
-
-From upstream advice, I removed `mandoc` after the version up. This seems to fix #346082.
-```bash
-./result/bin/mancha -k nix
-```
-https://github.com/user-attachments/assets/5fd09db1-375e-4ea1-b385-38fdbd59583e
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ch/chawan/mancha-augment-path.diff | 8 ++++----
+ pkgs/by-name/ch/chawan/package.nix              | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464253
-base-commit: ad8221eb39d7fe537ba1af10c2dbdae48a7d2833
+diff --git a/pkgs/by-name/ch/chawan/mancha-augment-path.diff b/pkgs/by-name/ch/chawan/mancha-augment-path.diff
+index 5a1be54fdfa3..55c1534ef492 100644
+--- a/pkgs/by-name/ch/chawan/mancha-augment-path.diff
++++ b/pkgs/by-name/ch/chawan/mancha-augment-path.diff
+@@ -2,12 +2,12 @@ Add the -m option to man's command line to augment the list of paths searched by
+ The required -m option is only available in the mandoc implementation.
+ --- a/adapter/protocol/man.nim
+ +++ b/adapter/protocol/man.nim
+-@@ -264,7 +264,7 @@ proc myOpen(cmd: string): tuple[ofile, efile: File] =
+- 
++@@ -290,7 +290,7 @@ proc myOpen(cmd: string): Opt[tuple[ofile, efile: AChaFile]] =
+  proc doMan(man, keyword, section: string) =
+    let sectionOpt = if section == "": "" else: ' ' & quoteShellPosix(section)
+    let cmd = "MANCOLOR=1 GROFF_NO_SGR=1 MAN_KEEP_FORMATTING=1 " &
+ -    man & sectionOpt & ' ' & quoteShellPosix(keyword)
+ +    man & sectionOpt & " -m @out@ " & quoteShellPosix(keyword)
+-   let (ofile, efile) = myOpen(cmd)
+-   if ofile == nil:
++   let (ofile, efile) = myOpen(cmd).orDie(ceInternalError, "failed to run man")
++   var manword = keyword
++   if section != "":
+diff --git a/pkgs/by-name/ch/chawan/package.nix b/pkgs/by-name/ch/chawan/package.nix
+index a1ea2d0cbc56..3485ec03a0c3 100644
+--- a/pkgs/by-name/ch/chawan/package.nix
++++ b/pkgs/by-name/ch/chawan/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "chawan";
+-  version = "0.2.2";
++  version = "0.3.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~bptato";
+     repo = "chawan";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-pUwwqFvTtLAGFQG62W90hEH+yPN+ifa5BDRYNh/Jupg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-y1z1MlwbKGpvtgt4OZtfvxvsOSE6RhnsWUeaRvu7etU=";
+   };
+ 
+   patches = [ ./mancha-augment-path.diff ];
