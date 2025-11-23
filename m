@@ -1,42 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] overskride: 0.6.3 -> 0.6.5
-Date: Sun, 23 Nov 2025 14:13:38 +0000
-Message-ID: <464282.patch.eb63cf5b3a3f@nixpkgs.nixlore.dev>
-In-Reply-To: <464282@nixpkgs.nixlore.dev>
-References: <464282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.3.0 -> 10.3.2
+Date: Sun, 23 Nov 2025 14:14:22 +0000
+Message-ID: <464264.c3568000932@nixpkgs.nixlore.dev>
+In-Reply-To: <464264@nixpkgs.nixlore.dev>
+References: <464264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464282/commits/eb63cf5b3a3f06ede423b18cfbd95d9fef731bb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464264#issuecomment-3568000932
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/overskride/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ov/overskride/package.nix b/pkgs/by-name/ov/overskride/package.nix
-index 34b55bae114d..47b0741e7cc5 100644
---- a/pkgs/by-name/ov/overskride/package.nix
-+++ b/pkgs/by-name/ov/overskride/package.nix
-@@ -19,16 +19,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "overskride";
--  version = "0.6.3";
-+  version = "0.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "kaii-lb";
-     repo = "overskride";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-snyVSQG4eXAW8gIw9ryowTlLbrGo+2y+b4mEQ9ZEBzE=";
-+    hash = "sha256-q37nKP18E8aDlTlh2REgeg40KH6orD6QY+ZlDKHHC20=";
-   };
- 
--  cargoHash = "sha256-AVdo6HPdCvitynqtWZEJMHF5UZpy9ZX6z4SqoqgyOTA=";
-+  cargoHash = "sha256-q1g+6JFW+euYCq2uMYQn4R0AP4yt5/cJoP88AXg9NLw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464264 -p limine -p nixosTests.limine.bios -p nixosTests.limine.checksum -p nixosTests.limine.secureBoot -p nixosTests.limine.specialisations -p nixosTests.limine.uefi`
+Commit: [`10c253fe7888594e0f13f35cba998d3af657a6af`](https://github.com/NixOS/nixpkgs/commit/10c253fe7888594e0f13f35cba998d3af657a6af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10c253fe7888594e0f13f35cba998d3af657a6af..pull/464264/head))
+Merge: [`c3965e0bb7925b205e97e4a7ab606d4f4eb79593`](https://github.com/NixOS/nixpkgs/commit/c3965e0bb7925b205e97e4a7ab606d4f4eb79593)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/19611708846
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 tests built:
+
+- nixosTests.limine.bios
+- nixosTests.limine.checksum
+- nixosTests.limine.secureBoot
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- nixosTests.limine.checksum
+- nixosTests.limine.secureBoot
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- nixosTests.limine.checksum
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- nixosTests.limine.checksum
+- nixosTests.limine.specialisations
+- nixosTests.limine.uefi
