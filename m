@@ -1,19 +1,29 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dtfabric: 20230520 -> 20251118
-Date: Sun, 23 Nov 2025 22:20:45 +0000
-Message-ID: <464009.r3498049957@nixpkgs.nixlore.dev>
-In-Reply-To: <464009@nixpkgs.nixlore.dev>
-References: <464009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.2.4 -> 2025.3.0.3
+Date: Sun, 23 Nov 2025 22:47:29 +0000
+Message-ID: <463570.c3568422814@nixpkgs.nixlore.dev>
+In-Reply-To: <463570@nixpkgs.nixlore.dev>
+References: <463570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464009#pullrequestreview-3498049957
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463570#issuecomment-3568422814
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: JayRovacsek <JayRovacsek@users.noreply.github.com>
+Command: `nixpkgs-review pr 463570`
+Commit: `5fca555fc134cbf63f1a5a4af3589bfd8e9ef01f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.rider
