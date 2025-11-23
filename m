@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.46.2 -> 1.47.1
-Date: Sun, 23 Nov 2025 11:39:41 +0000
-Message-ID: <463624.merged.1763897981@nixpkgs.nixlore.dev>
-In-Reply-To: <463624@nixpkgs.nixlore.dev>
-References: <463624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] install-nothing: init at 0.3.0
+Date: Sun, 23 Nov 2025 12:38:11 +0000
+Message-ID: <463934.rc2554047971@nixpkgs.nixlore.dev>
+In-Reply-To: <463934.patch.2f33bee583a7@nixpkgs.nixlore.dev>
+References: <463934@nixpkgs.nixlore.dev> <463934.patch.2f33bee583a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463624
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463934#discussion_r2554047971
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ea433a5f238347f95d9fae9d3f469d825f08479.
+> diff --git a/pkgs/by-name/in/install-nothing/package.nix b/pkgs/by-name/in/install-nothing/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Installation simulator";
+
+```suggestion
+    description = "Terminal application that simulates installing things but doesn't actually install anything";
+```
