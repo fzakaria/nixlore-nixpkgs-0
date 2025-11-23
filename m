@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigma-cli: disable failing tests
-Date: Sun, 23 Nov 2025 13:00:30 +0000
-Message-ID: <464252.c3567932051@nixpkgs.nixlore.dev>
-In-Reply-To: <464252@nixpkgs.nixlore.dev>
-References: <464252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] woeusb-ng: add meta.mainProgram
+Date: Sun, 23 Nov 2025 13:00:56 +0000
+Message-ID: <464221.r3497743248@nixpkgs.nixlore.dev>
+In-Reply-To: <464221@nixpkgs.nixlore.dev>
+References: <464221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464252#issuecomment-3567932051
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464221#pullrequestreview-3497743248
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464252`
-Commit: `efe04ee6f833cd79eb86d9f51047bb81cb2e5b72`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sigma-cli
-- sigma-cli.dist
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
