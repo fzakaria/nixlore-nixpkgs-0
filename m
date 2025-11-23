@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.niapy: 2.5.2 -> 2.6.0
-Date: Sun, 23 Nov 2025 16:41:48 +0000
-Message-ID: <464316.patch.eb450201f375@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.niapy. modernize
+Date: Sun, 23 Nov 2025 16:41:49 +0000
+Message-ID: <464316.patch.39b5643d07ee@nixpkgs.nixlore.dev>
 In-Reply-To: <464316@nixpkgs.nixlore.dev>
 References: <464316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464316/commits/eb450201f375d39aa3bd7dd32ecdf8193ca1ae9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464316/commits/39b5643d07ee426ae2ab35e1c255853894e19f08
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/niapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/niapy/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/niapy/default.nix b/pkgs/development/python-modules/niapy/default.nix
-index 2550bcc78ac9..95f8ccca94f1 100644
+index 95f8ccca94f1..7536d709964f 100644
 --- a/pkgs/development/python-modules/niapy/default.nix
 +++ b/pkgs/development/python-modules/niapy/default.nix
-@@ -14,7 +14,7 @@
+@@ -7,9 +7,8 @@
+   openpyxl,
+   pandas,
+   poetry-core,
+-  pytest7CheckHook,
++  pytestCheckHook,
+   pytest-xdist,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "niapy";
--  version = "2.5.2";
-+  version = "2.6.0";
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "2.6.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "NiaOrg";
      repo = "NiaPy";
-     tag = "v${version}";
--    hash = "sha256-8hKT0WxnJijm22w4DkzicvtikaTL/mL3VhQX/WVHL58=";
-+    hash = "sha256-o/JHFPsYMHxSkUMfRbR3SJawbzTsoh6ae0pyxLd1bAs=";
-   };
+@@ -40,7 +37,7 @@ buildPythonPackage rec {
+   ];
  
-   build-system = [ poetry-core ];
+   nativeCheckInputs = [
+-    pytest7CheckHook
++    pytestCheckHook
+     pytest-xdist
+   ];
+ 
+@@ -49,7 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Micro framework for building nature-inspired algorithms";
+     homepage = "https://niapy.org/";
+-    changelog = "https://github.com/NiaOrg/NiaPy/releases/tag/${version}";
++    changelog = "https://github.com/NiaOrg/NiaPy/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
