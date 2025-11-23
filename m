@@ -1,32 +1,31 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "bptato" <bptato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcp-brutal: init at 1.0.3
-Date: Sun, 23 Nov 2025 19:30:39 +0000
-Message-ID: <464303.rc2554276960@nixpkgs.nixlore.dev>
-In-Reply-To: <464303.patch.46d5d9cd7805@nixpkgs.nixlore.dev>
-References: <464303@nixpkgs.nixlore.dev> <464303.patch.46d5d9cd7805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chawan: 0.2.2 -> 0.3.0
+Date: Sun, 23 Nov 2025 19:30:44 +0000
+Message-ID: <464253.c3568264909@nixpkgs.nixlore.dev>
+In-Reply-To: <464253@nixpkgs.nixlore.dev>
+References: <464253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464303#discussion_r2554276960
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464253#issuecomment-3568264909
+X-GitHub-Login: bptato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tcp-brutal/default.nix b/pkgs/os-specific/linux/tcp-brutal/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  kernel,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  name = "tcp-brutal-${finalAttrs.version}-${kernel.version}";
-> +  version = "1.0.3";
+Thank you for checking.
 
-```suggestion
-  pname = "tcp-brutal";
-  version = "1.0.3";
-```
+> `mancha -k perl` still shows the error message reported in #346082.
 
-not sure we should append kernel.version to version
+It may be an artifact of `postInstall` hardcoding mandoc:
+
+https://github.com/NixOS/nixpkgs/blob/744e0472acbd8d225ca61cd084a483b00cfebb66/pkgs/by-name/ch/chawan/package.nix#L56
+
+Can you please try removing that too to see if it makes a difference?
+
+> Should ncurses and zlib be dropped from buildInputs?
+
+Sorry, I wasn't very clear in my last comment.  The exact dependency list right now:
+
+* as you correctly figured, ncurses and zlib are both gone.
+* curlMinimal shouldn't be necessary since I [replaced](https://git.sr.ht/~bptato/chawan/commit/fa4d825bb6c678653ddb675bd511d53a52df934f) curl with a custom HTTP backend (curl was getting blocked on some sites). EDIT: oh, but then you may need OpenSSL...  EDIT 2: ...and libssh2 too.
+* generated manpages are now included in the repository, so "manpage" in `buildFlags` is unnecessary, together with the "pandoc" dependency.
