@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTestRunner: cache store path length to avoid useless calls
-Date: Sun, 23 Nov 2025 04:07:35 +0000
-Message-ID: <442793.closed.1763870855@nixpkgs.nixlore.dev>
+Date: Sun, 23 Nov 2025 04:07:36 +0000
+Message-ID: <442793.reopened.1763870856@nixpkgs.nixlore.dev>
 In-Reply-To: <442793@nixpkgs.nixlore.dev>
 References: <442793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
