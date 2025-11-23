@@ -1,30 +1,30 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ant-theme: move to pkgs/by-name
-Date: Sun, 23 Nov 2025 19:24:25 +0000
-Message-ID: <464354.patch.a1fd57edf7d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ant-bloody-theme: move to pkgs/by-name
+Date: Sun, 23 Nov 2025 19:24:26 +0000
+Message-ID: <464354.patch.4a0c0f08ceb4@nixpkgs.nixlore.dev>
 In-Reply-To: <464354@nixpkgs.nixlore.dev>
 References: <464354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464354/commits/a1fd57edf7d5c34e2652af6997044321a8e70685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464354/commits/4a0c0f08ceb4d08d0a4798e26185fa9380a5a55f
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ant-theme/package.nix | 39 +++++++++++++++++++++++++++
- pkgs/data/themes/ant-theme/ant.nix    | 39 ---------------------------
- pkgs/top-level/all-packages.nix       |  2 --
+ pkgs/by-name/an/ant-bloody-theme/package.nix | 39 ++++++++++++++++++++
+ pkgs/data/themes/ant-theme/ant-bloody.nix    | 39 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
  3 files changed, 39 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/an/ant-theme/package.nix
- delete mode 100644 pkgs/data/themes/ant-theme/ant.nix
+ create mode 100644 pkgs/by-name/an/ant-bloody-theme/package.nix
+ delete mode 100644 pkgs/data/themes/ant-theme/ant-bloody.nix
 
-diff --git a/pkgs/by-name/an/ant-theme/package.nix b/pkgs/by-name/an/ant-theme/package.nix
+diff --git a/pkgs/by-name/an/ant-bloody-theme/package.nix b/pkgs/by-name/an/ant-bloody-theme/package.nix
 new file mode 100644
-index 000000000000..37f41f15c3b8
+index 000000000000..66380c9536a8
 --- /dev/null
-+++ b/pkgs/by-name/an/ant-theme/package.nix
++++ b/pkgs/by-name/an/ant-bloody-theme/package.nix
 @@ -0,0 +1,39 @@
 +{
 +  lib,
@@ -34,15 +34,15 @@ index 000000000000..37f41f15c3b8
 +}:
 +
 +let
-+  themeName = "Ant";
++  themeName = "Ant-Bloody";
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ant-theme";
++  pname = "ant-bloody-theme";
 +  version = "1.3.0";
 +
 +  src = fetchurl {
 +    url = "https://github.com/EliverLara/${themeName}/releases/download/v${finalAttrs.version}/${themeName}.tar";
-+    hash = "sha256-vx2iwnJIB+JhFaEwZsYTQ0VXV3MCI4AbWexzb9Iu6eQ=";
++    hash = "sha256-Gv1ibTN+RkHQ0QjUEgvanVOm1j2G5w1PkLjKXycoP2c=";
 +  };
 +
 +  propagatedUserEnvPkgs = [
@@ -58,17 +58,17 @@ index 000000000000..37f41f15c3b8
 +  '';
 +
 +  meta = {
-+    description = "Flat and light theme with a modern look";
++    description = "Bloody variant of the Ant theme";
 +    homepage = "https://github.com/EliverLara/${themeName}";
 +    license = lib.licenses.gpl3Only;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ alexarice ];
 +  };
 +})
-diff --git a/pkgs/data/themes/ant-theme/ant.nix b/pkgs/data/themes/ant-theme/ant.nix
+diff --git a/pkgs/data/themes/ant-theme/ant-bloody.nix b/pkgs/data/themes/ant-theme/ant-bloody.nix
 deleted file mode 100644
-index e6bc0f848681..000000000000
---- a/pkgs/data/themes/ant-theme/ant.nix
+index b00455b79a67..000000000000
+--- a/pkgs/data/themes/ant-theme/ant-bloody.nix
 +++ /dev/null
 @@ -1,39 +0,0 @@
 -{
@@ -79,15 +79,15 @@ index e6bc0f848681..000000000000
 -}:
 -
 -let
--  themeName = "Ant";
+-  themeName = "Ant-Bloody";
 -in
 -stdenv.mkDerivation rec {
--  pname = "ant-theme";
+-  pname = "ant-bloody-theme";
 -  version = "1.3.0";
 -
 -  src = fetchurl {
 -    url = "https://github.com/EliverLara/${themeName}/releases/download/v${version}/${themeName}.tar";
--    sha256 = "1r795v96ywzcb4dq08q2fdbmfia32g36cc512mhy41s8fb1a47dz";
+-    sha256 = "0rrz50kmzjmqj17hvrw67pbaclwxv85i5m08s7842iky6dnn5z8s";
 -  };
 -
 -  propagatedUserEnvPkgs = [
@@ -103,7 +103,7 @@ index e6bc0f848681..000000000000
 -  '';
 -
 -  meta = with lib; {
--    description = "Flat and light theme with a modern look";
+-    description = "Bloody variant of the Ant theme";
 -    homepage = "https://github.com/EliverLara/${themeName}";
 -    license = licenses.gpl3;
 -    platforms = platforms.all;
@@ -111,15 +111,15 @@ index e6bc0f848681..000000000000
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15d6f79d95a0..1f39aafa4644 100644
+index 1f39aafa4644..35b3ac1278d1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -10337,8 +10337,6 @@ with pkgs;
  
    andromeda-gtk-theme = libsForQt5.callPackage ../data/themes/andromeda-gtk-theme { };
  
--  ant-theme = callPackage ../data/themes/ant-theme/ant.nix { };
+-  ant-bloody-theme = callPackage ../data/themes/ant-theme/ant-bloody.nix { };
 -
-   ant-bloody-theme = callPackage ../data/themes/ant-theme/ant-bloody.nix { };
- 
    ant-nebula-theme = callPackage ../data/themes/ant-theme/ant-nebula.nix { };
+ 
+   bibata-cursors-translucent = callPackage ../data/icons/bibata-cursors/translucent.nix { };
