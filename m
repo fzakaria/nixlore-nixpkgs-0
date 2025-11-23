@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.essentials-openapi: 1.2.1 -> 1.3.0
-Date: Sun, 23 Nov 2025 21:43:13 +0000
-Message-ID: <464393.patch.e5e7fd83a18d@nixpkgs.nixlore.dev>
-In-Reply-To: <464393@nixpkgs.nixlore.dev>
-References: <464393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qt 6.10.1
+Date: Sun, 23 Nov 2025 21:46:31 +0000
+Message-ID: <464361.merged.1763934391@nixpkgs.nixlore.dev>
+In-Reply-To: <464361@nixpkgs.nixlore.dev>
+References: <464361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464393/commits/e5e7fd83a18d2df8bb067a1e123d61b71f58c2d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464361
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/essentials-openapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/essentials-openapi/default.nix b/pkgs/development/python-modules/essentials-openapi/default.nix
-index 00938922eeb1..7064b6b5e417 100644
---- a/pkgs/development/python-modules/essentials-openapi/default.nix
-+++ b/pkgs/development/python-modules/essentials-openapi/default.nix
-@@ -18,14 +18,14 @@
- }:
- buildPythonPackage rec {
-   pname = "essentials-openapi";
--  version = "1.2.1";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Neoteroi";
-     repo = "essentials-openapi";
-     tag = "v${version}";
--    hash = "sha256-HckCdDQ7wNg+uHLwAaoBIxg2cfubkcFC1mhviOeFdDg=";
-+    hash = "sha256-MmH/X8qm/ZeUjyX3gL2lHU+H90fb81wmnFWgD/M5P/o=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+Merged into master as 583a5b7a7b7b6ae519bc6e3535db03e61bee820a.
