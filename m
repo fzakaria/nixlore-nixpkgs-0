@@ -1,40 +1,54 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.drf-spectacular-sidecar: 2025.8.1 -> 2025.10.1
-Date: Sun, 23 Nov 2025 22:47:53 +0000
-Message-ID: <464405.patch.6cd78ed17bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.django-allauth: 65.12.0 -> 65.13.1
+Date: Sun, 23 Nov 2025 22:47:54 +0000
+Message-ID: <464405.patch.62b240f69b23@nixpkgs.nixlore.dev>
 In-Reply-To: <464405@nixpkgs.nixlore.dev>
 References: <464405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464405/commits/6cd78ed17bc466da87a001d8863288982b2679a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464405/commits/62b240f69b23aa840e5ae1ed57b153a277a062a8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tfranzel/drf-spectacular-sidecar/compare/2025.8.1...2025.10.1
----
- .../python-modules/drf-spectacular-sidecar/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://codeberg.org/allauth/django-allauth/compare/65.12.0...65.13.1
 
-diff --git a/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix b/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
-index 811e370ffc78..65598e73f619 100644
---- a/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
-+++ b/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
-@@ -8,14 +8,14 @@
+Changelog: https://codeberg.org/allauth/django-allauth/src/tag/65.13.1/ChangeLog.rst
+---
+ .../development/python-modules/django-allauth/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
+index 62fee3d42d39..27c8896e8af1 100644
+--- a/pkgs/development/python-modules/django-allauth/default.nix
++++ b/pkgs/development/python-modules/django-allauth/default.nix
+@@ -41,7 +41,7 @@
  
  buildPythonPackage rec {
-   pname = "drf-spectacular-sidecar";
--  version = "2025.8.1";
-+  version = "2025.10.1";
+   pname = "django-allauth";
+-  version = "65.12.0";
++  version = "65.13.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tfranzel";
-     repo = "drf-spectacular-sidecar";
-     rev = version;
--    hash = "sha256-H2eHFX7VG7YqLztEV/G4QnVYytkfADeHxgBTRlmKt50=";
-+    hash = "sha256-npBrBdJN0OVJ2Qj4g82CSZ2OSkttWOpBjh3DzLpIblM=";
+   src = fetchFromGitea {
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     owner = "allauth";
+     repo = "django-allauth";
+     tag = version;
+-    hash = "sha256-LM9XU8oMzg2WlYnwPmmZY+8gzZWT1br2ciZ7gCTbH7I=";
++    hash = "sha256-tmCOJ15l8UnvFZFCiqH2ACBeIEDqYKNwf9gkCUHTKPE=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ gettext ];
+@@ -69,6 +69,10 @@ buildPythonPackage rec {
+   '';
+ 
+   optional-dependencies = {
++    headless = [
++      pyjwt
++    ]
++    ++ pyjwt.optional-dependencies.crypto;
+     headless-spec = [ pyyaml ];
+     idp-oidc = [
+       oauthlib
