@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] utf8proc: 2.11.1 -> 2.11.2
-Date: Sun, 23 Nov 2025 12:10:34 +0000
-Message-ID: <464247.patch.b0710abb2e18@nixpkgs.nixlore.dev>
-In-Reply-To: <464247@nixpkgs.nixlore.dev>
-References: <464247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.25.4 -> 0.25.6
+Date: Sun, 23 Nov 2025 12:11:56 +0000
+Message-ID: <464190.merged.1763899916@nixpkgs.nixlore.dev>
+In-Reply-To: <464190@nixpkgs.nixlore.dev>
+References: <464190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464247/commits/b0710abb2e182240cf0bf74c7463d4ea1f4c3dca
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/JuliaStrings/utf8proc/releases/tag/v2.11.2
----
- pkgs/by-name/ut/utf8proc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ut/utf8proc/package.nix b/pkgs/by-name/ut/utf8proc/package.nix
-index 28577b96d663..887bab5ee0be 100644
---- a/pkgs/by-name/ut/utf8proc/package.nix
-+++ b/pkgs/by-name/ut/utf8proc/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "utf8proc";
--  version = "2.11.1";
-+  version = "2.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "JuliaStrings";
-     repo = "utf8proc";
-     rev = "v${version}";
--    hash = "sha256-fFeevzek6Oql+wMmkZXVzKlDh3wZ6AjGCKJFsXBaqzg=";
-+    hash = "sha256-/+/IrsLQ9ykuVOaItd2ZbX60pPlP2omvS1qJz51AnWA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into master as 1ecf3e1c68476dfb272772ee0327e45a28765cc5.
