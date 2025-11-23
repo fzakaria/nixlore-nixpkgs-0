@@ -1,227 +1,337 @@
 From: "Tobias M" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mediathekarr: init at 1.0-beta.9
-Date: Sun, 23 Nov 2025 22:00:10 +0000
-Message-ID: <464398.patch.326bfd9a4037@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mediathekarr: init
+Date: Sun, 23 Nov 2025 22:00:11 +0000
+Message-ID: <464398.patch.62378b3381fd@nixpkgs.nixlore.dev>
 In-Reply-To: <464398@nixpkgs.nixlore.dev>
 References: <464398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464398/commits/326bfd9a4037d3d91181b41cc21a6785800f1372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464398/commits/62378b3381fd1fbf009c05fb674bb7bcc934f76e
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mediathekarr/deps.json   |  92 ++++++++++++++++++++
- pkgs/by-name/me/mediathekarr/package.nix | 102 +++++++++++++++++++++++
- 2 files changed, 194 insertions(+)
- create mode 100644 pkgs/by-name/me/mediathekarr/deps.json
- create mode 100644 pkgs/by-name/me/mediathekarr/package.nix
+ .../manual/release-notes/rl-2605.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/misc/mediathekarr.nix  | 242 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/mediathekarr.nix                  |  22 ++
+ 5 files changed, 268 insertions(+)
+ create mode 100644 nixos/modules/services/misc/mediathekarr.nix
+ create mode 100644 nixos/tests/mediathekarr.nix
 
-diff --git a/pkgs/by-name/me/mediathekarr/deps.json b/pkgs/by-name/me/mediathekarr/deps.json
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 645fd1e4771d..6daeec600b9c 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -12,6 +12,8 @@
+ 
+ - Create the first release note entry in this section!
+ 
++- [MediathekArr](https://github.com/PCJones/MediathekArr/), a download client for the ARD/ZDF mediathek for Sonarr. Available as [services.mediathekarr](#opt-services.mediathekarr).
++
+ ## Backward Incompatibilities {#sec-release-26.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0e27de7945bf..f7bce075a594 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -877,6 +877,7 @@
+   ./services/misc/logkeys.nix
+   ./services/misc/mame.nix
+   ./services/misc/mbpfan.nix
++  ./services/misc/mediathekarr.nix
+   ./services/misc/mediatomb.nix
+   ./services/misc/memos.nix
+   ./services/misc/metabase.nix
+diff --git a/nixos/modules/services/misc/mediathekarr.nix b/nixos/modules/services/misc/mediathekarr.nix
 new file mode 100644
-index 000000000000..a8dae2f0e9b5
+index 000000000000..f24855d9d57f
 --- /dev/null
-+++ b/pkgs/by-name/me/mediathekarr/deps.json
-@@ -0,0 +1,92 @@
-+[
-+  {
-+    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-+    "version": "9.0.10",
-+    "hash": "sha256-AqoG3JWR88xgdSoVpzs6DldX+b0JtVtLJerYH4yOPvo="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.OpenApi",
-+    "version": "9.0.0",
-+    "hash": "sha256-VnYIpM80bWOzps06r/x0dgVF9U89vzkkXeYT2hJfBPs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "9.0.0",
-+    "hash": "sha256-uBLeb4z60y8z7NelHs9uT3cLD6wODkdwyfJm6/YZLDM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-xtG2USC9Qm0f2Nn6jkcklpyEDT3hcEZOxOwTc0ep7uc="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "9.0.0",
-+    "hash": "sha256-6ajYWcNOQX2WqftgnoUmVtyvC1kkPOtTCif4AiKEffU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "9.0.0",
-+    "hash": "sha256-dAH52PPlTLn7X+1aI/7npdrDzMEFPMXRv4isV1a+14k="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-CncVwkKZ5CsIG2O0+OM9qXuYXh3p6UGyueTHSLDVL+c="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "9.0.0",
-+    "hash": "sha256-kR16c+N8nQrWeYLajqnXPg7RiXjZMSFLnKLEs4VfjcM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-iBTs9twjWXFeERt4CErkIIcoJZU1jrd1RWCI8V5j7KU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Configuration",
-+    "version": "9.0.0",
-+    "hash": "sha256-ysPjBq64p6JM4EmeVndryXnhLWHYYszzlVpPxRWkUkw="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Console",
-+    "version": "9.0.0",
-+    "hash": "sha256-N2t9EUdlS6ippD4Z04qUUyBuQ4tKSR/8TpmKScb5zRw="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "9.0.0",
-+    "hash": "sha256-DT5euAQY/ItB5LPI8WIp6Dnd0lSvBRP35vFkOXC68ck="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "9.0.0",
-+    "hash": "sha256-r1Z3sEVSIjeH2UKj+KMj86har68g/zybSqoSjESBcoA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "9.0.0",
-+    "hash": "sha256-ZNLusK1CRuq5BZYZMDqaz04PIKScE2Z7sS2tehU7EJs="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
-+    "version": "9.0.10",
-+    "hash": "sha256-9e/kzJt6VtiVjvdkw1u+wR9bmV/OVQ29ZrZKoGC6lYM="
-+  },
-+  {
-+    "pname": "Microsoft.OpenApi",
-+    "version": "1.6.17",
-+    "hash": "sha256-Wx9PwlEJPNMq1kp59nJJnLHQ+yNhqCTudcokmlP+tSk="
-+  },
-+  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "13.0.3",
-+    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
-+  },
-+  {
-+    "pname": "Scalar.AspNetCore",
-+    "version": "1.2.44",
-+    "hash": "sha256-xOy4sKXBXs2D2Jsq9vFi4TBb7AYrlD2QPwYoWa5naLs="
-+  }
-+]
-diff --git a/pkgs/by-name/me/mediathekarr/package.nix b/pkgs/by-name/me/mediathekarr/package.nix
-new file mode 100644
-index 000000000000..73da6bbe32da
---- /dev/null
-+++ b/pkgs/by-name/me/mediathekarr/package.nix
-@@ -0,0 +1,102 @@
++++ b/nixos/modules/services/misc/mediathekarr.nix
+@@ -0,0 +1,242 @@
 +{
++  config,
 +  lib,
-+  stdenvNoCC,
-+  buildDotnetModule,
-+  dotnetCorePackages,
-+  fetchFromGitHub,
-+  mkvtoolnix-cli,
-+  which,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
-+in
-+buildDotnetModule rec {
-+  pname = "mediathekarr";
-+  version = "1.0-beta.9";
++  cfg = config.services.mediathekarr;
 +
-+  src = fetchFromGitHub {
-+    owner = "PCJones";
-+    repo = "MediathekArr";
-+    rev = "8868c2b4bd2cc13b694418d64f5c42480b90ec9d";
-+    hash = "sha256-YsbgdP12pUep1okgvFeooj3VWhbfutp0gG4Nyf4Qjs8=";
++  serviceEnvironment = {
++    DOWNLOAD_COMPLETE_PATH = cfg.completePath;
++    DOWNLOAD_INCOMPLETE_PATH = cfg.incompletePath;
++    CATEGORIES = lib.concatStringsSep "," cfg.categories;
++    CONFIG_PATH = cfg.configPath;
 +  };
 +
-+  projectFile = [
-+    "MediathekArr/MediathekArrDownloader.csproj"
-+    "MediathekArrServer/MediathekArrServer.csproj"
-+  ];
-+  nugetDeps = ./deps.json;
++  commonHardening = {
++    ProtectSystem = "strict";
++    ProtectHome = true;
++    PrivateTmp = true;
++    PrivateDevices = true;
++    ProtectHostname = true;
++    ProtectClock = true;
++    ProtectKernelTunables = true;
++    ProtectKernelModules = true;
++    ProtectKernelLogs = true;
++    ProtectControlGroups = true;
++    ProtectProc = "invisible";
++    ProcSubset = "pid";
++    DevicePolicy = "closed";
++    LockPersonality = true;
++    RestrictRealtime = true;
++    RestrictNamespaces = true;
++    SystemCallArchitectures = "native";
++    NoNewPrivileges = true;
++    RestrictSUIDSGID = true;
++    RemoveIPC = true;
++    CapabilityBoundingSet = "";
++    SystemCallFilter = [ "@system-service" ];
 +
-+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-+  dotnet-runtime = dotnetCorePackages.aspnetcore_9_0;
-+
-+  makeWrapperArgs = [
-+    "--suffix PATH : ${
-+      lib.makeBinPath [
-+        mkvtoolnix-cli
-+        which
-+      ]
-+    }"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    dotnet publish MediathekArr/MediathekArrDownloader.csproj \
-+       -p:ContinuousIntegrationBuild=true \
-+       -p:Deterministic=true \
-+       -p:OverwriteReadOnlyFiles=true \
-+       --output "$out/lib/mediathekarr-downloader" \
-+       --configuration Release \
-+       --no-restore \
-+       --no-build \
-+       --runtime ${rid} \
-+       --no-self-contained \
-+       -p:PublishTrimmed=false \
-+       -p:UseAppHost=true
-+
-+
-+    dotnet publish MediathekArrServer/MediathekArrServer.csproj \
-+       -p:ContinuousIntegrationBuild=true \
-+       -p:Deterministic=true \
-+       -p:OverwriteReadOnlyFiles=true \
-+       --output "$out/lib/mediathekarr-server" \
-+       --configuration Release \
-+       --no-restore \
-+       --no-build \
-+       --runtime ${rid} \
-+       --no-self-contained \
-+       -p:PublishTrimmed=false \
-+       -p:UseAppHost=true
-+
-+    runHook postInstall
-+  '';
-+
-+  dontDotnetFixup = true;
-+
-+  fixupPhase = ''
-+    runHook preFixup
-+
-+    wrapDotnetProgram "$out/lib/mediathekarr-server/MediathekArrServer" "$out/bin/MediathekArrServer"
-+    wrapDotnetProgram "$out/lib/mediathekarr-downloader/MediathekArrDownloader" "$out/bin/MediathekArrDownloader"
-+
-+    runHook postFixup
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Integrate ARD&ZDF Mediathek in Prowlarr, Sonarr and Radarr";
-+    homepage = "https://github.com/PCJones/MediathekArr";
-+    changelog = "https://github.com/PCJones/MediathekArr/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      tmarkus
++    PrivateNetwork = false;
++    RestrictAddressFamilies = [
++      "AF_INET"
++      "AF_INET6"
 +    ];
-+    platforms = lib.platforms.linux;
++
++    # Required for Dotnet (explicitly disabled for documentation here)
++    MemoryDenyWriteExecute = false;
 +  };
++in
++{
++  options.services.mediathekarr = {
++    enable = lib.mkEnableOption "mediathekarr service";
++
++    package = lib.mkPackageOption pkgs "mediathekarr" { };
++
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "mediathekarr";
++      description = "User account under which mediathekarr runs.";
++    };
++
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "mediathekarr";
++      description = "Group under which mediathekarr runs.";
++    };
++
++    categories = lib.mkOption {
++      type = with lib.types; listOf str;
++      default = [
++        "tv"
++        "movies"
++        "sonarr-blackhole"
++        "radarr-blackhole"
++      ];
++      description = "Download categories.";
++    };
++
++    configPath = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/mediathekarr";
++      description = "Path to configuration directory.";
++    };
++
++    completePath = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/mediathekarr/complete";
++      description = "Path for completed downloads.";
++    };
++
++    incompletePath = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/mediathekarr/incomplete";
++      description = "Path for downloads in progress.";
++    };
++
++    downloaderListenAddress = lib.mkOption {
++      type = lib.types.str;
++      default = "http://localhost:5007";
++      description = "Downloader listen address.";
++    };
++
++    serverListenAddress = lib.mkOption {
++      type = lib.types.str;
++      default = "http://localhost:5008";
++      description = "Server listen address.";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++
++    users.users = lib.mkIf (cfg.user == "mediathekarr") {
++      mediathekarr = {
++        isSystemUser = true;
++        description = "mediathekarr user";
++        home = cfg.configPath;
++        group = cfg.group;
++      };
++    };
++
++    users.groups = lib.mkIf (cfg.group == "mediathekarr") {
++      ${cfg.group} = { };
++    };
++
++    systemd.targets.mediathekarr = {
++      description = "Mediathekarr target";
++      after = [
++        "network.target"
++        "network-online.target"
++        "nss-lookup.target"
++      ];
++      wants = [
++        "network.target"
++        "network-online.target"
++        "nss-lookup.target"
++      ];
++      wantedBy = [ "multi-user.target" ];
++    };
++
++    systemd.services.mediathekarr = {
++      description = "Mediathekarr server";
++
++      environment = serviceEnvironment // {
++        ASPNETCORE_URLS = cfg.serverListenAddress;
++      };
++
++      after = [
++        "network-online.target"
++      ];
++      wants = [
++        "network-online.target"
++      ];
++
++      wantedBy = [ "mediathekarr.target" ];
++
++      confinement = {
++        enable = true;
++        mode = "full-apivfs";
++      };
++
++      serviceConfig = commonHardening // {
++        Type = "exec";
++        User = cfg.user;
++        Group = cfg.group;
++        StateDirectory = "mediathekarr";
++        ExecStart = "${lib.getExe' cfg.package "MediathekArrServer"}";
++        WorkingDirectory = "${lib.getLib cfg.package}/lib/mediathekarr-server";
++        Restart = "on-failure";
++
++        # Strictly speaking not necessary if they are the default paths, but include them anyway for simplicity.
++        BindPaths = [
++          cfg.completePath
++          cfg.incompletePath
++        ];
++
++        BindReadOnlyPaths = [
++          "${config.security.pki.caBundle}:/etc/ssl/certs/ca-certificates.crt"
++          "/etc/resolv.conf"
++        ];
++      };
++    };
++
++    systemd.services.mediathekarr-downloader = {
++      description = "Mediathekarr downloader";
++
++      environment = serviceEnvironment // {
++        ASPNETCORE_URLS = cfg.downloaderListenAddress;
++      };
++
++      # nss-lookup.target: Required because downloader process tries to resolve API hostname during startup.
++      after = [
++        "network-online.target"
++        "nss-lookup.target"
++      ];
++      wants = [
++        "network-online.target"
++        "nss-lookup.target"
++      ];
++
++      wantedBy = [ "mediathekarr.target" ];
++
++      confinement = {
++        enable = true;
++        mode = "full-apivfs";
++      };
++
++      serviceConfig = commonHardening // {
++        Type = "simple";
++        User = cfg.user;
++        Group = cfg.group;
++        StateDirectory = "mediathekarr";
++        ExecStart = "${lib.getExe' cfg.package "MediathekArrDownloader"}";
++        WorkingDirectory = "${lib.getLib cfg.package}/lib/mediathekarr-downloader";
++        Restart = "on-failure";
++
++        # Strictly speaking not necessary if they are the default paths, but include them anyway for simplicity.
++        BindPaths = [
++          cfg.completePath
++          cfg.incompletePath
++        ];
++
++        BindReadOnlyPaths = [
++          "${config.security.pki.caBundle}:/etc/ssl/certs/ca-certificates.crt"
++          "/etc/resolv.conf"
++        ];
++      };
++    };
++
++    systemd.tmpfiles.settings."51-mediathekarr" = {
++      "${cfg.completePath}"."d" = lib.mkIf (cfg.completePath == "/var/lib/mediathekarr/complete") {
++        inherit (cfg) user group;
++        mode = "0755";
++      };
++      "${cfg.incompletePath}"."d" = lib.mkIf (cfg.incompletePath == "/var/lib/mediathekarr/incomplete") {
++        inherit (cfg) user group;
++        mode = "0755";
++      };
++    };
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c26c0d48644c..95712baac60f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -931,6 +931,7 @@ in
+   mautrix-meta-sqlite = runTest ./matrix/mautrix-meta-sqlite.nix;
+   mealie = runTest ./mealie.nix;
+   mediamtx = runTest ./mediamtx.nix;
++  mediathekarr = runTest ./mediathekarr.nix;
+   mediatomb = runTest ./mediatomb.nix;
+   mediawiki = handleTest ./mediawiki.nix { };
+   meilisearch = runTest ./meilisearch.nix;
+diff --git a/nixos/tests/mediathekarr.nix b/nixos/tests/mediathekarr.nix
+new file mode 100644
+index 000000000000..d2733ab35584
+--- /dev/null
++++ b/nixos/tests/mediathekarr.nix
+@@ -0,0 +1,22 @@
++{ lib, ... }:
++
++{
++  name = "mediathekarr";
++  meta.maintainers = with lib.maintainers; [ tmarkus ];
++
++  nodes.machine =
++    { ... }:
++    {
++      services.mediathekarr.enable = true;
++    };
++
++  testScript = ''
++    machine.wait_for_unit("mediathekarr.target")
++    machine.wait_for_unit("mediathekarr.service")
++
++    machine.wait_for_open_port(5007)
++    machine.wait_for_open_port(5008)
++
++    machine.succeed("curl --fail http://localhost:5007/")
++  '';
 +}
