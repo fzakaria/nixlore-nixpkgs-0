@@ -1,15 +1,28 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.9.5 -> 0.9.6
-Date: Sun, 23 Nov 2025 20:23:24 +0000
-Message-ID: <464339.r3497975996@nixpkgs.nixlore.dev>
-In-Reply-To: <464339@nixpkgs.nixlore.dev>
-References: <464339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-11-13 -> 0-unstable-2025-11-22
+Date: Sun, 23 Nov 2025 20:26:27 +0000
+Message-ID: <464281.c3568305360@nixpkgs.nixlore.dev>
+In-Reply-To: <464281@nixpkgs.nixlore.dev>
+References: <464281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464339#pullrequestreview-3497975996
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464281#issuecomment-3568305360
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR. All good.
+@tuxy wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tuxy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tuxy is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
