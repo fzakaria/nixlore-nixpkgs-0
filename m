@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-fx: disable failing test
-Date: Sun, 23 Nov 2025 18:16:28 +0000
-Message-ID: <464257.merged.1763921788@nixpkgs.nixlore.dev>
-In-Reply-To: <464257@nixpkgs.nixlore.dev>
-References: <464257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] libpng: 1.6.50 -> 1.6.51
+Date: Sun, 23 Nov 2025 18:17:20 +0000
+Message-ID: <464341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464257
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41de7a4869ab37e582f8e5e059f2ffeb2ebf28e3.
+Bot-based backport to `staging-25.11`, triggered by a label in #463987.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464341
+base-commit: 616556aa66cee9d37c51056c3fac2696679440fd
