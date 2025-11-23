@@ -1,57 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.cemm: add patch to replace async_timeout
-Date: Sun, 23 Nov 2025 11:42:12 +0000
-Message-ID: <464239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.cemm: modernize
+Date: Sun, 23 Nov 2025 11:42:13 +0000
+Message-ID: <464239.patch.119a6ad31c06@nixpkgs.nixlore.dev>
+In-Reply-To: <464239@nixpkgs.nixlore.dev>
+References: <464239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464239/commits/119a6ad31c06807a08c308a9b217838b87b77582
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/313215393
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/cemm/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464239
-base-commit: b1fb1febd244b0de34e9938e5ec2d4644442ad92
+diff --git a/pkgs/development/python-modules/cemm/default.nix b/pkgs/development/python-modules/cemm/default.nix
+index ff03a97b7c4e..aab393105ed2 100644
+--- a/pkgs/development/python-modules/cemm/default.nix
++++ b/pkgs/development/python-modules/cemm/default.nix
+@@ -9,7 +9,6 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+   yarl,
+ }:
+ 
+@@ -18,8 +17,6 @@ buildPythonPackage rec {
+   version = "0.5.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "klaasnicolaas";
+     repo = "python-cemm";
+@@ -62,8 +59,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Module for interacting with CEMM devices";
+     homepage = "https://github.com/klaasnicolaas/python-cemm";
+-    changelog = "https://github.com/klaasnicolaas/python-cemm/releases/tag/v${version}";
+-    license = with licenses; [ mit ];
++    changelog = "https://github.com/klaasnicolaas/python-cemm/releases/tag/${src.tag}";
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }
