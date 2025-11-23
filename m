@@ -1,27 +1,17 @@
-From: "Futarimiti" <Futarimiti@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.streamlit-searchbox: init at 0.1.23
-Date: Sun, 23 Nov 2025 14:34:24 +0000
-Message-ID: <462781.rc2554120393@nixpkgs.nixlore.dev>
-In-Reply-To: <462781.rc2554106241@nixpkgs.nixlore.dev>
-References: <462781@nixpkgs.nixlore.dev> <462781.rc2554106241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.13.3 -> 0.14.0
+Date: Sun, 23 Nov 2025 14:45:08 +0000
+Message-ID: <462740.r3497816605@nixpkgs.nixlore.dev>
+In-Reply-To: <462740@nixpkgs.nixlore.dev>
+References: <462740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462781#discussion_r2554120393
-X-GitHub-Login: Futarimiti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462740#pullrequestreview-3497816605
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/streamlit-searchbox/default.nix b/pkgs/development/python-modules/streamlit-searchbox/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  build-system = [
-> +    setuptools
-> +    wheel
-> +  ];
-> +
-> +  dependencies = [ streamlit ];
-> +
+Approved.
 
-Probably also need to add `pytestCheckHook` at top; I'll rebase shortly.
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
