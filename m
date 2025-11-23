@@ -1,36 +1,21 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] domine: make proper meta section
-Date: Sun, 23 Nov 2025 23:19:03 +0000
-Message-ID: <464410.patch.4b5717f59c11@nixpkgs.nixlore.dev>
-In-Reply-To: <464410@nixpkgs.nixlore.dev>
-References: <464410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] buildstream: Add support for bash/zsh completions
+Date: Sun, 23 Nov 2025 23:35:32 +0000
+Message-ID: <464411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464410/commits/4b5717f59c11c1742e097398cd213237fc20383a
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/domine/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #458634.
 
-diff --git a/pkgs/by-name/do/domine/package.nix b/pkgs/by-name/do/domine/package.nix
-index ea4d2c2e777e..2ab3339eb520 100644
---- a/pkgs/by-name/do/domine/package.nix
-+++ b/pkgs/by-name/do/domine/package.nix
-@@ -16,5 +16,12 @@ buildDartApplication {
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
--  meta.mainProgram = "domine";
-+  meta = {
-+    description = "Instantly search domains with expressions and AI";
-+    homepage = "https://github.com/breitburg/domine";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.all;
-+    maintainers = [ ];
-+    mainProgram = "domine";
-+  };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464411
+base-commit: 3fd758b24d9f5079e5e46a44d26f00a27950f2d6
