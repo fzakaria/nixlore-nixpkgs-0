@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lms: 3.72.0 -> 3.72.1
-Date: Sun, 23 Nov 2025 13:04:20 +0000
-Message-ID: <464259.patch.0055eebd33a7@nixpkgs.nixlore.dev>
-In-Reply-To: <464259@nixpkgs.nixlore.dev>
-References: <464259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.python-fx: disable failing test
+Date: Sun, 23 Nov 2025 13:04:57 +0000
+Message-ID: <464257.c3567936028@nixpkgs.nixlore.dev>
+In-Reply-To: <464257@nixpkgs.nixlore.dev>
+References: <464257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464259/commits/0055eebd33a7273dd5706f99061e9af1acdce365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464257#issuecomment-3567936028
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lms/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
-index 803de1971544..efeffa65bf80 100644
---- a/pkgs/by-name/lm/lms/package.nix
-+++ b/pkgs/by-name/lm/lms/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lms";
--  version = "3.72.0";
-+  version = "3.72.1";
- 
-   src = fetchFromGitHub {
-     owner = "epoupon";
-     repo = "lms";
-     rev = "v${version}";
--    hash = "sha256-ZKMw2P9UeBVdQ0jKDdkAQ84GyviJ+YW9afCY/geKWnQ=";
-+    hash = "sha256-c6eCfQz/Tc8pg1vVjgidkPj7I85sJ5AcyX7Gf/MTXZI=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464257`
+Commit: `942cd800aefbedf1e90af77fe22522c8d6968b37`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-fx
+- python312Packages.python-fx.dist
+- python313Packages.python-fx
+- python313Packages.python-fx.dist
