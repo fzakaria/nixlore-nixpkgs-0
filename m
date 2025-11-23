@@ -1,34 +1,97 @@
 From: "Dry-Leaf" <Dry-Leaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Dry-Leaf
-Date: Sun, 23 Nov 2025 09:08:59 +0000
-Message-ID: <464211.patch.fbdd4a30db9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waifu2x-ncnn-vulkan init at 20250915
+Date: Sun, 23 Nov 2025 09:09:00 +0000
+Message-ID: <464211.patch.199cb8a71c67@nixpkgs.nixlore.dev>
 In-Reply-To: <464211@nixpkgs.nixlore.dev>
 References: <464211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464211/commits/fbdd4a30db9f62dc45331ece8d380f7277e5bd77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464211/commits/199cb8a71c67907e381cbe1da1f91bf5301c4389
 X-GitHub-Login: Dry-Leaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../wa/waifu2x-ncnn-vulkan/package.nix        | 72 +++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/wa/waifu2x-ncnn-vulkan/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 60d5ed5ffff2..63a69bf17916 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7016,6 +7016,11 @@
-     githubId = 252042;
-     keys = [ { fingerprint = "85F3 72DF 4AF3 EF13 ED34  72A3 0AAF 2901 E804 0715"; } ];
-   };
-+  Dry-Leaf = {
-+    name = "Henry";
-+    github = "Dry-Leaf";
-+    githubId = 96496785;
+diff --git a/pkgs/by-name/wa/waifu2x-ncnn-vulkan/package.nix b/pkgs/by-name/wa/waifu2x-ncnn-vulkan/package.nix
+new file mode 100644
+index 000000000000..1480acbb7551
+--- /dev/null
++++ b/pkgs/by-name/wa/waifu2x-ncnn-vulkan/package.nix
+@@ -0,0 +1,72 @@
++{ lib
++, stdenv
++, cmake
++, glslang
++, vulkan-headers
++, vulkan-loader
++, ncnn
++, libwebp
++, libjpeg
++, libpng
++, zlib
++, makeWrapper
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "waifu2x-ncnn-vulkan";
++  version = "20250915";
++
++  src = fetchFromGitHub {
++    owner = "nihui";
++    repo = "waifu2x-ncnn-vulkan";
++    rev = "a86cfb043e6482b5f08778a114df9b5faf6e73b7";
++    hash = "sha256-ZW4g9cdOZQMBo+L+1lt6szsge3fWKKnD1+W9SV14Byc=";
 +  };
-   DrymarchonShaun = {
-     name = "Shaun";
-     email = "drymarchonshaun@protonmail.com";
++
++  nativeBuildInputs = [ cmake glslang vulkan-headers ];
++  buildInputs = [
++    libwebp
++    libjpeg
++    libpng
++    zlib
++    ncnn
++    vulkan-loader
++    makeWrapper
++  ];
++
++  postPatch = ''
++     substituteInPlace src/main.cpp \
++    --replace-fail 'PATHSTR("models' 'PATHSTR("${placeholder "out"}/share/models'
++  '';
++
++  cmakeFlags = [
++    "-DUSE_SYSTEM_NCNN=ON"
++    "-DUSE_SYSTEM_WEBP=ON"
++    "-DUSE_SYSTEM_JPEG=ON"
++    "-DUSE_SYSTEM_ZLIB=ON"
++    "-DUSE_SYSTEM_PNG=ON"
++  ];
++
++  preConfigure = ''
++    cd src
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/waifu2x-ncnn-vulkan
++    cp -r $src/models/* $out/share/
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/waifu2x-ncnn-vulkan \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}
++  '';
++
++  meta = with lib; {
++    description = "ncnn implementation of waifu2x converter";
++    homepage = "https://github.com/nihui/waifu2x-ncnn-vulkan";
++    maintainers = with lib.maintainers; [ Dry-Leaf ];
++    license = licenses.mit;
++    platforms = platforms.linux;
++  };
++}
