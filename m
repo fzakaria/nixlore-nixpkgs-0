@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adjust webdav settings after v5 release
-Date: Sun, 23 Nov 2025 04:06:29 +0000
-Message-ID: <456544.merged.1763870789@nixpkgs.nixlore.dev>
-In-Reply-To: <456544@nixpkgs.nixlore.dev>
-References: <456544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/authentik: init module, nixosTests/authentik: init tests
+Date: Sun, 23 Nov 2025 15:20:46 +0000
+Message-ID: <456491.c3568072740@nixpkgs.nixlore.dev>
+In-Reply-To: <456491@nixpkgs.nixlore.dev>
+References: <456491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456544
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491#issuecomment-3568072740
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b7bc6a4fc306e65e28e25d1f31e64f6cc0334bb.
+Ok, I've rebased this PR now and also added a commit that updates authentik to the latest version that fixes two CVEs.
+
+I much prefer just having one module, but I did incorporate your feedback: The outposts no longer share secrets/environment vars with the worker/server and that the module uses systemd's credential system. They also no longer use the same user, but systemd's dynamicUser
