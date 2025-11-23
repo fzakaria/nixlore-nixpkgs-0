@@ -1,71 +1,67 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] discord{,-ptb,-canary,-development}: update various
-Date: Sun, 23 Nov 2025 23:12:00 +0000
-Message-ID: <464409.patch.ef16b72d684e@nixpkgs.nixlore.dev>
-In-Reply-To: <464409@nixpkgs.nixlore.dev>
-References: <464409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide(by-name): set missing meta.homepage
+Date: Sun, 23 Nov 2025 23:18:58 +0000
+Message-ID: <464410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464409/commits/ef16b72d684e35deb22d2a07532ed051363ee104
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464410
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- .../instant-messengers/discord/sources.json   | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+It's frustrating, when you search for a package on https://search.nixos.org and the package has no homepage set up. This PR is supposed to bring justice to these packages.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
-index 580ba91c80ce..bd65ed193c41 100644
---- a/pkgs/applications/networking/instant-messengers/discord/sources.json
-+++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
-@@ -1,8 +1,8 @@
- {
-   "linux-canary": {
--    "hash": "sha256-kg0o5KyBohmnk/czUQLVsA1GV2P6DUQLy0KhMaj80Sk=",
--    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.811/discord-canary-0.0.811.tar.gz",
--    "version": "0.0.811"
-+    "hash": "sha256-+MD6P9h5G6r5Vn/zwToJlHKFCvhPtUZ7HQwz2AF5EbM=",
-+    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.812/discord-canary-0.0.812.tar.gz",
-+    "version": "0.0.812"
-   },
-   "linux-development": {
-     "hash": "sha256-oG50YrXQUCnbn+rO0EeRjixeqvXYBdnyqdomdPfxfos=",
-@@ -20,23 +20,23 @@
-     "version": "0.0.115"
-   },
-   "osx-canary": {
--    "hash": "sha256-67B2wZRZEOKutMPsrRlc96UZWShYLAgwOoF2/QzBgzE=",
--    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.867/DiscordCanary.dmg",
--    "version": "0.0.867"
-+    "hash": "sha256-gKBXZgoZKLja2iu5DAJsumm2u3mXH5fiUq6qIGfhrvo=",
-+    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.917/DiscordCanary.dmg",
-+    "version": "0.0.917"
-   },
-   "osx-development": {
--    "hash": "sha256-PknNHr9txxp3+nO7FgHH7n04qx6p6Jzbs92/Hcfh13Y=",
--    "url": "https://development.dl2.discordapp.net/apps/osx/0.0.100/DiscordDevelopment.dmg",
--    "version": "0.0.100"
-+    "hash": "sha256-x4i/bbaR4XjzyZGkVerUl8oxxhm01A+2tpN+UEtKwwc=",
-+    "url": "https://development.dl2.discordapp.net/apps/osx/0.0.105/DiscordDevelopment.dmg",
-+    "version": "0.0.105"
-   },
-   "osx-ptb": {
--    "hash": "sha256-AZ9enKJf6WZLELFLKrzeyAR/Q/pzD8SGvCPcInS8vsk=",
--    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.192/DiscordPTB.dmg",
--    "version": "0.0.192"
-+    "hash": "sha256-b+OrmbBf9S82plpN6FEsr+p6aekAvIKtBtCmWPLcrgY=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.199/DiscordPTB.dmg",
-+    "version": "0.0.199"
-   },
-   "osx-stable": {
--    "hash": "sha256-DHe0WwJOB3mm1HbQwEOJ9NWqxzhOBQynhjJXYSNvA/k=",
--    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.362/Discord.dmg",
--    "version": "0.0.362"
-+    "hash": "sha256-YT3EPVd12aAXTFU0y+IiYF5HlW+tJXjGrZajpjsxcAA=",
-+    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.367/Discord.dmg",
-+    "version": "0.0.367"
-   }
- }
+Welp, most of them, since not every project kept its homepage:
+- [arkpandora_ttf](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ar/arkpandora_ttf/package.nix): the original homepage is dead, and Wayback copies only contain a short description or nothing[^1]
+- [beecrypt](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/be/beecrypt/package.nix): the homepage is still [WIP](https://beecrypt.sourceforge.net/), probably has been for 12 years since the last code update
+- [bfr](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/bf/bfr/package.nix): "no_homepage" in [Portage](https://packages.gentoo.org/packages/app-misc/bfr), can't be deduced from the src URL (which still works btw)
+- cl-launch: the [source repo](https://gitlab.common-lisp.net/xcvb/cl-launch) has no Readme
+- combinatorial_designs was discontinued: sagemath/sage#39631; cc @7c6f434c @timokau @collares
+
+[^1]: https://web.archive.org/web/20180523112434/ostatic.com/arkpandorafonts/, https://web.archive.org/web/20180624023644/http://ostatic.com/arkpandorafonts/, https://web.archive.org/web/20220729033152/ostatic.com/arkpandorafonts/
+
+## TODO
+- group edits alphabetically
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464410
+base-commit: 18bba53ec856eb0795d0c8bdd75cff05278be114
