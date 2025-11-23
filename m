@@ -1,33 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DarJanu" <DarJanu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle-unwrapped: 8.14.3 -> 9.2.1
-Date: Sun, 23 Nov 2025 17:50:37 +0000
-Message-ID: <464335.patch.0ca429f822c4@nixpkgs.nixlore.dev>
-In-Reply-To: <464335@nixpkgs.nixlore.dev>
-References: <464335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gns3-{gui,server}: 2.2.54 -> 2.2.55
+Date: Sun, 23 Nov 2025 17:51:30 +0000
+Message-ID: <464326.c3568193490@nixpkgs.nixlore.dev>
+In-Reply-To: <464326@nixpkgs.nixlore.dev>
+References: <464326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464335/commits/0ca429f822c433eb3f0d697b62ab5551f24cacd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464326#issuecomment-3568193490
+X-GitHub-Login: DarJanu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 2d340c9bca3c..a2a78232619a 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -343,8 +343,8 @@ rec {
-     defaultJava = jdk21;
-   };
-   gradle_8 = mkGradle {
--    version = "8.14.3";
--    hash = "sha256-vXEQIhNJMGCVbsIp2Ua+7lcVjb2J0OYrkbyg+ixfNTE=";
-+    version = "9.2.1";
-+    hash = "sha256-cvRMn468sa9Dg49F7lxKqcVESJizRoqz9K97YHbFvD8=";
-     defaultJava = jdk21;
-     # Only enable this on *one* version to avoid duplicate PRs.
-     enableUpdateScript = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464326`
+Commit: `a0c013bc835fca197ee88dabc44cead58f6f24f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gns3-gui (gns3Packages.guiPreview, gns3Packages.guiStable)
+- gns3-gui.dist (gns3Packages.guiPreview.dist, gns3Packages.guiStable.dist)
+- gns3-server (gns3Packages.serverPreview, gns3Packages.serverStable)
+- gns3-server.dist (gns3Packages.serverPreview.dist, gns3Packages.serverStable.dist)
