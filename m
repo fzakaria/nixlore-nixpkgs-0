@@ -1,15 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pugio: init at 0.1.4
-Date: Sun, 23 Nov 2025 15:53:11 +0000
-Message-ID: <464238.r3497867145@nixpkgs.nixlore.dev>
-In-Reply-To: <464238@nixpkgs.nixlore.dev>
-References: <464238@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: SIGABRT, could not find qtwebengine resources
+Date: Sun, 23 Nov 2025 15:54:04 +0000
+Message-ID: <464226.c3568100234@nixpkgs.nixlore.dev>
+In-Reply-To: <464226@nixpkgs.nixlore.dev>
+References: <464226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464238#pullrequestreview-3497867145
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464226#issuecomment-3568100234
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This error was supposedly fixed in https://github.com/NixOS/nixpkgs/pull/411408.
+Maybe there was a regression.
