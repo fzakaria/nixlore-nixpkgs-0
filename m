@@ -1,24 +1,17 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ollama: add vulkan acceleration option
-Date: Sun, 23 Nov 2025 11:11:28 +0000
-Message-ID: <463430.rc2553996061@nixpkgs.nixlore.dev>
-In-Reply-To: <463430.rc2548088865@nixpkgs.nixlore.dev>
-References: <463430@nixpkgs.nixlore.dev> <463430.rc2548088865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/send: change type of passwordFile to str
+Date: Sun, 23 Nov 2025 11:21:39 +0000
+Message-ID: <463212.c3567844095@nixpkgs.nixlore.dev>
+In-Reply-To: <463212@nixpkgs.nixlore.dev>
+References: <463212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463430#discussion_r2553996061
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463212#issuecomment-3567844095
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -196,6 +198,9 @@ in
->          }
->          // lib.optionalAttrs (cfg.rocmOverrideGfx != null) {
->            HSA_OVERRIDE_GFX_VERSION = cfg.rocmOverrideGfx;
-> +        }
-> +        // lib.optionalAttrs (cfg.acceleration == "vulkan") {
-> +          OLLAMA_VULKAN = "1";
+https://github.com/NixOS/nixpkgs/blob/f512a59039f20abfdb38147830a67e3b5ec113a8/lib/types.nix#L723
 
-ok so no, it really seems to be a nixpkgs only issue: https://github.com/ollama/ollama/issues/13212#issuecomment-3567835921
+This should not be needed.
