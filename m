@@ -1,56 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "openvino: use system protobuf"
-Date: Sun, 23 Nov 2025 17:55:02 +0000
-Message-ID: <464337.patch.a400318d2b06@nixpkgs.nixlore.dev>
-In-Reply-To: <464337@nixpkgs.nixlore.dev>
-References: <464337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: Fix pathsToLink type error
+Date: Sun, 23 Nov 2025 17:55:13 +0000
+Message-ID: <464334.c3568196234@nixpkgs.nixlore.dev>
+In-Reply-To: <464334@nixpkgs.nixlore.dev>
+References: <464334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464337/commits/a400318d2b06423b1738fd0f22119cb8f36135fb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464334#issuecomment-3568196234
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e1ece2c5218fa3141ee7bef86f16710640c10d4c.
+## `nixpkgs-review` result
 
-This crashes the Python interpreter in the Frigate test phase, likely due
-to a weird mix of protobuf versions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Ultimately this should be reverted once we have reduce the number of
-protobuf versions that transitively leak into frigate.
+Command: `nixpkgs-review pr 464334`
+Commit: `7d79d0db14275698a2b6abe4da4455d04ec6f834`
+
 ---
- pkgs/by-name/op/openvino/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index 6e949aee72a6..b4714b7d2bb2 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -118,7 +118,7 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_MODULE_PATH:PATH=${placeholder "out"}/lib/cmake"
-     "-DCMAKE_PREFIX_PATH:PATH=${placeholder "out"}"
-     "-DOpenCV_DIR=${lib.getLib opencv}/lib/cmake/opencv4/"
--    "-DCMAKE_PREFIX_PATH=${lib.getLib protobuf}"
-+    "-DProtobuf_LIBRARIES=${protobuf}/lib/libprotobuf${stdenv.hostPlatform.extensions.sharedLibrary}"
-     "-DPython_EXECUTABLE=${python.interpreter}"
- 
-     (cmakeBool "CMAKE_VERBOSE_MAKEFILE" true)
-@@ -142,8 +142,7 @@ stdenv.mkDerivation rec {
-     # system libs
-     (cmakeBool "ENABLE_SYSTEM_FLATBUFFERS" true)
-     (cmakeBool "ENABLE_SYSTEM_OPENCL" true)
--    (cmakeBool "ENABLE_SYSTEM_PROTOBUF" true)
--    (cmakeBool "Protobuf_USE_STATIC_LIBS" false)
-+    (cmakeBool "ENABLE_SYSTEM_PROTOBUF" false)
-     (cmakeBool "ENABLE_SYSTEM_PUGIXML" true)
-     (cmakeBool "ENABLE_SYSTEM_SNAPPY" true)
-     (cmakeBool "ENABLE_SYSTEM_TBB" true)
-@@ -164,7 +163,6 @@ stdenv.mkDerivation rec {
-     libxml2
-     ocl-icd
-     opencv
--    protobuf
-     pugixml
-     snappy
-     onetbb
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
