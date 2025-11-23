@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
-Date: Sun, 23 Nov 2025 14:17:06 +0000
-Message-ID: <447752.rc2554109894@nixpkgs.nixlore.dev>
-In-Reply-To: <447752.rc2553863615@nixpkgs.nixlore.dev>
-References: <447752@nixpkgs.nixlore.dev> <447752.rc2553863615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.cyrus_sasl: fix build on linux
+Date: Sun, 23 Nov 2025 15:30:50 +0000
+Message-ID: <447901.closed.1763911850@nixpkgs.nixlore.dev>
+In-Reply-To: <447901@nixpkgs.nixlore.dev>
+References: <447901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2554109894
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447901
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-> @@ -42,6 +46,26 @@ rec {
-> [...]
-> +    linux-kernel = {
-> +      name = "powerpc64";
-> +
-> +      baseConfig = "ppc64_defconfig";
-> +      target = "vmlinux";
-> +      autoModules = true;
-> +      # avoid driver/FS trouble arising from unusual page size
-> +      extraConfig = ''
-
-You can already just implement this in common-config.
+Closed without merging.
