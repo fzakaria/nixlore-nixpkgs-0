@@ -1,56 +1,85 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "Diego" <diego@strebel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prmers: init at 4.15.35-alpha
-Date: Sun, 23 Nov 2025 17:37:19 +0000
-Message-ID: <464328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prmers: init at 4.15.35-alpha
+Date: Sun, 23 Nov 2025 17:37:20 +0000
+Message-ID: <464328.patch.41f8e4e78d3d@nixpkgs.nixlore.dev>
+In-Reply-To: <464328@nixpkgs.nixlore.dev>
+References: <464328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464328/commits/41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238
 X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the PrMers package for mersenne prime searching.
-https://github.com/cherubrock-seb/PrMers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pr/prmers/package.nix | 60 ++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prmers/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464328
-base-commit: ce469d624aee1c5281ed443f7053d9e3531fa1ed
+diff --git a/pkgs/by-name/pr/prmers/package.nix b/pkgs/by-name/pr/prmers/package.nix
+new file mode 100644
+index 000000000000..d412b811d699
+--- /dev/null
++++ b/pkgs/by-name/pr/prmers/package.nix
+@@ -0,0 +1,60 @@
++{
++  curl,
++  fetchFromGitHub,
++  gmp,
++  lib,
++  ocl-icd,
++  opencl-headers,
++  stdenv,
++  versionCheckHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "prmers";
++  version = "4.15.35-alpha";
++
++  src = fetchFromGitHub {
++    owner = "cherubrock-seb";
++    repo = "PrMers";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LAbWyz1FT9Zza4gewgKeMvQt8rwkfBhHRWBGpN+DIXE=";
++  };
++
++  enableParallelBuilding = true;
++
++  buildInputs = [
++    curl
++    gmp
++    ocl-icd
++    opencl-headers
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    make install PREFIX=$out KERNEL_PATH=$out/bin/kernels
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  versionCheckProgramArg = "-v";
++
++  meta = {
++    description = "GPU-accelerated Mersenne primality testing";
++    longDescription = ''
++      PrMers is a high-performance GPU application for Lucas–Lehmer (LL), PRP, and P-1 testing of Mersenne numbers.
++         It uses OpenCL and integer NTT/IBDWT kernels and is built for long, reliable runs with checkpointing and PrimeNet submission.
++    '';
++    homepage = "https://github.com/cherubrock-seb/PrMers";
++    downloadPage = "https://github.com/cherubrock-seb/PrMers/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ dstremur ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = "prmers";
++  };
++})
