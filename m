@@ -1,15 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gonic: fix writeability of paths from config
-Date: Sun, 23 Nov 2025 16:55:07 +0000
-Message-ID: <463848.c3568149625@nixpkgs.nixlore.dev>
-In-Reply-To: <463848@nixpkgs.nixlore.dev>
-References: <463848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gns3-{gui,server}: 2.2.54 -> 2.2.55
+Date: Sun, 23 Nov 2025 16:55:17 +0000
+Message-ID: <463667.r3497891171@nixpkgs.nixlore.dev>
+In-Reply-To: <463667@nixpkgs.nixlore.dev>
+References: <463667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463848#issuecomment-3568149625
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463667#pullrequestreview-3497891171
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed DynamicUser and the previously added assertion.
+Approved.
+
+Welcome! The update looks good to me, but please squash your commits.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
