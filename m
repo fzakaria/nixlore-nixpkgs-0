@@ -1,37 +1,53 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] processing: 4.3.2 -> 4.4.10
-Date: Sun, 23 Nov 2025 12:38:54 +0000
-Message-ID: <464235.c3567913479@nixpkgs.nixlore.dev>
-In-Reply-To: <464235@nixpkgs.nixlore.dev>
-References: <464235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.iterfzf: limit to linux
+Date: Sun, 23 Nov 2025 12:40:31 +0000
+Message-ID: <464250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464235#issuecomment-3567913479
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we could try switching to to the gradle builder
+## Things done
 
-I gave it a quick shot, but sadly aarch64-linux seems extra tricky to bring this up on since there are no official aarch64 builds of kotline native:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-$ nix build .#processing.mitmCache.updateScript --impure -L
-$ ./result
-...
-FAILURE: Build completed with 2 failures.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-1: Task failed with an exception.
------------
-* Where:
-Initialization script '/nix/store/wdw15x3256w3gv7jkjmaz211q3344xvc-init-deps.gradle' line: 5
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-* What went wrong:
-Execution failed for task ':core:nixDownloadDeps'.
-> Could not resolve all files for configuration ':core:kotlinNativeBundleConfiguration'.
-   > Failed to transform kotlin-native-prebuilt-2.0.20-linux-aarch64.tar.gz (org.jetbrains.kotlin:kotlin-native-prebuilt:2.0.20) to match attributes {artifactType=tar.gz, kotlin.native.bundle.type=DIRECTORY, org.gradle.status=release}.
-      > Could not find kotlin-native-prebuilt-2.0.20-linux-aarch64.tar.gz (org.jetbrains.kotlin:kotlin-native-prebuilt:2.0.20).
-        Searched in the following locations:
-            https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.20/kotlin-native-prebuilt-2.0.20-linux-aarch64.tar.gz
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464250
+base-commit: 944f4655da34fe31633d223006103176bc93eb9f
