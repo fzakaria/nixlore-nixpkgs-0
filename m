@@ -1,15 +1,21 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "RichieCahill" <RichieCahill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-credential-email: init at 5.5.2
-Date: Sun, 23 Nov 2025 17:06:38 +0000
-Message-ID: <457641.c3568158836@nixpkgs.nixlore.dev>
-In-Reply-To: <457641@nixpkgs.nixlore.dev>
-References: <457641@nixpkgs.nixlore.dev>
+Subject: Re: nixos/stage-1: failed to boot system with zfs root
+Date: Sun, 23 Nov 2025 17:07:18 +0000
+Message-ID: <457782.c3568159434@nixpkgs.nixlore.dev>
+In-Reply-To: <457782@nixpkgs.nixlore.dev>
+References: <457782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457641#issuecomment-3568158836
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457782#issuecomment-3568159434
+X-GitHub-Login: RichieCahill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for your review, please take a look again and then I'll squash.
+are yall getting something like this
+
+https://github.com/user-attachments/assets/4494afa6-ee6a-4406-88a7-d45fa940c558
+
+I look like its failing the mount my home dir
+
+error code 28 is out of space but i have over 100gb free on zfs and 4+ gb free on my boot system
