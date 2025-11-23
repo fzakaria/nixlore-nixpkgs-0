@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.46.2 -> 1.47.1
-Date: Sun, 23 Nov 2025 11:34:49 +0000
-Message-ID: <463624.c3567853564@nixpkgs.nixlore.dev>
-In-Reply-To: <463624@nixpkgs.nixlore.dev>
-References: <463624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php84: enable reproducible phars
+Date: Sun, 23 Nov 2025 11:35:57 +0000
+Message-ID: <463814.r3497674660@nixpkgs.nixlore.dev>
+In-Reply-To: <463814@nixpkgs.nixlore.dev>
+References: <463814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463624#issuecomment-3567853564
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463814#pullrequestreview-3497674660
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@squat wants to merge this PR.
+What does the rest of @nixos/php think?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: squat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: squat is a maintainer of all touched packages.
+I do know that we strive for reproducibility, but I'm a somewhat uneasy with the maintenance cost of having our own C patches, short of the pros & cons for keeping vs. removing timestamps from build artifacts.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+OK I didn't see the last answer from @ndossche. I'd strongly prefer a situation where this doesn't become a downstream patch in nixpkgs, but something we get into PHP itself. Thanks for looking at this and the feedback!
