@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tacent, tacentview: fix build
-Date: Sun, 23 Nov 2025 19:11:18 +0000
-Message-ID: <462207.merged.1763925078@nixpkgs.nixlore.dev>
-In-Reply-To: <462207@nixpkgs.nixlore.dev>
-References: <462207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcx: 2025.10.27 -> 2025.11.16
+Date: Sun, 23 Nov 2025 19:24:20 +0000
+Message-ID: <462383.merged.1763925860@nixpkgs.nixlore.dev>
+In-Reply-To: <462383@nixpkgs.nixlore.dev>
+References: <462383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462207
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462383
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7423ac5f26592d4fa16e89d30bc2f87936b26367.
+Merged into master as 004831490d7de918951e735d5d8c4bb63d8beacd.
