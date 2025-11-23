@@ -1,38 +1,15 @@
-From: "Maxim Moskalets" <Maxim.Moskalets@kaspersky.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picoscope: fix gsettings schemas (#464318)
-Date: Sun, 23 Nov 2025 16:47:12 +0000
-Message-ID: <464321.patch.62be5c12576e@nixpkgs.nixlore.dev>
-In-Reply-To: <464321@nixpkgs.nixlore.dev>
-References: <464321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity: 1.11.3 -> 1.11.5
+Date: Sun, 23 Nov 2025 16:47:24 +0000
+Message-ID: <464198.c3568144071@nixpkgs.nixlore.dev>
+In-Reply-To: <464198@nixpkgs.nixlore.dev>
+References: <464198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464321/commits/62be5c12576e5891f7e037e2b3273785166331ac
-X-GitHub-Login: maxmosk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464198#issuecomment-3568144071
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picoscope/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/pi/picoscope/package.nix b/pkgs/by-name/pi/picoscope/package.nix
-index d1c04fda0f14..913c9d56b103 100644
---- a/pkgs/by-name/pi/picoscope/package.nix
-+++ b/pkgs/by-name/pi/picoscope/package.nix
-@@ -18,6 +18,7 @@
-   systemdMinimal,
-   onetbb,
-   writeTextDir,
-+  wrapGAppsHook4,
- }:
- 
- let
-@@ -57,6 +58,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     dpkg
-     makeWrapper
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = libraries;
+In my opinion, documentation on stuff like SHA256 hurts readability. This script is very small, so this seems like a bit of over-engineering. I like types, but for such simple scripts I really feel like shell scripts are better and more established. Type safety brings no benefit here. It feels clunky to need Node.js machinery just to fetch some URLs and parse JSON. I personally love Python, but that doesn't mean I use it everywhere (it's not the right tool for the job).
