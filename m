@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nkeys: 0.4.11 -> 0.4.12
-Date: Sun, 23 Nov 2025 09:56:19 +0000
-Message-ID: <464079.r3497592073@nixpkgs.nixlore.dev>
-In-Reply-To: <464079@nixpkgs.nixlore.dev>
-References: <464079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-acp: 0.3.14 -> 0.5.0
+Date: Sun, 23 Nov 2025 09:56:51 +0000
+Message-ID: <464186.merged.1763891811@nixpkgs.nixlore.dev>
+In-Reply-To: <464186@nixpkgs.nixlore.dev>
+References: <464186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464079#pullrequestreview-3497592073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 0bb6de5e5a6a2b62b2bec50d4301f01d1c66904b.
