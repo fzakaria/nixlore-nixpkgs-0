@@ -1,28 +1,36 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs30-small: init at 30.2
-Date: Sun, 23 Nov 2025 12:22:10 +0000
-Message-ID: <460970.r3497699329@nixpkgs.nixlore.dev>
-In-Reply-To: <460970@nixpkgs.nixlore.dev>
-References: <460970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.vectorchord: 0.5.3 -> 1.0.0
+Date: Sun, 23 Nov 2025 13:24:08 +0000
+Message-ID: <460915.r3497757130@nixpkgs.nixlore.dev>
+In-Reply-To: <460915@nixpkgs.nixlore.dev>
+References: <460915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460970#pullrequestreview-3497699329
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460915#pullrequestreview-3497757130
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I am still against this PR because
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- a small variant does not meet [the new package requirement][0]
-- even if it meets the requirement, people looking for a small variant probably have their own definition of "small":
-  - Your original small variant is [different][1] from nix-emacs-ci's.
-  - To get even smaller, some people may disable `withCsrc` and/or deleting unneeded `.el`, `.elc`, `*NEWS*`, `PROBLEMS`, `icons`, `info`, `man`, `images`, `refcards`, `tutorials`.
-  - To get better performance, some people may not want to disable `withNativeCompilation`.
-- It is [not hard][2] to get a small variant using `override`.
+Command: `nixpkgs-review pr 460915 --additional-package postgresql14Packages.vectorchord.tests --additional-package postgresql17Packages.vectorchord.tests --additional-package postgresql16Packages.vectorchord.tests --additional-package postgresql18Packages.vectorchord.tests --additional-package postgresql15Packages.vectorchord.tests`
+Commit: `d350aeeb1a02cefbd889be42e1f7faa2742ab1cc`
 
-[0]: https://github.com/NixOS/nixpkgs/blob/fde16189feaa6eaa81bcf9fe54988d92145e9d41/pkgs/README.md?plain=1#L27-L50
-[1]: https://github.com/NixOS/nixpkgs/pull/460970#discussion_r2525393097
-[2]: https://github.com/NixOS/nixpkgs/pull/460970#discussion_r2554026626
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql14Packages.vectorchord
+- postgresql14Packages.vectorchord.tests.extension
+- postgresql15Packages.vectorchord
+- postgresql15Packages.vectorchord.tests.extension
+- postgresql16Packages.vectorchord
+- postgresql16Packages.vectorchord.tests.extension
+- postgresqlPackages.vectorchord (postgresql17Packages.vectorchord)
+- postgresql17Packages.vectorchord.tests.extension
+- postgresql18Packages.vectorchord
+- postgresql18Packages.vectorchord.tests.extension
