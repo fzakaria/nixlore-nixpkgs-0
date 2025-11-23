@@ -1,15 +1,15 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ollama: add `syncModels` to remove models not defined in `loadModels`
-Date: Sun, 23 Nov 2025 19:11:43 +0000
-Message-ID: <463358.c3568251161@nixpkgs.nixlore.dev>
-In-Reply-To: <463358@nixpkgs.nixlore.dev>
-References: <463358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taproot-assets: 0.6.1 -> 0.7.0
+Date: Sun, 23 Nov 2025 21:13:43 +0000
+Message-ID: <463541.merged.1763932423@nixpkgs.nixlore.dev>
+In-Reply-To: <463541@nixpkgs.nixlore.dev>
+References: <463541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463358#issuecomment-3568251161
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463541
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work flawlessly for me now with the latest commit.
+Merged into master as a98f368960a921d4fdc048e3a2401d12739bc1f9.
