@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: glib 2.86.1 -> 2.86.2
-Date: Sun, 23 Nov 2025 11:42:39 +0000
-Message-ID: <464240@nixpkgs.nixlore.dev>
+Subject: Update Request: cmake 4.1.2 -> 4.1.3
+Date: Sun, 23 Nov 2025 11:44:56 +0000
+Message-ID: <464241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464241
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +12,23 @@ Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-unstable (25.11)
+- Unstable (25.11)
 
 ### Package name
 
-glib
+cmake
 
 ### Upstream version
 
-2.86.2
+4.1.3
 
 ### Nixpkgs version
 
-2.86.1
+4.1.2
 
 ### Changelog
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.86.1...2.86.2?from_project_id=658
+https://cmake.org/cmake/help/latest/release/4.1.html#id3
 
 ### Additional context
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@lovek323 @7c6f434c @bobby285271 @dasj19 @hedning @jtojnar
+@ttuegel @LnL7
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/464240
+GitHub: https://github.com/NixOS/nixpkgs/issues/464241
