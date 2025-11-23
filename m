@@ -1,27 +1,25 @@
 From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 1.0.78 -> 1.0.104
-Date: Sun, 23 Nov 2025 15:01:44 +0000
-Message-ID: <460710.rc2554135458@nixpkgs.nixlore.dev>
-In-Reply-To: <460710.patch.27d49dfeb41c@nixpkgs.nixlore.dev>
-References: <460710@nixpkgs.nixlore.dev> <460710.patch.27d49dfeb41c@nixpkgs.nixlore.dev>
+Date: Sun, 23 Nov 2025 15:05:10 +0000
+Message-ID: <460710.r3497813697@nixpkgs.nixlore.dev>
+In-Reply-To: <460710@nixpkgs.nixlore.dev>
+References: <460710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#discussion_r2554135458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460710#pullrequestreview-3497813697
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -125,19 +144,53 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> -  postInstall = ''
-> -    wrapProgram $out/bin/opencode \
-> +    mkdir -p $out/lib/opencode
-> +    # Copy the bundled dist directory
-> +    cp -r dist $out/lib/opencode/
-> +
-> +    # Fix WASM paths in worker.ts - use absolute paths to the installed location
-> +    # Main wasm is tree-sitter-<hash>.wasm, language wasms are tree-sitter-<lang>-<hash>.wasm
+I gave it a spin with
+```console
+$ nix run github:delafthi/nixpkgs/push-tqmpyxnlmpyk#opencode
+```
+I was (un)fortunate to discover Bun panicking from an illegal instruction once after quitting the TUI with ctrl+d, but I couldn't reproduce the crash.
 
-Nice commentary in this section
+I also glanced over the changes, shell style is mostly good although I prefer more "why" comments
+
+Just saw that it was merged, haha, oh well. Nothing major, just some style nits that can be sorted out in the future.
+
+Thanks for work getting this updated!
