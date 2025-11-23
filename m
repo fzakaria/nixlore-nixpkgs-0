@@ -1,38 +1,29 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] immich: 2.2.3 -> 2.3.1
-Date: Sun, 23 Nov 2025 15:51:13 +0000
-Message-ID: <464249.r3497865868@nixpkgs.nixlore.dev>
-In-Reply-To: <464249@nixpkgs.nixlore.dev>
-References: <464249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pugio: init at 0.1.4
+Date: Sun, 23 Nov 2025 15:53:02 +0000
+Message-ID: <464238.rc2554168922@nixpkgs.nixlore.dev>
+In-Reply-To: <464238.patch.4fa51d887305@nixpkgs.nixlore.dev>
+References: <464238@nixpkgs.nixlore.dev> <464238.patch.4fa51d887305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464249#pullrequestreview-3497865868
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464238#discussion_r2554168922
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pu/pugio/package.nix b/pkgs/by-name/pu/pugio/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-oAC+GweB4rj1zYcUQj3DfxM4ZE4sGfI+JTKeNXN0rRE=";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} --prefix PATH : ${
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464249 --additional-package immich.tests`
-Commit: `0e894652f3701fa1df0db2235150353096c002f7`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 7 packages built:
-
-- extism-js
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- immich.tests.immich
-- immich.tests.immich-vectorchord-migration
+```suggestion
+    wrapProgram $out/bin/pugio --prefix PATH : ${
+```
