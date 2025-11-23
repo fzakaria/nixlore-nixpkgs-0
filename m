@@ -1,35 +1,39 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: relax go version requirement
-Date: Sun, 23 Nov 2025 14:55:05 +0000
-Message-ID: <464293.patch.bbc98d1704de@nixpkgs.nixlore.dev>
-In-Reply-To: <464293@nixpkgs.nixlore.dev>
-References: <464293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minijail,minijail-tools: refactor and migrate to by-name
+Date: Sun, 23 Nov 2025 14:55:21 +0000
+Message-ID: <464292.r3497820689@nixpkgs.nixlore.dev>
+In-Reply-To: <464292@nixpkgs.nixlore.dev>
+References: <464292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464293/commits/bbc98d1704de23841bbb2a4c1b9e1f0ae9aec70f
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464292#pullrequestreview-3497820689
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/victoriametrics/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index e54c996bb598..864038394899 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -52,9 +52,9 @@ buildGoModule (finalAttrs: {
-     # This appears to be some kind of test server for development purposes only.
-     rm -f app/vmui/packages/vmui/web/{go.mod,main.go}
- 
--    # Allow older go versions
--    sed -i go.mod -e 's/^go .*/go ${finalAttrs.passthru.go.version}/'
--    sed -i vendor/modules.txt -e 's/## explicit; go .*/## explicit; go ${finalAttrs.passthru.go.version}/'
-+    # Relax go version to major.minor
-+    sed -i -E 's/^(go[[:space:]]+[[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+$/\1/' go.mod
-+    sed -i -E 's/^(go[[:space:]]+[[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+$/\1/' vendor/modules.txt
- 
-     # Increase timeouts in tests to prevent failure on heavily loaded builders
-     substituteInPlace lib/storage/storage_test.go \
+This PR migrates the `minijail` and `minijail-tools` packages from the category-based hierarchy to the modern `pkgs/by-name` structure while implementing several modernization improvements.
+
+- Adopts the `finalAttrs` pattern for `minijail` to enable proper self-referencing
+- Migrates to newer `fetchFromGitiles` tag attribute and `pyproject = true` for Python packages
+- Improves robustness with `--replace-fail` for substitutions and removes outdated patterns like `with lib`
+
+### Reviewed changes
+
+Copilot reviewed 3 out of 3 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Removes old package declarations, now handled by by-name structure |
+| pkgs/by-name/mi/minijail/package.nix | Refactored with finalAttrs pattern, updated to use tag attribute, and cleaned up meta attributes |
+| pkgs/by-name/mi/minijail-tools/package.nix | Migrated to pyproject=true, added explicit build-system, improved substitutions, and cleaned up meta attributes |
+
+Comments suppressed due to low confidence (1)
+**pkgs/by-name/mi/minijail-tools/package.nix:23**
+* The `build-system` declaration uses `with python3Packages;` which is inconsistent with the meta attribute cleanup in this PR that removed `with lib`. For consistency with modern Nix best practices and the rest of this PR, this should be written explicitly as `build-system = [ python3Packages.setuptools ];`.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
