@@ -1,62 +1,47 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] webkitgtk: Reflect ABI version in `meta.pkgConfigModules`
-Date: Sun, 23 Nov 2025 14:04:19 +0000
-Message-ID: <464279.patch.51968400b4e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] webkitgtk: Fix RiscV cross-compilation
+Date: Sun, 23 Nov 2025 14:04:20 +0000
+Message-ID: <464279.patch.8e290107e2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <464279@nixpkgs.nixlore.dev>
 References: <464279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464279/commits/51968400b4e7e5e1b47751ea0e99770ed2204c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464279/commits/8e290107e2b65a0d9029fbfac3eabc5f1dbdda7e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ae791c9a01a99895e94220118dd11d14dc78c91)
+(cherry picked from commit 299041e0f5ab6526fc7e9820a4331c11aaa597ae)
 ---
- .../libraries/webkitgtk/default.nix           | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/webkitgtk/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 241fb03eb9b1..01daf10cae82 100644
+index 01daf10cae82..f332ae14b9eb 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -78,16 +78,19 @@
+@@ -76,6 +76,7 @@
+   withLibsecret ? true,
+   systemdSupport ? lib.meta.availableOn clangStdenv.hostPlatform systemd,
    testers,
++  fetchpatch,
  }:
  
-+let
-+  abiVersion =
-+    if lib.versionAtLeast gtk3.version "4.0" then
-+      "6.0"
-+    else
-+      "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}";
-+in
+ let
+@@ -112,6 +113,15 @@ clangStdenv.mkDerivation (finalAttrs: {
+       inherit (builtins) storeDir;
+       inherit (addDriverRunpath) driverLink;
+     })
 +
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
-   version = "2.50.1";
--  name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
--    if lib.versionAtLeast gtk3.version "4.0" then
--      "6.0"
--    else
--      "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"
--  }";
-+  name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
++    # Workaround to fix cross-compilation for RiscV
++    # error: ‘toB3Type’ was not declared in this scope
++    # See: https://bugs.webkit.org/show_bug.cgi?id=271371
++    (fetchpatch {
++      url = "https://salsa.debian.org/webkit-team/webkit/-/raw/debian/2.44.1-1/debian/patches/fix-ftbfs-riscv64.patch";
++      hash = "sha256-MgaSpXq9l6KCLQdQyel6bQFHG53l3GY277WePpYXdjA=";
++      name = "fix_ftbfs_riscv64.patch";
++    })
+   ];
  
-   outputs = [
-     "out"
-@@ -257,9 +260,9 @@ clangStdenv.mkDerivation (finalAttrs: {
-     homepage = "https://webkitgtk.org/";
-     license = licenses.bsd2;
-     pkgConfigModules = [
--      "javascriptcoregtk-4.0"
--      "webkit2gtk-4.0"
--      "webkit2gtk-web-extension-4.0"
-+      "javascriptcoregtk-${abiVersion}"
-+      "webkit2gtk-${abiVersion}"
-+      "webkit2gtk-web-extension-${abiVersion}"
-     ];
-     platforms = platforms.linux ++ platforms.darwin;
-     teams = [ teams.gnome ];
+   nativeBuildInputs = [
