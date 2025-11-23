@@ -1,48 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.iterfzf: modernize
-Date: Sun, 23 Nov 2025 12:40:32 +0000
-Message-ID: <464250.patch.accd7f6c6e8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.iterfzf: limit to linux
+Date: Sun, 23 Nov 2025 12:40:33 +0000
+Message-ID: <464250.patch.80d3a31d031a@nixpkgs.nixlore.dev>
 In-Reply-To: <464250@nixpkgs.nixlore.dev>
 References: <464250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464250/commits/accd7f6c6e8e6dd3933cc9683e4b878d22101aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464250/commits/80d3a31d031aa36820d60179c7fb7e5d24ccea5c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/iterfzf/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/iterfzf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/iterfzf/default.nix b/pkgs/development/python-modules/iterfzf/default.nix
-index ab25c02a5852..31340602e1ed 100644
+index 31340602e1ed..a5fa4ce62614 100644
 --- a/pkgs/development/python-modules/iterfzf/default.nix
 +++ b/pkgs/development/python-modules/iterfzf/default.nix
-@@ -6,7 +6,6 @@
-   fzf,
-   packaging,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -15,8 +14,6 @@ buildPythonPackage rec {
-   version = "1.8.0.62.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "dahlia";
-     repo = "iterfzf";
-@@ -56,7 +53,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Pythonic interface to fzf, a CLI fuzzy finder";
-     homepage = "https://github.com/dahlia/iterfzf";
--    changelog = "https://github.com/dahlia/iterfzf/releases/tag/${version}";
-+    changelog = "https://github.com/dahlia/iterfzf/releases/tag/${src.tag}";
+@@ -56,6 +56,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/dahlia/iterfzf/releases/tag/${src.tag}";
      license = lib.licenses.gpl3Only;
      maintainers = with lib.maintainers; [ fab ];
-     platforms = lib.platforms.unix;
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux;
+   };
+ }
