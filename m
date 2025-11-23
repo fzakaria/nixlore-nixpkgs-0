@@ -1,54 +1,83 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.django-allauth: 65.12.0 -> 65.13.1
-Date: Sun, 23 Nov 2025 22:47:54 +0000
-Message-ID: <464405.patch.62b240f69b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] paperless-ngx: 2.19.6 -> 2.20.0
+Date: Sun, 23 Nov 2025 22:47:55 +0000
+Message-ID: <464405.patch.5dbfc1d404b5@nixpkgs.nixlore.dev>
 In-Reply-To: <464405@nixpkgs.nixlore.dev>
 References: <464405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464405/commits/62b240f69b23aa840e5ae1ed57b153a277a062a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464405/commits/5dbfc1d404b531835426d5065b1e8a95b4286884
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/allauth/django-allauth/compare/65.12.0...65.13.1
-
-Changelog: https://codeberg.org/allauth/django-allauth/src/tag/65.13.1/ChangeLog.rst
+Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.20.0
 ---
- .../development/python-modules/django-allauth/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/paperless-ngx/package.nix | 26 ++++++-----------------
+ 1 file changed, 7 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index 62fee3d42d39..27c8896e8af1 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -41,7 +41,7 @@
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index 4fdff16bd581..26151ee97a9b 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -28,13 +28,13 @@
+   xorg,
+ }:
+ let
+-  version = "2.19.6";
++  version = "2.20.0";
  
- buildPythonPackage rec {
-   pname = "django-allauth";
--  version = "65.12.0";
-+  version = "65.13.1";
-   pyproject = true;
- 
-   src = fetchFromGitea {
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "allauth";
-     repo = "django-allauth";
-     tag = version;
--    hash = "sha256-LM9XU8oMzg2WlYnwPmmZY+8gzZWT1br2ciZ7gCTbH7I=";
-+    hash = "sha256-tmCOJ15l8UnvFZFCiqH2ACBeIEDqYKNwf9gkCUHTKPE=";
+   src = fetchFromGitHub {
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     tag = "v${version}";
+-    hash = "sha256-nHLsA5hmAFkOAEQU/xD+hllwtc2SyBtns5auCNm9KNg=";
++    hash = "sha256-uf6/cl41lp2zEp3+gTbTYQlJcM3bdLTtOo+vEUrGIco=";
    };
  
-   nativeBuildInputs = [ gettext ];
-@@ -69,6 +69,10 @@ buildPythonPackage rec {
-   '';
+   python = python3.override {
+@@ -80,7 +80,7 @@ let
+     pnpmDeps = pnpm.fetchDeps {
+       inherit (finalAttrs) pname version src;
+       fetcherVersion = 2;
+-      hash = "sha256-lxZOwt+/ReU7m7he0iJSt5HqaPkRksveCgvDG7uodjA=";
++      hash = "sha256-JqFkA8t5D0SmhlKwhiKIztzWGXf+vO0Ro1ABVGXVzS8=";
+     };
  
-   optional-dependencies = {
-+    headless = [
-+      pyjwt
-+    ]
-+    ++ pyjwt.optional-dependencies.crypto;
-     headless-spec = [ pyyaml ];
-     idp-oidc = [
-       oauthlib
+     nativeBuildInputs = [
+@@ -168,11 +168,10 @@ python.pkgs.buildPythonApplication rec {
+ 
+   pythonRelaxDeps = [
+     "django-allauth"
+-    "django-cors-headers"
+-    "drf-spectacular-sidecar"
+-    "filelock"
+-    "ocrmypdf"
++    "python-dotenv"
+     "redis"
++    # requested by maintainer
++    "ocrmypdf"
+   ];
+ 
+   dependencies =
+@@ -185,18 +184,7 @@ python.pkgs.buildPythonApplication rec {
+       concurrent-log-handler
+       dateparser
+       django
+-      # django-allauth version 65.9.X not yet supported
+-      # See https://github.com/paperless-ngx/paperless-ngx/issues/10336
+-      (django-allauth.overrideAttrs (
+-        new: prev: rec {
+-          version = "65.7.0";
+-          src = prev.src.override {
+-            tag = version;
+-            hash = "sha256-1HmEJ5E4Vp/CoyzUegqQXpzKUuz3dLx2EEv7dk8fq8w=";
+-          };
+-          patches = [ ];
+-        }
+-      ))
++      django-allauth
+       django-auditlog
+       django-cachalot
+       django-celery-results
