@@ -1,38 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/nginx: add support for PQ key exchanges in TLS1.3
-Date: Sun, 23 Nov 2025 17:48:31 +0000
-Message-ID: <464333.patch.788e084c8525@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] haproxy: remove quictls support
+Date: Sun, 23 Nov 2025 17:48:32 +0000
+Message-ID: <464333.patch.c557ebe0dba6@nixpkgs.nixlore.dev>
 In-Reply-To: <464333@nixpkgs.nixlore.dev>
 References: <464333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464333/commits/788e084c8525cd1037304f0a2cb4f5976a2d1f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464333/commits/c557ebe0dba620cf9a29071fff5d9d6f65ab8df5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Mozilla Server-Side TLS guide is lagging quite a bit, because since
-OpenSSL 3.5.0 we can provide hybrid key exchanges, that hopefully protect
-against "store now, decrypt later" attacks, that could be applied once
-capable quantum computers eventually come into existance.
----
- nixos/modules/services/web-servers/nginx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+QuicTLS was a fork of OpenSSL which ended development in April 2025 and
+is stuck at an OpenSSL 3.3.0 base commit.
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 2ade07b09eca..e557ee92f7a7 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -205,9 +205,9 @@ let
-             ${optionalString (cfg.sslDhparam != null) "ssl_dhparam ${cfg.sslDhparam};"}
- 
-             ${optionalString cfg.recommendedTlsSettings ''
--              # Keep in sync with https://ssl-config.mozilla.org/#server=nginx&config=intermediate
-+              # Consider https://ssl-config.mozilla.org/#server=nginx&config=intermediate as the lower bound
- 
--              ssl_ecdh_curve X25519:prime256v1:secp384r1;
-+              ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384";
-               ssl_session_timeout 1d;
-               ssl_session_cache shared:SSL:10m;
-               # Breaks forward secrecy: https://github.com/mozilla/server-side-tls/issues/135
+The resulting QUIC functionality has been merged into and released in
+OpenSSL 3.5.0.
+---
+ pkgs/by-name/ha/haproxy/package.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
+index 0998f1f775c6..67a6bbe0ffc9 100644
+--- a/pkgs/by-name/ha/haproxy/package.nix
++++ b/pkgs/by-name/ha/haproxy/package.nix
+@@ -2,18 +2,16 @@
+   useLua ? true,
+   usePcre ? true,
+   withPrometheusExporter ? true,
+-  sslLibrary ? "quictls",
++  sslLibrary ? "openssl",
+   stdenv,
+   lib,
+   fetchurl,
+-  fetchpatch,
+   nixosTests,
+   zlib,
+   libxcrypt,
+   aws-lc,
+   libressl,
+   openssl,
+-  quictls,
+   wolfssl,
+   lua5_4,
+   pcre2,
+@@ -23,7 +21,6 @@ assert lib.assertOneOf "sslLibrary" sslLibrary [
+   "aws-lc"
+   "libressl"
+   "openssl"
+-  "quictls"
+   "wolfssl"
+ ];
+ let
+@@ -32,7 +29,6 @@ let
+       aws-lc
+       libressl
+       openssl
+-      quictls
+       ;
+     wolfssl = wolfssl.override {
+       variant = "haproxy";
