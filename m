@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm-gemini: 0.26.1 -> 0.27
-Date: Mon, 24 Nov 2025 01:58:24 +0000
-Message-ID: <464434.patch.942178c95fd2@nixpkgs.nixlore.dev>
-In-Reply-To: <464434@nixpkgs.nixlore.dev>
-References: <464434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 0.9.15 -> 0.9.16
+Date: Mon, 24 Nov 2025 02:01:29 +0000
+Message-ID: <464273.c3568683097@nixpkgs.nixlore.dev>
+In-Reply-To: <464273@nixpkgs.nixlore.dev>
+References: <464273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464434/commits/942178c95fd27e80bcb6f8354407ea33c1855596
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464273#issuecomment-3568683097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-gemini/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@L-Trump wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/llm-gemini/default.nix b/pkgs/development/python-modules/llm-gemini/default.nix
-index ababb314c714..7966c2d6a145 100644
---- a/pkgs/development/python-modules/llm-gemini/default.nix
-+++ b/pkgs/development/python-modules/llm-gemini/default.nix
-@@ -15,14 +15,14 @@
- }:
- buildPythonPackage rec {
-   pname = "llm-gemini";
--  version = "0.26.1";
-+  version = "0.27";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "simonw";
-     repo = "llm-gemini";
-     tag = version;
--    hash = "sha256-HZUbO1R8qVc4iuRNs9ezR9dnjjAy+s8g0TTlfOCyeVc=";
-+    hash = "sha256-BkMLldozPv1yj5+02U6SW16x2mg0EdJJCVlXvj0gQpo=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
