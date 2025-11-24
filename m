@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vaultwarden_1.33.2_=E2=86=92_1.34.3?=
-Date: Mon, 24 Nov 2025 03:35:03 +0000
-Message-ID: <451030.closed.1763955303@nixpkgs.nixlore.dev>
-In-Reply-To: <451030@nixpkgs.nixlore.dev>
-References: <451030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF/OVMF-cloud-hypervisor: Add cloud-hypervisor OVMF support for `aarch64`
+Date: Mon, 24 Nov 2025 09:11:06 +0000
+Message-ID: <450675.c3569665506@nixpkgs.nixlore.dev>
+In-Reply-To: <450675@nixpkgs.nixlore.dev>
+References: <450675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451030
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450675#issuecomment-3569665506
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SigmaSquadron @alyssais @adamcstephens Can I request another round of review; I've moved away from using the OVMF package for cloud-hypervisor now and set up a standalone derivation.
