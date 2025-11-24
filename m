@@ -1,27 +1,52 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/51] haskellPackages: stackage LTS 24.16 -> LTS 24.19
-Date: Mon, 24 Nov 2025 12:14:57 +0000
-Message-ID: <460624.c3570504037@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 14:27:48 +0000
+Message-ID: <460624.c3571067357@nixpkgs.nixlore.dev>
 In-Reply-To: <460624@nixpkgs.nixlore.dev>
 References: <460624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624#issuecomment-3570504037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460624#issuecomment-3571067357
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the calendar my spot in the rotation starts today and I am taking over from @maralorn. I didn't see any handover two weeks ago and couldn't find any other documentation on where things stand, so I looked into it:
+Everything for this branch except the [`haskell.packages.ghc984.haskell-language-server` failure](https://hydra.nixos.org/build/314122209/nixlog/1) has fixes merged or in PRs already. The latter fails with:
 
-- This PR will not make it into 25.11 anymore, because staging has already branched off. That's unless we backport this to staging-25.11 after merge.
-- We have full visibility right now, but I don't think notifications for build failures have been sent already. I'm not sure whether that's needed at all, because:
-  - `echidna` was already broken last cycle, I believe, we'll just need to mark it as broken on the top-level.
-  - HLS and hlint need to be fixed
-  - I think I already saw PRs for `taffybar` and some static stuff somewhere in my list of notifications
-  
-  -> We should be on our way to fix these things already.
-- From the compiler side, the following will likely be on the list for this cycle:
-  - According to https://discourse.haskell.org/t/ghc-9-12-3-rc2-is-now-available/13252, GHC 9.12.3 might be released this week.
-  - GHC 9.14.1-rc2 was released 18d ago (https://discourse.haskell.org/t/ghc-9-14-1-rc2-is-now-available/13231), so maybe it will be ready as well soon-ish. We already have https://github.com/NixOS/nixpkgs/pull/463978 working on this.
-- Since we're at the beginning of the 26.05 cycle with this now, I'd like to get https://github.com/NixOS/nixpkgs/pull/445672 merged and then iterate on it later. We might even bump the default GHC version for `pkgsStatic` now, although I haven't fully grasped the concerns in https://github.com/NixOS/nixpkgs/pull/445672#issuecomment-3567800782, yet.
+```
+Warning:
+    This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.
+      package stylish-haskell (stylish-haskell-0.14.6.0-4VhMq1uGahLJ7qA3wPHBy9) requires regex-tdfa-1.3.2.5-7dkScWcVpzn3V2HwE9STa9
+      package hls-plugin-api (hls-plugin-api-2.12.0.0-5wixVw5qXZp1kc03B11Qwa) requires regex-tdfa-1.3.2.5-7dkScWcVpzn3V2HwE9STa9
+      package ghcide (ghcide-2.12.0.0-CcuavIhfkAeJYLOeGg22WJ) requires regex-tdfa-1.3.2.5-7dkScWcVpzn3V2HwE9STa9
+      package haskell-language-server (haskell-language-server-2.12.0.0) requires regex-tdfa-1.3.2.5-EDTc5eeC5AT3KJl322Zytc
+      package haskell-language-server (haskell-language-server-2.12.0.0) requires regex-tdfa-1.3.2.5-EDTc5eeC5AT3KJl322Zytc
+      package haskell-language-server (haskell-language-server-2.12.0.0) requires regex-tdfa-1.3.2.5-EDTc5eeC5AT3KJl322Zytc
+      package haskell-language-server (haskell-language-server-2.12.0.0) requires regex-tdfa-1.3.2.5-EDTc5eeC5AT3KJl322Zytc
+      package haskell-language-server (haskell-language-server-2.12.0.0) requires regex-tdfa-1.3.2.5-EDTc5eeC5AT3KJl322Zytc
+      package haskell-language-server (haskell-language-server-2.12.0.0) requires regex-tdfa-1.3.2.5-EDTc5eeC5AT3KJl322Zytc
+```
+
+Of course, this fails only in hydra again, not locally for me.
+
+`nix-diff` has this to say:
+
+```
+- /nix/store/v38ps9bf4w9489isagi2mz4dc2gf32jj-regex-tdfa-1.3.2.5.drv:{out}
++ /nix/store/dybfjbsig2limjcpbda48gv7wfga3bfj-regex-tdfa-1.3.2.5.drv:{out}
+• The input derivation named `doctest-parallel-0.4` differs
+  - /nix/store/z9qw7bhik77pw8kqlvavm7w59mzfi5wh-doctest-parallel-0.4.drv:{out}
+  + /nix/store/azkbq5nb2080qlkbzva1ylj0cqip5hvg-doctest-parallel-0.4.drv:{out}
+  • The set of input derivation names do not match:
+      - Cabal-3.10.3.0
+      + Cabal-3.14.2.0
+  • The input derivation named `ghc-exactprint-1.8.0.0` differs
+    - /nix/store/sp984kn6n561j0kg1laac2bypkg65q4v-ghc-exactprint-1.8.0.0.drv:{out}
+    + /nix/store/kxg8vn6811qsmnhi08zc3ixv9nw6h86l-ghc-exactprint-1.8.0.0.drv:{out}
+    • The set of input derivation names do not match:
+        - Cabal-syntax-3.10.3.0
+        + Cabal-syntax-3.14.2.0
+```
+
+I didn't go further, yet.
