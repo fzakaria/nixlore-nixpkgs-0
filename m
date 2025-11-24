@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] quictls: remove; nginx/angie: remove quic flavors; haproxy: migrate to openssl
-Date: Mon, 24 Nov 2025 12:38:38 +0000
-Message-ID: <464333.c3570591595@nixpkgs.nixlore.dev>
-In-Reply-To: <464333@nixpkgs.nixlore.dev>
-References: <464333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.103.2 -> 1.103.7
+Date: Mon, 24 Nov 2025 12:44:37 +0000
+Message-ID: <464549.c3570617277@nixpkgs.nixlore.dev>
+In-Reply-To: <464549@nixpkgs.nixlore.dev>
+References: <464549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464333#issuecomment-3570591595
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464549#issuecomment-3570617277
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still trying to get this to run, which it currently does not.
+Successfully created backport PR for `release-25.05`:
+- #464572
