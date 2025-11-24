@@ -1,17 +1,15 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "PigeonF" <PigeonF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_dockerTools:_preserve_xattrs_from_buildImage_ro?= =?utf-8?q?ot-layer_and_layeredIm=E2=80=A6?=
-Date: Mon, 24 Nov 2025 17:58:25 +0000
-Message-ID: <463986.r3501596491@nixpkgs.nixlore.dev>
-In-Reply-To: <463986@nixpkgs.nixlore.dev>
-References: <463986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] committed: 1.1.7 -> 1.1.8
+Date: Mon, 24 Nov 2025 18:16:22 +0000
+Message-ID: <463982.c3572113437@nixpkgs.nixlore.dev>
+In-Reply-To: <463982@nixpkgs.nixlore.dev>
+References: <463982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463986#pullrequestreview-3501596491
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463982#issuecomment-3572113437
+X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jhol <jhol@users.noreply.github.com>
+@Aleksanaa I believe this broke builds on darwin (at least when I try to run this locally on my macbook running macOS Sequoia). I have pushed a fix to #464641.
