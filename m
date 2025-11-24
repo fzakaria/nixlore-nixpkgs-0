@@ -1,27 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "thrix" <thrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
-Date: Mon, 24 Nov 2025 12:21:06 +0000
-Message-ID: <455502.rc2556085023@nixpkgs.nixlore.dev>
-In-Reply-To: <455502.rc2555997603@nixpkgs.nixlore.dev>
-References: <455502@nixpkgs.nixlore.dev> <455502.rc2555997603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toolhive: 0.0.47 -> 0.6.6
+Date: Mon, 24 Nov 2025 16:04:24 +0000
+Message-ID: <455147.c3571553690@nixpkgs.nixlore.dev>
+In-Reply-To: <455147@nixpkgs.nixlore.dev>
+References: <455147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2556085023
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455147#issuecomment-3571553690
+X-GitHub-Login: thrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/corepack/package.nix b/pkgs/by-name/co/corepack/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +  nativeInstallCheckInputs = [
-> +    cacert
-> +    versionCheckHook
-> +  ];
-> +  # Built-in SQLite support is only available in Node.js 22+, and required to run the tests.
-> +  preInstallCheck = lib.optional (lib.versionAtLeast nodejs.version "22") ''
-> +    # Exclude test files that require internet access.
-> +    NOCK_ENV=replay yarn test --reporter tap --exclude tests/config.test.ts --exclude tests/Use.test.ts
-
-Your suggestion doesn't work as is (`env.NOCK_ENV=replay: command not found`)
+Oh wow, first update, how nice, checking!
