@@ -1,44 +1,83 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "galderz" <galderz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librewolf-bin-unwrapped: 146.0-2 -> 146.0.1-1
-Date: Mon, 24 Nov 2025 05:13:02 +0000
-Message-ID: <464467.patch.611cba7f51aa@nixpkgs.nixlore.dev>
-In-Reply-To: <464467@nixpkgs.nixlore.dev>
-References: <464467@nixpkgs.nixlore.dev>
+Subject: istat-menus: Changed hash?
+Date: Mon, 24 Nov 2025 05:17:24 +0000
+Message-ID: <464468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464467/commits/611cba7f51aa07ff4a950d1723ca607491f77fd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464468
+X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index 5ac15e4bb40a..aafdbef2351c 100644
---- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-@@ -37,7 +37,7 @@ let
- 
-   pname = "librewolf-bin-unwrapped";
- 
--  version = "146.0-2";
-+  version = "146.0.1-1";
- in
- 
- stdenv.mkDerivation {
-@@ -47,9 +47,9 @@ stdenv.mkDerivation {
-     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
-     hash =
-       {
--        i686-linux = "sha256-DX/rhbw0DTjPx9YdyoV4WlmaxB0sr8KkVYN5ZIJoY9k=";
--        x86_64-linux = "sha256-D2GUP0o9Qjw+tK2e0yGIh+RB808qpEP3QvGxMt4xeuw=";
--        aarch64-linux = "sha256-G0v52TTVPve32g9IxWgv/8niuI8hcz8/8Kc77CSP9pw=";
-+        i686-linux = "sha256-Z8dQhYH3PuKI2vXQ2nQ4CmyNyDxtAirX0YVxI0r5n3w=";
-+        x86_64-linux = "sha256-pRpSHAkLQpg80pOfUBvGBujr4fDDg4wpltVIw9wrlBE=";
-+        aarch64-linux = "sha256-BTqzBAohy+kcWou2WKStoAykcqV1DYfLRNbjUF/TTIY=";
-       }
-       .${stdenv.hostPlatform.system} or throwSystem;
-   };
+- Unstable (25.11)
+
+### Describe the bug
+
+I'm failing to install istat-menus:
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/pcbrinnpyx655nxc0jzmd38yb1ckhx7w-iStatMenus7.10.4.zip.drv':
+         specified: sha256-9fw0J492ywzuKXGR47WAjL6IROCRByCn7KsbQecUU+w=
+            got:    sha256-sybNq3l6xcqocl0izmy1dL6i0D7YQ2FaOH5nf0maM3A=
+```
+
+Has the zip file changed?
+
+### Steps to reproduce
+
+Try to install istat-menus
+
+### Expected behaviour
+
+It should install fine
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.1.0, macOS 26.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.13.2) 2.32.4`
+ - nixpkgs: `/nix/store/hbmffmfg8gnp2ahfw29w1y4avzqsliyn-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/464468
