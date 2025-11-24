@@ -1,12 +1,12 @@
 From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: 2025.3 -> 2025.4
-Date: Mon, 24 Nov 2025 17:42:39 +0000
-Message-ID: <464568.r3501542674@nixpkgs.nixlore.dev>
-In-Reply-To: <464568@nixpkgs.nixlore.dev>
-References: <464568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmolcas: 25.05 -> 25.10
+Date: Mon, 24 Nov 2025 17:42:50 +0000
+Message-ID: <464566.r3501543176@nixpkgs.nixlore.dev>
+In-Reply-To: <464566@nixpkgs.nixlore.dev>
+References: <464566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464568#pullrequestreview-3501542674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464566#pullrequestreview-3501543176
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
