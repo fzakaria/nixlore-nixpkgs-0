@@ -1,58 +1,28 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fetchgit: use __structuredAttrs = true
-Date: Mon, 24 Nov 2025 06:05:37 +0000
-Message-ID: <464475.patch.982cafd8c688@nixpkgs.nixlore.dev>
-In-Reply-To: <464475@nixpkgs.nixlore.dev>
-References: <464475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-q-cli: 1.19.6 -> 1.19.7
+Date: Mon, 24 Nov 2025 06:05:39 +0000
+Message-ID: <464182.c3569048172@nixpkgs.nixlore.dev>
+In-Reply-To: <464182@nixpkgs.nixlore.dev>
+References: <464182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475/commits/982cafd8c688537902af8207bde725d901dbf594
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464182#issuecomment-3569048172
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgit/builder.sh  | 2 ++
- pkgs/build-support/fetchgit/default.nix | 8 +++++++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+@jamesward wants to merge this PR.
 
-diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
-index 704f14598dea..b4c2f67830b1 100644
---- a/pkgs/build-support/fetchgit/builder.sh
-+++ b/pkgs/build-support/fetchgit/builder.sh
-@@ -4,6 +4,8 @@
- # - revision specified and remote without HEAD
- #
- 
-+source "$NIX_ATTRS_SH_FILE"
-+
- echo "exporting $url (rev $rev) into $out"
- 
- runHook preFetch
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index 7a8f689df439..de4be2096413 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -133,6 +133,8 @@ lib.makeOverridable (
- 
-         derivationArgs
-         // {
-+          __structuredAttrs = true;
-+
-           inherit name;
- 
-           builder = ./builder.sh;
-@@ -225,7 +227,11 @@ lib.makeOverridable (
-               "FETCHGIT_HTTP_PROXIES"
-             ];
- 
--          inherit preferLocalBuild meta allowedRequisites;
-+          outputChecks.out = {
-+            ${if allowedRequisites != null then "allowedRequisites" else null} = allowedRequisites;
-+          };
-+
-+          inherit preferLocalBuild meta;
- 
-           passthru = {
-             gitRepoUrl = url;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jamesward is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
