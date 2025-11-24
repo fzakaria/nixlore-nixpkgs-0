@@ -1,15 +1,16 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fabric-servers: init at 1.14-1.21.8
-Date: Fri, 21 Nov 2025 14:21:15 +0000
-Message-ID: <432803.c3563222749@nixpkgs.nixlore.dev>
-In-Reply-To: <432803@nixpkgs.nixlore.dev>
-References: <432803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava-dashboards: init at 0.0.0.dev20250929
+Date: Mon, 24 Nov 2025 12:05:20 +0000
+Message-ID: <432770.c3570469217@nixpkgs.nixlore.dev>
+In-Reply-To: <432770@nixpkgs.nixlore.dev>
+References: <432770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432803#issuecomment-3563222749
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432770#issuecomment-3570469217
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the maintainers are very busy during the release cycle. If you want this to get merged sooner, you might consider pinning the PR in [the Element room](https://app.element.io/#/room/#review-requests:nixos.org)
+Thank you!
+fava-dashboards added in #461703
