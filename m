@@ -1,26 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: add a few missing build-time options
-Date: Mon, 24 Nov 2025 13:50:36 +0000
-Message-ID: <446397.rc2556367524@nixpkgs.nixlore.dev>
-In-Reply-To: <446397.patch.70a87b6c7251@nixpkgs.nixlore.dev>
-References: <446397@nixpkgs.nixlore.dev> <446397.patch.70a87b6c7251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixODBCDrivers.sqlite: fix build with gcc15
+Date: Mon, 24 Nov 2025 18:40:43 +0000
+Message-ID: <446335.r3501740226@nixpkgs.nixlore.dev>
+In-Reply-To: <446335@nixpkgs.nixlore.dev>
+References: <446335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446397#discussion_r2556367524
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446335#pullrequestreview-3501740226
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-> @@ -3,7 +3,10 @@
->    stdenv,
->    fetchFromGitHub,
->    cmake,
-> -  enableAvx2 ? false,
-> +  openssl,
-> +  enableSIMD ? false,
+Approved.
 
-Default should be true??
-
-https://github.com/stephenberry/glaze/blob/main/CMakeLists.txt#L58
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
