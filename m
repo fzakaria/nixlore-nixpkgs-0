@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland-protocols: 1.45 -> 1.46
-Date: Mon, 24 Nov 2025 01:34:16 +0000
-Message-ID: <464429.patch.2be13436c3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <464429@nixpkgs.nixlore.dev>
-References: <464429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dfmt: migrate to pyproject build
+Date: Mon, 24 Nov 2025 01:35:44 +0000
+Message-ID: <464418.rc2554480819@nixpkgs.nixlore.dev>
+In-Reply-To: <464418.patch.dfe9e8f33796@nixpkgs.nixlore.dev>
+References: <464418@nixpkgs.nixlore.dev> <464418.patch.dfe9e8f33796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464429/commits/2be13436c3eac0656a1dd74d777e3f2c3aabd2d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464418#discussion_r2554480819
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/protocols.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/df/dfmt/package.nix b/pkgs/by-name/df/dfmt/package.nix
+> @@ -1,31 +1,33 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "poetry.masonry.api" "poetry.core.masonry.api" \
+> +      --replace-fail "poetry>=0.12" "poetry-core>=1.0.0"
+> +  '';
+> +
+> +  build-system = [ python3Packages.poetry-core ];
+> +
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 1e2e1aaa889d..93117b7e9872 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wayland-protocols";
--  version = "1.45";
-+  version = "1.46";
- 
-   doCheck =
-     stdenv.hostPlatform == stdenv.buildPlatform
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/wayland/${finalAttrs.pname}/-/releases/${finalAttrs.version}/downloads/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    hash = "sha256-TSsqnj4JnQF9yBB78cM00nu4fZ5K/xmgyNhW0XzUHvA=";
-+    hash = "sha256-/Q3gVqiV+ki9GqXwuN/u1FQQG4i8fhxhqVNCLrcdsWc=";
-   };
- 
-   postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''
+While you are at it, could you also try running test with `pytest test_dfmt.py`?
