@@ -1,20 +1,28 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dwarf-fortress-full
-Date: Mon, 24 Nov 2025 08:24:38 +0000
-Message-ID: <463961.c3569482243@nixpkgs.nixlore.dev>
-In-Reply-To: <463961@nixpkgs.nixlore.dev>
-References: <463961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2025-10-31 -> 0-unstable-2025-11-20
+Date: Mon, 24 Nov 2025 08:33:35 +0000
+Message-ID: <463787.c3569521884@nixpkgs.nixlore.dev>
+In-Reply-To: <463787@nixpkgs.nixlore.dev>
+References: <463787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463961#issuecomment-3569482243
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463787#issuecomment-3569521884
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Give #464497 a shot, it's working against latest master for me.
+@eljamm wants to merge this PR.
 
-```
-NIXPKGS_ALLOW_UNFREE=1 nix-build -A dwarf-fortress-full
-/nix/store/zs3jb63cnwpnwnkkxhg2ink5bp5p9hsj-dwarf-fortress-full
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
