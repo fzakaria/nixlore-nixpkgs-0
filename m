@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 3.4.4 -> 3.5.1
-Date: Mon, 24 Nov 2025 20:18:15 +0000
-Message-ID: <464691.patch.610151214d42@nixpkgs.nixlore.dev>
-In-Reply-To: <464691@nixpkgs.nixlore.dev>
-References: <464691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootik: 0.19.7 -> 0.20.1
+Date: Mon, 24 Nov 2025 20:18:19 +0000
+Message-ID: <464600.c3572562654@nixpkgs.nixlore.dev>
+In-Reply-To: <464600@nixpkgs.nixlore.dev>
+References: <464600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464691/commits/610151214d4220de33e3e4b9fda7f55966000d26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464600#issuecomment-3572562654
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcsfuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gc/gcsfuse/package.nix b/pkgs/by-name/gc/gcsfuse/package.nix
-index 7d0494036f68..7a226535fd0c 100644
---- a/pkgs/by-name/gc/gcsfuse/package.nix
-+++ b/pkgs/by-name/gc/gcsfuse/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gcsfuse";
--  version = "3.4.4";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    hash = "sha256-UeYKgxBdxH7GQmPeO82CKR1RWzWCYCSUUc0nQX5VLjg=";
-+    hash = "sha256-hC8/vgngJ4lLF02uV1MurZyRG7dpcEg9gcZr+HWzaNE=";
-   };
- 
-   vendorHash = "sha256-BirzhmYwFSs2poA5tNOlK2bDO71mCkgSck7fE9la2wA=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464600`
+Commit: [`de040cbdbeb6def3055fb08b48b3a0344b60ece6`](https://github.com/NixOS/nixpkgs/commit/de040cbdbeb6def3055fb08b48b3a0344b60ece6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de040cbdbeb6def3055fb08b48b3a0344b60ece6..pull/464600/head))
+Merge: [`a097103a7b278bc0a56fa44889cc7bd127ec457a`](https://github.com/NixOS/nixpkgs/commit/a097103a7b278bc0a56fa44889cc7bd127ec457a)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19647483716
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tootik
