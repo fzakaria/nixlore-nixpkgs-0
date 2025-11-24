@@ -1,27 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nix-daemon-firewall: Add a module to firewall FODs
-Date: Mon, 24 Nov 2025 20:20:17 +0000
-Message-ID: <464613.rc2557616566@nixpkgs.nixlore.dev>
-In-Reply-To: <464613.patch.7ea17890e596@nixpkgs.nixlore.dev>
-References: <464613@nixpkgs.nixlore.dev> <464613.patch.7ea17890e596@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ueberzugpp-2.9.6
+Date: Mon, 24 Nov 2025 20:26:39 +0000
+Message-ID: <464681.c3572591944@nixpkgs.nixlore.dev>
+In-Reply-To: <464681@nixpkgs.nixlore.dev>
+References: <464681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464613#discussion_r2557616566
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464681#issuecomment-3572591944
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nix-daemon-firewall.nix b/nixos/modules/services/system/nix-daemon-firewall.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +    systemd.services.nix-daemon = {
-> +      after = [ "nftables.service" ];
-> +      # Add the cgroup ID to a nft set on daemon start
-> +      serviceConfig.NFTSet = "cgroup:inet:nix_daemon_firewall:nix_daemon";
-> +    };
-> +
-> +    # Generate nftables rules
-> +    networking.nftables.checkRuleset = false; # XXX: Does not work for now, not sure why
+I don't think the Hydra link would be relevant, as the failure you're having is
 
-I think this is likely because we use lkl for checking ruleset and it uses a fairly old linux kernel that might not support all nftables features that you are using here.
+```
+CMake Error at /nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/share/cmake-3.31/Modules/FindCUDAToolkit.cmake:896 (message):
+  Could not find nvcc, please set CUDAToolkit_ROOT.
+```
+
+In other words, a CUDA-related issue. Probably @NixOS/cuda-maintainers will be able to help you?
