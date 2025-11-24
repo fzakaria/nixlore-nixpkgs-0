@@ -1,81 +1,70 @@
 From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/clamav: add test for using tcp sockets
-Date: Mon, 24 Nov 2025 15:52:06 +0000
-Message-ID: <464614.patch.aa8136d04c1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/clamav: fix TCP listening with socket activation
+Date: Mon, 24 Nov 2025 15:52:07 +0000
+Message-ID: <464614.patch.ab9ea1c05c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <464614@nixpkgs.nixlore.dev>
 References: <464614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464614/commits/aa8136d04c1e6f5decdb8ffe895e7c259fe2981c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464614/commits/ab9ea1c05c9caa10b08232bc63de176ebed1eb2d
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/clamav/default.nix   |  1 +
- nixos/tests/clamav/tcpsocket.nix | 45 ++++++++++++++++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 nixos/tests/clamav/tcpsocket.nix
+ nixos/modules/services/security/clamav.nix | 23 ++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/clamav/default.nix b/nixos/tests/clamav/default.nix
-index 5773402c17ff..f264f61bc992 100644
---- a/nixos/tests/clamav/default.nix
-+++ b/nixos/tests/clamav/default.nix
-@@ -2,4 +2,5 @@
- 
+diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
+index a844c4e78db3..f40b24df9c60 100644
+--- a/nixos/modules/services/security/clamav.nix
++++ b/nixos/modules/services/security/clamav.nix
+@@ -20,6 +20,9 @@ let
+   fangfrischConfigFile = pkgs.writeText "fangfrisch.conf" ''
+     ${lib.generators.toINI { } cfg.fangfrisch.settings}
+   '';
++
++  tcpEnabled = cfg.daemon.settings ? TCPSocket;
++  tcpAddrs = lib.toList (cfg.daemon.settings.TCPAddr or (if tcpEnabled then [ "any" ] else [ ]));
+ in
  {
-   clamonacc = runTest ./clamonacc.nix;
-+  tcpsocket = runTest ./tcpsocket.nix;
- }
-diff --git a/nixos/tests/clamav/tcpsocket.nix b/nixos/tests/clamav/tcpsocket.nix
-new file mode 100644
-index 000000000000..26b18c1b8ccb
---- /dev/null
-+++ b/nixos/tests/clamav/tcpsocket.nix
-@@ -0,0 +1,45 @@
-+# Test ClamAV with TCP sockets enabled.
-+
-+{ lib, pkgs, ... }:
-+{
-+  name = "clamav";
-+  nodes = {
-+    machine = {
-+      imports = [ ./definition.nix ];
-+
-+      services.clamav.daemon = {
-+        enable = true;
-+        settings = {
-+          LogTime = true;
-+          LogClean = true;
-+          LogVerbose = true;
-+          ExtendedDetectionInfo = true;
-+          ExitOnOOM = true;
-+          TCPSocket = 3310;
-+          TCPAddr = [ "127.0.0.1" ];
-+        };
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    machine.wait_for_unit("default.target")
-+
-+    machine.succeed("echo CLAMAVTEST > /opt/testfile")
-+    machine.succeed("echo OK > /opt/ok")
-+
-+    # Check connection over TCP works
-+    machine.succeed("sed '/LocalSocket/d' /etc/clamav/clamd.conf > tcp.conf")
-+    machine.succeed("clamdscan -c tcp.conf /opt/ok")
-+    machine.fail("clamdscan -c tcp.conf /opt/testfile")
-+
-+    # Check connection over Unix socket works
-+    machine.succeed("sed '/TCP/d' /etc/clamav/clamd.conf > unix.conf")
-+    machine.succeed("clamdscan -c unix.conf /opt/ok")
-+    machine.succeed("clamdscan -c unix.conf --fdpass /opt/ok")
-+    machine.fail("clamdscan -c unix.conf /opt/testfile")
-+    machine.fail("clamdscan -c unix.conf --fdpass /opt/testfile")
-+  '';
-+}
+   imports = [
+@@ -209,6 +212,10 @@ in
+         assertion = cfg.clamonacc.enable -> cfg.daemon.enable;
+         message = "ClamAV on-access scanner requires ClamAV daemon to operate";
+       }
++      {
++        assertion = builtins.length tcpAddrs < 2;
++        message = "ClamAV only supports at most one TCPAddr with socket activation";
++      }
+     ];
+ 
+     environment.systemPackages = [ cfg.package ];
+@@ -257,12 +264,24 @@ in
+       description = "ClamAV Antivirus Slice";
+     };
+ 
+-    systemd.sockets.clamav-daemon = lib.mkIf cfg.daemon.enable {
++    systemd.sockets.clamav-daemon = lib.mkIf (cfg.daemon.enable && cfg.daemon.socketActivation) {
+       description = "Socket for ClamAV daemon (clamd)";
+       wantedBy = [ "sockets.target" ];
+       listenStreams = [
+         cfg.daemon.settings.LocalSocket
+-      ];
++      ]
++      ++ (builtins.map (
++        addr:
++        (
++          if addr == "any" then
++            ""
++          else if lib.hasInfix ":" addr then
++            "[${addr}]:"
++          else
++            "${addr}:"
++        )
++        + (builtins.toString cfg.daemon.settings.TCPSocket)
++      ) tcpAddrs);
+       socketConfig = {
+         SocketUser = clamavUser;
+         SocketGroup = clamavGroup;
