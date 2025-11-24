@@ -1,35 +1,86 @@
 From: "Baptiste JULLIEN" <baptiste.jullien06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add BaptTF
-Date: Mon, 24 Nov 2025 02:44:07 +0000
-Message-ID: <464441.patch.73f725b51cdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hyneview: init at 4.6.2
+Date: Mon, 24 Nov 2025 02:44:08 +0000
+Message-ID: <464441.patch.51838f281e40@nixpkgs.nixlore.dev>
 In-Reply-To: <464441@nixpkgs.nixlore.dev>
 References: <464441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464441/commits/73f725b51cddf96606f0df70d8b41c02c78d95cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464441/commits/51838f281e4078417093c06066778a5ab0d8e58f
 X-GitHub-Login: BaptTF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/hy/hyneview/package.nix | 61 ++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyneview/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a602732ce4eb..f951420ab039 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2910,6 +2910,12 @@
-     githubId = 766221;
-     name = "Ngoc Nguyen";
-   };
-+  BaptTF = {
-+    email = "baptiste.jullien06@gmail.com";
-+    github = "BaptTF";
-+    githubId = 34722625;
-+    name = "Baptiste Jullien";
+diff --git a/pkgs/by-name/hy/hyneview/package.nix b/pkgs/by-name/hy/hyneview/package.nix
+new file mode 100644
+index 000000000000..0c710ff1ae3f
+--- /dev/null
++++ b/pkgs/by-name/hy/hyneview/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++  makeFontsConf,
++  makeDesktopItem,
++  glib,
++  util-linux,
++  ibm-plex,
++}:
++
++let
++  pname = "hyneview";
++  version = "4.6.2";
++
++  src = fetchurl {
++    url = "https://download.diateam.net/hyneview/linux/${version}/DIATEAM_Cyber_Range_hyneview_${version}.AppImage";
++    hash = "sha256-sUHcTlquXvEu8NnQ0L7a5A7azUoO387L2J2X0KiJhFo=";
 +  };
-   barab-i = {
-     email = "barab_i@outlook.com";
-     github = "barab-i";
++
++  desktopItem = makeDesktopItem {
++    name = "hyneview";
++    desktopName = "Hyneview";
++    comment = "Visualization tool for DIATEAM Cyber Range";
++    exec = "hyneview";
++    categories = [ "Development" ];
++  };
++
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  profile =
++    let
++      myFontsConf = makeFontsConf {
++        fontDirectories = [ ibm-plex ];
++      };
++    in
++    ''
++      export LD_PRELOAD="${lib.makeLibraryPath [ glib ]}/libglib-2.0.so.0:${lib.makeLibraryPath [ glib ]}/libgio-2.0.so.0:${lib.makeLibraryPath [ glib ]}/libgmodule-2.0.so.0:${
++        lib.makeLibraryPath [ util-linux ]
++      }/libmount.so.1"
++      export FONTCONFIG_FILE="${myFontsConf}"
++    '';
++
++  extraPkgs = pkgs: [ ];
++
++  extraInstallCommands = ''
++    install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
++  '';
++
++  meta = with lib; {
++    description = "Visualization tool for DIATEAM Cyber Range";
++    homepage = "https://diateam.net/";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ BaptTF ];
++    mainProgram = "hyneview";
++  };
++}
