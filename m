@@ -1,16 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: add options to configure stage 1 and stage 2 boot greetings
-Date: Mon, 24 Nov 2025 20:48:08 +0000
-Message-ID: <464685.c3572666543@nixpkgs.nixlore.dev>
-In-Reply-To: <464685@nixpkgs.nixlore.dev>
-References: <464685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3007.8 -> 3007.9
+Date: Mon, 24 Nov 2025 20:48:17 +0000
+Message-ID: <464642.merged.1764017297@nixpkgs.nixlore.dev>
+In-Reply-To: <464642@nixpkgs.nixlore.dev>
+References: <464642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464685#issuecomment-3572666543
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464642
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bad photo, but seems it breaks formatting? But only for the Stage 1 message. so that's weird.
-https://github.com/user-attachments/assets/88bb90cf-eec3-4357-8f0f-34377ef10483
+Merged into master as ded24926c5e5057eec66d6f098db38f5d843e95d.
