@@ -1,17 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i18next-cli: 1.20.4 -> 1.24.21, link to CHANGELOG.md instead of github release page
-Date: Mon, 24 Nov 2025 07:44:13 +0000
-Message-ID: <464451.r3498717035@nixpkgs.nixlore.dev>
-In-Reply-To: <464451@nixpkgs.nixlore.dev>
-References: <464451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] grub2: apply November security fixes
+Date: Mon, 24 Nov 2025 07:46:56 +0000
+Message-ID: <464059.merged.1763970416@nixpkgs.nixlore.dev>
+In-Reply-To: <464059@nixpkgs.nixlore.dev>
+References: <464059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464451#pullrequestreview-3498717035
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464059
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+Merged into staging-25.05 as a7598b0272bd964e4f6241ebfb486ab74fdde1b2.
