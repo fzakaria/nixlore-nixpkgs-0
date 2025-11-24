@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-view-secret: 0.15.0 -> 0.15.1
-Date: Mon, 24 Nov 2025 23:10:04 +0000
-Message-ID: <464729.patch.7fd05dab7e33@nixpkgs.nixlore.dev>
-In-Reply-To: <464729@nixpkgs.nixlore.dev>
-References: <464729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Pass `env.RUSTFLAGS` only when specified or needed to fix builds
+Date: Mon, 24 Nov 2025 23:10:54 +0000
+Message-ID: <464707.c3573095408@nixpkgs.nixlore.dev>
+In-Reply-To: <464707@nixpkgs.nixlore.dev>
+References: <464707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464729/commits/7fd05dab7e33e40d0d3966e12e5812fae4926c23
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464707#issuecomment-3573095408
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7bf496a7d34e9203227a99aee586804af42140a)
----
- pkgs/by-name/ku/kubectl-view-secret/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @gepbird I just noticed that the package is an ou-of-tree NUR package. Is the shadowing mechanism part of the package definition or part of the rustc behavior?
 
-diff --git a/pkgs/by-name/ku/kubectl-view-secret/package.nix b/pkgs/by-name/ku/kubectl-view-secret/package.nix
-index 529c31ff9804..226496f754dc 100644
---- a/pkgs/by-name/ku/kubectl-view-secret/package.nix
-+++ b/pkgs/by-name/ku/kubectl-view-secret/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-view-secret";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "elsesiy";
-     repo = "kubectl-view-secret";
-     rev = "v${version}";
--    hash = "sha256-MnXVPQGceVjX8IMZNyioecmczv+mx+feCP29zfmLTf0=";
-+    hash = "sha256-JFVW/k+TMsIo24zBqjtpoei6YRW/rgwu0qFEHvZbc1c=";
-   };
- 
--  vendorHash = "sha256-Qil2orjyjv2w7QbbVqVmsOW/TtCK6hHOIPtRZnL0V6k=";
-+  vendorHash = "sha256-WgIDyj3zZK1scXarlVA82FP3FdJs5jSR88OBJhyeWls=";
- 
-   subPackages = [ "./cmd/" ];
- 
+I'm fairly confident it's a rustc behaviour, but I'm not sure how to fully confirm that.
+
+The environment variable is not specific to the package, but for compiling to windows, see https://github.com/NixOS/nixpkgs/issues/139966#issuecomment-1385222547. However in that issue it looks like people are compiling a package to only a single platform, while for `mint-mod-manager` most of it is compiled to x86_64-linux, and a crate gets compiled to windows. (This half cross compilation is necessary, because the binary of the package runs on Linux, but it creates a Windows DLL that will be injected to the game, which is usually running with Steam Proton.)
