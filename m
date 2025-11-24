@@ -1,15 +1,28 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.path=5Fglob:_0.2_=E2=86=92_0.3?=
-Date: Mon, 24 Nov 2025 09:55:07 +0000
-Message-ID: <464452.merged.1763978107@nixpkgs.nixlore.dev>
-In-Reply-To: <464452@nixpkgs.nixlore.dev>
-References: <464452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.48.0 -> 4.50.0
+Date: Mon, 24 Nov 2025 09:55:46 +0000
+Message-ID: <464501.c3569849220@nixpkgs.nixlore.dev>
+In-Reply-To: <464501@nixpkgs.nixlore.dev>
+References: <464501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464452
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464501#issuecomment-3569849220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fde19fc69644c6c51bc4841846510cc4d5efb84.
+@ryand56 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
