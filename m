@@ -1,87 +1,53 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] floorp: fix update.sh
-Date: Mon, 24 Nov 2025 06:27:04 +0000
-Message-ID: <464479.patch.a2c8bbe3d31f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] floorp: 12.2.0 -> 12.7.0
+Date: Mon, 24 Nov 2025 06:27:05 +0000
+Message-ID: <464479.patch.445f3337f684@nixpkgs.nixlore.dev>
 In-Reply-To: <464479@nixpkgs.nixlore.dev>
 References: <464479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464479/commits/a2c8bbe3d31f25e466c2bde633fd7f09a4900121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464479/commits/445f3337f6843eb0583d6e6c62559f67263b3839
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fl/floorp-bin-unwrapped/package.nix       |  1 +
- .../by-name/fl/floorp-bin-unwrapped/update.sh | 30 +++++++++++++++++--
- 2 files changed, 28 insertions(+), 3 deletions(-)
+ .../fl/floorp-bin-unwrapped/sources.json       | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix b/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix
-index 10514ec51d32..b76e14f6d2f4 100644
---- a/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix
-@@ -131,6 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = builtins.attrNames sources;
-     hydraPlatforms = [ ];
-     maintainers = with lib.maintainers; [
-+      caniko
-       christoph-heiss
-     ];
-     mainProgram = "floorp";
-diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh b/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh
-index 3d0b87d688f2..1d352699b56c 100755
---- a/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh
-+++ b/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh
-@@ -4,7 +4,7 @@
- set -e
- 
- dirname="$(dirname "$0")"
--currentVersion=$(nix eval --raw -f . floorp-bin-unwrapped.version)
-+currentVersion=$(nix-shell -p jq --run "jq -r '.version' '$dirname/sources.json'")
- 
- owner=Floorp-Projects
- repo=Floorp
-@@ -14,9 +14,32 @@ release=$(curl -s "https://api.github.com/repos/$owner/$repo/releases/latest")
- latestTag=$(jq -r ".tag_name" <<<"$release")
- latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
- 
-+# Check if version is the same but hashes might have changed
- if [[ "$currentVersion" == "$latestVersion" ]]; then
--    echo "Floorp is up-to-date: ${currentVersion}"
--    exit 0
-+    # Compare all platform hashes to detect asset updates
-+    currentSources=$(jq -c '.sources | to_entries | sort_by(.key) | map(.value.sha256)' "$dirname/sources.json")
-+    latestSources=$(jq -c '
-+      .assets
-+      | map(select(.name | (endswith(".tar.xz") or endswith(".dmg"))))
-+      | map({url: .browser_download_url, sha256: (.digest | split(":").[1])})
-+      | map(
-+          if .url | contains("linux-aarch64") then {key: "aarch64-linux", value: .sha256}
-+          elif .url | contains("linux-x86_64") then {key: "x86_64-linux", value: .sha256}
-+          elif .url | contains("macOS-universal") then [{key: "aarch64-darwin", value: .sha256}, {key: "x86_64-darwin", value: .sha256}]
-+          else null end
-+        )
-+      | flatten
-+      | map(select(. != null))
-+      | sort_by(.key)
-+      | map(.value)
-+    ' <<<"$release")
-+
-+    if [[ "$currentSources" == "$latestSources" ]]; then
-+        echo "Floorp is up-to-date: ${currentVersion}"
-+        exit 0
-+    else
-+        echo "Floorp ${currentVersion} has updated assets"
-+    fi
- fi
- 
- jq '
-@@ -38,6 +61,7 @@ jq '
-           else null end
-         )
-       | flatten
-+      | map(select(. != null))
-       | from_entries
-     )
+diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
+index d7b00a0b0355..17588bf77ae8 100644
+--- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
++++ b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
+@@ -1,21 +1,21 @@
+ {
+-  "version": "12.6.0",
++  "version": "12.7.0",
+   "sources": {
+     "aarch64-linux": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-linux-aarch64.tar.xz",
+-      "sha256": "8a03212a54f1eb2cd6d7634fecf4d01c8de978706ac80f176153a2fdf3a01f68"
++      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-linux-aarch64.tar.xz",
++      "sha256": "d66d9d978902e22dc0c312e1f267e0f2537c8b0427857acb75532ef07b095c9d"
+     },
+     "x86_64-linux": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-linux-x86_64.tar.xz",
+-      "sha256": "e14129dae8cfc5eeb4f1b0c25bd3db480dacc5d3fc89f6308400661f12ee91d0"
++      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-linux-x86_64.tar.xz",
++      "sha256": "8e97cbac7090cc3734eb63ce23e69495a0080dc881c6123b1b3b18bc7b6def62"
+     },
+     "aarch64-darwin": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-macOS-universal.dmg",
+-      "sha256": "343788c76781f864a5e7bdad02f65bf79caf24918ade056215086addaae98135"
++      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-macOS-universal.dmg",
++      "sha256": "fce34267d614417ff2d672214dbc8e3c9577fa9898eecbac5fb3c98bc72bda70"
+     },
+     "x86_64-darwin": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-macOS-universal.dmg",
+-      "sha256": "343788c76781f864a5e7bdad02f65bf79caf24918ade056215086addaae98135"
++      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-macOS-universal.dmg",
++      "sha256": "fce34267d614417ff2d672214dbc8e3c9577fa9898eecbac5fb3c98bc72bda70"
+     }
    }
+ }
