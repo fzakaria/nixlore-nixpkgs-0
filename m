@@ -1,276 +1,57 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump actions/checkout from 5.0.0 to 6.0.0
-Date: Mon, 24 Nov 2025 12:17:07 +0000
-Message-ID: <464562.patch.6029d82a8a07@nixpkgs.nixlore.dev>
-In-Reply-To: <464562@nixpkgs.nixlore.dev>
-References: <464562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.8.3 to 31.8.4
+Date: Mon, 24 Nov 2025 12:17:13 +0000
+Message-ID: <464563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464562/commits/6029d82a8a076479ee02bbd4c75bab7261ea1c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464563
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/checkout](https://github.com/actions/checkout) from 5.0.0 to 6.0.0.
-- [Release notes](https://github.com/actions/checkout/releases)
-- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/actions/checkout/compare/08c6903cd8c0fde910a37f88322edcfb5dd907a8...1af3b93b6815bc44a9784bd300feb67ff0d1eeb3)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.8.3 to 31.8.4.
+
+Release notes
+*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
+<blockquote>
+<h2>v31.8.4</h2>
+<h2>What's Changed</h2>
+
+- nix: 2.32.3 -&gt; 2.32.4 by `@​github-actions` <https://github.com/github-actions>[bot] in cachix/install-nix-action#261 <https://redirect.github.com/cachix/install-nix-action/pull/261>
+
+**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31.8.3...v31.8.4 <https://github.com/cachix/install-nix-action/compare/v31.8.3...v31.8.4>
+</blockquote>
+
+Commits
+
+- `0b0e072` <https://github.com/cachix/install-nix-action/commit/0b0e072294b088b73964f1d72dfdac0951439dbd> Merge pull request #261 <https://redirect.github.com/cachix/install-nix-action/issues/261> from cachix/create-pull-request/patch
+- `16d2e32` <https://github.com/cachix/install-nix-action/commit/16d2e3294de3e9c90868e217896f706d634faa79> nix: 2.32.3 -&gt; 2.32.4
+- See full diff in compare view <https://github.com/cachix/install-nix-action/compare/7ec16f2c061ab07b235a7245e06ed46fe9a1cab6...0b0e072294b088b73964f1d72dfdac0951439dbd>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=31.8.3&new-version=31.8.4)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-updated-dependencies:
-- dependency-name: actions/checkout
-  dependency-version: 6.0.0
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
 ---
- .github/workflows/backport.yml            |  2 +-
- .github/workflows/bot.yml                 |  2 +-
- .github/workflows/build.yml               |  2 +-
- .github/workflows/check.yml               |  4 ++--
- .github/workflows/comment.yml             |  2 +-
- .github/workflows/eval.yml                | 10 +++++-----
- .github/workflows/lint.yml                |  6 +++---
- .github/workflows/merge-group.yml         |  2 +-
- .github/workflows/periodic-merge.yml      |  2 +-
- .github/workflows/pull-request-target.yml |  2 +-
- .github/workflows/review.yml              |  2 +-
- .github/workflows/teams.yml               |  2 +-
- .github/workflows/test.yml                |  2 +-
- 13 files changed, 20 insertions(+), 20 deletions(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index b08714a31f12..3ddf92fa883c 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -36,7 +36,7 @@ jobs:
-           permission-pull-requests: write
-           permission-workflows: write
- 
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           ref: ${{ github.event.pull_request.head.sha }}
-           token: ${{ steps.app-token.outputs.token }}
-diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
-index 6366f666de13..03e9a234deb5 100644
---- a/.github/workflows/bot.yml
-+++ b/.github/workflows/bot.yml
-@@ -46,7 +46,7 @@ jobs:
-       # https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
-       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: |
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 1d3e035bfdc1..7948e371d7a9 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -52,7 +52,7 @@ jobs:
-     runs-on: ${{ matrix.runner }}
-     timeout-minutes: 60
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index 05cb9fca03f4..61656f21aeb0 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -35,7 +35,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 3
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           path: trusted
-@@ -75,7 +75,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 5
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-diff --git a/.github/workflows/comment.yml b/.github/workflows/comment.yml
-index d09df6956c8c..8d7f35d89e9a 100644
---- a/.github/workflows/comment.yml
-+++ b/.github/workflows/comment.yml
-@@ -23,7 +23,7 @@ jobs:
-     timeout-minutes: 2
-     if: contains(github.event.comment.body, '@NixOS/nixpkgs-merge-bot merge')
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: |
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 63144133467c..00d13d657b88 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -37,7 +37,7 @@ jobs:
-     outputs:
-       versions: ${{ steps.versions.outputs.versions }}
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           path: trusted
-@@ -45,7 +45,7 @@ jobs:
-             ci/supportedVersions.nix
- 
-       - name: Check out the PR at the test merge commit
--        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           ref: ${{ inputs.mergedSha }}
-@@ -89,7 +89,7 @@ jobs:
-           sudo mkswap /swap
-           sudo swapon /swap
- 
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-@@ -171,7 +171,7 @@ jobs:
-       statuses: write
-     timeout-minutes: 5
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-@@ -342,7 +342,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index d9de58a5f028..a36fd0cca0ee 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -26,7 +26,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-@@ -61,7 +61,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-@@ -90,7 +90,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 10
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
-diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-index d84cb3318423..8473ebf30735 100644
---- a/.github/workflows/merge-group.yml
-+++ b/.github/workflows/merge-group.yml
-@@ -25,7 +25,7 @@ jobs:
-       targetSha: ${{ steps.prepare.outputs.targetSha }}
-       systems: ${{ steps.prepare.outputs.systems }}
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: |
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 606c03866e6f..16d28dfd4f03 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -34,7 +34,7 @@ jobs:
-           permission-contents: write
-           permission-pull-requests: write
- 
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
- 
-diff --git a/.github/workflows/pull-request-target.yml b/.github/workflows/pull-request-target.yml
-index 1f6424cbc527..ea0a887888e3 100644
---- a/.github/workflows/pull-request-target.yml
-+++ b/.github/workflows/pull-request-target.yml
-@@ -31,7 +31,7 @@ jobs:
-       systems: ${{ steps.prepare.outputs.systems }}
-       touched: ${{ steps.prepare.outputs.touched }}
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout-cone-mode: true # default, for clarity
-diff --git a/.github/workflows/review.yml b/.github/workflows/review.yml
-index 44ac3f0088d4..66462de8e48b 100644
---- a/.github/workflows/review.yml
-+++ b/.github/workflows/review.yml
-@@ -20,7 +20,7 @@ jobs:
-     runs-on: ubuntu-24.04-arm
-     timeout-minutes: 2
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: |
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index cca0ca1f65da..6a901e5d9b26 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -30,7 +30,7 @@ jobs:
-           permission-pull-requests: write
- 
-       - name: Fetch source
--        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout: |
-diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-index cb8956ae71dc..57f8ba83d2c8 100644
---- a/.github/workflows/test.yml
-+++ b/.github/workflows/test.yml
-@@ -19,7 +19,7 @@ jobs:
-       push: ${{ steps.files.outputs.push }}
-       targetSha: ${{ steps.prepare.outputs.targetSha }}
-     steps:
--      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
-         with:
-           persist-credentials: false
-           sparse-checkout-cone-mode: true # default, for clarity
+GitHub: https://github.com/NixOS/nixpkgs/pull/464563
+base-commit: c206c289b87765750419fcf00781fe0867f0c85c
