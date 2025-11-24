@@ -1,57 +1,40 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp-bin: 12.6.0 -> 12.7.0
-Date: Mon, 24 Nov 2025 10:25:17 +0000
-Message-ID: <464526.patch.0db091037c64@nixpkgs.nixlore.dev>
-In-Reply-To: <464526@nixpkgs.nixlore.dev>
-References: <464526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: fix usageCompat test
+Date: Mon, 24 Nov 2025 10:25:59 +0000
+Message-ID: <464523.c3569991135@nixpkgs.nixlore.dev>
+In-Reply-To: <464523@nixpkgs.nixlore.dev>
+References: <464523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464526/commits/0db091037c64befce8d14534dfb8a2b98f941dce
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464523#issuecomment-3569991135
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://blog.floorp.app/en/release/12.7.0/
-Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v12.6.0...v12.7.0
+## `nixpkgs-review` result
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464523`
+Commit: [`06ca4d0e2757d8a814b2929a7f59bcb053581422`](https://github.com/NixOS/nixpkgs/commit/06ca4d0e2757d8a814b2929a7f59bcb053581422) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06ca4d0e2757d8a814b2929a7f59bcb053581422..pull/464523/head))
+Merge: [`35cf384f01aa2af0fb4c1396c1268ceb3a9f75ee`](https://github.com/NixOS/nixpkgs/commit/35cf384f01aa2af0fb4c1396c1268ceb3a9f75ee)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/19630752492
+
+
 ---
- .../fl/floorp-bin-unwrapped/sources.json       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-index d7b00a0b0355..17588bf77ae8 100644
---- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-+++ b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "12.6.0",
-+  "version": "12.7.0",
-   "sources": {
-     "aarch64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-linux-aarch64.tar.xz",
--      "sha256": "8a03212a54f1eb2cd6d7634fecf4d01c8de978706ac80f176153a2fdf3a01f68"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-linux-aarch64.tar.xz",
-+      "sha256": "d66d9d978902e22dc0c312e1f267e0f2537c8b0427857acb75532ef07b095c9d"
-     },
-     "x86_64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-linux-x86_64.tar.xz",
--      "sha256": "e14129dae8cfc5eeb4f1b0c25bd3db480dacc5d3fc89f6308400661f12ee91d0"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-linux-x86_64.tar.xz",
-+      "sha256": "8e97cbac7090cc3734eb63ce23e69495a0080dc881c6123b1b3b18bc7b6def62"
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-macOS-universal.dmg",
--      "sha256": "343788c76781f864a5e7bdad02f65bf79caf24918ade056215086addaae98135"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-macOS-universal.dmg",
-+      "sha256": "fce34267d614417ff2d672214dbc8e3c9577fa9898eecbac5fb3c98bc72bda70"
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-macOS-universal.dmg",
--      "sha256": "343788c76781f864a5e7bdad02f65bf79caf24918ade056215086addaae98135"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-macOS-universal.dmg",
-+      "sha256": "fce34267d614417ff2d672214dbc8e3c9577fa9898eecbac5fb3c98bc72bda70"
-     }
-   }
- }
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
