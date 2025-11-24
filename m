@@ -1,19 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.google.colab: init at 0.1.1
-Date: Mon, 24 Nov 2025 17:51:02 +0000
-Message-ID: <464413.c3572025619@nixpkgs.nixlore.dev>
-In-Reply-To: <464413@nixpkgs.nixlore.dev>
-References: <464413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: support prowl component
+Date: Mon, 24 Nov 2025 17:57:25 +0000
+Message-ID: <464430.c3572047155@nixpkgs.nixlore.dev>
+In-Reply-To: <464430@nixpkgs.nixlore.dev>
+References: <464430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464413#issuecomment-3572025619
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464430#issuecomment-3572047155
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+## `nixpkgs-review` result
 
-Typically, the title of a PR should match the main commit message.
-When a PR contains multiple commits, it’s best to use the most meaningful one as the PR title.
-In this case, that would be: `vscode-extensions.google.colab: init at 0.1.1`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464430`
+Commit: `ff42177460d4d34ec140c0e5bff64c3991c90905`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.prowl
+- python312Packages.prowlpy
+- python312Packages.prowlpy.dist
+- python313Packages.prowlpy
+- python313Packages.prowlpy.dist
