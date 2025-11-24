@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll: Tries to construct mini_magick with too many arguments
-Date: Mon, 24 Nov 2025 23:25:17 +0000
-Message-ID: <464647.c3573138368@nixpkgs.nixlore.dev>
-In-Reply-To: <464647@nixpkgs.nixlore.dev>
-References: <464647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] claude-code: 2.0.50 -> 2.0.51
+Date: Mon, 24 Nov 2025 23:25:41 +0000
+Message-ID: <464724.merged.1764026741@nixpkgs.nixlore.dev>
+In-Reply-To: <464724@nixpkgs.nixlore.dev>
+References: <464724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464647#issuecomment-3573138368
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464724
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The ruby.withPackages package should mainly concern itself with simpler ad-hoc ephemeral environments
-
-agree
+Merged into release-25.11 as eb7ae6faf5f08aaf0a4ffdef85ee08dd9f69b0f4.
