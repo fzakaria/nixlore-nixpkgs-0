@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.05] vrcx: 2025.10.27 -> 2025.11.16
-Date: Mon, 24 Nov 2025 05:26:34 +0000
-Message-ID: <464355.c3568982694@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 05:31:53 +0000
+Message-ID: <464355.merged.1763962313@nixpkgs.nixlore.dev>
 In-Reply-To: <464355@nixpkgs.nixlore.dev>
 References: <464355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464355#issuecomment-3568982694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464355
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ImSapphire wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: ImSapphire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ImSapphire is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+Merged into release-25.05 as 465d4c0017f684886a508c96095231be490a8bca.
