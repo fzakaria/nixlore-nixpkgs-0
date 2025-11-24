@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] framework-led-matrix-monitor: init at 1.0.0
-Date: Sun, 23 Nov 2025 03:21:54 +0000
-Message-ID: <428617.closed.1763868114@nixpkgs.nixlore.dev>
-In-Reply-To: <428617@nixpkgs.nixlore.dev>
-References: <428617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5: fix svg loading
+Date: Mon, 24 Nov 2025 11:36:44 +0000
+Message-ID: <428697.rc2555962556@nixpkgs.nixlore.dev>
+In-Reply-To: <428697.rc2252014451@nixpkgs.nixlore.dev>
+References: <428697@nixpkgs.nixlore.dev> <428697.rc2252014451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428697#discussion_r2555962556
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+> @@ -25,10 +26,15 @@ symlinkJoin {
+> [...]
+> +    librsvg
+> +  ];
+> +
+>    nativeBuildInputs = [ makeBinaryWrapper ];
+>  
+>    postBuild = ''
+>      wrapProgram $out/bin/fcitx5 \
+> +      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+
+`wrapGAppsNoGuiHook` would be okay here? Not using the hook would also be fine
