@@ -1,24 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] draupnir: remove usage of mkYarnPackage, modernize
-Date: Mon, 24 Nov 2025 17:56:50 +0000
-Message-ID: <463630.rc2557223744@nixpkgs.nixlore.dev>
-In-Reply-To: <463630.rc2557186646@nixpkgs.nixlore.dev>
-References: <463630@nixpkgs.nixlore.dev> <463630.rc2557186646@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_dockerTools:_preserve_xattrs_from_buildImage_ro?= =?utf-8?q?ot-layer_and_layeredIm=E2=80=A6?=
+Date: Mon, 24 Nov 2025 17:58:25 +0000
+Message-ID: <463986.r3501596491@nixpkgs.nixlore.dev>
+In-Reply-To: <463986@nixpkgs.nixlore.dev>
+References: <463986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463630#discussion_r2557223744
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463986#pullrequestreview-3501596491
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-> @@ -118,8 +114,8 @@ mkYarnPackage rec {
->        A Synapse module is also available to apply the same rulesets the bot
->        uses across an entire homeserver.
->      '';
-> -    license = licenses.afl3;
-> -    maintainers = with maintainers; [ RorySys ];
-> +    license = lib.licenses.afl3;
+Approved.
 
-Added all the missing licenses.
+Reviewed-by: jhol <jhol@users.noreply.github.com>
