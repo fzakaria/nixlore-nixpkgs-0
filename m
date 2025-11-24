@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_2025.06.1_=E2=86=92_2025.06.2?=
-Date: Mon, 24 Nov 2025 04:14:51 +0000
-Message-ID: <463433.c3568868226@nixpkgs.nixlore.dev>
-In-Reply-To: <463433@nixpkgs.nixlore.dev>
-References: <463433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] outline: 1.0.1 -> 1.1.0
+Date: Mon, 24 Nov 2025 07:56:35 +0000
+Message-ID: <463154.c3569384868@nixpkgs.nixlore.dev>
+In-Reply-To: <463154@nixpkgs.nixlore.dev>
+References: <463154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463433#issuecomment-3568868226
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463154#issuecomment-3569384868
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #464459
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463154 --additional-package outline.passthru.tests`
+Commit: `c5f4ec18e41a951ab5d0bc8fdcaf44bdc75c53a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- outline
+- outline.passthru.tests.basic-functionality
