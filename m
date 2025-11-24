@@ -1,21 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/recyclarr: use 'LoadCredential'
-Date: Mon, 24 Nov 2025 12:14:35 +0000
-Message-ID: <460309.c3570502684@nixpkgs.nixlore.dev>
-In-Reply-To: <460309@nixpkgs.nixlore.dev>
-References: <460309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] korrect: 0.2.1 -> 0.3.3
+Date: Mon, 24 Nov 2025 13:31:28 +0000
+Message-ID: <460269.merged.1763991088@nixpkgs.nixlore.dev>
+In-Reply-To: <460269@nixpkgs.nixlore.dev>
+References: <460269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460309#issuecomment-3570502684
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460269
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not sure! Would it be useful to get to the bottom of this? I'm happy to roll back and dive in
-
-If you could, that would be, great thank you. We'd be able to provide more precise information on the breaking change. My main hunch would be using `lib.mkBefore` on your list of `LoadCredential` files and whether it unbreaks it (we could then advise it as a migration step).
-
-> Maybe it was because the failure was after the genJqSecretsReplacement changes were merged but before this PR was merged
-
-`genJqSecretsReplacement` was left (virtually) untouched, so that is unlikely.
+Merged into master as 7b23d0d30ddfd5b75fd54d636f74e3097c0aecc6.
