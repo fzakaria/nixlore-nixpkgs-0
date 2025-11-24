@@ -1,57 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Max Dexheimer" <maxdexh03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymobiledevice3: 5.1.4 -> 6.0.0
-Date: Mon, 24 Nov 2025 19:22:12 +0000
-Message-ID: <464662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdf: Remove profiling script
+Date: Mon, 24 Nov 2025 19:22:13 +0000
+Message-ID: <464661.patch.5df421ee1ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <464661@nixpkgs.nixlore.dev>
+References: <464661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464662
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464661/commits/5df421ee1ed420d98347328a32c4d43544deab3d
+X-GitHub-Login: maxdexh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/doronz88/pymobiledevice3/compare/v5.1.4...v6.0.0
-
-Changelog: https://github.com/doronz88/pymobiledevice3/releases/tag/v6.0.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/td/tdf/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464662
-base-commit: fb82e9a86f873e24f49e10d9ca440c2d34a4bb16
+diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
+index e0a979900378..81b2a0bf1ecd 100644
+--- a/pkgs/by-name/td/tdf/package.nix
++++ b/pkgs/by-name/td/tdf/package.nix
+@@ -44,4 +44,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     mainProgram = "tdf";
+     platforms = lib.platforms.unix;
+   };
++
++  # Only used for development
++  postInstall = ''
++    rm "$out/bin/for_profiling"
++  '';
+ })
