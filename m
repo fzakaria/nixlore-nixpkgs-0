@@ -1,30 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vicinae:_0.16.8_=E2=86=92_0.16.10,_fix_build_wi?= =?utf-8?q?th_strictDeps?=
-Date: Mon, 24 Nov 2025 04:14:47 +0000
-Message-ID: <464457.rc2554603769@nixpkgs.nixlore.dev>
-In-Reply-To: <464457.patch.baa38f15a7fb@nixpkgs.nixlore.dev>
-References: <464457@nixpkgs.nixlore.dev> <464457.patch.baa38f15a7fb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_jasmin-compiler:_2025.06.1?= =?utf-8?q?_=E2=86=92_2025.06.2?=
+Date: Mon, 24 Nov 2025 04:14:50 +0000
+Message-ID: <464459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464457#discussion_r2554603769
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
-> @@ -71,7 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
->      qt6.qtsvg
->      qt6.qtwayland
->      rapidfuzz-cpp
-> -    wayland
+Bot-based backport to `release-25.05`, triggered by a label in #463433.
 
-Really? At least for 0.16.8, it does link against wayland:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```
-=> ldd /nix/store/yzgfvvglqi2257lhh9kfzb63qlk856r7-vicinae-0.16.5/bin/.vicinae-wrapped  | grep wayland
-        libwayland-client.so.0 => /nix/store/8b3xyfagi3cbb78386n33fa3l7w4jys4-wayland-1.24.0/lib/libwayland-client.so.0 (0x00007f7d7a895000)
-        libwayland-cursor.so.0 => /nix/store/8b3xyfagi3cbb78386n33fa3l7w4jys4-wayland-1.24.0/lib/libwayland-cursor.so.0 (0x00007f7d78729000)
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I don't see there are any commits dropping wayland library.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464459
+base-commit: 1c8ba8d3f7634acac4a2094eef7c32ad9106532c
