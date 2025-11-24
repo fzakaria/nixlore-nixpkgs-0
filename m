@@ -1,59 +1,31 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "yuannan" <brandon@emergence.ltd>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exfatprogs: added yuannan as maintainer
-Date: Mon, 24 Nov 2025 11:51:05 +0000
-Message-ID: <464552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exfatprogs: added yuannan as maintainer
+Date: Mon, 24 Nov 2025 11:51:06 +0000
+Message-ID: <464552.patch.7bddbf57d7e6@nixpkgs.nixlore.dev>
+In-Reply-To: <464552@nixpkgs.nixlore.dev>
+References: <464552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464552/commits/7bddbf57d7e69e3008509b00268ed3689b531c58
 X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm the maintainer `exfatprogs` deserves, but not the one the needs right now.
-
-As requested by @wolfgangwalther in: https://github.com/NixOS/nixpkgs/pull/452248
-
-## Things done
-
-Look at this PR. I'm the maintainer now.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ex/exfatprogs/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464552
-base-commit: f197472ab153a0f17ded5ed7a9171abf82c36096
+diff --git a/pkgs/by-name/ex/exfatprogs/package.nix b/pkgs/by-name/ex/exfatprogs/package.nix
+index dec77d11b738..b58605e751de 100644
+--- a/pkgs/by-name/ex/exfatprogs/package.nix
++++ b/pkgs/by-name/ex/exfatprogs/package.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     description = "exFAT filesystem userspace utilities";
+     homepage = "https://github.com/exfatprogs/exfatprogs";
+     license = licenses.gpl2Plus;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ yuannan ];
+     platforms = platforms.linux;
+   };
+ }
