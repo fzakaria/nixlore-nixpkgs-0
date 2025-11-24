@@ -1,144 +1,159 @@
 From: "YongDo-Hyun" <froster12@naver.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] projtlauncher: add unwrapped package
-Date: Mon, 24 Nov 2025 19:53:06 +0000
-Message-ID: <464679.patch.0876186008c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] projtlauncher: add wrapped package
+Date: Mon, 24 Nov 2025 19:53:07 +0000
+Message-ID: <464679.patch.98693bed6ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <464679@nixpkgs.nixlore.dev>
 References: <464679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464679/commits/0876186008c31edce25e734380fc0fa39d44c824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464679/commits/98693bed6ee2655effdaad195c79aa63bd689c31
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pr/projtlauncher-unwrapped/package.nix    | 119 ++++++++++++++++++
- 1 file changed, 119 insertions(+)
- create mode 100644 pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
+ pkgs/by-name/pr/projtlauncher/package.nix | 134 ++++++++++++++++++++++
+ 1 file changed, 134 insertions(+)
+ create mode 100644 pkgs/by-name/pr/projtlauncher/package.nix
 
-diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
+diff --git a/pkgs/by-name/pr/projtlauncher/package.nix b/pkgs/by-name/pr/projtlauncher/package.nix
 new file mode 100644
-index 000000000000..905d1c46aa4b
+index 000000000000..6e1911bd5dc6
 --- /dev/null
-+++ b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
-@@ -0,0 +1,119 @@
++++ b/pkgs/by-name/pr/projtlauncher/package.nix
+@@ -0,0 +1,134 @@
 +{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  cmark,
-+  extra-cmake-modules,
-+  fetchpatch2,
++  addDriverRunpath,
++  alsa-lib,
++  flite,
 +  gamemode,
-+  ghc_filesystem,
++  glfw3-minecraft,
 +  jdk17,
++  jdk21,
++  jdk8,
 +  kdePackages,
-+  ninja,
-+  nix-update-script,
-+  stripJavaArchivesHook,
-+  tomlplusplus,
-+  zlib,
-+  msaClientID ? null,
++  lib,
++  libGL,
++  libX11,
++  libXcursor,
++  libXext,
++  libXrandr,
++  libXxf86vm,
++  libjack2,
++  libpulseaudio,
++  libusb1,
++  mesa-demos,
++  openal,
++  pciutils,
++  pipewire,
++  projtlauncher-unwrapped,
++  stdenv,
++  symlinkJoin,
++  udev,
++  vulkan-loader,
++  xrandr,
++
++  additionalLibs ? [ ],
++  additionalPrograms ? [ ],
++  controllerSupport ? stdenv.hostPlatform.isLinux,
 +  gamemodeSupport ? stdenv.hostPlatform.isLinux,
++  jdks ? [
++    jdk21 # need for newest Minecraft versions
++    jdk17 # need for old and new Minecraft versions
++    jdk8 # need for legacy Minecraft versions
++  ],
++  msaClientID ? null,
++  textToSpeechSupport ? stdenv.hostPlatform.isLinux,
 +}:
 +
 +assert lib.assertMsg (
-+  gamemodeSupport -> stdenv.hostPlatform.isLinux
-+) "gamemodeSupport is only available on Linux.";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "projtlauncher";
-+  version = "0.0.2";
++  controllerSupport -> stdenv.hostPlatform.isLinux
++) "controllerSupport only has an effect on Linux.";
 +
-+  src = fetchFromGitHub {
-+    owner = "Project-Tick";
-+    repo = "ProjT-Launcher";
-+    tag = finalAttrs.version;
-+    hash = "sha256-26NfnIfjngFb6cZeAq6NeQ7XGafhaJWwR8MOGAO9uiQ=";
-+    fetchSubmodules = true;
-+  };
++assert lib.assertMsg (
++  textToSpeechSupport -> stdenv.hostPlatform.isLinux
++) "textToSpeechSupport only has an effect on Linux.";
 +
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    extra-cmake-modules
-+    jdk17
-+    stripJavaArchivesHook
-+  ];
++let
++  projtlauncher' = projtlauncher-unwrapped.override { inherit msaClientID gamemodeSupport; };
++in
++
++symlinkJoin {
++  pname = "projtlauncher-wrapped";
++  inherit (projtlauncher') version;
++
++  paths = [ projtlauncher' ];
++
++  nativeBuildInputs = [ kdePackages.wrapQtAppsHook ];
 +
 +  buildInputs = [
-+    cmark
 +    kdePackages.qtbase
-+    kdePackages.qtnetworkauth
-+    kdePackages.quazip
-+    tomlplusplus
-+    zlib
++    kdePackages.qtsvg
 +  ]
-+  ++ lib.optional gamemodeSupport gamemode;
++  ++ lib.optional (
++    lib.versionAtLeast kdePackages.qtbase.version "6" && stdenv.hostPlatform.isLinux
++  ) kdePackages.qtwayland;
 +
-+  cmakeFlags = [
-+    # downstream branding
-+    (lib.cmakeFeature "Launcher_BUILD_PLATFORM" "nixpkgs")
-+  ]
-+  ++ lib.optionals (msaClientID != null) [
-+    (lib.cmakeFeature "Launcher_MSA_CLIENT_ID" (toString msaClientID))
-+  ]
-+  ++ lib.optionals (lib.versionOlder kdePackages.qtbase.version "6") [
-+    (lib.cmakeFeature "Launcher_QT_VERSION_MAJOR" "5")
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # we wrap our binary manually
-+    (lib.cmakeFeature "INSTALL_BUNDLE" "nodeps")
-+    # disable built-in updater
-+    (lib.cmakeFeature "MACOSX_SPARKLE_UPDATE_FEED_URL" "''")
-+    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}/Applications/")
-+  ];
++  postBuild = ''
++    wrapQtAppsHook
++  '';
 +
-+  doCheck = true;
++  qtWrapperArgs =
++    let
++      runtimeLibs = [
++        (lib.getLib stdenv.cc.cc)
++        ## native versions
++        glfw3-minecraft
++        openal
 +
-+  dontWrapQtApps = true;
++        ## openal
++        alsa-lib
++        libjack2
++        libpulseaudio
++        pipewire
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = stdenv.mkDerivation {
-+      name = "projtlauncher-version-test";
-+      nativeBuildInputs = [ finalAttrs.finalPackage ];
-+      dontUnpack = true;
-+      buildPhase = ''
-+        ${finalAttrs.finalPackage}/bin/projtlauncher --version
-+      '';
-+      installPhase = ''
-+        touch $out
-+      '';
-+    };
-+  };
++        ## glfw
++        libGL
++        libX11
++        libXcursor
++        libXext
++        libXrandr
++        libXxf86vm
++
++        udev # oshi
++
++        vulkan-loader # VulkanMod's lwjgl
++      ]
++      ++ lib.optional textToSpeechSupport flite
++      ++ lib.optional gamemodeSupport gamemode.lib
++      ++ lib.optional controllerSupport libusb1
++      ++ additionalLibs;
++
++      runtimePrograms = [
++        mesa-demos
++        pciutils # need lspci
++        xrandr # needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
++      ]
++      ++ additionalPrograms;
++
++    in
++    [ "--prefix PROJTLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}" ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      "--set LD_LIBRARY_PATH ${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}"
++      "--prefix PATH : ${lib.makeBinPath runtimePrograms}"
++    ];
 +
 +  meta = {
-+    description = "ProjT‑Launcher lets you manage Minecraft versions, mods, and worlds, standing out with new and upcoming features.";
-+    longDescription = ''
-+      This application lets you create and manage multiple
-+      independent Minecraft instances, each with its own
-+      unique mods, texture packs, worlds, and settings.
-+      Easily switch between different setups without conflicts,
-+      keep all your saves and customizations organized, and
-+      configure options for each instance through a simple and
-+      intuitive interface. Perfect for players who want to
-+      experiment with different modpacks, resource packs, or
-+      gameplay styles while keeping everything neatly separated.
-+    '';
-+    homepage = "https://projtlauncher.yongdohyun.org.tr/";
-+    changelog = "https://github.com/Project-Tick/ProjT-Launcher/releases/tag/${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      gpl3Only
-+      asl20
-+      cc-by-sa-40
-+    ];
-+    maintainers = with lib.maintainers; [
-+      yongdohyun
-+    ];
-+    mainProgram = "projtlauncher";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    inherit (projtlauncher'.meta)
++      description
++      longDescription
++      homepage
++      changelog
++      license
++      maintainers
++      mainProgram
++      platforms
++      ;
 +  };
-+})
++}
