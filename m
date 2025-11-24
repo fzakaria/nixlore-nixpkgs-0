@@ -1,55 +1,50 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpv: Add versionCheckHook
-Date: Mon, 24 Nov 2025 17:17:08 +0000
-Message-ID: <464631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpv: Add versionCheckHook
+Date: Mon, 24 Nov 2025 17:17:09 +0000
+Message-ID: <464631.patch.fc94594b8988@nixpkgs.nixlore.dev>
+In-Reply-To: <464631@nixpkgs.nixlore.dev>
+References: <464631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464631/commits/fc94594b8988535c2a05cba03be54602adf0eb85
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update the `license` field per: https://github.com/mpv-player/mpv/blob/master/meson.build
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/video/mpv/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464631
-base-commit: 8317cc5413271a8e3aed867ef24dd8a1bf9fb7f7
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 8636de913fbf..7724b1254f4a 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -90,6 +90,7 @@
+   waylandSupport ? !stdenv.hostPlatform.isDarwin,
+   x11Support ? !stdenv.hostPlatform.isDarwin,
+   zimgSupport ? true,
++  versionCheckHook,
+ }:
+ 
+ let
+@@ -300,6 +301,11 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs --update --host $out/bin/umpv $out/bin/mpv_identify.sh
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
+   passthru = {
+     inherit
+       # The wrapper consults luaEnv and lua.version
+@@ -319,7 +325,6 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       inherit (nixosTests) mpv;
+ 
+-      version = testers.testVersion { package = finalAttrs.finalPackage; };
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
+         moduleNames = [ "mpv" ];
