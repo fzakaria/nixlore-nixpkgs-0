@@ -1,62 +1,25 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_Equibop:_2.1.7_=E2=86=92_3.1.3?=
-Date: Mon, 24 Nov 2025 04:01:39 +0000
-Message-ID: <464455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper, libswell: fix directory opening
+Date: Mon, 24 Nov 2025 04:04:47 +0000
+Message-ID: <464248.c3568852041@nixpkgs.nixlore.dev>
+In-Reply-To: <464248@nixpkgs.nixlore.dev>
+References: <464248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464455
-X-GitHub-Login: somasis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464248#issuecomment-3568852041
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> > Looks like we're also missing PRELOAD_GDK=1 in the make flags
+> 
+> Do you know what it does in practice? I've looked at the makefile and it also builds/works fine without it. Can't tell a difference from the normal bundle.
+> 
+> Unless you'd rather go the described way regardless.
 
-- Unstable (25.11)
+The makefile is a little hard to read, but it seems like it changes how gtk is linked, I tend to go with setting it just because that's what was recommended to us. I'd just be worried that it'd have weird issues that we might not catch immediately otherwise.
 
-### Package name
+> Just waiting a moment with the patch - I got a response that it may be included upstream. Giving it until the end of the week :)
 
-equibop
-
-### Upstream version
-
-3.1.3
-
-### Nixpkgs version
-
-2.1.7
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-Equibop has had a lot of new releases since 2.1.7, with the Nixpkgs package last being updated 2025-10-07. I tried bumping it with `nix-update`, but first I ran into issues with the `disable_update_checking.patch` file not applying to the latest version. Then, I discovered that in the time since, [they have changed the build system from using `pnpm` to using `bun`](https://github.com/Equicord/Equibop/releases/tag/v3.0.0). Some plugins (notably, the plugin that provides Rich Presence support via arRPC—now it wants another project called arRPC-bun, apparently) are now asking for a newer version of Equicord in order to work.
-
-From looking around, it doesn't look like there's any sort of infrastructure for packaging things with bun in Nixpkgs, though there are out-of-Nixpkgs methods like [bun2nix](https://nix-community.github.io/bun2nix).
-
-### Notify maintainers
-
-@NotAShelf 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/464455
+at last!! haha. waiting a week is fine by me.
