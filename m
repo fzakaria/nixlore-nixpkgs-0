@@ -1,27 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeshift: move to pkgs/by-name & refactor a bit
-Date: Mon, 24 Nov 2025 00:10:23 +0000
-Message-ID: <464332.rc2554429641@nixpkgs.nixlore.dev>
-In-Reply-To: <464332.patch.9b632787da09@nixpkgs.nixlore.dev>
-References: <464332@nixpkgs.nixlore.dev> <464332.patch.9b632787da09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somo: 1.3.0 -> 1.3.1
+Date: Mon, 24 Nov 2025 00:15:18 +0000
+Message-ID: <464397.r3498113128@nixpkgs.nixlore.dev>
+In-Reply-To: <464397@nixpkgs.nixlore.dev>
+References: <464397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464332#discussion_r2554429641
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464397#pullrequestreview-3498113128
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/timeshift/package.nix b/pkgs/by-name/ti/timeshift/package.nix
-> @@ -56,5 +57,39 @@ stdenvNoCC.mkDerivation {
-> [...]
->    '';
->  
-> -  inherit (timeshift-unwrapped) meta;
-> +  meta =
-> +    let
-> +      minimal = runtimeDeps == [ ];
-> +      runtimeDepsStr = lib.pipe runtimeDeps [
-> +        (lib.map (p: p.pname))
+Approved.
 
-We should use lib.getName here
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464397`
+Commit: `0a2088b44adfa75a9c46ecc2fe8c341bd3780497`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
