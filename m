@@ -1,32 +1,42 @@
-From: "Max Dexheimer" <maxdexh03@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdf: Remove profiling script
+Subject: [PATCH 1/1] python3Packages.pymobiledevice3: 5.1.4 -> 6.0.0
 Date: Mon, 24 Nov 2025 19:22:13 +0000
-Message-ID: <464661.patch.5df421ee1ed4@nixpkgs.nixlore.dev>
-In-Reply-To: <464661@nixpkgs.nixlore.dev>
-References: <464661@nixpkgs.nixlore.dev>
+Message-ID: <464662.patch.d9c3d26b227e@nixpkgs.nixlore.dev>
+In-Reply-To: <464662@nixpkgs.nixlore.dev>
+References: <464662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464661/commits/5df421ee1ed420d98347328a32c4d43544deab3d
-X-GitHub-Login: maxdexh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464662/commits/d9c3d26b227eb0de672348911d85d5ba94975dfb
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/td/tdf/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/doronz88/pymobiledevice3/compare/v5.1.4...v6.0.0
 
-diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
-index e0a979900378..81b2a0bf1ecd 100644
---- a/pkgs/by-name/td/tdf/package.nix
-+++ b/pkgs/by-name/td/tdf/package.nix
-@@ -44,4 +44,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     mainProgram = "tdf";
-     platforms = lib.platforms.unix;
+Changelog: https://github.com/doronz88/pymobiledevice3/releases/tag/v6.0.0
+---
+ pkgs/development/python-modules/pymobiledevice3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymobiledevice3/default.nix b/pkgs/development/python-modules/pymobiledevice3/default.nix
+index 00e7cfe14cd0..830a3df15e4b 100644
+--- a/pkgs/development/python-modules/pymobiledevice3/default.nix
++++ b/pkgs/development/python-modules/pymobiledevice3/default.nix
+@@ -47,14 +47,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymobiledevice3";
+-  version = "5.1.4";
++  version = "6.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "doronz88";
+     repo = "pymobiledevice3";
+     tag = "v${version}";
+-    hash = "sha256-O7GGOYdwzArjVWkURQvNXHDcRRGaph7cUyytcuZ1WgM=";
++    hash = "sha256-l6QS8xwcnjrBzbkQkkCyn+teD5J6AKAQuLoVsIzLlSE=";
    };
-+
-+  # Only used for development
-+  postInstall = ''
-+    rm "$out/bin/for_profiling"
-+  '';
- })
+ 
+   build-system = [
