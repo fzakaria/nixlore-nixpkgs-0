@@ -1,30 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeshift: move to pkgs/by-name & refactor a bit
-Date: Mon, 24 Nov 2025 17:45:40 +0000
-Message-ID: <464332.rc2557193743@nixpkgs.nixlore.dev>
-In-Reply-To: <464332.rc2554428462@nixpkgs.nixlore.dev>
-References: <464332@nixpkgs.nixlore.dev> <464332.rc2554428462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.google.colab: init at 0.1.1
+Date: Mon, 24 Nov 2025 17:51:02 +0000
+Message-ID: <464413.c3572025619@nixpkgs.nixlore.dev>
+In-Reply-To: <464413@nixpkgs.nixlore.dev>
+References: <464413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464332#discussion_r2557193743
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464413#issuecomment-3572025619
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12348,16 +12348,19 @@ with pkgs;
-> [...]
-> -      timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
-> -      timeshift-minimal = callPackage ../applications/backup/timeshift/minimal.nix { };
-> -    })
-> -    timeshift-unwrapped
-> -    timeshift
-> -    timeshift-minimal
-> -    ;
-> +  timeshift-minimal = callPackage ../by-name/ti/timeshift/package.nix { };
+Hello,
 
-i agree that timeshift-unwrapped and timeshift-minimal are redundant.
-what do you suggest should the new packages (with and without vendored dependencies) be called?
-timeshift and timeshift-unwrapped?
-timeshiftFull and timeshift?
+Typically, the title of a PR should match the main commit message.
+When a PR contains multiple commits, it’s best to use the most meaningful one as the PR title.
+In this case, that would be: `vscode-extensions.google.colab: init at 0.1.1`.
