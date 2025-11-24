@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dozed-dev" <dozed-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] quictls: remove; nginx/angie: remove quic flavors; haproxy: migrate to openssl
-Date: Mon, 24 Nov 2025 22:54:15 +0000
-Message-ID: <464333.c3573056638@nixpkgs.nixlore.dev>
-In-Reply-To: <464333@nixpkgs.nixlore.dev>
-References: <464333@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linux-rpi armv7l (for Raspberry Pi 2)
+Date: Mon, 24 Nov 2025 23:02:08 +0000
+Message-ID: <464515.c3573075626@nixpkgs.nixlore.dev>
+In-Reply-To: <464515@nixpkgs.nixlore.dev>
+References: <464515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464333#issuecomment-3573056638
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464515#issuecomment-3573075626
+X-GitHub-Login: dozed-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The removal of the QUIC flavors (they use quictls) is now security relevant, because it is stuck at OpenSSL 3.3.0 and archived.
-
-https://github.com/NixOS/nixpkgs/issues/464720
+I investigated a bit, and I'm pretty sure now that the culprit is nix kernel configuration. Setting `enableCommonConfig` to `false` in `linux-rpi.nix` didn't help.
