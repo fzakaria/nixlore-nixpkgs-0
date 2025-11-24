@@ -1,58 +1,66 @@
 From: "redianthus" <l@ndrs.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] ocamlPackages.argon2: small cleaning
-Date: Mon, 24 Nov 2025 23:04:44 +0000
-Message-ID: <464722.patch.587419684292@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] ocamlPackages.arp: small cleaning
+Date: Mon, 24 Nov 2025 23:04:45 +0000
+Message-ID: <464722.patch.9f67742a4ff7@nixpkgs.nixlore.dev>
 In-Reply-To: <464722@nixpkgs.nixlore.dev>
 References: <464722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464722/commits/587419684292dde038aca6d0d4887121c278e250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464722/commits/9f67742a4ff78571f2046f4d0ca7c5ac4f74b6c2
 X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/argon2/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../development/ocaml-modules/arp/default.nix | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/argon2/default.nix b/pkgs/development/ocaml-modules/argon2/default.nix
-index 0690ce740d3b..f59e1c6cfb76 100644
---- a/pkgs/development/ocaml-modules/argon2/default.nix
-+++ b/pkgs/development/ocaml-modules/argon2/default.nix
-@@ -1,6 +1,6 @@
- {
+diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
+index e1585623147e..8d79892caae5 100644
+--- a/pkgs/development/ocaml-modules/arp/default.nix
++++ b/pkgs/development/ocaml-modules/arp/default.nix
+@@ -2,7 +2,7 @@
    lib,
+   stdenv,
+   buildDunePackage,
 -  fetchurl,
 +  fetchFromGitHub,
-   ctypes,
-   ctypes-foreign,
-   dune-configurator,
-@@ -9,15 +9,17 @@
-   buildDunePackage,
+   cstruct,
+   duration,
+   ethernet,
+@@ -16,13 +16,15 @@
+   mirage-vnetif,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "argon2";
-   version = "1.0.2";
- 
-   minimalOCamlVersion = "4.02.3";
+   pname = "arp";
+   version = "4.0.0";
  
 -  src = fetchurl {
--    url = "https://github.com/Khady/ocaml-argon2/releases/download/${version}/argon2-${version}.tbz";
--    hash = "sha256-NDsOV4kPT2SnSfNHDBAK+VKZgHDIKxW+dNJ/C5bQ8gU=";
+-    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
+-    hash = "sha256-C2Bh/2NwZqCJEidCnkhwRMoW3AsbQtvwdFh9IiJkDaU=";
 +  src = fetchFromGitHub {
-+    owner = "Khady";
-+    repo = "ocaml-argon2";
-+    tag = finalAttrs.version;
-+    hash = "sha256-m5yOMT33Z9LfjQg6QRBW6mjHNyIySq6somTFuGmL9xI=";
++    owner = "mirage";
++    repo = "arp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-B19xVWcN5q3/+JcitcW1kQp9X0HZOKH89eoJrdwaGdI=";
    };
  
-   buildInputs = [
-@@ -37,4 +39,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ naora ];
+   minimalOCamlVersion = "4.08";
+@@ -46,10 +48,10 @@ buildDunePackage rec {
+     mirage-vnetif
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Address Resolution Protocol purely in OCaml";
+     homepage = "https://github.com/mirage/arp";
+-    license = licenses.isc;
+-    maintainers = with maintainers; [ sternenseemann ];
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ sternenseemann ];
    };
 -}
 +})
