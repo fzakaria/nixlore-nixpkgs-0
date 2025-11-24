@@ -1,53 +1,40 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octodns: 1.13.0 -> 1.15.0
-Date: Mon, 24 Nov 2025 07:23:43 +0000
-Message-ID: <464487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octodns: 1.13.0 -> 1.15.0
+Date: Mon, 24 Nov 2025 07:23:44 +0000
+Message-ID: <464487.patch.5b1356ca8281@nixpkgs.nixlore.dev>
+In-Reply-To: <464487@nixpkgs.nixlore.dev>
+References: <464487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464487/commits/5b1356ca828109f403564a2ae18c21368a3e6daa
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/oc/octodns/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464487
-base-commit: d038b8ee1d9694a4ebb79cc7278832a22ac38245
+diff --git a/pkgs/by-name/oc/octodns/package.nix b/pkgs/by-name/oc/octodns/package.nix
+index 35b2285ef9ef..f52003327919 100644
+--- a/pkgs/by-name/oc/octodns/package.nix
++++ b/pkgs/by-name/oc/octodns/package.nix
+@@ -19,7 +19,7 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "octodns";
+-  version = "1.13.0";
++  version = "1.15.0";
+   pyproject = true;
+ 
+   disabled = python.pythonOlder "3.9";
+@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "octodns";
+     repo = "octodns";
+     tag = "v${version}";
+-    hash = "sha256-a7vi7if3IbZqyFs/ZwhlN+Byv+SBQaUWk2B7rOPnPCs=";
++    hash = "sha256-wVUMj47Ex2GrCytV0JhmXUKuIwAw59X7+ce/0LhwmkE=";
+   };
+ 
+   build-system = with python3Packages; [
