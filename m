@@ -1,39 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] echidna: mark as broken
-Date: Mon, 24 Nov 2025 13:59:04 +0000
-Message-ID: <464586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] echidna: mark as broken
+Date: Mon, 24 Nov 2025 13:59:05 +0000
+Message-ID: <464586.patch.5f5be14721a7@nixpkgs.nixlore.dev>
+In-Reply-To: <464586@nixpkgs.nixlore.dev>
+References: <464586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464586/commits/5f5be14721a739c08b742f0bbf0e0efa05f7cb7f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a top-level haskell package, so it's not marked broken automatically at the end of haskell-updates cycles. It has been failing since October now, so it's time to mark it as broken.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is a top-level haskell package, so it's not marked broken
+automatically at the end of haskell-updates cycles. It has been failing
+since October now, so it's time to mark it as broken.
 ---
+ pkgs/by-name/ec/echidna/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464586
-base-commit: 4eb7329cba579c016e018a5e5dc9fea9cc8ee190
+diff --git a/pkgs/by-name/ec/echidna/package.nix b/pkgs/by-name/ec/echidna/package.nix
+index ca4ca1d3c090..bb3db8743a1c 100644
+--- a/pkgs/by-name/ec/echidna/package.nix
++++ b/pkgs/by-name/ec/echidna/package.nix
+@@ -127,4 +127,6 @@ haskellPackages.mkDerivation rec {
+   ];
+   platforms = lib.platforms.unix;
+   mainProgram = "echidna";
++  # Fails to build since https://hydra.nixos.org/build/313316669/nixlog/2
++  broken = true;
+ }
