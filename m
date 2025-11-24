@@ -1,32 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] jdk: 21.0.9+8 -> 21.0.9+10
-Date: Mon, 24 Nov 2025 09:44:30 +0000
-Message-ID: <464512.patch.776374ef65f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Merge staging-next-25.05 into staging-25.05
+Date: Mon, 24 Nov 2025 09:44:31 +0000
+Message-ID: <464512.patch.c90a96c41a25@nixpkgs.nixlore.dev>
 In-Reply-To: <464512@nixpkgs.nixlore.dev>
 References: <464512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/776374ef65f935959637ecc63d58c662fb945c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/c90a96c41a25b3d6d347518cedda66d882b1e1aa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e730dc907eaea35d0073db118a251b14f73524d2)
----
- pkgs/development/compilers/openjdk/21/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
-index 438a484ff2b6..a43dec0d9066 100644
---- a/pkgs/development/compilers/openjdk/21/source.json
-+++ b/pkgs/development/compilers/openjdk/21/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-NgunrSUchIlHkaXM9h75U4xcf44ukCuhhPPHHGVOKXo=",
-+  "hash": "sha256-VYTitbgKgd9co9LXVnneaaKjMwAXFmscYp9McJV01Jg=",
-   "owner": "openjdk",
-   "repo": "jdk21u",
--  "rev": "refs/tags/jdk-21.0.9+8"
-+  "rev": "refs/tags/jdk-21.0.9+10"
- }
+[nixlore: commit c90a96c41a25b3d6d347518cedda66d882b1e1aa is a merge and has no patch of its own.]
