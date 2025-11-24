@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.494 -> 3.2.495
+Subject: [PATCH 1/1] sshocker: 0.3.8 -> 0.3.9
 Date: Mon, 24 Nov 2025 23:08:32 +0000
-Message-ID: <464726.patch.438b914b069a@nixpkgs.nixlore.dev>
-In-Reply-To: <464726@nixpkgs.nixlore.dev>
-References: <464726@nixpkgs.nixlore.dev>
+Message-ID: <464727.patch.59d1f69048f0@nixpkgs.nixlore.dev>
+In-Reply-To: <464727@nixpkgs.nixlore.dev>
+References: <464727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464726/commits/438b914b069acc03dbd49860e1f6ae8cd3a7ceea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464727/commits/59d1f69048f0b592431632c931af0d3ef06ec126
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/3.2.494...3.2.495
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.495
-(cherry picked from commit 410e6879bf57aad8dfbecae375bb8d6895895e99)
+(cherry picked from commit 52722fc8cb15bb1d0704826660ba543ce493830f)
 ---
- pkgs/by-name/ch/checkov/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ss/sshocker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index aac2bec7744a..06e7f00528c7 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -37,14 +37,14 @@ with py.pkgs;
+diff --git a/pkgs/by-name/ss/sshocker/package.nix b/pkgs/by-name/ss/sshocker/package.nix
+index 4fccfd958c81..6ba6011895e0 100644
+--- a/pkgs/by-name/ss/sshocker/package.nix
++++ b/pkgs/by-name/ss/sshocker/package.nix
+@@ -7,16 +7,16 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.494";
-+  version = "3.2.495";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "sshocker";
+-  version = "0.3.8";
++  version = "0.3.9";
  
    src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     tag = version;
--    hash = "sha256-CkEEWufVZpIrPYoxnc6fI1W2K7aOfOWjfnHDz/1X/Mk=";
-+    hash = "sha256-jn1p9Rso0/OiV1mI3trC/ebJwzADrfs6wmqxtjsC1KE=";
+     owner = "lima-vm";
+     repo = "sshocker";
+     tag = "v${version}";
+-    hash = "sha256-uLotIvFpJL5keVyazG+g2TOKqcZwTDqSoAOaswqliNo=";
++    hash = "sha256-7s5jPMt6q7RUXxwA7rwVXhWGRrwfMc/EcEQxicwEHjs=";
    };
  
-   pythonRelaxDeps = [
+-  vendorHash = "sha256-uzKLAHxRRw0Bx7HjANOsX0tvfmbJhclT8SP346yFGwc=";
++  vendorHash = "sha256-FGaZTE8CCZ16ozsZr5MUFNkEy8+nkBYXH55n5TJG4Bg=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
