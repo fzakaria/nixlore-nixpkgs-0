@@ -1,48 +1,67 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.6.37 -> 0.6.38 Diff: https://github.com/open-webui/open-webui/compare/v0.6.37...v0.6.38
-Date: Mon, 24 Nov 2025 14:52:50 +0000
-Message-ID: <464598.patch.cd345a1b54c9@nixpkgs.nixlore.dev>
-In-Reply-To: <464598@nixpkgs.nixlore.dev>
-References: <464598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.conan-cli: fix darwin build
+Date: Mon, 24 Nov 2025 14:55:58 +0000
+Message-ID: <464595.c3571200070@nixpkgs.nixlore.dev>
+In-Reply-To: <464595@nixpkgs.nixlore.dev>
+References: <464595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464598/commits/cd345a1b54c987c3281ae2e81ec79912bad2b9cc
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464595#issuecomment-3571200070
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.6.38/CHANGELOG.md
----
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 6aa2549420a0..b5f48bf65d3d 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.6.37";
-+  version = "0.6.38";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-NiQq+ACLKkf+l6v6YWOHnbblLYAdfXPtG7y/qnHMEUU=";
-+    hash = "sha256-3FVH/8DMkoS5wlc7cBGpoM3+6nzxIOaqmOBL+W92AZs=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -32,7 +32,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-KtrHSKVVFt4wxp/JQGU35Mpga4eJHKYoNtrpxc04lug=";
-+    npmDepsHash = "sha256-WxgxGgpWVSNfTBx9cXU0id7ZGqg2QTOoubvWUyDpK0U=";
- 
-     # See https://github.com/open-webui/open-webui/issues/15880
-     npmFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464595`
+Commit: [`06119b92cebdec037406e221cdaddb913f746eb3`](https://github.com/NixOS/nixpkgs/commit/06119b92cebdec037406e221cdaddb913f746eb3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06119b92cebdec037406e221cdaddb913f746eb3..pull/464595/head))
+Merge: [`75c7472c326b53c8d65e08c447e374bbef240149`](https://github.com/NixOS/nixpkgs/commit/75c7472c326b53c8d65e08c447e374bbef240149)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/19638279267
+
+Download packages from cache:
+
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-464595-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://cache.ysun.co/public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  public:Y9EARSt+KLUY1JrY4X8XWmzs6uD+Zh2hRqN9eCUg55U=
+  ' \
+  /nix/store/5zisfiyjakmd7mfmbf7xckj10vkxmz7n-ocaml5.3.0-conan-cli-0.0.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-464595-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://cache.ysun.co/public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  public:Y9EARSt+KLUY1JrY4X8XWmzs6uD+Zh2hRqN9eCUg55U=
+  ' \
+  /nix/store/122wzxhgqgif1dc58xgppw2qkhswwysw-ocaml5.3.0-conan-cli-0.0.6
+```
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.conan-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.conan-cli
