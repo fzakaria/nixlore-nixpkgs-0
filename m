@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte.tests: fix the eval
-Date: Mon, 24 Nov 2025 06:40:02 +0000
-Message-ID: <464482.c3569121125@nixpkgs.nixlore.dev>
-In-Reply-To: <464482@nixpkgs.nixlore.dev>
-References: <464482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Equibop:_2.1.7_=E2=86=92_3.1.3?=
+Date: Mon, 24 Nov 2025 06:43:54 +0000
+Message-ID: <464455.c3569131909@nixpkgs.nixlore.dev>
+In-Reply-To: <464455@nixpkgs.nixlore.dev>
+References: <464455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464482#issuecomment-3569121125
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464455#issuecomment-3569131909
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+#456790
