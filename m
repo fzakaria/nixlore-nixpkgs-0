@@ -1,13 +1,13 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dtc: Clean-up and fix cross-builds
-Date: Mon, 24 Nov 2025 04:41:22 +0000
-Message-ID: <450055.rc2554630669@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 05:11:05 +0000
+Message-ID: <450055.rc2554659423@nixpkgs.nixlore.dev>
 In-Reply-To: <450055.rc2466983002@nixpkgs.nixlore.dev>
 References: <450055@nixpkgs.nixlore.dev> <450055.rc2466983002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450055#discussion_r2554630669
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450055#discussion_r2554659423
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    python3
 > +    setuptools-scm
 
-I'm unsure what you are trying to fix with this suggestion.
+> I'm unsure what you are trying to fix with this suggestion.
+
+@RossSmyth `pkgs.setuptools-scm` does not exist.Which package are you referring to by replacing `python3Packages.setuptools-scm` (`python3.pkgs.setuptools-scm`) with `setuptools-scm`?
