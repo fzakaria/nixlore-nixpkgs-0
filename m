@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cambalache: 0.94.1 -> 0.99.3
+Subject: [PATCH 027/100] Merge staging-next-25.05 into staging-25.05
 Date: Mon, 24 Nov 2025 09:44:49 +0000
-Message-ID: <464076.c3569803281@nixpkgs.nixlore.dev>
-In-Reply-To: <464076@nixpkgs.nixlore.dev>
-References: <464076@nixpkgs.nixlore.dev>
+Message-ID: <464512.patch.871f5cbdf5f8@nixpkgs.nixlore.dev>
+In-Reply-To: <464512@nixpkgs.nixlore.dev>
+References: <464512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464076#issuecomment-3569803281
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/871f5cbdf5f8cd9aac6d8d18887e53809d774632
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a [development release](https://gitlab.gnome.org/jpu/cambalache/-/blob/0.99.3/CHANGELOG.md?ref_type=tags&plain=1#L8)?
+[nixlore: commit 871f5cbdf5f8cd9aac6d8d18887e53809d774632 is a merge and has no patch of its own.]
