@@ -1,15 +1,27 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efmt: 0.19.1 -> 0.20.0
-Date: Mon, 24 Nov 2025 10:24:53 +0000
-Message-ID: <463940.c3569985511@nixpkgs.nixlore.dev>
-In-Reply-To: <463940@nixpkgs.nixlore.dev>
-References: <463940@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt=5Freact:_1.1.5_=E2=86=92_1.2.?= =?utf-8?q?0?=
+Date: Mon, 24 Nov 2025 10:44:52 +0000
+Message-ID: <463776.rc2555725849@nixpkgs.nixlore.dev>
+In-Reply-To: <463776.rc2555454560@nixpkgs.nixlore.dev>
+References: <463776@nixpkgs.nixlore.dev> <463776.rc2555454560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463940#issuecomment-3569985511
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463776#discussion_r2555725849
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/ocaml-modules/lwt_react/default.nix b/pkgs/development/ocaml-modules/lwt_react/default.nix
+> @@ -8,15 +8,13 @@
+> [...]
+> +  version = "1.2.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ocsigen";
+>      repo = "lwt";
+> -    rev = "5.5.0";
+> -    sha256 = "sha256:1jbjz2rsz3j56k8vh5qlmm87hhkr250bs2m3dvpy9vsri8rkzj9z";
+> +    rev = "5.6.0";
+
+Done.
