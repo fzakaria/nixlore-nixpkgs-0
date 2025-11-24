@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-vulkan: 0.12.11 -> 0.13.0
-Date: Mon, 24 Nov 2025 20:59:24 +0000
-Message-ID: <464628.merged.1764017964@nixpkgs.nixlore.dev>
-In-Reply-To: <464628@nixpkgs.nixlore.dev>
-References: <464628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release: fix formatting
+Date: Mon, 24 Nov 2025 20:59:44 +0000
+Message-ID: <464697.r3502219221@nixpkgs.nixlore.dev>
+In-Reply-To: <464697@nixpkgs.nixlore.dev>
+References: <464697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464628
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464697#pullrequestreview-3502219221
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 070db7ef08033affb768a936d32e1df31d266a18.
+Approved.
+
+Should have run the formatter before every commit; probably should add that as a note to the release wiki.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
