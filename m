@@ -1,35 +1,21 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "tomwrw" <tomwrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] processing: 4.3.2 -> 4.4.10
-Date: Mon, 24 Nov 2025 10:36:20 +0000
-Message-ID: <464235.c3570046412@nixpkgs.nixlore.dev>
-In-Reply-To: <464235@nixpkgs.nixlore.dev>
-References: <464235@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-comp: crash durring startup
+Date: Mon, 24 Nov 2025 10:39:04 +0000
+Message-ID: <464392.c3570058751@nixpkgs.nixlore.dev>
+In-Reply-To: <464392@nixpkgs.nixlore.dev>
+References: <464392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464235#issuecomment-3570046412
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464392#issuecomment-3570058751
+X-GitHub-Login: tomwrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New processing no longer requires the `disable-revision-check` patch.
+Same issue here after rebuilding this morning. cosmic-greeter hangs on boot. Works fine on by build from the 17th which was beta6. If it helps I am running a 9070xt GPU.  If I drop in to a terminal and try to run cosmic-greeter from command line, I get the following:
 
-Also ran `nixpkgs-review` on x86-64:
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464235`
-Commit: `6831ca6f110612eb07299d536683ec398c5e00cf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- processing
-
----
-
-Looked some more into Gradle. I got it compiling and display the GUI, but it fails to initialize properly and hence can't run even basic sketches. Not sure I want to chase this down any further, though I can open a follow-up draft PR with what I have if desired.
+```
+The application panicked (crashed).
+Message: Create event loop: NotSupported(NotSupportedError { reason: "neither WAYLAND_DISPLAY nor WAYLAND_SOCKET nor DISPLAY is set." })
+Location: /build/cosmic-greeter-1.0.0-beta.6-vendor/iced_winit-0.14.0-dev/src/program.rs:185
+```
