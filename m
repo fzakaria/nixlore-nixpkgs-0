@@ -1,47 +1,54 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noriskclient-launcher: init at 0.6.14
-Date: Mon, 24 Nov 2025 19:29:58 +0000
-Message-ID: <464650.c3572394063@nixpkgs.nixlore.dev>
-In-Reply-To: <464650@nixpkgs.nixlore.dev>
-References: <464650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmPackages.elm-graphql: fix updateScript
+Date: Mon, 24 Nov 2025 19:30:26 +0000
+Message-ID: <464665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650#issuecomment-3572394063
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464665
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+We use the beta tag, so make nix-update use that too.
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 464650`
-Commit: [`6559d0fb09ed1b62249f0e6828a06c7837924f43`](https://github.com/NixOS/nixpkgs/commit/6559d0fb09ed1b62249f0e6828a06c7837924f43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6559d0fb09ed1b62249f0e6828a06c7837924f43..pull/464650/head))
-Merge: [`9e5d0575ffbc5adcb1b4fe5c13c01697b8c440ff`](https://github.com/NixOS/nixpkgs/commit/9e5d0575ffbc5adcb1b4fe5c13c01697b8c440ff)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/19645530683
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- noriskclient-launcher
-- noriskclient-launcher-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- noriskclient-launcher
-- noriskclient-launcher-unwrapped
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/464665
+base-commit: 143ce467c2b6ec3ce59a9e4d01060e1b5df4a8a0
