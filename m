@@ -1,16 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elmPackages.elm-graphql: fix updateScript
+Subject: [PATCH 0/1] komikku: 1.92.0 -> 1.94.0
 Date: Mon, 24 Nov 2025 19:30:26 +0000
-Message-ID: <464665@nixpkgs.nixlore.dev>
+Message-ID: <464666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464665
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464666
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We use the beta tag, so make nix-update use that too.
+https://codeberg.org/valos/Komikku/compare/v1.92.0...v1.94.0
+
 ## Things done
 
 - Built on platform:
@@ -23,7 +24,7 @@ We use the beta tag, so make nix-update use that too.
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -50,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464665
+GitHub: https://github.com/NixOS/nixpkgs/pull/464666
 base-commit: 143ce467c2b6ec3ce59a9e4d01060e1b5df4a8a0
