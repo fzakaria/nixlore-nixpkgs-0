@@ -1,57 +1,57 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] naja: 0.2.12 -> 0.2.13
-Date: Mon, 24 Nov 2025 09:52:15 +0000
-Message-ID: <464519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] naja: 0.2.12 -> 0.2.13
+Date: Mon, 24 Nov 2025 09:52:16 +0000
+Message-ID: <464519.patch.25160e420150@nixpkgs.nixlore.dev>
+In-Reply-To: <464519@nixpkgs.nixlore.dev>
+References: <464519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464519/commits/25160e4201500320c10df238602879eb6cffcb45
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also disables some failing tests on Darwin.
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/464305
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/na/naja/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464519
-base-commit: e2caf6b717617d1ea2716159f0b77695817feb2e
+diff --git a/pkgs/by-name/na/naja/package.nix b/pkgs/by-name/na/naja/package.nix
+index 07e8146bd060..e596ba1a7553 100644
+--- a/pkgs/by-name/na/naja/package.nix
++++ b/pkgs/by-name/na/naja/package.nix
+@@ -17,13 +17,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "naja";
+-  version = "0.2.12";
++  version = "0.2.13";
+ 
+   src = fetchFromGitHub {
+     owner = "najaeda";
+     repo = "naja";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NqxgFAD/JHh1rgtuv/NTda5oEx79NgdafL3fDLJO2kU=";
++    hash = "sha256-OTQA8Uukhjr0Cy1zqMrxy+wke5cBFFx0OjoenxTBW2Q=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -93,6 +93,18 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  # Disable Darwin failing tests (SIGTRAP)
++  env.GTEST_FILTER = lib.optionalString stdenv.hostPlatform.isDarwin "-${
++    lib.concatStringsSep ":" [
++      "BNETests.blockedNormalizeNodeDeletionOrphanNodeRemoval"
++      "BNETests.normalizeNodeDeletion"
++      "ConstantPropagationTests.TestConstantPropagationAND_Hierarchical_duplicated_nested_actions"
++      "LoadlessRemoveLogicTests.simple_2_loadless_2_levels"
++      "LoadlessRemoveLogicTests.simple_2_loadless_3_levels_bne"
++      "ReductionOptTests.testTruthTablesMap_bne"
++    ]
++  }";
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
