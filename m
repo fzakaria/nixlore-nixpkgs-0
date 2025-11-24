@@ -1,36 +1,41 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeysAudio: add web archive URL for source
+Subject: [PATCH 2/2] rstudio: v2025.09.0+387 -> v2025.09.1+401
 Date: Mon, 24 Nov 2025 10:50:05 +0000
-Message-ID: <464320.c3570110614@nixpkgs.nixlore.dev>
-In-Reply-To: <464320@nixpkgs.nixlore.dev>
-References: <464320@nixpkgs.nixlore.dev>
+Message-ID: <464533.patch.e4f1fe385ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <464533@nixpkgs.nixlore.dev>
+References: <464533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464320#issuecomment-3570110614
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464533/commits/e4f1fe385ed8865399682eb40d946308e380cadf
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I tested this with `nix-update monkeysAudio --version 11.86`, and it failed with:
+Simple update to bugfix release
 
-```
-trying https://monkeysaudio.com/files/MAC_1186_SDK.zip
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   226 100   226   0     0   248     0  --:--:-- --:--:-- --:--:--   248
-100  2275   0  2275   0     0  1356     0  --:--:--  0:00:01 --:--:--  8956
-unpacking source archive /build/MAC_1186_SDK.zip
-[/build/MAC_1186_SDK.zip]
-  End-of-central-directory signature not found.  Either this file is not
-  a zipfile, or it constitutes one disk of a multi-part archive.  In the
-  latter case the central directory and zipfile comment will be found on
-  the last disk(s) of this archive.
-unzip:  cannot find zipfile directory in one of /build/MAC_1186_SDK.zip or
-        /build/MAC_1186_SDK.zip.zip, and cannot find /build/MAC_1186_SDK.zip.ZIP, period.
-do not know how to unpack source archive /build/MAC_1186_SDK.zip
-```
+(cherry picked from commit 8d4ac26d1d4b3b50942db7d53c1a006005351408)
+---
+ pkgs/by-name/rs/rstudio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Meaning the URL didn't exactly return a 404 causing `fetchurl` or whatever to fallback to the other URL. Even when I switched the order of the URLs such that the web archive is first, it failed because version 11.86 is not archived ..
-
-Anyway, I tend to not support this change, as it doesn't seem to help us much.
+diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
+index 49ba9ec88850..94ee478ea25f 100644
+--- a/pkgs/by-name/rs/rstudio/package.nix
++++ b/pkgs/by-name/rs/rstudio/package.nix
+@@ -88,13 +88,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "RStudio";
+-  version = "2025.09.0+387";
++  version = "2025.09.1+401";
+ 
+   src = fetchFromGitHub {
+     owner = "rstudio";
+     repo = "rstudio";
+     tag = "v${version}";
+-    hash = "sha256-je2nfWIToGGizWyH/YbhtD4XhtP39qUIhatzDOUnsSc=";
++    hash = "sha256-FVK/1trMVFEv17HbUpaISC9gyE2HBKtdZWjxbgdXALc=";
+   };
+ 
+   # sources fetched into _deps via cmake's FetchContent
