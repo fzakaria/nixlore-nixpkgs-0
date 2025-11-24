@@ -1,15 +1,62 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "CheezuzCrust" <CheezuzCrust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctags-lsp: 0.8.1 -> 0.9.0
-Date: Mon, 24 Nov 2025 06:48:29 +0000
-Message-ID: <464220.c3569145789@nixpkgs.nixlore.dev>
-In-Reply-To: <464220@nixpkgs.nixlore.dev>
-References: <464220@nixpkgs.nixlore.dev>
+Subject: Update Request: forgejo-runner 7.0.0 -> 12.0.0
+Date: Mon, 24 Nov 2025 06:50:12 +0000
+Message-ID: <464485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464220#issuecomment-3569145789
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464485
+X-GitHub-Login: CheezuzCrust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Package name
+
+forgejo-runner
+
+### Upstream version
+
+12.0.0
+
+### Nixpkgs version
+
+7.0.0
+
+### Changelog
+
+https://code.forgejo.org/forgejo/runner/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@adamcstephens 
+@emilylange
+@christoph-heiss
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/464485
