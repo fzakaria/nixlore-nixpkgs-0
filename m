@@ -1,55 +1,32 @@
-From: "fionera" <fionera@users.noreply.github.com>
+From: "Tim Windelschmidt" <tim@monogon.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel_8: add bash to defaultShellUtils
-Date: Mon, 24 Nov 2025 02:28:46 +0000
-Message-ID: <464436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel_8: add bash to defaultShellUtils
+Date: Mon, 24 Nov 2025 02:28:47 +0000
+Message-ID: <464436.patch.effd03edf2fe@nixpkgs.nixlore.dev>
+In-Reply-To: <464436@nixpkgs.nixlore.dev>
+References: <464436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464436/commits/effd03edf2fe10255a8b4fbc27c8fee00427e502
 X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of external rules depend on a sh/bash installation, as example rules_python or rules_go.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+A lot of external rules depend on a sh/bash installation,
+as example rules_python or rules_go.
 ---
+ pkgs/by-name/ba/bazel_8/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464436
-base-commit: 9f0266c359d42efa8cf5f09dec7462a19bf282ec
+diff --git a/pkgs/by-name/ba/bazel_8/package.nix b/pkgs/by-name/ba/bazel_8/package.nix
+index 18cbc6cd3190..ba6f07e615de 100644
+--- a/pkgs/by-name/ba/bazel_8/package.nix
++++ b/pkgs/by-name/ba/bazel_8/package.nix
+@@ -90,6 +90,7 @@ let
+       unzip
+       which
+       zip
++      bash
+     ];
+   defaultShell = callPackage ./defaultShell.nix { } { inherit defaultShellUtils; };
+ 
