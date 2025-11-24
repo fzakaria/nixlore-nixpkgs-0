@@ -1,47 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] ruff: 0.14.5 -> 0.14.6
-Date: Mon, 24 Nov 2025 11:34:50 +0000
-Message-ID: <464546.patch.adeed7a2971f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] nixos-rebuild: add `-F` convenience flag for `--flake` (#464073)
+Date: Mon, 24 Nov 2025 11:34:51 +0000
+Message-ID: <464546.patch.81d330e92fa9@nixpkgs.nixlore.dev>
 In-Reply-To: <464546@nixpkgs.nixlore.dev>
 References: <464546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464546/commits/adeed7a2971f54262ce8a002e12fe275b828c7f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464546/commits/81d330e92fa91199427568fcce5bed12964d1aa2
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/0.14.5...0.14.6
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.14.6
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 3d712dca878c..5f675e9cd91c 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,18 +16,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.14.5";
-+  version = "0.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-oABi0FnI09TCm++rUPPZeeKEFLWFRQMhTawYE/DLB9k=";
-+    hash = "sha256-xGQGodhDHrXIfCJ/Igv8TunsLo38FRRgnR1el+VKWGM=";
-   };
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-8YjIGdtxlbLhJkz1HAwEkCgLpvQda1CoYsvoJY+4LVo=";
-+  cargoHash = "sha256-xbYWTuSvC1iqCNF+kIHKuQEjtdv+Z7DlL/4KUAXNcW0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+[nixlore: commit 81d330e92fa91199427568fcce5bed12964d1aa2 is a merge and has no patch of its own.]
