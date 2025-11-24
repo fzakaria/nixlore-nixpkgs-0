@@ -1,68 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysrdaligateway: 0.16.2 -> 0.17.0
-Date: Mon, 24 Nov 2025 19:15:16 +0000
-Message-ID: <464659.patch.082060494352@nixpkgs.nixlore.dev>
-In-Reply-To: <464659@nixpkgs.nixlore.dev>
-References: <464659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.elevenlabs: 2.23.0 -> 2.24.0
+Date: Mon, 24 Nov 2025 19:17:09 +0000
+Message-ID: <464660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464659/commits/08206049435268c1fc3ea5dcec0567c0c6dabe40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464660
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream removed all unit tests:
-https://github.com/maginawin/PySrDaliGateway/commit/a9abbb08aba94adbf89cdf464945c5329d0efbf3
+Diff: https://github.com/elevenlabs/elevenlabs-python/compare/v2.23.0...v2.24.0
 
-Diff: https://github.com/maginawin/PySrDaliGateway/compare/v0.16.2...v0.17.0
+Changelog: https://github.com/elevenlabs/elevenlabs-python/releases/tag/v2.24.0
 
-Changelog: https://github.com/maginawin/PySrDaliGateway/releases/tag/v0.17.0
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/pysrdaligateway/default.nix      | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysrdaligateway/default.nix b/pkgs/development/python-modules/pysrdaligateway/default.nix
-index 8e13264c1218..7e865144f0d1 100644
---- a/pkgs/development/python-modules/pysrdaligateway/default.nix
-+++ b/pkgs/development/python-modules/pysrdaligateway/default.nix
-@@ -3,25 +3,21 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  wheel,
-   cryptography,
-   paho-mqtt,
-   psutil,
--  pytestCheckHook,
--  pytest-asyncio,
--  pytest-cov,
- }:
- 
- buildPythonPackage rec {
-   pname = "pysrdaligateway";
--  version = "0.16.2";
-+  version = "0.17.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "maginawin";
-     repo = "PySrDaliGateway";
-     tag = "v${version}";
--    hash = "sha256-V6yc2SGgF6ab9UOSwxGbUh43A/9x7SCTPQDbakoTbd0=";
-+    hash = "sha256-Nh8K/Eyc4wyQt1Di1q5XpAcOEnTy7Oz+8siCebnMvkM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -34,9 +30,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "PySrDaliGateway" ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  # upstream "relies on manual integration testing with physical DALI hardware"
-+  doCheck = false;
- 
-   meta = {
-     changelog = "https://github.com/maginawin/PySrDaliGateway/releases/tag/${src.tag}";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464660
+base-commit: bd807c2c6e47d99d54a9592519d925bff92e5726
