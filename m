@@ -1,28 +1,27 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can't_type_accented_characters_(=C3=A1=C3=A9=C3=AD=C3=A3?= =?utf-8?q?=C3=B5=C3=B1...)_on_some_GTK_apps?=
-Date: Mon, 24 Nov 2025 06:15:05 +0000
-Message-ID: <464473.c3569069775@nixpkgs.nixlore.dev>
-In-Reply-To: <464473@nixpkgs.nixlore.dev>
-References: <464473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luma-core: 2.5.1 -> 2.5.2
+Date: Mon, 24 Nov 2025 06:21:13 +0000
+Message-ID: <464422.c3569081570@nixpkgs.nixlore.dev>
+In-Reply-To: <464422@nixpkgs.nixlore.dev>
+References: <464422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464473#issuecomment-3569069775
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464422#issuecomment-3569081570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding ibus did fix the issue.
+@hatch01 wants to merge this PR.
 
-```nix
-i18n.inputMethod = {
-  enable = true;
-  type = "ibus";
-};
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Apparently, this was introduced in GTK 4.19.2 and was explicitly mentioned in the [changelog](https://gitlab.gnome.org/GNOME/gtk/-/commit/40fdcc688fd86b21cf10f6f1898217719de7c6dc#9f621eb5fd3bcb2fa5c7bd228c9b1ad42edc46c8), as far as I can tell.
-
-#440720 upgraded GTK4 from 4.18 to 4.20, which triggered this issue.
-
-I personally think either this should be mentioned in the 25.11 changelog, in the GNOME update section; or have the GNOME module automatically enable ibus.
+:x: Pull Request could not be merged (#305350)
