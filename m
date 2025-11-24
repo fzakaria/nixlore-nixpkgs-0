@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: 0.6.4 -> 0.7.2
-Date: Mon, 24 Nov 2025 22:55:44 +0000
-Message-ID: <463811.c3573060293@nixpkgs.nixlore.dev>
-In-Reply-To: <463811@nixpkgs.nixlore.dev>
-References: <463811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.131.0 -> 1.138.0
+Date: Mon, 24 Nov 2025 23:27:42 +0000
+Message-ID: <463915.c3573143277@nixpkgs.nixlore.dev>
+In-Reply-To: <463915@nixpkgs.nixlore.dev>
+References: <463915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463811#issuecomment-3573060293
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463915#issuecomment-3573143277
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: set `DATABASE_URL` to use query macros online, or run `cargo sqlx prepare` to update the query cache, it says.
+Updated the commit to include zstd on Darwin to fix build issues.
