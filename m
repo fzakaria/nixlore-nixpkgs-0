@@ -1,24 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] draupnir: remove usage of mkYarnPackage, modernize
-Date: Mon, 24 Nov 2025 19:20:56 +0000
-Message-ID: <463630.rc2557433260@nixpkgs.nixlore.dev>
-In-Reply-To: <463630.rc2557186646@nixpkgs.nixlore.dev>
-References: <463630@nixpkgs.nixlore.dev> <463630.rc2557186646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-sqlalchemy-lite: 0.2.0 -> 0.2.1
+Date: Mon, 24 Nov 2025 19:23:20 +0000
+Message-ID: <463902.merged.1764012200@nixpkgs.nixlore.dev>
+In-Reply-To: <463902@nixpkgs.nixlore.dev>
+References: <463902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463630#discussion_r2557433260
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463902
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-> @@ -118,8 +114,8 @@ mkYarnPackage rec {
->        A Synapse module is also available to apply the same rulesets the bot
->        uses across an entire homeserver.
->      '';
-> -    license = licenses.afl3;
-> -    maintainers = with maintainers; [ RorySys ];
-> +    license = lib.licenses.afl3;
-
-You're totally fine! I'll revert this change
+Merged into master as a7124303e970f095b98ba0aad69b1ba83c3eef67.
