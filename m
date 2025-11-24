@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icingaweb2: 2.12.5 -> 2.12.6
-Date: Mon, 24 Nov 2025 03:51:40 +0000
-Message-ID: <463286.merged.1763956300@nixpkgs.nixlore.dev>
-In-Reply-To: <463286@nixpkgs.nixlore.dev>
-References: <463286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add ProjT Launcher
+Date: Mon, 24 Nov 2025 04:06:42 +0000
+Message-ID: <463237.r3498298193@nixpkgs.nixlore.dev>
+In-Reply-To: <463237@nixpkgs.nixlore.dev>
+References: <463237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463286
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463237#pullrequestreview-3498298193
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af0d4d20c4257bccef44e201590aec42949a0331.
+Changes requested.
+
+Please squash down to 3 commits. 1 for the maintainer entry, 1 for the unwrapped package, and the last one for the wrapped package.
