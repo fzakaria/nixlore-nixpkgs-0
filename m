@@ -1,29 +1,30 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Mon, 24 Nov 2025 21:36:16 +0000
-Message-ID: <445672.rc2557791885@nixpkgs.nixlore.dev>
-In-Reply-To: <445672.rc2462678811@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev> <445672.rc2462678811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
+Date: Mon, 24 Nov 2025 23:42:10 +0000
+Message-ID: <445841.c3573174773@nixpkgs.nixlore.dev>
+In-Reply-To: <445841@nixpkgs.nixlore.dev>
+References: <445841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2557791885
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3573174773
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -541,7 +607,16 @@ let
-> [...]
-> +        runner =
-> +          if (isCross && crossSupport.canCheck) then
-> +            (if stdenv.hostPlatform.isGhcjs then "node" else crossSupport.emulator)
-> +          else
-> +            "exec";
-> +      in
-> +      runner + " " + ''"$@"''
-> +    }
+Rebased and:
 
-No opinion, was simply trying to preserve old behavior.
-Not sure what the difference is in practice but adopted this change.
-A potential follow-up would be adding "node" as pkgsCross.ghcjs emulator which would make this even simpler
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `c2f9adaec4d6447a11dde6b1d5c9086f9f2172b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- snowflake-cli
+- snowflake-cli.dist
