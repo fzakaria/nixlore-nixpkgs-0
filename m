@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fetchgit: give `leaveDotGit`, `nonConeMode`, and `sparseCheckout` a default value `null`
-Date: Sun, 23 Nov 2025 22:15:05 +0000
-Message-ID: <462032.rc2554367653@nixpkgs.nixlore.dev>
-In-Reply-To: <462032.rc2532000323@nixpkgs.nixlore.dev>
-References: <462032@nixpkgs.nixlore.dev> <462032.rc2532000323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.systembridge: remove
+Date: Mon, 24 Nov 2025 01:59:03 +0000
+Message-ID: <461858.merged.1763949543@nixpkgs.nixlore.dev>
+In-Reply-To: <461858@nixpkgs.nixlore.dev>
+References: <461858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462032#discussion_r2554367653
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461858
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -154,14 +150,15 @@ lib.makeOverridable (
-> [...]
->              outputHashMode = "recursive";
->  
-> -            # git-sparse-checkout(1) says:
-> -            # > When the --stdin option is provided, the directories or patterns are read
-> -            # > from standard in as a newline-delimited list instead of from the arguments.
-> -            sparseCheckout = builtins.concatStringsSep "\n" sparseCheckout;
-> +            sparseCheckout =
-> +              assert nonConeMode -> (sparseCheckout != [ ]);
-
-I see. Thank you for reviewing and approval!
+Merged into master as 16af4e6579388bf21d978117c8bdd7d511e9f17a.
