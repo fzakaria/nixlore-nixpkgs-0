@@ -1,19 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-prefetch-scripts: reduce closure sizes
-Date: Mon, 24 Nov 2025 17:11:38 +0000
-Message-ID: <462164.r3501411391@nixpkgs.nixlore.dev>
-In-Reply-To: <462164@nixpkgs.nixlore.dev>
-References: <462164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kreya: init at 1.18.0
+Date: Mon, 24 Nov 2025 17:53:43 +0000
+Message-ID: <462064.rc2557215768@nixpkgs.nixlore.dev>
+In-Reply-To: <462064.rc2553730167@nixpkgs.nixlore.dev>
+References: <462064@nixpkgs.nixlore.dev> <462064.rc2553730167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462164#pullrequestreview-3501411391
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462064#discussion_r2557215768
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/kr/kreya/package.nix b/pkgs/by-name/kr/kreya/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    install -Dm755 kreya -t $out/lib
+> +    install -Dm755 *.so -t $out/lib
+> +
+> +    cp -r example-project $out/lib
+> +    cp -r protoc $out/lib
+> +    cp kreya.xml $out/lib
+> +
+> +    makeWrapper $out/lib/kreya $out/bin/kreya \
 
-I'm against the bash-to-dash conversion, since understanding the difference between the two seems like a bug factory to me. We have so much code in bash, and the difference in startup time in non-performance-sensitive code isn't worth the cost to maintenance.
-
-The rest of the changes look good to me.
+Done.
