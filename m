@@ -1,15 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 6981 -> 7268
-Date: Mon, 24 Nov 2025 15:51:02 +0000
-Message-ID: <463817.c3571495751@nixpkgs.nixlore.dev>
-In-Reply-To: <463817@nixpkgs.nixlore.dev>
-References: <463817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages: update on 2025-11-21
+Date: Mon, 24 Nov 2025 15:52:17 +0000
+Message-ID: <463867.c3571500905@nixpkgs.nixlore.dev>
+In-Reply-To: <463867@nixpkgs.nixlore.dev>
+References: <463867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463817#issuecomment-3571495751
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463867#issuecomment-3571500905
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah; @booxter reverted the previous version bump due to this issue. Kind of nasty. I hope that upstream decides to do something like bump the minor version and reset the patch version, or something similar.
+> ```
+> error: hash mismatch in fixed-output derivation '/nix/store/msgcjdf7icjl3nw7l6ckh7cz51y0jyrm-lualine.nvim-scm-1.rockspec.drv':
+>          specified: sha256-IkQHHmdZh6957qiQTYJSXN7yOWjxJzZMhq6An79yBo4=
+>             got:    sha256-+ru34zasfJCJOS0z38RnqE2wMGeLfw2GIB/guy1RmAU=
+> error: Cannot build '/nix/store/gw12ydlh0rccyx3mjqb30nh887b127qa-vimplugin-luajit2.1-lualine.nvim-scm-1-unstable-scm-1.drv'.
+> ```
+> 
+> :/
+
+Rockspec got updated again upstream after PR and there's no rev to pin to for them with git rockspecs. Assuming it never got a chance to cache in hydra before it got updated. Seems like a flaw in the `knownRockspec` generation based on a never changing url name...
