@@ -1,17 +1,27 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.111 -> 0.9.114
-Date: Mon, 24 Nov 2025 16:16:52 +0000
-Message-ID: <464254.r3501205969@nixpkgs.nixlore.dev>
-In-Reply-To: <464254@nixpkgs.nixlore.dev>
-References: <464254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: support prowl component
+Date: Mon, 24 Nov 2025 16:22:47 +0000
+Message-ID: <464430.rc2556936240@nixpkgs.nixlore.dev>
+In-Reply-To: <464430.rc2554486480@nixpkgs.nixlore.dev>
+References: <464430@nixpkgs.nixlore.dev> <464430.rc2554486480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464254#pullrequestreview-3501205969
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464430#discussion_r2556936240
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/prowlpy/default.nix b/pkgs/development/python-modules/prowlpy/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    pytest-cov-stub
+> +    pytestCheckHook
+> +    respx
+> +  ]
+> +  ++ lib.concatLists (lib.attrValues optional-dependencies);
+> +
+> +  # tests fail without this
+> +  pytestFlags = [ "-v" ];
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+Sigh. This reproduces on a checkout of the upstream repo as well.
