@@ -1,54 +1,42 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gotenberg: 8.24.0 -> 8.25.0; remove self from maintainers
-Date: Mon, 24 Nov 2025 19:31:00 +0000
-Message-ID: <464667.patch.5377bd426a51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/gotenberg: remove self from maintainers
+Date: Mon, 24 Nov 2025 19:31:01 +0000
+Message-ID: <464667.patch.d4cd2a2ca9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <464667@nixpkgs.nixlore.dev>
 References: <464667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464667/commits/5377bd426a5128af6599db46b870559c67dbeda9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464667/commits/d4cd2a2ca9b068a1a6147abc68947a42d7df5f45
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot maintain this package as I do not use it and it breaks fairly
-frequently.
 ---
- pkgs/by-name/go/gotenberg/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/misc/gotenberg.nix | 2 --
+ nixos/tests/gotenberg.nix                 | 1 -
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index 389e9d1a067a..b7e1925495b2 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -24,7 +24,7 @@ let
- in
- buildGo125Module rec {
-   pname = "gotenberg";
--  version = "8.24.0";
-+  version = "8.25.0";
- 
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGo125Module rec {
-     owner = "gotenberg";
-     repo = "gotenberg";
-     tag = "v${version}";
--    hash = "sha256-gYC7yc8ezc0gQrBCVF+/2NsyEKIt0/QRycBFLQuZt4g=";
-+    hash = "sha256-C/qUEyYYcp/VQ3++FbBK1etNhoJQ5om2PiCAgt6U91k=";
+diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
+index 542aa342e5d6..b2515f4f2af9 100644
+--- a/nixos/modules/services/misc/gotenberg.nix
++++ b/nixos/modules/services/misc/gotenberg.nix
+@@ -351,6 +351,4 @@ in
+       // optionalAttrs (cfg.environmentFile != null) { EnvironmentFile = cfg.environmentFile; };
+     };
    };
- 
--  vendorHash = "sha256-eeeswxGluCnC5sK7HRLPYiS3zMd7jKut/RY6uyfX6y0=";
-+  vendorHash = "sha256-RxpQIx2HTEjpUi5RsRiV9Nc7VUBOJI0YA2rH40iHRXE=";
- 
-   postPatch = ''
-     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${src}#g' {} \;
-@@ -114,6 +114,6 @@ buildGo125Module rec {
-     homepage = "https://gotenberg.dev";
-     changelog = "https://github.com/gotenberg/gotenberg/releases/tag/v${version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pyrox0 ];
-+    maintainers = [ ];
-   };
+-
+-  meta.maintainers = with lib.maintainers; [ pyrox0 ];
  }
+diff --git a/nixos/tests/gotenberg.nix b/nixos/tests/gotenberg.nix
+index 05b326996aa6..fc1cdc12bfd4 100644
+--- a/nixos/tests/gotenberg.nix
++++ b/nixos/tests/gotenberg.nix
+@@ -2,7 +2,6 @@
+ 
+ {
+   name = "gotenberg";
+-  meta.maintainers = with lib.maintainers; [ pyrox0 ];
+ 
+   nodes.machine = {
+     services.gotenberg = {
