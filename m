@@ -1,20 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.0.169 -> 0.0.181
-Date: Mon, 24 Nov 2025 14:14:17 +0000
-Message-ID: <464300.c3570992863@nixpkgs.nixlore.dev>
-In-Reply-To: <464300@nixpkgs.nixlore.dev>
-References: <464300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can't_type_accented_characters_(=C3=A1=C3=A9=C3=AD=C3=A3?= =?utf-8?q?=C3=B5=C3=B1...)_on_some_GTK_apps?=
+Date: Mon, 24 Nov 2025 14:14:57 +0000
+Message-ID: <464473.c3570996526@nixpkgs.nixlore.dev>
+In-Reply-To: <464473@nixpkgs.nixlore.dev>
+References: <464473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464300#issuecomment-3570992863
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464473#issuecomment-3570996526
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was unable to reproduce the `aarch64-darwin` test failures on GHA today.
-
-* sandbox-enabled: https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/19636429451
-* sandbox-relaxed: https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/19636435889
-
-@NixOS/nixpkgs-merge-bot merge
+cc @jtojnar (can't ping the NixOS/GNOME team)
