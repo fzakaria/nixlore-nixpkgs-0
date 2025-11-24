@@ -1,57 +1,61 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages: update on 2025-11-24
-Date: Mon, 24 Nov 2025 15:58:05 +0000
-Message-ID: <464616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages: update on 2025-11-24
+Date: Mon, 24 Nov 2025 15:58:06 +0000
+Message-ID: <464616.patch.91c199b875fc@nixpkgs.nixlore.dev>
+In-Reply-To: <464616@nixpkgs.nixlore.dev>
+References: <464616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464616/commits/91c199b875fc43b3c652c67e90e604845bd6de7c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Lualine rockspec bumped again, doing a quick update of fzf and lualine
-
-Follow up to https://github.com/NixOS/nixpkgs/pull/463867#issuecomment-3571476514
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ .../lua-modules/generated-packages.nix           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464616
-base-commit: 352b548cb77ec7f16574f3f8415ae63d3622577a
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index ad5f52d27194..d82e218987b1 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -814,15 +814,15 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "fzf-lua";
+-      version = "0.0.2308-1";
++      version = "0.0.2311-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/fzf-lua-0.0.2308-1.rockspec";
+-          sha256 = "1x51fr0wc7lli21nsyy135rrbrjvc5w0kgl7l9mwhcvh3nvwl04y";
++          url = "mirror://luarocks/fzf-lua-0.0.2311-1.rockspec";
++          sha256 = "0ldxn3v2bkjydnqcq5zz0rxxlv953azi6zvm8hl9vdsil1gg9vcz";
+         }).outPath;
+       src = fetchzip {
+-        url = "https://github.com/ibhagwan/fzf-lua/archive/3b4a5d13adeb33f387d744b6ed777bb5401cba94.zip";
+-        sha256 = "0mnr8124346l4mi9b52gs6cgqvcas4mpgv5h2psxhnf0r542mwi5";
++        url = "https://github.com/ibhagwan/fzf-lua/archive/3170d98240266a68c2611fc63260c3ab431575aa.zip";
++        sha256 = "0zlrzvwc29arf8y6x6niyglqgvj403mryffnwq18nmd6gabrjjx1";
+       };
+ 
+       disabled = luaOlder "5.1";
+@@ -2763,13 +2763,13 @@ final: prev: {
+       knownRockspec =
+         (fetchurl {
+           url = "mirror://luarocks/lualine.nvim-scm-1.rockspec";
+-          sha256 = "13h6fazrz05fhr63c9zid0wz5pjwaa14v458xrwsz1srcwg0fi12";
++          sha256 = "01cqa4nvpq0z4230szwbcwqb0kd8cz2dycrd764r0z5c6vivgfzs";
+         }).outPath;
+       src = fetchFromGitHub {
+         owner = "nvim-lualine";
+         repo = "lualine.nvim";
+-        rev = "3946f0122255bc377d14a59b27b609fb3ab25768";
+-        hash = "sha256-hdrAdG3hC2sAevQ6a9xizqPgEgnNKxuc5rBYn0pKM1c=";
++        rev = "47f91c416daef12db467145e16bed5bbfe00add8";
++        hash = "sha256-OpLZH+sL5cj2rcP5/T+jDOnuxd1QWLHCt2RzloffZOA=";
+       };
+ 
+       disabled = luaOlder "5.1";
