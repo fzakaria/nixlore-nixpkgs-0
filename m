@@ -1,10 +1,12 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: disable utmp on musl
-Date: Mon, 24 Nov 2025 10:56:16 +0000
-Message-ID: <464535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: disable utmp on musl
+Date: Mon, 24 Nov 2025 10:56:17 +0000
+Message-ID: <464535.patch.ade259a29d4f@nixpkgs.nixlore.dev>
+In-Reply-To: <464535@nixpkgs.nixlore.dev>
+References: <464535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464535/commits/ade259a29d4f7b849da6ee5beb0b849964bcfc70
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/pull/461277#issuecomment-3556593423
 
-Musl does not have utmp. Systemd implicitly disables utmp support, but we need to document this disable in nix or else `nixos/modules/system/boot/systemd.nix` will attempt to load a non-existant service resulting in errors.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Musl does not have utmp. Systemd implicitly disables utmp support,
+but we need to document this disable in nix or else `nixos/modules/system/boot/systemd.nix`
+will attempt to load a non-existant service resulting in errors.
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464535
-base-commit: 409eb4f09136d38112ab22f4faf81deb8441e621
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 8c5aa4097a4b..a0d654c1a4cd 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -156,7 +156,11 @@
+   # adds python to closure which is too much by default
+   withUkify ? false,
+   withUserDb ? true,
+-  withUtmp ? true,
++  # utmp does not exist on musl, so it would be implicitly disabled
++  # It is important to document the lack of utmp in nix,
++  # otherwise the condition for systemd-update-utmp.service will
++  # attempt to load a service which does not exist, resulting in errors.
++  withUtmp ? !stdenv.hostPlatform.isMusl,
+   withVmspawn ? true,
+   # kernel-install shouldn't usually be used on NixOS, but can be useful, e.g. for
+   # building disk images for non-NixOS systems. To save users from trying to use it
