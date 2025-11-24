@@ -1,21 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "devoid" <devoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-confinement: Service fails when running an instanced service in parallel
-Date: Mon, 24 Nov 2025 16:52:30 +0000
-Message-ID: <464323.c3571778373@nixpkgs.nixlore.dev>
-In-Reply-To: <464323@nixpkgs.nixlore.dev>
-References: <464323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.google.colab: init at 0.1.1
+Date: Mon, 24 Nov 2025 17:09:06 +0000
+Message-ID: <464413.c3571844798@nixpkgs.nixlore.dev>
+In-Reply-To: <464413@nixpkgs.nixlore.dev>
+References: <464413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464323#issuecomment-3571778373
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464413#issuecomment-3571844798
+X-GitHub-Login: devoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for the report and the reproducer!
+I guess the thing that wasn't clear in the CONTRIBUTING.md instructions is how a PR with multiple commits is handled. I gather that the commits are squashed together and the commit message comes from the PR?
 
-This actually is a regression that we didn't catch in https://github.com/NixOS/nixpkgs/pull/289593.
-
-The reason this happens is because the unit name is used in `/run/confinement/NAME` and since this is a template unit, all the instances use `/run/confinement/fortune-` in this case, which they shouldn't.
-
-Using `/run/confinement/%n` instead should™ fix the issue, I'll create a PR for that.
+If that's the case, is it better to just submit two PRs, one for adding a maintainer entry and another for adding the vscode extension? And if so, which one should come first? The maintainer entry, or a package and then add the maintainer entry in the second PR?
