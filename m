@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tts-mod-vault: fix desktopItem naming
-Date: Mon, 24 Nov 2025 13:54:45 +0000
-Message-ID: <462354.merged.1763992485@nixpkgs.nixlore.dev>
-In-Reply-To: <462354@nixpkgs.nixlore.dev>
-References: <462354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: use `finalAttrs` pattern
+Date: Mon, 24 Nov 2025 14:28:40 +0000
+Message-ID: <462057.r3500708441@nixpkgs.nixlore.dev>
+In-Reply-To: <462057@nixpkgs.nixlore.dev>
+References: <462057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462354
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462057#pullrequestreview-3500708441
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1083044cc4766073c3ee0ff70881409f7b0ecfc3.
+Approved.
+
+LGTM
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
