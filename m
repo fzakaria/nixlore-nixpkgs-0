@@ -1,29 +1,29 @@
-From: "Frozenreflex" <Frozenreflex@users.noreply.github.com>
+From: "mayanayza" <mayanayza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
-Date: Mon, 24 Nov 2025 23:10:59 +0000
-Message-ID: <459868.rc2557996358@nixpkgs.nixlore.dev>
-In-Reply-To: <459868.rc2529674548@nixpkgs.nixlore.dev>
-References: <459868@nixpkgs.nixlore.dev> <459868.rc2529674548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netvisor: init at 0.11.1
+Date: Mon, 24 Nov 2025 23:52:45 +0000
+Message-ID: <460039.rc2558066981@nixpkgs.nixlore.dev>
+In-Reply-To: <460039.patch.ec0041e93204@nixpkgs.nixlore.dev>
+References: <460039@nixpkgs.nixlore.dev> <460039.patch.ec0041e93204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#discussion_r2557996358
-X-GitHub-Login: Frozenreflex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460039#discussion_r2558066981
+X-GitHub-Login: mayanayza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/baballonia/package.nix b/pkgs/by-name/ba/baballonia/package.nix
-> @@ -0,0 +1,105 @@
+> diff --git a/nixos/modules/services/monitoring/netvisor.nix b/nixos/modules/services/monitoring/netvisor.nix
+> @@ -0,0 +1,334 @@
 > [...]
-> +  dotnetCorePackages,
-> +  fetchFromGitHub,
-> +  fetchurl,
-> +}:
-> +let
-> +  internal = fetchurl {
-> +    # This URL is weird but this is the primary source
-> +    url = "http://217.154.52.44:7771/builds/trainer/1.0.0.0.zip";
+> +    disable-registration = cfg.server.disableRegistration;
+> +    database-url = cfg.server.database.connectionUrl;
+> +    log-level = cfg.server.logLevel;
+> +  };
+> +
+> +  daemonArgs = lib.cli.toGNUCommandLineShell { } (
+> +    {
+> +      server-target = cfg.daemon.serverTarget;
 
-1.1.0.8 does use it, but main does not. We use the ``download_dependencies`` scripts in the root of the repo now, which fetches equivalent Github releases, ``.sh`` for Linux and ``.ps1`` for Windows.
+This should just be server-url = cfg.daemon.serverUrl, as server-target and server-port were removed in v0.10.0.
 
-Also, that old internal zip is just Windows binaries if I recall correctly, so I have no idea why you're fetching it here anyway.
+I'm not familiar enough with NixOS to know how these all get mapped in, so maybe there's something that needs to get changed upstream to account for this as well.
