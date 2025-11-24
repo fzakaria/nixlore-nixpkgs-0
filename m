@@ -1,55 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Nikita Krasnov" <nikita.nikita.krasnov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] xorg.xorgserver: 21.1.18 -> 21.1.20
-Date: Mon, 24 Nov 2025 09:45:01 +0000
-Message-ID: <464512.patch.76dbb7463f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] perlPackages.XMLSAX: fix cross-compilation
+Date: Mon, 24 Nov 2025 09:45:02 +0000
+Message-ID: <464512.patch.b7d99ae3e3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <464512@nixpkgs.nixlore.dev>
 References: <464512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/76dbb7463f34ac7c700416686a4ae329e9fdc248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/b7d99ae3e3b305888b5dbad498f09fe56a4ceed7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-62229, CVE-2025-62230 and CVE-2025-62231.
-https://lists.x.org/archives/xorg-announce/2025-October/003635.html
+```
+perl -MXML::SAX -e "XML::SAX->add_parser(q(XML::SAX::PurePerl))->save_parsers()"
+```
 
-Changelog:
-https://lists.x.org/archives/xorg-announce/2025-October/003636.html
-https://lists.x.org/archives/xorg-announce/2025-October/003638.html
-(cherry picked from commit 6fd9ec48b661c775591e0d3222834c1bfbae2e2d)
+This line is already being executed in Makefile.PL, but it directly
+calls Perl binary [1] and thus has to be substituted with a cross
+version. Moreover, we now have to use the emulator.
+
+[1] https://metacpan.org/release/GRANTM/XML-SAX-1.02/source/Makefile.PL#L56
+
+(cherry picked from commit e850369989fb0748b686e49b84e97f9b43dec9d1)
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index a6f07441e1c1..72afd2804df9 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -7795,11 +7795,11 @@ self: with self; {
-     }:
-     stdenv.mkDerivation (finalAttrs: {
-       pname = "xorg-server";
--      version = "21.1.18";
-+      version = "21.1.20";
-       builder = ./builder.sh;
-       src = fetchurl {
--        url = "mirror://xorg/individual/xserver/xorg-server-21.1.18.tar.xz";
--        sha256 = "0lk3268gzpll547zvaa64rdhs4z89d7w567lbd55swl71n9x2y68";
-+        url = "mirror://xorg/individual/xserver/xorg-server-21.1.20.tar.xz";
-+        sha256 = "sha256-dpW8YYJLOoG2utL3iwVADKAVAD3kAtGzIhFxBbcC6Tc=";
-       };
-       hardeningDisable = [
-         "bindnow"
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index e442dc2adce4..fb78dd2e2d67 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -207,4 +207,4 @@ mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
- mirror://xorg/individual/util/imake-1.0.10.tar.xz
- mirror://xorg/individual/util/lndir-1.0.5.tar.xz
- mirror://xorg/individual/util/xorg-cf-files-1.0.8.tar.xz
--mirror://xorg/individual/xserver/xorg-server-21.1.18.tar.xz
-+mirror://xorg/individual/xserver/xorg-server-21.1.20.tar.xz
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index cfc52eeb00f3..2b68326c769c 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -38718,8 +38718,9 @@ with self;
+       XMLNamespaceSupport
+       XMLSAXBase
+     ];
+-    postInstall = ''
+-      perl -MXML::SAX -e "XML::SAX->add_parser(q(XML::SAX::PurePerl))->save_parsers()"
++    postPatch = ''
++      substituteInPlace Makefile.PL \
++        --replace-fail "\$(PERL)" "${lib.getExe buildPackages.perl}"
+     '';
+     meta = {
+       description = "Simple API for XML";
