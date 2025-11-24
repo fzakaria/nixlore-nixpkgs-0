@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: backport Rust 1.90+ crash fixes
-Date: Mon, 24 Nov 2025 17:22:52 +0000
-Message-ID: <464618.merged.1764004972@nixpkgs.nixlore.dev>
-In-Reply-To: <464618@nixpkgs.nixlore.dev>
-References: <464618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.67.1 -> 0.68.0
+Date: Mon, 24 Nov 2025 17:26:22 +0000
+Message-ID: <464611.c3571927262@nixpkgs.nixlore.dev>
+In-Reply-To: <464611@nixpkgs.nixlore.dev>
+References: <464611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464618
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464611#issuecomment-3571927262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8317cc5413271a8e3aed867ef24dd8a1bf9fb7f7.
+@ShadowApex wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ShadowApex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ShadowApex is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
