@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2025-10-10 -> 2.0.0-unstable-2025-11-14
-Date: Mon, 24 Nov 2025 02:31:38 +0000
-Message-ID: <453549.merged.1763951498@nixpkgs.nixlore.dev>
-In-Reply-To: <453549@nixpkgs.nixlore.dev>
-References: <453549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: _ prefix attribute names that would need quoting
+Date: Mon, 24 Nov 2025 11:18:49 +0000
+Message-ID: <453366.rc2555878568@nixpkgs.nixlore.dev>
+In-Reply-To: <453366.rc2442990364@nixpkgs.nixlore.dev>
+References: <453366@nixpkgs.nixlore.dev> <453366.rc2442990364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453549
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453366#discussion_r2555878568
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae4d9b59320f1037b8f3643b39b6f456705e7e92.
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -2110,3 +2110,12 @@ builtins.intersectAttrs super {
+> [...]
+> +// lib.optionalAttrs pkgs.config.allowAliases {
+> +  "2captcha" = self._2captcha;
+> +  "3d-graphics-example" = self._3d-graphics-examples;
+> +  "3dmodels" = self._3dmodels;
+> +  "4Blocks" = self._4Blocks;
+> +  "assert" = self._assert;
+> +  "if" = self._if;
+> +}
+
+Done.
