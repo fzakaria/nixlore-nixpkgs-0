@@ -1,15 +1,92 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cambalache: 0.94.1 -> 0.99.3
-Date: Mon, 24 Nov 2025 09:17:32 +0000
-Message-ID: <464076.merged.1763975852@nixpkgs.nixlore.dev>
-In-Reply-To: <464076@nixpkgs.nixlore.dev>
-References: <464076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-ydoc: 3.1.0 -> 3.3.1
+Date: Mon, 24 Nov 2025 09:17:43 +0000
+Message-ID: <464446.c3569697730@nixpkgs.nixlore.dev>
+In-Reply-To: <464446@nixpkgs.nixlore.dev>
+References: <464446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464076
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464446#issuecomment-3569697730
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7afcc2d883be2a2f4136f6d64d0be2d5657a018a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464446`
+Commit: `170b65f24387b67e9965629fc9a895946114de56`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
