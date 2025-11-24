@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.2.15 -> 2.2.16
-Date: Mon, 24 Nov 2025 14:33:34 +0000
-Message-ID: <463996.merged.1763994814@nixpkgs.nixlore.dev>
-In-Reply-To: <463996@nixpkgs.nixlore.dev>
-References: <463996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nova-password: 0.5.9 -> 0.5.10
+Date: Mon, 24 Nov 2025 14:58:23 +0000
+Message-ID: <463837.c3571211665@nixpkgs.nixlore.dev>
+In-Reply-To: <463837@nixpkgs.nixlore.dev>
+References: <463837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463996
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463837#issuecomment-3571211665
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ccb90062fa21027b6c1e0f42a6adba3a1d3c1e3.
+@NixOS/nixpkgs-merge-bot merge
