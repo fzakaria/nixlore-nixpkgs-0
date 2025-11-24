@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: 4.75.1 -> 4.76.1
-Date: Mon, 24 Nov 2025 10:01:37 +0000
-Message-ID: <459630.merged.1763978497@nixpkgs.nixlore.dev>
-In-Reply-To: <459630@nixpkgs.nixlore.dev>
-References: <459630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.packages.ghc902Binary: fix the eval
+Date: Mon, 24 Nov 2025 13:35:33 +0000
+Message-ID: <460053.c3570825896@nixpkgs.nixlore.dev>
+In-Reply-To: <460053@nixpkgs.nixlore.dev>
+References: <460053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459630
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460053#issuecomment-3570825896
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95dd0cbfeef1e506fb58f7cc35f60894bc297a4a.
+So essentially we only care about a tiny subset of this package set, which we require to build later GHC versions. Should we maybe restructure things, so that the `ghcxxBinary` package sets are not even exposed? I don't think we have any intent to actually make them work...
