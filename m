@@ -1,10 +1,12 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dwarf-fortress-packages: DF 53.05 -> DF 53.06
-Date: Mon, 24 Nov 2025 23:28:08 +0000
-Message-ID: <464737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dwarf-fortress-packages: DF 53.05 -> DF 53.06
+Date: Mon, 24 Nov 2025 23:28:09 +0000
+Message-ID: <464737.patch.121cd8a8a857@nixpkgs.nixlore.dev>
+In-Reply-To: <464737@nixpkgs.nixlore.dev>
+References: <464737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464737/commits/121cd8a8a857c2343c49cc6356e4069094931f6d
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,49 @@ Content-Transfer-Encoding: 8bit
 Performed the following automatic DF updates:
 
 - DF 53.05 -> DF 53.06
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/games/dwarf-fortress/df.lock.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464737
-base-commit: 392236df58bdc9e1d40a556a9c54919fec3624dd
+diff --git a/pkgs/games/dwarf-fortress/df.lock.json b/pkgs/games/dwarf-fortress/df.lock.json
+index a7c577be9824..b3fda97b6897 100644
+--- a/pkgs/games/dwarf-fortress/df.lock.json
++++ b/pkgs/games/dwarf-fortress/df.lock.json
+@@ -1,28 +1,28 @@
+ {
+   "game": {
+     "latest": {
+-      "linux": "53.05",
++      "linux": "53.06",
+       "darwin": "0.47.05"
+     },
+     "versions": {
+-      "53.05": {
++      "53.06": {
+         "df": {
+-          "version": "53.05",
++          "version": "53.06",
+           "urls": {
+             "linux": {
+-              "url": "https://www.bay12games.com/dwarves/df_53_05_linux.tar.bz2",
+-              "outputHash": "sha256-9x08aZHZJbH2JUTqFTPY7gkfqjgXHAnYJ0dZ0NimzsA="
++              "url": "https://www.bay12games.com/dwarves/df_53_06_linux.tar.bz2",
++              "outputHash": "sha256-PSoYP9XVgAYMPih3uP2pCMwkWic3jPkz+V5j9g0KO1A="
+             }
+           }
+         },
+         "hack": {
+-          "version": "53.05-r1",
++          "version": "53.06-r1",
+           "git": {
+             "url": "https://github.com/DFHack/dfhack.git",
+-            "revision": "53.05-r1",
+-            "outputHash": "sha256-PTDP+UxLHG4VzrHDDwVaerEasSg9m8ut8ZYgN0LO/C4="
++            "revision": "53.06-r1",
++            "outputHash": "sha256-tjhfr7UKGaiuzjanFrYeG8CS20EDjPchB2fQr/hz9HI="
+           },
+-          "xmlRev": "2bd33eba052f6ea3f65f4a22670029f2311b07b4"
++          "xmlRev": "24322fe4a30209399c1c5fe903726828edd9032b"
+         }
+       },
+       "52.05": {
