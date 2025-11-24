@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/merge: disallow committers from using merge bot
-Date: Mon, 24 Nov 2025 09:47:44 +0000
-Message-ID: <464170.rc2555478725@nixpkgs.nixlore.dev>
-In-Reply-To: <464170.rc2554389946@nixpkgs.nixlore.dev>
-References: <464170@nixpkgs.nixlore.dev> <464170.rc2554389946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.48.0 -> 4.50.0
+Date: Mon, 24 Nov 2025 09:48:02 +0000
+Message-ID: <464501.c3569816420@nixpkgs.nixlore.dev>
+In-Reply-To: <464501@nixpkgs.nixlore.dev>
+References: <464501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464170#discussion_r2555478725
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464501#issuecomment-3569816420
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -67,7 +67,11 @@ function runChecklist({
-> [...]
->    } else {
->      // This is only used when no user is passed, i.e. for labeling.
-> -    checklist['PR has maintainers eligible to merge.'] = eligible.size > 0
-> +    // We don't need to have a label if every eligible maintainer is also a
-> +    // a committer (because every maintainer can merge it themselves anyways).
-> +    checklist['PR has non-committer maintainers eligible to merge.'] =
-> +      eligible.size > 0 &&
-> +      eligible.size !== eligible.intersection(committers).size
-
-another alternative would be `eligible.difference(committers).size > 0` - I feel like this would be easier to match with the textual description of the check.
+@NixOS/nixpkgs-merge-bot merge
