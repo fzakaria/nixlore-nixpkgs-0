@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] raycast: 1.103.2 -> 1.103.7
-Date: Mon, 24 Nov 2025 13:13:11 +0000
-Message-ID: <464572.merged.1763989991@nixpkgs.nixlore.dev>
-In-Reply-To: <464572@nixpkgs.nixlore.dev>
-References: <464572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.8.3 to 31.8.4
+Date: Mon, 24 Nov 2025 13:13:41 +0000
+Message-ID: <464563.merged.1763990021@nixpkgs.nixlore.dev>
+In-Reply-To: <464563@nixpkgs.nixlore.dev>
+References: <464563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464572
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464563
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 73b0a0a5fbbbe39697d0a482f325f2ebc205e2e0.
+Merged into master as 8217a51233da413e8c310ca2d58d5829b2be9372.
