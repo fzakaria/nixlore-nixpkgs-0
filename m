@@ -1,43 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gowitness: 3.1.0 -> 3.1.1
-Date: Mon, 24 Nov 2025 23:08:42 +0000
-Message-ID: <464728.patch.2811e46cc357@nixpkgs.nixlore.dev>
-In-Reply-To: <464728@nixpkgs.nixlore.dev>
-References: <464728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kubectl-view-secret: 0.15.0 -> 0.15.1
+Date: Mon, 24 Nov 2025 23:10:03 +0000
+Message-ID: <464729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464728/commits/2811e46cc357649e3b4f3d4c832252dd1033d68a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464729
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f84609cd6021b21b4deb033aef9739af2a2506a)
----
- pkgs/by-name/go/gowitness/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #464133.
 
-diff --git a/pkgs/by-name/go/gowitness/package.nix b/pkgs/by-name/go/gowitness/package.nix
-index 9db32d66730a..015b44358a0f 100644
---- a/pkgs/by-name/go/gowitness/package.nix
-+++ b/pkgs/by-name/go/gowitness/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gowitness";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "sensepost";
-     repo = "gowitness";
-     tag = version;
--    hash = "sha256-i7yaen7Ht34D6Ryt5C/oFnBVx9M2uQEJGA1t1OCpcyo=";
-+    hash = "sha256-XFzU2zqKyHO89LUIcbL1wRYNkFv/ps1UrobDqmhrVRY=";
-   };
- 
--  vendorHash = "sha256-IvOmBCJ07ASKpxgk6+FLNg4wJi6E0Lh38f+DAnR0gDg=";
-+  vendorHash = "sha256-B6T60o4kwezYH9OXJqbv8VrNpcfVghC+QiA+dmzuDVY=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464729
+base-commit: a320ce8e6e2cc6b4397eef214d202a50a4583829
