@@ -1,32 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang_28: 28.1.1 -> 28.2
-Date: Mon, 24 Nov 2025 17:27:04 +0000
-Message-ID: <464632.patch.fea32a68d18a@nixpkgs.nixlore.dev>
-In-Reply-To: <464632@nixpkgs.nixlore.dev>
-References: <464632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] buildEnv: relax constraints about readdir contents
+Date: Mon, 24 Nov 2025 17:30:31 +0000
+Message-ID: <464591.c3571942908@nixpkgs.nixlore.dev>
+In-Reply-To: <464591@nixpkgs.nixlore.dev>
+References: <464591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464632/commits/fea32a68d18a6676da75e6b6afd5e9981481c760
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464591#issuecomment-3571942908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-28.2
----
- pkgs/development/interpreters/erlang/28.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
-index 1ddf359dbb8c..350638bb6e89 100644
---- a/pkgs/development/interpreters/erlang/28.nix
-+++ b/pkgs/development/interpreters/erlang/28.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "28.1.1";
--  hash = "sha256-2Yop9zpx3dY549NFsjBRghb5vw+SnUSEmv6VIA0m5yQ=";
-+  version = "28.2";
-+  hash = "sha256-59IUTZrjDqmz3qVQOS3Ni35fD6TzosPnRSMsuR6vF4k=";
- }
+Why not? This will land a little later in 25.11 as the release but that's not an issue.
