@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-11-12 -> 0.4.0-unstable-2025-11-20
-Date: Mon, 24 Nov 2025 20:54:59 +0000
-Message-ID: <464232.merged.1764017699@nixpkgs.nixlore.dev>
-In-Reply-To: <464232@nixpkgs.nixlore.dev>
-References: <464232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-view-secret: 0.15.0 -> 0.15.1
+Date: Mon, 24 Nov 2025 20:55:32 +0000
+Message-ID: <464133.r3502208281@nixpkgs.nixlore.dev>
+In-Reply-To: <464133@nixpkgs.nixlore.dev>
+References: <464133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464133#pullrequestreview-3502208281
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6c1eef62ad99b999ced3f3f5264ec0dc495da6c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
