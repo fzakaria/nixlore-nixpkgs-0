@@ -1,15 +1,15 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-control-center: `VK_ERROR_DEVICE_LOST` (GNOME 49.1)
-Date: Mon, 24 Nov 2025 18:45:45 +0000
-Message-ID: <464414.c3572225195@nixpkgs.nixlore.dev>
-In-Reply-To: <464414@nixpkgs.nixlore.dev>
-References: <464414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: 0.1-10091 -> 0.1-10130
+Date: Mon, 24 Nov 2025 18:49:24 +0000
+Message-ID: <464541.merged.1764010164@nixpkgs.nixlore.dev>
+In-Reply-To: <464541@nixpkgs.nixlore.dev>
+References: <464541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464414#issuecomment-3572225195
-X-GitHub-Login: bittner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464541
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This discussion](https://discourse.nixos.org/t/gnome-flickers-and-unresponsiveness-after-an-upgrade-to-kernel-version-6-17-8/72218) on Discourse seems to be related.
+Merged into master as 932c423b27ac858cef7aa1ad4b9535d3e5c6fe3f.
