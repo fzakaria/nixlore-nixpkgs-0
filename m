@@ -1,115 +1,56 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] asmrepl: 1.0.3 -> 1.2.0
-Date: Mon, 24 Nov 2025 14:17:13 +0000
-Message-ID: <464594.patch.c2f61dddda94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asmrepl: migrate to by-name and fix racc, upgrade
+Date: Mon, 24 Nov 2025 14:19:22 +0000
+Message-ID: <464594.r3500645286@nixpkgs.nixlore.dev>
 In-Reply-To: <464594@nixpkgs.nixlore.dev>
 References: <464594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464594/commits/c2f61dddda94cb6f6fde53e104ca375fb1d5b5ba
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464594#pullrequestreview-3500645286
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asmrepl/Gemfile.lock | 10 +++---
- pkgs/by-name/as/asmrepl/gemset.nix   | 52 +++++++++++++++++++++++++---
- 2 files changed, 54 insertions(+), 8 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/as/asmrepl/Gemfile.lock b/pkgs/by-name/as/asmrepl/Gemfile.lock
-index f549336a9a59..1fcbecc5cfee 100644
---- a/pkgs/by-name/as/asmrepl/Gemfile.lock
-+++ b/pkgs/by-name/as/asmrepl/Gemfile.lock
-@@ -1,13 +1,15 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    asmrepl (1.0.3)
--      fisk (~> 2)
--    fisk (2.3.0)
-+    asmrepl (1.2.0)
-+      fisk (~> 2.3.1)
-+    fisk (2.3.2)
-     logger (1.7.0)
-     racc (1.8.1)
--    rbs (3.9.5)
-+    rbs (3.10.3)
-       logger
-+      tsort
-+    tsort (0.2.0)
- 
- PLATFORMS
-   ruby
-diff --git a/pkgs/by-name/as/asmrepl/gemset.nix b/pkgs/by-name/as/asmrepl/gemset.nix
-index f3455e515023..277e70efd539 100644
---- a/pkgs/by-name/as/asmrepl/gemset.nix
-+++ b/pkgs/by-name/as/asmrepl/gemset.nix
-@@ -5,19 +5,63 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "10d0zvkhk3ja48vvx28hfsqfrzfl66vdpmk3gcgb5viy174c72v6";
-+      sha256 = "0qvkqn34ldlip2yz3kdckqmvniyydswcclwdcalcpdwnahg25xjw";
-       type = "gem";
-     };
--    version = "1.0.3";
-+    version = "1.2.0";
-   };
-   fisk = {
-     groups = [ "default" ];
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1mq2a7hjs9xfg514ci0xw90c33rzq1y58ywpnmhp7w767ll6wldd";
-+      sha256 = "0zypl29fpqd5pqkp8j67xnq9b2dwhl8kn01fyw1kxy9l2676dlmh";
-       type = "gem";
-     };
--    version = "2.3.0";
-+    version = "2.3.2";
-+  };
-+  logger = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "00q2zznygpbls8asz5knjvvj2brr3ghmqxgr83xnrdj4rk3xwvhr";
-+      type = "gem";
-+    };
-+    version = "1.7.0";
-+  };
-+  racc = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0byn0c9nkahsl93y9ln5bysq4j31q8xkf2ws42swighxd4lnjzsa";
-+      type = "gem";
-+    };
-+    version = "1.8.1";
-+  };
-+  rbs = {
-+    dependencies = [
-+      "logger"
-+      "tsort"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "19nsjb0wkb1zk274q0zy41hfzqraanar3jg6akak8q8134wpyqkh";
-+      type = "gem";
-+    };
-+    version = "3.10.3";
-+  };
-+  tsort = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "17q8h020dw73wjmql50lqw5ddsngg67jfw8ncjv476l5ys9sfl4n";
-+      type = "gem";
-+    };
-+    version = "0.2.0";
-   };
- }
+This PR migrates the `asmrepl` package to the new by-name directory structure and modernizes the package definition by removing the `with lib` pattern. It also adds `racc` and `rbs` as dependencies to fix runtime issues.
+
+**Key changes:**
+- Migration from `pkgs/development/interpreters/asmrepl` to `pkgs/by-name/as/asmrepl`
+- Refactored meta attributes to use explicit `lib.*` references instead of `with lib`
+- Added `racc (~> 1.8)` and `rbs (~> 3.9)` dependencies to Gemfile
+
+### Reviewed changes
+
+Copilot reviewed 3 out of 5 changed files in this pull request and generated no comments.
+
+Show a summary per file
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Removed asmrepl entry as part of migration to by-name structure |
+| pkgs/by-name/as/asmrepl/package.nix | Refactored meta attributes to use explicit `lib.*` references |
+| pkgs/by-name/as/asmrepl/gemset.nix | Added new gemset.nix file with asmrepl and fisk gem definitions |
+| pkgs/by-name/as/asmrepl/Gemfile.lock | Updated with new dependencies (logger, racc, rbs) and bundler version 2.7.2 |
+| pkgs/by-name/as/asmrepl/Gemfile | Added racc and rbs gem dependencies |
+
+Comments suppressed due to low confidence (2)
+**pkgs/by-name/as/asmrepl/Gemfile:7**
+* The `racc` and `rbs` gems should be declared inside the `source 'https://rubygems.org' do ... end` block (lines 1-3) for consistency, since they come from the same RubyGems source. This follows Ruby bundler best practices where all gems from the same source should be grouped together.
+
+Consider moving these declarations inside the source block:
+```ruby
+source 'https://rubygems.org' do
+  gem 'asmrepl'
+  gem "racc", "~> 1.8"
+  gem "rbs", "~> 3.9"
+end
+```
+**pkgs/by-name/as/asmrepl/package.nix:18**
+* Inconsistent use of `with` pattern. While other attributes use explicit `lib.*` references (lines 17, 19), this line still uses `with lib.maintainers`. For consistency with the rest of the changes, this should be:
+```nix
+maintainers = [ lib.maintainers.lom ];
+```
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
