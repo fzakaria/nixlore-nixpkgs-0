@@ -1,15 +1,17 @@
-From: "me-it-is" <me-it-is@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-comp: crash durring startup
-Date: Mon, 24 Nov 2025 15:50:02 +0000
-Message-ID: <464392.c3571491328@nixpkgs.nixlore.dev>
-In-Reply-To: <464392@nixpkgs.nixlore.dev>
-References: <464392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] signal-desktop: 7.79.0 -> 7.80.0
+Date: Mon, 24 Nov 2025 15:51:58 +0000
+Message-ID: <464522.r3501102391@nixpkgs.nixlore.dev>
+In-Reply-To: <464522@nixpkgs.nixlore.dev>
+References: <464522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464392#issuecomment-3571491328
-X-GitHub-Login: me-it-is
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464522#pullrequestreview-3501102391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using a 3080 with proprietary drivers and open source kernel modules. `services.upower.enable` is forced to false, and `enviroment.cosmic.excludedPackages` is set to an empty array.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
