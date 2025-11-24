@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] libdigidocpp: 4.2.1 -> 4.3.0, qdigidoc: 4.8.2 -> 4.9.0, update eu-lotl and config
-Date: Mon, 24 Nov 2025 11:05:35 +0000
-Message-ID: <464536.c3570186323@nixpkgs.nixlore.dev>
-In-Reply-To: <464536@nixpkgs.nixlore.dev>
-References: <464536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asserts: 0.13.1 -> 0.14.0
+Date: Mon, 24 Nov 2025 11:07:14 +0000
+Message-ID: <464517.merged.1763982434@nixpkgs.nixlore.dev>
+In-Reply-To: <464517@nixpkgs.nixlore.dev>
+References: <464517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464536#issuecomment-3570186323
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464517
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d042e7a54ceaebda3fd3321a89df884bc3be8842.
