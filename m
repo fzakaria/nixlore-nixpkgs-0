@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "burmudar" <burmudar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gonic: fix writeability of paths from config
-Date: Mon, 24 Nov 2025 07:24:41 +0000
-Message-ID: <463848.merged.1763969081@nixpkgs.nixlore.dev>
-In-Reply-To: <463848@nixpkgs.nixlore.dev>
-References: <463848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1763236881-g2ce1ea -> 0.0.1763812881-gc5f191
+Date: Mon, 24 Nov 2025 08:07:14 +0000
+Message-ID: <464015.c3569418154@nixpkgs.nixlore.dev>
+In-Reply-To: <464015@nixpkgs.nixlore.dev>
+References: <464015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463848
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464015#issuecomment-3569418154
+X-GitHub-Login: burmudar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0cde25252909a2dfe2800b811b88d2dcfd0b06c.
+@NixOS/nixpkgs-merge-bot merge
