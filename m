@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1763236881-g2ce1ea -> 0.0.1763812881-gc5f191
-Date: Mon, 24 Nov 2025 08:14:54 +0000
-Message-ID: <464015.c3569448640@nixpkgs.nixlore.dev>
-In-Reply-To: <464015@nixpkgs.nixlore.dev>
-References: <464015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2025-10-31 -> 0-unstable-2025-11-20
+Date: Mon, 24 Nov 2025 08:23:38 +0000
+Message-ID: <463787.c3569478569@nixpkgs.nixlore.dev>
+In-Reply-To: <463787@nixpkgs.nixlore.dev>
+References: <463787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464015#issuecomment-3569448640
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463787#issuecomment-3569478569
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@burmudar wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :x: burmudar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: burmudar is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 463787`
+Commit: [`10f40e26a854e5d6b3708cf399ebe45d3e9332b1`](https://github.com/NixOS/nixpkgs/commit/10f40e26a854e5d6b3708cf399ebe45d3e9332b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10f40e26a854e5d6b3708cf399ebe45d3e9332b1..pull/463787/head))
+Merge: [`9d95c183aff791b15985a79d91882c488b58ba32`](https://github.com/NixOS/nixpkgs/commit/9d95c183aff791b15985a79d91882c488b58ba32)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19627111167
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
