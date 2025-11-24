@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] buildstream: Add support for bash/zsh completions
-Date: Mon, 24 Nov 2025 01:43:01 +0000
-Message-ID: <464411.merged.1763948581@nixpkgs.nixlore.dev>
-In-Reply-To: <464411@nixpkgs.nixlore.dev>
-References: <464411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gftools: 0.9.95 -> 0.9.97
+Date: Mon, 24 Nov 2025 01:43:09 +0000
+Message-ID: <464386.merged.1763948589@nixpkgs.nixlore.dev>
+In-Reply-To: <464386@nixpkgs.nixlore.dev>
+References: <464386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464411
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464386
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1c8ba8d3f7634acac4a2094eef7c32ad9106532c.
+Merged into master as 055beb54dd2741d3b756a4a6ae5f64e486ed03f6.
