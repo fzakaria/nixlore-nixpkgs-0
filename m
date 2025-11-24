@@ -1,30 +1,15 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] caddy: Add changelog
-Date: Mon, 24 Nov 2025 16:53:03 +0000
-Message-ID: <464626.patch.bf9f78f87ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <464626@nixpkgs.nixlore.dev>
-References: <464626@nixpkgs.nixlore.dev>
+Subject: Re: dotnet10: bootstrap sdk and deps.json are still referencing rc2 assets
+Date: Mon, 24 Nov 2025 16:54:29 +0000
+Message-ID: <464573.c3571785715@nixpkgs.nixlore.dev>
+In-Reply-To: <464573@nixpkgs.nixlore.dev>
+References: <464573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464626/commits/bf9f78f87ddb3237547f439bae984ba3d8d11d60
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464573#issuecomment-3571785715
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caddy/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-index 2c071a475f60..87ab46c64e38 100644
---- a/pkgs/by-name/ca/caddy/package.nix
-+++ b/pkgs/by-name/ca/caddy/package.nix
-@@ -90,6 +90,7 @@ buildGo125Module (finalAttrs: {
-   meta = {
-     homepage = "https://caddyserver.com";
-     description = "Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS";
-+    changelog = "https://github.com/caddyserver/caddy/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     mainProgram = "caddy";
-     maintainers = with lib.maintainers; [
+Got it. Sorry for wasting your time on this one !
