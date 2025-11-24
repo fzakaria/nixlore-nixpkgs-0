@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] minio: 2025-09-07T16-13-09Z -> 2025-10-15T17-29-55Z
-Date: Mon, 24 Nov 2025 09:45:09 +0000
-Message-ID: <464512.patch.98dba649eaa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] lz4: apply fix for CVE-2025-62813
+Date: Mon, 24 Nov 2025 09:45:10 +0000
+Message-ID: <464512.patch.2b13164ef7d0@nixpkgs.nixlore.dev>
 In-Reply-To: <464512@nixpkgs.nixlore.dev>
 References: <464512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/98dba649eaa923a2861d9634faa2f414feda7b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/2b13164ef7d0462773b0e7241a25eb25219a51c3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1a9efda28b2bb11d1f10aeade83175eb93001709)
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Security issue is disputed by upstream but taking it up to MITRE
+to change the status is not fast so we might as well apply the patch
+to avoid false positive.
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 64ae1151400e..48b422fd72c7 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2025-09-07T16-13-09Z";
-+  version = "2025-10-15T17-29-55Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    hash = "sha256-0IVxxeM+h3josP+wnS3q4Nrmd3fT9V+KlHxlwz3QyIQ=";
-+    hash = "sha256-HbjmCJYkWyRRHKriLP6QohaXYLk3QEVfi32Krq3ujjo=";
+https://github.com/lz4/lz4/issues/1667
+(cherry picked from commit d81ba7d1f23ae8383875e7c77dde8dc671677cc9)
+---
+ pkgs/by-name/lz/lz4/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/lz/lz4/package.nix b/pkgs/by-name/lz/lz4/package.nix
+index 23c13065ae40..bab192f7c424 100644
+--- a/pkgs/by-name/lz/lz4/package.nix
++++ b/pkgs/by-name/lz/lz4/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   valgrind,
+   testers,
+@@ -18,6 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-/dG1n59SKBaEBg72pAWltAtVmJ2cXxlFFhP+klrkTos=";
    };
  
--  vendorHash = "sha256-JrDLUVGtwYqwwB+Suutewi6snHyIpG3DOnDn5O0C+L0=";
-+  vendorHash = "sha256-BFnTJE9QFWmPsx90hDTG8MusdnwaBPYJxM5bCFk3hew=";
- 
-   doCheck = false;
- 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2025-62813.patch";
++      url = "https://github.com/lz4/lz4/commit/f64efec011c058bd70348576438abac222fe6c82.patch";
++      hash = "sha256-qOvK0A3MGX14WdhThV7m4G6s+ZMP6eA/07A2BY5nesY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
