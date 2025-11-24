@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nova-password: 0.5.9 -> 0.5.10
-Date: Mon, 24 Nov 2025 15:17:06 +0000
-Message-ID: <463837.merged.1763997426@nixpkgs.nixlore.dev>
-In-Reply-To: <463837@nixpkgs.nixlore.dev>
-References: <463837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages: update on 2025-11-21
+Date: Mon, 24 Nov 2025 15:46:38 +0000
+Message-ID: <463867.c3571476514@nixpkgs.nixlore.dev>
+In-Reply-To: <463867@nixpkgs.nixlore.dev>
+References: <463867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463837
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463867#issuecomment-3571476514
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86f36c083e533b1f7b26f14e89aa567ce8a05d0a.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/msgcjdf7icjl3nw7l6ckh7cz51y0jyrm-lualine.nvim-scm-1.rockspec.drv':
+         specified: sha256-IkQHHmdZh6957qiQTYJSXN7yOWjxJzZMhq6An79yBo4=
+            got:    sha256-+ru34zasfJCJOS0z38RnqE2wMGeLfw2GIB/guy1RmAU=
+error: Cannot build '/nix/store/gw12ydlh0rccyx3mjqb30nh887b127qa-vimplugin-luajit2.1-lualine.nvim-scm-1-unstable-scm-1.drv'.
+```
+
+:/
