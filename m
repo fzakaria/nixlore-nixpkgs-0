@@ -1,27 +1,15 @@
-From: "basn" <basn@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] equibop: 2.1.7 -> 3.1.7
-Date: Sun, 23 Nov 2025 10:19:22 +0000
-Message-ID: <456790.c3567794216@nixpkgs.nixlore.dev>
-In-Reply-To: <456790@nixpkgs.nixlore.dev>
-References: <456790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadlock-mod-manager: init at 0.10.1
+Date: Mon, 24 Nov 2025 01:29:29 +0000
+Message-ID: <456702.c3568645484@nixpkgs.nixlore.dev>
+In-Reply-To: <456702@nixpkgs.nixlore.dev>
+References: <456702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456790#issuecomment-3567794216
-X-GitHub-Login: basn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456702#issuecomment-3568645484
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456790`
-Commit: `db8b654baccea1d38e22927224e77e432637f02a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- equibop
+I'd love to try get this merged into master before the next update comes out so we don't have to keep re-reviewing, that only slows the process down
