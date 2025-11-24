@@ -1,21 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] libdigidocpp: 4.2.1 -> 4.3.0, qdigidoc: 4.8.2 -> 4.9.0, update eu-lotl and config
-Date: Mon, 24 Nov 2025 11:02:50 +0000
-Message-ID: <464536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qdigidoc: 4.8.2 -> 4.9.0
+Date: Mon, 24 Nov 2025 11:02:51 +0000
+Message-ID: <464536.patch.29102d964ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <464536@nixpkgs.nixlore.dev>
+References: <464536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464536/commits/29102d964ea549d59542a7d476f0c05d0f98fb0f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #462553.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1598e9d44a6edd123dfa36af0429851db708b3d0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464536
-base-commit: afb8d3cd405684daa6dc6e09cc99df525b620127
+ pkgs/tools/security/qdigidoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
+index 1bcfd43c85eb..ff8eaa1488bd 100644
+--- a/pkgs/tools/security/qdigidoc/default.nix
++++ b/pkgs/tools/security/qdigidoc/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qdigidoc";
+-  version = "4.8.2";
++  version = "4.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-eid";
+     repo = "DigiDoc4-Client";
+     tag = "v${version}";
+-    hash = "sha256-HxFH1vpXXPVSYnaMrPOJwYCt8Z0pnOLrpixQlDkTN5w=";
++    hash = "sha256-lVx8Sqj9c8fvsPKjt3JDa59h44fvv6n7+odjrb00TPo=";
+     fetchSubmodules = true;
+   };
+ 
