@@ -1,44 +1,57 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump peter-evans/create-pull-request from 7.0.8 to 7.0.9
-Date: Mon, 24 Nov 2025 12:16:44 +0000
-Message-ID: <464559.patch.83fc104756c3@nixpkgs.nixlore.dev>
-In-Reply-To: <464559@nixpkgs.nixlore.dev>
-References: <464559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdncheck: 1.2.10 -> 1.2.11
+Date: Mon, 24 Nov 2025 12:16:46 +0000
+Message-ID: <464560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464559/commits/83fc104756c39281af3b5684068e891e8aaef3ba
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464560
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 7.0.8 to 7.0.9.
-- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
-- [Commits](https://github.com/peter-evans/create-pull-request/compare/271a8d0340265f705b14b6d32b9829c1cb33d45e...84ae59a2cdc2258d6fa0732dd66352dddae2a412)
+Diff: https://github.com/projectdiscovery/cdncheck/compare/v1.2.10...v1.2.11
+
+Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.2.11
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-updated-dependencies:
-- dependency-name: peter-evans/create-pull-request
-  dependency-version: 7.0.9
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .github/workflows/teams.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index cca0ca1f65da..82ebbe55c39e 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -64,7 +64,7 @@ jobs:
-           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
- 
-       - name: Create Pull Request
--        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
-+        uses: peter-evans/create-pull-request@84ae59a2cdc2258d6fa0732dd66352dddae2a412 # v7.0.9
-         with:
-           token: ${{ steps.app-token.outputs.token }}
-           add-paths: maintainers/github-teams.json
+GitHub: https://github.com/NixOS/nixpkgs/pull/464560
+base-commit: c206c289b87765750419fcf00781fe0867f0c85c
