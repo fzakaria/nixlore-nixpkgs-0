@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.crowbar: 0.2.1 -> 0.2.2
-Date: Mon, 24 Nov 2025 10:58:52 +0000
-Message-ID: <463739.r3499742681@nixpkgs.nixlore.dev>
-In-Reply-To: <463739@nixpkgs.nixlore.dev>
-References: <463739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor-with-extensions: 2.0.23 -> 2.0.26
+Date: Mon, 24 Nov 2025 10:59:31 +0000
+Message-ID: <463913.c3570156442@nixpkgs.nixlore.dev>
+In-Reply-To: <463913@nixpkgs.nixlore.dev>
+References: <463913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463739#pullrequestreview-3499742681
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463913#issuecomment-3570156442
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The changelog suggests that some more changes are needed here.
+@mdaniels5757 I didn't merge this because I wasn't sure if you prefer a different order of PRs due to potential merge conflicts.
