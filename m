@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprisence: 1.2.13 -> 1.2.14
-Date: Mon, 24 Nov 2025 16:35:07 +0000
-Message-ID: <464492.merged.1764002107@nixpkgs.nixlore.dev>
-In-Reply-To: <464492@nixpkgs.nixlore.dev>
-References: <464492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: 3.26.1 -> 3.27
+Date: Mon, 24 Nov 2025 16:35:49 +0000
+Message-ID: <464435.r3501302713@nixpkgs.nixlore.dev>
+In-Reply-To: <464435@nixpkgs.nixlore.dev>
+References: <464435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464492
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464435#pullrequestreview-3501302713
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ab61ed605622123e518bb364edd20b5e5093338.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
