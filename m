@@ -1,27 +1,27 @@
 From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kreya: init at 1.18.0
-Date: Mon, 24 Nov 2025 17:53:43 +0000
-Message-ID: <462064.rc2557215768@nixpkgs.nixlore.dev>
-In-Reply-To: <462064.rc2553730167@nixpkgs.nixlore.dev>
-References: <462064@nixpkgs.nixlore.dev> <462064.rc2553730167@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 17:55:02 +0000
+Message-ID: <462064.rc2557218891@nixpkgs.nixlore.dev>
+In-Reply-To: <462064.rc2556770837@nixpkgs.nixlore.dev>
+References: <462064@nixpkgs.nixlore.dev> <462064.rc2556770837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462064#discussion_r2557215768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462064#discussion_r2557218891
 X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/kr/kreya/package.nix b/pkgs/by-name/kr/kreya/package.nix
-> @@ -0,0 +1,69 @@
+> @@ -0,0 +1,68 @@
 > [...]
-> +    install -Dm755 kreya -t $out/lib
-> +    install -Dm755 *.so -t $out/lib
 > +
-> +    cp -r example-project $out/lib
-> +    cp -r protoc $out/lib
-> +    cp kreya.xml $out/lib
+> +    mkdir -p $out/share/kreya/
+> +    cp -r example-project $out/share/kreya/
+> +    cp -r protoc $out/share/kreya/
+> +    cp kreya.xml $out/share/kreya/
 > +
 > +    makeWrapper $out/lib/kreya $out/bin/kreya \
+> +      --set LD_LIBRARY_PATH "$out/lib:${lib.makeLibraryPath libraries}"
 
-Done.
+And icu, ssl.
