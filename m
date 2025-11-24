@@ -1,19 +1,37 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 12.2.0 -> 13.0.0
-Date: Mon, 24 Nov 2025 12:08:46 +0000
-Message-ID: <463554.r3500069971@nixpkgs.nixlore.dev>
-In-Reply-To: <463554@nixpkgs.nixlore.dev>
-References: <463554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.{color,cpu,cpuid,dssi}: small cleaning
+Date: Mon, 24 Nov 2025 12:15:41 +0000
+Message-ID: <463101.c3570506701@nixpkgs.nixlore.dev>
+In-Reply-To: <463101@nixpkgs.nixlore.dev>
+References: <463101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463554#pullrequestreview-3500069971
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463101#issuecomment-3570506701
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
+Command: `nixpkgs-review pr 463101`
+Commit: `4cdabf3e7590cd65754dbfb416c556827ce8e01d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- comby
+
+  :white_check_mark: 7 packages built:
+
+- liquidsoap
+- nixpkgs-manual
+- ocamlPackages.color
+- ocamlPackages.cpu
+- ocamlPackages.cpuid
+- ocamlPackages.dssi
+- ocamlPackages.parany
