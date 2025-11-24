@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qdigidoc: 4.8.2 -> 4.9.0
-Date: Mon, 24 Nov 2025 11:02:51 +0000
-Message-ID: <464536.patch.29102d964ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libdigidocpp: 4.2.1 -> 4.3.0
+Date: Mon, 24 Nov 2025 11:02:52 +0000
+Message-ID: <464536.patch.e4eb25aefaad@nixpkgs.nixlore.dev>
 In-Reply-To: <464536@nixpkgs.nixlore.dev>
 References: <464536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464536/commits/29102d964ea549d59542a7d476f0c05d0f98fb0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464536/commits/e4eb25aefaad488f5ec0f00efdf813f6344f415b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1598e9d44a6edd123dfa36af0429851db708b3d0)
+(cherry picked from commit 4f05fd4b6dba10c47917df49b23d3bc2a55ce86b)
 ---
- pkgs/tools/security/qdigidoc/default.nix | 4 ++--
+ pkgs/by-name/li/libdigidocpp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
-index 1bcfd43c85eb..ff8eaa1488bd 100644
---- a/pkgs/tools/security/qdigidoc/default.nix
-+++ b/pkgs/tools/security/qdigidoc/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/li/libdigidocpp/package.nix b/pkgs/by-name/li/libdigidocpp/package.nix
+index bc89dcd29a68..8d9155cb35c8 100644
+--- a/pkgs/by-name/li/libdigidocpp/package.nix
++++ b/pkgs/by-name/li/libdigidocpp/package.nix
+@@ -16,14 +16,14 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "qdigidoc";
--  version = "4.8.2";
-+  version = "4.9.0";
+-  version = "4.2.1";
++  version = "4.3.0";
+   pname = "libdigidocpp";
  
    src = fetchFromGitHub {
      owner = "open-eid";
-     repo = "DigiDoc4-Client";
+     repo = "libdigidocpp";
      tag = "v${version}";
--    hash = "sha256-HxFH1vpXXPVSYnaMrPOJwYCt8Z0pnOLrpixQlDkTN5w=";
-+    hash = "sha256-lVx8Sqj9c8fvsPKjt3JDa59h44fvv6n7+odjrb00TPo=";
-     fetchSubmodules = true;
+-    hash = "sha256-YWpehK/Gkb4c81KGbXzZoagTdcE94tSKWLh+BBZ3rKY=";
++    hash = "sha256-f5wU3C6NC4op+9Wy+khwNJ6slFyPhq7hZl1Tj5hnYc8=";
    };
  
+   nativeBuildInputs = [
