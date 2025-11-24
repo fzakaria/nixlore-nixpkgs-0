@@ -1,26 +1,19 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bentopdf: init at 1.11.2, nixos/bentopdf: init
-Date: Sun, 23 Nov 2025 17:37:41 +0000
-Message-ID: <454213.c3568183355@nixpkgs.nixlore.dev>
-In-Reply-To: <454213@nixpkgs.nixlore.dev>
-References: <454213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpi-imager: 1.9.6 -> 2.0.0
+Date: Mon, 24 Nov 2025 15:06:29 +0000
+Message-ID: <454282.c3571247957@nixpkgs.nixlore.dev>
+In-Reply-To: <454282@nixpkgs.nixlore.dev>
+References: <454282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454213#issuecomment-3568183355
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454282#issuecomment-3571247957
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 would you mind taking another look at this?
+> Will merge once upstream will reply here:
+> 
+>   * [[BUG]: 1.9.6 repeated errors formatting or even erasing SDcards, even known good card. raspberrypi/rpi-imager#1294 (comment)](https://github.com/raspberrypi/rpi-imager/issues/1294#issuecomment-3567012978)
 
-IMO the behavior is now as it should be:
-
-- by default, bento is served on `0.0.0.0:${port}`, firewall is closed, i.e. only reachable for the PC it's running on
-- `openFirewall = true` makes bento available to anyone in the network at `<local ip>:${port}`
-- the virtual host is something meaningful
-
-All usecases should be satisfied by this:
-- local users need to do nothing except enable the service;
-- local-network users can open the firewall;
-- and if someone wants to use nginx as the ssl-handling reverse proxy for serving this on a public domain, they can do so as they usually would, i.e. adding a virtualHost configuration which proxy-passes the request to 0.0.0.0:${port}
+I think that could be a windows specific problem. You haven't tested flashing already?
