@@ -1,21 +1,15 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asmrepl: migrate to by-name and fix racc, upgrade
-Date: Mon, 24 Nov 2025 15:41:55 +0000
-Message-ID: <464594.r3501055185@nixpkgs.nixlore.dev>
-In-Reply-To: <464594@nixpkgs.nixlore.dev>
-References: <464594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qbittorrent-api: 2025.11.0 -> 2025.11.1
+Date: Mon, 24 Nov 2025 15:44:11 +0000
+Message-ID: <464606.c3571465798@nixpkgs.nixlore.dev>
+In-Reply-To: <464606@nixpkgs.nixlore.dev>
+References: <464606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464594#pullrequestreview-3501055185
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464606#issuecomment-3571465798
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
-
-Copilot reviewed 4 out of 6 changed files in this pull request and generated no new comments.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+@NixOS/nixpkgs-merge-bot merge
