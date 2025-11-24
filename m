@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] unbound-full: 1.24.0 -> 1.24.1
-Date: Mon, 24 Nov 2025 09:44:37 +0000
-Message-ID: <464512.patch.cd525dd017a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] glib: apply patch for CVE-2025-7039
+Date: Mon, 24 Nov 2025 09:44:38 +0000
+Message-ID: <464512.patch.d81c0d0ae3c0@nixpkgs.nixlore.dev>
 In-Reply-To: <464512@nixpkgs.nixlore.dev>
 References: <464512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/cd525dd017a3ecd74a31c46115280f9259f77b44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/d81c0d0ae3c0518b1ffd4e0589e55146ce4ba873
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab8f45a27939f00179a02ea18e98be5f848c7bc1)
+Not-cherry-picked-because: unstable will be bumped to 2.86.0 as part of
+the GNOME 49 upgrade.
 ---
- pkgs/by-name/un/unbound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gl/glib/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index 99fcaf1497c4..62657e2f4c36 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -56,13 +56,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.24.0";
-+  version = "1.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "unbound";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-M5gn18HTgcpqsOZGtxPoQbQd5tPW3T4r0YeMK5Mwgls=";
-+    hash = "sha256-meWgu1UGhR9d8wVb8guqbnGE3UHs6uJHR20iDFnIThQ=";
-   };
- 
-   outputs = [
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index 763bb75f6956..a24f89f13418 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   gettext,
+   meson,
+   ninja,
+@@ -99,6 +100,12 @@ stdenv.mkDerivation (finalAttrs: {
+       ./gobject_init_on_demand.patch
+     ]
+     ++ [
++      (fetchpatch {
++        name = "CVE-2025-7039.patch";
++        url = "https://gitlab.gnome.org/GNOME/glib/-/commit/61e963284889ddb4544e6f1d5261c16120f6fcc3.patch";
++        hash = "sha256-g0TIvKk5XEb4+iiDsDBkDH62ldlQ/jjGsMhHORD806k=";
++      })
++
+       # This patch lets GLib's GDesktopAppInfo API watch and notice changes
+       # to the Nix user and system profiles.  That way, the list of available
+       # applications shown by the desktop environment is immediately updated
