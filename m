@@ -1,42 +1,55 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/gotenberg: remove self from maintainers
-Date: Mon, 24 Nov 2025 19:31:01 +0000
-Message-ID: <464667.patch.d4cd2a2ca9b0@nixpkgs.nixlore.dev>
-In-Reply-To: <464667@nixpkgs.nixlore.dev>
-References: <464667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsproxy: 0.77.0 -> 0.78.1
+Date: Mon, 24 Nov 2025 19:31:26 +0000
+Message-ID: <464668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464667/commits/d4cd2a2ca9b068a1a6147abc68947a42d7df5f45
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464668
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gotenberg.nix | 2 --
- nixos/tests/gotenberg.nix                 | 1 -
- 2 files changed, 3 deletions(-)
+https://github.com/AdguardTeam/dnsproxy/releases/tag/v0.78.0         https://github.com/AdguardTeam/dnsproxy/releases/tag/v0.78.1
 
-diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
-index 542aa342e5d6..b2515f4f2af9 100644
---- a/nixos/modules/services/misc/gotenberg.nix
-+++ b/nixos/modules/services/misc/gotenberg.nix
-@@ -351,6 +351,4 @@ in
-       // optionalAttrs (cfg.environmentFile != null) { EnvironmentFile = cfg.environmentFile; };
-     };
-   };
--
--  meta.maintainers = with lib.maintainers; [ pyrox0 ];
- }
-diff --git a/nixos/tests/gotenberg.nix b/nixos/tests/gotenberg.nix
-index 05b326996aa6..fc1cdc12bfd4 100644
---- a/nixos/tests/gotenberg.nix
-+++ b/nixos/tests/gotenberg.nix
-@@ -2,7 +2,6 @@
- 
- {
-   name = "gotenberg";
--  meta.maintainers = with lib.maintainers; [ pyrox0 ];
- 
-   nodes.machine = {
-     services.gotenberg = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464668
+base-commit: b704ce71d2dec32f74022c966a47110fe7b1ba07
