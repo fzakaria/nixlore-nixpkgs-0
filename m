@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: 8.13.1_1 -> 9.2.18_3
-Date: Mon, 24 Nov 2025 15:13:55 +0000
-Message-ID: <462130.c3571282122@nixpkgs.nixlore.dev>
-In-Reply-To: <462130@nixpkgs.nixlore.dev>
-References: <462130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kreya: init at 1.18.0
+Date: Mon, 24 Nov 2025 15:33:51 +0000
+Message-ID: <462064.rc2556767610@nixpkgs.nixlore.dev>
+In-Reply-To: <462064.rc2553730167@nixpkgs.nixlore.dev>
+References: <462064@nixpkgs.nixlore.dev> <462064.rc2553730167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462130#issuecomment-3571282122
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462064#discussion_r2556767610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #464604
+> diff --git a/pkgs/by-name/kr/kreya/package.nix b/pkgs/by-name/kr/kreya/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    install -Dm755 kreya -t $out/lib
+> +    install -Dm755 *.so -t $out/lib
+> +
+> +    cp -r example-project $out/lib
+> +    cp -r protoc $out/lib
+> +    cp kreya.xml $out/lib
+> +
+> +    makeWrapper $out/lib/kreya $out/bin/kreya \
+
+Ups, wrapProgram is the correct name
