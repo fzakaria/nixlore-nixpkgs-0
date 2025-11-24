@@ -1,33 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.detachhead.basedpyright: 1.33.0 -> 1.34.0
-Date: Mon, 24 Nov 2025 22:38:20 +0000
-Message-ID: <464718.patch.bcebfb810201@nixpkgs.nixlore.dev>
-In-Reply-To: <464718@nixpkgs.nixlore.dev>
-References: <464718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Pass `env.RUSTFLAGS` only when specified or needed to fix builds
+Date: Mon, 24 Nov 2025 22:38:27 +0000
+Message-ID: <464707.rc2557929177@nixpkgs.nixlore.dev>
+In-Reply-To: <464707.patch.978d298b4b94@nixpkgs.nixlore.dev>
+References: <464707@nixpkgs.nixlore.dev> <464707.patch.978d298b4b94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464718/commits/bcebfb810201a8f8a93614cbf2461e11302a3050
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464707#discussion_r2557929177
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/detachhead.basedpyright/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -89,17 +89,19 @@ lib.extendMkDerivation {
+> [...]
+> +      env =
+> +        let
+> +          isDarwinDebug = stdenv.hostPlatform.isDarwin && buildType == "debug";
+> +        in
+> +        {
+> +          PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
+> +          RUST_LOG = logLevel;
+> +          ${if args ? RUSTFLAGS || isDarwinDebug then "RUSTFLAGS" else null} =
 
-diff --git a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-index fbab38cd490a..645ce4dcf450 100644
---- a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "basedpyright";
-     publisher = "detachhead";
--    version = "1.33.0";
--    hash = "sha256-y4/DYRn6DXI1DMtWfoILw1LCkR2kT9cYu0wdtNWAgpw=";
-+    version = "1.34.0";
-+    hash = "sha256-XAP26fmn5GM1sRZMF9uTAOTp+5DLjRjr8nO8Vdh/UpQ=";
-   };
-   meta = {
-     changelog = "https://github.com/detachhead/basedpyright/releases";
+Maybe it's worth adding a comment like:
+```suggestion
+          # Prevent shadowing *_RUSTFLAGS environment variables
+          ${if args ? RUSTFLAGS || isDarwinDebug then "RUSTFLAGS" else null} =
+```
