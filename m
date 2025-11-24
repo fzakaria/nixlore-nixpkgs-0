@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] cacert: 3.115 -> 3.117
-Date: Mon, 24 Nov 2025 09:45:28 +0000
-Message-ID: <464512.patch.0792d144feb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] Merge release-25.05 into staging-next-25.05
+Date: Mon, 24 Nov 2025 09:45:29 +0000
+Message-ID: <464512.patch.23f47aa8adde@nixpkgs.nixlore.dev>
 In-Reply-To: <464512@nixpkgs.nixlore.dev>
 References: <464512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/0792d144feb5bcd118016adc5ff5995ea3f9ff2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/23f47aa8added1c778d2f1d40c559c70f8752e5f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e6e5635fa756616446d9810d23ffc748b9dbeba)
----
- pkgs/by-name/ca/cacert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 281b77a8a922..8df8d1d51bd9 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -23,7 +23,7 @@ let
-     lib.concatStringsSep "\n\n" extraCertificateStrings
-   );
- 
--  srcVersion = "3.115";
-+  srcVersion = "3.117";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -47,7 +47,7 @@ let
-           owner = "nss-dev";
-           repo = "nss";
-           rev = "NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM";
--          hash = "sha256-8PeFeaIOtjBZJLBx3ONwZlK5SaLnjKEFoZWvVsu/3tA=";
-+          hash = "sha256-sAs0TiV3TK/WtgHvEjl2KFAgebyWZYmcRcmxjpn2AME=";
-         };
- 
-     dontBuild = true;
+[nixlore: commit 23f47aa8added1c778d2f1d40c559c70f8752e5f is a merge and has no patch of its own.]
