@@ -1,27 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: support prowl component
-Date: Mon, 24 Nov 2025 16:22:47 +0000
-Message-ID: <464430.rc2556936240@nixpkgs.nixlore.dev>
-In-Reply-To: <464430.rc2554486480@nixpkgs.nixlore.dev>
-References: <464430@nixpkgs.nixlore.dev> <464430.rc2554486480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.2.13 -> 1.2.14
+Date: Mon, 24 Nov 2025 16:27:05 +0000
+Message-ID: <464492.c3571658925@nixpkgs.nixlore.dev>
+In-Reply-To: <464492@nixpkgs.nixlore.dev>
+References: <464492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464430#discussion_r2556936240
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464492#issuecomment-3571658925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prowlpy/default.nix b/pkgs/development/python-modules/prowlpy/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    pytest-cov-stub
-> +    pytestCheckHook
-> +    respx
-> +  ]
-> +  ++ lib.concatLists (lib.attrValues optional-dependencies);
-> +
-> +  # tests fail without this
-> +  pytestFlags = [ "-v" ];
+@ToasterUwU wants to merge this PR.
 
-Sigh. This reproduces on a checkout of the upstream repo as well.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
