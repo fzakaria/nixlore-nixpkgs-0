@@ -1,59 +1,47 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] nixos-rebuild: add `-F` convenience flag for `--flake`
-Date: Mon, 24 Nov 2025 11:34:49 +0000
-Message-ID: <464546.patch.c1a536f34d1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] ruff: 0.14.5 -> 0.14.6
+Date: Mon, 24 Nov 2025 11:34:50 +0000
+Message-ID: <464546.patch.adeed7a2971f@nixpkgs.nixlore.dev>
 In-Reply-To: <464546@nixpkgs.nixlore.dev>
 References: <464546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464546/commits/c1a536f34d1a0924cef3a6da476178bb018034ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464546/commits/adeed7a2971f54262ce8a002e12fe275b828c7f1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild   | 2 +-
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8  | 2 +-
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/astral-sh/ruff/compare/0.14.5...0.14.6
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild b/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild
-index 5517c274beb7..bc026ef75ac9 100644
---- a/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild
-+++ b/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild
-@@ -51,7 +51,7 @@ _nixos-rebuild() {
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.14.6
+---
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 3d712dca878c..5f675e9cd91c 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,18 +16,18 @@
  
-     # flakes options
-     --commit-lock-file
--    --flake # flake-uri
-+    --flake -F # flake-uri
-     --override-input # input-name flake-uri
-     --recreate-lock-file
-     --update-input
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-index 2932a82e84f1..72ced00b81ef 100644
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-@@ -21,7 +21,7 @@
- .br
- .Op Fl -file | f Ar path
- .Op Fl -attr | A Ar attrPath
--.Op Fl -flake Ar flake-uri
-+.Op Fl -flake | F Ar flake-uri
- .Op Fl -no-flake
- .Op Fl -recreate-lock-file
- .Op Fl -no-update-lock-file
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 7b1e99a2f819..65b3de6f72a2 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -176,7 +176,7 @@ while [ "$#" -gt 0 ]; do
-       --no-ssh-tty)
-         noSSHTTY=1
-         ;;
--      --flake)
-+      --flake|-F)
-         flake="$1"
-         shift 1
-         ;;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.14.5";
++  version = "0.14.6";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-oABi0FnI09TCm++rUPPZeeKEFLWFRQMhTawYE/DLB9k=";
++    hash = "sha256-xGQGodhDHrXIfCJ/Igv8TunsLo38FRRgnR1el+VKWGM=";
+   };
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-8YjIGdtxlbLhJkz1HAwEkCgLpvQda1CoYsvoJY+4LVo=";
++  cargoHash = "sha256-xbYWTuSvC1iqCNF+kIHKuQEjtdv+Z7DlL/4KUAXNcW0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
