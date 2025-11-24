@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] libdigidocpp: 4.2.1 -> 4.3.0, qdigidoc: 4.8.2 -> 4.9.0, update eu-lotl and config
-Date: Mon, 24 Nov 2025 11:13:39 +0000
-Message-ID: <464536.c3570223580@nixpkgs.nixlore.dev>
-In-Reply-To: <464536@nixpkgs.nixlore.dev>
-References: <464536@nixpkgs.nixlore.dev>
+Subject: Re: picoscope: No GSettings schemas
+Date: Mon, 24 Nov 2025 11:16:08 +0000
+Message-ID: <464318.c3570235920@nixpkgs.nixlore.dev>
+In-Reply-To: <464318@nixpkgs.nixlore.dev>
+References: <464318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464536#issuecomment-3570223580
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464318#issuecomment-3570235920
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually built and tested.
+@doronbehar PR is open
