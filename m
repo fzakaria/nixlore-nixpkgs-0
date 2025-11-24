@@ -1,17 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: fix linux-sandbox
-Date: Mon, 24 Nov 2025 15:46:12 +0000
-Message-ID: <461754.r3501074328@nixpkgs.nixlore.dev>
-In-Reply-To: <461754@nixpkgs.nixlore.dev>
-References: <461754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harper: 0.71.0 -> 1.0.0
+Date: Mon, 24 Nov 2025 16:35:45 +0000
+Message-ID: <461668.c3571710607@nixpkgs.nixlore.dev>
+In-Reply-To: <461668@nixpkgs.nixlore.dev>
+References: <461668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461754#pullrequestreview-3501074328
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461668#issuecomment-3571710607
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: boltzmannrain <boltzmannrain@users.noreply.github.com>
+`0.73.0` released, will push a commit soon
