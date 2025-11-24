@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oslo-context: 6.1.0 -> 6.2.0
-Date: Mon, 24 Nov 2025 05:19:34 +0000
-Message-ID: <464469.patch.1d8c1362a6f4@nixpkgs.nixlore.dev>
-In-Reply-To: <464469@nixpkgs.nixlore.dev>
-References: <464469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] vrcx: 2025.10.27 -> 2025.11.16
+Date: Mon, 24 Nov 2025 05:26:34 +0000
+Message-ID: <464355.c3568982694@nixpkgs.nixlore.dev>
+In-Reply-To: <464355@nixpkgs.nixlore.dev>
+References: <464355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464469/commits/1d8c1362a6f436b3e0d9a73ba57004d6c934235a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464355#issuecomment-3568982694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-context/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ImSapphire wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/oslo-context/default.nix b/pkgs/development/python-modules/oslo-context/default.nix
-index 6ef50131cb10..76bffa2b54aa 100644
---- a/pkgs/development/python-modules/oslo-context/default.nix
-+++ b/pkgs/development/python-modules/oslo-context/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-context";
--  version = "6.1.0";
-+  version = "6.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "oslo_context";
--    hash = "sha256-wajRfHn1DHECTVTMF8wLAeidv/JYMV3BHX4E5rGgLOM=";
-+    hash = "sha256-Rlxn2k2S3Clg3uwUje5GnXrnc2r4aVgeLjtzziz6J6g=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: ImSapphire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ImSapphire is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
