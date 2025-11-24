@@ -1,37 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbang: 0.132.1 -> 0.135.1
-Date: Mon, 24 Nov 2025 13:57:13 +0000
-Message-ID: <464585.patch.ed891ee10fcd@nixpkgs.nixlore.dev>
-In-Reply-To: <464585@nixpkgs.nixlore.dev>
-References: <464585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] echidna: mark as broken
+Date: Mon, 24 Nov 2025 13:59:04 +0000
+Message-ID: <464586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464585/commits/ed891ee10fcdfea860d599d0c5cda08999477c0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464586
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jb/jbang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a top-level haskell package, so it's not marked broken automatically at the end of haskell-updates cycles. It has been failing since October now, so it's time to mark it as broken.
 
-diff --git a/pkgs/by-name/jb/jbang/package.nix b/pkgs/by-name/jb/jbang/package.nix
-index 84e8fdee14fa..2826f63533a8 100644
---- a/pkgs/by-name/jb/jbang/package.nix
-+++ b/pkgs/by-name/jb/jbang/package.nix
-@@ -9,12 +9,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.132.1";
-+  version = "0.135.1";
-   pname = "jbang";
- 
-   src = fetchzip {
-     url = "https://github.com/jbangdev/jbang/releases/download/v${version}/${pname}-${version}.tar";
--    sha256 = "sha256-+JqToH2DHfExu0HtGK1M/YobgjTApWxyp9Hp6VjdRvI=";
-+    sha256 = "sha256-7MUiUi7Q4tTCN8RUkO0FM9ZwIqAnTD6yJqUr3199FKQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464586
+base-commit: 4eb7329cba579c016e018a5e5dc9fea9cc8ee190
