@@ -1,22 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages: update on 2025-11-21
-Date: Mon, 24 Nov 2025 15:46:38 +0000
-Message-ID: <463867.c3571476514@nixpkgs.nixlore.dev>
-In-Reply-To: <463867@nixpkgs.nixlore.dev>
-References: <463867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 6981 -> 7268
+Date: Mon, 24 Nov 2025 15:51:02 +0000
+Message-ID: <463817.c3571495751@nixpkgs.nixlore.dev>
+In-Reply-To: <463817@nixpkgs.nixlore.dev>
+References: <463817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463867#issuecomment-3571476514
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463817#issuecomment-3571495751
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/msgcjdf7icjl3nw7l6ckh7cz51y0jyrm-lualine.nvim-scm-1.rockspec.drv':
-         specified: sha256-IkQHHmdZh6957qiQTYJSXN7yOWjxJzZMhq6An79yBo4=
-            got:    sha256-+ru34zasfJCJOS0z38RnqE2wMGeLfw2GIB/guy1RmAU=
-error: Cannot build '/nix/store/gw12ydlh0rccyx3mjqb30nh887b127qa-vimplugin-luajit2.1-lualine.nvim-scm-1-unstable-scm-1.drv'.
-```
-
-:/
+Yeah; @booxter reverted the previous version bump due to this issue. Kind of nasty. I hope that upstream decides to do something like bump the minor version and reset the patch version, or something similar.
