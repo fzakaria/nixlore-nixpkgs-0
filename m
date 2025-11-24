@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: 16.25.0 -> 16.26.0
-Date: Mon, 24 Nov 2025 09:29:37 +0000
-Message-ID: <463834.merged.1763976577@nixpkgs.nixlore.dev>
-In-Reply-To: <463834@nixpkgs.nixlore.dev>
-References: <463834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicode-paracode: use unicode-character-database for UnicodeData.txt
+Date: Mon, 24 Nov 2025 09:40:08 +0000
+Message-ID: <463967.r3499323551@nixpkgs.nixlore.dev>
+In-Reply-To: <463967@nixpkgs.nixlore.dev>
+References: <463967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463834
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463967#pullrequestreview-3499323551
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eca1a39a7fbf055942652312966b9b7b895e55cf.
+Approved.
+
+LGTM, thank you very much! 👍
+
+Reviewed-by: woffs <woffs@users.noreply.github.com>
