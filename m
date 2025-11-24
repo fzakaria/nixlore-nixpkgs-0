@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: 1.11.3 -> 1.12.0
-Date: Mon, 24 Nov 2025 12:57:48 +0000
-Message-ID: <464511.c3570673044@nixpkgs.nixlore.dev>
-In-Reply-To: <464511@nixpkgs.nixlore.dev>
-References: <464511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2025-11-11 -> 4.0.0-unstable-2025-11-20
+Date: Mon, 24 Nov 2025 13:03:14 +0000
+Message-ID: <464295.merged.1763989394@nixpkgs.nixlore.dev>
+In-Reply-To: <464295@nixpkgs.nixlore.dev>
+References: <464295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464511#issuecomment-3570673044
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464295
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3a88c2ebd3e411211226e27ff29a65458edf9afd.
