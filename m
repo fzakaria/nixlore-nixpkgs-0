@@ -1,17 +1,17 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 14.0.0 -> 14.2.0
-Date: Mon, 24 Nov 2025 06:48:11 +0000
-Message-ID: <463999.c3569144310@nixpkgs.nixlore.dev>
-In-Reply-To: <463999@nixpkgs.nixlore.dev>
-References: <463999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goat: 0-unstable-2024-07-31 -> 0.1
+Date: Mon, 24 Nov 2025 07:05:56 +0000
+Message-ID: <463808.r3498590867@nixpkgs.nixlore.dev>
+In-Reply-To: <463808@nixpkgs.nixlore.dev>
+References: <463808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463999#issuecomment-3569144310
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463808#pullrequestreview-3498590867
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good to me. Thank you for your work!
+Approved.
 
-You're welcome! Upstreaming it is easier for me anyway :wink:
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
