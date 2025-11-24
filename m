@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.61.0 -> 0.63.0
-Date: Mon, 24 Nov 2025 09:12:05 +0000
-Message-ID: <463956.merged.1763975525@nixpkgs.nixlore.dev>
-In-Reply-To: <463956@nixpkgs.nixlore.dev>
-References: <463956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1763236881-g2ce1ea -> 0.0.1763812881-gc5f191
+Date: Mon, 24 Nov 2025 09:13:33 +0000
+Message-ID: <464015.r3499162823@nixpkgs.nixlore.dev>
+In-Reply-To: <464015@nixpkgs.nixlore.dev>
+References: <464015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463956
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464015#pullrequestreview-3499162823
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58d8913e6ac5234235121094d5a2c666cc4a63e6.
+Approved.
+
+Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
