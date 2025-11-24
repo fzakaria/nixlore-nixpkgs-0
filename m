@@ -1,157 +1,53 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] noriskclient-launcher: init at 0.6.14
-Date: Mon, 24 Nov 2025 18:47:51 +0000
-Message-ID: <464650.patch.8784eec75174@nixpkgs.nixlore.dev>
-In-Reply-To: <464650@nixpkgs.nixlore.dev>
-References: <464650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cargo-auditable: Refactor & clean-up, to by-name, 0.6.5 -> 0.7.2
+Date: Mon, 24 Nov 2025 18:48:33 +0000
+Message-ID: <464651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650/commits/8784eec751743123e221fe36e7382979dd891c6a
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464651
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               |   5 +-
- .../no/noriskclient-launcher/package.nix      | 101 ++++++++++++++++++
- 2 files changed, 103 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/no/noriskclient-launcher/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-index 107fee8ecac5..b4b8adfbea7c 100644
---- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-@@ -12,7 +12,6 @@
-   openssl,
-   pkg-config,
-   rustPlatform,
--  stdenv,
-   webkitgtk_4_1,
-   yarnConfigHook,
- }:
-@@ -41,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./java-from-path.patch
-   ];
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-+  postPatch = ''
-     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
-       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-   '';
-@@ -81,7 +80,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Minecraft Launcher for NoRisk Client";
-     homepage = "https://norisk.gg";
--    license = lib.licenses.gpl3;
-+    license = lib.licenses.gpl3Only;
-     longDescription = ''
-       An easy way to launch the NoRisk Client, create modpacks,
-       manage content for Minecraft, and much more - written in tauri.
-diff --git a/pkgs/by-name/no/noriskclient-launcher/package.nix b/pkgs/by-name/no/noriskclient-launcher/package.nix
-new file mode 100644
-index 000000000000..19dfce8d4c5a
---- /dev/null
-+++ b/pkgs/by-name/no/noriskclient-launcher/package.nix
-@@ -0,0 +1,101 @@
-+{
-+  addDriverRunpath,
-+  alsa-lib,
-+  flite,
-+  glib,
-+  glib-networking,
-+  gsettings-desktop-schemas,
-+  jdk17,
-+  jdk21,
-+  jdk8,
-+  jdks ? [
-+    jdk8
-+    jdk17
-+    jdk21
-+  ],
-+  lib,
-+  libGL,
-+  libjack2,
-+  libpulseaudio,
-+  libX11,
-+  libXcursor,
-+  libXext,
-+  libXrandr,
-+  libXxf86vm,
-+  noriskclient-launcher-unwrapped,
-+  pipewire,
-+  stdenv,
-+  symlinkJoin,
-+  udev,
-+  wrapGAppsHook4,
-+}:
-+
-+symlinkJoin {
-+  pname = "noriskclient-launcher";
-+  inherit (noriskclient-launcher-unwrapped) version;
-+
-+  paths = [ noriskclient-launcher-unwrapped ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    glib
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib-networking
-+    gsettings-desktop-schemas
-+  ];
-+
-+  runtimeDependencies = lib.optionalString stdenv.hostPlatform.isLinux (
-+    lib.makeLibraryPath [
-+      addDriverRunpath.driverLink
-+
-+      # glfw
-+      libGL
-+      libX11
-+      libXcursor
-+      libXext
-+      libXrandr
-+      libXxf86vm
-+
-+      # narrator support
-+      flite
-+
-+      # openal
-+      alsa-lib
-+      libjack2
-+      libpulseaudio
-+      pipewire
-+
-+      # oshi
-+      udev
-+    ]
-+  );
-+
-+  postBuild = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${lib.makeSearchPath "bin/java" jdks}
-+      ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+        --set LD_LIBRARY_PATH $runtimeDependencies
-+      ''}
-+    )
-+
-+    glibPostInstallHook
-+    gappsWrapperArgsHook
-+    wrapGAppsHook
-+  '';
-+
-+  meta = {
-+    inherit (noriskclient-launcher-unwrapped.meta)
-+      description
-+      homepage
-+      license
-+      longDescription
-+      maintainers
-+      mainProgram
-+      platforms
-+      ;
-+  };
-+}
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464651
+base-commit: d8eae6e977f18af4dd76361eaa7a7b3201db75d0
