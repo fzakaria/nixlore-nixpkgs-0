@@ -1,111 +1,46 @@
 From: "Ricardo Valero de la Rosa" <55701657+ricardo-valero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add zrok darwin support
-Date: Mon, 24 Nov 2025 00:49:17 +0000
-Message-ID: <464419.patch.fce28edd8ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bump to 1.1.10
+Date: Mon, 24 Nov 2025 00:49:18 +0000
+Message-ID: <464419.patch.95cf6e8ad30a@nixpkgs.nixlore.dev>
 In-Reply-To: <464419@nixpkgs.nixlore.dev>
 References: <464419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464419/commits/fce28edd8ffa3ff6e40c9a9c3bce38c04e7d86c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464419/commits/95cf6e8ad30a9ad03a1ec2ac1e2e48267a1c02d2
 X-GitHub-Login: ricardo-valero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zr/zrok/package.nix | 28 ++++++++++++++++------------
- pkgs/by-name/zr/zrok/update.sh   |  8 ++++++--
- 2 files changed, 22 insertions(+), 14 deletions(-)
+ pkgs/by-name/zr/zrok/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/zr/zrok/package.nix b/pkgs/by-name/zr/zrok/package.nix
-index 5e8c89cc9309..4b2f4db9af9c 100644
+index 4b2f4db9af9c..13fd495c6c5c 100644
 --- a/pkgs/by-name/zr/zrok/package.nix
 +++ b/pkgs/by-name/zr/zrok/package.nix
-@@ -13,6 +13,8 @@ let
-       x86_64-linux = "linux_amd64";
-       aarch64-linux = "linux_arm64";
-       armv7l-linux = "linux_armv7";
-+      x86_64-darwin = "darwin_amd64";
-+      aarch64-darwin = "darwin_arm64";
-     }
-     .${system} or throwSystem;
+@@ -20,17 +20,17 @@ let
  
-@@ -21,6 +23,8 @@ let
-       x86_64-linux = "sha256-Ewez2QUsIAmxyjxR8wvt7UJpXVHjIb8s6gGF1YNgrec=";
-       aarch64-linux = "sha256-5hZaOqnTYWeUJXGObzUZMqE62ZgNvJ9Wi8shVng10l8=";
-       armv7l-linux = "sha256-MOM0OS2/mhYaxowsBVnZH0poR+wXsbjsJKldU/nAfjU=";
-+      x86_64-darwin = "sha256-DlB24u4CPK5NqrX+vlDJWqjtcz04X0UQurYY0hZtZ0Q=";
-+      aarch64-darwin = "sha256-HS7xMpJUFm2PYEe4aXMJ5THGklDTAuziCtcCgf7sX9Q=";
+   hash =
+     {
+-      x86_64-linux = "sha256-Ewez2QUsIAmxyjxR8wvt7UJpXVHjIb8s6gGF1YNgrec=";
+-      aarch64-linux = "sha256-5hZaOqnTYWeUJXGObzUZMqE62ZgNvJ9Wi8shVng10l8=";
+-      armv7l-linux = "sha256-MOM0OS2/mhYaxowsBVnZH0poR+wXsbjsJKldU/nAfjU=";
+-      x86_64-darwin = "sha256-DlB24u4CPK5NqrX+vlDJWqjtcz04X0UQurYY0hZtZ0Q=";
+-      aarch64-darwin = "sha256-HS7xMpJUFm2PYEe4aXMJ5THGklDTAuziCtcCgf7sX9Q=";
++      x86_64-linux = "sha256-wCrMB2rUr4HGAAGxYeygnBR5cCpoxUbuVVYPR7p004I=";
++      aarch64-linux = "sha256-CUjuYspPQQw4L3SZSkgEAUoySBxB1X/AQHns9j4zfr0=";
++      armv7l-linux = "sha256-83Rul8eikB2+AcgVQK8M/vVGj5eAR4dPNqx8lHAcgBQ=";
++      x86_64-darwin = "sha256-fwfemZe1KTtRgdTPuCR+FBah5SrQnzevgsuZsoe8U0U=";
++      aarch64-darwin = "sha256-492zgY6rdipxeoXiK5BXTbXeD0x2DtrGxEt4lqr9ZLE=";
      }
      .${system} or throwSystem;
  in
-@@ -36,20 +40,18 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zrok";
+-  version = "1.0.4";
++  version = "1.1.10";
  
-   updateScript = ./update.sh;
- 
--  installPhase =
--    let
--      interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
--    in
--    ''
--      runHook preInstall
-+  installPhase = ''
-+    runHook preInstall
- 
--      mkdir -p $out/bin
--      cp zrok $out/bin/
--      chmod +x $out/bin/zrok
--      patchelf --set-interpreter "${interpreter}" "$out/bin/zrok"
-+    mkdir -p $out/bin
-+    cp zrok $out/bin/
-+    chmod +x $out/bin/zrok
-+    ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchelf --set-interpreter "$(< "$NIX_CC/nix-support/dynamic-linker")" "$out/bin/zrok"
-+    ''}
- 
--      runHook postInstall
--    '';
-+    runHook postInstall
-+  '';
- 
-   meta = {
-     description = "Geo-scale, next-generation sharing platform built on top of OpenZiti";
-@@ -61,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
-       "x86_64-linux"
-       "aarch64-linux"
-       "armv7l-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-     ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
-diff --git a/pkgs/by-name/zr/zrok/update.sh b/pkgs/by-name/zr/zrok/update.sh
-index 71a09919a850..afd9c4c5774d 100755
---- a/pkgs/by-name/zr/zrok/update.sh
-+++ b/pkgs/by-name/zr/zrok/update.sh
-@@ -4,9 +4,9 @@
- set -euo pipefail
- 
- ROOT="$(dirname "$(readlink -f "$0")")"
--NIX_DRV="$ROOT/default.nix"
-+NIX_DRV="$ROOT/package.nix"
- if [ ! -f "$NIX_DRV" ]; then
--  echo "ERROR: cannot find default.nix in $ROOT"
-+  echo "ERROR: cannot find package.nix in $ROOT"
-   exit 1
- fi
- 
-@@ -30,9 +30,13 @@ ZROK_VER=$(curl -Ls -w "%{url_effective}" -o /dev/null https://github.com/openzi
- ZROK_LINUX_X64_SHA256=$(fetch_arch "$ZROK_VER" "linux_amd64")
- ZROK_LINUX_AARCH64_SHA256=$(fetch_arch "$ZROK_VER" "linux_arm64")
- ZROK_LINUX_ARMV7L_SHA256=$(fetch_arch "$ZROK_VER" "linux_armv7")
-+ZROK_DARWIN_X64_SHA256=$(fetch_arch "$ZROK_VER" "darwin_amd64")
-+ZROK_DARWIN_ARM64_SHA256=$(fetch_arch "$ZROK_VER" "darwin_arm64")
- 
- sed -i "s/version = \".*\"/version = \"$ZROK_VER\"/" "$NIX_DRV"
- 
- replace_sha "x86_64-linux" "$ZROK_LINUX_X64_SHA256"
- replace_sha "aarch64-linux" "$ZROK_LINUX_AARCH64_SHA256"
- replace_sha "armv7l-linux" "$ZROK_LINUX_ARMV7L_SHA256"
-+replace_sha "x86_64-darwin" "$ZROK_DARWIN_X64_SHA256"
-+replace_sha "aarch64-darwin" "$ZROK_DARWIN_ARM64_SHA256"
+   src = fetchzip {
+     url = "https://github.com/openziti/zrok/releases/download/v${finalAttrs.version}/zrok_${finalAttrs.version}_${plat}.tar.gz";
