@@ -1,40 +1,53 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] fetchurl: make executable and recursiveHash overridable via <pkgs>.overrideAttrs
-Date: Mon, 24 Nov 2025 06:02:32 +0000
-Message-ID: <464474.patch.648c60d89ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] fetchurl: make netrcPhase overridable via <pkgs>.overrideAttrs
+Date: Mon, 24 Nov 2025 06:02:33 +0000
+Message-ID: <464474.patch.10dee50797fa@nixpkgs.nixlore.dev>
 In-Reply-To: <464474@nixpkgs.nixlore.dev>
 References: <464474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464474/commits/648c60d89ce04f19a61c40bca15cbbd65af56380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464474/commits/10dee50797fa39a4e4231b73c83ff01277ad0528
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/build-support/fetchurl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index f6734c9a0abd..1d55a0ba1a5a 100644
+index 1d55a0ba1a5a..03021b630181 100644
 --- a/pkgs/build-support/fetchurl/default.nix
 +++ b/pkgs/build-support/fetchurl/default.nix
-@@ -297,7 +297,8 @@ lib.extendMkDerivation {
-         else
-           "/no-cert-file.crt";
- 
--      outputHashMode = if (recursiveHash || executable) then "recursive" else "flat";
-+      outputHashMode =
-+        if (finalAttrs.recursiveHash || finalAttrs.executable) then "recursive" else "flat";
- 
-       curlOpts = lib.warnIf (lib.isList curlOpts) (
-         let
-@@ -324,6 +325,7 @@ lib.extendMkDerivation {
+@@ -290,7 +290,7 @@ lib.extendMkDerivation {
+             || hash_.outputHash == lib.fakeSha256
+             || hash_.outputHash == lib.fakeSha512
+             || hash_.outputHash == lib.fakeHash
+-            || netrcPhase != null
++            || finalAttrs.netrcPhase != null
+           )
+         then
+           "${cacert}/etc/ssl/certs/ca-bundle.crt"
+@@ -324,6 +324,7 @@ lib.extendMkDerivation {
+         downloadToTemp
          executable
          mirrorsFile
++        netrcPhase
          postFetch
-+        recursiveHash
+         recursiveHash
          showURLs
-         ;
+@@ -336,11 +337,11 @@ lib.extendMkDerivation {
+       inherit preferLocalBuild;
+ 
+       postHook =
+-        if netrcPhase == null then
++        if finalAttrs.netrcPhase == null then
+           null
+         else
+           ''
+-            ${netrcPhase}
++            ${finalAttrs.netrcPhase}
+             curlOpts="$curlOpts --netrc-file $PWD/netrc"
+           '';
  
