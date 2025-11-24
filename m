@@ -1,100 +1,15 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtebench: init at 0.3.1
-Date: Mon, 24 Nov 2025 07:57:57 +0000
-Message-ID: <464489.patch.38f4ad7d7ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <464489@nixpkgs.nixlore.dev>
-References: <464489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.11.1 -> 4.12.1
+Date: Mon, 24 Nov 2025 07:58:19 +0000
+Message-ID: <464349.c3569390369@nixpkgs.nixlore.dev>
+In-Reply-To: <464349@nixpkgs.nixlore.dev>
+References: <464349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464489/commits/38f4ad7d7ce3cda636983addbd718292d68bb3ae
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464349#issuecomment-3569390369
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vt/vtebench/package.nix | 75 ++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/vt/vtebench/package.nix
-
-diff --git a/pkgs/by-name/vt/vtebench/package.nix b/pkgs/by-name/vt/vtebench/package.nix
-new file mode 100644
-index 000000000000..f1c8a73fec97
---- /dev/null
-+++ b/pkgs/by-name/vt/vtebench/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  versionCheckHook,
-+  bash,
-+  gnuplot,
-+  gitUpdater,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "vtebench";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "alacritty";
-+    repo = "vtebench";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2uuH7JTilKC+yVY+sMG0lMzLFzRefqEyM/L5gnMDIJw=";
-+  };
-+  cargoHash = "sha256-3PQA5rw5eiqHfQCZPAgN7FF/mPK2YeZd3TT4SCnBp3I=";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ bash ];
-+  strictDeps = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  postInstall = ''
-+    mkdir -p $out/share/vtebench
-+    cp -r benchmarks gnuplot{,_summary}.sh -t $out/share/vtebench
-+  '';
-+
-+  postFixup = ''
-+    # The benchmarks and gnuplot helpers are all shell scripts
-+    patchShebangs $out/share/vtebench
-+
-+    # vtebench tries to look for the benchmarks in the `benchmarks` folder
-+    # in the current directory by default, but we patch it here to use
-+    # the packaged benchmarks instead
-+    wrapProgram $out/bin/vtebench \
-+      --add-flags "--benchmarks $out/share/vtebench/benchmarks"
-+
-+    # Neither gnuplot wrapper script is included with vtebench itself,
-+    # so we have to make them available as wrapped binaries to avoid users
-+    # having to obtain them on their own
-+    makeWrapper $out/share/vtebench/gnuplot.sh $out/bin/vtebench-gnuplot \
-+      --suffix PATH : ${lib.makeBinPath [ gnuplot ]}
-+    makeWrapper $out/share/vtebench/gnuplot_summary.sh $out/bin/vtebench-gnuplot-summary \
-+      --suffix PATH : ${lib.makeBinPath [ gnuplot ]}
-+  '';
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = {
-+    description = "Generate benchmarks for terminal emulators";
-+    longDescription = ''
-+      A tool for benchmarking terminal emulator PTY read performance.
-+
-+      The `vtebench` binary has been patched to use the default benchmarks
-+      automatically. Run `vtebench-gnuplot` or `vtebench-gnuplot-summary`
-+      to run the `gnuplot.sh` and `gnuplot_summary.sh` scripts respectively.
-+    '';
-+    homepage = "https://github.com/alacritty/vtebench";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [
-+      pluiedev
-+    ];
-+    mainProgram = "vtebench";
-+  };
-+})
+Thank you merge bot
