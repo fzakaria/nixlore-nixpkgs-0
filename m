@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_nix-prefetch-pijul:_always_output_=E2=80=9Cstat?= =?utf-8?q?e=E2=80=9D_(Pijul=E2=80=99s_stable_reference)?=
-Date: Mon, 24 Nov 2025 17:13:23 +0000
-Message-ID: <462758.rc2557106502@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 17:15:24 +0000
+Message-ID: <462758.rc2557112160@nixpkgs.nixlore.dev>
 In-Reply-To: <462758.patch.e4c95117d999@nixpkgs.nixlore.dev>
 References: <462758@nixpkgs.nixlore.dev> <462758.patch.e4c95117d999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462758#discussion_r2557106502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462758#discussion_r2557112160
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,11 @@ Content-Transfer-Encoding: 8bit
 >  	pijul clone $clone_args "$remote" "$name"
 > +	# State is a stable reference for the patchset — regardless of patch
 > +	# order — so it’s value would be useful to other scripts
+> +	if [ -z "$state" ]; then
+> +		state="$(pijul log --repository "$tmp_clone/$name" --state --limit 1 | grep "State:" | cut -d" " -f2 | tr -d "[:space:]")"
 
-```suggestion
-	# `state` is a stable reference for the patchset that doesn't depend on patch order.
-	# It is always included in the output as a result.
+Simpler version with Awk:
+
+```
+pijul log --repository "$tmp_clone/$name" --state --limit 1 | awk '/State:/ {print $2}'
 ```
