@@ -1,35 +1,35 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] mbedtls: 3.6.4 -> 3.6.5
-Date: Mon, 24 Nov 2025 09:45:17 +0000
-Message-ID: <464512.patch.8c59aadcfd21@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] grub2: apply patch for CVE-2025-4382
+Date: Mon, 24 Nov 2025 09:45:18 +0000
+Message-ID: <464512.patch.a8e70bc2ea1d@nixpkgs.nixlore.dev>
 In-Reply-To: <464512@nixpkgs.nixlore.dev>
 References: <464512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/8c59aadcfd21a735068b7feb6ecd44680bd063a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464512/commits/a8e70bc2ea1d42bd4a7b7e1e65e2d26497bc660f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.5
-(cherry picked from commit e1c031bebe89772d6d5e6643625697e7691307fe)
+(cherry picked from commit 753b67e7d99f792eb6909a8da7d4cb2cf55124fc)
 ---
- pkgs/development/libraries/mbedtls/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/grub/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
-index 05793b55d070..f9ddbfd83d82 100644
---- a/pkgs/development/libraries/mbedtls/3.nix
-+++ b/pkgs/development/libraries/mbedtls/3.nix
-@@ -1,8 +1,8 @@
- { callPackage, fetchurl }:
+diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+index 4e795fd6607e..d81d576aa6c1 100644
+--- a/pkgs/tools/misc/grub/default.nix
++++ b/pkgs/tools/misc/grub/default.nix
+@@ -495,6 +495,11 @@ stdenv.mkDerivation rec {
+       url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=348cd416a3574348f4255bf2b04ec95938990997";
+       hash = "sha256-WBLYQxv8si2tvdPAvbm0/4NNqYWBMJpFV4GC0HhN/kE=";
+     })
++    (fetchpatch {
++      name = "CVE-2025-4382.patch";
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=c448f511e74cb7c776b314fcb7943f98d3f22b6d";
++      hash = "sha256-64gMhCEW0aYHt46crX/qN/3Hj8MgvWLazgQlVXqe8LE=";
++    })
+   ];
  
- callPackage ./generic.nix {
--  version = "3.6.4";
--  hash = "sha256-y5YqKtjW4IXyIZkoJvwCGC4scx0qdeV40rynHza4NUE=";
-+  version = "3.6.5";
-+  hash = "sha256-CAMksh7i4mg5zVTYLB/SZWFVmgQBMhPnislLCD9j7+o=";
- 
-   patches = [
-     # Fixes the build with GCC 14 on aarch64.
+   postPatch =
