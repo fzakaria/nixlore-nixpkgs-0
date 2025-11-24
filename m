@@ -1,61 +1,71 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] electron-fiddle: 0.36.6 -> 0.37.2, bump electron
-Date: Mon, 24 Nov 2025 11:08:07 +0000
-Message-ID: <464537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron-fiddle: 0.36.6 -> 0.36.6-unstable-2025-07-17, bump electron
+Date: Mon, 24 Nov 2025 11:08:08 +0000
+Message-ID: <464537.patch.7130bcec7e26@nixpkgs.nixlore.dev>
+In-Reply-To: <464537@nixpkgs.nixlore.dev>
+References: <464537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464537/commits/7130bcec7e26c68216c0f30624c1710e7e5b922d
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`electron-fiddle` still needs to be bumped beyond `electron_36` on `master`.
-
-Backport of:
-- https://github.com/NixOS/nixpkgs/pull/402588
-- https://github.com/NixOS/nixpkgs/pull/430704
-
-Related to `electron_36` EOL: https://github.com/NixOS/nixpkgs/pull/461995
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 1e3e107fb7df82a6c00e9cb929fdf1cfc1853af6)
 ---
+ pkgs/by-name/el/electron-fiddle/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464537
-base-commit: afb8d3cd405684daa6dc6e09cc99df525b620127
+diff --git a/pkgs/by-name/el/electron-fiddle/package.nix b/pkgs/by-name/el/electron-fiddle/package.nix
+index 0848072bc5eb..43e2699a7c6d 100644
+--- a/pkgs/by-name/el/electron-fiddle/package.nix
++++ b/pkgs/by-name/el/electron-fiddle/package.nix
+@@ -1,13 +1,13 @@
+ {
+   buildFHSEnv,
+-  electron_33,
++  electron_36,
+   fetchFromGitHub,
+   fetchYarnDeps,
+   fetchurl,
+   git,
+   lib,
+   makeDesktopItem,
+-  nodejs_20,
++  nodejs,
+   stdenvNoCC,
+   util-linux,
+   yarnBuildHook,
+@@ -17,17 +17,17 @@
+ 
+ let
+   pname = "electron-fiddle";
+-  version = "0.36.5";
+-  electron = electron_33;
+-  nodejs = nodejs_20;
++  version = "0.36.5-unstable-2025-07-17";
+ 
+   src = fetchFromGitHub {
+     owner = "electron";
+     repo = "fiddle";
+-    tag = "v${version}";
+-    hash = "sha256-Fo7rXnufJ26WijnplWswdeCGJitkvTDboOggUfrz1Hw=";
++    rev = "0f3cd3007a336562a3c49ce95469022e6a729121"; # a revision that uses electron_36 instead of electron_33
++    hash = "sha256-1q8bDpEPrQNbngrGZj6/AQFFo06ED6uJ4Z/XVg6KNXw=";
+   };
+ 
++  electron = electron_36;
++
+   # As of https://github.com/electron/fiddle/pull/1316 this is fetched
+   # from the network and has no stable hash.  Grab an old version from
+   # the repository.
+@@ -42,7 +42,7 @@ let
+ 
+     offlineCache = fetchYarnDeps {
+       yarnLock = "${src}/yarn.lock";
+-      hash = "sha256-eZ/g2cP6M0zWhF14go0sIC+UuzTo9Gl4KsPBGzJU3FQ=";
++      hash = "sha256-n6rzi4VohVaX+IIE1NITDsxXGyw0Z6Fx1WJb15YT9Sg=";
+     };
+ 
+     nativeBuildInputs = [
