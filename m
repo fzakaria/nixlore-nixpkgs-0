@@ -1,15 +1,15 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] python3Packages.django_5_2
-Date: Sat, 22 Nov 2025 11:54:29 +0000
-Message-ID: <440425.closed.1763812469@nixpkgs.nixlore.dev>
-In-Reply-To: <440425@nixpkgs.nixlore.dev>
-References: <440425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
+Date: Mon, 24 Nov 2025 01:27:28 +0000
+Message-ID: <440456.c3568643196@nixpkgs.nixlore.dev>
+In-Reply-To: <440456@nixpkgs.nixlore.dev>
+References: <440456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440425
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3568643196
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased on latest nixos-unstable-small and added release notes for 26.05.
