@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.102 -> 2.0.103
-Date: Mon, 24 Nov 2025 21:30:20 +0000
-Message-ID: <464701.r3502307247@nixpkgs.nixlore.dev>
-In-Reply-To: <464701@nixpkgs.nixlore.dev>
-References: <464701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-11-14 -> 0-unstable-2025-11-23
+Date: Mon, 24 Nov 2025 21:31:00 +0000
+Message-ID: <464605.r3502308976@nixpkgs.nixlore.dev>
+In-Reply-To: <464605@nixpkgs.nixlore.dev>
+References: <464605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464701#pullrequestreview-3502307247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464605#pullrequestreview-3502308976
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
