@@ -1,19 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.11.6 -> 2025.11.7
-Date: Mon, 24 Nov 2025 09:16:00 +0000
-Message-ID: <464472.r3499176978@nixpkgs.nixlore.dev>
-In-Reply-To: <464472@nixpkgs.nixlore.dev>
-References: <464472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cambalache: 0.94.1 -> 0.99.3
+Date: Mon, 24 Nov 2025 09:17:32 +0000
+Message-ID: <464076.merged.1763975852@nixpkgs.nixlore.dev>
+In-Reply-To: <464076@nixpkgs.nixlore.dev>
+References: <464076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464472#pullrequestreview-3499176978
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464076
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+Merged into master as 7afcc2d883be2a2f4136f6d64d0be2d5657a018a.
