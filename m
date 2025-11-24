@@ -1,23 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
-Date: Sun, 23 Nov 2025 13:33:35 +0000
-Message-ID: <459416.rc2554083317@nixpkgs.nixlore.dev>
-In-Reply-To: <459416.patch.d2f2407e650c@nixpkgs.nixlore.dev>
-References: <459416@nixpkgs.nixlore.dev> <459416.patch.d2f2407e650c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.actron-neo-api: 0.1.84 -> 0.1.87
+Date: Mon, 24 Nov 2025 02:36:52 +0000
+Message-ID: <459145.c3568736070@nixpkgs.nixlore.dev>
+In-Reply-To: <459145@nixpkgs.nixlore.dev>
+References: <459145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#discussion_r2554083317
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459145#issuecomment-3568736070
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
-> @@ -0,0 +1,80 @@
-> +# shellcheck shell=bash
-> +
-> +# Only run the hook from depsBuildBuild when strictDeps is set
-> +if [[ -n ${removeStubsFromRunpathHookOnce-} ]]; then
-> +  nixDebugLog "skipping sourcing removeStubsFromRunpathHook.bash (hostOffset=${hostOffset:-0}) (targetOffset=${targetOffset:-0})" \
-
-`:-0` isn't that potentially a lie?
+Contains API change: https://github.com/kclif9/actronneoapi/compare/v0.1.84...v0.1.87
