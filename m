@@ -1,39 +1,39 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] get-graphql-schema: add updateScript
-Date: Mon, 24 Nov 2025 23:39:18 +0000
-Message-ID: <464747.patch.4c0dd818cbb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] git-run: add updateScript
+Date: Mon, 24 Nov 2025 23:39:19 +0000
+Message-ID: <464747.patch.67d97d883a2e@nixpkgs.nixlore.dev>
 In-Reply-To: <464747@nixpkgs.nixlore.dev>
 References: <464747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464747/commits/4c0dd818cbb279b69f52993524faadf291852cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464747/commits/67d97d883a2e39d07fe48e59240b2d61d60818ee
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/get-graphql-schema/package.nix | 3 +++
+ pkgs/by-name/gi/git-run/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ge/get-graphql-schema/package.nix b/pkgs/by-name/ge/get-graphql-schema/package.nix
-index 99eb68f11360..aa863642f494 100644
---- a/pkgs/by-name/ge/get-graphql-schema/package.nix
-+++ b/pkgs/by-name/ge/get-graphql-schema/package.nix
-@@ -7,6 +7,7 @@
-   yarnConfigHook,
-   yarnBuildHook,
-   npmHooks,
+diff --git a/pkgs/by-name/gi/git-run/package.nix b/pkgs/by-name/gi/git-run/package.nix
+index 5522da1ade2e..0c82b1c6dff4 100644
+--- a/pkgs/by-name/gi/git-run/package.nix
++++ b/pkgs/by-name/gi/git-run/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
 +  nix-update-script,
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "get-graphql-schema";
-@@ -31,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
-     nodejs
-   ];
+ 
+ buildNpmPackage rec {
+@@ -29,6 +30,8 @@ buildNpmPackage rec {
+     rm -f $out/lib/node_modules/${pname}/node_modules/.bin/rimraf
+   '';
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     description = "Fetch and print the GraphQL schema from a GraphQL HTTP endpoint";
-     homepage = "https://github.com/prisma-labs/get-graphql-schema";
+     description = "Multiple git repository management tool";
+     homepage = "https://mixu.net/gr/";
