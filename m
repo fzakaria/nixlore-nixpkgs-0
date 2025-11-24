@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kreya: init at 1.18.0
-Date: Mon, 24 Nov 2025 15:34:51 +0000
-Message-ID: <462064.rc2556770837@nixpkgs.nixlore.dev>
-In-Reply-To: <462064.patch.75830833efea@nixpkgs.nixlore.dev>
-References: <462064@nixpkgs.nixlore.dev> <462064.patch.75830833efea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-prefetch-scripts: reduce closure sizes
+Date: Mon, 24 Nov 2025 15:59:32 +0000
+Message-ID: <462164.rc2556855427@nixpkgs.nixlore.dev>
+In-Reply-To: <462164.patch.7e5bb170f70d@nixpkgs.nixlore.dev>
+References: <462164@nixpkgs.nixlore.dev> <462164.patch.7e5bb170f70d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462064#discussion_r2556770837
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462164#discussion_r2556855427
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kreya/package.nix b/pkgs/by-name/kr/kreya/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+> @@ -22,37 +24,38 @@
 > [...]
-> +
-> +    mkdir -p $out/share/kreya/
-> +    cp -r example-project $out/share/kreya/
-> +    cp -r protoc $out/share/kreya/
-> +    cp kreya.xml $out/share/kreya/
-> +
-> +    makeWrapper $out/lib/kreya $out/bin/kreya \
-> +      --set LD_LIBRARY_PATH "$out/lib:${lib.makeLibraryPath libraries}"
+> +          ${stdenvNoCC.shellDryRun} "$target"
+> +          runHook postCheck
+> +        '';
+> +      meta = {
+>          description = "Script used to obtain source hashes for fetch${tool}";
+> -        maintainers = with maintainers; [ bennofs ];
+> -        platforms = platforms.unix;
+> +        maintainers = with lib.maintainers; [ bennofs ];
 
-I am still not really happy if we add all libraries used in buildInputs and by autoPatchelfHook also to here. From my experience we only need GUI libraries like libGL or vulkan here.
+Add yourself?
