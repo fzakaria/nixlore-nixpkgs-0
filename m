@@ -1,37 +1,31 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: prevent reference to npmDeps
-Date: Mon, 24 Nov 2025 20:14:14 +0000
-Message-ID: <464688.patch.17df08403027@nixpkgs.nixlore.dev>
-In-Reply-To: <464688@nixpkgs.nixlore.dev>
-References: <464688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3007.8 -> 3007.9
+Date: Mon, 24 Nov 2025 20:14:19 +0000
+Message-ID: <464642.c3572549300@nixpkgs.nixlore.dev>
+In-Reply-To: <464642@nixpkgs.nixlore.dev>
+References: <464642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464688/commits/17df0840302705afafc12dbb799538ad362661ce
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464642#issuecomment-3572549300
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@Flakebi wants to merge this PR.
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index b58aa9ddfc24..882412fc204c 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -59,10 +59,14 @@ buildNpmPackage (finalAttrs: {
-       --replace-fail "settings.merged.general?.disableUpdateNag" "(settings.merged.general?.disableUpdateNag ?? true)"
-   '';
- 
-+  # Prevent npmDeps from getting into the closure
-+  disallowedReferences = [ finalAttrs.npmDeps ];
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/{bin,share/gemini-cli}
- 
-+    npm prune --omit=dev
-     cp -r node_modules $out/share/gemini-cli/
- 
-     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Flakebi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Flakebi is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
