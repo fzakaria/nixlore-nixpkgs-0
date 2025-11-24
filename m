@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshocker: 0.3.8 -> 0.3.9
-Date: Mon, 24 Nov 2025 21:49:16 +0000
-Message-ID: <464577.merged.1764020956@nixpkgs.nixlore.dev>
-In-Reply-To: <464577@nixpkgs.nixlore.dev>
-References: <464577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umap: 3.4.0 -> 3.4.1
+Date: Mon, 24 Nov 2025 21:49:25 +0000
+Message-ID: <464684.r3502354561@nixpkgs.nixlore.dev>
+In-Reply-To: <464684@nixpkgs.nixlore.dev>
+References: <464684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464577
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464684#pullrequestreview-3502354561
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f76689a20df6ce94d955bbebf832fabb3e4d02f.
+Approved.
+
+Reviewed-by: LorenzBischof <LorenzBischof@users.noreply.github.com>
