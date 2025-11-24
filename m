@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-q-cli: 1.19.6 -> 1.19.7
-Date: Mon, 24 Nov 2025 06:05:39 +0000
-Message-ID: <464182.c3569048172@nixpkgs.nixlore.dev>
-In-Reply-To: <464182@nixpkgs.nixlore.dev>
-References: <464182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luma-core: 2.5.1 -> 2.5.2
+Date: Mon, 24 Nov 2025 06:05:58 +0000
+Message-ID: <464422.c3569048872@nixpkgs.nixlore.dev>
+In-Reply-To: <464422@nixpkgs.nixlore.dev>
+References: <464422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464182#issuecomment-3569048172
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464422#issuecomment-3569048872
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesward wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jamesward is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@NixOS/nixpkgs-merge-bot merge
