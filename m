@@ -1,15 +1,15 @@
-From: "xrtxn" <xrtxn@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpexs: 22.0.2 -> 24.0.1
-Date: Mon, 24 Nov 2025 06:55:51 +0000
-Message-ID: <443827.closed.1763967351@nixpkgs.nixlore.dev>
-In-Reply-To: <443827@nixpkgs.nixlore.dev>
-References: <443827@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Release_schedule?=
+Date: Mon, 24 Nov 2025 20:34:31 +0000
+Message-ID: <443568.c3572623620@nixpkgs.nixlore.dev>
+In-Reply-To: <443568@nixpkgs.nixlore.dev>
+References: <443568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443827
-X-GitHub-Login: xrtxn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443568#issuecomment-3572623620
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`25.11` just branched off, so don't forget to backport changes ^^ With that, `25.11` now also entered the beta.
