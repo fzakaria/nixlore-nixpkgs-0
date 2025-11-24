@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: 5.4.0 -> 5.4.1
-Date: Mon, 24 Nov 2025 07:31:28 +0000
-Message-ID: <464470.merged.1763969488@nixpkgs.nixlore.dev>
-In-Reply-To: <464470@nixpkgs.nixlore.dev>
-References: <464470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-tr-extractor: 1.12.1 -> 1.14.1
+Date: Mon, 24 Nov 2025 07:33:39 +0000
+Message-ID: <464420.r3498681601@nixpkgs.nixlore.dev>
+In-Reply-To: <464420@nixpkgs.nixlore.dev>
+References: <464420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464470
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464420#pullrequestreview-3498681601
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73a1844dfa1143e07ce0a0e285e65a555c6293a9.
+Approved.
+
+LGTM. I tested manually, and it's working
+
+Reviewed-by: woile <woile@users.noreply.github.com>
