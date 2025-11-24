@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.packages.ghc902Binary: fix the eval
-Date: Mon, 24 Nov 2025 13:35:33 +0000
-Message-ID: <460053.c3570825896@nixpkgs.nixlore.dev>
-In-Reply-To: <460053@nixpkgs.nixlore.dev>
-References: <460053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopamine: respect NIXOS_OZONE_WL
+Date: Mon, 24 Nov 2025 14:36:29 +0000
+Message-ID: <460013.merged.1763994989@nixpkgs.nixlore.dev>
+In-Reply-To: <460013@nixpkgs.nixlore.dev>
+References: <460013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460053#issuecomment-3570825896
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460013
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So essentially we only care about a tiny subset of this package set, which we require to build later GHC versions. Should we maybe restructure things, so that the `ghcxxBinary` package sets are not even exposed? I don't think we have any intent to actually make them work...
+Merged into master as 4a1f2cde2707ce9cf00ea8bd7d9cf8d2c347241c.
