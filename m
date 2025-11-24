@@ -1,55 +1,54 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] akku: 1.1.0-unstable-2024-03-03 -> 1.1.0-unstable-2025-11-08; akkuPackages: update
-Date: Mon, 24 Nov 2025 10:49:32 +0000
-Message-ID: <464532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] akku: 1.1.0-unstable-2024-03-03 -> 1.1.0-unstable-2025-11-08
+Date: Mon, 24 Nov 2025 10:49:33 +0000
+Message-ID: <464532.patch.c9eed41af43a@nixpkgs.nixlore.dev>
+In-Reply-To: <464532@nixpkgs.nixlore.dev>
+References: <464532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464532/commits/c9eed41af43ad7fe74490625fcfcf7b5c592f112
 X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated akku itself, and akkuPackages
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/package-management/akku/akku.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464532
-base-commit: e24f26dc209083cdebf4c3d33694970f38b66713
+diff --git a/pkgs/tools/package-management/akku/akku.nix b/pkgs/tools/package-management/akku/akku.nix
+index d487a20d85b3..e539e1315b0a 100644
+--- a/pkgs/tools/package-management/akku/akku.nix
++++ b/pkgs/tools/package-management/akku/akku.nix
+@@ -7,16 +7,17 @@
+   git,
+   guile,
+   curl,
++  nix-update-script,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "akku";
+-  version = "1.1.0-unstable-2024-03-03";
++  version = "1.1.0-unstable-2025-11-08";
+ 
+   src = fetchFromGitLab {
+     owner = "akkuscm";
+     repo = "akku";
+-    rev = "cb996572fe0dbe74a42d2abeafadffaea2bf8ae3";
+-    sha256 = "sha256-6xqASnFxzz0yE5oJnh15SOB74PVrVkMVwS3PwKAmgks=";
++    rev = "411b79ffb40f5ee3b50a72c5a2d5aea97f023c93";
++    sha256 = "sha256-5e4W33EnKvUoLvTsmTPp3GFZsMZp0p3wDwpD9t3clCk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -38,6 +39,10 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
+   meta = with lib; {
+     homepage = "https://akkuscm.org/";
+     description = "Language package manager for Scheme";
