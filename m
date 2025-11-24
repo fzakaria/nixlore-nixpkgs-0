@@ -1,24 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages: update on 2025-11-21
-Date: Mon, 24 Nov 2025 15:52:17 +0000
-Message-ID: <463867.c3571500905@nixpkgs.nixlore.dev>
-In-Reply-To: <463867@nixpkgs.nixlore.dev>
-References: <463867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: improve cache directory patch
+Date: Mon, 24 Nov 2025 16:04:38 +0000
+Message-ID: <463671.c3571554584@nixpkgs.nixlore.dev>
+In-Reply-To: <463671@nixpkgs.nixlore.dev>
+References: <463671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463867#issuecomment-3571500905
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463671#issuecomment-3571554584
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> error: hash mismatch in fixed-output derivation '/nix/store/msgcjdf7icjl3nw7l6ckh7cz51y0jyrm-lualine.nvim-scm-1.rockspec.drv':
->          specified: sha256-IkQHHmdZh6957qiQTYJSXN7yOWjxJzZMhq6An79yBo4=
->             got:    sha256-+ru34zasfJCJOS0z38RnqE2wMGeLfw2GIB/guy1RmAU=
-> error: Cannot build '/nix/store/gw12ydlh0rccyx3mjqb30nh887b127qa-vimplugin-luajit2.1-lualine.nvim-scm-1-unstable-scm-1.drv'.
-> ```
-> 
-> :/
+> Well, that was easy. I can't see something false. No logs on error and no crushed styles.
 
-Rockspec got updated again upstream after PR and there's no rev to pin to for them with git rockspecs. Assuming it never got a chance to cache in hydra before it got updated. Seems like a flaw in the `knownRockspec` generation based on a never changing url name...
+Great, will stand by for some additional testers and PR approvals.
+
+> What I can see: the ping isn't running (also in the actual version on unstable).
+
+Can you please bring this up here https://github.com/NixOS/nixpkgs/issues/442569
