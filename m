@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.dissect-hypervisor: remove disabled
-Date: Mon, 24 Nov 2025 11:32:40 +0000
-Message-ID: <464545.patch.f3cea5afa272@nixpkgs.nixlore.dev>
-In-Reply-To: <464545@nixpkgs.nixlore.dev>
-References: <464545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Chore/floorp update
+Date: Mon, 24 Nov 2025 11:32:55 +0000
+Message-ID: <464479.rc2555947640@nixpkgs.nixlore.dev>
+In-Reply-To: <464479.rc2555615280@nixpkgs.nixlore.dev>
+References: <464479@nixpkgs.nixlore.dev> <464479.rc2555615280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464545/commits/f3cea5afa27290e18f7888587e671fdc8abecc15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464479#discussion_r2555947640
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dissect-hypervisor/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
+> @@ -1,21 +1,17 @@
+> [...]
+> -      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-linux-aarch64.tar.xz",
+> -      "sha256": "8a03212a54f1eb2cd6d7634fecf4d01c8de978706ac80f176153a2fdf3a01f68"
+> -    },
+> -    "x86_64-linux": {
+> -      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.6.0/floorp-linux-x86_64.tar.xz",
+> -      "sha256": "e14129dae8cfc5eeb4f1b0c25bd3db480dacc5d3fc89f6308400661f12ee91d0"
+> +      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-linux-aarch64.tar.xz",
+> +      "sha256": "d66d9d978902e22dc0c312e1f267e0f2537c8b0427857acb75532ef07b095c9d"
 
-diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-index aabda98312af..7facf5acd618 100644
---- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
-+++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-@@ -7,7 +7,6 @@
-   fetchFromGitHub,
-   pycryptodome,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
-   setuptools-scm,
- }:
-@@ -17,8 +16,6 @@ buildPythonPackage rec {
-   version = "3.20";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect.hypervisor";
+It is the script. We have to fix it.
