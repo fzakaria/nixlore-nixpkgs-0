@@ -1,15 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.20.1 -> 0.20.2
-Date: Mon, 24 Nov 2025 16:14:03 +0000
-Message-ID: <464582.c3571595140@nixpkgs.nixlore.dev>
-In-Reply-To: <464582@nixpkgs.nixlore.dev>
-References: <464582@nixpkgs.nixlore.dev>
+Subject: Re: dotnet10: not possible to run dotnet9 projects (can't find net core app 9)
+Date: Mon, 24 Nov 2025 16:15:00 +0000
+Message-ID: <464575.c3571599049@nixpkgs.nixlore.dev>
+In-Reply-To: <464575@nixpkgs.nixlore.dev>
+References: <464575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464582#issuecomment-3571595140
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464575#issuecomment-3571599049
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Can you provide a test case for this?  Also, `combinePackages` is only meant to work with dotnet packages.  Putting `openldap` in there is strange.
