@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "neirenoir" <neirenoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytouchline-extended: 0.4.6 -> 1.0.0
-Date: Mon, 24 Nov 2025 19:30:41 +0000
-Message-ID: <461982.merged.1764012641@nixpkgs.nixlore.dev>
-In-Reply-To: <461982@nixpkgs.nixlore.dev>
-References: <461982@nixpkgs.nixlore.dev>
+Subject: Re: hyprlandPlugins.hy3: Will not load on unstable because it has not been built against 0.52.x of Hyprland
+Date: Mon, 24 Nov 2025 19:31:48 +0000
+Message-ID: <461697.c3572401734@nixpkgs.nixlore.dev>
+In-Reply-To: <461697@nixpkgs.nixlore.dev>
+References: <461697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461982
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461697#issuecomment-3572401734
+X-GitHub-Login: neirenoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b704ce71d2dec32f74022c966a47110fe7b1ba07.
+Should have been fixed by https://github.com/NixOS/nixpkgs/commit/44b65604a80f0cf3f4479e5aca7764f235fa59c4, but now Hyrpland won't boot at all on my machine!
+
+```
+Nov 24 20:23:43 kopika uwsm_Hyprland[2497]: Hyprland has crashed :( Consult the crash report at /home/neirenoir/.cache/hyprland/hyprlandCrashReport2497.txt for more information.
+Nov 24 20:23:43 kopika uwsm_Hyprland[2497]:   what():  basic_string::substr: __pos (which is 7) > this->size() (which is 6)
+Nov 24 20:23:43 kopika uwsm_Hyprland[2497]: terminate called after throwing an instance of 'std::out_of_range'
+```
+
+This sounds upstream, doesn't it?
+
+EDIT: it's upstream https://github.com/hyprwm/Hyprland/discussions/12319
