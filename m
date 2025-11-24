@@ -1,57 +1,80 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] why3find: fix darwin build, modernize
-Date: Mon, 24 Nov 2025 15:10:26 +0000
-Message-ID: <464602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] why3find: fix darwin build, modernize
+Date: Mon, 24 Nov 2025 15:10:27 +0000
+Message-ID: <464602.patch.da18868085c2@nixpkgs.nixlore.dev>
+In-Reply-To: <464602@nixpkgs.nixlore.dev>
+References: <464602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464602/commits/da18868085c2f8a2264199d885521a247827b616
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zhf: https://github.com/NixOS/nixpkgs/issues/457852
-
-https://hydra.nixos.org/build/314128115
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wh/why3find/package.nix | 33 +++++++++++++++++++++-------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464602
-base-commit: 352b548cb77ec7f16574f3f8415ae63d3622577a
+diff --git a/pkgs/by-name/wh/why3find/package.nix b/pkgs/by-name/wh/why3find/package.nix
+index 95458e0deb5b..8382d6c93395 100644
+--- a/pkgs/by-name/wh/why3find/package.nix
++++ b/pkgs/by-name/wh/why3find/package.nix
+@@ -1,21 +1,30 @@
+ {
+   lib,
+-  fetchurl,
++  stdenv,
++  fetchFromGitLab,
+   ocamlPackages,
++  alt-ergo,
++  darwin,
+   why3,
+ }:
+ 
+-with ocamlPackages;
+-buildDunePackage {
++ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "why3find";
+   version = "1.2.0";
+ 
+-  src = fetchurl {
+-    url = "https://git.frama-c.com/-/project/1056/uploads/043312a7a70961338479016ac535c706/why3find-1.2.0.tbz";
+-    hash = "sha256-eslkMBo0i0+Oy8jW9eRNuyGXuwkV6eeYcxZm5MfgA6w=";
++  src = fetchFromGitLab {
++    domain = "git.frama-c.com";
++    owner = "pub";
++    repo = "why3find";
++    tag = finalAttrs.version;
++    hash = "sha256-fqB6VrJ79E6KSAnq8TZGNFlvWbDaBNh+gbuRf0CFFy8=";
+   };
+ 
+-  propagatedBuildInputs = [
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.sigtool # codesign
++  ];
++
++  propagatedBuildInputs = with ocamlPackages; [
+     dune-site
+     terminal_size
+     why3
+@@ -23,10 +32,18 @@ buildDunePackage {
+     zmq
+   ];
+ 
++  doCheck = true;
++
++  nativeCheckInputs = [
++    alt-ergo.bin
++    why3
++  ];
++
+   meta = {
+     description = "Why3 Package Manager";
+     homepage = "https://git.frama-c.com/pub/why3find";
+     license = lib.licenses.lgpl21Only;
+     maintainers = [ lib.maintainers.vbgl ];
++    mainProgram = "why3find";
+   };
+-}
++})
