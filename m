@@ -1,50 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.lwt-watcher: small cleaning
-Date: Mon, 24 Nov 2025 04:12:45 +0000
-Message-ID: <464458.patch.e2e4a9f01fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <464458@nixpkgs.nixlore.dev>
-References: <464458@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vicinae:_0.16.8_=E2=86=92_0.16.10,_fix_build_wi?= =?utf-8?q?th_strictDeps?=
+Date: Mon, 24 Nov 2025 04:14:47 +0000
+Message-ID: <464457.rc2554603769@nixpkgs.nixlore.dev>
+In-Reply-To: <464457.patch.baa38f15a7fb@nixpkgs.nixlore.dev>
+References: <464457@nixpkgs.nixlore.dev> <464457.patch.baa38f15a7fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464458/commits/e2e4a9f01fdbeda786e837bc7a24be8c3a6768af
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464457#discussion_r2554603769
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lwt-watcher/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
+> @@ -71,7 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      qt6.qtsvg
+>      qt6.qtwayland
+>      rapidfuzz-cpp
+> -    wayland
 
-diff --git a/pkgs/development/ocaml-modules/lwt-watcher/default.nix b/pkgs/development/ocaml-modules/lwt-watcher/default.nix
-index 02bfc43abc5b..27a64c186efd 100644
---- a/pkgs/development/ocaml-modules/lwt-watcher/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt-watcher/default.nix
-@@ -5,18 +5,16 @@
-   lwt,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "lwt-watcher";
-   version = "0.2";
-   src = fetchFromGitLab {
-     owner = "nomadic-labs";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "lwt-watcher";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-35Z73bSzEEgTabNH2cD9lRdDczsyIMZR2ktyKx4aN9k=";
-   };
- 
--  useDune2 = true;
--
-   propagatedBuildInputs = [
-     lwt
-   ];
-@@ -28,4 +26,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ulrikstrid ];
-   };
--}
-+})
+Really? At least for 0.16.8, it does link against wayland:
+
+```
+=> ldd /nix/store/yzgfvvglqi2257lhh9kfzb63qlk856r7-vicinae-0.16.5/bin/.vicinae-wrapped  | grep wayland
+        libwayland-client.so.0 => /nix/store/8b3xyfagi3cbb78386n33fa3l7w4jys4-wayland-1.24.0/lib/libwayland-client.so.0 (0x00007f7d7a895000)
+        libwayland-cursor.so.0 => /nix/store/8b3xyfagi3cbb78386n33fa3l7w4jys4-wayland-1.24.0/lib/libwayland-cursor.so.0 (0x00007f7d78729000)
+```
+
+I don't see there are any commits dropping wayland library.
