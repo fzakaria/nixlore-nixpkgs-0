@@ -1,15 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "mattkang" <mattkang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jocalsend
-Date: Mon, 24 Nov 2025 20:26:49 +0000
-Message-ID: <462862.c3572592569@nixpkgs.nixlore.dev>
-In-Reply-To: <462862@nixpkgs.nixlore.dev>
-References: <462862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.clang-tools: add support for -cxx-isystem
+Date: Mon, 24 Nov 2025 20:34:30 +0000
+Message-ID: <462747.c3572623556@nixpkgs.nixlore.dev>
+In-Reply-To: <462747@nixpkgs.nixlore.dev>
+References: <462747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462862#issuecomment-3572592569
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462747#issuecomment-3572623556
+X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t know if that’s ok but with the release of NixOS 25.11 and the deprecation of 25.05 this issue could be ignored as it would not be relevant anymore. Am I right?
+I think something about this may have broken my environment. I actually do not use `clang` but rather `gcc`. Was using `clang-tools` merely for `clangd` as an LSP. Any idea why this might be happening and how I can fix it?
