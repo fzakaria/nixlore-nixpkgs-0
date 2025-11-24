@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uptime-kuma: 1.23.16 -> 2.0.2
-Date: Sun, 23 Nov 2025 20:13:47 +0000
-Message-ID: <455928.c3568296148@nixpkgs.nixlore.dev>
-In-Reply-To: <455928@nixpkgs.nixlore.dev>
-References: <455928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-recent: 2.0.4 -> 2.1.0
+Date: Mon, 24 Nov 2025 02:40:32 +0000
+Message-ID: <455628.c3568741846@nixpkgs.nixlore.dev>
+In-Reply-To: <455628@nixpkgs.nixlore.dev>
+References: <455628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455928#issuecomment-3568296148
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455628#issuecomment-3568741846
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diogotcorreia Did you understand why the migration failed on your machine ? Even guarding this step under a change of package that has to be done by the user, if the migration is not possible it's a problem. Conversely if your migration failing was a one time thing maybe all this effort is not worth it.
+Have to add diff pager: https://github.com/paulirish/git-recent/compare/v2.0.4...v2.1.0#diff-6d4eada6255c31ff54649969d850e41d9bbf405e9b078a39f629052c33dd3b15R43
