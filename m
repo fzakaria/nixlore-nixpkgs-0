@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librime: 1.14.0 -> 1.15.0
+Subject: [PATCH 0/1] [Backport release-25.05] raycast: 1.103.2 -> 1.103.7
 Date: Mon, 24 Nov 2025 12:44:35 +0000
-Message-ID: <464571.patch.401ed52b84ec@nixpkgs.nixlore.dev>
-In-Reply-To: <464571@nixpkgs.nixlore.dev>
-References: <464571@nixpkgs.nixlore.dev>
+Message-ID: <464572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464571/commits/401ed52b84ecb3efb70ca15c8593e7263d17c558
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464572
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #464549.
 
-diff --git a/pkgs/by-name/li/librime/package.nix b/pkgs/by-name/li/librime/package.nix
-index 0fe02f722c0f..00247f4005e8 100644
---- a/pkgs/by-name/li/librime/package.nix
-+++ b/pkgs/by-name/li/librime/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "librime";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "rime";
-     repo = "librime";
-     rev = version;
--    sha256 = "sha256-dks8Ab2YQ8t4hZRneMP9aU0VFZgIg+meh8RI0pp0lR0=";
-+    sha256 = "sha256-B3mhHv8fk8TGXu+jJSYJ2R8QW+nG5RJx6kFtP5ILhYY=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464572
+base-commit: 19fb85d371a6f86ba389c415ff96ee2d7044abd5
