@@ -1,55 +1,57 @@
-From: "redianthus" <redopam@pm.me>
+From: "PigeonF" <PigeonF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] owi: 0.2-unstable-2025-10-09 -> 0.2-unstable-2025-11-25
-Date: Mon, 24 Nov 2025 18:05:05 +0000
-Message-ID: <464640.patch.ae13533bdd6d@nixpkgs.nixlore.dev>
-In-Reply-To: <464640@nixpkgs.nixlore.dev>
-References: <464640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] committed: fix build on darwin
+Date: Mon, 24 Nov 2025 18:14:39 +0000
+Message-ID: <464641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464640/commits/ae13533bdd6dc6789f429982955ce65ab06a1b16
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464641
+X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owi/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+The libz workaround was added in #376192 so that the package built on darwin. Since upstream has updated their dependency on the `libz-sys` crate we can build libz from source again.
 
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-index 2c28ae6c87aa..9d40208af158 100644
---- a/pkgs/by-name/ow/owi/package.nix
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -15,14 +15,14 @@ let
- in
- ocamlPackages.buildDunePackage {
-   pname = "owi";
--  version = "0.2-unstable-2025-10-09";
-+  version = "0.2-unstable-2025-11-25";
- 
-   src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "owi";
--    rev = "8500bc99a5a88515a019b1dc0d736152ab7d1767";
-+    rev = "23fb234334310ae8b4ba3c4a2def6a9fed7508fd";
-     fetchSubmodules = true;
--    hash = "sha256-vskIVgtgUpjuJFzweDg6w2/ml31/6HQWMEjE08KibmM=";
-+    hash = "sha256-I74mjs4GozMlUr+ezt22J6+cs8GDcNZkPC42W0kvGnI=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
-@@ -49,12 +49,14 @@ ocamlPackages.buildDunePackage {
-     integers
-     menhirLib
-     ocaml_intrinsics
-+    ocamlgraph
-     patricia-tree
-     prelude
-     processor
-     scfg
-     sedlex
-     smtml
-+    synchronizer
-     uutf
-     xmlm
-     yojson
+This should fix builds for darwin after #463982.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464641
+base-commit: e2d5d61d2289d324b8c2c46ee68738be1cf4fac7
