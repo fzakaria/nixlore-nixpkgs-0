@@ -1,61 +1,106 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "Simon Gardling" <titaniumtown@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/boot: add options to configure stage 1 and stage 2 boot greetings
-Date: Mon, 24 Nov 2025 20:09:20 +0000
-Message-ID: <464685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/boot: add options to configure stage 1 and stage 2 boot greetings
+Date: Mon, 24 Nov 2025 20:09:21 +0000
+Message-ID: <464685.patch.3eb679206a9f@nixpkgs.nixlore.dev>
+In-Reply-To: <464685@nixpkgs.nixlore.dev>
+References: <464685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464685/commits/3eb679206a9f95d3d8dae4fe556b1cbd3b666d0d
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought it would be a nice feature to have. Making some of the messages shown on boot actual nixos config options.
-
-I made these 2 options:
-- `boot.initrd.stage1Greeting`: normally `<<< @distroName@ Stage 1 >>>`
-- `boot.stage2Greeting`: normally `<<< NixOS Stage 2 >>>`
-
-I tested this functionality on my machine and it worked!
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/system/boot/stage-1-init.sh |  2 +-
+ nixos/modules/system/boot/stage-1.nix     | 10 ++++++++++
+ nixos/modules/system/boot/stage-2-init.sh |  2 +-
+ nixos/modules/system/boot/stage-2.nix     | 12 ++++++++++--
+ 4 files changed, 22 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464685
-base-commit: 8dfeadfae9e3bba67b0906d34afe6b28f9eba713
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index b8dbfb70c0bb..cc0894593c30 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -73,7 +73,7 @@ trap 'fail' 0
+ 
+ # Print a greeting.
+ info
+-info "[1;32m<<< @distroName@ Stage 1 >>>[0m"
++info "[1;32m@stage1Greeting@[0m"
+ info
+ 
+ # Make several required directories.
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index c87b3ecef4da..343777d05c3a 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -323,6 +323,7 @@ let
+         postMountCommands
+         preFailCommands
+         kernelModules
++        stage1Greeting
+         ;
+ 
+       resumeDevices = map (sd: if sd ? device then sd.device else "/dev/disk/by-label/${sd.label}") (
+@@ -686,6 +687,15 @@ in
+       '';
+     };
+ 
++    boot.initrd.stage1Greeting = mkOption {
++      type = types.str;
++      default = "<<< ${config.system.nixos.distroName} Stage 1 >>>";
++      defaultText = literalExpression ''"<<< ''${config.system.nixos.distroName} Stage 1 >>>"'';
++      description = ''
++        The greeting message displayed during NixOS stage 1 boot.
++      '';
++    };
++
+     boot.loader.supportsInitrdSecrets = mkOption {
+       internal = true;
+       default = false;
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index e960f1bbcc39..cb7cec2afece 100755
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -19,7 +19,7 @@ if [ "${IN_NIXOS_SYSTEMD_STAGE1:-}" != true ]; then
+ 
+     # Print a greeting.
+     echo
+-    echo -e "\e[1;32m<<< @distroName@ Stage 2 >>>\e[0m"
++    echo -e "\e[1;32m@stage2Greeting@\e[0m"
+     echo
+ 
+ 
+diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
+index 9565ac5e8ef1..680f5eed55c0 100644
+--- a/nixos/modules/system/boot/stage-2.nix
++++ b/nixos/modules/system/boot/stage-2.nix
+@@ -17,9 +17,8 @@ let
+     replacements = {
+       shell = "${pkgs.bash}/bin/bash";
+       systemConfig = null; # replaced in ../activation/top-level.nix
+-      inherit (config.boot) systemdExecutable;
++      inherit (config.boot) systemdExecutable stage2Greeting;
+       nixStoreMountOpts = lib.concatStringsSep " " (map lib.escapeShellArg config.boot.nixStoreMountOpts);
+-      inherit (config.system.nixos) distroName;
+       inherit useHostResolvConf;
+       inherit (config.system.build) earlyMountScript;
+       path = lib.makeBinPath (
+@@ -87,6 +86,15 @@ in
+         '';
+       };
+ 
++      stage2Greeting = mkOption {
++        type = types.str;
++        default = "<<< ${config.system.nixos.distroName} Stage 2 >>>";
++        defaultText = literalExpression ''"<<< ''${config.system.nixos.distroName} Stage 2 >>>"'';
++        description = ''
++          The greeting message displayed during NixOS stage 2 boot.
++        '';
++      };
++
+       extraSystemdUnitPaths = mkOption {
+         default = [ ];
+         type = types.listOf types.str;
