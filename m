@@ -1,16 +1,18 @@
-From: "maxdexh" <maxdexh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdf: Remove profiling script
+Subject: [PATCH 0/1] python3Packages.pymobiledevice3: 5.1.4 -> 6.0.0
 Date: Mon, 24 Nov 2025 19:22:12 +0000
-Message-ID: <464661@nixpkgs.nixlore.dev>
+Message-ID: <464662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464661
-X-GitHub-Login: maxdexh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464662
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tdf includes a [profiling script](https://github.com/itsjunetime/tdf/blob/09a332f07e7e1eee9fd918f45c559f717bdaf62b/benches/for_profiling.rs) that is only used for benchmarking. Currently, this script ends up in `$out/bin/for_profiling` and by extension in the user's path. This pull request adds a simple post-install to delete it.
+Diff: https://github.com/doronz88/pymobiledevice3/compare/v5.1.4...v6.0.0
+
+Changelog: https://github.com/doronz88/pymobiledevice3/releases/tag/v6.0.0
 
 ## Things done
 
@@ -24,7 +26,7 @@ tdf includes a [profiling script](https://github.com/itsjunetime/tdf/blob/09a332
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -51,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464661
+GitHub: https://github.com/NixOS/nixpkgs/pull/464662
 base-commit: fb82e9a86f873e24f49e10d9ca440c2d34a4bb16
