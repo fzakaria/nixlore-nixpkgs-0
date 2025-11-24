@@ -1,53 +1,51 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unbound: Add versionCheckHook
-Date: Mon, 24 Nov 2025 21:45:16 +0000
-Message-ID: <464706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unbound: Add versionCheckHook
+Date: Mon, 24 Nov 2025 21:45:17 +0000
+Message-ID: <464706.patch.7b0c66ac22fe@nixpkgs.nixlore.dev>
+In-Reply-To: <464706@nixpkgs.nixlore.dev>
+References: <464706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464706/commits/7b0c66ac22fedd265515ee0ef00392a23ed2e39a
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/un/unbound/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464706
-base-commit: d023a493e44028c8cb82f806f76b18a5b0d86328
+diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
+index 62657e2f4c36..eb283cc9005e 100644
+--- a/pkgs/by-name/un/unbound/package.nix
++++ b/pkgs/by-name/un/unbound/package.nix
+@@ -52,6 +52,7 @@
+   nix-update-script,
+   # for passthru.tests
+   gnutls,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -202,6 +203,12 @@ stdenv.mkDerivation (finalAttrs: {
+       ) " --replace '-L${pkg.dev}/lib' '-L${pkg.out}/lib' --replace '-R${pkg.dev}/lib' '-R${pkg.out}/lib'"
+     ) (builtins.filter (p: p != null) finalAttrs.buildInputs);
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "-V";
++  doInstallCheck = true;
++
+   passthru = {
+     updateScript = nix-update-script {
+       extraArgs = [
+@@ -220,6 +227,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     homepage = "https://www.unbound.net";
+     maintainers = with lib.maintainers; [ Scrumplex ];
++    mainProgram = "unbound";
+     platforms = with lib.platforms; unix ++ windows;
+   };
+ })
