@@ -1,55 +1,79 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghatm: init at 0.3.7
-Date: Mon, 24 Nov 2025 18:29:17 +0000
-Message-ID: <464645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghatm: init at 0.3.7
+Date: Mon, 24 Nov 2025 18:29:18 +0000
+Message-ID: <464645.patch.bc311b4c2924@nixpkgs.nixlore.dev>
+In-Reply-To: <464645@nixpkgs.nixlore.dev>
+References: <464645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464645/commits/bc311b4c29240929ef2051772ab00cf1e08f04ed
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [ghatm](https://github.com/suzuki-shunsuke/ghatm/), a CLI that sets timeout-minutes to all GitHub Actions jobs
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gh/ghatm/package.nix | 54 +++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/gh/ghatm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464645
-base-commit: 864b51ebb4d1143e83d05594ab8d7669f058d5d3
+diff --git a/pkgs/by-name/gh/ghatm/package.nix b/pkgs/by-name/gh/ghatm/package.nix
+new file mode 100644
+index 000000000000..ef5c780c0fab
+--- /dev/null
++++ b/pkgs/by-name/gh/ghatm/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  versionCheckHook,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "ghatm";
++  version = "0.3.7";
++
++  src = fetchFromGitHub {
++    owner = "suzuki-shunsuke";
++    repo = "ghatm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-t8DjUHsbU1ovBaB2bINEG7gpm1MFQCnoanunfrrTKWU=";
++  };
++
++  vendorHash = "sha256-M0FOwsyXgNr05uofTZN6XcoWU/xaGVPE4ncyzddTKEI=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++    "-X main.commit=v${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd ghatm \
++      --bash <($out/bin/ghatm completion bash) \
++      --zsh <($out/bin/ghatm completion zsh) \
++      --fish <($out/bin/ghatm completion fish)
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/suzuki-shunsuke/ghatm/releases/tag/v${finalAttrs.version}";
++    description = "Set timeout-minutes to all GitHub Actions jobs";
++    homepage = "https://github.com/suzuki-shunsuke/ghatm";
++    license = lib.licenses.mit;
++    mainProgram = "ghatm";
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
++    platforms = lib.platforms.all;
++  };
++})
