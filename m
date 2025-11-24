@@ -1,15 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umami: 3.0.0 -> 3.0.1
-Date: Mon, 24 Nov 2025 23:01:12 +0000
-Message-ID: <463054.c3573073772@nixpkgs.nixlore.dev>
-In-Reply-To: <463054@nixpkgs.nixlore.dev>
-References: <463054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-containers: allow hard-coding container veth MAC address & add IPv6 SLAAC test case
+Date: Mon, 24 Nov 2025 23:01:26 +0000
+Message-ID: <462775.c3573074216@nixpkgs.nixlore.dev>
+In-Reply-To: <462775@nixpkgs.nixlore.dev>
+References: <462775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463054#issuecomment-3573073772
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462775#issuecomment-3573074216
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Did you add it to the queue by accident or is something else wrong with the changes?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462775 --package nixosTests.containers-ipv6-slaac`
+Commit: `f82e24c8189f4594ea3604215071518bda41e81a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.containers-ipv6-slaac
