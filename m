@@ -1,15 +1,15 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: 3.6.18 -> 3.7.6
-Date: Mon, 24 Nov 2025 13:12:02 +0000
-Message-ID: <456356.c3570730212@nixpkgs.nixlore.dev>
-In-Reply-To: <456356@nixpkgs.nixlore.dev>
-References: <456356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grandperspective: 3.5.1 -> 3.6
+Date: Mon, 24 Nov 2025 13:44:08 +0000
+Message-ID: <456378.merged.1763991848@nixpkgs.nixlore.dev>
+In-Reply-To: <456378@nixpkgs.nixlore.dev>
+References: <456378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456356#issuecomment-3570730212
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456378
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Any other corrections required?
+Merged into master as 9ce6bbbbe7ca368852f84559a08732330575cec7.
