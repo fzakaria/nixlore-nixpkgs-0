@@ -1,17 +1,15 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nix-prefetch-pijul:_always_output_=E2=80=9Cstat?= =?utf-8?q?e=E2=80=9D_(Pijul=E2=80=99s_stable_reference)?=
-Date: Mon, 24 Nov 2025 14:10:27 +0000
-Message-ID: <462758.r3500580908@nixpkgs.nixlore.dev>
-In-Reply-To: <462758@nixpkgs.nixlore.dev>
-References: <462758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsers: 0.7.2 -> 0.7.3
+Date: Mon, 24 Nov 2025 14:29:41 +0000
+Message-ID: <462568.merged.1763994581@nixpkgs.nixlore.dev>
+In-Reply-To: <462568@nixpkgs.nixlore.dev>
+References: <462568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462758#pullrequestreview-3500580908
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462568
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+Merged into master as 453abbcd7cb2a6c35e9d0ae66d2683e5d3882117.
