@@ -1,51 +1,55 @@
 From: "redianthus" <l@ndrs.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] ocamlPackages.algaeff: small cleaning
-Date: Mon, 24 Nov 2025 23:04:37 +0000
-Message-ID: <464722.patch.b9943e192d3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] ocamlPackages.alsa: small cleaning
+Date: Mon, 24 Nov 2025 23:04:38 +0000
+Message-ID: <464722.patch.ed27b134c379@nixpkgs.nixlore.dev>
 In-Reply-To: <464722@nixpkgs.nixlore.dev>
 References: <464722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464722/commits/b9943e192d3d32b8064e8da781d1caf4c1d6b911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464722/commits/ed27b134c37902c199c31540c0345ef39a15ccdf
 X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/algaeff/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/alsa/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/algaeff/default.nix b/pkgs/development/ocaml-modules/algaeff/default.nix
-index 0e867f8a0838..dc3adf1b9ffc 100644
---- a/pkgs/development/ocaml-modules/algaeff/default.nix
-+++ b/pkgs/development/ocaml-modules/algaeff/default.nix
+diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
+index 15b60d288221..a4b79e4fcdff 100644
+--- a/pkgs/development/ocaml-modules/alsa/default.nix
++++ b/pkgs/development/ocaml-modules/alsa/default.nix
 @@ -6,7 +6,7 @@
-   qcheck-core,
+   alsa-lib,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "algaeff";
-   version = "2.0.0";
+   pname = "alsa";
+   version = "0.3.0";
  
-@@ -14,8 +14,8 @@ buildDunePackage rec {
- 
+@@ -15,17 +15,17 @@ buildDunePackage rec {
    src = fetchFromGitHub {
-     owner = "RedPRL";
--    repo = pname;
+     owner = "savonet";
+     repo = "ocaml-alsa";
 -    rev = version;
-+    repo = "algaeff";
+-    sha256 = "1qy22g73qc311rmv41w005rdlj5mfnn4yj1dx1jhqzr31zixl8hj";
 +    tag = finalAttrs.version;
-     hash = "sha256-VRZfULbXKRcExU1bnEu/X1KPX+L+dzcRYZVD985rQT4=";
++    hash = "sha256-EiLa4w8jfwxl6C1IT6x1tUjacgGAB7JrDmEwPM4TwuM=";
    };
  
-@@ -29,6 +29,6 @@ buildDunePackage rec {
-     description = "Reusable Effects-Based Components";
-     homepage = "https://github.com/RedPRL/algaeff";
-     license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.vbgl ];
-+    maintainers = with lib.maintainers; [ vbgl ];
+   buildInputs = [ dune-configurator ];
+   propagatedBuildInputs = [ alsa-lib ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/savonet/ocaml-alsa";
+     description = "OCaml interface for libasound2";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ dandellion ];
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ dandellion ];
    };
 -}
 +})
