@@ -1,22 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_nix-prefetch-pijul:_always_output_=E2=80=9Cstat?= =?utf-8?q?e=E2=80=9D_(Pijul=E2=80=99s_stable_reference)?=
-Date: Mon, 24 Nov 2025 14:04:40 +0000
-Message-ID: <462758.rc2556417908@nixpkgs.nixlore.dev>
-In-Reply-To: <462758.patch.e4c95117d999@nixpkgs.nixlore.dev>
-References: <462758@nixpkgs.nixlore.dev> <462758.patch.e4c95117d999@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 14:10:27 +0000
+Message-ID: <462758.r3500580908@nixpkgs.nixlore.dev>
+In-Reply-To: <462758@nixpkgs.nixlore.dev>
+References: <462758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462758#discussion_r2556417908
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462758#pullrequestreview-3500580908
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-> @@ -13,6 +13,7 @@
->    gawk,
->    gitMinimal,
->    git-lfs,
-> +  gnugrep,
+Approved.
 
-Yes, this should have been added as dependency. See (& possibly review/merge plz): https://github.com/NixOS/nixpkgs/pull/462164
+Reviewed-by: marijanp <marijanp@users.noreply.github.com>
