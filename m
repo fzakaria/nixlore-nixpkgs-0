@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl, fetchgit: use `__structuredAttrs = true` and pass `curlOptsList` and `sparseCheckout` as lists
-Date: Mon, 24 Nov 2025 20:21:49 +0000
-Message-ID: <464475.c3572575192@nixpkgs.nixlore.dev>
-In-Reply-To: <464475@nixpkgs.nixlore.dev>
-References: <464475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.64 -> 0.16.65
+Date: Mon, 24 Nov 2025 20:27:06 +0000
+Message-ID: <464284.merged.1764016026@nixpkgs.nixlore.dev>
+In-Reply-To: <464284@nixpkgs.nixlore.dev>
+References: <464284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475#issuecomment-3572575192
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464284
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The message above said that I removed a bunch of other reviewers while requesting one, which I was not intended to. How come?
-
-That's a timing thing - if you happen to open the list of reviewers to select from before CI requests reviews, then CI does it, and then you close the dropdown, you will magically deselect all others again.
+Merged into master as af3b753fc3e59d1559be31bb916bea41b45851d3.
