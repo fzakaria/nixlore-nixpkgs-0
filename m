@@ -1,20 +1,27 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: glib 2.86.1 -> 2.86.2
-Date: Mon, 24 Nov 2025 16:29:17 +0000
-Message-ID: <464240.c3571671190@nixpkgs.nixlore.dev>
-In-Reply-To: <464240@nixpkgs.nixlore.dev>
-References: <464240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: support prowl component
+Date: Mon, 24 Nov 2025 16:33:22 +0000
+Message-ID: <464430.rc2556983634@nixpkgs.nixlore.dev>
+In-Reply-To: <464430.rc2554486480@nixpkgs.nixlore.dev>
+References: <464430@nixpkgs.nixlore.dev> <464430.rc2554486480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464240#issuecomment-3571671190
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464430#discussion_r2556983634
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I second this, it seems like there is a regression in glib 2.86.1 that makes nautilus extremely laggy and basically unusable.
+> diff --git a/pkgs/development/python-modules/prowlpy/default.nix b/pkgs/development/python-modules/prowlpy/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    pytest-cov-stub
+> +    pytestCheckHook
+> +    respx
+> +  ]
+> +  ++ lib.concatLists (lib.attrValues optional-dependencies);
+> +
+> +  # tests fail without this
+> +  pytestFlags = [ "-v" ];
 
-Nautilus issue: https://gitlab.gnome.org/GNOME/nautilus/-/issues/4014
-Glib issue: https://gitlab.gnome.org/GNOME/glib/-/issues/3811
-
-A temporary fix is to remove all trailing slashes from `~/.config/user-dirs.dirs` (eg. `XDG_TEMPLATES_DIR="$HOME/"` -> `XDG_TEMPLATES_DIR="$HOME"`)
+I'd say this is related to the `mock_logger` in tests/test_cli.py, but I don't want to spend time on such a mess tbh.
