@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] signal-desktop-bin: 7.79.0 -> 7.80.0
-Date: Mon, 24 Nov 2025 23:12:16 +0000
-Message-ID: <463502.c3573098657@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 23:12:27 +0000
+Message-ID: <463502.c3573099048@nixpkgs.nixlore.dev>
 In-Reply-To: <463502@nixpkgs.nixlore.dev>
 References: <463502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463502#issuecomment-3573098657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463502#issuecomment-3573099048
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
