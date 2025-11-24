@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goat: 0-unstable-2024-07-31 -> 0.1
-Date: Mon, 24 Nov 2025 07:11:15 +0000
-Message-ID: <463808.merged.1763968275@nixpkgs.nixlore.dev>
-In-Reply-To: <463808@nixpkgs.nixlore.dev>
-References: <463808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gonic: fix writeability of paths from config
+Date: Mon, 24 Nov 2025 07:24:41 +0000
+Message-ID: <463848.merged.1763969081@nixpkgs.nixlore.dev>
+In-Reply-To: <463848@nixpkgs.nixlore.dev>
+References: <463848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463808
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463848
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49e206523ceb9d8ab25c1af58839b397fbde1096.
+Merged into master as a0cde25252909a2dfe2800b811b88d2dcfd0b06c.
