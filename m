@@ -1,51 +1,53 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "devoid" <devoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dash-mpd-cli:_0.2.27_=E2=86=92_0.2.28?=
-Date: Mon, 24 Nov 2025 13:43:29 +0000
-Message-ID: <464369.c3570855489@nixpkgs.nixlore.dev>
-In-Reply-To: <464369@nixpkgs.nixlore.dev>
-References: <464369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.google.colab: init at 0.1.1
+Date: Mon, 24 Nov 2025 13:52:39 +0000
+Message-ID: <464413.c3570894867@nixpkgs.nixlore.dev>
+In-Reply-To: <464413@nixpkgs.nixlore.dev>
+References: <464413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464369#issuecomment-3570855489
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464413#issuecomment-3570894867
+X-GitHub-Login: devoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi Pol!
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Thanks for the feedback! I’m not sure what’s wrong with the PR title? From
+reading the guidelines I understood that the individual commit titles
+needed to be correctly formatted, but I didn’t see anything regarding the
+PR title?
 
-Command: `nixpkgs-review pr 464369`
-Commit: [`889afea1da73e9bb83383ae9a15c8a310b1c05a8`](https://github.com/NixOS/nixpkgs/commit/889afea1da73e9bb83383ae9a15c8a310b1c05a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/889afea1da73e9bb83383ae9a15c8a310b1c05a8..pull/464369/head))
-Merge: [`5822a4bd24365ad9d7ca22e0c9f42f783ab4da9d`](https://github.com/NixOS/nixpkgs/commit/5822a4bd24365ad9d7ca22e0c9f42f783ab4da9d)
+Which guidelines are you referring to?
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19635758734
+Thanks for your help!
+~ Scott
 
----
-### `x86_64-linux`
+On Mon, Nov 24, 2025 at 02:42 Pol Dellaiera ***@***.***>
+wrote:
 
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- dash-mpd-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- dash-mpd-cli
+> *drupol* left a comment (NixOS/nixpkgs#464413)
+> <https://github.com/NixOS/nixpkgs/pull/464413#issuecomment-3569333862>
+>
+> Hello,
+>
+> Thank you for this PR ! Welcome to the Nix project.
+>
+> Before diving into the review of the diff, I would like to make sure that
+> the PR title follow the guidelines.
+>
+> Make sure the PR title is correctly set and we will then proceed from
+> there.
+>
+> Thank you !
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/464413#issuecomment-3569333862>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAEN7XOD2VSEP757AEUYA2D36KZGXAVCNFSM6AAAAACM7CQ6CWVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTKNRZGMZTGOBWGI>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
