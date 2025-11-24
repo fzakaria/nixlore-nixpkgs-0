@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3007.8 -> 3007.9
-Date: Mon, 24 Nov 2025 20:48:17 +0000
-Message-ID: <464642.merged.1764017297@nixpkgs.nixlore.dev>
-In-Reply-To: <464642@nixpkgs.nixlore.dev>
-References: <464642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.wasm_of_ocaml-compiler: don't strip
+Date: Mon, 24 Nov 2025 20:49:52 +0000
+Message-ID: <464593.merged.1764017392@nixpkgs.nixlore.dev>
+In-Reply-To: <464593@nixpkgs.nixlore.dev>
+References: <464593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464642
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464593
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ded24926c5e5057eec66d6f098db38f5d843e95d.
+Merged into master as 923625827d799fea2cdf0f3ae8631e2f01caf08c.
