@@ -1,74 +1,107 @@
 From: "James Hollowell" <jamesthollowell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/ersatz: migrate to runTest
-Date: Tue, 25 Nov 2025 03:55:08 +0000
-Message-ID: <464794.patch.ca4316aadf41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ersatztv: fix mismatch between environment type firewall port
+Date: Tue, 25 Nov 2025 03:55:09 +0000
+Message-ID: <464794.patch.8a26a5c546a2@nixpkgs.nixlore.dev>
 In-Reply-To: <464794@nixpkgs.nixlore.dev>
 References: <464794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464794/commits/ca4316aadf41fa9fbe0238fff59fa78972a47a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464794/commits/8a26a5c546a2172afef6888b03e2637f880e756c
 X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+services.ersatztv.environment must not have number types, but networking.firewall.allowedTCPPorts must be an integer
+Updates nixosTests.ersatztv to test setting new UI port
 ---
- nixos/tests/all-tests.nix |  2 +-
- nixos/tests/ersatztv.nix  | 34 ++++++++++++++++------------------
- 2 files changed, 17 insertions(+), 19 deletions(-)
+ nixos/modules/services/misc/ersatztv.nix |  6 ++++-
+ nixos/tests/ersatztv.nix                 | 34 +++++++++++++++++++-----
+ 2 files changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9902d3e7e686..e54cceea4f2d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -522,7 +522,7 @@ in
+diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
+index e32a224241f0..faba7cc1d8e6 100644
+--- a/nixos/modules/services/misc/ersatztv.nix
++++ b/nixos/modules/services/misc/ersatztv.nix
+@@ -20,12 +20,14 @@ let
+     bool
+     float
+     int
++    package
+     ;
+   cfg = config.services.ersatztv;
+   defaultEnv = {
+     ETV_UI_PORT = 8409;
+     ETV_BASE_URL = "/";
    };
-   ergo = runTest ./ergo.nix;
-   ergochat = runTest ./ergochat.nix;
--  ersatztv = handleTest ./ersatztv.nix { };
-+  ersatztv = runTest ./ersatztv.nix;
-   espanso = import ./espanso.nix {
-     inherit (pkgs) lib;
-     inherit runTest;
++
+ in
+ {
+   options = {
+@@ -54,6 +56,8 @@ in
+             int
+             float
+             bool
++            path
++            package
+           ]);
+         default = defaultEnv;
+         example = {
+@@ -108,7 +112,7 @@ in
+           ETV_CONFIG_FOLDER = "/var/lib/ersatztv/config";
+           ETV_TRANSCODE_FOLDER = "/var/lib/ersatztv/transcode";
+         }
+-        // cfg.environment;
++        // (lib.mapAttrs (_: s: if lib.isBool s then lib.boolToString s else toString s) cfg.environment);
+       };
+     };
+ 
 diff --git a/nixos/tests/ersatztv.nix b/nixos/tests/ersatztv.nix
-index 0924579a74d9..9bc179dfc697 100644
+index 9bc179dfc697..12a41e19c9aa 100644
 --- a/nixos/tests/ersatztv.nix
 +++ b/nixos/tests/ersatztv.nix
-@@ -1,21 +1,19 @@
--import ./make-test-python.nix (
--  { lib, ... }:
-+{ lib, ... }:
+@@ -4,16 +4,38 @@
+   name = "ersatztv";
+   meta.maintainers = with lib.maintainers; [ allout58 ];
  
--  {
--    name = "ersatztv";
--    meta.maintainers = with lib.maintainers; [ allout58 ];
-+{
-+  name = "ersatztv";
-+  meta.maintainers = with lib.maintainers; [ allout58 ];
- 
--    nodes.machine =
--      { ... }:
--      {
--        services.ersatztv.enable = true;
--      };
-+  nodes.machine =
+-  nodes.machine =
++  nodes.basic =
+     { ... }:
+     {
+       services.ersatztv.enable = true;
+     };
++  nodes.reconfigured =
 +    { ... }:
 +    {
 +      services.ersatztv.enable = true;
++      services.ersatztv.environment.ETV_UI_PORT = 8123;
++      services.ersatztv.openFirewall = true;
 +    };
  
--    # ErsatzTV doesn't really have an API to speak of currently, so just check if it responds at all
--    testScript = ''
--      machine.wait_for_unit("ersatztv.service")
--      machine.wait_for_open_port(8409)
--      machine.succeed("curl --fail http://localhost:8409/")
--    '';
--  }
--)
-+  # ErsatzTV doesn't really have an API to speak of currently, so just check if it responds at all
-+  testScript = ''
-+    machine.wait_for_unit("ersatztv.service")
-+    machine.wait_for_open_port(8409)
-+    machine.succeed("curl --fail http://localhost:8409/")
-+  '';
-+}
+   # ErsatzTV doesn't really have an API to speak of currently, so just check if it responds at all
+-  testScript = ''
+-    machine.wait_for_unit("ersatztv.service")
+-    machine.wait_for_open_port(8409)
+-    machine.succeed("curl --fail http://localhost:8409/")
+-  '';
++  testScript =
++    { nodes, ... }:
++    let
++      basicIp = (lib.head nodes.basic.networking.interfaces.eth1.ipv4.addresses).address;
++      reconfiguredIp = (lib.head nodes.reconfigured.networking.interfaces.eth1.ipv4.addresses).address;
++    in
++    ''
++      start_all()
++      basic.wait_for_unit("ersatztv.service")
++      basic.wait_for_open_port(8409)
++      basic.succeed("curl --fail http://localhost:8409/api/sessions")
++
++      reconfigured.wait_for_unit("ersatztv.service")
++      reconfigured.wait_for_open_port(8123)
++      reconfigured.succeed("curl --fail http://localhost:8123/api/sessions")
++
++      # Test that the firewall is open
++      reconfigured.fail("curl --fail --connect-timeout 5 http://${basicIp}:8409/api/sessions")
++      basic.succeed("curl --fail http://${reconfiguredIp}:8123/api/sessions")
++    '';
+ }
