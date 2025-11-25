@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] olivetin: 2025.11.11 -> 2025.11.25
-Date: Tue, 25 Nov 2025 18:32:17 +0000
-Message-ID: <465010.merged.1764095537@nixpkgs.nixlore.dev>
-In-Reply-To: <465010@nixpkgs.nixlore.dev>
-References: <465010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: make `attrTag`'s `description` field list valid choices
+Date: Tue, 25 Nov 2025 18:33:42 +0000
+Message-ID: <464627.merged.1764095622@nixpkgs.nixlore.dev>
+In-Reply-To: <464627@nixpkgs.nixlore.dev>
+References: <464627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465010
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464627
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as bc9e64ef2c1b7b7aa0d2f709b71dd0d2407b877e.
+Merged into master as 75c025c6135ca219cded2592343bef3daa4b39b9.
