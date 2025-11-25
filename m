@@ -1,102 +1,76 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] maintainers: drop ferrine
-Date: Tue, 25 Nov 2025 18:48:15 +0000
-Message-ID: <465018.patch.7353f9979f6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] maintainers: drop edmundmiller
+Date: Tue, 25 Nov 2025 18:48:16 +0000
+Message-ID: <465018.patch.3aa7346c2b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <465018@nixpkgs.nixlore.dev>
 References: <465018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/7353f9979f6d5050ea37432b61d42cabbb0eac22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/3aa7346c2b6fe9379d9b1c19d2672b938d04556f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not reacting to maintainer pings, not part of the nixpkgs-maintainers
-team.
-
-Did not react to
-https://github.com/NixOS/nixpkgs/pull/450683#issuecomment-3415978893.
+Inactive since 2024.
 ---
- maintainers/maintainer-list.nix                             | 6 ------
- pkgs/development/python-modules/mlx-lm/default.nix          | 1 -
- pkgs/development/python-modules/onnxslim/default.nix        | 1 -
- pkgs/development/python-modules/pymc/default.nix            | 1 -
- pkgs/development/python-modules/pytensor/default.nix        | 1 -
- .../custom-components/yandex-station/package.nix            | 1 -
- 6 files changed, 11 deletions(-)
+ maintainers/maintainer-list.nix      | 7 -------
+ pkgs/by-name/be/beeper/package.nix   | 1 -
+ pkgs/by-name/ne/nextflow/package.nix | 1 -
+ pkgs/by-name/pi/pixi/package.nix     | 1 -
+ 4 files changed, 10 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index db1237d48a61..f99b17a4a560 100644
+index f99b17a4a560..fbabf7f7895b 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -8536,12 +8536,6 @@
-     githubId = 5198058;
-     name = "Udo Sauer";
+@@ -7411,13 +7411,6 @@
+     github = "edlimerkaj";
+     githubId = 71988351;
    };
--  ferrine = {
--    email = "justferres@yandex.ru";
--    github = "ferrine";
--    githubId = 11705326;
--    name = "Max Kochurov";
+-  edmundmiller = {
+-    name = "Edmund Miller";
+-    email = "git@edmundmiller.dev";
+-    matrix = "@emiller:beeper.com";
+-    github = "edmundmiller";
+-    githubId = 20095261;
 -  };
-   fettgoenner = {
-     email = "paulmatti@protonmail.com";
-     github = "fettgoenner";
-diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
-index ff926ff5305e..395c92a70145 100644
---- a/pkgs/development/python-modules/mlx-lm/default.nix
-+++ b/pkgs/development/python-modules/mlx-lm/default.nix
-@@ -82,6 +82,5 @@ buildPythonPackage rec {
-     platforms = [
-       "aarch64-darwin"
+   edrex = {
+     email = "ericdrex@gmail.com";
+     github = "edrex";
+diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+index 36e856235d2a..8517c9ec7390 100644
+--- a/pkgs/by-name/be/beeper/package.nix
++++ b/pkgs/by-name/be/beeper/package.nix
+@@ -81,7 +81,6 @@ appimageTools.wrapAppImage {
+     license = licenses.unfree;
+     maintainers = with maintainers; [
+       jshcmpbll
+-      edmundmiller
+       zh4ngx
      ];
--    maintainers = with lib.maintainers; [ ferrine ];
-   };
- }
-diff --git a/pkgs/development/python-modules/onnxslim/default.nix b/pkgs/development/python-modules/onnxslim/default.nix
-index a231ec0254e7..28eba0d1bb28 100644
---- a/pkgs/development/python-modules/onnxslim/default.nix
-+++ b/pkgs/development/python-modules/onnxslim/default.nix
-@@ -45,6 +45,5 @@ buildPythonPackage rec {
-     description = "Toolkit to Help Optimize Onnx Model";
-     homepage = "https://pypi.org/project/onnxslim/";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ferrine ];
-   };
- }
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index 519b7fe40d5e..a017f9320c59 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -63,7 +63,6 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       nidabdella
--      ferrine
+     platforms = [ "x86_64-linux" ];
+diff --git a/pkgs/by-name/ne/nextflow/package.nix b/pkgs/by-name/ne/nextflow/package.nix
+index 4692617c3efe..b2249deea516 100644
+--- a/pkgs/by-name/ne/nextflow/package.nix
++++ b/pkgs/by-name/ne/nextflow/package.nix
+@@ -113,7 +113,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.asl20;
+     maintainers = with maintainers; [
+       Etjean
+-      edmundmiller
      ];
-   };
- }
-diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-index d49dcbc7f087..40134295ee7a 100644
---- a/pkgs/development/python-modules/pytensor/default.nix
-+++ b/pkgs/development/python-modules/pytensor/default.nix
-@@ -177,7 +177,6 @@ buildPythonPackage rec {
+     mainProgram = "nextflow";
+     platforms = platforms.unix;
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index daea4b4409c6..b1701712472d 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -69,7 +69,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://pixi.sh/latest/CHANGELOG";
      license = lib.licenses.bsd3;
      maintainers = with lib.maintainers; [
-       bcdarwin
--      ferrine
+-      edmundmiller
+       xiaoxiangmoe
      ];
-   };
- }
-diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-index 1b7dfe28a073..98eba39d5384 100644
---- a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-@@ -43,6 +43,5 @@ buildHomeAssistantComponent rec {
-     description = "Controlling Yandex.Station and other smart home devices with Alice from Home Assistant";
-     homepage = "https://github.com/AlexxIT/YandexStation";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ferrine ];
-   };
- }
+     mainProgram = "pixi";
