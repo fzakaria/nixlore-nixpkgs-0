@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.coder.coder-remote: 1.11.3 -> 1.11.4
-Date: Tue, 25 Nov 2025 22:14:34 +0000
-Message-ID: <464803.merged.1764108874@nixpkgs.nixlore.dev>
-In-Reply-To: <464803@nixpkgs.nixlore.dev>
-References: <464803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qdrant-client: 1.16.0 -> 1.16.1
+Date: Tue, 25 Nov 2025 22:16:11 +0000
+Message-ID: <464815.merged.1764108971@nixpkgs.nixlore.dev>
+In-Reply-To: <464815@nixpkgs.nixlore.dev>
+References: <464815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464815
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d46d3675b126b1a4b62c6920660d57e59f6461f.
+Merged into master as 6418b655e9dacfec3fc013103dc2a6e3e696ffc2.
