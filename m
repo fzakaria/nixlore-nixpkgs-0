@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/librechat: init
-Date: Tue, 25 Nov 2025 11:53:40 +0000
-Message-ID: <462287.rc2559714596@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 12:01:56 +0000
+Message-ID: <462287.rc2559739352@nixpkgs.nixlore.dev>
 In-Reply-To: <462287.rc2551203366@nixpkgs.nixlore.dev>
 References: <462287@nixpkgs.nixlore.dev> <462287.rc2551203366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#discussion_r2559714596
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#discussion_r2559739352
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # TODO: can we get the port using nix? where is the port even defined, what if the user change it?
 > +    services.librechat.env.MONGO_URI = lib.mkIf cfg.enableLocalDB "mongodb://localhost:27017";
 
-ferretdb is behind by 1 major version.
-I took a look at updating to v2 but that looses the sqlite support & requires the documentdb postgres extension
+Yes, I've been following your work related to this recently, I wish you the best and I'll be sure to switch use FerretDB once LibreChat works with it :)
 
-#436566
+I don't know much about postgres extensions, so I can't help with those issues or reviews.
