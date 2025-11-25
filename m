@@ -1,28 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
-Date: Tue, 25 Nov 2025 00:08:54 +0000
-Message-ID: <442904.rc2558087783@nixpkgs.nixlore.dev>
-In-Reply-To: <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
-References: <442904@nixpkgs.nixlore.dev> <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: clean up 'meta = with' pattern
+Date: Tue, 25 Nov 2025 04:02:52 +0000
+Message-ID: <443046.c3573691520@nixpkgs.nixlore.dev>
+In-Reply-To: <443046@nixpkgs.nixlore.dev>
+References: <443046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#discussion_r2558087783
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443046#issuecomment-3573691520
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-> @@ -0,0 +1,279 @@
-> [...]
-> +
-> +        runHook postInstall
-> +  '';
-> +
-> +  postFixup = ''
-> +    for binary in $out/usr/lib/portmaster/portmaster*; do
-> +      if [ -x "$binary" ]; then
-> +        echo "Wrapping binary: $binary"
+Generated using `80c42444a7613782290df3ab5d2e346805620071` commit from: https://github.com/technowledgy/refactor-tractor/pull/15/commits
 
-```suggestion
+Changes:
+- `hydraPlatforms` and `badPlatforms` are now also handled;
+- variables bound inside `let`s are now considered, avoiding spurious overrides when their names match our heuristic patterns like `platforms`;
+- all files with `meta = with lib;` are now processed, even when no `ast-grep` modifications happened;
+- `nixpkgs` used for variable resolution is now pulled from the same directory as the target for modification (not from system `<nixpkgs>`).
 ```
+$ git grep 'meta = with lib;' | grep '.nix:' | wc -l
+90
+
+$ ./diff_all_meta.sh pre post
+== Diffing x86_64-linux ==
+
+== Diffing x86_64-darwin ==
+
+== Diffing aarch64-linux ==
+
+== Diffing aarch64-darwin ==
+```
+No meta changes detected.
