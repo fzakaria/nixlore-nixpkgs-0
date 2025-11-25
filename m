@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretspec: 0.3.3 -> 0.4.0
-Date: Tue, 25 Nov 2025 18:07:34 +0000
-Message-ID: <465007.c3576899214@nixpkgs.nixlore.dev>
-In-Reply-To: <465007@nixpkgs.nixlore.dev>
-References: <465007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olivetin: 2025.11.11 -> 2025.11.25
+Date: Tue, 25 Nov 2025 18:08:58 +0000
+Message-ID: <464990.merged.1764094138@nixpkgs.nixlore.dev>
+In-Reply-To: <464990@nixpkgs.nixlore.dev>
+References: <464990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465007#issuecomment-3576899214
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464990
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a91bd2940ad35841fab3864e72a4db275075dd47.
