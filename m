@@ -1,37 +1,21 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "workflows: run smaller jobs on ubuntu-slim"
-Date: Tue, 25 Nov 2025 11:04:57 +0000
-Message-ID: <464897.patch.200164b9933c@nixpkgs.nixlore.dev>
-In-Reply-To: <464897@nixpkgs.nixlore.dev>
-References: <464897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] workflows: run smaller jobs on ubuntu-slim
+Date: Tue, 25 Nov 2025 11:05:12 +0000
+Message-ID: <464898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464897/commits/200164b9933cc4c2951109c433a58b2480641fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464898
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This partially reverts commit 1289456d3ba95d381a8855e128b4e8947db0d310.
+Bot-based backport to `release-25.11`, triggered by a label in #464633.
 
-The external action we use to merge branches runs in a docker container,
-which is not possible with the ubuntu-slim runner.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-(cherry picked from commit 48a39281ffda5a741b0b2a4d858f5510fb594648)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- .github/workflows/periodic-merge.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 32bce047783c..d29f34e643c0 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -21,7 +21,7 @@ defaults:
- 
- jobs:
-   merge:
--    runs-on: ubuntu-slim
-+    runs-on: ubuntu-24.04-arm
-     timeout-minutes: 5
-     steps:
-       # Use a GitHub App to create the PR so that CI gets triggered
+GitHub: https://github.com/NixOS/nixpkgs/pull/464898
+base-commit: d0bc0e719b31e86b641976210a0baeda68152799
