@@ -1,35 +1,28 @@
-From: "Andrew Benbow" <andrew.benbow@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drupal: fix updater script
-Date: Tue, 25 Nov 2025 19:51:51 +0000
-Message-ID: <465041.patch.309bbd27b15e@nixpkgs.nixlore.dev>
-In-Reply-To: <465041@nixpkgs.nixlore.dev>
-References: <465041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.148 -> 0.3.149
+Date: Tue, 25 Nov 2025 19:52:09 +0000
+Message-ID: <464918.c3577333114@nixpkgs.nixlore.dev>
+In-Reply-To: <464918@nixpkgs.nixlore.dev>
+References: <464918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465041/commits/309bbd27b15ed8feabf5f404d79e0b26691c643b
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464918#issuecomment-3577333114
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drupal/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@DanNixon wants to merge this PR.
 
-diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
-index a3b8844a0aaf..c915de388517 100644
---- a/pkgs/by-name/dr/drupal/package.nix
-+++ b/pkgs/by-name/dr/drupal/package.nix
-@@ -28,8 +28,11 @@ php.buildComposerProject2 (finalAttrs: {
-     updateScript = writeScript "update.sh" ''
-       #!/usr/bin/env nix-shell
-       #!nix-shell -i bash -p nix-update xmlstarlet
-+
-       set -eu -o pipefail
--      version=$(curl -k --silent --globoff "https://updates.drupal.org/release-history/drupal/current" | xmlstarlet sel -t -v "project/releases/release[1]/tag")
-+
-+      version=$(curl -k --silent --globoff "https://updates.drupal.org/release-history/drupal/current" | xmlstarlet sel -t -v "/project/releases/release/tag[not(contains(., 'alpha'))][not(contains(., 'beta'))][not(contains(., '-rc'))]" | grep -m 1 '.')
-+
-       nix-update drupal --version $version
-     '';
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: DanNixon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DanNixon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
