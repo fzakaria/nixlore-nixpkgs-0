@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] gpgme: 1.24.3 -> 2.0.1
-Date: Tue, 25 Nov 2025 07:19:51 +0000
-Message-ID: <451898.reopened.1764055191@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 17:59:12 +0000
+Message-ID: <451898.merged.1764093552@nixpkgs.nixlore.dev>
 In-Reply-To: <451898@nixpkgs.nixlore.dev>
 References: <451898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as 286323b6f6c4de85d085cfa068b6d96a696d226b.
