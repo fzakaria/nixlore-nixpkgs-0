@@ -1,19 +1,21 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_ocamlPackages.graphics?= =?utf-8?q?:_5.1.2_=E2=86=92_5.2.0?=
-Date: Tue, 25 Nov 2025 15:36:01 +0000
-Message-ID: <464954.c3576275877@nixpkgs.nixlore.dev>
-In-Reply-To: <464954@nixpkgs.nixlore.dev>
-References: <464954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] nixos/librenms: set APP_URL to fix alertmanager URLs
+Date: Tue, 25 Nov 2025 15:37:50 +0000
+Message-ID: <464964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464954#issuecomment-3576275877
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464964
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-ci i assume this is not normal? i checked out to the latest release-25.11 commit and this package builds fine. this might've been caused by git itself and irrelevant to CI?
+Bot-based backport to `release-25.11`, triggered by a label in #463326.
 
-https://github.com/NixOS/nixpkgs/commit/495db8cff8e9ef07fd14262fa3911408f71d9a3b
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-https://github.com/NixOS/nixpkgs/actions/runs/19674754675/job/56352725132
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464964
+base-commit: 5058b1eda5f3fa0f649eab81fe4f256c1c62a589
