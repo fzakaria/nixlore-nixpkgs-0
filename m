@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "workflows: run smaller jobs on ubuntu-slim"
-Date: Tue, 25 Nov 2025 11:44:02 +0000
-Message-ID: <464907.c3575241285@nixpkgs.nixlore.dev>
-In-Reply-To: <464907@nixpkgs.nixlore.dev>
-References: <464907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-11-24
+Date: Tue, 25 Nov 2025 11:45:01 +0000
+Message-ID: <464848.c3575245259@nixpkgs.nixlore.dev>
+In-Reply-To: <464848@nixpkgs.nixlore.dev>
+References: <464848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464907#issuecomment-3575241285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464848#issuecomment-3575245259
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-464907-to-release-25.11 origin/release-25.11
-cd .worktree/backport-464907-to-release-25.11
-git switch --create backport-464907-to-release-25.11
-git cherry-pick -x 48a39281ffda5a741b0b2a4d858f5510fb594648
-```
+We're really close to 0 kernel module failures! Also, there is a [fix for chipsec](https://github.com/NixOS/nixpkgs/pull/454660) already that should be good to go, if anyone wants to take a look.
