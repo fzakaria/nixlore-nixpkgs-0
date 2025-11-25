@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aionescu" <aionescu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rovium: 0.6.0 -> 0.7.0
-Date: Tue, 25 Nov 2025 21:06:32 +0000
-Message-ID: <465030.c3577592667@nixpkgs.nixlore.dev>
-In-Reply-To: <465030@nixpkgs.nixlore.dev>
-References: <465030@nixpkgs.nixlore.dev>
+Subject: Re: librewolf 144.0.2-1: building locally
+Date: Tue, 25 Nov 2025 21:11:46 +0000
+Message-ID: <465052.c3577607542@nixpkgs.nixlore.dev>
+In-Reply-To: <465052@nixpkgs.nixlore.dev>
+References: <465052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465030#issuecomment-3577592667
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465052#issuecomment-3577607542
+X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MaximilianCF wants to merge this PR.
+Can confirm I'm experiencing the same issue.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: MaximilianCF is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MaximilianCF is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Could it be related to the recent `config.cudaSupport` changes? This issue https://github.com/NixOS/nixpkgs/issues/457218 mentions LibreWolf rebuilds.
