@@ -1,60 +1,48 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] borgbackup: add constrained updateScript
-Date: Tue, 25 Nov 2025 09:11:27 +0000
-Message-ID: <464854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] borgbackup: add constrained updateScript
+Date: Tue, 25 Nov 2025 09:11:28 +0000
+Message-ID: <464854.patch.992b82dea4f8@nixpkgs.nixlore.dev>
+In-Reply-To: <464854@nixpkgs.nixlore.dev>
+References: <464854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464854/commits/992b82dea4f8f4f058a3ba7bb1e158c5e1c5a596
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `passthru.updateScript` using nix-update-script and restrict it to tags matching x.y.z. This ensures automatic update PRs by r-ryantm only target upstream release tags and skip pre-releases or other non-release tags.
-
-
-This should prevent unwanted automatic pull requests for unstable versions, such as #464637.
-
-
-
-
-## Things done
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add passthru.updateScript using nix-update-script and restrict it to tags
+matching x.y.z. This ensures automatic update PRs by r-ryantm only target
+upstream release tags and skip pre-releases or other non-release tags.
 ---
+ pkgs/by-name/bo/borgbackup/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464854
-base-commit: 269c8976772b5b9d17f689cd07a479f420c3c251
+diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
+index d37d9e471bba..ef6cc1615be3 100644
+--- a/pkgs/by-name/bo/borgbackup/package.nix
++++ b/pkgs/by-name/bo/borgbackup/package.nix
+@@ -13,6 +13,7 @@
+   zstd,
+   installShellFiles,
+   nixosTests,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -143,6 +144,14 @@ python.pkgs.buildPythonApplication rec {
+ 
+   disabled = python.pythonOlder "3.9";
+ 
++  passthru.updateScript = nix-update-script {
++    # Only match tags formatted as x.y.z (e.g., 1.2.3)
++    extraArgs = [
++      "--version-regex"
++      "^([0-9]+\\.[0-9]+\\.[0-9]+)$"
++    ];
++  };
++
+   meta = with lib; {
+     changelog = "https://github.com/borgbackup/borg/blob/${src.rev}/docs/changes.rst";
+     description = "Deduplicating archiver with compression and encryption";
