@@ -1,17 +1,15 @@
-From: "aleclearmind" <aleclearmind@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitchrevived: init
-Date: Tue, 25 Nov 2025 14:54:01 +0000
-Message-ID: <463239.c3576056536@nixpkgs.nixlore.dev>
-In-Reply-To: <463239@nixpkgs.nixlore.dev>
-References: <463239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/librenms: set APP_URL to fix alertmanager URLs
+Date: Tue, 25 Nov 2025 15:37:06 +0000
+Message-ID: <463326.merged.1764085026@nixpkgs.nixlore.dev>
+In-Reply-To: <463326@nixpkgs.nixlore.dev>
+References: <463326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463239#issuecomment-3576056536
-X-GitHub-Login: aleclearmind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463326
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gnuvalerie your branch should have no fixup commits. Pretend you did everything right from the start. Squash the second commit into the first one.
-
-Then, split the commit in which you introduce yourself as a maintainer in a separate commit as I previously suggested.
+Merged into master as 7aed4537bf0b20e2fcd360c69977547e9a3c458f.
