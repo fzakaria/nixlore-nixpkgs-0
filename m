@@ -1,15 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/clamav: fix regression when used with TCP sockets
-Date: Tue, 25 Nov 2025 11:33:06 +0000
-Message-ID: <464614.c3575203029@nixpkgs.nixlore.dev>
-In-Reply-To: <464614@nixpkgs.nixlore.dev>
-References: <464614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gost: 3.2.5 -> 3.2.6
+Date: Tue, 25 Nov 2025 11:33:24 +0000
+Message-ID: <464843.c3575203998@nixpkgs.nixlore.dev>
+In-Reply-To: <464843@nixpkgs.nixlore.dev>
+References: <464843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464614#issuecomment-3575203029
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464843#issuecomment-3575203998
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think it should be an option, or auto engaged when there're more than two TCP addr?
+@NixOS/nixpkgs-merge-bot merge
