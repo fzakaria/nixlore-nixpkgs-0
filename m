@@ -1,48 +1,61 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] maintainers: drop zbioe
-Date: Tue, 25 Nov 2025 18:48:11 +0000
-Message-ID: <465018.patch.2924dfcfff4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] maintainers: drop ngiger
+Date: Tue, 25 Nov 2025 18:48:12 +0000
+Message-ID: <465018.patch.dc9fd51af08f@nixpkgs.nixlore.dev>
 In-Reply-To: <465018@nixpkgs.nixlore.dev>
 References: <465018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/2924dfcfff4dc225422d0b590d1bac881f172846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/dc9fd51af08fd4a2824b4d618f5f9726cad6c5ba
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2021.
+Inactive since 2023.
 ---
- maintainers/maintainer-list.nix                       | 6 ------
- pkgs/applications/networking/cluster/kuma/default.nix | 1 -
- 2 files changed, 7 deletions(-)
+ maintainers/maintainer-list.nix            | 6 ------
+ pkgs/by-name/uh/uhk-agent/package.nix      | 1 -
+ pkgs/by-name/uh/uhk-udev-rules/package.nix | 1 -
+ 3 files changed, 8 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 952456035801..717c7b974a1c 100644
+index 717c7b974a1c..31b5dffb51b9 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -29213,12 +29213,6 @@
-     github = "zazedd";
-     githubId = 93401987;
+@@ -18537,12 +18537,6 @@
+     github = "ngerstle";
+     githubId = 1023752;
    };
--  zbioe = {
--    name = "Iury Fukuda";
--    email = "zbioe@protonmail.com";
--    github = "zbioe";
--    githubId = 7332055;
+-  ngiger = {
+-    email = "niklaus.giger@member.fsf.org";
+-    github = "ngiger";
+-    githubId = 265800;
+-    name = "Niklaus Giger";
 -  };
-   zebradil = {
-     email = "german.lashevich+nixpkgs@gmail.com";
-     github = "zebradil";
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 490b926c7e27..7d612b59ef2b 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -71,6 +71,5 @@ buildGoModule rec {
-     homepage = "https://kuma.io/";
-     changelog = "https://github.com/kumahq/kuma/blob/${version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ zbioe ];
+   nh2 = {
+     email = "mail@nh2.me";
+     matrix = "@nh2:matrix.org";
+diff --git a/pkgs/by-name/uh/uhk-agent/package.nix b/pkgs/by-name/uh/uhk-agent/package.nix
+index 9f60a186c07e..9299511a3be3 100644
+--- a/pkgs/by-name/uh/uhk-agent/package.nix
++++ b/pkgs/by-name/uh/uhk-agent/package.nix
+@@ -74,7 +74,6 @@ stdenvNoCC.mkDerivation {
+     homepage = "https://github.com/UltimateHackingKeyboard/agent";
+     license = licenses.unfreeRedistributable;
+     maintainers = with maintainers; [
+-      ngiger
+       nickcao
+     ];
+     platforms = [ "x86_64-linux" ];
+diff --git a/pkgs/by-name/uh/uhk-udev-rules/package.nix b/pkgs/by-name/uh/uhk-udev-rules/package.nix
+index a1cd47327542..e0654a69831e 100644
+--- a/pkgs/by-name/uh/uhk-udev-rules/package.nix
++++ b/pkgs/by-name/uh/uhk-udev-rules/package.nix
+@@ -26,6 +26,5 @@ stdenv.mkDerivation {
+   meta = {
+     description = "udev rules for UHK keyboards from https://ultimatehackingkeyboard.com";
+     inherit (uhk-agent.meta) license;
+-    maintainers = [ lib.maintainers.ngiger ];
    };
  }
