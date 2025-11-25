@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algia: 0.0.86 -> 0.0.87
-Date: Tue, 25 Nov 2025 21:50:49 +0000
-Message-ID: <464601.r3506994526@nixpkgs.nixlore.dev>
-In-Reply-To: <464601@nixpkgs.nixlore.dev>
-References: <464601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intelli-shell: 3.3.0 -> 3.3.1
+Date: Tue, 25 Nov 2025 21:51:10 +0000
+Message-ID: <465044.merged.1764107470@nixpkgs.nixlore.dev>
+In-Reply-To: <465044@nixpkgs.nixlore.dev>
+References: <465044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464601#pullrequestreview-3506994526
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465044
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 0504cb2b3769470e1bf5e44e33505f6ef12e2379.
