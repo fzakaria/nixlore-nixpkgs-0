@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] openbao: 2.4.3 -> 2.4.4
-Date: Tue, 25 Nov 2025 03:28:25 +0000
-Message-ID: <464792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.4.3 -> 2.4.4
+Date: Tue, 25 Nov 2025 03:28:26 +0000
+Message-ID: <464788.c3573639609@nixpkgs.nixlore.dev>
+In-Reply-To: <464788@nixpkgs.nixlore.dev>
+References: <464788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464788#issuecomment-3573639609
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #464788.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464792
-base-commit: ca95c1338494de82367b0eeefbd55f96fcd47dfd
+Successfully created backport PR for `release-25.05`:
+- #464792
