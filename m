@@ -1,35 +1,194 @@
 From: "Giulio Cocconi" <coccogiulio8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add GiulioCocconi
-Date: Tue, 25 Nov 2025 16:12:35 +0000
-Message-ID: <464976.patch.8d6094f36226@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinder: init at 0.9.3
+Date: Tue, 25 Nov 2025 16:12:36 +0000
+Message-ID: <464976.patch.8435ffb5ff78@nixpkgs.nixlore.dev>
 In-Reply-To: <464976@nixpkgs.nixlore.dev>
 References: <464976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464976/commits/8d6094f362267086e23fec5f0fa9cf66c1f134e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464976/commits/8435ffb5ff78cea7d471e219c7475a0ff79c2fe8
 X-GitHub-Login: GiulioCocconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ci/cinder/package.nix | 169 +++++++++++++++++++++++++++++
+ 1 file changed, 169 insertions(+)
+ create mode 100644 pkgs/by-name/ci/cinder/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ced3d5f80736..0a29b2dbff82 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10472,6 +10472,12 @@
-     githubId = 19275558;
-     name = "Julien Girard-Satabin";
-   };
-+  GiulioCocconi = {
-+    name = "Giulio Cocconi";
-+    email = "coccogiulio8@gmail.com";
-+    github = "GiulioCocconi";
-+    githubId = 31406038;
+diff --git a/pkgs/by-name/ci/cinder/package.nix b/pkgs/by-name/ci/cinder/package.nix
+new file mode 100644
+index 000000000000..c8e8cbe826f0
+--- /dev/null
++++ b/pkgs/by-name/ci/cinder/package.nix
+@@ -0,0 +1,169 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  pkg-config,
++  glib,
++  zlib,
++  curl,
++  libGLX,
++  libx11,
++  libxcb,
++  libxrandr,
++  libxinerama,
++  libxcursor,
++  libxi,
++  fontconfig,
++  pulseaudio,
++  expat,
++  libmpg123,
++  libsndfile,
++  libsysprof-capture,
++  patchelf,
++  gst_all_1,
++  cairo,
++
++  headless ? false,
++  enableAudio ? false,
++  enableVideo ? false,
++
++  buildTests ? true,
++  buildAllSamples ? false,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cinder";
++  version = "0.9.3";
++
++  src = fetchFromGitHub {
++    owner = "cinder";
++    repo = "Cinder";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IPF8/PQ9iWmXwwJ6MBGtkbNcpOzW8VnyMaBRxXIN6DQ=";
 +  };
-   GKasparov = {
-     email = "mizozahr@gmail.com";
-     github = "GKasparov";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ]
++  ++ lib.optionals buildAllSamples [
++    cairo
++    patchelf
++  ];
++
++  propagatedBuildInputs = [
++    libGLX
++    curl
++    fontconfig
++    zlib
++    libx11
++    libxcb
++    libxrandr
++    libxinerama
++    libxcursor
++    libxi
++    expat
++  ]
++  ++ lib.optionals enableAudio [
++    pulseaudio
++    libmpg123
++    libsndfile
++  ]
++  ++ lib.optionals enableVideo [
++    glib
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-bad
++    libsysprof-capture
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  patches = [
++    (fetchpatch {
++      # Remove when updating to a release containing https://github.com/cinder/Cinder/pull/2386.
++      name = "001-fixDisableVideo";
++      url = "https://github.com/cinder/Cinder/commit/94230d6dd42305c3f404a8fafd4f0fb1934349fa.patch";
++      hash = "sha256-xEWv/Zp6wMvxAOAy0BFPadhHlDGL95DrvDh9n/KRUIs=";
++    })
++    (fetchpatch {
++      name = "002-fixTimelineSamples";
++      url = "https://github.com/cinder/Cinder/commit/c7530ef4f2161be8e9e9fb4b4cafae6521272dc4.patch";
++      hash = "sha256-m5duVHNEmefy3mWbFXo6xBtUAOMaEkpednmNmH0JR+Y=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace \
++      proj/cmake/modules/FindMPG123.cmake \
++      proj/cmake/modules/FindSNDFILE.cmake \
++      --replace-fail "NO_DEFAULT_PATH" ""
++  ''
++  + lib.optionalString buildAllSamples ''
++    # Windows-specific samples
++    rm -r samples/D3d11*
++    rm -r samples/_opengl/NvidiaMulticast
++
++    # They don't work cause of missing blocks for Linux
++    rm -r samples/LocationManager
++    rm -r samples/MotionBasic
++
++    rm -r samples/QuickTime*
++    rm -r samples/ios*
++
++    rm -r samples/Renderer2dBasic
++  '';
++
++  cmakeFlags = [
++    "-DBUILD_SHARED_LIBS=ON"
++  ]
++  ++ lib.optionals headless [ "-DCINDER_HEADLESS=ON" ]
++  ++ lib.optionals (!enableVideo) [ "-DCINDER_DISABLE_VIDEO=ON" ]
++  ++ lib.optionals (!enableAudio) [ "-DCINDER_DISABLE_AUDIO=ON" ]
++  ++ lib.optionals buildTests [ "-DCINDER_BUILD_TESTS=ON" ]
++  ++ lib.optionals buildAllSamples [ "-DCINDER_BUILD_ALL_SAMPLES=ON" ];
++
++  doCheck = buildTests;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++
++    mkdir -p $out/include/cinder
++    mkdir -p $out/lib/cmake/Cinder
++
++    cp -r ../include/cinder/* $out/include/cinder
++
++    find .. -name "libcinder.*" -exec cp {} $out/lib/ \;
++
++    find lib -name "cinderTargets.cmake" -exec cp {} $out/lib/cmake/Cinder/ \;
++
++    ${lib.optionalString buildAllSamples ''
++      mkdir -p $out/share/cinder/samples
++      mkdir -p $out/bin
++
++      cp -Lr Release/* $out/share/cinder/samples
++      rm -r $out/share/cinder/samples/UnitTests
++
++      find "$out/share/cinder/samples" -mindepth 2 -maxdepth 2 -type f -executable \
++        -exec patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" {} \;
++
++      find "$out/share/cinder/samples" -mindepth 2 -maxdepth 2 -type f -executable \
++        -exec sh -c 'ln -s "$1" "$0/bin/cinder_$(basename "$1")"' "$out" {} \;
++    ''}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Peer-reviewed, free, open source C++ library for creative coding";
++    homepage = "https://libcinder.org";
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ GiulioCocconi ];
++  };
++})
