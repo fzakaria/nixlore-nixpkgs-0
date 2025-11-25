@@ -1,17 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcosmicAppHook: use RUSTFLAGS instead of platform specific flags
-Date: Tue, 25 Nov 2025 22:54:47 +0000
-Message-ID: <464981.r3507247655@nixpkgs.nixlore.dev>
-In-Reply-To: <464981@nixpkgs.nixlore.dev>
-References: <464981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox: 145.0.1 -> 145.0.2
+Date: Tue, 25 Nov 2025 23:04:12 +0000
+Message-ID: <465051.c3577960615@nixpkgs.nixlore.dev>
+In-Reply-To: <465051@nixpkgs.nixlore.dev>
+References: <465051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464981#pullrequestreview-3507247655
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465051#issuecomment-3577960615
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The only (listed?) change is: `Fixed an issue that prevented typing in Baidu’s search box when using Chinese IMEs on Windows.`
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Does it justify a rebuild?
