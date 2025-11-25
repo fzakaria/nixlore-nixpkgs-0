@@ -1,23 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [nixos/config] update default channel option
-Date: Tue, 25 Nov 2025 14:07:13 +0000
-Message-ID: <464800.rc2560123361@nixpkgs.nixlore.dev>
-In-Reply-To: <464800.rc2559457273@nixpkgs.nixlore.dev>
-References: <464800@nixpkgs.nixlore.dev> <464800.rc2559457273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: 0.1.1 -> 0.1.2
+Date: Tue, 25 Nov 2025 14:07:43 +0000
+Message-ID: <464849.c3575833348@nixpkgs.nixlore.dev>
+In-Reply-To: <464849@nixpkgs.nixlore.dev>
+References: <464849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464800#discussion_r2560123361
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464849#issuecomment-3575833348
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-> @@ -68,11 +79,13 @@ in
->      };
->  
->      system = {
-> -      defaultChannel = mkOption {
-> +      defaultChannels = mkOption {
+@arikgrahl wants to merge this PR.
 
-also yeah, since it's a breaking change, it must be mentioned in release notes
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: arikgrahl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arikgrahl is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
