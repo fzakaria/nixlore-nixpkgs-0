@@ -1,53 +1,52 @@
-From: "SemtexError" <SemtexError@users.noreply.github.com>
+From: "Robin" <github@spampert.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet-ef: 9.0.9 -> 10.0.0
-Date: Tue, 25 Nov 2025 08:25:14 +0000
-Message-ID: <464839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet-ef: 9.0.9 -> 10.0.0
+Date: Tue, 25 Nov 2025 08:25:15 +0000
+Message-ID: <464839.patch.504ff65b4e47@nixpkgs.nixlore.dev>
+In-Reply-To: <464839@nixpkgs.nixlore.dev>
+References: <464839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464839/commits/504ff65b4e47ab112e0e602c23fe76d10bc8dfd4
 X-GitHub-Login: SemtexError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/do/dotnet-ef/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464839
-base-commit: 25528c6c141694a8ffe67869466b634317f56394
+diff --git a/pkgs/by-name/do/dotnet-ef/package.nix b/pkgs/by-name/do/dotnet-ef/package.nix
+index a8ab26ca3ad4..bfb75f305c46 100644
+--- a/pkgs/by-name/do/dotnet-ef/package.nix
++++ b/pkgs/by-name/do/dotnet-ef/package.nix
+@@ -1,10 +1,17 @@
+-{ buildDotnetGlobalTool, lib }:
++{
++  lib,
++  buildDotnetGlobalTool,
++  dotnetCorePackages,
++}:
+ 
+ buildDotnetGlobalTool {
+   pname = "dotnet-ef";
+-  version = "9.0.9";
++  version = "10.0.0";
+ 
+-  nugetHash = "sha256-2CX7bgn3Avp8zDStkYgip7yNJaZ6T0QITvFj63m1+E0=";
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  nugetHash = "sha256-GcWo4MARlrq2sWmjJ+zgaTWpMd4kfyQyTNUj4ufG8qg=";
+ 
+   meta = {
+     description = "Tools to help with design-time development tasks";
+@@ -16,7 +23,7 @@ buildDotnetGlobalTool {
+     homepage = "https://learn.microsoft.com/en-us/ef/core/cli/dotnet";
+     changelog = "https://learn.microsoft.com/en-us/ef/core/what-is-new/";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ lostmsu ];
++    maintainers = with lib.maintainers; [ lostmsu semtexerror ];
+     mainProgram = "dotnet-ef";
+   };
+ }
