@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest-cli: 11.0.11 -> 11.0.12
-Date: Tue, 25 Nov 2025 13:35:59 +0000
-Message-ID: <464936.patch.edcdcc9f406e@nixpkgs.nixlore.dev>
-In-Reply-To: <464936@nixpkgs.nixlore.dev>
-References: <464936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cudnn-frontend: 1.9.0 -> 1.16.0
+Date: Tue, 25 Nov 2025 13:36:22 +0000
+Message-ID: <464779.rc2560023476@nixpkgs.nixlore.dev>
+In-Reply-To: <464779.rc2559939514@nixpkgs.nixlore.dev>
+References: <464779@nixpkgs.nixlore.dev> <464779.rc2559939514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464936/commits/edcdcc9f406e7b9cb9413c1642aca7ed26fbce48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464779#discussion_r2560023476
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nest-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
+> @@ -106,6 +98,8 @@ backendStdenv.mkDerivation (finalAttrs: {
+>      nlohmann_json
+>    ];
+>  
+> +  # TODO(@connorbaker): I'm using this incorrectly to build the executables which would allow us to test functionality,
+> +  # rather than to indicate the checkPhase will actually run.
 
-diff --git a/pkgs/by-name/ne/nest-cli/package.nix b/pkgs/by-name/ne/nest-cli/package.nix
-index fa7bf8bf8af7..a5c0601a8a89 100644
---- a/pkgs/by-name/ne/nest-cli/package.nix
-+++ b/pkgs/by-name/ne/nest-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "nest-cli";
--  version = "11.0.11";
-+  version = "11.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "nestjs";
-     repo = "nest-cli";
-     tag = version;
--    hash = "sha256-A/R0y1NAKR85TrOt8DJaqZ8gMyGfrTc6T7dvzN0T8do=";
-+    hash = "sha256-bi9kHxAio5ya2slmrm4U/uj9+UZondI/7aEde6rHGgM=";
-   };
- 
--  npmDepsHash = "sha256-+QGeOUIF36CLGUGi7QUEM/UE/kvpW4ZucjSFAXZbo4M=";
-+  npmDepsHash = "sha256-rsgLe2wZPPHKR8ORI5ICTc5/A03x+ICetvKnltTje4k=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   env = {
+The tests should be built unconditionally since they're put in separate outputs and won't bloat the main closure. They should be run elsewhere (like in `cudaPackages.tests.cudnn-frontend.*`) -- I was conditioning on `doCheck` before I landed on the `passthru.{testers,tests}` pattern because I wasn't sure how I'd write a custom `checkPhase` which wrapped all the various test binaries and ran them.
