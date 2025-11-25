@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famly-fetch: init at 0.3.0
-Date: Sun, 23 Nov 2025 00:46:02 +0000
-Message-ID: <452904.merged.1763858762@nixpkgs.nixlore.dev>
-In-Reply-To: <452904@nixpkgs.nixlore.dev>
-References: <452904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parallel-launcher: 8.3.0 -> 9.0.2
+Date: Tue, 25 Nov 2025 01:13:43 +0000
+Message-ID: <452803.rc2558190337@nixpkgs.nixlore.dev>
+In-Reply-To: <452803.patch.c97bbf817995@nixpkgs.nixlore.dev>
+References: <452803@nixpkgs.nixlore.dev> <452803.patch.c97bbf817995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452803#discussion_r2558190337
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84acac48a11317e3de9bbe73bf3855fa5e5d1e51.
+> diff --git a/pkgs/by-name/pa/parallel-launcher/fix-paths.patch b/pkgs/by-name/pa/parallel-launcher/fix-paths.patch
+
+No need to have an absolute path?
