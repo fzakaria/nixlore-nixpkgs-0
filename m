@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 12.10.0 -> 12.11.0
-Date: Tue, 25 Nov 2025 15:32:47 +0000
-Message-ID: <464963.patch.f66663d35570@nixpkgs.nixlore.dev>
-In-Reply-To: <464963@nixpkgs.nixlore.dev>
-References: <464963@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_ocamlPackages.graphics?= =?utf-8?q?:_5.1.2_=E2=86=92_5.2.0?=
+Date: Tue, 25 Nov 2025 15:36:01 +0000
+Message-ID: <464954.c3576275877@nixpkgs.nixlore.dev>
+In-Reply-To: <464954@nixpkgs.nixlore.dev>
+References: <464954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464963/commits/f66663d355709e0099015911758cbeac7abbabd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464954#issuecomment-3576275877
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@NixOS/nixpkgs-ci i assume this is not normal? i checked out to the latest release-25.11 commit and this package builds fine. this might've been caused by git itself and irrelevant to CI?
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 8a1ab1bd42a8..412372fd47f3 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "12.10.0";
-+  version = "12.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-6u5h3mF8LCEEqI/DKwEdFGjb7fufLbzPXGT1oJj5jvE=";
-+    hash = "sha256-vU6ezKt9pmcHiNHiwNYnJS7ClyEibJ9gK/JUM7/8SMo=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-lH91LoHHxYDfR9RuNUseQaSScFWmDrvfQNYVxlv4yyk=";
-+  vendorHash = "sha256-UDMJsqDg4cDzj15vw/3JDRT3rVcZ/VuAuv5LYSCPY1k=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+https://github.com/NixOS/nixpkgs/commit/495db8cff8e9ef07fd14262fa3911408f71d9a3b
+
+https://github.com/NixOS/nixpkgs/actions/runs/19674754675/job/56352725132
