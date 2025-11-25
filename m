@@ -1,35 +1,30 @@
 From: "adeci" <alex.decious@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add adeci
-Date: Tue, 25 Nov 2025 09:24:36 +0000
-Message-ID: <464860.patch.c48befd65c03@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] claude-code: add adeci as maintainer
+Date: Tue, 25 Nov 2025 09:24:37 +0000
+Message-ID: <464860.patch.fa2d29823173@nixpkgs.nixlore.dev>
 In-Reply-To: <464860@nixpkgs.nixlore.dev>
 References: <464860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464860/commits/c48befd65c039eceebe3116f6481ddd5102ead9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464860/commits/fa2d298231733d86e712df8862a27b80481f8bab
 X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cl/claude-code/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 77304203ae65..481b2a90f318 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -622,6 +622,12 @@
-     githubId = 49227;
-     name = "Nick Bathum";
-   };
-+  adeci = {
-+    email = "alex.decious@gmail.com";
-+    github = "adeci";
-+    githubId = 80290157;
-+    name = "Alex Decious";
-+  };
-   adelbertc = {
-     email = "adelbertc@gmail.com";
-     github = "adelbertc";
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index 25087ac34cd4..1e5faab87385 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -53,6 +53,7 @@ buildNpmPackage (finalAttrs: {
+     downloadPage = "https://www.npmjs.com/package/@anthropic-ai/claude-code";
+     license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [
++      adeci
+       malo
+       markus1189
+       omarjatoi
