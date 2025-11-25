@@ -1,117 +1,87 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] maintainers: drop vidbina
-Date: Tue, 25 Nov 2025 18:48:31 +0000
-Message-ID: <465018.patch.c3f0cefacc80@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] maintainers: drop steinybot
+Date: Tue, 25 Nov 2025 18:48:32 +0000
+Message-ID: <465018.patch.8a64ca6114ff@nixpkgs.nixlore.dev>
 In-Reply-To: <465018@nixpkgs.nixlore.dev>
 References: <465018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/c3f0cefacc801e45b37d43a94bd932b5362f3533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/8a64ca6114ffb5c723344f2415268aa07cfd5b25
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2021.
+Inactive since 2022.
 ---
- maintainers/maintainer-list.nix                           | 6 ------
- nixos/modules/programs/digitalbitbox/default.nix          | 1 -
- pkgs/applications/misc/digitalbitbox/default.nix          | 3 ---
- pkgs/applications/science/electronics/bitscope/common.nix | 3 ---
- pkgs/by-name/ch/checkmake/package.nix                     | 1 -
- pkgs/by-name/ga/ganttproject-bin/package.nix              | 1 -
- pkgs/by-name/gh/ghorg/package.nix                         | 1 -
- 7 files changed, 16 deletions(-)
+ maintainers/maintainer-list.nix                   | 8 --------
+ pkgs/applications/editors/jetbrains/bin/ides.json | 4 ++--
+ pkgs/by-name/it/iterm2/package.nix                | 1 -
+ pkgs/by-name/ma/mas/package.nix                   | 1 -
+ 4 files changed, 2 insertions(+), 12 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b7739b0ec848..bb442a17baf2 100644
+index bb442a17baf2..f94ec174b40f 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -27447,12 +27447,6 @@
-     github = "victormeriqui";
-     githubId = 1396008;
+@@ -24866,14 +24866,6 @@
+     githubId = 55607356;
+     name = "Stephan Heßelmann";
    };
--  vidbina = {
--    email = "vid@bina.me";
--    github = "vidbina";
--    githubId = 335406;
--    name = "David Asabina";
+-  steinybot = {
+-    name = "Jason Pickens";
+-    email = "jasonpickensnz@gmail.com";
+-    matrix = "@steinybot:matrix.org";
+-    github = "steinybot";
+-    githubId = 4659562;
+-    keys = [ { fingerprint = "2709 1DEC CC42 4635 4299  569C 21DE 1CAE 5976 2A0F"; } ];
 -  };
-   videl = {
-     email = "thibaut.smith@mailbox.org";
-     github = "videl";
-diff --git a/nixos/modules/programs/digitalbitbox/default.nix b/nixos/modules/programs/digitalbitbox/default.nix
-index 73cce23bbaed..f5cb66e2d45b 100644
---- a/nixos/modules/programs/digitalbitbox/default.nix
-+++ b/nixos/modules/programs/digitalbitbox/default.nix
-@@ -36,6 +36,5 @@ in
- 
-   meta = {
-     doc = ./default.md;
--    maintainers = with lib.maintainers; [ vidbina ];
-   };
- }
-diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
-index be81fe704dca..fd805af2cdea 100644
---- a/pkgs/applications/misc/digitalbitbox/default.nix
-+++ b/pkgs/applications/misc/digitalbitbox/default.nix
-@@ -150,9 +150,6 @@ mkDerivation rec {
-     '';
-     homepage = "https://digitalbitbox.com/";
+   stelcodes = {
+     email = "stel@stel.codes";
+     github = "stelcodes";
+diff --git a/pkgs/applications/editors/jetbrains/bin/ides.json b/pkgs/applications/editors/jetbrains/bin/ides.json
+index 60239ac47aaf..86d9670b3a7f 100644
+--- a/pkgs/applications/editors/jetbrains/bin/ides.json
++++ b/pkgs/applications/editors/jetbrains/bin/ides.json
+@@ -73,7 +73,7 @@
+     "meta": {
+       "isOpenSource": true,
+       "description": "Free Java, Kotlin, Groovy and Scala IDE from jetbrains",
+-      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "steinybot", "tymscar" ],
++      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "tymscar" ],
+       "longDescription": "IDE for Java SE, Groovy & Scala development Powerful environment for building Google Android apps Integration with JUnit, TestNG, popular SCMs, Ant & Maven. Also known as IntelliJ.",
+       "homepage": "https://www.jetbrains.com/idea/"
+     }
+@@ -85,7 +85,7 @@
+     "meta": {
+       "isOpenSource": false,
+       "description": "Paid-for Java, Kotlin, Groovy and Scala IDE from jetbrains",
+-      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "steinybot", "tymscar" ],
++      "maintainers": [ "edwtjo", "gytis-ivaskevicius", "tymscar" ],
+       "longDescription": "IDE for Java SE, Groovy & Scala development Powerful environment for building Google Android apps Integration with JUnit, TestNG, popular SCMs, Ant & Maven. Also known as IntelliJ.",
+       "homepage": "https://www.jetbrains.com/idea/"
+     }
+diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
+index 8aee84e814ee..d653f1201911 100644
+--- a/pkgs/by-name/it/iterm2/package.nix
++++ b/pkgs/by-name/it/iterm2/package.nix
+@@ -48,7 +48,6 @@ stdenvNoCC.mkDerivation rec {
+     hydraPlatforms = [ ]; # The build is little more than copying the binary
+     license = licenses.gpl2;
+     maintainers = with maintainers; [
+-      steinybot
+       tricktron
+       emaiax
+     ];
+diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
+index 062995bcb39e..32b90b0bc08a 100644
+--- a/pkgs/by-name/ma/mas/package.nix
++++ b/pkgs/by-name/ma/mas/package.nix
+@@ -55,7 +55,6 @@ stdenvNoCC.mkDerivation rec {
      license = licenses.mit;
--    maintainers = with maintainers; [
--      vidbina
--    ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/applications/science/electronics/bitscope/common.nix b/pkgs/applications/science/electronics/bitscope/common.nix
-index 890c4cb653e6..b5981e33d2a4 100644
---- a/pkgs/applications/science/electronics/bitscope/common.nix
-+++ b/pkgs/applications/science/electronics/bitscope/common.nix
-@@ -36,9 +36,6 @@ let
-         sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-         license = licenses.unfree;
-         platforms = [ "x86_64-linux" ];
--        maintainers = with maintainers; [
--          vidbina
--        ];
-       }
-       // (attrs.meta or { });
- 
-diff --git a/pkgs/by-name/ch/checkmake/package.nix b/pkgs/by-name/ch/checkmake/package.nix
-index 51b9fc954e64..c86964de7c83 100644
---- a/pkgs/by-name/ch/checkmake/package.nix
-+++ b/pkgs/by-name/ch/checkmake/package.nix
-@@ -53,7 +53,6 @@ buildGoModule rec {
-     homepage = "https://github.com/mrtazz/checkmake";
-     changelog = "https://github.com/mrtazz/checkmake/releases/tag/${src.rev}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ vidbina ];
-     longDescription = ''
-       checkmake is an experimental tool for linting and checking
-       Makefiles. It may not do what you want it to.
-diff --git a/pkgs/by-name/ga/ganttproject-bin/package.nix b/pkgs/by-name/ga/ganttproject-bin/package.nix
-index b8ba41626fc5..b0de72844856 100644
---- a/pkgs/by-name/ga/ganttproject-bin/package.nix
-+++ b/pkgs/by-name/ga/ganttproject-bin/package.nix
-@@ -64,7 +64,6 @@ stdenv.mkDerivation rec {
-     # ‘GPL3-compatible’. See ${downloadPage} for detailed information.
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.vidbina ];
-     mainProgram = "ganttproject";
-   };
- }
-diff --git a/pkgs/by-name/gh/ghorg/package.nix b/pkgs/by-name/gh/ghorg/package.nix
-index 9c6a17316633..27bb61be7a3b 100644
---- a/pkgs/by-name/gh/ghorg/package.nix
-+++ b/pkgs/by-name/gh/ghorg/package.nix
-@@ -49,7 +49,6 @@ buildGoModule rec {
-     '';
-     homepage = "https://github.com/gabrie30/ghorg";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ vidbina ];
-     mainProgram = "ghorg";
-   };
- }
+     mainProgram = "mas";
+     maintainers = with maintainers; [
+-      steinybot
+       zachcoyle
+     ];
+     platforms = [
