@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbox: 1.7.8 -> 1.7.9
-Date: Tue, 25 Nov 2025 09:18:02 +0000
-Message-ID: <464856.patch.861b1c8f6104@nixpkgs.nixlore.dev>
-In-Reply-To: <464856@nixpkgs.nixlore.dev>
-References: <464856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] automatic-timezoned: 2.0.102 -> 2.0.103
+Date: Tue, 25 Nov 2025 09:18:07 +0000
+Message-ID: <464857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464856/commits/861b1c8f61044cbb847964b490da781bafc3584a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464857
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e42bdd4f6f7994e695196e29bb4f8ecd45fb8381)
----
- pkgs/by-name/tb/tbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #464701.
 
-diff --git a/pkgs/by-name/tb/tbox/package.nix b/pkgs/by-name/tb/tbox/package.nix
-index 0077ef701cfd..d3cc9a8bf172 100644
---- a/pkgs/by-name/tb/tbox/package.nix
-+++ b/pkgs/by-name/tb/tbox/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tbox";
--  version = "1.7.8";
-+  version = "1.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "tboox";
-     repo = "tbox";
-     rev = "v${version}";
--    hash = "sha256-lAuazxlPOfZ7gWGS0pQ22Yk3PjgrB9wlxNkq1TTVEoM=";
-+    hash = "sha256-l/JvDa8kH0evO65RfYQFTTGfkJc/7sHkhJpmQucgRTo=";
-   };
- 
-   configureFlags = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464857
+base-commit: 95030367d085c02402e23a142c11ec6b60ac2f33
