@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.2.0 -> 2.2.1
-Date: Tue, 25 Nov 2025 21:47:22 +0000
-Message-ID: <464721.c3577716810@nixpkgs.nixlore.dev>
-In-Reply-To: <464721@nixpkgs.nixlore.dev>
-References: <464721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swh-web-client: 0.9.1 -> 0.9.2
+Date: Tue, 25 Nov 2025 21:48:28 +0000
+Message-ID: <464664.r3506984619@nixpkgs.nixlore.dev>
+In-Reply-To: <464664@nixpkgs.nixlore.dev>
+References: <464664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464721#issuecomment-3577716810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464664#pullrequestreview-3506984619
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos test is failing?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
