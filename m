@@ -1,42 +1,59 @@
-From: "Robin" <github@spampert.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet-ef: 9.0.9 -> 10.0.0
-Date: Tue, 25 Nov 2025 08:32:29 +0000
-Message-ID: <464840.patch.1e6162f71cf1@nixpkgs.nixlore.dev>
-In-Reply-To: <464840@nixpkgs.nixlore.dev>
-References: <464840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dep-scan: 6.0.0b3 -> 6.0.0b5
+Date: Tue, 25 Nov 2025 08:34:28 +0000
+Message-ID: <464841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464840/commits/1e6162f71cf114b224416bc8dd953de3d4f8b535
-X-GitHub-Login: SemtexError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464841
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotnet-ef/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+`dep-scan` vendors some [internal libraries](https://github.com/owasp-dep-scan/dep-scan/tree/226d39586e630746fe69d48be3d6d18369a6d4ba/packages) (analysis, reporting, server, xbom), which it needs to function. Before, these deps were fetched from PyPi, each with its separate version. This resulted in situations where they would get bumped, but `dep-scan` itself wouldn't, leading to build failures (https://github.com/NixOS/nixpkgs/pull/462044).
 
-diff --git a/pkgs/by-name/do/dotnet-ef/package.nix b/pkgs/by-name/do/dotnet-ef/package.nix
-index a8ab26ca3ad4..9939e6263d7a 100644
---- a/pkgs/by-name/do/dotnet-ef/package.nix
-+++ b/pkgs/by-name/do/dotnet-ef/package.nix
-@@ -1,10 +1,16 @@
--{ buildDotnetGlobalTool, lib }:
-+{
-+  lib,
-+  buildDotnetGlobalTool,
-+  dotnetCorePackages,
-+}:
- 
- buildDotnetGlobalTool {
-   pname = "dotnet-ef";
--  version = "9.0.9";
-+  version = "10.0.0";
- 
--  nugetHash = "sha256-2CX7bgn3Avp8zDStkYgip7yNJaZ6T0QITvFj63m1+E0=";
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+
-+  nugetHash = "sha256-GcWo4MARlrq2sWmjJ+zgaTWpMd4kfyQyTNUj4ufG8qg=";
- 
-   meta = {
-     description = "Tools to help with design-time development tasks";
+This PR changes that by building all of them from the same source, thus we'd only need to bump `dep-scan` and everything should be up-to-date and working.
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/462044
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464841
+base-commit: f0f1b40c7e132529ff08e0643d4f27f768172977
