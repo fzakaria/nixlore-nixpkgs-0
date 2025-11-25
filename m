@@ -1,27 +1,55 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
-Date: Tue, 25 Nov 2025 01:31:45 +0000
-Message-ID: <459416.rc2558235110@nixpkgs.nixlore.dev>
-In-Reply-To: <459416.rc2557869972@nixpkgs.nixlore.dev>
-References: <459416@nixpkgs.nixlore.dev> <459416.rc2557869972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.4.4 -> 0.4.6
+Date: Tue, 25 Nov 2025 01:33:43 +0000
+Message-ID: <459456.c3573410251@nixpkgs.nixlore.dev>
+In-Reply-To: <459456@nixpkgs.nixlore.dev>
+References: <459456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#discussion_r2558235110
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459456#issuecomment-3573410251
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
-> @@ -332,6 +341,44 @@ extendMkDerivation {
-> [...]
-> +        #
-> +        + optionalString finalAttrs.includeRemoveStubsFromRunpathHook ''
-> +          nixLog "installing stub removal runpath hook"
-> +          mkdir -p "''${!outputStubs:?}/nix-support"
-> +          printWords >>"''${!outputStubs:?}/nix-support/propagated-native-build-inputs" \
-> +            "${getDev removeStubsFromRunpathHook.__spliced.buildHost or removeStubsFromRunpathHook}"
-> +          printWords >>"''${!outputStubs:?}/nix-support/propagated-build-inputs" \
-> +            "${getDev removeStubsFromRunpathHook.__spliced.hostTarget or removeStubsFromRunpathHook}"
+## `nixpkgs-review` result
 
-Better safe than sorry -- this is how `stdenv.mkDerivation` handles it, so I'd prefer to do it the same way.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 459456`
+Commit: [`7d985e79fe47b4ab0bb18dbaa80d25e97b33e083`](https://github.com/NixOS/nixpkgs/commit/7d985e79fe47b4ab0bb18dbaa80d25e97b33e083) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d985e79fe47b4ab0bb18dbaa80d25e97b33e083..pull/459456/head))
+Merge: [`94aaf6e2812b9bc41e0d1e57f91b9d6fa3123a0b`](https://github.com/NixOS/nixpkgs/commit/94aaf6e2812b9bc41e0d1e57f91b9d6fa3123a0b)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19654629714
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcat
+- mcat-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcat
+- mcat-unwrapped
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mcat
+- mcat-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mcat
+- mcat-unwrapped
