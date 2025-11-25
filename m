@@ -1,55 +1,82 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfp: propagate openmp
-Date: Tue, 25 Nov 2025 09:38:10 +0000
-Message-ID: <464852.c3574687772@nixpkgs.nixlore.dev>
-In-Reply-To: <464852@nixpkgs.nixlore.dev>
-References: <464852@nixpkgs.nixlore.dev>
+Subject: Build failure: emacsPackages.melpaPackages.tree-sitter-langs
+Date: Tue, 25 Nov 2025 09:38:24 +0000
+Message-ID: <464865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464852#issuecomment-3574687772
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464865
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 464852 -p zfp -p adios2`
-Commit: [`009409fc5efed2ccdab1849edc7883761122b070`](https://github.com/NixOS/nixpkgs/commit/009409fc5efed2ccdab1849edc7883761122b070) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/009409fc5efed2ccdab1849edc7883761122b070..pull/464852/head))
-Merge: [`c66202e9ab914e3c42e7c7635915a71674a0efee`](https://github.com/NixOS/nixpkgs/commit/c66202e9ab914e3c42e7c7635915a71674a0efee)
+### Steps to reproduce
 
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/19664277494
+```
+nix build nixpkgs#emacsPackages.melpaPackages.tree-sitter-langs
+```
+
+
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+...
+  elpa2nix-install-package()
+  command-line-1(("-l" "/nix/store/3dqdl3w07k2amg65q61q15qm6wanmfac-elpa2nix.el" "-f" "elpa2nix-install-package" "/build/packages/tree-sitter-langs-20251123.909.tar" "/nix/store/c77kr9qqg0rdq107qcx1l9fp9xp7qqqf-e>
+  command-line()
+  normal-top-level()
+github.com/443 Temporary failure in name resolution
+```
+
+### Additional context
+
+The biuld script tries to contact GitHub and fails (disallowed by `nix`).
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.58, NixOS, 25.11 (Xantusia), 25.11.20251122.050e09e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/lrp7nzx3k8myna6hr9vz0liqmqxmkysk-source`
+```
+
+### Notify maintainers
+
+There is no explicit maintainer, I believe.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- adios2
-- zfp
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 2 packages built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- adios2
-- zfp
+### Is this issue important to you?
 
----
-### `x86_64-darwin` (sandbox = true)
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 2 packages built:
-
-- adios2
-- zfp
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- adios2
-- zfp
+GitHub: https://github.com/NixOS/nixpkgs/issues/464865
