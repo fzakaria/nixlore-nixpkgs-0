@@ -1,33 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.davidlday.languagetool-linter: 0.25.2 -> 0.25.3
-Date: Tue, 25 Nov 2025 10:52:57 +0000
-Message-ID: <464890.patch.66ea0e29c95d@nixpkgs.nixlore.dev>
-In-Reply-To: <464890@nixpkgs.nixlore.dev>
-References: <464890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/pinned: update
+Date: Tue, 25 Nov 2025 10:54:51 +0000
+Message-ID: <464869.c3575026855@nixpkgs.nixlore.dev>
+In-Reply-To: <464869@nixpkgs.nixlore.dev>
+References: <464869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464890/commits/66ea0e29c95d07227728c88aa61380e546c87ec1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464869#issuecomment-3575026855
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Unfortunately, the [performance numbers](https://github.com/NixOS/nixpkgs/actions/runs/19665680223/attempts/1#summary-56323267867) are all over the place, not sure whether that's caused by GitHub right now or by some dependency causing more memory consumption in general - and thus almost every other version to swap heavily. At least Nix 2.32 still has consistent numbers even in that run, so no problem merging this.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index a409e65b515d..085a6adc8e8e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1242,8 +1242,8 @@ let
-         mktplcRef = {
-           name = "languagetool-linter";
-           publisher = "davidlday";
--          version = "0.25.2";
--          hash = "sha256-LVOjY0ZOrgPI6XDVXpJbfT7Z+x5VR5glsL4+HKwlbys=";
-+          version = "0.25.3";
-+          hash = "sha256-ZxIBjvDUThxmJwvaP3N/nM4b2dGkM0jiklcwiAzPXiY=";
-         };
-         meta = {
-           description = "LanguageTool integration for VS Code";
+I think it's mostly GitHub Actions performing inconsistently, because the noise is quite random:
+- Backport to 25.11: https://github.com/NixOS/nixpkgs/actions/runs/19666566490/attempts/1#summary-56326250419
+- Backport to 25.05: https://github.com/NixOS/nixpkgs/actions/runs/19666556799/attempts/1#summary-56325877358
+
+Taking the best value for each cell shows that the performance regression has indeed been fixed.
