@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rs-tftpd: 0.5.0 -> 0.5.1
-Date: Tue, 25 Nov 2025 00:06:58 +0000
-Message-ID: <464750.patch.480bb3b87acf@nixpkgs.nixlore.dev>
-In-Reply-To: <464750@nixpkgs.nixlore.dev>
-References: <464750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.mysql: Set default data directory for MySQL at option default
+Date: Tue, 25 Nov 2025 00:12:33 +0000
+Message-ID: <464621.c3573234416@nixpkgs.nixlore.dev>
+In-Reply-To: <464621@nixpkgs.nixlore.dev>
+References: <464621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464750/commits/480bb3b87acf19e90f12bb7d552e8de68c1dde04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464621#issuecomment-3573234416
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rs-tftpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/rs/rs-tftpd/package.nix b/pkgs/by-name/rs/rs-tftpd/package.nix
-index e136008eb6e8..470144126d92 100644
---- a/pkgs/by-name/rs/rs-tftpd/package.nix
-+++ b/pkgs/by-name/rs/rs-tftpd/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rs-tftpd";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "altugbakan";
-     repo = "rs-tftpd";
-     tag = finalAttrs.version;
--    hash = "sha256-YxXUwbzkuxnRrri49DhjvO/LJRWWtFutLbg151GnT5M=";
-+    hash = "sha256-ObGJVoFI4HTQ2tuoFbMBrub/64X9AMF/oCs1OPXzWJ8=";
-   };
- 
--  cargoHash = "sha256-FKwQr4u7lVN12XPyDus7QoIpthYbT84SFkMJvLTqXRU=";
-+  cargoHash = "sha256-oQOT4P4/zGXLe7gMetBqTIRDWbroKp8sCChQFgeZ0zs=";
- 
-   buildFeatures = [ "client" ];
- 
+sorry but to much changed - rerequested u
