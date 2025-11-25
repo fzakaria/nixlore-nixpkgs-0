@@ -1,19 +1,60 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kopia: 0.22.0 -> 0.22.2
-Date: Tue, 25 Nov 2025 21:06:14 +0000
-Message-ID: <465038.c3577591857@nixpkgs.nixlore.dev>
-In-Reply-To: <465038@nixpkgs.nixlore.dev>
-References: <465038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.57.1 -> 4.57.3
+Date: Tue, 25 Nov 2025 21:06:29 +0000
+Message-ID: <465054.c3577592504@nixpkgs.nixlore.dev>
+In-Reply-To: <465054@nixpkgs.nixlore.dev>
+References: <465054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465038#issuecomment-3577591857
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465054#issuecomment-3577592504
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not part of the right nix team for some reason. I said so in the helpdesk matrix channel (#org_owners:nixos.org) a few days ago and got just invited. 
+## `nixpkgs-review` result
 
-Next update should work as usual.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks for pinging me. Very kind.
+Command: `nixpkgs-review pr 465054 --package python313Packages.transformers --package python312Packages.transformers`
+Commit: `67b8e91cb14eb1e67b13a45923b701565142f503`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python313Packages.transformers
+- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
