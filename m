@@ -1,84 +1,57 @@
-From: "adeci" <alex.decious@gmail.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] claude code 2.0.53
-Date: Tue, 25 Nov 2025 05:25:35 +0000
-Message-ID: <464810.patch.d27643ba2e20@nixpkgs.nixlore.dev>
-In-Reply-To: <464810@nixpkgs.nixlore.dev>
-References: <464810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] containerd: Fix pkgsCross build failure
+Date: Tue, 25 Nov 2025 05:27:26 +0000
+Message-ID: <464811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464810/commits/d27643ba2e20230ef4189da1591ee892abdee9f5
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464811
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/anthropic.claude-code/default.nix    | 4 ++--
- pkgs/by-name/cl/claude-code/package-lock.json              | 4 ++--
- pkgs/by-name/cl/claude-code/package.nix                    | 7 ++++---
- 3 files changed, 8 insertions(+), 7 deletions(-)
+Fixes: #464806
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 8a694b8b9fa0..458918243963 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.0.50";
--    hash = "sha256-wYDJPzqWPUTdVnba35BioFgV6jeBiZlagQ5L8gzwVF0=";
-+    version = "2.0.53";
-+    hash = "sha256-y05YPSB+QATGcnuexd8Fesv0DZPm+QqowuJvS3JvesY=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 313206e935c5..1e72e4a7bd01 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@anthropic-ai/claude-code",
--  "version": "2.0.50",
-+  "version": "2.0.53",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@anthropic-ai/claude-code",
--      "version": "2.0.50",
-+      "version": "2.0.53",
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-         "claude": "cli.js"
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 6b77fcc4d4a4..24c892f9e9ff 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -7,14 +7,14 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "claude-code";
--  version = "2.0.51";
-+  version = "2.0.53";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
--    hash = "sha256-rfJZaACY+Kbm+0lWOPwAfl/x2yFxskLKZpJJhqlccSY=";
-+    hash = "sha256-GDk3oROfwlreyZ95oWkUc/OAv8pRHhHLDcwmRzXq3Wg=";
-   };
- 
--  npmDepsHash = "sha256-/5Qh99vAcTiFz6FrzJgm26RserqxVjLYqOOx5q5hkgc=";
-+  npmDepsHash = "sha256-eMYPoFclxGO3vmGwHy/IxmWZm8xELBeBdSVu8qNBG4o=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
-@@ -49,6 +49,7 @@ buildNpmPackage (finalAttrs: {
-     downloadPage = "https://www.npmjs.com/package/@anthropic-ai/claude-code";
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
-+      adeci
-       malo
-       markus1189
-       omarjatoi
+pkgsCross.aarch64-multiplatform.containerd is failing dure to missing dependencies caused by static make flags.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464811
+base-commit: 29daf46a4673106569fb72084e077f19d08a40df
