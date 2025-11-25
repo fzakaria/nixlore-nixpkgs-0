@@ -1,15 +1,15 @@
-From: "adeci" <adeci@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.51 -> 2.0.53
-Date: Tue, 25 Nov 2025 06:22:26 +0000
-Message-ID: <464810.closed.1764051746@nixpkgs.nixlore.dev>
-In-Reply-To: <464810@nixpkgs.nixlore.dev>
-References: <464810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] files-cli: 2.15.139 -> 2.15.152
+Date: Tue, 25 Nov 2025 06:24:05 +0000
+Message-ID: <464732.c3573947915@nixpkgs.nixlore.dev>
+In-Reply-To: <464732@nixpkgs.nixlore.dev>
+References: <464732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464810
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464732#issuecomment-3573947915
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
