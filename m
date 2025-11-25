@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.6.1 -> 3.6.2
-Date: Tue, 25 Nov 2025 09:55:54 +0000
-Message-ID: <464804.c3574763706@nixpkgs.nixlore.dev>
-In-Reply-To: <464804@nixpkgs.nixlore.dev>
-References: <464804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.0.51 -> 2.0.53
+Date: Tue, 25 Nov 2025 09:56:58 +0000
+Message-ID: <464816.c3574770627@nixpkgs.nixlore.dev>
+In-Reply-To: <464816@nixpkgs.nixlore.dev>
+References: <464816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464804#issuecomment-3574763706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464816#issuecomment-3574770627
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vdemeester is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 464816`
+Commit: `3697d3ec80b88d682a37f8c14dc42dc3bf9065e6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
