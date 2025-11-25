@@ -1,19 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages.tensorrt: 10.9.0 -> 10.14.1 (for non-Jetson and Thor)
-Date: Tue, 25 Nov 2025 15:25:16 +0000
-Message-ID: <464947.r3505633789@nixpkgs.nixlore.dev>
-In-Reply-To: <464947@nixpkgs.nixlore.dev>
-References: <464947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] unison: 2.53.7 -> 2.53.8
+Date: Tue, 25 Nov 2025 15:26:42 +0000
+Message-ID: <464960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464947#pullrequestreview-3505633789
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #459671.
 
-Diff LGTM!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464960
+base-commit: d62be50b2018fad6519ad6ccfca3806308181bed
