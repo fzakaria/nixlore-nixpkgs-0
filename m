@@ -1,46 +1,56 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.optype: 0.14.0 -> 0.14.0-unstable-2025-11-10
-Date: Tue, 25 Nov 2025 17:42:40 +0000
-Message-ID: <465001.patch.77dcdbb680af@nixpkgs.nixlore.dev>
-In-Reply-To: <465001@nixpkgs.nixlore.dev>
-References: <465001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] decent-sampler: 1.13.12 -> 1.14.1
+Date: Tue, 25 Nov 2025 17:43:09 +0000
+Message-ID: <465002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465001/commits/77dcdbb680afeb59c6479c2e5e14e89e4a123f56
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465002
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream updated `uv_build` on `master`.
+1.14.1 release notes:
+https://www.decentsamples.com/product/decent-sampler-plugin/
 
-(cherry picked from commit 555fb582e11bc72affb9a1c24b244a6eedd404af)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/optype/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/optype/default.nix b/pkgs/development/python-modules/optype/default.nix
-index acf01ae469ba..22eec60da22c 100644
---- a/pkgs/development/python-modules/optype/default.nix
-+++ b/pkgs/development/python-modules/optype/default.nix
-@@ -11,16 +11,16 @@
-   pythonOlder,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "optype";
--  version = "0.14.0";
-+  version = "0.14.0-unstable-2025-11-10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jorenham";
-     repo = "optype";
--    tag = "v${version}";
--    hash = "sha256-0CE6dU4Vt3UP8ZfNcmP2Th7ixceCa0ItYUmNcEU7mgw=";
-+    rev = "5f16def3546222caf81a3411a27b007a00819172";
-+    hash = "sha256-52cY+u0wjhJFQDLsjND/h6cfln4rCTtcy+HqaoH/re0=";
-   };
- 
-   disabled = pythonOlder "3.11";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465002
+base-commit: 66a5440b0386c3e9da77467fb448f78b6e00dbc6
