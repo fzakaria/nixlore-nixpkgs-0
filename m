@@ -1,42 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hurl: 7.0.0 -> 7.1.0
-Date: Tue, 25 Nov 2025 16:30:12 +0000
-Message-ID: <464980.patch.fb34ec9e8e59@nixpkgs.nixlore.dev>
-In-Reply-To: <464980@nixpkgs.nixlore.dev>
-References: <464980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: 13.0.0-alpha.9 -> 13.0.0
+Date: Tue, 25 Nov 2025 16:32:14 +0000
+Message-ID: <464975.c3576523523@nixpkgs.nixlore.dev>
+In-Reply-To: <464975@nixpkgs.nixlore.dev>
+References: <464975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464980/commits/fb34ec9e8e59f1a05a88be8cc3fcb416607799da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464975#issuecomment-3576523523
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hu/hurl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hu/hurl/package.nix b/pkgs/by-name/hu/hurl/package.nix
-index cd2a3c0c6de4..83b0097fd1d6 100644
---- a/pkgs/by-name/hu/hurl/package.nix
-+++ b/pkgs/by-name/hu/hurl/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hurl";
--  version = "7.0.0";
-+  version = "7.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Orange-OpenSource";
-     repo = "hurl";
-     tag = finalAttrs.version;
--    hash = "sha256-dmPXI2RHEi/wcdVVwBRtBgNXyBXFnm44236pqYjxgBs=";
-+    hash = "sha256-ZKTlS+J+43cqB0O5BAqvGwB9ZXfiOunOVB4hH6t2NxI=";
-   };
- 
--  cargoHash = "sha256-1bZaSdMJe39cDEOoqW82zS5NvOlZDGe1ia56BjXddyc=";
-+  cargoHash = "sha256-ZfkOh/sZb0OrA/f5v1mwZ23XuArTAoAcs3evmtAElf4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464975`
+Commit: [`e36057a72f45564abf3aab6d09e76dfac9aa1d19`](https://github.com/NixOS/nixpkgs/commit/e36057a72f45564abf3aab6d09e76dfac9aa1d19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e36057a72f45564abf3aab6d09e76dfac9aa1d19..pull/464975/head))
+Merge: [`9e5f34eed792fea3540b8999a2cf91496cd943a9`](https://github.com/NixOS/nixpkgs/commit/9e5f34eed792fea3540b8999a2cf91496cd943a9)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/19676139843
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-464975-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/wgdrvwj5lqicc7fci669p26l3z18m049-tokei-13.0.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-464975-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/rbifd1c4rsx0d055ngh92802nrvyfhas-tokei-13.0.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-464975-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/dqwg9kqw7lkgaks429hci4maiw5ifqpx-tokei-13.0.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-464975-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/d40w5vspiqwbk19lkm4dvnc7xrhja4b5-tokei-13.0.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tokei
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tokei
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tokei
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tokei
