@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivercarro: 0.6.0-unstable-2025-03-19 -> 0.6.0
-Date: Sun, 23 Nov 2025 20:19:42 +0000
-Message-ID: <448864.merged.1763929182@nixpkgs.nixlore.dev>
-In-Reply-To: <448864@nixpkgs.nixlore.dev>
-References: <448864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipa: install shells into well-known paths
+Date: Tue, 25 Nov 2025 15:25:32 +0000
+Message-ID: <448947.c3576232306@nixpkgs.nixlore.dev>
+In-Reply-To: <448947@nixpkgs.nixlore.dev>
+References: <448947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448864
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448947#issuecomment-3576232306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89756ddf90d0a587c54254f3e96be87ea3319d25.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-448947-to-release-25.11 origin/release-25.11
+cd .worktree/backport-448947-to-release-25.11
+git switch --create backport-448947-to-release-25.11
+git cherry-pick -x 9d1b6f667452f30cdc11a617b758102750198c96
+```
