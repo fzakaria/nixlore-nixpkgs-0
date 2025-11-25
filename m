@@ -1,21 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] unison: 2.53.7 -> 2.53.8
-Date: Tue, 25 Nov 2025 15:26:42 +0000
-Message-ID: <464960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unison: 2.53.7 -> 2.53.8
+Date: Tue, 25 Nov 2025 15:26:43 +0000
+Message-ID: <464960.patch.bb9d3f20bd3a@nixpkgs.nixlore.dev>
+In-Reply-To: <464960@nixpkgs.nixlore.dev>
+References: <464960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464960/commits/bb9d3f20bd3a4b00da69acf30708fb109a006595
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #459671.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 724b87a46a91a03135478da111eb2d238b251314)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464960
-base-commit: d62be50b2018fad6519ad6ccfca3806308181bed
+ pkgs/by-name/un/unison/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unison/package.nix b/pkgs/by-name/un/unison/package.nix
+index 0f6dbf3a698f..0907a7faca36 100644
+--- a/pkgs/by-name/un/unison/package.nix
++++ b/pkgs/by-name/un/unison/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison";
+-  version = "2.53.7";
++  version = "2.53.8";
+ 
+   src = fetchFromGitHub {
+     owner = "bcpierce00";
+     repo = "unison";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-QmYcxzsnbRDQdqkLh82OLWrLF6v3qzf1aOIcnz0kwEk=";
++    hash = "sha256-ynsu9jLGFtjlzmHZtOdLEH5G6eXFAhZs9UayYrmKqp0=";
+   };
+ 
+   strictDeps = true;
