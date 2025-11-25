@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvc5: fix by using CaDiCaL 2.1.3
-Date: Tue, 25 Nov 2025 16:02:07 +0000
-Message-ID: <464464.rc2560559943@nixpkgs.nixlore.dev>
-In-Reply-To: <464464.rc2558521140@nixpkgs.nixlore.dev>
-References: <464464@nixpkgs.nixlore.dev> <464464.rc2558521140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin: 12.6.0 -> 12.7.0
+Date: Tue, 25 Nov 2025 16:03:26 +0000
+Message-ID: <464526.merged.1764086606@nixpkgs.nixlore.dev>
+In-Reply-To: <464526@nixpkgs.nixlore.dev>
+References: <464526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464464#discussion_r2560559943
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464526
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13648,6 +13648,10 @@ with pkgs;
->      stdenv = gccStdenv;
->    };
->  
-> +  cvc5 = callPackage ../by-name/cv/cvc5/package.nix {
-> +    cadical = cadical.override { version = "2.1.3"; };
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults
+Merged into master as c4fd5c5627b75a9aa111ccd2ac4f86906f32af2a.
