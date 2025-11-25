@@ -1,55 +1,89 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unison: patch to to correctly inject env into ocamlfind
+Subject: [PATCH 1/1] tclint: init at 0.6.2
 Date: Tue, 25 Nov 2025 15:26:44 +0000
-Message-ID: <464960.patch.f20afb881ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <464960@nixpkgs.nixlore.dev>
-References: <464960@nixpkgs.nixlore.dev>
+Message-ID: <464961.patch.023d33406383@nixpkgs.nixlore.dev>
+In-Reply-To: <464961@nixpkgs.nixlore.dev>
+References: <464961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464960/commits/f20afb881ecd34e78e524b254c633da27af39f83
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464961/commits/023d3340638341a32befbf421304cf89cef2695f
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 562c635fb716f0872e909df822707817ca9b3c66)
 ---
- pkgs/by-name/un/unison/fix-ocamlfind-env.patch | 14 ++++++++++++++
- pkgs/by-name/un/unison/package.nix             |  3 +++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/by-name/un/unison/fix-ocamlfind-env.patch
+ pkgs/by-name/tc/tclint/package.nix | 64 ++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/tc/tclint/package.nix
 
-diff --git a/pkgs/by-name/un/unison/fix-ocamlfind-env.patch b/pkgs/by-name/un/unison/fix-ocamlfind-env.patch
+diff --git a/pkgs/by-name/tc/tclint/package.nix b/pkgs/by-name/tc/tclint/package.nix
 new file mode 100644
-index 000000000000..7e1a594cc339
+index 000000000000..abd467be283d
 --- /dev/null
-+++ b/pkgs/by-name/un/unison/fix-ocamlfind-env.patch
-@@ -0,0 +1,14 @@
-+diff --git a/src/make_tools.ml b/src/make_tools.ml
-+index a5792b6..4f4d037 100644
-+--- a/src/make_tools.ml
-++++ b/src/make_tools.ml
-+@@ -475,7 +475,7 @@ let shell_internal ?(err_null = false) ?exit_status ?(input_str = "") cmd =
-+     Unix.handle_unix_error (fun () ->
-+       if err_null || input_str <> "" then
-+         let (sh_out, sh_in, _) as sh_full =
-+-          Unix.open_process_full cmd [|"PATH=" ^ env.$("PATH")|] in
-++          Unix.open_process_full cmd (Array.append (Unix.environment ()) [|"PATH=" ^ env.$("PATH")|]) in
-+         if input_str <> "" then begin
-+           output_string sh_in input_str;
-+           flush sh_in
++++ b/pkgs/by-name/tc/tclint/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  addBinToPathHook,
++  versionCheckHook,
++}:
 +
-diff --git a/pkgs/by-name/un/unison/package.nix b/pkgs/by-name/un/unison/package.nix
-index 0907a7faca36..67cdcf72c012 100644
---- a/pkgs/by-name/un/unison/package.nix
-+++ b/pkgs/by-name/un/unison/package.nix
-@@ -21,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ynsu9jLGFtjlzmHZtOdLEH5G6eXFAhZs9UayYrmKqp0=";
-   };
- 
-+  # Allow the build scripts to correctly call ocamlfind & detect dependencies
-+  patches = [ ./fix-ocamlfind-env.patch ];
++python3Packages.buildPythonApplication rec {
++  pname = "tclint";
++  version = "0.6.2";
++  pyproject = true;
 +
-   strictDeps = true;
- 
-   nativeBuildInputs = [
++  src = fetchFromGitHub {
++    owner = "nmoroze";
++    repo = "tclint";
++    tag = "v${version}";
++    hash = "sha256-z0ytMK3xxqXZJTMuY2wiBFo8LXAUZZBb13kr/kXtyjI=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
++  ];
++
++  pythonRelaxDeps = [
++    "importlib-metadata"
++    "pathspec"
++  ];
++  dependencies = with python3Packages; [
++    importlib-metadata
++    pathspec
++    ply
++    pygls_1
++    lsprotocol_2023
++    tomli
++    voluptuous
++  ];
++
++  pythonImportsCheck = [ "tclint" ];
++
++  nativeCheckInputs = [
++    addBinToPathHook
++    python3Packages.pytestCheckHook
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++
++  disabledTestPaths = [
++    # Fails to find lsprotocol in the sandbox, even when added to nativeCheckInputs
++    # RuntimeError: Client has been stopped.
++    # Captured stderr call: ModuleNotFoundError: No module named 'lsprotocol'
++    "tests/test_tclsp.py"
++  ];
++
++  meta = {
++    description = "Modern dev tools for Tcl. Includes a linter, formatter, and editor integration";
++    homepage = "https://github.com/nmoroze/tclint";
++    changelog = "https://github.com/nmoroze/tclint/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    mainProgram = "tclint";
++  };
++}
