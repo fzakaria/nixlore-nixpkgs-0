@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/netdata: add setting openFirewall
-Date: Tue, 25 Nov 2025 16:48:08 +0000
-Message-ID: <464984.closed.1764089288@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 16:48:09 +0000
+Message-ID: <464984.reopened.1764089289@nixpkgs.nixlore.dev>
 In-Reply-To: <464984@nixpkgs.nixlore.dev>
 References: <464984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
