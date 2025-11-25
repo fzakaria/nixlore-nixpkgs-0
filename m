@@ -1,38 +1,60 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "LeonWilzer" <LeonWilzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alt-tab-macos: 7.30.0 -> 7.36.0
-Date: Tue, 25 Nov 2025 13:32:40 +0000
-Message-ID: <464934.patch.80ba866db5b4@nixpkgs.nixlore.dev>
-In-Reply-To: <464934@nixpkgs.nixlore.dev>
-References: <464934@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wasm-bindgen-cli_0.2.104_=E2=86=92_0.2.105?=
+Date: Tue, 25 Nov 2025 13:33:31 +0000
+Message-ID: <464935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464934/commits/80ba866db5b4ceb156b4bcf53ab14bc44128986e
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464935
+X-GitHub-Login: LeonWilzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v7.36.0
-Diff: https://github.com/lwouis/alt-tab-macos/compare/v7.30.0...v7.36.0
----
- pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index a1aa20b7f136..03c6202e9873 100644
---- a/pkgs/by-name/al/alt-tab-macos/package.nix
-+++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alt-tab-macos";
--  version = "7.30.0";
-+  version = "7.36.0";
- 
-   src = fetchurl {
-     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
--    hash = "sha256-SWPPUzJQCHb0QaUM17WRLNS8ZjvQlUDhkQGT9Os3PEE=";
-+    hash = "sha256-tKh6Jc8MXUJvmteC+jh2OCC9nfpPzyKZ9SyWwvbzwEM=";
-   };
- 
-   sourceRoot = ".";
+- Unstable (26.05)
+
+### Package name
+
+wasm-bindgen-cli
+
+### Upstream version
+
+0.2.105
+
+### Nixpkgs version
+
+0.2.104
+
+### Changelog
+
+https://github.com/wasm-bindgen/wasm-bindgen/blob/main/CHANGELOG.md#02105
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/464935
