@@ -1,60 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.ocaml-print-intf: small cleaning
-Date: Tue, 25 Nov 2025 06:29:22 +0000
-Message-ID: <464819.patch.a72350e9eae1@nixpkgs.nixlore.dev>
-In-Reply-To: <464819@nixpkgs.nixlore.dev>
-References: <464819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] glaze: add a few missing build-time options
+Date: Tue, 25 Nov 2025 06:29:23 +0000
+Message-ID: <464820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464819/commits/a72350e9eae19804c4878fe9eec2491e5e4ead8e
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464820
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-print-intf/default.nix              | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #446397.
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-print-intf/default.nix b/pkgs/development/ocaml-modules/ocaml-print-intf/default.nix
-index 2073ae6962b1..21ce5510bd4a 100644
---- a/pkgs/development/ocaml-modules/ocaml-print-intf/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-print-intf/default.nix
-@@ -5,20 +5,16 @@
-   dune-build-info,
-   bos,
- }:
--let
--  author = "avsm";
-+
-+buildDunePackage (finalAttrs: {
-   pname = "ocaml-print-intf";
-   version = "1.2.0";
--in
--buildDunePackage rec {
--  inherit pname version;
--  useDune2 = true;
- 
-   src = fetchFromGitHub {
--    owner = author;
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "0hw4gl7irarcywibdjqxmrga8f7yj52wgy7sc7n0wyy74jzxb8np";
-+    owner = "avsm";
-+    repo = "ocaml-print-intf";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-16LVvyTHew7sYfr4x0WR/jikXq4dy7Yi9yyrHA99hEM=";
-   };
- 
-   buildInputs = [
-@@ -28,8 +24,8 @@ buildDunePackage rec {
- 
-   meta = {
-     description = "Pretty print an OCaml cmi/cmt/cmti file in human-readable OCaml signature form";
--    homepage = "https://github.com/${author}/${pname}";
-+    homepage = "https://github.com/avsm/ocaml-print-intf";
-     license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.nerdypepper ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464820
+base-commit: 0941ab5d9422f7d3f4bfc0f361d6188df31f5190
