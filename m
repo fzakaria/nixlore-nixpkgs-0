@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dissect-fat: 3.12 -> 3.13
-Date: Tue, 25 Nov 2025 07:55:26 +0000
-Message-ID: <464306.r3503684132@nixpkgs.nixlore.dev>
-In-Reply-To: <464306@nixpkgs.nixlore.dev>
-References: <464306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alexapy: 1.29.9 -> 1.29.10
+Date: Tue, 25 Nov 2025 07:56:39 +0000
+Message-ID: <464507.r3503688329@nixpkgs.nixlore.dev>
+In-Reply-To: <464507@nixpkgs.nixlore.dev>
+References: <464507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464306#pullrequestreview-3503684132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464507#pullrequestreview-3503688329
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
