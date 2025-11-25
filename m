@@ -1,52 +1,42 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/24] fixed missed hash
-Date: Tue, 25 Nov 2025 18:49:03 +0000
-Message-ID: <465019.patch.55ff08b517d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/24] made fvp version and hash custom
+Date: Tue, 25 Nov 2025 18:49:04 +0000
+Message-ID: <465019.patch.e99f47cc97b8@nixpkgs.nixlore.dev>
 In-Reply-To: <465019@nixpkgs.nixlore.dev>
 References: <465019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019/commits/55ff08b517d1a78d1d410b647ac118096a07d8d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019/commits/e99f47cc97b8d7306a3d051672264ed3b05b6ff6
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/fladder/media_kit_libs_linux_donutware.nix | 3 ++-
- pkgs/by-name/fl/fladder/package.nix                        | 1 +
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ .../compilers/dart/package-source-builders/fvp/default.nix  | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fladder/media_kit_libs_linux_donutware.nix b/pkgs/by-name/fl/fladder/media_kit_libs_linux_donutware.nix
-index 3fd29b784ed4..751651146848 100644
---- a/pkgs/by-name/fl/fladder/media_kit_libs_linux_donutware.nix
-+++ b/pkgs/by-name/fl/fladder/media_kit_libs_linux_donutware.nix
-@@ -9,6 +9,7 @@
-   libgbm,
-   libdrm,
-   miMallocVersion,
-+  miMallocHash,
+diff --git a/pkgs/development/compilers/dart/package-source-builders/fvp/default.nix b/pkgs/development/compilers/dart/package-source-builders/fvp/default.nix
+index d9eafdac479a..42cbfef1ee85 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/fvp/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/fvp/default.nix
+@@ -1,6 +1,8 @@
+ {
+   stdenv,
+   fetchurl,
++  fvpVersion,
++  fvpHash,
  }:
  
  { version, src, ... }:
-@@ -16,7 +17,7 @@
+@@ -8,8 +10,8 @@
  let
-   mimalloc = fetchurl {
-     url = "https://github.com/microsoft/mimalloc/archive/refs/tags/v${miMallocVersion}.tar.gz";
--    hash = "sha256-Kxv/b3F/lyXHC/jXnkeG2hPeiicAWeS6C90mKue+Rus=";
-+    hash = miMallocHash;
+   # MDK SDK required by fvp plugin
+   mdk-sdk = fetchurl {
+-    url = "https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux-x64.tar.xz";
+-    hash = "sha256-eFfcMNgjns89BS3LxJ0Ts1qnaQLn92hrKxkXeAsJ1Z4=";
++    url = "https://github.com/wang-bin/mdk-sdk/releases/download/v${fvpVersion}/mdk-sdk-linux-x64.tar.xz";
++    hash = fvpHash;
    };
  in
  stdenv.mkDerivation {
-diff --git a/pkgs/by-name/fl/fladder/package.nix b/pkgs/by-name/fl/fladder/package.nix
-index a83726fce896..48644da0d217 100644
---- a/pkgs/by-name/fl/fladder/package.nix
-+++ b/pkgs/by-name/fl/fladder/package.nix
-@@ -54,6 +54,7 @@ flutter335.buildFlutterApplication rec {
-   customSourceBuilders = {
-     media_kit_libs_linux = callPackage ./media_kit_libs_linux_donutware.nix {
-       miMallocVersion = "2.1.2";
-+      miMallocHash = "sha256-Kxv/b3F/lyXHC/jXnkeG2hPeiicAWeS6C90mKue+Rus=";
-     };
-   };
- 
