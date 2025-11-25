@@ -1,17 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.smtml: 0.13.0 -> 0.15.0, owi: 0.2-unstable-2025-10-09 -> 0.2-unstable-2025-11-25
-Date: Tue, 25 Nov 2025 20:47:51 +0000
-Message-ID: <464640.r3506757542@nixpkgs.nixlore.dev>
-In-Reply-To: <464640@nixpkgs.nixlore.dev>
-References: <464640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.9.9 -> 0.9.12
+Date: Tue, 25 Nov 2025 20:49:35 +0000
+Message-ID: <465050.c3577536918@nixpkgs.nixlore.dev>
+In-Reply-To: <465050@nixpkgs.nixlore.dev>
+References: <465050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464640#pullrequestreview-3506757542
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465050#issuecomment-3577536918
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+The majority of which are `home-assistant-component-tests`
+```console
+[nix-shell:~/coding/nixpkgs]$ cat ~/Downloads/x86_64-linux/diff.json | jq .rebuilds | grep -cP '"home-assistant-component-tests.*"'
+1019
+```
