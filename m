@@ -1,39 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mint-y-icons: 1.8.8 -> 1.8.9
-Date: Tue, 25 Nov 2025 14:30:44 +0000
-Message-ID: <464948.patch.2d7444682547@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/cinnamon: Add gucharmap
+Date: Tue, 25 Nov 2025 14:30:45 +0000
+Message-ID: <464948.patch.df161c986a96@nixpkgs.nixlore.dev>
 In-Reply-To: <464948@nixpkgs.nixlore.dev>
 References: <464948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464948/commits/2d7444682547e0de97c06ad61cdaafeb6f7b4727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464948/commits/df161c986a96c58f4db8cb68cb888eedef8a75f7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-y-icons/compare/1.8.8...1.8.9
+https://github.com/linuxmint/cinnamon/blob/6.4.13/files/usr/share/cinnamon/applets/keyboard%40cinnamon.org/applet.js#L256
 ---
- pkgs/by-name/mi/mint-y-icons/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/mi/mint-y-icons/package.nix b/pkgs/by-name/mi/mint-y-icons/package.nix
-index 4fe569451779..b49d865a9df4 100644
---- a/pkgs/by-name/mi/mint-y-icons/package.nix
-+++ b/pkgs/by-name/mi/mint-y-icons/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mint-y-icons";
--  version = "1.8.8";
-+  version = "1.8.9";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "mint-y-icons";
-     rev = version;
--    hash = "sha256-PFq0NVUD6uQtHtObJfIsn/wPSwYMT6267UWjBnIpWAQ=";
-+    hash = "sha256-eUMBn+2qnU6mgDPM6i2ebwEq3mSV3Uo6bXveVew3j9U=";
-   };
- 
-   propagatedBuildInputs = [
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 6b118a769e33..9368300ab93a 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -270,6 +270,7 @@ in
+           gnome-calendar
+           gnome-screenshot
+           file-roller
++          gucharmap
+         ] config.environment.cinnamon.excludePackages;
+     })
+   ];
