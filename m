@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] cinnamon-desktop: 6.4.2 -> 6.6.0
-Date: Tue, 25 Nov 2025 15:49:47 +0000
-Message-ID: <464969.patch.4556c381f364@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] cinnamon-menus: 6.4.0 -> 6.6.0
+Date: Tue, 25 Nov 2025 15:49:48 +0000
+Message-ID: <464969.patch.cacfe400e2e9@nixpkgs.nixlore.dev>
 In-Reply-To: <464969@nixpkgs.nixlore.dev>
 References: <464969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464969/commits/4556c381f364d2c9df6dab4e4fbe9f509a464a15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464969/commits/cacfe400e2e907434fdb6bca93303598f4aa69ad
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-desktop/compare/6.4.2...6.6.0
+https://github.com/linuxmint/cinnamon-menus/compare/6.4.0...6.6.0
 ---
- pkgs/by-name/ci/cinnamon-desktop/package.nix | 4 ++--
+ pkgs/by-name/ci/cinnamon-menus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon-desktop/package.nix b/pkgs/by-name/ci/cinnamon-desktop/package.nix
-index 82d33765f183..f2e929c69353 100644
---- a/pkgs/by-name/ci/cinnamon-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-desktop/package.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/by-name/ci/cinnamon-menus/package.nix b/pkgs/by-name/ci/cinnamon-menus/package.nix
+index 2a16b445dbbc..8a2628a83d00 100644
+--- a/pkgs/by-name/ci/cinnamon-menus/package.nix
++++ b/pkgs/by-name/ci/cinnamon-menus/package.nix
+@@ -12,13 +12,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-desktop";
--  version = "6.4.2";
+   pname = "cinnamon-menus";
+-  version = "6.4.0";
 +  version = "6.6.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon-desktop";
+     repo = "cinnamon-menus";
      tag = version;
--    hash = "sha256-kNxVdPtCQtz4TSyCc6uKHmAGWm2nlWnLwC3Cm0E42Jc=";
-+    hash = "sha256-9qgt+E5qbzq+x9fJKkoSBFgA96HBDLysQvg6b04WbMU=";
+-    hash = "sha256-ug1RSP2TBrypi0aGhF05k39koY3rGgJi0LuWyuuICd0=";
++    hash = "sha256-vjgWPFNmRkJWynimvBuxCxLK5C7tQxqJ5Y4dkZXSDSA=";
    };
  
-   outputs = [
+   buildInputs = [
