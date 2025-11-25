@@ -1,57 +1,100 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isoimagewriter: drop
-Date: Tue, 25 Nov 2025 17:23:09 +0000
-Message-ID: <464993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isoimagewriter: drop
+Date: Tue, 25 Nov 2025 17:23:10 +0000
+Message-ID: <464993.patch.976e71d34dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <464993@nixpkgs.nixlore.dev>
+References: <464993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464993/commits/976e71d34dd9c21812886a688a6bfd2630f8c7f3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was actually never a `libsForQt5.isoimagewriter` but I think the error message is still okay:
-
-> The libsForQt5.isoimagewriter package and the corresponding top-level isoimagewriter alias have been removed, as KDE Gear 5 and Plasma 5 have reached end of life. Please explicitly use kdePackages.isoimagewriter for the latest Qt 6-based version.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/misc/isoimagewriter/default.nix | 48 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 50 deletions(-)
+ delete mode 100644 pkgs/tools/misc/isoimagewriter/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464993
-base-commit: cae9b6e7c58bfdba2b067156cf881b0e8062cc1e
+diff --git a/pkgs/tools/misc/isoimagewriter/default.nix b/pkgs/tools/misc/isoimagewriter/default.nix
+deleted file mode 100644
+index b26629065cca..000000000000
+--- a/pkgs/tools/misc/isoimagewriter/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  mkDerivation,
+-  fetchurl,
+-  cmake,
+-  extra-cmake-modules,
+-  wrapQtAppsHook,
+-  karchive,
+-  kcoreaddons,
+-  kcrash,
+-  kiconthemes,
+-  kwidgetsaddons,
+-  solid,
+-  qgpgme,
+-}:
+-mkDerivation rec {
+-  pname = "isoimagewriter";
+-  version = "1.0.0";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/isoimagewriter/${version}/isoimagewriter-${version}.tar.xz";
+-    hash = "sha256-ppAiMD7Bvra3tPDWjlnkGZ08mGh2fLnrI8bdGZngal0=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-    wrapQtAppsHook
+-  ];
+-  buildInputs = [
+-    karchive
+-    kcoreaddons
+-    kcrash
+-    kiconthemes
+-    kwidgetsaddons
+-    solid
+-    qgpgme
+-  ];
+-
+-  meta = {
+-    description = "Program to write hybrid ISO files onto USB disks";
+-    homepage = "https://invent.kde.org/utilities/isoimagewriter";
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ k900 ];
+-    mainProgram = "isoimagewriter";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4c04fe4c3211..bb570b85bf2e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -62,6 +62,7 @@ let
+       grantleetheme
+       incidenceeditor
+       index
++      isoimagewriter
+       juk
+       kaccounts-integration
+       kaccounts-providers
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca849c74bb63..69fa8240b3ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7544,8 +7544,6 @@ with pkgs;
+     '';
+   });
+ 
+-  isoimagewriter = libsForQt5.callPackage ../tools/misc/isoimagewriter { };
+-
+   isso = callPackage ../servers/isso {
+     nodejs = nodejs_20;
+   };
