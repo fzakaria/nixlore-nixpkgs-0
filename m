@@ -1,48 +1,17 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "albertilagan" <albertilagan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.90.8 -> 1.90.9
-Date: Tue, 25 Nov 2025 19:03:29 +0000
-Message-ID: <465025.patch.13cf9b94f250@nixpkgs.nixlore.dev>
-In-Reply-To: <465025@nixpkgs.nixlore.dev>
-References: <465025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall-proxy: 0.17.2 -> 0.17.4
+Date: Tue, 25 Nov 2025 19:05:22 +0000
+Message-ID: <465020.r3506450914@nixpkgs.nixlore.dev>
+In-Reply-To: <465020@nixpkgs.nixlore.dev>
+References: <465020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465025/commits/13cf9b94f25031451505a17b84fcbb15c6622890
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465020#pullrequestreview-3506450914
+X-GitHub-Login: albertilagan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tailscale/compare/v1.90.8...v1.90.9
+Approved.
 
-Changelog: https://tailscale.com/changelog#client
-
-Two fixes:
-
-* `tailscaled` no longer deadlocks during event bursts.
-* The client no longer hangs after wake up when [port mapping](https://tailscale.com/kb/1411/device-connectivity#port-mapping) is in use and interfaces are slow to become available.
----
- pkgs/by-name/ta/tailscale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 426f7f9dcddb..9f55a5263c28 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -24,7 +24,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tailscale";
--  version = "1.90.8";
-+  version = "1.90.9";
- 
-   outputs = [
-     "out"
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-opZ0EsHGBXE+ZGUKuxu8+RH7aA9RXJ08BuHpqDuKX60=";
-+    hash = "sha256-gfpjP1i9077VR/sDclnz+QXJcCffuS0i33m75zo91kM=";
-   };
- 
-   vendorHash = "sha256-AUOjLomba75qfzb9Vxc0Sktyeces6hBSuOMgboWcDnE=";
+Reviewed-by: albertilagan <albertilagan@users.noreply.github.com>
