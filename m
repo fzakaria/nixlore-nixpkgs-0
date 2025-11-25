@@ -1,15 +1,21 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic-greeter: startup failure with "NoWaylandLib"
-Date: Tue, 25 Nov 2025 14:54:56 +0000
-Message-ID: <464940.closed.1764082496@nixpkgs.nixlore.dev>
-In-Reply-To: <464940@nixpkgs.nixlore.dev>
-References: <464940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] coqPackages.mkCoqDerivation: add support for release.<version>.hash
+Date: Tue, 25 Nov 2025 14:58:31 +0000
+Message-ID: <464952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464940
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-25.11`, triggered by a label in #443726.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464952
+base-commit: d5b1ebbd15da2047db692fe846df7b48cad6babf
