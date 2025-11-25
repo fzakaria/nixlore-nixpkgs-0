@@ -1,17 +1,15 @@
-From: "aionescu" <aionescu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf 144.0.2-1: building locally
-Date: Tue, 25 Nov 2025 21:11:46 +0000
-Message-ID: <465052.c3577607542@nixpkgs.nixlore.dev>
-In-Reply-To: <465052@nixpkgs.nixlore.dev>
-References: <465052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.1 -> 0.3.2
+Date: Tue, 25 Nov 2025 21:12:43 +0000
+Message-ID: <464871.closed.1764105163@nixpkgs.nixlore.dev>
+In-Reply-To: <464871@nixpkgs.nixlore.dev>
+References: <464871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465052#issuecomment-3577607542
-X-GitHub-Login: aionescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464871
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm I'm experiencing the same issue.
-
-Could it be related to the recent `config.cudaSupport` changes? This issue https://github.com/NixOS/nixpkgs/issues/457218 mentions LibreWolf rebuilds.
+Closed without merging.
