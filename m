@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Zero_Hydra_Failures?=
-Date: Mon, 24 Nov 2025 20:27:35 +0000
-Message-ID: <457852.c3572596008@nixpkgs.nixlore.dev>
-In-Reply-To: <457852@nixpkgs.nixlore.dev>
-References: <457852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.6
+Date: Tue, 25 Nov 2025 01:10:40 +0000
+Message-ID: <457681.c3573361523@nixpkgs.nixlore.dev>
+In-Reply-To: <457681@nixpkgs.nixlore.dev>
+References: <457681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457852#issuecomment-3572596008
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457681#issuecomment-3573361523
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`release-25.11` has been branched off, so please remember to add the `backport release-25.11` label to your pull requests for ZHF.
+Do we have to patch this?
+
+https://github.com/flatpak/flatpak-builder/blob/main/src/builder-utils.c#L1814 `const char * argv[] = { "flatpak", "--version", NULL };`
