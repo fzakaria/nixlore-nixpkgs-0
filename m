@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.swh-web-client: 0.9.1 -> 0.9.2
-Date: Tue, 25 Nov 2025 21:55:09 +0000
-Message-ID: <464664.merged.1764107709@nixpkgs.nixlore.dev>
-In-Reply-To: <464664@nixpkgs.nixlore.dev>
-References: <464664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-viewer: 3.20 -> 3.22
+Date: Tue, 25 Nov 2025 21:55:39 +0000
+Message-ID: <464944.r3507013040@nixpkgs.nixlore.dev>
+In-Reply-To: <464944@nixpkgs.nixlore.dev>
+References: <464944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464944#pullrequestreview-3507013040
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f64baee15caacb958c35cd4df8f51af43fb24ed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
