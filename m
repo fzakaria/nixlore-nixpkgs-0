@@ -1,19 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] openbao: 2.4.3 -> 2.4.4
-Date: Tue, 25 Nov 2025 19:56:19 +0000
-Message-ID: <464792.r3506602058@nixpkgs.nixlore.dev>
-In-Reply-To: <464792@nixpkgs.nixlore.dev>
-References: <464792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.148 -> 0.3.149
+Date: Tue, 25 Nov 2025 19:57:01 +0000
+Message-ID: <464918.merged.1764100621@nixpkgs.nixlore.dev>
+In-Reply-To: <464918@nixpkgs.nixlore.dev>
+References: <464918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464792#pullrequestreview-3506602058
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tests pass on `x86_64-linux`
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as 4aea5c0aca0aefe18e198581526c42716e5672ca.
