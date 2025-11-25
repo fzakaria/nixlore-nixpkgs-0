@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawpile: fix build
-Date: Tue, 25 Nov 2025 21:27:58 +0000
-Message-ID: <465008.merged.1764106078@nixpkgs.nixlore.dev>
-In-Reply-To: <465008@nixpkgs.nixlore.dev>
-References: <465008@nixpkgs.nixlore.dev>
+Subject: Re: librewolf 144.0.2-1: building locally
+Date: Tue, 25 Nov 2025 21:28:17 +0000
+Message-ID: <465052.c3577659324@nixpkgs.nixlore.dev>
+In-Reply-To: <465052@nixpkgs.nixlore.dev>
+References: <465052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465008
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465052#issuecomment-3577659324
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb5de30c08f8c0528e54b738fee547314396660b.
+Fair enough, i'll throw the update at the community builder and see
