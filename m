@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azurehound: 2.8.1 -> 2.8.2
-Date: Tue, 25 Nov 2025 21:04:28 +0000
-Message-ID: <465060.patch.6e26ca09b385@nixpkgs.nixlore.dev>
-In-Reply-To: <465060@nixpkgs.nixlore.dev>
-References: <465060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.1.12 -> 0.1.13
+Date: Tue, 25 Nov 2025 21:07:13 +0000
+Message-ID: <465058.c3577594439@nixpkgs.nixlore.dev>
+In-Reply-To: <465058@nixpkgs.nixlore.dev>
+References: <465058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465060/commits/6e26ca09b38530938c3fc14a4f22b267c912f18e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465058#issuecomment-3577594439
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azurehound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/az/azurehound/package.nix b/pkgs/by-name/az/azurehound/package.nix
-index 65598aeaebdc..6ec81536d391 100644
---- a/pkgs/by-name/az/azurehound/package.nix
-+++ b/pkgs/by-name/az/azurehound/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "azurehound";
--  version = "2.8.1";
-+  version = "2.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "SpecterOps";
-     repo = "AzureHound";
-     tag = "v${version}";
--    hash = "sha256-xJcztNSYVTDyoRahROxBwIqq28GLhwqmIxHwDPX7Xho=";
-+    hash = "sha256-eXcHBwWjZhpKwUK+sSXEDFiiBlBD+b6E50cV3QX38fw=";
-   };
- 
-   vendorHash = "sha256-+iNFWKFNON4HX2mf4O29zAdElEkIGIx55Wi9MRtg1dg=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465058`
+Commit: `af9cc12103f7f9b20619ba88ee87fb906c013884`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
