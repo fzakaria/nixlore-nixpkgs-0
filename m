@@ -1,30 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: add versionProgramArg
-Date: Tue, 25 Nov 2025 23:46:33 +0000
-Message-ID: <465090.patch.f050ec84be98@nixpkgs.nixlore.dev>
-In-Reply-To: <465090@nixpkgs.nixlore.dev>
-References: <465090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolibarr: 22.0.2 -> 22.0.3
+Date: Tue, 25 Nov 2025 23:49:52 +0000
+Message-ID: <465057.c3578086799@nixpkgs.nixlore.dev>
+In-Reply-To: <465057@nixpkgs.nixlore.dev>
+References: <465057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465090/commits/f050ec84be987bae6e492704a6adda5b4f183c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465057#issuecomment-3578086799
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 41c354c1b52b..46207680f2df 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [ rust-jemalloc-sys ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
-   # redirect tests writing to /tmp
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465057`
+Commit: `d94efbe5830037a7417abf2c6d53c7d162c73b48`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
