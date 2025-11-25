@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nix-prefetch-scripts: reduce closure sizes
-Date: Tue, 25 Nov 2025 07:29:41 +0000
-Message-ID: <462164.rc2558827554@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 07:35:25 +0000
+Message-ID: <462164.rc2558840454@nixpkgs.nixlore.dev>
 In-Reply-To: <462164.rc2557088518@nixpkgs.nixlore.dev>
 References: <462164@nixpkgs.nixlore.dev> <462164.rc2557088518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462164#discussion_r2558827554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462164#discussion_r2558840454
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      gitMinimal
 > +      git-lfs
 
-Not my code :) …I just moved it.
+That said, I think this should still be `gitMinimal` + `git-lfs` tho. If trying to stay small, we don’t need `pythonSupport` or `perlSupport` or the manual, which are the default for `git`, just to run these scripts.
