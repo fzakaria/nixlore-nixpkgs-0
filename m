@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kup: 0.9.1 -> 0.10.0 and fix build
-Date: Tue, 25 Nov 2025 11:56:27 +0000
-Message-ID: <464390.merged.1764071787@nixpkgs.nixlore.dev>
-In-Reply-To: <464390@nixpkgs.nixlore.dev>
-References: <464390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] quictls: remove; nginx/angie: remove quic flavors; haproxy: migrate to openssl
+Date: Tue, 25 Nov 2025 12:04:33 +0000
+Message-ID: <464333.rc2559747707@nixpkgs.nixlore.dev>
+In-Reply-To: <464333.rc2558833114@nixpkgs.nixlore.dev>
+References: <464333@nixpkgs.nixlore.dev> <464333.rc2558833114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464390
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464333#discussion_r2559747707
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e3bdf32d234d2277d0ff421acca031b5e35fa7b.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -205,9 +205,9 @@ let
+>              ${optionalString (cfg.sslDhparam != null) "ssl_dhparam ${cfg.sslDhparam};"}
+>  
+>              ${optionalString cfg.recommendedTlsSettings ''
+> -              # Keep in sync with https://ssl-config.mozilla.org/#server=nginx&config=intermediate
+> +              # Consider https://ssl-config.mozilla.org/#server=nginx&config=intermediate as the lower bound
+>  
+> -              ssl_ecdh_curve X25519:prime256v1:secp384r1;
+> +              ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384";
+
+Fair point :+1:
