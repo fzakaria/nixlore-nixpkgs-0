@@ -1,21 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] libxinerama: resolve license todo
-Date: Tue, 25 Nov 2025 10:19:17 +0000
-Message-ID: <464872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.licenses.x11NoPermitPersons: add
+Date: Tue, 25 Nov 2025 10:19:18 +0000
+Message-ID: <464872.patch.166cc0717967@nixpkgs.nixlore.dev>
+In-Reply-To: <464872@nixpkgs.nixlore.dev>
+References: <464872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464872/commits/166cc0717967c3288f857a082639c0c61df51b7f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #464106.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7e68960d7ca1b5a78352d5b3786a3409f832e809)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464872
-base-commit: f7437c5e42359986647ef0fd6c1699900be35e5c
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 5dcf1a781f4f..b67421054e8b 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1520,6 +1520,11 @@ lib.mapAttrs mkLicense (
+       fullName = "X11 License";
+     };
+ 
++    x11NoPermitPersons = {
++      spdxId = "X11-no-permit-persons";
++      fullName = "X11 no permit persons clause";
++    };
++
+     xerox = {
+       spdxId = "Xerox";
+       fullName = "Xerox License";
