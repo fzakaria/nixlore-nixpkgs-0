@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp_cloudamqp: 1.38.2 -> 1.38.3
-Date: Tue, 25 Nov 2025 22:04:59 +0000
-Message-ID: <464893.merged.1764108299@nixpkgs.nixlore.dev>
-In-Reply-To: <464893@nixpkgs.nixlore.dev>
-References: <464893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2025-11-17 -> 0-unstable-2025-11-24
+Date: Tue, 25 Nov 2025 22:05:32 +0000
+Message-ID: <464782.r3507053974@nixpkgs.nixlore.dev>
+In-Reply-To: <464782@nixpkgs.nixlore.dev>
+References: <464782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464893
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464782#pullrequestreview-3507053974
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17f9a55e918afecbc30c7fcfae09603b51e7e26e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
