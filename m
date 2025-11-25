@@ -1,46 +1,63 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] skawarePackages.buildPackage: propagate buildInputs / nativeBuildInputs
-Date: Tue, 25 Nov 2025 21:24:24 +0000
-Message-ID: <465064.patch.a13a062dc0c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] skalibs: install pkgconfig file, don't do lib output
+Date: Tue, 25 Nov 2025 21:24:25 +0000
+Message-ID: <465064.patch.9c7f8b52eda9@nixpkgs.nixlore.dev>
 In-Reply-To: <465064@nixpkgs.nixlore.dev>
 References: <465064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465064/commits/a13a062dc0c2fde600daebcf6407e7ace2c97c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465064/commits/9c7f8b52eda9a1e4ea964a7facc2e3d08979b290
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adding a lib output causes the regular output (`$out`) to be empty.
+In these cases, `$out` is supposed to contain the libraries.
+`lib.getLib` will do the correct thing and return the normal output if
+`$lib` is missing.
 ---
- .../skaware-packages/build-skaware-package.nix         | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/skaware-packages/skalibs/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
-index 063a1d9461b2..07f9ff8ef42a 100644
---- a/pkgs/development/skaware-packages/build-skaware-package.nix
-+++ b/pkgs/development/skaware-packages/build-skaware-package.nix
-@@ -40,6 +40,9 @@
-   passthru ? { },
-   # : attributes to be merged into meta
-   broken ? false,
-+  nativeBuildInputs ? [ ],
-+  buildInputs ? [ ],
-+  propagatedBuildInputs ? [ ],
+diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
+index 53ac8cbe2d9c..03430f0b03f4 100644
+--- a/pkgs/development/skaware-packages/skalibs/default.nix
++++ b/pkgs/development/skaware-packages/skalibs/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   skawarePackages,
+   pkgs,
++  pkg-config,
  }:
  
- let
-@@ -115,7 +118,12 @@ stdenv.mkDerivation {
-     # http://www.skarnet.org/cgi-bin/archive.cgi?1:mss:623:heiodchokfjdkonfhdph
-     ++ (lib.optional stdenv.hostPlatform.isDarwin "--build=${stdenv.hostPlatform.system}");
+ skawarePackages.buildPackage {
+@@ -13,23 +14,23 @@ skawarePackages.buildPackage {
+   description = "Set of general-purpose C programming libraries";
  
--  inherit postConfigure;
-+  inherit
-+    postConfigure
-+    nativeBuildInputs
-+    buildInputs
-+    propagatedBuildInputs
-+    ;
+   outputs = [
+-    "lib"
+     "dev"
+     "doc"
+     "out"
+   ];
  
-   makeFlags = lib.optionals stdenv.cc.isClang [
-     "AR=${stdenv.cc.targetPrefix}ar"
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
+   configureFlags = [
+     # assume /dev/random works
+     "--enable-force-devr"
+-    "--libdir=\${lib}/lib"
+-    "--dynlibdir=\${lib}/lib"
+     "--includedir=\${dev}/include"
+-    "--sysdepdir=\${lib}/lib/skalibs/sysdeps"
+     # Empty the default path, which would be "/usr/bin:bin".
+     # It would be set when PATH is empty. This hurts hermeticity.
+     "--with-default-path="
+-
++    "--enable-pkgconfig"
+   ]
+   ++ lib.optionals (stdenv.buildPlatform.config != stdenv.hostPlatform.config) [
+     # There's a fallback path for BSDs.
