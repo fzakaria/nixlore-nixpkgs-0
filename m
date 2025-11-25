@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] amp-cli: disable update check
-Date: Tue, 25 Nov 2025 01:34:52 +0000
-Message-ID: <464763.merged.1764034492@nixpkgs.nixlore.dev>
-In-Reply-To: <464763@nixpkgs.nixlore.dev>
-References: <464763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: 1.33.0 -> 1.34.0
+Date: Tue, 25 Nov 2025 01:37:23 +0000
+Message-ID: <464718.r3502896219@nixpkgs.nixlore.dev>
+In-Reply-To: <464718@nixpkgs.nixlore.dev>
+References: <464718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464763
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464718#pullrequestreview-3502896219
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1a351a6fd626365e10b71a83b5c7f1b23387123e.
+Approved.
+
+Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
