@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] komikku: 1.92.0 -> 1.94.0
-Date: Tue, 25 Nov 2025 02:08:45 +0000
-Message-ID: <464756.merged.1764036525@nixpkgs.nixlore.dev>
-In-Reply-To: <464756@nixpkgs.nixlore.dev>
-References: <464756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] erlang_28: 28.1.1 -> 28.2
+Date: Tue, 25 Nov 2025 02:09:22 +0000
+Message-ID: <464772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464756
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 60d8b32a4feb764a92361803575dee80928a00e9.
+Bot-based backport to `release-25.11`, triggered by a label in #464632.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464772
+base-commit: 60d8b32a4feb764a92361803575dee80928a00e9
