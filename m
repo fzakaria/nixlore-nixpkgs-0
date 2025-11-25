@@ -1,55 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.4.4 -> 0.4.6
-Date: Tue, 25 Nov 2025 01:33:43 +0000
-Message-ID: <459456.c3573410251@nixpkgs.nixlore.dev>
-In-Reply-To: <459456@nixpkgs.nixlore.dev>
-References: <459456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
+Date: Tue, 25 Nov 2025 01:34:24 +0000
+Message-ID: <459416.rc2558240601@nixpkgs.nixlore.dev>
+In-Reply-To: <459416.rc2557892112@nixpkgs.nixlore.dev>
+References: <459416@nixpkgs.nixlore.dev> <459416.rc2557892112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459456#issuecomment-3573410251
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#discussion_r2558240601
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
+> @@ -0,0 +1,101 @@
+> [...]
+> +  # is used in the arithmetic expression, so if the value starts at zero, zero is the result of the arithmetic expression,
+> +  # which results in a return code of 1 indicating an error. This is a nightmare to debug with set -e.
+> +  for runpathEntry in "${origRunpathEntries[@]}"; do
+> +    case $runpathEntry in
+> +    # NOTE: This assumes all CUDA redistributables with stubs use cudaNamePrefix in name;
+> +    # that should be safe given the redistributables are built with buildRedist, which does
+> +    # this automatically.
+> +    *-cuda*/lib/stubs)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 459456`
-Commit: [`7d985e79fe47b4ab0bb18dbaa80d25e97b33e083`](https://github.com/NixOS/nixpkgs/commit/7d985e79fe47b4ab0bb18dbaa80d25e97b33e083) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d985e79fe47b4ab0bb18dbaa80d25e97b33e083..pull/459456/head))
-Merge: [`94aaf6e2812b9bc41e0d1e57f91b9d6fa3123a0b`](https://github.com/NixOS/nixpkgs/commit/94aaf6e2812b9bc41e0d1e57f91b9d6fa3123a0b)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19654629714
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mcat
-- mcat-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mcat
-- mcat-unwrapped
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- mcat
-- mcat-unwrapped
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- mcat
-- mcat-unwrapped
+Double check what I replaced it with.
