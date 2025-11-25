@@ -1,8 +1,8 @@
 From: "rxda" <rxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gui-for-singbox: 1.13.0 -> 1.15.1
-Date: Tue, 25 Nov 2025 01:55:27 +0000
-Message-ID: <464771.closed.1764035727@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 01:56:22 +0000
+Message-ID: <464771.reopened.1764035782@nixpkgs.nixlore.dev>
 In-Reply-To: <464771@nixpkgs.nixlore.dev>
 References: <464771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
