@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.213.4 -> 0.213.7
-Date: Tue, 25 Nov 2025 13:31:11 +0000
-Message-ID: <464765.merged.1764077471@nixpkgs.nixlore.dev>
-In-Reply-To: <464765@nixpkgs.nixlore.dev>
-References: <464765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cudnn-frontend: 1.9.0 -> 1.16.0
+Date: Tue, 25 Nov 2025 13:31:21 +0000
+Message-ID: <464779.r3505101349@nixpkgs.nixlore.dev>
+In-Reply-To: <464779@nixpkgs.nixlore.dev>
+References: <464779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464765
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464779#pullrequestreview-3505101349
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79428fb6786fd04b70a57e4c1be709e6f94e2e98.
+Approved.
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
