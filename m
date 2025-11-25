@@ -1,15 +1,28 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: add maintainer adeci
-Date: Tue, 25 Nov 2025 09:55:41 +0000
-Message-ID: <464860.c3574762762@nixpkgs.nixlore.dev>
-In-Reply-To: <464860@nixpkgs.nixlore.dev>
-References: <464860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.6.1 -> 3.6.2
+Date: Tue, 25 Nov 2025 09:55:54 +0000
+Message-ID: <464804.c3574763706@nixpkgs.nixlore.dev>
+In-Reply-To: <464804@nixpkgs.nixlore.dev>
+References: <464804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464860#issuecomment-3574762762
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464804#issuecomment-3574763706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you'd like, I think you could rebase https://github.com/NixOS/nixpkgs/pull/464816 and add the two commits related to maintainers addition.
+@vdemeester wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
