@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: fetch stdio patch to fix systemd procfs interactions
-Date: Tue, 25 Nov 2025 10:54:46 +0000
-Message-ID: <464534.c3575026591@nixpkgs.nixlore.dev>
-In-Reply-To: <464534@nixpkgs.nixlore.dev>
-References: <464534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.7.1 -> 4.7.2
+Date: Tue, 25 Nov 2025 10:55:23 +0000
+Message-ID: <464309.c3575028730@nixpkgs.nixlore.dev>
+In-Reply-To: <464309@nixpkgs.nixlore.dev>
+References: <464309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464534#issuecomment-3575026591
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464309#issuecomment-3575028730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-successfully built `pkgsMusl.systemd`.
+Successfully created backport PR for `release-25.05`:
+- #464891
