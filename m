@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecs-agent: 1.100.1 -> 1.101.0
-Date: Tue, 25 Nov 2025 01:25:59 +0000
-Message-ID: <464764.patch.d6dd0625b232@nixpkgs.nixlore.dev>
-In-Reply-To: <464764@nixpkgs.nixlore.dev>
-References: <464764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {ebtks,n3,inormalize}: update and fix build with CMake >= 4
+Date: Tue, 25 Nov 2025 01:26:16 +0000
+Message-ID: <464751.c3573395090@nixpkgs.nixlore.dev>
+In-Reply-To: <464751@nixpkgs.nixlore.dev>
+References: <464751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464764/commits/d6dd0625b232e03a9d7108ea388a73f8bca3125a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464751#issuecomment-3573395090
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecs-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ec/ecs-agent/package.nix b/pkgs/by-name/ec/ecs-agent/package.nix
-index 57f8ecbe0cd6..68ea04afc13b 100644
---- a/pkgs/by-name/ec/ecs-agent/package.nix
-+++ b/pkgs/by-name/ec/ecs-agent/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "amazon-ecs-agent";
--  version = "1.100.1";
-+  version = "1.101.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aws";
-     repo = "amazon-ecs-agent";
--    hash = "sha256-APkYhq4HGxgCNUWaaj5/xK6AwwUZAW4aom48ADd4R7g=";
-+    hash = "sha256-1+SWffCxmbYf8hUUazrRds7bRwPX11b1HumaCAizsOQ=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464751`
+Commit: `8f29f5abb64ab20c83be890bc0384dcd1c83a8dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- arguments
+- ebtks
+- inormalize
+- n3
