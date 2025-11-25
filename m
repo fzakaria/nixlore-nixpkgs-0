@@ -1,64 +1,39 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] intel-ipsec-mb: fix sourceRoot
+Subject: [PATCH 1/1] jami: 20251106.0 -> 20251124.0
 Date: Tue, 25 Nov 2025 10:52:39 +0000
-Message-ID: <464888.patch.019ebb771b15@nixpkgs.nixlore.dev>
-In-Reply-To: <464888@nixpkgs.nixlore.dev>
-References: <464888@nixpkgs.nixlore.dev>
+Message-ID: <464889.patch.76f38fd0562f@nixpkgs.nixlore.dev>
+In-Reply-To: <464889@nixpkgs.nixlore.dev>
+References: <464889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464888/commits/019ebb771b1574eaa96216c04d3b7ac26dcd3f4f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464889/commits/76f38fd0562f7046a3139756364b01a830ab1b32
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/intel-ipsec-mb/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ja/jami/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-ipsec-mb/package.nix b/pkgs/by-name/in/intel-ipsec-mb/package.nix
-index b7a503daca89..0b713d3a0f48 100644
---- a/pkgs/by-name/in/intel-ipsec-mb/package.nix
-+++ b/pkgs/by-name/in/intel-ipsec-mb/package.nix
-@@ -5,18 +5,18 @@
-   nasm,
- }:
+diff --git a/pkgs/by-name/ja/jami/package.nix b/pkgs/by-name/ja/jami/package.nix
+index e48cc2f146cf..05a221df4cc7 100644
+--- a/pkgs/by-name/ja/jami/package.nix
++++ b/pkgs/by-name/ja/jami/package.nix
+@@ -64,14 +64,14 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "intel-ipsec-mb";
-   version = "2.0.1";
+ stdenv.mkDerivation rec {
+   pname = "jami";
+-  version = "20251106.0";
++  version = "20251124.0";
  
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "intel-ipsec-mb";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-k/NoPMKbiWZ25tdomsPpv2gfhQuBHxzX6KRT1UY88Ko=";
+   src = fetchFromGitLab {
+     domain = "git.jami.net";
+     owner = "savoirfairelinux";
+     repo = "jami-client-qt";
+     rev = "stable/${version}";
+-    hash = "sha256-myL/vQrZltBGh/JRGq/GHFFoDLHYMvW4BLeLdIIzmo8=";
++    hash = "sha256-IQA6V0Sl+xhuit9kySpsSAS/a0GOsiT+ysYET91/gmc=";
+     fetchSubmodules = true;
    };
  
--  sourceRoot = "source/lib";
-+  sourceRoot = "${finalAttrs.src.name}/lib";
- 
-   nativeBuildInputs = [ nasm ];
- 
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     "NOLDCONFIG=y"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Intel Multi-Buffer Crypto for IPsec Library";
-     longDescription = ''
-       Intel Multi-Buffer Crypto for IPsec Library provides software crypto
-@@ -34,8 +34,8 @@ stdenv.mkDerivation rec {
-       and MPEG DRM.
-     '';
-     homepage = "https://github.com/intel/intel-ipsec-mb";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     platforms = [ "x86_64-linux" ];
-     maintainers = [ ];
-   };
--}
-+})
