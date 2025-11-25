@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undollar: 1.0.0-unstable-2018-09-14 -> 0-unstable-2018-09-14
-Date: Tue, 25 Nov 2025 03:06:17 +0000
-Message-ID: <464739.rc2558406541@nixpkgs.nixlore.dev>
-In-Reply-To: <464739.patch.ebb1495bc3f6@nixpkgs.nixlore.dev>
-References: <464739@nixpkgs.nixlore.dev> <464739.patch.ebb1495bc3f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbox: 1.7.8 -> 1.7.9
+Date: Tue, 25 Nov 2025 03:06:58 +0000
+Message-ID: <464778.merged.1764040018@nixpkgs.nixlore.dev>
+In-Reply-To: <464778@nixpkgs.nixlore.dev>
+References: <464778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464739#discussion_r2558406541
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464778
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/undollar/package.nix b/pkgs/by-name/un/undollar/package.nix
-> @@ -3,11 +3,12 @@
-> [...]
->    nodejs,
-> +  nix-update-script,
->  }:
->  
->  stdenvNoCC.mkDerivation {
->    pname = "undollar";
-> -  version = "1.0.0-unstable-2018-09-14";
-> +  version = "0-unstable-2018-09-14";
-
-https://github.com/xtyrrell/undollar/blob/master/package.json#L3
+Merged into master as a5265560ed3590b4d4814f112ed1ae5c3dc8ea07.
