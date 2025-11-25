@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl, fetchgit: use `__structuredAttrs = true` and pass `curlOptsList` and `sparseCheckout` as lists
-Date: Tue, 25 Nov 2025 22:00:59 +0000
-Message-ID: <464475.c3577754748@nixpkgs.nixlore.dev>
-In-Reply-To: <464475@nixpkgs.nixlore.dev>
-References: <464475@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.aggdraw
+Date: Tue, 25 Nov 2025 22:16:36 +0000
+Message-ID: <464244.c3577819369@nixpkgs.nixlore.dev>
+In-Reply-To: <464244@nixpkgs.nixlore.dev>
+References: <464244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475#issuecomment-3577754748
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464244#issuecomment-3577819369
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of having conditionals here - would it be an option to just set `__structuredAttrs = true` for `fetchurl` all the time?
-
-Applied.
+Got hit by this too due to [hydrus](https://github.com/NixOS/nixpkgs/blob/5ae3b07d8d6527c42f17c876e404993199144b6a/pkgs/by-name/hy/hydrus/package.nix#L71) intransitively depending on it (via `psd-tools`).
