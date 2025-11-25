@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchao: fix pname
-Date: Tue, 25 Nov 2025 15:30:18 +0000
-Message-ID: <464828.merged.1764084618@nixpkgs.nixlore.dev>
-In-Reply-To: <464828@nixpkgs.nixlore.dev>
-References: <464828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] unison: 2.53.7 -> 2.53.8
+Date: Tue, 25 Nov 2025 15:32:16 +0000
+Message-ID: <464960.r3505665565@nixpkgs.nixlore.dev>
+In-Reply-To: <464960@nixpkgs.nixlore.dev>
+References: <464960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464828
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464960#pullrequestreview-3505665565
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41ed4842dbbcb1600f2d228072d5afbf85dc23d4.
+Approved.
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
