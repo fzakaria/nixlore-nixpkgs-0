@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_aws-nuke_3.55.0_=E2=86=92_3.61.0?=
-Date: Tue, 25 Nov 2025 08:30:51 +0000
-Message-ID: <462443.closed.1764059451@nixpkgs.nixlore.dev>
-In-Reply-To: <462443@nixpkgs.nixlore.dev>
-References: <462443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.5.9 -> 0.6.0
+Date: Tue, 25 Nov 2025 09:45:48 +0000
+Message-ID: <462441.r3504205514@nixpkgs.nixlore.dev>
+In-Reply-To: <462441@nixpkgs.nixlore.dev>
+References: <462441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462443
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462441#pullrequestreview-3504205514
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Vuks69 <Vuks69@users.noreply.github.com>
