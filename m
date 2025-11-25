@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unixODBCDrivers.psql: 17.00.0006 -> 17.00.0007
-Date: Tue, 25 Nov 2025 00:34:03 +0000
-Message-ID: <464753.patch.57ad3ddfd981@nixpkgs.nixlore.dev>
-In-Reply-To: <464753@nixpkgs.nixlore.dev>
-References: <464753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mpris-notifier: 0.2.0 -> 0.2.1
+Date: Tue, 25 Nov 2025 00:34:34 +0000
+Message-ID: <464754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464753/commits/57ad3ddfd98128f30abc14eac7b4479b77d7be6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/psqlodbc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #464491.
 
-diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
-index 09543fac64c1..64428c0ba552 100644
---- a/pkgs/by-name/ps/psqlodbc/package.nix
-+++ b/pkgs/by-name/ps/psqlodbc/package.nix
-@@ -18,13 +18,13 @@ assert lib.xor withLibiodbc withUnixODBC;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "psqlodbc";
--  version = "17.00.0006";
-+  version = "17.00.0007";
- 
-   src = fetchFromGitHub {
-     owner = "postgresql-interfaces";
-     repo = "psqlodbc";
-     tag = "REL-${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-iu1PWkfOyWtMmy7/8W+acu8v+e8nUPkCIHtVNZ8HzRg=";
-+    hash = "sha256-KlAGA+oNV/jJpcDJNGzsq/n55QKhUwTwhfNJ6QL6Pas=";
-   };
- 
-   buildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464754
+base-commit: eb7ae6faf5f08aaf0a4ffdef85ee08dd9f69b0f4
