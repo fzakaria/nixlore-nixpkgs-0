@@ -1,26 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: fetch stdio patch to fix systemd procfs interactions
-Date: Tue, 25 Nov 2025 11:36:01 +0000
-Message-ID: <464534.rc2559663184@nixpkgs.nixlore.dev>
-In-Reply-To: <464534.rc2559543227@nixpkgs.nixlore.dev>
-References: <464534@nixpkgs.nixlore.dev> <464534.rc2559543227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: 1.45 -> 1.46
+Date: Tue, 25 Nov 2025 11:36:07 +0000
+Message-ID: <464429.r3504671414@nixpkgs.nixlore.dev>
+In-Reply-To: <464429@nixpkgs.nixlore.dev>
+References: <464429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464534#discussion_r2559663184
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464429#pullrequestreview-3504671414
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-> @@ -94,6 +94,13 @@ stdenv.mkDerivation rec {
->        url = "https://www.openwall.com/lists/musl/2025/02/13/1/2";
->        hash = "sha256-BiD87k6KTlLr4ep14rUdIZfr2iQkicBYaSTq+p6WBqE=";
->      })
-> +    (fetchurl {
-> +      # required for systemd user namespacing and oomd to work correctly on musl
-> +      # drop next release
-> +      name = "stdio-skip-empty-iovec-when-buffering-is-disabled.patch";
-> +      url = "https://git.musl-libc.org/cgit/musl/patch/?id=fde29c04adbab9d5b081bf6717b5458188647f1c";
+Approved.
 
-GitHub-generated patches have the same problem, so vendor the patch.
+Reviewed-by: wineee <wineee@users.noreply.github.com>
