@@ -1,41 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stayrtr: 0.6.2 -> 0.6.3
-Date: Tue, 25 Nov 2025 19:01:10 +0000
-Message-ID: <465023.patch.9802b350905a@nixpkgs.nixlore.dev>
-In-Reply-To: <465023@nixpkgs.nixlore.dev>
-References: <465023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mdbook_0.4.52_=E2=86=92_0.5.1?=
+Date: Tue, 25 Nov 2025 19:02:13 +0000
+Message-ID: <465024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465023/commits/9802b350905ae272613e2e4dc7198f43f72060e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465024
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stayrtr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/st/stayrtr/package.nix b/pkgs/by-name/st/stayrtr/package.nix
-index d36392b7beca..7d68e599c015 100644
---- a/pkgs/by-name/st/stayrtr/package.nix
-+++ b/pkgs/by-name/st/stayrtr/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule rec {
-   pname = "stayrtr";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "bgp";
-     repo = "stayrtr";
-     rev = "v${version}";
--    hash = "sha256-QdPp+AHOVn/L4lArhwUNNu3OP2ALEFzs/hVnfSxaEbg=";
-+    hash = "sha256-WZsRewstMITRxtBwaaIxmFV2wbSeIhARo/+X5JgG2E8=";
-   };
--  vendorHash = "sha256-m1CHpmTUQVkBjkjg2bjl9llU1Le1GLRKKLGT4h7MbnE=";
-+  vendorHash = "sha256-ACfCBbW42tic/m86/pAUquqzK1k05VUtH61mRD4Hu+4=";
- 
-   ldflags = [
-     "-s"
+- Unstable (26.05)
+
+### Package name
+
+mdbook
+
+### Upstream version
+
+0.5.1
+
+### Nixpkgs version
+
+0.4.52
+
+### Changelog
+
+https://github.com/rust-lang/mdBook/blob/master/CHANGELOG.md#mdbook-051
+
+### Additional context
+
+This is a breaking change.
+All mdbook preprocessors which are not updated will break.
+
+### Notify maintainers
+
+@matthiasbeyer 
+@Frostman 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465024
