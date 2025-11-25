@@ -1,95 +1,59 @@
-From: "Aridor2006" <Aridor2006@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet10: not possible to run dotnet9 projects (can't find net core app 9)
-Date: Tue, 25 Nov 2025 00:04:39 +0000
-Message-ID: <464575.c3573217910@nixpkgs.nixlore.dev>
-In-Reply-To: <464575@nixpkgs.nixlore.dev>
-References: <464575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildDotnetModule: add dontPublish flag
+Date: Tue, 25 Nov 2025 00:06:08 +0000
+Message-ID: <464749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464575#issuecomment-3573217910
-X-GitHub-Login: Aridor2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464749
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: What seems to fix it for me everywhere is having a global.json present like this: `{"sdk":{"version":"8.0.416","rollForward":"latestFeature"}}`
+Fixes: #464128
 
-Having the same problem with both dotnet test and dotnet run. Dotnet build works. Before I had only sdk_8_0 and sdk_9_0 and I was able to build and run both net8.0 and net9.0 projects. Adding sdk_10_0 breaks both net8.0 and net9.0 projects, while 10 still works. It seems like the runtime is following the symlink to the 10 installation instead of using the combined one.
+Cc: @NixOS/dotnet
 
-I have it configured like this in home manager. Interestingly on x64 linux I can get dotnet test to work by setting the following env variables:
+We could make this default to true when `packNuget` is set, but that's more of a breaking change, and possibly unintuitive.
 
-- MSBUILDALWAYSOVERWRITEREADONLYFILES=1
-- MSBUILDTERMINALLOGGER=false
+## Things done
 
-However that doesn't work on aarch64 Darwin.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-  packages.dotnetSdks = pkgs.buildEnv {
-    name = "dotnetSdks";
-    paths = [
-      (with pkgs.dotnetCorePackages;
-        combinePackages [
-          sdk_8_0
-          sdk_9_0
-          sdk_10_0
-        ])
-    ];
-  };
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
+---
 
-Dotnet Info:
+Add a :+1: [reaction] to [pull requests you find important].
 
-```
-NET SDK:
- Version:           10.0.100
- Commit:            b0f34d51fc
- Workload version:  10.0.100-manifests.4eab3e0f
- MSBuild version:   18.0.2+b0f34d51f
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Runtime Environment:
- OS Name:     Mac OS X
- OS Version:  26.1
- OS Platform: Darwin
- RID:         osx-arm64
- Base Path:   /nix/store/yh9k2dkcl4w85mw7fahzq5mjvk0w7kx4-dotnet-sdk-10.0.100/share/dotnet/sdk/10.0.100/
-
-.NET workloads installed:
-There are no installed workloads to display.
-Configured to use workload sets when installing new manifests.
-No workload sets are installed. Run "dotnet workload restore" to install a workload set.
-
-Host:
-  Version:      10.0.0
-  Architecture: arm64
-  Commit:       b0f34d51fc
-
-.NET SDKs installed:
-  8.0.416 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/sdk]
-  9.0.307 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/sdk]
-  10.0.100 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/sdk]
-
-.NET runtimes installed:
-  Microsoft.AspNetCore.App 8.0.22 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/shared/Microsoft.AspNetCore.App]
-  Microsoft.AspNetCore.App 9.0.11 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/shared/Microsoft.AspNetCore.App]
-  Microsoft.AspNetCore.App 10.0.0 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/shared/Microsoft.AspNetCore.App]
-  Microsoft.NETCore.App 8.0.22 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/shared/Microsoft.NETCore.App]
-  Microsoft.NETCore.App 9.0.11 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/shared/Microsoft.NETCore.App]
-  Microsoft.NETCore.App 10.0.0 [/nix/store/l4h8j4fqwrkv9hzp3l70pcsc95bl7jaj-dotnet-combined/share/dotnet/shared/Microsoft.NETCore.App]
-
-Other architectures found:
-  None
-
-Environment variables:
-  Not set
-
-global.json file:
-  Not found
-
-Learn more:
-  https://aka.ms/dotnet/info
-
-Download .NET:
-  https://aka.ms/dotnet/download
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464749
+base-commit: de3255d9ebab95d73cef7167991a8098083541a9
