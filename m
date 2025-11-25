@@ -1,15 +1,15 @@
-From: "Flexksx" <Flexksx@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_openrgb_0.9_=E2=86=92_1.0rc2?=
-Date: Tue, 25 Nov 2025 20:31:30 +0000
-Message-ID: <464950.c3577469072@nixpkgs.nixlore.dev>
-In-Reply-To: <464950@nixpkgs.nixlore.dev>
-References: <464950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssc: enable strictDeps
+Date: Tue, 25 Nov 2025 20:33:19 +0000
+Message-ID: <465017.merged.1764102799@nixpkgs.nixlore.dev>
+In-Reply-To: <465017@nixpkgs.nixlore.dev>
+References: <465017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464950#issuecomment-3577469072
-X-GitHub-Login: Flexksx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465017
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nixos/nixpkgs/issues/446002 related
+Merged into master as a377fb9518f4e1a24482d147233129df0d94dd96.
