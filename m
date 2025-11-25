@@ -1,39 +1,77 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] cinnamon-session: 6.4.2 -> 6.6.0
-Date: Tue, 25 Nov 2025 15:49:50 +0000
-Message-ID: <464969.patch.cd35952fcd9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] cinnamon-settings-daemon: 6.4.3 -> 6.6.0
+Date: Tue, 25 Nov 2025 15:49:51 +0000
+Message-ID: <464969.patch.22e57ab3997a@nixpkgs.nixlore.dev>
 In-Reply-To: <464969@nixpkgs.nixlore.dev>
 References: <464969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464969/commits/cd35952fcd9abdf038808865cd8b7da08f0e6257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464969/commits/22e57ab3997ab7269c3b6f99485fe17dcbf2e291
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-session/compare/6.4.2...6.6.0
+https://github.com/linuxmint/cinnamon-settings-daemon/compare/6.4.3...6.6.0
 ---
- pkgs/by-name/ci/cinnamon-session/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ci/cinnamon-settings-daemon/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon-session/package.nix b/pkgs/by-name/ci/cinnamon-session/package.nix
-index 35268a0d0033..f71ebdc94011 100644
---- a/pkgs/by-name/ci/cinnamon-session/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-session/package.nix
-@@ -33,13 +33,13 @@ let
- in
+diff --git a/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix b/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
+index ac136d982534..bf945c37a808 100644
+--- a/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
++++ b/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
+@@ -8,16 +8,13 @@
+   gtk3,
+   lcms2,
+   libcanberra-gtk3,
+-  libgnomekbd,
+   libnotify,
+-  libxklavier,
+   wrapGAppsHook3,
+   pkg-config,
+   lib,
+   stdenv,
+   systemd,
+   upower,
+-  dconf,
+   cups,
+   polkit,
+   librsvg,
+@@ -33,13 +30,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "cinnamon-session";
--  version = "6.4.2";
+   pname = "cinnamon-settings-daemon";
+-  version = "6.4.3";
 +  version = "6.6.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon-session";
+     repo = "cinnamon-settings-daemon";
      tag = version;
--    hash = "sha256-zv1X1MLZBg+Bayd4hjsmrdXkFTRkH4kz7PJe6mFTBqc=";
-+    hash = "sha256-16bBehc8NuPd9vr/J7Y5MoVsqOBQWzh63pzQZ96O0vs=";
+-    hash = "sha256-L7+OgymYoYBdprw66RW8tiGA7XGWjTBpDpXhli8Fjoo=";
++    hash = "sha256-Ho7L4BqLJ0Vz9+ZijZ8ZhQr1NJmGVf8JWtUpplx1JF0=";
    };
  
-   buildInputs = [
+   patches = [
+@@ -54,12 +51,9 @@ stdenv.mkDerivation rec {
+     gsettings-desktop-schemas
+     lcms2
+     libcanberra-gtk3
+-    libgnomekbd
+     libnotify
+-    libxklavier
+     systemd
+     upower
+-    dconf
+     cups
+     polkit
+     librsvg
+@@ -67,7 +61,6 @@ stdenv.mkDerivation rec {
+     xorg.libXext
+     xorg.libX11
+     xorg.libXi
+-    xorg.libXfixes
+     fontconfig
+     nss
+     libgudev
