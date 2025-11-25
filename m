@@ -1,15 +1,21 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-kyocera-ecosys-m552x-p502x: fix URL & change maintainer
-Date: Tue, 25 Nov 2025 10:35:25 +0000
-Message-ID: <464716.c3574953102@nixpkgs.nixlore.dev>
-In-Reply-To: <464716@nixpkgs.nixlore.dev>
-References: <464716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ci/pinned: update
+Date: Tue, 25 Nov 2025 10:35:54 +0000
+Message-ID: <464877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464716#issuecomment-3574953102
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, I just forced pushed the branch just as you tried to merge it, I hope this doesn't cause any issues. I just rebased it on the branch-off point of 25.11, so I can already deploy it to my Laptop in preperation for the 25.11 release, no change otherwise.
+Bot-based backport to `release-25.05`, triggered by a label in #464869.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464877
+base-commit: 9790ef2052b859a9130303dc9d746b1f2c94b809
