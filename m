@@ -1,19 +1,21 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tokei: 13.0.0-alpha.9 -> 13.0.0
-Date: Tue, 25 Nov 2025 17:42:16 +0000
-Message-ID: <464994.r3506187925@nixpkgs.nixlore.dev>
-In-Reply-To: <464994@nixpkgs.nixlore.dev>
-References: <464994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] python313Packages.optype: 0.14.0 -> 0.14.0-unstable-2025-11-10
+Date: Tue, 25 Nov 2025 17:42:38 +0000
+Message-ID: <465001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464994#pullrequestreview-3506187925
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465001
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #463438.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465001
+base-commit: 4ecce935c76666f11d994e8db7ffc7a44ba3ab83
