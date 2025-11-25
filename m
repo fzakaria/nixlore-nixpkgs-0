@@ -1,39 +1,36 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/merge-group: make check & build required
-Date: Tue, 25 Nov 2025 15:48:53 +0000
-Message-ID: <464968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/merge-group: make check & build required
+Date: Tue, 25 Nov 2025 15:48:54 +0000
+Message-ID: <464968.patch.2dd1eca32b17@nixpkgs.nixlore.dev>
+In-Reply-To: <464968@nixpkgs.nixlore.dev>
+References: <464968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464968/commits/2dd1eca32b17556fcccec3a396c00e858d5235a0
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These jobs were [recently introduced](https://github.com/NixOS/nixpkgs/pull/460726) into the merge queue - but I forgot to make them actually required. They sometimes fail - but the PR is still merged. Dumb.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These jobs were recently introduced into the merge queue - but I forgot
+to make them actually required. They sometimes fail - but the PR is
+still merged. Dumb.
 ---
+ .github/workflows/merge-group.yml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464968
-base-commit: fc34e9066044da6e6207923fc02bd6d025c9ca7a
+diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+index 277d9c268825..3bcb0891b145 100644
+--- a/.github/workflows/merge-group.yml
++++ b/.github/workflows/merge-group.yml
+@@ -111,8 +111,10 @@ jobs:
+     if: github.event_name != 'pull_request' && always()
+     # Modify this list to add or remove jobs from required status checks.
+     needs:
++      - check
+       - lint
+       - eval
++      - build
+     runs-on: ubuntu-slim
+     permissions:
+       statuses: write
