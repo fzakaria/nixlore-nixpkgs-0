@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deepface: 0.0.95 -> 0.0.96
-Date: Tue, 25 Nov 2025 08:38:26 +0000
-Message-ID: <464846.patch.dc6c475a965b@nixpkgs.nixlore.dev>
-In-Reply-To: <464846@nixpkgs.nixlore.dev>
-References: <464846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.slack-sdk: 3.38.0 -> 3.39.0
+Date: Tue, 25 Nov 2025 08:38:58 +0000
+Message-ID: <464557.c3574392055@nixpkgs.nixlore.dev>
+In-Reply-To: <464557@nixpkgs.nixlore.dev>
+References: <464557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464846/commits/dc6c475a965bfb4e2d38bfcabcde70fbb15a4755
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464557#issuecomment-3574392055
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deepface/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/deepface/default.nix b/pkgs/development/python-modules/deepface/default.nix
-index 08913d0bacc8..9aa1bd3f5473 100644
---- a/pkgs/development/python-modules/deepface/default.nix
-+++ b/pkgs/development/python-modules/deepface/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "deepface";
--  version = "0.0.95";
-+  version = "0.0.96";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "serengil";
-     repo = "deepface";
-     tag = "v${version}";
--    hash = "sha256-BLbDW/NBeLKFcijMSeYfYxSFmqfG8WYHbVQpFyvMEZY=";
-+    hash = "sha256-UusTzMZl7ITKFbMTZI457Y2K9knO2U1n9LurJZhUJ0A=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464557`
+Commit: `0c94d2d9d84c46f1153ce9b8a84aee919c09dfa5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- home-assistant-component-tests.slack
+- ntfy
+- ntfy.dist
+- prowler
+- prowler.dist
+- python312Packages.slack-bolt
+- python312Packages.slack-bolt.dist
+- python312Packages.slack-sdk
+- python312Packages.slack-sdk.dist
+- python313Packages.slack-bolt
+- python313Packages.slack-bolt.dist
+- python313Packages.slack-sdk
+- python313Packages.slack-sdk.dist
