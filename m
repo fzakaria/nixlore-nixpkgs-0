@@ -1,35 +1,38 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.licenses.x11NoPermitPersons: add
-Date: Tue, 25 Nov 2025 10:19:18 +0000
-Message-ID: <464872.patch.166cc0717967@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libxinerama: resolve license todo
+Date: Tue, 25 Nov 2025 10:19:19 +0000
+Message-ID: <464872.patch.98a85d16e17f@nixpkgs.nixlore.dev>
 In-Reply-To: <464872@nixpkgs.nixlore.dev>
 References: <464872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464872/commits/166cc0717967c3288f857a082639c0c61df51b7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464872/commits/98a85d16e17fbf1cee816a597553a9b4f87102bc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e68960d7ca1b5a78352d5b3786a3409f832e809)
----
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+X11-no-permit-persons got accepted upstream:
+https://github.com/spdx/license-list-XML/pull/2877
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 5dcf1a781f4f..b67421054e8b 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -1520,6 +1520,11 @@ lib.mapAttrs mkLicense (
-       fullName = "X11 License";
-     };
- 
-+    x11NoPermitPersons = {
-+      spdxId = "X11-no-permit-persons";
-+      fullName = "X11 no permit persons clause";
-+    };
-+
-     xerox = {
-       spdxId = "Xerox";
-       fullName = "Xerox License";
+(cherry picked from commit 37a749b64acca6046a3b0d84493323fd0a77b620)
+---
+ pkgs/by-name/li/libxinerama/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/libxinerama/package.nix b/pkgs/by-name/li/libxinerama/package.nix
+index 8708e49b3dec..824fc9e937d6 100644
+--- a/pkgs/by-name/li/libxinerama/package.nix
++++ b/pkgs/by-name/li/libxinerama/package.nix
+@@ -57,10 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = with lib.licenses; [
+       mit
+       mitOpenGroup
+-      # TODO: change this to a new license depending on if this
+-      # https://github.com/spdx/license-list-XML/issues/2831
+-      # actually creates a new license or just new markup for X11
+-      x11
++      x11NoPermitPersons
+     ];
+     maintainers = [ ];
+     pkgConfigModules = [ "xinerama" ];
