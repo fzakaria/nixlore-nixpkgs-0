@@ -1,15 +1,15 @@
-From: "MGibson1" <MGibson1@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gnomeExtensions.bluetooth-battery-meter_32_?= =?utf-8?q?=E2=86=92_40?=
-Date: Mon, 24 Nov 2025 20:54:04 +0000
-Message-ID: <461956.closed.1764017644@nixpkgs.nixlore.dev>
-In-Reply-To: <461956@nixpkgs.nixlore.dev>
-References: <461956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: revert default PIE changes
+Date: Tue, 25 Nov 2025 02:02:37 +0000
+Message-ID: <461615.c3573464227@nixpkgs.nixlore.dev>
+In-Reply-To: <461615@nixpkgs.nixlore.dev>
+References: <461615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461956
-X-GitHub-Login: MGibson1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461615#issuecomment-3573464227
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@matdibu https://nixpk.gs/pr-tracker.html?pr=461615 is a useful tool to track the progress of a PR to the channels.
