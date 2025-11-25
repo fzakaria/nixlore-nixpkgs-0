@@ -1,15 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jocalsend
-Date: Tue, 25 Nov 2025 15:58:45 +0000
-Message-ID: <462862.c3576370028@nixpkgs.nixlore.dev>
-In-Reply-To: <462862@nixpkgs.nixlore.dev>
-References: <462862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nix-prefetch-pijul:_always_output_=E2=80=9Cstat?= =?utf-8?q?e=E2=80=9D_(Pijul=E2=80=99s_stable_reference)?=
+Date: Tue, 25 Nov 2025 16:12:46 +0000
+Message-ID: <462758.rc2560598136@nixpkgs.nixlore.dev>
+In-Reply-To: <462758.rc2557112160@nixpkgs.nixlore.dev>
+References: <462758@nixpkgs.nixlore.dev> <462758.rc2557112160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462862#issuecomment-3576370028
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462758#discussion_r2560598136
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-25.05 is still supported until the end of the year.
+> diff --git a/pkgs/build-support/fetchpijul/nix-prefetch-pijul b/pkgs/build-support/fetchpijul/nix-prefetch-pijul
+> @@ -100,6 +100,11 @@ if [ -z "$final_path" ]; then
+>  
+>  	cd "$tmp_clone"
+>  	pijul clone $clone_args "$remote" "$name"
+> +	# State is a stable reference for the patchset — regardless of patch
+> +	# order — so it’s value would be useful to other scripts
+> +	if [ -z "$state" ]; then
+> +		state="$(pijul log --repository "$tmp_clone/$name" --state --limit 1 | grep "State:" | cut -d" " -f2 | tr -d "[:space:]")"
+
+I wouldn't sweat the dependency size. I'm ok with the cut version too -- I just like simpler.
