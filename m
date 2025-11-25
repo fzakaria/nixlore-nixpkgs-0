@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] ocamlPackages.{alcotest,algaeff,alsa,ancient,angstrom,ansiterminal,ao,arg-complete,argon2,arp,asai,asetmap,asn1-combinators,awa}: small cleaning
-Date: Tue, 25 Nov 2025 12:44:41 +0000
-Message-ID: <464722.rc2559862732@nixpkgs.nixlore.dev>
-In-Reply-To: <464722.rc2558945032@nixpkgs.nixlore.dev>
-References: <464722@nixpkgs.nixlore.dev> <464722.rc2558945032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 18.6.0 -> 18.6.2
+Date: Tue, 25 Nov 2025 12:45:29 +0000
+Message-ID: <464896.c3575477986@nixpkgs.nixlore.dev>
+In-Reply-To: <464896@nixpkgs.nixlore.dev>
+References: <464896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464722#discussion_r2559862732
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464896#issuecomment-3575477986
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
-> @@ -11,13 +11,15 @@
-> [...]
-> +buildDunePackage (finalAttrs: {
->    pname = "alcotest";
->    version = "1.9.1";
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-${version}.tbz";
-> -    hash = "sha256-HinDtB1DKQYhBbcj39o6/4a4zvXnx1ANDkkfxf145II=";
-> +  src = fetchFromGitHub {
-
-I think this case is covered in the manual: https://nixos.org/manual/nixpkgs/stable/#sec-language-ocaml-packaging
+Given your comment on Matrix I'm not sure what to do here, we can merge this from my side, but is this the right way to go?
