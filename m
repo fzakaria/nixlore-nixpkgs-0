@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bazinga9000" <Bazinga9000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-plugins: 0.2.3 -> 0.3.4
-Date: Tue, 25 Nov 2025 05:05:38 +0000
-Message-ID: <464808.patch.907247a65369@nixpkgs.nixlore.dev>
-In-Reply-To: <464808@nixpkgs.nixlore.dev>
-References: <464808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balatro: add curl to LD_LIBRARY_PATH
+Date: Tue, 25 Nov 2025 05:11:14 +0000
+Message-ID: <464807.c3573809569@nixpkgs.nixlore.dev>
+In-Reply-To: <464807@nixpkgs.nixlore.dev>
+References: <464807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464808/commits/907247a65369b71631bd9426fb625369287d0069
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464807#issuecomment-3573809569
+X-GitHub-Login: Bazinga9000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+﻿
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+﻿
+Command: `nixpkgs-review`
+Commit: `6def0d35a39fe084a0a13670165a52bc4b80635a`
+﻿
 ---
- pkgs/by-name/md/mdbook-plugins/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/md/mdbook-plugins/package.nix b/pkgs/by-name/md/mdbook-plugins/package.nix
-index 4ab03088820b..a55b550db544 100644
---- a/pkgs/by-name/md/mdbook-plugins/package.nix
-+++ b/pkgs/by-name/md/mdbook-plugins/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdbook-plugins";
--  version = "0.2.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "RustForWeb";
-     repo = "mdbook-plugins";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IyIUJH5pbuvDarQf7yvrStMIb5HdimudYF+Tq/+OtvY=";
-+    hash = "sha256-28Olgft2IQvvJEQ9oqj5o96MT8rILUESQiTOtpc2xLw=";
-   };
- 
--  cargoHash = "sha256-/UM85Lhq52MFTjczPRuXENPJOQkjiHLWGPPW/VD9kBQ=";
-+  cargoHash = "sha256-5Mok7E85DKmo0NIdUZJhinLCWKk+G0tIBKcTy71kUxk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  :white_check_mark: 1 package built:
+
+- balatro
