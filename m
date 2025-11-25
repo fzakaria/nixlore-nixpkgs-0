@@ -1,37 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbeautify: 2.27.0 -> 3.1.1
-Date: Tue, 25 Nov 2025 11:08:17 +0000
-Message-ID: <437876.c3575077619@nixpkgs.nixlore.dev>
-In-Reply-To: <437876@nixpkgs.nixlore.dev>
-References: <437876@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jellyfin-media-player
+Date: Tue, 25 Nov 2025 11:44:07 +0000
+Message-ID: <437865.c3575241570@nixpkgs.nixlore.dev>
+In-Reply-To: <437865@nixpkgs.nixlore.dev>
+References: <437865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437876#issuecomment-3575077619
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437865#issuecomment-3575241570
+X-GitHub-Login: TheStachelfisch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> jellyfin-media-player qt6 branch https://github.com/mio-19/nurpkgs/tree/bba2f2e4f1459ac2c98ff601dbaf1891160fc30a/pkgs/jellyfin-media-player
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 437876`
-Commit: [`f0d4870ef50bc9cd6ef47d8dd7c15d74bfa6ec04`](https://github.com/NixOS/nixpkgs/commit/f0d4870ef50bc9cd6ef47d8dd7c15d74bfa6ec04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0d4870ef50bc9cd6ef47d8dd7c15d74bfa6ec04..pull/437876/head))
-Merge: [`0bcac2be8af3324ed5da8aba869f65a8ff575928`](https://github.com/NixOS/nixpkgs/commit/0bcac2be8af3324ed5da8aba869f65a8ff575928)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19667195224
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- xcbeautify
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- xcbeautify
+Jellyfin Media Player's QT6 PR has now been merged into master. So once a new release lands it can be updated in NixPkgs too.
+Until then it might be worthwhile updating your NUR to include the new merged PR in master.
+See https://github.com/jellyfin/jellyfin-media-player/pull/599
