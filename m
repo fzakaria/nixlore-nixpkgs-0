@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] files-cli: 2.15.139 -> 2.15.152
-Date: Tue, 25 Nov 2025 06:41:14 +0000
-Message-ID: <464732.c3573988661@nixpkgs.nixlore.dev>
-In-Reply-To: <464732@nixpkgs.nixlore.dev>
-References: <464732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changie: 1.23.0 -> 1.24.0
+Date: Tue, 25 Nov 2025 06:43:03 +0000
+Message-ID: <464787.c3573993189@nixpkgs.nixlore.dev>
+In-Reply-To: <464787@nixpkgs.nixlore.dev>
+References: <464787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464732#issuecomment-3573988661
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464787#issuecomment-3573993189
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 464787`
+Commit: `f65dfadea82b4758302bac4d462f68454ff6a7fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- changie
