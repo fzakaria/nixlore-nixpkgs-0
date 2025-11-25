@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harbor-cli: 0.0.14 -> 0.0.15
-Date: Tue, 25 Nov 2025 22:19:20 +0000
-Message-ID: <465043.merged.1764109160@nixpkgs.nixlore.dev>
-In-Reply-To: <465043@nixpkgs.nixlore.dev>
-References: <465043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: 0.36.1 -> 0.36.2
+Date: Tue, 25 Nov 2025 22:20:58 +0000
+Message-ID: <465022.merged.1764109258@nixpkgs.nixlore.dev>
+In-Reply-To: <465022@nixpkgs.nixlore.dev>
+References: <465022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465022
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15ea4e03ac511f30ba1a62c96be76e66fb363708.
+Merged into master as f2507a922ddfae38b00dffe042d68c43629935ae.
