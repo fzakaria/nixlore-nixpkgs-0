@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicode-paracode: use unicode-character-database for UnicodeData.txt
-Date: Tue, 25 Nov 2025 10:51:30 +0000
-Message-ID: <463967.c3575015355@nixpkgs.nixlore.dev>
-In-Reply-To: <463967@nixpkgs.nixlore.dev>
-References: <463967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wf-recorder: 0.5.0 -> 0.6.0
+Date: Tue, 25 Nov 2025 10:51:54 +0000
+Message-ID: <463657.rc2559524981@nixpkgs.nixlore.dev>
+In-Reply-To: <463657.patch.6ffeea987a52@nixpkgs.nixlore.dev>
+References: <463657@nixpkgs.nixlore.dev> <463657.patch.6ffeea987a52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463967#issuecomment-3575015355
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463657#discussion_r2559524981
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #464887
+> diff --git a/pkgs/by-name/wf/wf-recorder/package.nix b/pkgs/by-name/wf/wf-recorder/package.nix
+
+```suggestion
+  passthru.updateScript = nix-update-script { };
+```
+
+Don't forget to add `nix-update-script` in the attrs on top.
