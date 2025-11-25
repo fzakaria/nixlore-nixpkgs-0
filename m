@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: 0.2.12 -> 0.2.13
-Date: Tue, 25 Nov 2025 10:54:28 +0000
-Message-ID: <464519.r3504499045@nixpkgs.nixlore.dev>
-In-Reply-To: <464519@nixpkgs.nixlore.dev>
-References: <464519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: fetch stdio patch to fix systemd procfs interactions
+Date: Tue, 25 Nov 2025 10:54:46 +0000
+Message-ID: <464534.c3575026591@nixpkgs.nixlore.dev>
+In-Reply-To: <464534@nixpkgs.nixlore.dev>
+References: <464534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464519#pullrequestreview-3504499045
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464534#issuecomment-3575026591
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good now. Thanks.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+successfully built `pkgsMusl.systemd`.
