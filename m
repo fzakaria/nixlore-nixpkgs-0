@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "echozio" <echozio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] piko: init at 0.10.0
-Date: Tue, 25 Nov 2025 14:09:22 +0000
-Message-ID: <460880.rc2560132992@nixpkgs.nixlore.dev>
-In-Reply-To: <460880.patch.5d1508cf5b41@nixpkgs.nixlore.dev>
-References: <460880@nixpkgs.nixlore.dev> <460880.patch.5d1508cf5b41@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 14:53:39 +0000
+Message-ID: <460880.rc2560297745@nixpkgs.nixlore.dev>
+In-Reply-To: <460880.rc2560132992@nixpkgs.nixlore.dev>
+References: <460880@nixpkgs.nixlore.dev> <460880.rc2560132992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460880#discussion_r2560132992
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460880#discussion_r2560297745
+X-GitHub-Login: echozio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "andydunstall";
 > +    repo = "bore";
 
-is it bore or piko?
+I wish I could tell you how that became bore, but I have no idea. Fixed it
