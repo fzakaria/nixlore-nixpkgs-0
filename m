@@ -1,75 +1,117 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] maintainers: drop dlip
-Date: Tue, 25 Nov 2025 18:48:30 +0000
-Message-ID: <465018.patch.2909df07e789@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] maintainers: drop vidbina
+Date: Tue, 25 Nov 2025 18:48:31 +0000
+Message-ID: <465018.patch.c3f0cefacc80@nixpkgs.nixlore.dev>
 In-Reply-To: <465018@nixpkgs.nixlore.dev>
 References: <465018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/2909df07e78920a776ed8b80d27871af58e3c38f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/c3f0cefacc801e45b37d43a94bd932b5362f3533
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2024.
+Inactive since 2021.
 ---
- maintainers/maintainer-list.nix                             | 6 ------
- .../extensions/chenglou92.rescript-vscode/default.nix       | 1 -
- .../chenglou92.rescript-vscode/rescript-editor-analysis.nix | 1 -
- pkgs/by-name/tu/turbo-unwrapped/package.nix                 | 1 -
- 4 files changed, 9 deletions(-)
+ maintainers/maintainer-list.nix                           | 6 ------
+ nixos/modules/programs/digitalbitbox/default.nix          | 1 -
+ pkgs/applications/misc/digitalbitbox/default.nix          | 3 ---
+ pkgs/applications/science/electronics/bitscope/common.nix | 3 ---
+ pkgs/by-name/ch/checkmake/package.nix                     | 1 -
+ pkgs/by-name/ga/ganttproject-bin/package.nix              | 1 -
+ pkgs/by-name/gh/ghorg/package.nix                         | 1 -
+ 7 files changed, 16 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15a6beca563d..b7739b0ec848 100644
+index b7739b0ec848..bb442a17baf2 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -6695,12 +6695,6 @@
-     githubId = 28980797;
-     name = "David Leslie";
+@@ -27447,12 +27447,6 @@
+     github = "victormeriqui";
+     githubId = 1396008;
    };
--  dlip = {
--    email = "dane@lipscombe.com.au";
--    github = "dlip";
--    githubId = 283316;
--    name = "Dane Lipscombe";
+-  vidbina = {
+-    email = "vid@bina.me";
+-    github = "vidbina";
+-    githubId = 335406;
+-    name = "David Asabina";
 -  };
-   dlugoschvincent = {
-     email = "dlugoschvincent@gmail.com";
-     github = "dlugoschvincent";
-diff --git a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix
-index f2e247b2e57f..be00fdce3e53 100644
---- a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix
-@@ -46,7 +46,6 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     description = "Official VSCode plugin for ReScript";
-     homepage = "https://github.com/rescript-lang/rescript-vscode";
-     maintainers = [
--      lib.maintainers.dlip
-       lib.maintainers.jayesh-bhoot
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-diff --git a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix
-index 7232795a8148..6fe449654606 100644
---- a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix
-+++ b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix
-@@ -35,7 +35,6 @@ ocamlPackages.buildDunePackage rec {
-     homepage = "https://github.com/rescript-lang/rescript-vscode";
-     changelog = "https://github.com/rescript-lang/rescript-vscode/releases/tag/${version}";
-     maintainers = with lib.maintainers; [
--      dlip
-       jayesh-bhoot
-       RossSmyth
-     ];
-diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-index 955c1b0b6d76..4f42e006eece 100644
---- a/pkgs/by-name/tu/turbo-unwrapped/package.nix
-+++ b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-@@ -81,7 +81,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/vercel/turborepo/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
--      dlip
-       getchoo
-     ];
-     mainProgram = "turbo";
+   videl = {
+     email = "thibaut.smith@mailbox.org";
+     github = "videl";
+diff --git a/nixos/modules/programs/digitalbitbox/default.nix b/nixos/modules/programs/digitalbitbox/default.nix
+index 73cce23bbaed..f5cb66e2d45b 100644
+--- a/nixos/modules/programs/digitalbitbox/default.nix
++++ b/nixos/modules/programs/digitalbitbox/default.nix
+@@ -36,6 +36,5 @@ in
+ 
+   meta = {
+     doc = ./default.md;
+-    maintainers = with lib.maintainers; [ vidbina ];
+   };
+ }
+diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
+index be81fe704dca..fd805af2cdea 100644
+--- a/pkgs/applications/misc/digitalbitbox/default.nix
++++ b/pkgs/applications/misc/digitalbitbox/default.nix
+@@ -150,9 +150,6 @@ mkDerivation rec {
+     '';
+     homepage = "https://digitalbitbox.com/";
+     license = licenses.mit;
+-    maintainers = with maintainers; [
+-      vidbina
+-    ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/applications/science/electronics/bitscope/common.nix b/pkgs/applications/science/electronics/bitscope/common.nix
+index 890c4cb653e6..b5981e33d2a4 100644
+--- a/pkgs/applications/science/electronics/bitscope/common.nix
++++ b/pkgs/applications/science/electronics/bitscope/common.nix
+@@ -36,9 +36,6 @@ let
+         sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+         license = licenses.unfree;
+         platforms = [ "x86_64-linux" ];
+-        maintainers = with maintainers; [
+-          vidbina
+-        ];
+       }
+       // (attrs.meta or { });
+ 
+diff --git a/pkgs/by-name/ch/checkmake/package.nix b/pkgs/by-name/ch/checkmake/package.nix
+index 51b9fc954e64..c86964de7c83 100644
+--- a/pkgs/by-name/ch/checkmake/package.nix
++++ b/pkgs/by-name/ch/checkmake/package.nix
+@@ -53,7 +53,6 @@ buildGoModule rec {
+     homepage = "https://github.com/mrtazz/checkmake";
+     changelog = "https://github.com/mrtazz/checkmake/releases/tag/${src.rev}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ vidbina ];
+     longDescription = ''
+       checkmake is an experimental tool for linting and checking
+       Makefiles. It may not do what you want it to.
+diff --git a/pkgs/by-name/ga/ganttproject-bin/package.nix b/pkgs/by-name/ga/ganttproject-bin/package.nix
+index b8ba41626fc5..b0de72844856 100644
+--- a/pkgs/by-name/ga/ganttproject-bin/package.nix
++++ b/pkgs/by-name/ga/ganttproject-bin/package.nix
+@@ -64,7 +64,6 @@ stdenv.mkDerivation rec {
+     # ‘GPL3-compatible’. See ${downloadPage} for detailed information.
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.vidbina ];
+     mainProgram = "ganttproject";
+   };
+ }
+diff --git a/pkgs/by-name/gh/ghorg/package.nix b/pkgs/by-name/gh/ghorg/package.nix
+index 9c6a17316633..27bb61be7a3b 100644
+--- a/pkgs/by-name/gh/ghorg/package.nix
++++ b/pkgs/by-name/gh/ghorg/package.nix
+@@ -49,7 +49,6 @@ buildGoModule rec {
+     '';
+     homepage = "https://github.com/gabrie30/ghorg";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ vidbina ];
+     mainProgram = "ghorg";
+   };
+ }
