@@ -1,55 +1,42 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "7karni" <7karni@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runme: 3.16.1 -> 3.16.2
-Date: Tue, 25 Nov 2025 19:13:12 +0000
-Message-ID: <465028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runme: 3.16.1 -> 3.16.2
+Date: Tue, 25 Nov 2025 19:13:13 +0000
+Message-ID: <465028.patch.a7ec954ada0a@nixpkgs.nixlore.dev>
+In-Reply-To: <465028@nixpkgs.nixlore.dev>
+References: <465028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465028/commits/a7ec954ada0a1fd47ae9538877f0e8371b0be068
 X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/runmedev/runme/releases/tag/v3.16.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ru/runme/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465028
-base-commit: 75c025c6135ca219cded2592343bef3daa4b39b9
+diff --git a/pkgs/by-name/ru/runme/package.nix b/pkgs/by-name/ru/runme/package.nix
+index c4db2753e748..362fc20504fb 100644
+--- a/pkgs/by-name/ru/runme/package.nix
++++ b/pkgs/by-name/ru/runme/package.nix
+@@ -13,16 +13,16 @@
+ 
+ buildGoModule rec {
+   pname = "runme";
+-  version = "3.16.1";
++  version = "3.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "runmedev";
+     repo = "runme";
+     rev = "v${version}";
+-    hash = "sha256-cIlX2RvZ5jIdh7+EvjIb8KC4b/3rhkinUsomkJIBYMw=";
++    hash = "sha256-4duWKYNhXFL1jaY8k3Sz3qmogvs5AwIEjn8jYpCCZUA=";
+   };
+ 
+-  vendorHash = "sha256-cGoeRjUB5py8yMvWrw2NaRaVb0kcYxXC1eD4cJNsqz8=";
++  vendorHash = "sha256-msRPjX3oYRLRwK4j7WDtERYh+6b67QQEw/EDS3+bY8k=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
