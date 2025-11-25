@@ -1,27 +1,16 @@
-From: "echozio" <echozio@users.noreply.github.com>
+From: "basdusee" <basdusee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piko: init at 0.10.0
-Date: Tue, 25 Nov 2025 17:30:27 +0000
-Message-ID: <460880.rc2560854143@nixpkgs.nixlore.dev>
-In-Reply-To: <460880.rc2560793044@nixpkgs.nixlore.dev>
-References: <460880@nixpkgs.nixlore.dev> <460880.rc2560793044@nixpkgs.nixlore.dev>
+Subject: Re: cups-kyocera-ecosys-m552x-p502x: Outdated download link
+Date: Tue, 25 Nov 2025 18:10:51 +0000
+Message-ID: <460619.c3576921727@nixpkgs.nixlore.dev>
+In-Reply-To: <460619@nixpkgs.nixlore.dev>
+References: <460619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460880#discussion_r2560854143
-X-GitHub-Login: echozio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460619#issuecomment-3576921727
+X-GitHub-Login: basdusee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/piko/package.nix b/pkgs/by-name/pi/piko/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    owner = "andydunstall";
-> +    repo = "piko";
-> +    tag = "v${version}";
-> +    hash = "sha256-2fQQNVUnQVhDHVJwpLs/1Is9N9paq9izvrlrFVzRgfk=";
-> +  };
-> +
-> +  vendorHash = "sha256-pkUVp9O8VrfRmZtWDgFj/hqlqQsfEhnPPe6Hi92d3eU=";
-> +
-
-good call, added
+Thank you @theCapypara, I'm not a maintainer myself and had trouble finding time to figure out how to become one. Sorry @mbrgm for not reacting in two weeks. 
+We Ecosys owners can print again from NixOS!
