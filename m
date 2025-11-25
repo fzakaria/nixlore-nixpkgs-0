@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: run smaller jobs on ubuntu-slim
-Date: Tue, 25 Nov 2025 11:12:56 +0000
-Message-ID: <464633.c3575096633@nixpkgs.nixlore.dev>
-In-Reply-To: <464633@nixpkgs.nixlore.dev>
-References: <464633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler-no-sync: add release-25.11 for CI stuff
+Date: Tue, 25 Nov 2025 11:13:58 +0000
+Message-ID: <464873.c3575101892@nixpkgs.nixlore.dev>
+In-Reply-To: <464873@nixpkgs.nixlore.dev>
+References: <464873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464633#issuecomment-3575096633
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464873#issuecomment-3575101892
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out one of the actions we use for the periodic merge is a docker-based action that can't run inside this, so the periodic merges need to be reverted. Still looking at the others.
+Added to https://github.com/NixOS/release-wiki/pull/107.
