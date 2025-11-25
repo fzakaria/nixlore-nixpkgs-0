@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.7.1 -> 4.7.2
-Date: Tue, 25 Nov 2025 10:56:02 +0000
-Message-ID: <464309.c3575031220@nixpkgs.nixlore.dev>
-In-Reply-To: <464309@nixpkgs.nixlore.dev>
-References: <464309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: fetch stdio patch to fix systemd procfs interactions
+Date: Tue, 25 Nov 2025 10:57:37 +0000
+Message-ID: <464534.rc2559543227@nixpkgs.nixlore.dev>
+In-Reply-To: <464534.patch.cd80e2645862@nixpkgs.nixlore.dev>
+References: <464534@nixpkgs.nixlore.dev> <464534.patch.cd80e2645862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464309#issuecomment-3575031220
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464534#discussion_r2559543227
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #464892
+> diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
+> @@ -94,6 +94,13 @@ stdenv.mkDerivation rec {
+>        url = "https://www.openwall.com/lists/musl/2025/02/13/1/2";
+>        hash = "sha256-BiD87k6KTlLr4ep14rUdIZfr2iQkicBYaSTq+p6WBqE=";
+>      })
+> +    (fetchurl {
+> +      # required for systemd user namespacing and oomd to work correctly on musl
+> +      # drop next release
+> +      name = "stdio-skip-empty-iovec-when-buffering-is-disabled.patch";
+> +      url = "https://git.musl-libc.org/cgit/musl/patch/?id=fde29c04adbab9d5b081bf6717b5458188647f1c";
+
+Dynamically generated patch, so shouldn't be fetched with fetchurl.
