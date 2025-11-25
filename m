@@ -1,60 +1,79 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ebtks: unstable-2017-09-23 -> 1.6.40-unstable-2025-05-06
-Date: Tue, 25 Nov 2025 00:22:19 +0000
-Message-ID: <464751.patch.6f79134a20d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] n3: unstable-2018-08-09 -> 1.12.00-unstable-2023-01-19
+Date: Tue, 25 Nov 2025 00:22:20 +0000
+Message-ID: <464751.patch.65222790e011@nixpkgs.nixlore.dev>
 In-Reply-To: <464751@nixpkgs.nixlore.dev>
 References: <464751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464751/commits/6f79134a20d9339390243c538622edc1602dc6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464751/commits/65222790e0113e7f10a2dbd4921a7c5494ca8e26
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eb/ebtks/package.nix | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ pkgs/by-name/n3/n3/package.nix | 27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/eb/ebtks/package.nix b/pkgs/by-name/eb/ebtks/package.nix
-index 49ebea565d7a..bdf8eed76cd7 100644
---- a/pkgs/by-name/eb/ebtks/package.nix
-+++ b/pkgs/by-name/eb/ebtks/package.nix
-@@ -8,35 +8,25 @@
+diff --git a/pkgs/by-name/n3/n3/package.nix b/pkgs/by-name/n3/n3/package.nix
+index 4a2618fecfac..2af703321113 100644
+--- a/pkgs/by-name/n3/n3/package.nix
++++ b/pkgs/by-name/n3/n3/package.nix
+@@ -11,37 +11,34 @@
  
  stdenv.mkDerivation {
-   pname = "ebtks";
--  version = "unstable-2017-09-23";
-+  version = "1.6.40-unstable-2025-05-06";
+   pname = "N3";
+-  version = "unstable-2018-08-09";
++  version = "1.12.00-unstable-2023-01-19";
  
    src = fetchFromGitHub {
      owner = "BIC-MNI";
-     repo = "EBTKS";
--    rev = "67e4e197d8a32d6462c9bdc7af44d64ebde4fb5c";
--    hash = "sha256-+MIRE2NdRH7IQrstK3WRqft6l9I+UGD6j0G7Q6LhOKg=";
-+    rev = "7317b54d79bd7d80b5361dc44a7966709d9a8b36";
-+    hash = "sha256-kp3uPvsIker8918stsVUdMC72A6Jz0K7r5PFDLbWqNo=";
+     repo = "N3";
+-    rev = "010fc2ac58ce1d67b8e6a863fac0809d3203cb9b";
+-    sha256 = "06hci7gzhy8p34ggvx7gah2k9yxpwhgmq1cgw8pcd1r82g4rg6kd";
++    rev = "96194790a577293163b6319d00539c8af45c195e";
++    hash = "sha256-iA2dMOc+dlraT44zITrvOLIaJ3iH4a/fU5aS/YzIEGQ=";
    };
  
--  # error: use of undeclared identifier 'finite'; did you mean 'isfinite'?
 -  postPatch = ''
--    substituteInPlace templates/EBTKS/SimpleArray.h \
--      --replace "#define FINITE(x) finite(x)" "#define FINITE(x) isfinite(x)"
--  ''
--  # error: ISO C++17 does not allow 'register' storage class specifier
--  + ''
--    find . -type f -exec sed -i -e 's/register //g' {} +
+-    substituteInPlace src/VolumeHist/DHistogram.cc \
+-      --replace "register " ""
 -  '';
 -
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ libminc ];
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+   ];
++
+   buildInputs = [
+     libminc
+     ebtks
+-  ];
+-  propagatedBuildInputs = with perlPackages; [
++  ]
++  ++ (with perlPackages; [
+     perl
+     MNI-Perllib
+     GetoptTabular
+-  ];
++  ]);
  
-   cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake" ];
+   cmakeFlags = [
+     "-DLIBMINC_DIR=${libminc}/lib/cmake"
+     "-DEBTKS_DIR=${ebtks}/lib/"
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+   ];
+ 
+   postFixup = ''
+@@ -50,11 +47,11 @@ stdenv.mkDerivation {
+     done
+   '';
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/BIC-MNI/EBTKS";
-     description = "Library for working with MINC files";
+     homepage = "https://github.com/BIC-MNI/N3";
+     description = "MRI non-uniformity correction for MINC files";
 -    maintainers = with maintainers; [ bcdarwin ];
 -    platforms = platforms.unix;
 -    license = licenses.free;
