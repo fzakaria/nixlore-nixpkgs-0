@@ -1,38 +1,25 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdigidoc: 4.9.0 -> 4.9.1
-Date: Tue, 25 Nov 2025 11:14:36 +0000
-Message-ID: <464900.patch.31932eae5a28@nixpkgs.nixlore.dev>
-In-Reply-To: <464900@nixpkgs.nixlore.dev>
-References: <464900@nixpkgs.nixlore.dev>
+Subject: Re: nixos/anubis: default values for BIND and METRICS_BIND fail the module's own assertions
+Date: Tue, 25 Nov 2025 11:17:45 +0000
+Message-ID: <464783.c3575130397@nixpkgs.nixlore.dev>
+In-Reply-To: <464783@nixpkgs.nixlore.dev>
+References: <464783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464900/commits/31932eae5a28d7ea4762ea8d51727fb536ddfaf3
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464783#issuecomment-3575130397
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qd/qdigidoc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the history, that helps understand the why of it.
 
-diff --git a/pkgs/by-name/qd/qdigidoc/package.nix b/pkgs/by-name/qd/qdigidoc/package.nix
-index ff8eaa1488bd..7403fda998f5 100644
---- a/pkgs/by-name/qd/qdigidoc/package.nix
-+++ b/pkgs/by-name/qd/qdigidoc/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qdigidoc";
--  version = "4.9.0";
-+  version = "4.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-eid";
-     repo = "DigiDoc4-Client";
-     tag = "v${version}";
--    hash = "sha256-lVx8Sqj9c8fvsPKjt3JDa59h44fvv6n7+odjrb00TPo=";
-+    hash = "sha256-sp+qlWtsMZHyoG0OVKbhalgak5KIx7C7Rpp0PbKVxK8=";
-     fetchSubmodules = true;
-   };
- 
+> In your case you have multiple anubis instances listening on TCP and since you don't care about metrics you left the default config and it triggers the assert. Is that right?
+
+Correct. Would love if I could just shut off metrics entirely and not worry about it but that's not straightforward as you mentioned.
+
+> we decided to migrate default values later, i.e. after users hit the asserts or the warnings and fix their configuration.
+
+Ah ha, so there is in fact a reason the default doesn't do the same already. That seems like a reasonable approach assuming most people out there are relying on and reading from the default socket path while only running a single instance. Seems really bad for anyone who tries to add a second instance in the meantime, but I guess that's a limited number of people.
+
+If it's by design that's all I need to know. Closing and moving forward with the ugly fix. Thanks for the details.
