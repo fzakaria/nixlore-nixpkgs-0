@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.mypy-boto3-logs: 1.41.0 -> 1.41.3
-Date: Tue, 25 Nov 2025 13:13:16 +0000
-Message-ID: <464930.patch.e6f72e0342b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.botocore-stubs: 1.41.2.post1 -> 1.41.3
+Date: Tue, 25 Nov 2025 13:13:17 +0000
+Message-ID: <464930.patch.3b5d6043f97e@nixpkgs.nixlore.dev>
 In-Reply-To: <464930@nixpkgs.nixlore.dev>
 References: <464930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464930/commits/e6f72e0342b3f0e7e5d093f8c980da663bf36588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464930/commits/3b5d6043f97e8935c3029e19c167b5808639034a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 4ab293fa4e75..6a329464697f 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -809,8 +809,8 @@ in
-       "sha256-S9Wy0uqdlvqRmaheZBWFcHVFjCyhLuHmRb8Vk1wgpHI=";
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index c07a79849299..983f61de09d7 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -9,13 +9,13 @@
  
-   mypy-boto3-logs =
--    buildMypyBoto3Package "logs" "1.41.0"
--      "sha256-y4nhdq4Q7Z5kepbajnw9CQgmuwLFcjgqDMot795EM8c=";
-+    buildMypyBoto3Package "logs" "1.41.3"
-+      "sha256-4ScSAQrnibU/s//gYq41hoHURd+Om+YzTDgNRGGDuOQ=";
+ buildPythonPackage rec {
+   pname = "botocore-stubs";
+-  version = "1.41.2.post1";
++  version = "1.41.3";
+   pyproject = true;
  
-   mypy-boto3-lookoutequipment =
-     buildMypyBoto3Package "lookoutequipment" "1.41.0"
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit version;
+-    hash = "sha256-rPIUW4XFFlN4spjLkLvDoNpZ55IE5K80mdldDW0RmHw=";
++    hash = "sha256-us0WR82VJZqo/EzNtbGziT9JUnDBIM2g19IQ4K5qQXA=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
