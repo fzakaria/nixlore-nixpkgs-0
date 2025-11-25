@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutter: 49.1.1 -> 49.2
-Date: Tue, 25 Nov 2025 13:30:47 +0000
-Message-ID: <464927.closed.1764077447@nixpkgs.nixlore.dev>
-In-Reply-To: <464927@nixpkgs.nixlore.dev>
-References: <464927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.213.4 -> 0.213.7
+Date: Tue, 25 Nov 2025 13:31:11 +0000
+Message-ID: <464765.merged.1764077471@nixpkgs.nixlore.dev>
+In-Reply-To: <464765@nixpkgs.nixlore.dev>
+References: <464765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464927
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464765
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 79428fb6786fd04b70a57e4c1be709e6f94e2e98.
