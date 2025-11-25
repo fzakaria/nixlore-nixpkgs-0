@@ -1,58 +1,55 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] caddy: Add versionCheckHook
-Date: Tue, 25 Nov 2025 15:14:06 +0000
-Message-ID: <464956.patch.745126aeca27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] caddy: Add finalAttrs
+Date: Tue, 25 Nov 2025 15:14:07 +0000
+Message-ID: <464956.patch.b741d90719ca@nixpkgs.nixlore.dev>
 In-Reply-To: <464956@nixpkgs.nixlore.dev>
 References: <464956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464956/commits/745126aeca2776a5d7e967ad60bdaeb5bd3cba19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464956/commits/b741d90719ca725d1c5d8c674f80c320fbd23adb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a985abbe85d7cb82f4ae6b1c17f06a5df952476)
+(cherry picked from commit 9449efacb17ade603ebfd464db26fa1aac022bb9)
 ---
- pkgs/by-name/ca/caddy/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/caddy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-index 021d03c96ca1..28eca35284a2 100644
+index 28eca35284a2..2c071a475f60 100644
 --- a/pkgs/by-name/ca/caddy/package.nix
 +++ b/pkgs/by-name/ca/caddy/package.nix
-@@ -5,10 +5,10 @@
-   fetchFromGitHub,
-   nixosTests,
-   caddy,
--  testers,
-   installShellFiles,
-   stdenv,
-   writableTmpDirAsHomeHook,
-+  versionCheckHook,
- }:
- let
-   version = "2.10.2";
-@@ -75,15 +75,18 @@ buildGo125Module {
-   passthru = {
-     tests = {
-       inherit (nixosTests) caddy;
--      version = testers.testVersion {
--        command = "${caddy}/bin/caddy version";
--        package = caddy;
--      };
-       acme-integration = nixosTests.acme.caddy;
-     };
-     withPlugins = callPackage ./plugins.nix { inherit caddy; };
+@@ -19,14 +19,14 @@ let
+     hash = "sha256-D1qI7TDJpSvtgpo1FsPZk6mpqRvRharFZ8soI7Mn3RE=";
+   };
+ in
+-buildGo125Module {
++buildGo125Module (finalAttrs: {
+   pname = "caddy";
+   inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "caddy";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-KvikafRYPFZ0xCXqDdji1rxlkThEDEOHycK8GP5e8vk=";
    };
  
-+  nativeInstallCheckInputs = [
-+    writableTmpDirAsHomeHook
-+    versionCheckHook
-+  ];
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+  doInstallCheck = true;
-+
-   meta = {
-     homepage = "https://caddyserver.com";
-     description = "Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS";
+@@ -35,7 +35,7 @@ buildGo125Module {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/caddyserver/caddy/v2.CustomVersion=${version}"
++    "-X github.com/caddyserver/caddy/v2.CustomVersion=${finalAttrs.version}"
+   ];
+ 
+   # matches upstream since v2.8.0
+@@ -99,4 +99,4 @@ buildGo125Module {
+       ryan4yin
+     ];
+   };
+-}
++})
