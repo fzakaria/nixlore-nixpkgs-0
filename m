@@ -1,27 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
-Date: Tue, 25 Nov 2025 19:35:05 +0000
-Message-ID: <459416.rc2561174765@nixpkgs.nixlore.dev>
-In-Reply-To: <459416.rc2557878798@nixpkgs.nixlore.dev>
-References: <459416@nixpkgs.nixlore.dev> <459416.rc2557878798@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 19:35:23 +0000
+Message-ID: <459416.rc2561175442@nixpkgs.nixlore.dev>
+In-Reply-To: <459416.rc2557856979@nixpkgs.nixlore.dev>
+References: <459416@nixpkgs.nixlore.dev> <459416.rc2557856979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#discussion_r2561174765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#discussion_r2561175442
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash b/pkgs/development/cuda-modules/packages/removeStubsFromRunpathHook/removeStubsFromRunpathHook.bash
-> @@ -0,0 +1,101 @@
+> diff --git a/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash b/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
+> @@ -119,27 +125,88 @@ checkCudaFhsRefs() {
 > [...]
-> +if [[ -n ${removeStubsFromRunpathHookOnce-} ]]; then
-> +  nixDebugLog "skipping sourcing removeStubsFromRunpathHook.bash (hostOffset=${hostOffset:-0}) (targetOffset=${targetOffset:-0})" \
-> +    "because it has already been sourced"
-> +  return 0
-> +elif [[ -n ${strictDeps:-} ]] && ((${hostOffset:-0} != -1 || ${targetOffset:-0} != 0)); then
-> +  nixDebugLog "skipping sourcing removeStubsFromRunpathHook.bash (hostOffset=${hostOffset:-0}) (targetOffset=${targetOffset:-0})" \
-> +    "because it is not in depsBuildBuild"
-> +  return 0
+> +      hasStubs=1
+> +    fi
+> +
+> +    # The dependency should be recorded in both propagated-native-build-inputs and propagated-build-inputs, so the
+> +    # hook is propagated regardless of which dependency array includes the output providing stubs.
+> +    hasRemoveStubsFromRunpathHook=0
+> +    if
+> +      grep --silent --no-messages removeStubsFromRunpathHook "${!outputName:?}/nix-support/propagated-native-build-inputs" &&
 
-Removed in 85ff7758948c7555bcc6c6d5c2f11057c2569780
+Done in 6d9255a8f266f01da399bc75ff79ed55f95834af
