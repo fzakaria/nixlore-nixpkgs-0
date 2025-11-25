@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lasantosr" <lasantosr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python313Packages.timezonefinder: 8.0.0 -> 8.1.0
-Date: Tue, 25 Nov 2025 21:15:42 +0000
-Message-ID: <464862.merged.1764105342@nixpkgs.nixlore.dev>
-In-Reply-To: <464862@nixpkgs.nixlore.dev>
-References: <464862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intelli-shell: 3.3.0 -> 3.3.1
+Date: Tue, 25 Nov 2025 21:16:16 +0000
+Message-ID: <465044.c3577621463@nixpkgs.nixlore.dev>
+In-Reply-To: <465044@nixpkgs.nixlore.dev>
+References: <465044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464862
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465044#issuecomment-3577621463
+X-GitHub-Login: lasantosr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 740856ac7fe3a5068c8a3d7edff39e44ffd17804.
+ @NixOS/nixpkgs-merge-bot merge
