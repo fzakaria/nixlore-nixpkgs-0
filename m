@@ -1,15 +1,15 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qqmusic: 1.1.7 -> 1.1.8
-Date: Tue, 25 Nov 2025 07:21:10 +0000
-Message-ID: <446826.c3574087349@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 08:55:40 +0000
+Message-ID: <446826.merged.1764060940@nixpkgs.nixlore.dev>
 In-Reply-To: <446826@nixpkgs.nixlore.dev>
 References: <446826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446826#issuecomment-3574087349
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446826
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the last patch since it doesn't work. The actual issue seems to be `qqmusic`'s Electron does not support VF fonts. I don't think there is a way to fix this from qqmusic side.
+Merged into master as e02703da629275bd740d8338eef15cfdf5f32d6c.
