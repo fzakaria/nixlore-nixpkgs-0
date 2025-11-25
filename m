@@ -1,27 +1,20 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undollar: 1.0.0-unstable-2018-09-14 -> 0-unstable-2018-09-14
-Date: Tue, 25 Nov 2025 05:37:30 +0000
-Message-ID: <464739.rc2558608244@nixpkgs.nixlore.dev>
-In-Reply-To: <464739.rc2558406541@nixpkgs.nixlore.dev>
-References: <464739@nixpkgs.nixlore.dev> <464739.rc2558406541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.51 -> 2.0.53
+Date: Tue, 25 Nov 2025 05:42:13 +0000
+Message-ID: <464810.c3573864890@nixpkgs.nixlore.dev>
+In-Reply-To: <464810@nixpkgs.nixlore.dev>
+References: <464810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464739#discussion_r2558608244
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464810#issuecomment-3573864890
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/undollar/package.nix b/pkgs/by-name/un/undollar/package.nix
-> @@ -3,11 +3,12 @@
-> [...]
->    nodejs,
-> +  nix-update-script,
->  }:
->  
->  stdenvNoCC.mkDerivation {
->    pname = "undollar";
-> -  version = "1.0.0-unstable-2018-09-14";
-> +  version = "0-unstable-2018-09-14";
+@adeci See example https://github.com/NixOS/nixpkgs/pull/464014
+There exist 3 issues:
 
-how can I make nix-update aware of that version? it hardcodes the zero-version, so unless I can tell it to use the package.json version, I don't really care about the version changing.
+* Lastest version is 2.0.53, not 2.0.52
+* Both update vscode-extensions.anthropic.claude-code and claude-code need to be updated
+* package-lock.json's version is not changed
