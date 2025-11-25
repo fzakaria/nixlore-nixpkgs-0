@@ -1,17 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antigravity: 1.11.3 -> 1.11.5
-Date: Tue, 25 Nov 2025 10:22:43 +0000
-Message-ID: <464198.r3504362939@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 10:31:39 +0000
+Message-ID: <464198.merged.1764066699@nixpkgs.nixlore.dev>
 In-Reply-To: <464198@nixpkgs.nixlore.dev>
 References: <464198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464198#pullrequestreview-3504362939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464198
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as 51ad015d56e9cc645ba1f198af3f3da35fa89551.
