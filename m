@@ -1,27 +1,30 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libssc: init at 0.2.2
-Date: Tue, 25 Nov 2025 15:46:43 +0000
-Message-ID: <462230.rc2560505510@nixpkgs.nixlore.dev>
-In-Reply-To: <462230.rc2557369008@nixpkgs.nixlore.dev>
-References: <462230@nixpkgs.nixlore.dev> <462230.rc2557369008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/programs/xscreensaver: init
+Date: Tue, 25 Nov 2025 15:50:09 +0000
+Message-ID: <462242.rc2560517735@nixpkgs.nixlore.dev>
+In-Reply-To: <462242.patch.ba19c819cf11@nixpkgs.nixlore.dev>
+References: <462242@nixpkgs.nixlore.dev> <462242.patch.ba19c819cf11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462230#discussion_r2560505510
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462242#discussion_r2560517735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libssc/package.nix b/pkgs/by-name/li/libssc/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/nixos/modules/programs/xscreensaver/xscreensaver.nix b/nixos/modules/programs/xscreensaver/xscreensaver.nix
+> @@ -0,0 +1,20 @@
 > [...]
 > +
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
-> +    owner = "DylanVanAssche";
-> +    repo = "libssc";
-> +    rev = "v${version}";
-> +    hash = "sha256-ULENnq2MDbA5s0LPB2/Xlx6OatWYlxXF60s1GPGkhlE=";
-> +    fetchSubmodules = true;
+> +let
+> +  cfg = config.programs.xscreensaver;
+> +in
+> +{
+> +  options.programs.xscreensaver = {
+> +    package = lib.mkPackageOption pkgs "xscreensaver" { };
+> +    enable = lib.mkEnableOption "all of the xscreensaver programs";
 
-Turns out we don't even need to fetch submodules as it still builds fine
+```suggestion
+    enable = lib.mkEnableOption "all of the xscreensaver programs";
+    package = lib.mkPackageOption pkgs "xscreensaver" { };
+```
