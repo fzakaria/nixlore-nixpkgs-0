@@ -1,21 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl, fetchgit: use `__structuredAttrs = true` and pass `curlOptsList` and `sparseCheckout` as lists
-Date: Tue, 25 Nov 2025 21:34:55 +0000
-Message-ID: <464475.c3577678775@nixpkgs.nixlore.dev>
-In-Reply-To: <464475@nixpkgs.nixlore.dev>
-References: <464475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2025-11-14 -> 0-unstable-2025-11-21
+Date: Tue, 25 Nov 2025 21:50:00 +0000
+Message-ID: <464555.r3506990562@nixpkgs.nixlore.dev>
+In-Reply-To: <464555@nixpkgs.nixlore.dev>
+References: <464555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475#issuecomment-3577678775
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464555#pullrequestreview-3506990562
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of having conditionals here - would it be an option to just set `__structuredAttrs = true` for `fetchurl` all the time?
+Approved.
 
-It will also be okay.
-
-`fetchurl` doesn't have ellipses, and `derivationArgs` is only added recently and doesn't mean to be used by users. (Perhaps we should emphasize this.) We passes no arguments as list before.
-
-People could override the FOD with `<pkg>.overrideAttrs`, but we don't provide backward compatibility to `<pkg>.overrideAttrs` overriding unless otherwise documented.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
