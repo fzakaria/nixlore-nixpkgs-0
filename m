@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uv: 0.9.9 -> 0.9.12
-Date: Tue, 25 Nov 2025 20:44:00 +0000
-Message-ID: <465050.c3577514375@nixpkgs.nixlore.dev>
-In-Reply-To: <465050@nixpkgs.nixlore.dev>
-References: <465050@nixpkgs.nixlore.dev>
+Subject: Re: firefox: Build fails on aarch64-linux
+Date: Tue, 25 Nov 2025 20:44:40 +0000
+Message-ID: <465029.c3577518297@nixpkgs.nixlore.dev>
+In-Reply-To: <465029@nixpkgs.nixlore.dev>
+References: <465029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465050#issuecomment-3577514375
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465029#issuecomment-3577518297
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now that #457247 has reached master, we can bring these updates into master without triggering too many rebuilds.
+Please give me 
 
-Still more than 1k rebuilds :/
+```
+nix show-derivation /nix/store/1xnjhiqfksl9lm6n3kljq6w867nb90f1-firefox-0.drv
+```
