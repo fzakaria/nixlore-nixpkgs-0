@@ -1,19 +1,29 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-25.05] jocalsend: init at 1.6.1803"
-Date: Tue, 25 Nov 2025 17:46:43 +0000
-Message-ID: <465003.r3506201590@nixpkgs.nixlore.dev>
-In-Reply-To: <465003@nixpkgs.nixlore.dev>
-References: <465003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isoimagewriter: drop
+Date: Tue, 25 Nov 2025 17:47:31 +0000
+Message-ID: <464993.rc2560902588@nixpkgs.nixlore.dev>
+In-Reply-To: <464993.rc2560835772@nixpkgs.nixlore.dev>
+References: <464993@nixpkgs.nixlore.dev> <464993.rc2560835772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465003#pullrequestreview-3506201590
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464993#discussion_r2560902588
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+> @@ -76,8 +76,6 @@ makeScopeWithSplicing' {
+>  
+>          futuresql = callPackage ../development/libraries/futuresql { };
+>  
+> -        qgpgme = callPackage ../development/libraries/gpgme { };
 
-looks good
+Some stuff that transitively depends on libsForQt5.gpgme:
 
-Reviewed-by: Cameo007 <Cameo007@users.noreply.github.com>
+* calligraplan
+* e-search
+* kdesvn
+* krita
+* kwalletcli
+* remmina
