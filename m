@@ -1,21 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hercules-ci-agent: Fix build on aarch64-darwin
-Date: Tue, 25 Nov 2025 13:39:55 +0000
-Message-ID: <463879.c3575718346@nixpkgs.nixlore.dev>
-In-Reply-To: <463879@nixpkgs.nixlore.dev>
-References: <463879@nixpkgs.nixlore.dev>
+Subject: Re: Google Chrome: Stopped rendering CJK characters
+Date: Tue, 25 Nov 2025 15:07:32 +0000
+Message-ID: <463615.c3576126391@nixpkgs.nixlore.dev>
+In-Reply-To: <463615@nixpkgs.nixlore.dev>
+References: <463615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463879#issuecomment-3575718346
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463615#issuecomment-3576126391
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-I agree that the solution isn't pretty necessarily, but loading a Haskell program + RTS + nix libraries into a single process global symbol namespace works fine, as demonstrated by `hercules-ci-agent` itself.
-If you find that still uncomfortable, I hope that it helps that at least it is targeted and won't impact anything that doesn't request this behavior.
-
-> can't we just build `hercules-ci-agent` with GHC 9.8.4 for now?
-
-This would require hydra to build a significant portion of this package set, whereas currently it only has to build ghc itself at this version.
+I did some testing and it seems for me, the problem is only with the `unifont` font package, which is the only CJK-capable font installed by default. Installing `noto-fonts-cjk-sans` or `noto-fonts-cjk-serif` causes chrome to use them instead and CJK characters are displayed properly.
