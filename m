@@ -1,17 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.cudnn-frontend: 1.9.0 -> 1.16.0
-Date: Tue, 25 Nov 2025 13:31:21 +0000
-Message-ID: <464779.r3505101349@nixpkgs.nixlore.dev>
-In-Reply-To: <464779@nixpkgs.nixlore.dev>
-References: <464779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] zed-editor: 0.213.4 -> 0.213.7
+Date: Tue, 25 Nov 2025 13:31:43 +0000
+Message-ID: <464933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464779#pullrequestreview-3505101349
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464933
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #464765.
 
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464933
+base-commit: d5b1ebbd15da2047db692fe846df7b48cad6babf
