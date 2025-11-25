@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.49.1 -> 4.49.2
-Date: Tue, 25 Nov 2025 06:12:35 +0000
-Message-ID: <464781.merged.1764051155@nixpkgs.nixlore.dev>
-In-Reply-To: <464781@nixpkgs.nixlore.dev>
-References: <464781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] yq-go: 4.49.1 -> 4.49.2
+Date: Tue, 25 Nov 2025 06:13:04 +0000
+Message-ID: <464817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464781
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877f7de70a7082e1b01b7b53e6dc718c69004ed1.
+Bot-based backport to `release-25.11`, triggered by a label in #464781.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464817
+base-commit: 0941ab5d9422f7d3f4bfc0f361d6188df31f5190
