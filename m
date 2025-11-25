@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libssc: init at 0.2.2
-Date: Tue, 25 Nov 2025 16:02:30 +0000
-Message-ID: <462230.merged.1764086550@nixpkgs.nixlore.dev>
-In-Reply-To: <462230@nixpkgs.nixlore.dev>
-References: <462230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-prefetch-scripts: reduce closure sizes
+Date: Tue, 25 Nov 2025 17:22:06 +0000
+Message-ID: <462164.c3576715097@nixpkgs.nixlore.dev>
+In-Reply-To: <462164@nixpkgs.nixlore.dev>
+References: <462164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462164#issuecomment-3576715097
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27c5e12e80b7d31a09c7f98be722fca87e2677f3.
+Let me know when CI is green and I'll review.
