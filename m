@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onlyoffice-desktopeditors: 9.0.0 -> 9.1.0
-Date: Tue, 25 Nov 2025 11:34:38 +0000
-Message-ID: <443429.merged.1764070478@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 11:35:35 +0000
+Message-ID: <443429.c3575211078@nixpkgs.nixlore.dev>
 In-Reply-To: <443429@nixpkgs.nixlore.dev>
 References: <443429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443429
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443429#issuecomment-3575211078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ebcbcc5012db99473bfae91851d0b90a7c1b283.
+Successfully created backport PR for `release-25.11`:
+- #464905
