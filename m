@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sagemaker-core: 1.0.66 -> 1.0.69
-Date: Tue, 25 Nov 2025 17:20:10 +0000
-Message-ID: <464991.patch.d5d671bc8426@nixpkgs.nixlore.dev>
-In-Reply-To: <464991@nixpkgs.nixlore.dev>
-References: <464991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox: fix eval with empty overrides
+Date: Tue, 25 Nov 2025 17:21:24 +0000
+Message-ID: <464988.r3506110092@nixpkgs.nixlore.dev>
+In-Reply-To: <464988@nixpkgs.nixlore.dev>
+References: <464988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464991/commits/d5d671bc84266c69fd3735c633a009af8f92fe7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464988#pullrequestreview-3506110092
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sagemaker-core/default.nix b/pkgs/development/python-modules/sagemaker-core/default.nix
-index 17237516017a..7a5464948fd0 100644
---- a/pkgs/development/python-modules/sagemaker-core/default.nix
-+++ b/pkgs/development/python-modules/sagemaker-core/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker-core";
--  version = "1.0.66";
-+  version = "1.0.69";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "sagemaker-core";
-     tag = "v${version}";
--    hash = "sha256-SnQSxVC/augmnqUPipKo0py79ZhWC5u76/X3bhNS9EM=";
-+    hash = "sha256-Pkd6x2B0LGKNbDHFSDk8be0VAb9eCyaR6VZcU5A3mCA=";
-   };
- 
-   build-system = [
+Sorry about that, I thought they were unneeded
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
