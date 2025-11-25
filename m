@@ -1,56 +1,21 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.6.38 -> 0.6.40 Diff: https://github.com/open-webui/open-webui/compare/v0.6.38...v0.6.40
-Date: Tue, 25 Nov 2025 11:34:13 +0000
-Message-ID: <464903.patch.df3b8143dfe5@nixpkgs.nixlore.dev>
-In-Reply-To: <464903@nixpkgs.nixlore.dev>
-References: <464903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tuios: init at 0.3.4
+Date: Tue, 25 Nov 2025 11:34:17 +0000
+Message-ID: <464904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464903/commits/df3b8143dfe53d2c2e79470984fe2a38a4c7d684
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464904
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.6.40/CHANGELOG.md
----
- pkgs/by-name/op/open-webui/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #455541.
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index b5f48bf65d3d..de5f09711103 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.6.38";
-+  version = "0.6.40";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-3FVH/8DMkoS5wlc7cBGpoM3+6nzxIOaqmOBL+W92AZs=";
-+    hash = "sha256-whQmHSnHWeAozNsWemZZXi3quqcY27PTO6/3lpxiy+c=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -32,7 +32,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-WxgxGgpWVSNfTBx9cXU0id7ZGqg2QTOoubvWUyDpK0U=";
-+    npmDepsHash = "sha256-WL239S/XB+fZEOY2MQMMxbyJ5RoXfZJz94A8IOmyQ9c=";
- 
-     # See https://github.com/open-webui/open-webui/issues/15880
-     npmFlags = [
-@@ -108,6 +108,7 @@ python3Packages.buildPythonApplication rec {
-       beautifulsoup4
-       black
-       boto3
-+      chardet
-       chromadb
-       cryptography
-       ddgs
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464904
+base-commit: 74a87ba6aeabc869f965752d2c5b1a1632cdc7bc
