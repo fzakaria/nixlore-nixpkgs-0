@@ -1,60 +1,49 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] maintainers: drop geluk
-Date: Tue, 25 Nov 2025 18:48:17 +0000
-Message-ID: <465018.patch.420b511f356d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] maintainers: drop zokrezyl
+Date: Tue, 25 Nov 2025 18:48:18 +0000
+Message-ID: <465018.patch.4607a3a8abc9@nixpkgs.nixlore.dev>
 In-Reply-To: <465018@nixpkgs.nixlore.dev>
 References: <465018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/420b511f356dcdaab0ff62b5555712f4b493b7bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018/commits/4607a3a8abc95600cb248c54783abf3a3e86d059
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2023.
+Inactive since 2019.
 ---
- maintainers/maintainer-list.nix                             | 6 ------
- .../development/python-modules/ansible-pylibssh/default.nix | 1 -
- pkgs/development/python-modules/expandvars/default.nix      | 1 -
- 3 files changed, 8 deletions(-)
+ maintainers/maintainer-list.nix   | 6 ------
+ pkgs/by-name/um/umoci/package.nix | 1 -
+ 2 files changed, 7 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fbabf7f7895b..b67692ffdadd 100644
+index b67692ffdadd..1c1b910d1dfa 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -9331,12 +9331,6 @@
-     githubId = 34658064;
-     name = "Grace Dinh";
+@@ -29368,12 +29368,6 @@
+     githubId = 6067895;
+     name = "Al Zohali";
    };
--  geluk = {
--    email = "johan+nix@geluk.io";
--    github = "geluk";
--    githubId = 1516985;
--    name = "Johan Geluk";
+-  zokrezyl = {
+-    email = "zokrezyl@gmail.com";
+-    github = "zokrezyl";
+-    githubId = 51886259;
+-    name = "Zokre Zyl";
 -  };
-   genericnerdyusername = {
-     name = "GenericNerdyUsername";
-     email = "genericnerdyusername@proton.me";
-diff --git a/pkgs/development/python-modules/ansible-pylibssh/default.nix b/pkgs/development/python-modules/ansible-pylibssh/default.nix
-index 9ca0f8fefd12..a5f68ffe3cdf 100644
---- a/pkgs/development/python-modules/ansible-pylibssh/default.nix
-+++ b/pkgs/development/python-modules/ansible-pylibssh/default.nix
-@@ -47,6 +47,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ansible/pylibssh";
-     changelog = "https://github.com/ansible/pylibssh/releases/tag/v${version}";
-     license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ geluk ];
-   };
- }
-diff --git a/pkgs/development/python-modules/expandvars/default.nix b/pkgs/development/python-modules/expandvars/default.nix
-index 627093b5d5b1..63533d7f8a0c 100644
---- a/pkgs/development/python-modules/expandvars/default.nix
-+++ b/pkgs/development/python-modules/expandvars/default.nix
-@@ -33,6 +33,5 @@ buildPythonPackage rec {
-     description = "Expand system variables Unix style";
-     homepage = "https://github.com/sayanarijit/expandvars";
-     license = licenses.mit;
--    maintainers = with maintainers; [ geluk ];
+   zookatron = {
+     email = "tim@zookatron.com";
+     github = "zookatron";
+diff --git a/pkgs/by-name/um/umoci/package.nix b/pkgs/by-name/um/umoci/package.nix
+index 7582019c9297..c6fe63b520ab 100644
+--- a/pkgs/by-name/um/umoci/package.nix
++++ b/pkgs/by-name/um/umoci/package.nix
+@@ -41,7 +41,6 @@ buildGoModule rec {
+     description = "Modifies Open Container images";
+     homepage = "https://umo.ci";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ zokrezyl ];
+     mainProgram = "umoci";
    };
  }
