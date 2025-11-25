@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rovium: 0.6.0 -> 0.7.0
-Date: Tue, 25 Nov 2025 21:14:00 +0000
-Message-ID: <465030.merged.1764105240@nixpkgs.nixlore.dev>
-In-Reply-To: <465030@nixpkgs.nixlore.dev>
-References: <465030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.groq: 0.34.1 -> 0.36.0
+Date: Tue, 25 Nov 2025 21:14:58 +0000
+Message-ID: <464972.r3506842505@nixpkgs.nixlore.dev>
+In-Reply-To: <464972@nixpkgs.nixlore.dev>
+References: <464972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465030
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464972#pullrequestreview-3506842505
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19a844183a78751bb4cde20b76dd583afc66c78a.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
