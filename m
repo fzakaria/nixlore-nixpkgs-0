@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.19.2 -> 7.19.3
-Date: Tue, 25 Nov 2025 01:47:06 +0000
-Message-ID: <464768.patch.43315f92f11a@nixpkgs.nixlore.dev>
-In-Reply-To: <464768@nixpkgs.nixlore.dev>
-References: <464768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-utils: 1.2.0 -> 1.3.0
+Date: Tue, 25 Nov 2025 01:47:11 +0000
+Message-ID: <464711.merged.1764035231@nixpkgs.nixlore.dev>
+In-Reply-To: <464711@nixpkgs.nixlore.dev>
+References: <464711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464768/commits/43315f92f11a069e09fca517ef9a4542424ed6bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464711
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/advanced-camera-card/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-index 65edcab81875..64ccf0883afb 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "advanced-camera-card";
--  version = "7.19.2";
-+  version = "7.19.3";
- 
-   src = fetchzip {
-     url = "https://github.com/dermotduffy/advanced-camera-card/releases/download/v${version}/advanced-camera-card.zip";
--    hash = "sha256-BimTVYWUWlEKOitEtKPECHyIXsM7Xknix1c03u07yr8=";
-+    hash = "sha256-Y6wwpemByMIEh1HSllD/fuNrXPLFd5kpcjsETlfZcks=";
-   };
- 
-   # TODO: build from source once yarn berry support lands in nixpkgs
+Merged into master as 89e3e85e33c6a016e705c5ad1e8bbcfc15839f4a.
