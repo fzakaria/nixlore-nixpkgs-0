@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Build fails on aarch64-linux
-Date: Tue, 25 Nov 2025 20:06:04 +0000
-Message-ID: <465029.c3577392520@nixpkgs.nixlore.dev>
-In-Reply-To: <465029@nixpkgs.nixlore.dev>
-References: <465029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.5 -> 26.4.6
+Date: Tue, 25 Nov 2025 20:07:50 +0000
+Message-ID: <465034.merged.1764101270@nixpkgs.nixlore.dev>
+In-Reply-To: <465034@nixpkgs.nixlore.dev>
+References: <465034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465029#issuecomment-3577392520
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465034
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now `firefox-0` doesn't ring a bell, it should say `firefox-145.0.1` instead.
+Merged into master as b28c70fb328517b06da4ba2bdea111be51f1801a.
