@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.google-cloud-automl: remove disabled
-Date: Tue, 25 Nov 2025 12:55:13 +0000
-Message-ID: <464926.patch.08c7d3c7e2c3@nixpkgs.nixlore.dev>
-In-Reply-To: <464926@nixpkgs.nixlore.dev>
-References: <464926@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.graphics:_5.1.2_=E2=86=92_5.2.0?=
+Date: Tue, 25 Nov 2025 12:57:15 +0000
+Message-ID: <464693.c3575518914@nixpkgs.nixlore.dev>
+In-Reply-To: <464693@nixpkgs.nixlore.dev>
+References: <464693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464926/commits/08c7d3c7e2c3196a22557f56c2ee872273c923cf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464693#issuecomment-3575518914
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-automl/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-automl/default.nix b/pkgs/development/python-modules/google-cloud-automl/default.nix
-index c34ca6782f74..7e779b2a9ba5 100644
---- a/pkgs/development/python-modules/google-cloud-automl/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-automl/default.nix
-@@ -12,7 +12,6 @@
-   protobuf,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -21,8 +20,6 @@ buildPythonPackage rec {
-   version = "2.17.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     pname = "google_cloud_automl";
-     inherit version;
+lgtm, i'll try addressing those darwin issues when i get back home in a separate pr
