@@ -1,60 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.57.1 -> 4.57.3
-Date: Tue, 25 Nov 2025 21:06:29 +0000
-Message-ID: <465054.c3577592504@nixpkgs.nixlore.dev>
-In-Reply-To: <465054@nixpkgs.nixlore.dev>
-References: <465054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rovium: 0.6.0 -> 0.7.0
+Date: Tue, 25 Nov 2025 21:06:32 +0000
+Message-ID: <465030.c3577592667@nixpkgs.nixlore.dev>
+In-Reply-To: <465030@nixpkgs.nixlore.dev>
+References: <465030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465054#issuecomment-3577592504
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465030#issuecomment-3577592667
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@MaximilianCF wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: MaximilianCF is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MaximilianCF is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 465054 --package python313Packages.transformers --package python312Packages.transformers`
-Commit: `67b8e91cb14eb1e67b13a45923b701565142f503`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.transformers
-- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
-- python313Packages.transformers
-- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.transformers
-- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
-- python313Packages.transformers
-- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.transformers
-- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
-- python313Packages.transformers
-- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.transformers
-- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
-- python313Packages.transformers
-- python313Packages.transformers.dist (python313Packages.transformers.dist.dist)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
