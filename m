@@ -1,19 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin-aliases: cleanups and keep-sorted
-Date: Tue, 25 Nov 2025 19:33:40 +0000
-Message-ID: <455798.r3506534127@nixpkgs.nixlore.dev>
-In-Reply-To: <455798@nixpkgs.nixlore.dev>
-References: <455798@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 19:35:52 +0000
+Message-ID: <455798.rc2561176626@nixpkgs.nixlore.dev>
+In-Reply-To: <455798.patch.3b6b9ffc2d40@nixpkgs.nixlore.dev>
+References: <455798@nixpkgs.nixlore.dev> <455798.patch.3b6b9ffc2d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455798#pullrequestreview-3506534127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455798#discussion_r2561176626
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
+> @@ -96,30 +96,18 @@ stubs
+> [...]
+>    cctools-apple = pkgs.cctools; # Added 2024-07-01
+>    cctools-llvm = pkgs.cctools; # Added 2024-07-01
+>    cctools-port = pkgs.cctools; # Added 2024-07-17
+>    discrete-scroll = pkgs.discrete-scroll; # Added 2024-11-27
+>    ditto = throw "'darwin.ditto' has been removed, because it was impure and unused"; # Added 2025-10-18
+> -  insert_dylib = throw "'darwin.insert_dylib' has been renamed to 'insert-dylib'"; # Added 2024-04-04
+> -  ios-deploy = throw "'darwin.ios-deploy' has been renamed to 'ios-deploy'"; # Added 2024-11-28
+> -  iproute2mac = lib.warnOnInstantiate "darwin.iproute2mac has been renamed to iproute2mac" pkgs.iproute2mac; # Added 2024-12-08
 
-I don't think we necessarily *need* keep-sorted for such a small list, but it also doesn't hurt. It's already there now - and this removes some old throws, which makes sense to me.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Actually this was a warning before, so shouldn't be dropped, yet.
