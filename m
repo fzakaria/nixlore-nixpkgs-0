@@ -1,36 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/merge-group: make check & build required
-Date: Tue, 25 Nov 2025 15:48:54 +0000
-Message-ID: <464968.patch.2dd1eca32b17@nixpkgs.nixlore.dev>
-In-Reply-To: <464968@nixpkgs.nixlore.dev>
-References: <464968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] unison: 2.53.7 -> 2.53.8
+Date: Tue, 25 Nov 2025 15:49:02 +0000
+Message-ID: <464960.merged.1764085742@nixpkgs.nixlore.dev>
+In-Reply-To: <464960@nixpkgs.nixlore.dev>
+References: <464960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464968/commits/2dd1eca32b17556fcccec3a396c00e858d5235a0
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These jobs were recently introduced into the merge queue - but I forgot
-to make them actually required. They sometimes fail - but the PR is
-still merged. Dumb.
----
- .github/workflows/merge-group.yml | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-index 277d9c268825..3bcb0891b145 100644
---- a/.github/workflows/merge-group.yml
-+++ b/.github/workflows/merge-group.yml
-@@ -111,8 +111,10 @@ jobs:
-     if: github.event_name != 'pull_request' && always()
-     # Modify this list to add or remove jobs from required status checks.
-     needs:
-+      - check
-       - lint
-       - eval
-+      - build
-     runs-on: ubuntu-slim
-     permissions:
-       statuses: write
+Merged into release-25.11 as da2f7eae3b3084eea661e2d963502ab0cb894a6c.
