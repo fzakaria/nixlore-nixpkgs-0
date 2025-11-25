@@ -1,17 +1,60 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-11-24
-Date: Tue, 25 Nov 2025 18:52:28 +0000
-Message-ID: <464912.r3506410165@nixpkgs.nixlore.dev>
-In-Reply-To: <464912@nixpkgs.nixlore.dev>
-References: <464912@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_treesheets_0-unstable-2025-07-01_=E2=86=92_2775?=
+Date: Tue, 25 Nov 2025 18:53:55 +0000
+Message-ID: <465021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464912#pullrequestreview-3506410165
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465021
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+- Unstable (26.05)
+
+### Package name
+
+treesheets
+
+### Upstream version
+
+2775
+
+### Nixpkgs version
+
+0-unstable-2025-07-01
+
+### Changelog
+
+https://github.com/aardappel/treesheets/compare/15990768546...2775
+
+### Additional context
+
+Versioning scheme has changed.
+
+### Notify maintainers
+
+@obadz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465021
