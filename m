@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 12.10.0 -> 12.11.0
-Date: Tue, 25 Nov 2025 21:15:21 +0000
-Message-ID: <464963.r3506844420@nixpkgs.nixlore.dev>
-In-Reply-To: <464963@nixpkgs.nixlore.dev>
-References: <464963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python313Packages.timezonefinder: 8.0.0 -> 8.1.0
+Date: Tue, 25 Nov 2025 21:15:42 +0000
+Message-ID: <464862.merged.1764105342@nixpkgs.nixlore.dev>
+In-Reply-To: <464862@nixpkgs.nixlore.dev>
+References: <464862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464963#pullrequestreview-3506844420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464862
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-25.11 as 740856ac7fe3a5068c8a3d7edff39e44ffd17804.
