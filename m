@@ -1,19 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "raj-magesh" <raj-magesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.torch: cudnn runtime compilation fails - libnvrtc not in runpath
-Date: Mon, 24 Nov 2025 18:06:41 +0000
-Message-ID: <461334.c3572078959@nixpkgs.nixlore.dev>
-In-Reply-To: <461334@nixpkgs.nixlore.dev>
-References: <461334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.mysql: Set default data directory for MySQL
+Date: Tue, 25 Nov 2025 15:26:59 +0000
+Message-ID: <461079.c3576238269@nixpkgs.nixlore.dev>
+In-Reply-To: <461079@nixpkgs.nixlore.dev>
+References: <461079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461334#issuecomment-3572078959
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461079#issuecomment-3576238269
+X-GitHub-Login: raj-magesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->`Warning: CUDNN_STATUS_NOT_SUPPORTED_RUNTIME_PREREQUISITE_MISSING; Reason: Could not open libnvrtc at: this->libnvrtc == nullptr`
+Thank you! Sorry, I was travelling over the past few days and couldn't find the time.
 
-Could it be it's libcudnn trying to load libnvrtc, and doing that before torch (which does know the location) has
-
-Could you re-run your test with `LD_DEBUG=libs`, and locate the "using DT_RUNPATH from ..." bit relating to the libnvrtc look-up? Ty
+Thanks for the git tips too! I'd almost gotten it, but didn't realize I needed to force-push and that'd replace the existing commits in this PR.
