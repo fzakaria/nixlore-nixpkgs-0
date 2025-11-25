@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/pinned: update
-Date: Tue, 25 Nov 2025 10:04:43 +0000
-Message-ID: <464869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/pinned: update
+Date: Tue, 25 Nov 2025 10:04:44 +0000
+Message-ID: <464869.patch.1f2908105588@nixpkgs.nixlore.dev>
+In-Reply-To: <464869@nixpkgs.nixlore.dev>
+References: <464869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464869/commits/1f2908105588cfccdd38136127e06af0400ad657
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,29 +22,56 @@ https://hydra.nixos.org/build/314568999#tabs-buildinputs
 
 Changes for treefmt-nix:
 https://github.com/numtide/treefmt-nix/compare/4ef3dfdbb5ddfb9e39999a2f2b0c2637277859d4...5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ ci/default.nix |  7 ++++++-
+ ci/pinned.json | 12 ++++++------
+ 2 files changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464869
-base-commit: b6702a7e2620537c49e5ec0c32fb680bb6cbf542
+diff --git a/ci/default.nix b/ci/default.nix
+index 8712a44e0584..9c982dcfc032 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -117,7 +117,12 @@ let
+ 
+         settings.formatter.editorconfig-checker = {
+           command = "${pkgs.lib.getExe pkgs.editorconfig-checker}";
+-          options = [ "-disable-indent-size" ];
++          options = [
++            "-disable-indent-size"
++            # TODO: Remove this once this upstream issue is fixed:
++            #   https://github.com/editorconfig-checker/editorconfig-checker/issues/505
++            "-disable-charset"
++          ];
+           includes = [ "*" ];
+           priority = 1;
+         };
+diff --git a/ci/pinned.json b/ci/pinned.json
+index fa58242b75ab..6feb67129b34 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -9,9 +9,9 @@
+       },
+       "branch": "nixpkgs-unstable",
+       "submodules": false,
+-      "revision": "12c1f0253aa9a54fdf8ec8aecaafada64a111e24",
+-      "url": "https://github.com/NixOS/nixpkgs/archive/12c1f0253aa9a54fdf8ec8aecaafada64a111e24.tar.gz",
+-      "hash": "0zr033ybqjc5spwh7xnzkhbqgc6gh8waw6z76rpvadxckyqlfgiq"
++      "revision": "ee09932cedcef15aaf476f9343d1dea2cb77e261",
++      "url": "https://github.com/NixOS/nixpkgs/archive/ee09932cedcef15aaf476f9343d1dea2cb77e261.tar.gz",
++      "hash": "1xz5pa6la2fyj5b1cfigmg3nmml11fyf9ah0rnr4zfgmnwimn2gn"
+     },
+     "treefmt-nix": {
+       "type": "Git",
+@@ -22,9 +22,9 @@
+       },
+       "branch": "main",
+       "submodules": false,
+-      "revision": "4ef3dfdbb5ddfb9e39999a2f2b0c2637277859d4",
+-      "url": "https://github.com/numtide/treefmt-nix/archive/4ef3dfdbb5ddfb9e39999a2f2b0c2637277859d4.tar.gz",
+-      "hash": "0dhvpzcknsr2ybi3zz9mjggs93aqkfr24radvlw74y9620dziqw4"
++      "revision": "5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4",
++      "url": "https://github.com/numtide/treefmt-nix/archive/5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4.tar.gz",
++      "hash": "0cr6aj9bk7n3y09lwmfjr7xg1f069332xf4q99z3kj1c1mp0wl82"
+     }
+   },
+   "version": 5
