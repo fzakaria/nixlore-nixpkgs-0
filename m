@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acsccid: 1.1.12 -> 1.1.13
-Date: Tue, 25 Nov 2025 11:01:53 +0000
-Message-ID: <463933.c3575053962@nixpkgs.nixlore.dev>
-In-Reply-To: <463933@nixpkgs.nixlore.dev>
-References: <463933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiomisc: 17.9.6 -> 17.9.9
+Date: Tue, 25 Nov 2025 11:04:09 +0000
+Message-ID: <464022.merged.1764068649@nixpkgs.nixlore.dev>
+In-Reply-To: <464022@nixpkgs.nixlore.dev>
+References: <464022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463933#issuecomment-3575053962
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464022
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #464895
+Merged into master as c7576f040845d1ede5475e38527ac1f3bfbc3b90.
