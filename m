@@ -1,58 +1,64 @@
-From: "master-hax" <master-hax@users.noreply.github.com>
+From: "Vivek" <vivek@master-hax.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [nixos/config] update default channel option
-Date: Tue, 25 Nov 2025 04:41:36 +0000
-Message-ID: <464800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] [nixos] add support for multiple default channels
+Date: Tue, 25 Nov 2025 04:41:37 +0000
+Message-ID: <464800.patch.df358945541a@nixpkgs.nixlore.dev>
+In-Reply-To: <464800@nixpkgs.nixlore.dev>
+References: <464800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464800/commits/df358945541a369bdd98a4b3ac0218795154f7cf
 X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. allow multiple default channels to be specified
-2. allow custom channel names
-
-the default channels file is created using tmpfiles, which requires one line of configuration per file. so to allow multiple lines to be included, we base64 encode the channels file & use the tilde `~` tmpfiles type modifier.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/config/nix-channel.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/464800
-base-commit: b9491974f02dadeb5acca22649ccbd89a6a81afb
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index b05505687193..8bfcbf400376 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -18,6 +18,15 @@ let
+ 
+   cfg = config.nix;
+ 
++  channelsFilePlaintext = pkgs.writeTextFile {
++    name = "plaintext-channels-file";
++    text = builtins.concatStringsSep "\n" config.system.defaultChannels;
++  };
++
++  channelsFileBase64 = pkgs.runCommand "base64-encode-file" { buildInputs = [ pkgs.basez ]; } ''
++    base64 --input="${channelsFilePlaintext}" --output="$out"
++  '';
++
+ in
+ {
+   options = {
+@@ -68,11 +77,13 @@ in
+     };
+ 
+     system = {
+-      defaultChannel = mkOption {
++      defaultChannels = mkOption {
+         internal = true;
+         type = types.str;
+-        default = "https://channels.nixos.org/nixos-unstable";
+-        description = "Default NixOS channel to which the root user is subscribed.";
++        default = [
++          "https://channels.nixos.org/nixos-unstable nixos"
++        ];
++        description = "Default NixOS channels to which the root user is subscribed.";
+       };
+     };
+   };
+@@ -96,7 +107,7 @@ in
+     };
+ 
+     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
+-      ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
++      ''f~ /root/.nix-channels - - - - ${builtins.readFile channelsFileBase64}''
+     ];
+ 
+     system.activationScripts.no-nix-channel = mkIf (!cfg.channel.enable) (
