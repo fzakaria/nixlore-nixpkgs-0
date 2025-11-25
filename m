@@ -1,48 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Cinnamon 6.6
-Date: Tue, 25 Nov 2025 15:49:36 +0000
-Message-ID: <464969@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] nixos/cinnamon: enable bolt
+Date: Tue, 25 Nov 2025 15:49:37 +0000
+Message-ID: <464969.patch.6c2e7b74a753@nixpkgs.nixlore.dev>
+In-Reply-To: <464969@nixpkgs.nixlore.dev>
+References: <464969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464969/commits/6c2e7b74a753c2982ddd5bc893b160e069af7c61
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #445996
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/linuxmint/cinnamon/commit/a165975c93e1f8b46624f547c8cdbd1b6f86f341
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/464969
-base-commit: 998d10d2d404fac4ebcf76f472d674a2ff1e697f
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 9368300ab93a..d70dbb92983e 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -109,6 +109,7 @@ in
+ 
+       # Default services
+       services.blueman.enable = mkDefault (notExcluded pkgs.blueman);
++      services.hardware.bolt.enable = mkDefault (notExcluded pkgs.bolt);
+       hardware.bluetooth.enable = mkDefault true;
+       security.polkit.enable = true;
+       services.accounts-daemon.enable = true;
