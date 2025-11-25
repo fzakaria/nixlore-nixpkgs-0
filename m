@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dissect-hypervisor: 3.19 -> 3.20
-Date: Tue, 25 Nov 2025 08:01:46 +0000
-Message-ID: <464545.r3503703279@nixpkgs.nixlore.dev>
-In-Reply-To: <464545@nixpkgs.nixlore.dev>
-References: <464545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alexapy: 1.29.9 -> 1.29.10
+Date: Tue, 25 Nov 2025 08:01:47 +0000
+Message-ID: <464507.merged.1764057707@nixpkgs.nixlore.dev>
+In-Reply-To: <464507@nixpkgs.nixlore.dev>
+References: <464507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464545#pullrequestreview-3503703279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464507
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 646146ee57457bf7d994ed2d93105b8c55200ced.
