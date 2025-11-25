@@ -1,55 +1,59 @@
-From: "Jonas Fierlings" <fnoegip@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] committed: fix build on darwin
-Date: Tue, 25 Nov 2025 00:56:04 +0000
-Message-ID: <464758.patch.979309e09b0b@nixpkgs.nixlore.dev>
-In-Reply-To: <464758@nixpkgs.nixlore.dev>
-References: <464758@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_openafs:_1.8.13.2_=E2=86=92_1.8.14?=
+Date: Tue, 25 Nov 2025 00:56:55 +0000
+Message-ID: <464759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464758/commits/979309e09b0bc8ecb719f9599c7f46a69acc3ef7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464759
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libz workaround was added in #376192 so that the package built on
-darwin. Since upstream has updated their dependency on the `libz-sys`
-crate we can build libz from source again.
+Upgrade OpenAFS from 1.8.13.2 to 1.8.14.
 
-(cherry picked from commit 4849874f9d7194a6f16e045f4d8316a0656d1b4b)
+- https://www.openafs.org/dl/openafs/1.8.14/RELNOTES-1.8.14
+- https://www.openafs.org/dl/openafs/1.8.14/ChangeLog
+- https://github.com/openafs/openafs/compare/openafs-stable-1_8_13_2...openafs-stable-1_8_14
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/co/committed/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/by-name/co/committed/package.nix b/pkgs/by-name/co/committed/package.nix
-index 92a3992d4428..5a6203969511 100644
---- a/pkgs/by-name/co/committed/package.nix
-+++ b/pkgs/by-name/co/committed/package.nix
-@@ -1,12 +1,10 @@
- {
-   lib,
--  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   versionCheckHook,
-   nix-update-script,
-   git,
--  libz,
- }:
- let
-   version = "1.1.8";
-@@ -24,14 +22,6 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-W6znChJaDPKdqACDGrVRyEYWKGRinZKLb/21fze2t0c=";
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    # Until upstream bumps the libz-sys dependency to >= 1.1.15 the build fails on unstable
--    # nixpkgs with macOS, because the following commit is not part of libz-sys < 1.1.15:
--    # https://github.com/madler/zlib/commit/4bd9a71f3539b5ce47f0c67ab5e01f3196dc8ef9
--    # Instead, use the nixpkgs libz so that libz-sys does not have to be built.
--    libz
--  ];
--
-   nativeCheckInputs = [
-     git
-   ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/464759
+base-commit: 655bee3bf09574c3861e831d68627579913238b7
