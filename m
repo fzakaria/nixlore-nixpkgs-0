@@ -1,43 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/10]_gnome-session:_49.1_=E2=86=92_49.2?=
-Date: Wed, 26 Nov 2025 15:41:54 +0000
-Message-ID: <465289.patch.f64c0ce505a5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/10]_gnome-software:_49.1_=E2=86=92_49.2?=
+Date: Wed, 26 Nov 2025 15:41:55 +0000
+Message-ID: <465289.patch.f51637549b29@nixpkgs.nixlore.dev>
 In-Reply-To: <465289@nixpkgs.nixlore.dev>
 References: <465289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465289/commits/f64c0ce505a5a5fb4db020b65144ad5f359de2ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465289/commits/f51637549b2992182c41108833f5c8ec8e9b1292
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-session/-/compare/49.1...49.2
+https://gitlab.gnome.org/GNOME/gnome-software/-/compare/49.1...49.2
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gn/gnome-session/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-software/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-session/package.nix b/pkgs/by-name/gn/gnome-session/package.nix
-index b449a7b8b0cb..e8c8e052f199 100644
---- a/pkgs/by-name/gn/gnome-session/package.nix
-+++ b/pkgs/by-name/gn/gnome-session/package.nix
-@@ -34,7 +34,7 @@
+diff --git a/pkgs/by-name/gn/gnome-software/package.nix b/pkgs/by-name/gn/gnome-software/package.nix
+index ac0b3685c4b4..580f3bff34ec 100644
+--- a/pkgs/by-name/gn/gnome-software/package.nix
++++ b/pkgs/by-name/gn/gnome-software/package.nix
+@@ -48,11 +48,11 @@ in
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-session";
-   # Also bump ./ctl.nix when bumping major version.
+   pname = "gnome-software";
 -  version = "49.1";
 +  version = "49.2";
  
-   outputs = [
-     "out"
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-session/${lib.versions.major finalAttrs.version}/gnome-session-${finalAttrs.version}.tar.xz";
--    hash = "sha256-F5UQvjc2KNeb56xYk+nTpeqUnAhhfX0uId45DjIN8fY=";
-+    hash = "sha256-/NtPRdamDYTp7K4eN0C6tuVbqwy0ng+zgoDps486hIU=";
+     url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Sd/sp3kogBdW0MU4bB0gRUygd2AKXR7WbsRu4zoyxm0=";
++    hash = "sha256-thC2kyqNZmQyvFjWx4xFaM1j1EKuc224vixMoBu8lGw=";
    };
  
    patches = [
