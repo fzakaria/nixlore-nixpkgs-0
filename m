@@ -1,59 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarn2nix-moretea: update dependencies for yarn2nix
-Date: Wed, 26 Nov 2025 21:51:21 +0000
-Message-ID: <465389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn2nix-moretea: update dependencies for yarn2nix
+Date: Wed, 26 Nov 2025 21:51:22 +0000
+Message-ID: <465389.patch.840639e826c8@nixpkgs.nixlore.dev>
+In-Reply-To: <465389@nixpkgs.nixlore.dev>
+References: <465389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465389/commits/840639e826c82150ddde94cc8f6235550ea3b39b
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a lot of major version updates here, but I've tested this on itself, and the yarn2nix with my changes produces identical output to 25.05's version.
+There are a lot of major version updates here, but I've tested this on itself,
+and the updated version produces identical output to 25.05's version.
 
-I also had to run eslint and the formatter in this commit due to the bumps to both of those packages.
+I also ran eslint and the formatter in this commit due to the bumps to both of those packages.
 
-This fixes all security issues with dependencies, including CVE-2022-25860, CVE-2020-7707, CVE-2022-25912, and about 10 others.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This fixes all security issues with dependencies, including CVE-2022-25860,
+CVE-2020-7707, CVE-2022-25912, and about 10 others.
 ---
+ .../tools/yarn2nix-moretea/yarn.nix           | 3676 +++++-----------
+ .../yarn2nix-moretea/yarn2nix/.gitignore      |    1 +
+ .../yarn2nix-moretea/yarn2nix/bin/yarn2nix.js |    6 +-
+ .../yarn2nix/eslint.config.mjs                |   24 +
+ .../yarn2nix/lib/fixPkgAddMissingSha1.js      |    8 +-
+ .../yarn2nix/lib/generateNix.js               |   22 +-
+ .../yarn2nix/lib/mapObjIndexedReturnArray.js  |    2 +-
+ .../yarn2nix-moretea/yarn2nix/package.json    |   29 +-
+ .../tools/yarn2nix-moretea/yarn2nix/yarn.lock | 3875 ++++++-----------
+ 9 files changed, 2617 insertions(+), 5026 deletions(-)
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/.gitignore
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/eslint.config.mjs
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 481218 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn.nix b/pkgs/development/tools/yarn2nix-moretea/yarn.nix
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/.gitignore b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/.gitignore
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/eslint.config.mjs b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/eslint.config.mjs
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/mapObjIndexedReturnArray.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/mapObjIndexedReturnArray.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/package.json b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/package.json
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465389
-base-commit: 5858c770c0b58e22ac9465fbea1be7649851ecd6
+The whole patch: https://github.com/NixOS/nixpkgs/commit/840639e826c82150ddde94cc8f6235550ea3b39b.patch
