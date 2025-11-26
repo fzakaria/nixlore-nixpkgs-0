@@ -1,15 +1,15 @@
-From: "bpavuk" <bpavuk@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gnome-shell_49.1_=E2=86=92_49.2?=
-Date: Wed, 26 Nov 2025 22:11:20 +0000
-Message-ID: <465014.c3583374720@nixpkgs.nixlore.dev>
-In-Reply-To: <465014@nixpkgs.nixlore.dev>
-References: <465014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.5.7 -> 3.5.9
+Date: Wed, 26 Nov 2025 22:41:59 +0000
+Message-ID: <464911.c3583452295@nixpkgs.nixlore.dev>
+In-Reply-To: <464911@nixpkgs.nixlore.dev>
+References: <464911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465014#issuecomment-3583374720
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464911#issuecomment-3583452295
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how to set multiple thumbs-ups? broken input switching made me break and rebuild my keyboard a thousand times already :)
+@NixOS/nixpkgs-merge-bot merge
