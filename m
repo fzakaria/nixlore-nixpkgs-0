@@ -1,44 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: 6.1.0 -> 6.1.1
-Date: Wed, 26 Nov 2025 09:27:29 +0000
-Message-ID: <465196.c3580410079@nixpkgs.nixlore.dev>
-In-Reply-To: <465196@nixpkgs.nixlore.dev>
-References: <465196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: 0-unstable-2025-11-15 -> 0-unstable-2025-11-24
+Date: Wed, 26 Nov 2025 09:32:12 +0000
+Message-ID: <465154.c3580429796@nixpkgs.nixlore.dev>
+In-Reply-To: <465154@nixpkgs.nixlore.dev>
+References: <465154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465196#issuecomment-3580410079
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465154#issuecomment-3580429796
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@HeitorAugustoLN wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 465196`
-Commit: `32e01eb6762f0351adb6d4236f5fd20f65bb19bd`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python312Packages.spyder
-- python312Packages.spyder.dist
-- python313Packages.spyder
-- python313Packages.spyder.dist
-- spyder
-- spyder.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python312Packages.spyder
-- python312Packages.spyder.dist
-- python313Packages.spyder
-- python313Packages.spyder.dist
-- spyder
-- spyder.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
