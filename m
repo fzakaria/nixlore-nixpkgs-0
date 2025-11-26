@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] Revert "gitlab-runner: 18.5.0 -> 18.6.0"
-Date: Wed, 26 Nov 2025 22:55:18 +0000
-Message-ID: <465383.r3512984490@nixpkgs.nixlore.dev>
-In-Reply-To: <465383@nixpkgs.nixlore.dev>
-References: <465383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] unbound-full: 1.24.1 -> 1.24.2
+Date: Wed, 26 Nov 2025 22:56:14 +0000
+Message-ID: <465343.merged.1764197774@nixpkgs.nixlore.dev>
+In-Reply-To: <465343@nixpkgs.nixlore.dev>
+References: <465343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465383#pullrequestreview-3512984490
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465343
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into staging-25.05 as bddc6ed0d500fe5ce4e90fa2aafafecac25f2ec8.
