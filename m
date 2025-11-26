@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] intelephense: 1.14.4 -> 1.16.1
-Date: Wed, 26 Nov 2025 04:56:09 +0000
-Message-ID: <465132.c3579117608@nixpkgs.nixlore.dev>
-In-Reply-To: <465132@nixpkgs.nixlore.dev>
-References: <465132@nixpkgs.nixlore.dev>
+Subject: Re: vaultwarden: requires updated KDF config
+Date: Wed, 26 Nov 2025 04:56:10 +0000
+Message-ID: <465151.c3579117670@nixpkgs.nixlore.dev>
+In-Reply-To: <465151@nixpkgs.nixlore.dev>
+References: <465151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465132#issuecomment-3579117608
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465151#issuecomment-3579117670
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Should we apply https://github.com/dani-garcia/vaultwarden/commit/2ee40d6105131174fd7be185ef14fc782fcffffb as a patch until upstream cuts a new release?
