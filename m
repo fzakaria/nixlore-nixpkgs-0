@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] fladder: init at 0.8.0
-Date: Wed, 26 Nov 2025 09:41:55 +0000
-Message-ID: <465019.rc2564263473@nixpkgs.nixlore.dev>
-In-Reply-To: <465019.rc2564076008@nixpkgs.nixlore.dev>
-References: <465019@nixpkgs.nixlore.dev> <465019.rc2564076008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-toc: 0.15.0 -> 0.15.1
+Date: Wed, 26 Nov 2025 09:46:47 +0000
+Message-ID: <465016.c3580490675@nixpkgs.nixlore.dev>
+In-Reply-To: <465016@nixpkgs.nixlore.dev>
+References: <465016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#discussion_r2564263473
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465016#issuecomment-3580490675
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fladder/package.nix b/pkgs/by-name/fl/fladder/package.nix
-> @@ -0,0 +1,244 @@
-> [...]
-> +      $out/share/icons/hicolor/scalable/apps/fladder.svg
-> +  '';
-> +
-> +  # Wrap the executable to find libraries loaded at runtime (dlopen)
-> +  postFixup = ''
-> +    wrapProgram $out/bin/Fladder \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeDependencies}
-> +  '';
+## `nixpkgs-review` result
 
-See https://github.com/NixOS/nixpkgs/pull/465019#discussion_r2564079318
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465016`
+Commit: `8afc1f0e04f6b37a7f57d0dec27153e6c05be82d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdbook-toc
