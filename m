@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txtpbfmt: 0-unstable-2025-10-16 -> 0-unstable-2025-11-24
-Date: Wed, 26 Nov 2025 16:59:02 +0000
-Message-ID: <465307.patch.4b2911d785e7@nixpkgs.nixlore.dev>
-In-Reply-To: <465307@nixpkgs.nixlore.dev>
-References: <465307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] virtualisation/rosetta: Perserve ArgvZero to fix python virtualenv creation
+Date: Wed, 26 Nov 2025 17:00:15 +0000
+Message-ID: <465308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465307/commits/4b2911d785e749c661d92f3552d5dfbb33b09b94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465308
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tx/txtpbfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #463106.
 
-diff --git a/pkgs/by-name/tx/txtpbfmt/package.nix b/pkgs/by-name/tx/txtpbfmt/package.nix
-index b9ff82ddf66e..855aa5aae6e0 100644
---- a/pkgs/by-name/tx/txtpbfmt/package.nix
-+++ b/pkgs/by-name/tx/txtpbfmt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "txtpbfmt";
--  version = "0-unstable-2025-10-16";
-+  version = "0-unstable-2025-11-24";
- 
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "txtpbfmt";
--    rev = "16587c79cd916daf09ade0a7d72e6a5de7c81f81";
--    hash = "sha256-3rzsw6CvN8mzjRM8OCDNvVquQNx+82NPeHizNOF+g54=";
-+    rev = "fcb97cc64c7b79be3b13acde32afe2e1ab7563cf";
-+    hash = "sha256-cDNMMAEYOqEjX9UFX13YfGMZJFfwaaqkgpXkCvFx/L8=";
-   };
- 
-   vendorHash = "sha256-aeYa7a/oKH2dxXHRkkqyh7f04citRDGQxAaKQTJst4o=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465308
+base-commit: 2fecba9952096ba043c16b9ef40b92851ff3e5d9
