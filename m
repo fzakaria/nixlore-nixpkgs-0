@@ -1,15 +1,15 @@
-From: "jjyr" <jjyr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ckb: init at 0.202.0
-Date: Fri, 21 Nov 2025 00:50:38 +0000
-Message-ID: <430842.closed.1763686238@nixpkgs.nixlore.dev>
-In-Reply-To: <430842@nixpkgs.nixlore.dev>
-References: <430842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.basswood-av: drop
+Date: Wed, 26 Nov 2025 13:14:10 +0000
+Message-ID: <430780.merged.1764162850@nixpkgs.nixlore.dev>
+In-Reply-To: <430780@nixpkgs.nixlore.dev>
+References: <430780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430842
-X-GitHub-Login: jjyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430780
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e89f43f42eedd11237fc8c9fa835ee4b5501cca5.
