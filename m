@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: build single in-tree Linux kernel module
-Date: Wed, 26 Nov 2025 11:52:29 +0000
-Message-ID: <458785.c3580959940@nixpkgs.nixlore.dev>
-In-Reply-To: <458785@nixpkgs.nixlore.dev>
-References: <458785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma,prisma-engines: 6.18.0 -> 6.19.0
+Date: Wed, 26 Nov 2025 14:27:22 +0000
+Message-ID: <458913.c3581571536@nixpkgs.nixlore.dev>
+In-Reply-To: <458913@nixpkgs.nixlore.dev>
+References: <458913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458785#issuecomment-3580959940
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458913#issuecomment-3581571536
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Hi @aqrln, are you able to merge this?
 
-https://discourse.nixos.org/t/patching-an-in-tree-linux-kernel-module/22137/3
+No, sorry, I'm only a package maintainer and reviewer, but I don't have the commit bit in the repo and can't merge PRs.
