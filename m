@@ -1,28 +1,21 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_umap:_3.4.1_=E2=86=92_3.4.2?=
-Date: Wed, 26 Nov 2025 14:41:18 +0000
-Message-ID: <465273.c3581631745@nixpkgs.nixlore.dev>
-In-Reply-To: <465273@nixpkgs.nixlore.dev>
-References: <465273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pihole-ftl: fix `useDnsmasqConfig = true` and add test
+Date: Wed, 26 Nov 2025 14:43:58 +0000
+Message-ID: <465276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465273#issuecomment-3581631745
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465276
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #434351.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 465273`
-Commit: `a1fc87d7e5a4268a15b56b7dfff19355d03ac333`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- umap
-- umap.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/465276
+base-commit: ba4f4e74efc778d163e775b3cea588215e6e6638
