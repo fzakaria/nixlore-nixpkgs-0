@@ -1,48 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.5a -> 3.6
-Date: Wed, 26 Nov 2025 10:46:47 +0000
-Message-ID: <465187.c3580731975@nixpkgs.nixlore.dev>
-In-Reply-To: <465187@nixpkgs.nixlore.dev>
-References: <465187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-11-18 -> 11.7-unstable-2025-11-25
+Date: Wed, 26 Nov 2025 10:49:50 +0000
+Message-ID: <465216.merged.1764154190@nixpkgs.nixlore.dev>
+In-Reply-To: <465216@nixpkgs.nixlore.dev>
+References: <465216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465187#issuecomment-3580731975
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465187`
-Commit: `a251bb2e56e82a1b9cd7961666739d3b7dfdce60`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 22 packages built:
-
-- arsenal
-- arsenal.dist
-- byobu
-- germinal
-- hostmux
-- overmind
-- python312Packages.libtmux
-- python312Packages.libtmux.dist
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- python313Packages.libtmux
-- python313Packages.libtmux.dist
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
-- tmux
-- tmux-cssh
-- tmux.man
-- tmuxPlugins.lazy-restore
-- tmuxPlugins.pass
-- tmuxp
-- tmuxp.dist
-- wemux
+Merged into master as 2fe129c73d6a21c70444b5dd5f367fcb198ec05e.
