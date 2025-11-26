@@ -1,19 +1,17 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.179 -> 4.2.229
-Date: Wed, 26 Nov 2025 03:32:06 +0000
-Message-ID: <464982.r3508400990@nixpkgs.nixlore.dev>
-In-Reply-To: <464982@nixpkgs.nixlore.dev>
-References: <464982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.9.9 -> 0.9.12
+Date: Wed, 26 Nov 2025 03:40:55 +0000
+Message-ID: <465050.c3578873686@nixpkgs.nixlore.dev>
+In-Reply-To: <465050@nixpkgs.nixlore.dev>
+References: <465050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464982#pullrequestreview-3508400990
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465050#issuecomment-3578873686
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The majority of which are `home-assistant-component-tests`
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
+Sorry about that. Will be fixed by https://github.com/NixOS/nixpkgs/pull/465142.
