@@ -1,50 +1,46 @@
-From: "Leonard-Orlando Jonathan Menzel" <leonard-orlando.jonathan.menzel@stud.th-luebeck.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkp224o: add optional regex support and batch size parameters
-Date: Wed, 26 Nov 2025 15:40:34 +0000
-Message-ID: <465288.patch.cf2e36541c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <465288@nixpkgs.nixlore.dev>
-References: <465288@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] GNOME updates 2025-11-26
+Date: Wed, 26 Nov 2025 15:41:46 +0000
+Message-ID: <465289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465288/commits/cf2e36541c3d03b62ddd276b503804dfa894b1d5
-X-GitHub-Login: lomenzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465289
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mk/mkp224o/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/mk/mkp224o/package.nix b/pkgs/by-name/mk/mkp224o/package.nix
-index b28e7ec71b1f..9d347181265f 100644
---- a/pkgs/by-name/mk/mkp224o/package.nix
-+++ b/pkgs/by-name/mk/mkp224o/package.nix
-@@ -4,6 +4,9 @@
-   fetchFromGitHub,
-   autoreconfHook,
-   libsodium,
-+  pcre2,
-+  regexSupport ? false,
-+  batchSize ? 2048,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -53,10 +56,14 @@ stdenv.mkDerivation rec {
-       ''
-         install -D ${
-           stdenv.mkDerivation {
--            name = "mkp224o-${suffix}-${version}";
--            inherit version src configureFlags;
-+            pname = "mkp224o-${suffix}";
-+            inherit version src;
-+            configureFlags =
-+              configureFlags
-+              ++ [ "--enable-batchnum=${builtins.toString batchSize}" ]
-+              ++ lib.optionals regexSupport [ "--enable-regex=yes" ];
-             nativeBuildInputs = [ autoreconfHook ];
--            buildInputs = [ libsodium ];
-+            buildInputs = [ libsodium ] ++ lib.optionals regexSupport [ pcre2 ];
-             installPhase = "install -D mkp224o $out";
-           }
-         } $out/bin/mkp224o-${suffix}
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465289
+base-commit: 20fbc8944ae79fafd8d5b553a94b7dcaa4b2f18c
