@@ -1,58 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylamarzocco: 2.1.3 -> 2.2.2
-Date: Wed, 26 Nov 2025 22:36:55 +0000
-Message-ID: <465411.patch.a01d305b639f@nixpkgs.nixlore.dev>
-In-Reply-To: <465411@nixpkgs.nixlore.dev>
-References: <465411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.music-assistant-client: 1.2.4 -> 1.3.2
+Date: Wed, 26 Nov 2025 22:37:24 +0000
+Message-ID: <465408.c3583443502@nixpkgs.nixlore.dev>
+In-Reply-To: <465408@nixpkgs.nixlore.dev>
+References: <465408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465411/commits/a01d305b639f84d9c3b2e4b665fd99c9056cf005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465408#issuecomment-3583443502
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/pylamarzocco/compare/v2.1.3...v2.2.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/zweckj/pylamarzocco/releases/tag/v2.2.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465408`
+Commit: `1e78bbbd5317e65bc77703b95e69ede55eb18055`
+
 ---
- pkgs/development/python-modules/pylamarzocco/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
-index a4ba9dad56cb..9881a2934732 100644
---- a/pkgs/development/python-modules/pylamarzocco/default.nix
-+++ b/pkgs/development/python-modules/pylamarzocco/default.nix
-@@ -3,6 +3,7 @@
-   aiohttp,
-   aioresponses,
-   bleak,
-+  bleak-retry-connector,
-   buildPythonPackage,
-   cryptography,
-   fetchFromGitHub,
-@@ -15,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylamarzocco";
--  version = "2.1.3";
-+  version = "2.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "pylamarzocco";
-     tag = "v${version}";
--    hash = "sha256-+GNuo6i8Jc01vxiFuhTXrER1xstPVe8LucfGtyfnkQQ=";
-+    hash = "sha256-KyXzfF+Od/rEh46SC8N5GHzybSuwdfEbjRLdBcPuK58=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,6 +31,7 @@ buildPythonPackage rec {
-   dependencies = [
-     aiohttp
-     bleak
-+    bleak-retry-connector
-     cryptography
-     mashumaro
-   ];
+  :white_check_mark: 9 packages built:
+
+- home-assistant-component-tests.music_assistant
+- python312Packages.music-assistant-client
+- python312Packages.music-assistant-client.dist
+- python312Packages.music-assistant-models
+- python312Packages.music-assistant-models.dist
+- python313Packages.music-assistant-client
+- python313Packages.music-assistant-client.dist
+- python313Packages.music-assistant-models
+- python313Packages.music-assistant-models.dist
