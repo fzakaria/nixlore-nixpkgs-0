@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{langchain,langgraph}-*: updates and build fixes
-Date: Wed, 26 Nov 2025 11:54:35 +0000
-Message-ID: <461021.c3580966317@nixpkgs.nixlore.dev>
-In-Reply-To: <461021@nixpkgs.nixlore.dev>
-References: <461021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.58.0 -> 0.58.5
+Date: Wed, 26 Nov 2025 11:55:26 +0000
+Message-ID: <460795.rc2564700033@nixpkgs.nixlore.dev>
+In-Reply-To: <460795.patch.0af070779e15@nixpkgs.nixlore.dev>
+References: <460795@nixpkgs.nixlore.dev> <460795.patch.0af070779e15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461021#issuecomment-3580966317
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460795#discussion_r2564700033
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+> @@ -1,10 +1,11 @@
+>  {
+> -  buildGo124Module,
+> +  buildGoModule,
+> +  go,
 
-https://discourse.nixos.org/t/formalized-legacy-package-process-for-critical-updates-in-nixpkgs/72417/3
+No longer required.
+
+`versionCheckHook` also integrates nicely here.
