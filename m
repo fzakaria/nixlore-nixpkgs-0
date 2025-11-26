@@ -1,28 +1,21 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgsl-analyzer: 2025-11-04 -> 2025-11-14
-Date: Wed, 26 Nov 2025 18:59:53 +0000
-Message-ID: <465199.c3582797283@nixpkgs.nixlore.dev>
-In-Reply-To: <465199@nixpkgs.nixlore.dev>
-References: <465199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] gst_all_1.gst-plugins-bad: Fix build on ppc64
+Date: Wed, 26 Nov 2025 19:00:43 +0000
+Message-ID: <465332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465199#issuecomment-3582797283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465332
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+Bot-based backport to `staging-25.11`, triggered by a label in #462664.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465332
+base-commit: 5b1ccdea17329c228116095d42a5dd439413bdb4
