@@ -1,19 +1,22 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jellyfin-media-player
-Date: Wed, 26 Nov 2025 19:37:13 +0000
-Message-ID: <437865.c3582948626@nixpkgs.nixlore.dev>
-In-Reply-To: <437865@nixpkgs.nixlore.dev>
-References: <437865@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stremio
+Date: Wed, 26 Nov 2025 22:42:08 +0000
+Message-ID: <437992.c3583452554@nixpkgs.nixlore.dev>
+In-Reply-To: <437992@nixpkgs.nixlore.dev>
+References: <437992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437865#issuecomment-3582948626
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3583452554
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the derivation to build the current master which introduces (among other things) the QT6 support there: https://github.com/NixOS/nixpkgs/pull/465340
+I've packaged the latest master stremio-linux-shell (the rewrite), this one seems to work perfectly. 4k streams are playing in full 4k, hardware decoding is also working on both my Nvidia and AMD system
 
-I've been testing that briefly. It does not seem to be completely broken. Feel free to test that with your setup, and hopefully find bugs coming from this build.
+```
+inputs.nixohess.packages.${pkgs.stdenv.hostPlatform.system}.stremio-linux-shell
+```
+https://gitlab.com/fazzi/nixohess/-/blob/main/parts/pkgs/packages/stremio-linux-shell.nix
 
-I'll polish and undraft the PR when upstream cuts out a new release.
+further info on how to use if you're struggling: https://gitlab.com/fazzi/nixohess#packages
