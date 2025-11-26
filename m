@@ -1,30 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paperless-ngx: unpin gotenberg-client
-Date: Wed, 26 Nov 2025 10:54:46 +0000
-Message-ID: <465222.patch.c18aad15a8fe@nixpkgs.nixlore.dev>
-In-Reply-To: <465222@nixpkgs.nixlore.dev>
-References: <465222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] scaleway-cli: 2.42.0 -> 2.46.0
+Date: Wed, 26 Nov 2025 10:56:42 +0000
+Message-ID: <465223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465222/commits/c18aad15a8fe3d266e7fa97eef824e1de3b072b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465223
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `staging-25.11`, triggered by a label in #464313.
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 26151ee97a9b..8bc65008c2e7 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -169,6 +169,7 @@ python.pkgs.buildPythonApplication rec {
-   pythonRelaxDeps = [
-     "django-allauth"
-     "python-dotenv"
-+    "gotenberg-client"
-     "redis"
-     # requested by maintainer
-     "ocrmypdf"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465223
+base-commit: 4702be0b4a470c23d653cd620f7d392356bd1cd7
