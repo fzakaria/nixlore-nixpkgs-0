@@ -1,27 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "andi242" <andi242@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] fladder: init at 0.8.0
-Date: Wed, 26 Nov 2025 09:00:54 +0000
-Message-ID: <465019.rc2564083583@nixpkgs.nixlore.dev>
-In-Reply-To: <465019.patch.a21327ee6c06@nixpkgs.nixlore.dev>
-References: <465019@nixpkgs.nixlore.dev> <465019.patch.a21327ee6c06@nixpkgs.nixlore.dev>
+Subject: Re: librewolf 144.0.2-1: building locally
+Date: Wed, 26 Nov 2025 09:01:14 +0000
+Message-ID: <465052.c3580256633@nixpkgs.nixlore.dev>
+In-Reply-To: <465052@nixpkgs.nixlore.dev>
+References: <465052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#discussion_r2564083583
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465052#issuecomment-3580256633
+X-GitHub-Login: andi242
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fladder/package.nix b/pkgs/by-name/fl/fladder/package.nix
-> @@ -0,0 +1,244 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  meta = {
-> +    description = "Simple cross-platform Jellyfin client built with Flutter";
-> +    homepage = "https://github.com/DonutWare/Fladder";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = [ ];
+on local build it's eating up all cpu (Ryzen 7 5700X3D) followed by eating up all the ram (32 GB) over the course of 1h+ compile time until the pc finally became unresponsive for a couple of minutes and then the build died.
 
-New packages must have maintainers
+the local log is pretty much the same as in hydra.
+
+https://github.com/user-attachments/assets/c1c60251-532f-4edf-bf29-4c227880cc74
+
+/edit: wrong screenshot
