@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 22.6.0 -> 22.7.0
-Date: Wed, 26 Nov 2025 11:52:20 +0000
-Message-ID: <464208.c3580959477@nixpkgs.nixlore.dev>
-In-Reply-To: <464208@nixpkgs.nixlore.dev>
-References: <464208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssm: init at 1.0.1
+Date: Wed, 26 Nov 2025 11:56:03 +0000
+Message-ID: <464502.c3580971073@nixpkgs.nixlore.dev>
+In-Reply-To: <464502@nixpkgs.nixlore.dev>
+References: <464502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464208#issuecomment-3580959477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464502#issuecomment-3580971073
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2657
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6094
