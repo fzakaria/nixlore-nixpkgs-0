@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_umap:_3.4.1_=E2=86=92_3.4.2?=
+Subject: Re: [PATCH 0/1] mktxp: Add missing pyyaml dependency
 Date: Wed, 26 Nov 2025 22:41:43 +0000
-Message-ID: <465273.merged.1764196903@nixpkgs.nixlore.dev>
-In-Reply-To: <465273@nixpkgs.nixlore.dev>
-References: <465273@nixpkgs.nixlore.dev>
+Message-ID: <465354.merged.1764196903@nixpkgs.nixlore.dev>
+In-Reply-To: <465354@nixpkgs.nixlore.dev>
+References: <465354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465354
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 721c59d15df38b18a736fee37b907b84e4081004.
+Merged into master as 2212f9f553642c37cb1f8f98473d604ab3bcf1b8.
