@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spacelift-io_spacelift: 1.38.0 -> 1.40.0
-Date: Wed, 26 Nov 2025 21:24:39 +0000
-Message-ID: <465381.patch.1d23228e186b@nixpkgs.nixlore.dev>
-In-Reply-To: <465381@nixpkgs.nixlore.dev>
-References: <465381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] i18next-cli: 1.20.4 -> 1.24.21, link to CHANGELOG.md instead of github release page
+Date: Wed, 26 Nov 2025 21:26:53 +0000
+Message-ID: <465134.c3583263958@nixpkgs.nixlore.dev>
+In-Reply-To: <465134@nixpkgs.nixlore.dev>
+References: <465134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465381/commits/1d23228e186ba626c737bf0d46bfb87522a21f03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465134#issuecomment-3583263958
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e7adeceaa6be..c3a81e568a75 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1228,11 +1228,11 @@
-     "vendorHash": "sha256-skswuFKhN4FFpIunbom9rM/FVRJVOFb1WwHeAIaEjn8="
-   },
-   "spacelift-io_spacelift": {
--    "hash": "sha256-aOpS9KJm31Rz3LnSLAAxV9A5XLuJxGzIWkv9JuEG3H8=",
-+    "hash": "sha256-leXROTarkEHfDmJVLS7kSU3Z27dCF/BfZwBsnujlB90=",
-     "homepage": "https://registry.terraform.io/providers/spacelift-io/spacelift",
-     "owner": "spacelift-io",
-     "repo": "terraform-provider-spacelift",
--    "rev": "v1.38.0",
-+    "rev": "v1.40.0",
-     "spdx": "MIT",
-     "vendorHash": "sha256-cX5K221Jnq701Nb+2bC1LmXVL7YvkZ8dkc2wYjDNOSw="
-   },
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
