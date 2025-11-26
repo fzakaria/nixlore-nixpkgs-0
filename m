@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s7: 11.7-unstable-2025-11-18 -> 11.7-unstable-2025-11-25
-Date: Wed, 26 Nov 2025 10:36:50 +0000
-Message-ID: <465216.patch.7aa630166aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <465216@nixpkgs.nixlore.dev>
-References: <465216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.5a -> 3.6
+Date: Wed, 26 Nov 2025 10:37:46 +0000
+Message-ID: <465187.c3580693161@nixpkgs.nixlore.dev>
+In-Reply-To: <465187@nixpkgs.nixlore.dev>
+References: <465187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465216/commits/7aa630166aa48a951ee2a8d780d67bed20e8cbd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465187#issuecomment-3580693161
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s7/s7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/s7/s7/package.nix b/pkgs/by-name/s7/s7/package.nix
-index 77c33f1bc18c..f60eedfb8873 100644
---- a/pkgs/by-name/s7/s7/package.nix
-+++ b/pkgs/by-name/s7/s7/package.nix
-@@ -26,14 +26,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s7";
--  version = "11.7-unstable-2025-11-18";
-+  version = "11.7-unstable-2025-11-25";
- 
-   src = fetchFromGitLab {
-     domain = "cm-gitlab.stanford.edu";
-     owner = "bil";
-     repo = "s7";
--    rev = "25525633c61f6dc9b71a15a2ffad01c860757cfb";
--    hash = "sha256-SaMViWdYGG5wtIHqmZTPAaAl6p2e5qBR6Zz4eXS5O7Y=";
-+    rev = "eb523a95c050ccabb912dc1e5fad1ba32ea4c9d8";
-+    hash = "sha256-Gkn+kUiwq3yn7qJwFAiJKl/u/4gGTMuDo7tQEXSY+Lo=";
-   };
- 
-   buildInputs =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465187`
+Commit: `a251bb2e56e82a1b9cd7961666739d3b7dfdce60`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- airgeddon
+- arsenal
+- arsenal.dist
+- byobu
+- clerk
+- germinal
+- hollywood
+- hostmux
+- overmind
+- python312Packages.libtmux
+- python312Packages.libtmux.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- tmpi
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- wemux
