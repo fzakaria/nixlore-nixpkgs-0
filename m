@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_vicinae:_0.16.8_?= =?utf-8?q?=E2=86=92_0.16.10,_fix_build_with_strictDeps?=
-Date: Wed, 26 Nov 2025 10:19:45 +0000
-Message-ID: <465207.merged.1764152385@nixpkgs.nixlore.dev>
-In-Reply-To: <465207@nixpkgs.nixlore.dev>
-References: <465207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] umami: 3.0.0 -> 3.0.1
+Date: Wed, 26 Nov 2025 10:20:34 +0000
+Message-ID: <465211.merged.1764152434@nixpkgs.nixlore.dev>
+In-Reply-To: <465211@nixpkgs.nixlore.dev>
+References: <465211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465211
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c6cbc11405bbf0365977dd4c471babe241617774.
+Merged into release-25.11 as 91341cd7352665ddaf2f234de2dcaa3be6573753.
