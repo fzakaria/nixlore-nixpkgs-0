@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steel: 0-unstable-2025-11-15 -> 0-unstable-2025-11-24
-Date: Wed, 26 Nov 2025 09:32:12 +0000
-Message-ID: <465154.c3580429796@nixpkgs.nixlore.dev>
-In-Reply-To: <465154@nixpkgs.nixlore.dev>
-References: <465154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus-cli: init at 1.0.0
+Date: Wed, 26 Nov 2025 09:32:32 +0000
+Message-ID: <465193.c3580431111@nixpkgs.nixlore.dev>
+In-Reply-To: <465193@nixpkgs.nixlore.dev>
+References: <465193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465154#issuecomment-3580429796
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465193#issuecomment-3580431111
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HeitorAugustoLN wants to merge this PR.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
+```
+# nix-shell -p nixpkgs-review --run "nixpkgs-review pr 465193"
+[...snippity snip...]
+https://github.com/NixOS/nixpkgs/pull/465193
+--------- Report for 'x86_64-linux' ---------
+2 packages built:
+gatus-cli nixpkgs-manual
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+
+Logs can be found under:
+/home/my-user/.cache/nixpkgs-review/pr-465193/logs
+```
