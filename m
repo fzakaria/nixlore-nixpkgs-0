@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.pytest-postgresql: 6.0.0 -> 7.0.2
-Date: Wed, 26 Nov 2025 21:09:52 +0000
-Message-ID: <464037.c3583223765@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 21:09:56 +0000
+Message-ID: <464037.c3583223920@nixpkgs.nixlore.dev>
 In-Reply-To: <464037@nixpkgs.nixlore.dev>
 References: <464037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464037#issuecomment-3583223765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464037#issuecomment-3583223920
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,14 @@ Command: `nixpkgs-review pr 464037`
 Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :fast_forward: 2 packages marked as broken and skipped:
 
 - picosnitch
 - picosnitch.dist
 
-  :x: 14 packages failed to build:
+  :x: 12 packages failed to build:
 
 - python312Packages.gradio
 - python312Packages.gradio.dist
@@ -41,10 +41,8 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python313Packages.smolagents.dist
 - python313Packages.txtai
 - python313Packages.txtai.dist
-- rembg
-- rembg.dist
 
-  :white_check_mark: 632 packages built:
+  :white_check_mark: 602 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
@@ -52,7 +50,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - aider-chat-with-browser.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- alpaca
 - apkleaks
 - apkleaks.dist
 - beets (python313Packages.beets)
@@ -72,8 +69,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - das.dist
 - deeptools
 - deeptools.dist
-- exo
-- exo.dist
 - flattenReferencesGraph
 - flattenReferencesGraph.dist
 - hp2p
@@ -124,8 +119,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python312Packages.dash-bootstrap-templates
 - python312Packages.dash-bootstrap-templates.dist
 - python312Packages.dash.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
 - python312Packages.energyflow
 - python312Packages.energyflow.dist
 - python312Packages.experiment-utilities
@@ -154,8 +147,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python312Packages.iplotx.dist
 - python312Packages.itables
 - python312Packages.itables.dist
-- python312Packages.k-diffusion
-- python312Packages.k-diffusion.dist
 - python312Packages.kmapper
 - python312Packages.kmapper.dist
 - python312Packages.kokoro
@@ -306,8 +297,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python312Packages.resampy.dist
 - python312Packages.sasmodels
 - python312Packages.sasmodels.dist
-- python312Packages.scikit-tda
-- python312Packages.scikit-tda.dist
 - python312Packages.shiny
 - python312Packages.shiny.dist
 - python312Packages.skops
@@ -360,22 +349,16 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python312Packages.synergy.dist
 - python312Packages.templateflow
 - python312Packages.templateflow.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
 - python312Packages.textacy
 - python312Packages.textacy.dist
 - python312Packages.textnets
 - python312Packages.textnets.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torchcrepe
 - python312Packages.torchcrepe.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
-- python312Packages.unstructured-inference
-- python312Packages.unstructured-inference.dist
 - python312Packages.vega
 - python312Packages.vega.dist
 - python312Packages.wandb
@@ -410,8 +393,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python313Packages.dash-bootstrap-templates
 - python313Packages.dash-bootstrap-templates.dist
 - python313Packages.dash.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
 - python313Packages.energyflow
 - python313Packages.energyflow.dist
 - python313Packages.experiment-utilities
@@ -440,8 +421,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python313Packages.iplotx.dist
 - python313Packages.itables
 - python313Packages.itables.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
 - python313Packages.kmapper
 - python313Packages.kmapper.dist
 - python313Packages.kokoro
@@ -586,8 +565,6 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python313Packages.resampy.dist
 - python313Packages.sasmodels
 - python313Packages.sasmodels.dist
-- python313Packages.scikit-tda
-- python313Packages.scikit-tda.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
 - python313Packages.skops
@@ -638,22 +615,16 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - python313Packages.synergy.dist
 - python313Packages.templateflow
 - python313Packages.templateflow.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
 - python313Packages.textnets
 - python313Packages.textnets.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
 - python313Packages.torch-audiomentations
 - python313Packages.torch-audiomentations.dist
 - python313Packages.torchcrepe
 - python313Packages.torchcrepe.dist
 - python313Packages.torchlibrosa
 - python313Packages.torchlibrosa.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
 - python313Packages.vega
 - python313Packages.vega.dist
 - python313Packages.wandb
@@ -670,10 +641,7 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 - theharvester.dist
 - tocpdf
 - tocpdf.dist
-- tts
-- tts.dist
 - unbook
-- unstructured-api
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
 - wyoming-piper
@@ -681,7 +649,7 @@ Commit: `649c277c48c8504d49f8d7fa64047d052ed12cbb`
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-linux`
 
 python312Packages.gradio
 <pre>js/chatbot -&gt; dist
@@ -698,7 +666,7 @@ Unpacking to: unpacked/gradio-5.38.2...OK
 Repacking wheel as ./gradio-5.38.2-py3-none-any.whl...OK
 /build/source
 Finished executing pypaBuildPhase
-buildPhase completed in 7 minutes 55 seconds
+buildPhase completed in 6 minutes 21 seconds
 Running phase: pythonRuntimeDepsCheckHook
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
 Executing pythonRuntimeDepsCheck
@@ -720,7 +688,7 @@ Unpacking to: unpacked/gradio-5.38.2...OK
 Repacking wheel as ./gradio-5.38.2-py3-none-any.whl...OK
 /build/source
 Finished executing pypaBuildPhase
-buildPhase completed in 7 minutes 30 seconds
+buildPhase completed in 6 minutes 18 seconds
 Running phase: pythonRuntimeDepsCheckHook
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
 Executing pythonRuntimeDepsCheck
