@@ -1,27 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cartero: 0.2.2 -> 0.2.4
-Date: Wed, 26 Nov 2025 02:32:10 +0000
-Message-ID: <434071.rc2562598739@nixpkgs.nixlore.dev>
-In-Reply-To: <434071.rc2348259236@nixpkgs.nixlore.dev>
-References: <434071@nixpkgs.nixlore.dev> <434071.rc2348259236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole-ftl: fix `useDnsmasqConfig = true` and add test
+Date: Wed, 26 Nov 2025 14:43:18 +0000
+Message-ID: <434351.merged.1764168198@nixpkgs.nixlore.dev>
+In-Reply-To: <434351@nixpkgs.nixlore.dev>
+References: <434351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434071#discussion_r2562598739
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434351
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cartero/package.nix b/pkgs/by-name/ca/cartero/package.nix
-> @@ -42,15 +48,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      gtksourceview5
->      openssl
-> +    pango
-> +    libadwaita
->    ];
->  
-> +  postPatch = ''
-> +    patchShebangs build-aux/gen-version.py
-
-this suggestion still needs to be applied
+Merged into master as 5c4cdf664fd5ba8757da45986993cc9ab80cd41a.
