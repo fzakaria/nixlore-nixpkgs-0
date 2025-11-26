@@ -1,33 +1,53 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libation: add tebriel as maintainer
-Date: Wed, 26 Nov 2025 03:26:15 +0000
-Message-ID: <465141.patch.0cf8eb7da996@nixpkgs.nixlore.dev>
-In-Reply-To: <465141@nixpkgs.nixlore.dev>
-References: <465141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: don't depend on uv
+Date: Wed, 26 Nov 2025 03:40:46 +0000
+Message-ID: <465142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465141/commits/0cf8eb7da996ad57d53c4b292470add68c732087
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465142
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libation/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/libation/package.nix b/pkgs/by-name/li/libation/package.nix
-index 09722b697ada..76608ebc19e8 100644
---- a/pkgs/by-name/li/libation/package.nix
-+++ b/pkgs/by-name/li/libation/package.nix
-@@ -76,6 +76,9 @@ buildDotnetModule rec {
-     homepage = "https://github.com/rmcrackan/Libation";
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "libation";
--    maintainers = with lib.maintainers; [ tomasajt ];
-+    maintainers = with lib.maintainers; [
-+      tomasajt
-+      tebriel
-+    ];
-   };
- }
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465142
+base-commit: fa8939bfdf9fc1efc1f833243d9b68a26a69a4e6
