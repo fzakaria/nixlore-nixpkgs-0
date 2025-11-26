@@ -1,35 +1,28 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] element-desktop: 1.12.4 -> 1.12.6
-Date: Wed, 26 Nov 2025 21:09:01 +0000
-Message-ID: <465374.patch.d1bc225b837f@nixpkgs.nixlore.dev>
-In-Reply-To: <465374@nixpkgs.nixlore.dev>
-References: <465374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadowsocks-libev: fix compilation with mbedtls 3
+Date: Wed, 26 Nov 2025 21:09:09 +0000
+Message-ID: <465369.c3583222240@nixpkgs.nixlore.dev>
+In-Reply-To: <465369@nixpkgs.nixlore.dev>
+References: <465369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465374/commits/d1bc225b837f621fa9bfc804886cc8f43fa05851
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465369#issuecomment-3583222240
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.12.5
-Changelog: https://github.com/element-hq/element-desktop/compare/v1.12.4...v1.12.6
----
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index 39f5b44f814c..ae3089d89bb3 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.12.4";
-+  "version" = "1.12.6";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-6fgbwLccILdb1iCcLrKauBzWMjMAZQgKo09gZhJB9Gk=";
--    "desktopYarnHash" = "sha256-7eYmz298m6ceREcaAo9CSMMFC3fB/ZC1+ArPb9pqc0o=";
-+    "desktopSrcHash" = "sha256-3CuEFbota6MPVLPeHkXgtb0OmDW91w08+XVnT3mDHaI=";
-+    "desktopYarnHash" = "sha256-SPXbp+6zmwXD0uN4ByV6kIni+DGQT8evYMioH1NZJVU=";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465369`
+Commit: `f5f9df8f7ed6ddef623bd76ac676ef5d16fca799`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- shadowsocks-libev
