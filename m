@@ -1,27 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus-cli: init at 1.0.0
-Date: Wed, 26 Nov 2025 15:02:24 +0000
-Message-ID: <465193.rc2565353717@nixpkgs.nixlore.dev>
-In-Reply-To: <465193.rc2565092151@nixpkgs.nixlore.dev>
-References: <465193@nixpkgs.nixlore.dev> <465193.rc2565092151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] discord: rehaul update script
+Date: Wed, 26 Nov 2025 15:14:58 +0000
+Message-ID: <465284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465193#discussion_r2565353717
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gatus-cli/package.nix b/pkgs/by-name/ga/gatus-cli/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-0acFtEIZCZMXDpYVW26u6DDwymKNJ1l9urNMgFlVXrU=";
-> +  };
-> +
-> +  vendorHash = "sha256-LNcGNPupeyztuq5hpyDt/tIxMEI/yemhFhJHsh3ZzOU=";
-> +
-> +  subPackages = [ "." ];
-> +
+Bot-based backport to `release-25.11`, triggered by a label in #464409.
 
-I don't know why they are adding that too. I didn't see any version variable in go code. Maybe remove it
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465284
+base-commit: ba4f4e74efc778d163e775b3cea588215e6e6638
