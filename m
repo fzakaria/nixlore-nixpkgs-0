@@ -1,150 +1,17 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/k3s: make auto-deploy-charts test standalone
-Date: Wed, 26 Nov 2025 22:19:47 +0000
-Message-ID: <465406.patch.7a9fddc57105@nixpkgs.nixlore.dev>
-In-Reply-To: <465406@nixpkgs.nixlore.dev>
-References: <465406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/services.mysql: Set default data directory for MySQL at option default
+Date: Wed, 26 Nov 2025 22:21:29 +0000
+Message-ID: <465331.r3512928167@nixpkgs.nixlore.dev>
+In-Reply-To: <465331@nixpkgs.nixlore.dev>
+References: <465331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465406/commits/7a9fddc571050d80a9db9c909fe6a0193a2dc695
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465331#pullrequestreview-3512928167
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of using a prepared helm chart from the tests directory, the
-test now builds the helm chart on its own.
----
- nixos/tests/k3s/auto-deploy-charts.nix        | 50 ++++++++++++++++++-
- nixos/tests/k3s/k3s-test-chart/Chart.yaml     | 24 ---------
- .../k3s/k3s-test-chart/templates/job.yaml     | 14 ------
- nixos/tests/k3s/k3s-test-chart/values.yaml    |  5 --
- 4 files changed, 49 insertions(+), 44 deletions(-)
- delete mode 100644 nixos/tests/k3s/k3s-test-chart/Chart.yaml
- delete mode 100644 nixos/tests/k3s/k3s-test-chart/templates/job.yaml
- delete mode 100644 nixos/tests/k3s/k3s-test-chart/values.yaml
+Approved.
 
-diff --git a/nixos/tests/k3s/auto-deploy-charts.nix b/nixos/tests/k3s/auto-deploy-charts.nix
-index 133189f1e769..b5d1a31f3c60 100644
---- a/nixos/tests/k3s/auto-deploy-charts.nix
-+++ b/nixos/tests/k3s/auto-deploy-charts.nix
-@@ -27,9 +27,57 @@ import ../make-test-python.nix (
-       pkgs.runCommand "k3s-test-chart.tgz"
-         {
-           nativeBuildInputs = [ pkgs.kubernetes-helm ];
-+          chart = builtins.toJSON {
-+            name = "k3s-test-chart";
-+            version = "0.1.0";
-+          };
-+          values = builtins.toJSON {
-+            restartPolicy = "Never";
-+            runCommand = "";
-+            image = {
-+              repository = "foo";
-+              tag = "1.0.0";
-+            };
-+          };
-+          job = builtins.toJSON {
-+            apiVersion = "batch/v1";
-+            kind = "Job";
-+            metadata = {
-+              name = "{{ .Release.Name }}";
-+              namespace = "{{ .Release.Namespace }}";
-+            };
-+            spec = {
-+              template = {
-+                spec = {
-+                  containers = [
-+                    {
-+                      name = "test";
-+                      image = "{{ .Values.image.repository }}:{{ .Values.image.tag }}";
-+                      command = [ "sh" ];
-+                      args = [
-+                        "-c"
-+                        "{{ .Values.runCommand }}"
-+                      ];
-+                    }
-+                  ];
-+                  restartPolicy = "{{ .Values.restartPolicy }}";
-+                };
-+              };
-+            };
-+          };
-+          passAsFile = [
-+            "values"
-+            "chart"
-+            "job"
-+          ];
-         }
-         ''
--          helm package ${./k3s-test-chart}
-+          mkdir -p chart/templates
-+          cp "$chartPath" chart/Chart.yaml
-+          cp "$valuesPath" chart/values.yaml
-+          cp "$jobPath" chart/templates/job.json
-+
-+          helm package chart
-           mv ./*.tgz $out
-         '';
-     # The common Helm chart that is used in this test
-diff --git a/nixos/tests/k3s/k3s-test-chart/Chart.yaml b/nixos/tests/k3s/k3s-test-chart/Chart.yaml
-deleted file mode 100644
-index 9cc0ae87678f..000000000000
---- a/nixos/tests/k3s/k3s-test-chart/Chart.yaml
-+++ /dev/null
-@@ -1,24 +0,0 @@
--apiVersion: v2
--name: k3s-test-chart
--description: A Helm chart that is used in k3s NixOS tests.
--
--# A chart can be either an 'application' or a 'library' chart.
--#
--# Application charts are a collection of templates that can be packaged into versioned archives
--# to be deployed.
--#
--# Library charts provide useful utilities or functions for the chart developer. They're included as
--# a dependency of application charts to inject those utilities and functions into the rendering
--# pipeline. Library charts do not define any templates and therefore cannot be deployed.
--type: application
--
--# This is the chart version. This version number should be incremented each time you make changes
--# to the chart and its templates, including the app version.
--# Versions are expected to follow Semantic Versioning (https://semver.org/)
--version: 0.1.0
--
--# This is the version number of the application being deployed. This version number should be
--# incremented each time you make changes to the application. Versions are not expected to
--# follow Semantic Versioning. They should reflect the version the application is using.
--# It is recommended to use it with quotes.
--appVersion: "1.16.0"
-diff --git a/nixos/tests/k3s/k3s-test-chart/templates/job.yaml b/nixos/tests/k3s/k3s-test-chart/templates/job.yaml
-deleted file mode 100644
-index 029453e56219..000000000000
---- a/nixos/tests/k3s/k3s-test-chart/templates/job.yaml
-+++ /dev/null
-@@ -1,14 +0,0 @@
--apiVersion: batch/v1
--kind: Job
--metadata:
--  name: {{ .Release.Name | quote }}
--  namespace: {{ .Release.Namespace | quote }}
--spec:
--  template:
--    spec:
--      containers:
--      - name: test
--        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
--        command: ["sh"]
--        args: ["-c", "{{ .Values.runCommand }}"]
--      restartPolicy: {{ .Values.restartPolicy | quote }}
-diff --git a/nixos/tests/k3s/k3s-test-chart/values.yaml b/nixos/tests/k3s/k3s-test-chart/values.yaml
-deleted file mode 100644
-index cca4a557fd90..000000000000
---- a/nixos/tests/k3s/k3s-test-chart/values.yaml
-+++ /dev/null
-@@ -1,5 +0,0 @@
--restartPolicy: "Never"
--runCommand: ""
--image:
--  repository: foo
--  tag: 1.0.0
+Reviewed-by: 6543 <6543@users.noreply.github.com>
