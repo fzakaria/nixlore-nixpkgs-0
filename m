@@ -1,60 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: git 2.51.2 -> 2.52.0
-Date: Wed, 26 Nov 2025 07:52:34 +0000
-Message-ID: <465178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.liblistenbrainz: 0.6.0 -> 0.6.1
+Date: Wed, 26 Nov 2025 07:53:27 +0000
+Message-ID: <465106.c3579923188@nixpkgs.nixlore.dev>
+In-Reply-To: <465106@nixpkgs.nixlore.dev>
+References: <465106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465178
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465106#issuecomment-3579923188
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> * ❌ PR touches only files of packages in `pkgs/by-name/`.
 
-- Unstable (26.05)
-
-### Package name
-
-git
-
-### Upstream version
-
-2.52.0
-
-### Nixpkgs version
-
-2.51.2
-
-### Changelog
-
-https://github.com/git/git/compare/v2.51.2...v2.52.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@wmertens @globin @kashw2 @me-and @philiptaron
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/465178
+I always keep forgetting that you can't do that for some reason.
