@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weblate: add missing typelib for cairo
-Date: Wed, 26 Nov 2025 18:07:50 +0000
-Message-ID: <465298.r3512189841@nixpkgs.nixlore.dev>
-In-Reply-To: <465298@nixpkgs.nixlore.dev>
-References: <465298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsvlite: 9.1.0 -> 10.0.0
+Date: Wed, 26 Nov 2025 18:08:30 +0000
+Message-ID: <465299.r3512192339@nixpkgs.nixlore.dev>
+In-Reply-To: <465299@nixpkgs.nixlore.dev>
+References: <465299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465298#pullrequestreview-3512189841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465299#pullrequestreview-3512192339
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we maybe want to add --preload to the default arguments to make those errors in the future more visible?
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
