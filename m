@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unison: 2.53.7 -> 2.53.8
-Date: Tue, 25 Nov 2025 15:26:44 +0000
-Message-ID: <459671.c3576237203@nixpkgs.nixlore.dev>
-In-Reply-To: <459671@nixpkgs.nixlore.dev>
-References: <459671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findimagedupes: re-add at 2.20.1
+Date: Wed, 26 Nov 2025 11:50:45 +0000
+Message-ID: <459877.c3580954391@nixpkgs.nixlore.dev>
+In-Reply-To: <459877@nixpkgs.nixlore.dev>
+References: <459877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459671#issuecomment-3576237203
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459877#issuecomment-3580954391
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #464960
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6087
