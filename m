@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.metio_migadu: 2025.11.13 -> 2025.11.20
-Date: Wed, 26 Nov 2025 11:59:18 +0000
-Message-ID: <465234.patch.e2ceb5176a22@nixpkgs.nixlore.dev>
-In-Reply-To: <465234@nixpkgs.nixlore.dev>
-References: <465234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-11-20 -> 0-unstable-2025-11-26
+Date: Wed, 26 Nov 2025 12:01:30 +0000
+Message-ID: <465230.c3580993689@nixpkgs.nixlore.dev>
+In-Reply-To: <465230@nixpkgs.nixlore.dev>
+References: <465230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465234/commits/e2ceb5176a22e559a36d328bf8dc75874b4637bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465230#issuecomment-3580993689
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bfe7d7b96274..56e85d50ede9 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -886,13 +886,13 @@
-     "vendorHash": "sha256-I8yMdS+yOk5doWGU9VPdl5ITGNrPhs5tGwluwXSrnI0="
-   },
-   "metio_migadu": {
--    "hash": "sha256-ZTaibLqcmbKYFbk497Z/fwYhx7LKH2LHkmQYvY+Lkm0=",
-+    "hash": "sha256-wz74VlScxOqkRAok6/4pDSEb15ubwR6ogcHMqDMSvVY=",
-     "homepage": "https://registry.terraform.io/providers/metio/migadu",
-     "owner": "metio",
-     "repo": "terraform-provider-migadu",
--    "rev": "2025.11.13",
-+    "rev": "2025.11.20",
-     "spdx": "0BSD",
--    "vendorHash": "sha256-chCFJXf0M2w9oxan9Jj/gwphnN3T/5v7PZKv5H0bcLI="
-+    "vendorHash": "sha256-eyapSniZ96V/Eqov0PENbNZYXntPH0JIGERQ/TVsH70="
-   },
-   "mongey_kafka": {
-     "hash": "sha256-rTa6c7jAMH027V7h/yUGVGz6TS0PDdObilxU0Vpr6FI=",
+@GaetanLepage I have a weird issue: `fetchFromGitHub` returns different hashes for `linux` (`sha256-YRxLYCCBvl8CXsjv21EgPtzqHEKNsZ4fDJFvvYsUaCI=`) and  `darwin` (`sha256-wX4t10MtGX1qbUxNVau1nvu5qvnmmYNnUihLoe6RiM0=`) for the same revision (see https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19702394805/job/56441567178). What could be the issue here?
