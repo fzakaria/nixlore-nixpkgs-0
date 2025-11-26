@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/windmill: Add module test
-Date: Wed, 26 Nov 2025 11:24:26 +0000
-Message-ID: <460410.merged.1764156266@nixpkgs.nixlore.dev>
-In-Reply-To: <460410@nixpkgs.nixlore.dev>
-References: <460410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] korrect: 0.2.1 -> 0.3.3
+Date: Wed, 26 Nov 2025 11:52:34 +0000
+Message-ID: <460269.c3580960158@nixpkgs.nixlore.dev>
+In-Reply-To: <460269@nixpkgs.nixlore.dev>
+References: <460269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460410
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460269#issuecomment-3580960158
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37ab5cc625fa13a4f63d5e5d55af5b3fc383c34c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2660
