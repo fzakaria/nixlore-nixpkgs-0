@@ -1,17 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch-bare: 1.21.0 -> 1.22.2
-Date: Wed, 26 Nov 2025 16:57:19 +0000
-Message-ID: <465303.r3511897654@nixpkgs.nixlore.dev>
-In-Reply-To: <465303@nixpkgs.nixlore.dev>
-References: <465303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/pam: add zfs.mountRecursively option
+Date: Wed, 26 Nov 2025 16:58:25 +0000
+Message-ID: <465305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465303#pullrequestreview-3511897654
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465305
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #414197.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465305
+base-commit: 2fecba9952096ba043c16b9ef40b92851ff3e5d9
