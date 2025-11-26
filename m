@@ -1,56 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ocdlroux" <ocdlroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uv: 0.9.9 -> 0.9.12
-Date: Wed, 26 Nov 2025 08:31:57 +0000
-Message-ID: <465050.c3580109333@nixpkgs.nixlore.dev>
-In-Reply-To: <465050@nixpkgs.nixlore.dev>
-References: <465050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: fix checkPhase using a writable $HOME
+Date: Wed, 26 Nov 2025 08:37:55 +0000
+Message-ID: <464928.c3580137473@nixpkgs.nixlore.dev>
+In-Reply-To: <464928@nixpkgs.nixlore.dev>
+References: <464928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465050#issuecomment-3580109333
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464928#issuecomment-3580137473
+X-GitHub-Login: ocdlroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Great, thanks :)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- I usually do this, just forgot this time :)
+- The PR got auto-closed by GitHub following a broken rebase on my shallow clone, and wasn't able to be reopened even after fixing my branch; but I now learned that rebasing on origin/master from a shallow clone is squashing everything in that one shallow commit :clown_face:.
 
-Command: `nixpkgs-review pr 465050 --package uv.tests --package uv`
-Commit: `11ea8b3770a46a94bdb6d9c8626068ee157db007`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+Edit: is there some specific action I have to perform to get this merged, or it will be merged at some point following your approval ? (do you need to `nixpkgs-review approve` or `nixpkgs-review merge` ?)
