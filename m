@@ -1,44 +1,17 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "jcs090218" <jcs090218@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2025.11.12 -> 2025.11.26
-Date: Wed, 26 Nov 2025 16:28:55 +0000
-Message-ID: <465295.patch.c3e9faa4bed9@nixpkgs.nixlore.dev>
-In-Reply-To: <465295@nixpkgs.nixlore.dev>
-References: <465295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eask-cli: 0.11.8 -> 0.11.9
+Date: Wed, 26 Nov 2025 16:29:13 +0000
+Message-ID: <465056.c3582146329@nixpkgs.nixlore.dev>
+In-Reply-To: <465056@nixpkgs.nixlore.dev>
+References: <465056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465295/commits/c3e9faa4bed9b17f9f69bb87596b6ac9ba187bc2
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465056#issuecomment-3582146329
+X-GitHub-Login: jcs090218
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/metio/matrix-alertmanager-receiver/releases/tag/2025.11.26
-Full changelog: https://github.com/metio/matrix-alertmanager-receiver/compare/2025.11.12...2025.11.26
----
- pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I was a bit curious and tried merging it. But I guess the package maintainers aren't allowed to merge. 😅 
 
-diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-index b1d1ac5416bf..4c3a33b113d0 100644
---- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-+++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "matrix-alertmanager-receiver";
--  version = "2025.11.12";
-+  version = "2025.11.26";
- 
-   src = fetchFromGitHub {
-     owner = "metio";
-     repo = "matrix-alertmanager-receiver";
-     tag = finalAttrs.version;
--    hash = "sha256-xoTNn7Sa6OOIwLbpge6zZr6jy/kMsg937yFZu6olfzA=";
-+    hash = "sha256-VIyz+9flJeeXkLW2y5hoUMb73LdwM/VUu7mgyALYioU=";
-   };
- 
--  vendorHash = "sha256-hweQY/vXUbBxlZrN6ZK0NxoOL66CJyQ64rVII6OVXLk=";
-+  vendorHash = "sha256-x0KpYURQQxNPFO9Pd9F+OQ/Xw6xIYRA4UyQkV0kxGGU=";
- 
-   env.CGO_ENABLED = "0";
- 
+@piotrkwiecinski Can you help merge this? Thanks!
