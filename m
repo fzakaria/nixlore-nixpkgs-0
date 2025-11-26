@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.105 -> 1.0.114
-Date: Wed, 26 Nov 2025 12:28:34 +0000
-Message-ID: <465232.merged.1764160114@nixpkgs.nixlore.dev>
-In-Reply-To: <465232@nixpkgs.nixlore.dev>
-References: <465232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ifstate: 2.2.0 -> 2.2.1
+Date: Wed, 26 Nov 2025 12:31:18 +0000
+Message-ID: <465238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465232
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465238
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a595e0f3e171b27045298a4bdba6d0cc852aaf0.
+Bot-based backport to `release-25.11`, triggered by a label in #464721.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465238
+base-commit: e8fcedf62c8a55868f1d2401296670e29cde84d7
