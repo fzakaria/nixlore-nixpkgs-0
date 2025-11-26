@@ -1,39 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.dissect-squashfs: remove disabled
-Date: Wed, 26 Nov 2025 19:47:55 +0000
-Message-ID: <465345.patch.10fa21f043b9@nixpkgs.nixlore.dev>
-In-Reply-To: <465345@nixpkgs.nixlore.dev>
-References: <465345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.distutils: update commit
+Date: Wed, 26 Nov 2025 19:49:03 +0000
+Message-ID: <465346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465345/commits/10fa21f043b964dec80281548ecf2e62f6f373a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465346
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dissect-squashfs/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+This should be the commit used in setuptools 80.9.0.
 
-diff --git a/pkgs/development/python-modules/dissect-squashfs/default.nix b/pkgs/development/python-modules/dissect-squashfs/default.nix
-index 3440f16e895a..1e41576bc20d 100644
---- a/pkgs/development/python-modules/dissect-squashfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-squashfs/default.nix
-@@ -6,7 +6,6 @@
-   fetchFromGitHub,
-   lz4,
-   python-lzo,
--  pythonOlder,
-   setuptools,
-   setuptools-scm,
-   zstandard,
-@@ -17,8 +16,6 @@ buildPythonPackage rec {
-   version = "1.11";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect.squashfs";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465346
+base-commit: 900a1184a95a276d09198d7fd8702134deb09630
