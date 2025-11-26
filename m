@@ -1,15 +1,27 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.33.0 -> 0.34.0
-Date: Wed, 26 Nov 2025 16:27:21 +0000
-Message-ID: <465176.c3582139486@nixpkgs.nixlore.dev>
-In-Reply-To: <465176@nixpkgs.nixlore.dev>
-References: <465176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meshtasticd: init at 2.6.11.25
+Date: Wed, 26 Nov 2025 16:27:49 +0000
+Message-ID: <465275.rc2565665761@nixpkgs.nixlore.dev>
+In-Reply-To: <465275.rc2565550023@nixpkgs.nixlore.dev>
+References: <465275@nixpkgs.nixlore.dev> <465275.rc2565550023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465176#issuecomment-3582139486
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465275#discussion_r2565665761
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/me/meshtasticd-bin/package.nix b/pkgs/by-name/me/meshtasticd-bin/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  libuv,
+> +  libxkbcommon,
+> +  udevCheckHook,
+> +  ulfius,
+> +  yaml-cpp,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "meshtasticd-bin";
+
+If you have a way to package it easily, let me know, I'll do it
