@@ -1,27 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.27 -> 0.0.1-alpha.28
-Date: Wed, 26 Nov 2025 23:21:24 +0000
-Message-ID: <465421.c3583523050@nixpkgs.nixlore.dev>
-In-Reply-To: <465421@nixpkgs.nixlore.dev>
-References: <465421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imgw-pib: 1.5.6 -> 1.6.1
+Date: Wed, 26 Nov 2025 23:22:12 +0000
+Message-ID: <465422.merged.1764199332@nixpkgs.nixlore.dev>
+In-Reply-To: <465422@nixpkgs.nixlore.dev>
+References: <465422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465421#issuecomment-3583523050
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465422
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465421`
-Commit: `d6483df284a891e0a9d4e3e88aaffe698f19eeb1`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+Merged into master as 38d6280e193eb1671da8d6e67bc3aec226b9dfe3.
