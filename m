@@ -1,15 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] podman-desktop: 1.22.1 -> 1.23.1, update fetcherVersion
-Date: Wed, 26 Nov 2025 17:45:12 +0000
-Message-ID: <463074.c3582527505@nixpkgs.nixlore.dev>
-In-Reply-To: <463074@nixpkgs.nixlore.dev>
-References: <463074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 9.5.21 -> 10.0.156
+Date: Wed, 26 Nov 2025 18:36:47 +0000
+Message-ID: <463462.r3512288752@nixpkgs.nixlore.dev>
+In-Reply-To: <463462@nixpkgs.nixlore.dev>
+References: <463462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074#issuecomment-3582527505
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463462#pullrequestreview-3512288752
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for reviewing and merging!
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
