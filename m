@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "masrlinu" <masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn11: init at 1.0-unstable-2025-09-27
-Date: Wed, 26 Nov 2025 11:48:05 +0000
-Message-ID: <446791.c3580945904@nixpkgs.nixlore.dev>
-In-Reply-To: <446791@nixpkgs.nixlore.dev>
-References: <446791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acli: init at 1.3.7
+Date: Wed, 26 Nov 2025 16:07:00 +0000
+Message-ID: <446714.c3582060476@nixpkgs.nixlore.dev>
+In-Reply-To: <446714@nixpkgs.nixlore.dev>
+References: <446714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446791#issuecomment-3580945904
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446714#issuecomment-3582060476
+X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+acli is able to start, but I somehow cannot make rovodev work:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6085
+```
+[test@NixOS:~]$ acli rovodev auth login
+✓ Authentication successful
+
+[test@NixOS:~]$ acli rovodev run
+Could not start dynamically linked executable: /home/test/.local/share/acli/1.3.6-stable/plugin/rovodev/atlassian_cli_rovodev
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+✗ Error: failed to execute the command
+```
+
+If I install rovodev in an ubuntu-distrobox, it works.
+Here is the link, how to install [rovodev](https://developer.atlassian.com/cloud/acli/guides/install-linux/) and how to get an unscoped [api token](https://id.atlassian.com/manage-profile/security/api-tokens).
