@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.repr:_0.7.0_=E2=86=92_0.8.0?=
-Date: Wed, 26 Nov 2025 14:58:12 +0000
-Message-ID: <465039.rc2565338477@nixpkgs.nixlore.dev>
-In-Reply-To: <465039.rc2564290816@nixpkgs.nixlore.dev>
-References: <465039@nixpkgs.nixlore.dev> <465039.rc2564290816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openutau: 0.1.529 -> 0.1.565
+Date: Wed, 26 Nov 2025 14:59:41 +0000
+Message-ID: <465000.c3581715776@nixpkgs.nixlore.dev>
+In-Reply-To: <465000@nixpkgs.nixlore.dev>
+References: <465000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465039#discussion_r2565338477
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465000#issuecomment-3581715776
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/repr/default.nix b/pkgs/development/ocaml-modules/repr/default.nix
-> @@ -1,28 +1,31 @@
-> [...]
-> +  ocaml,
->    base64,
->    either,
->    fmt,
->    jsonm,
->    uutf,
->    optint,
-> +  version ? if lib.versionAtLeast ocaml.version "5.3" then "0.8.0" else "0.7.0",
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This may be clearer/easier to maintain?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6098
