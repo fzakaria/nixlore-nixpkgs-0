@@ -1,95 +1,20 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.colcon-coveragepy-result: init at 0.0.8
-Date: Wed, 26 Nov 2025 20:14:10 +0000
-Message-ID: <465352.patch.906b73a045b0@nixpkgs.nixlore.dev>
-In-Reply-To: <465352@nixpkgs.nixlore.dev>
-References: <465352@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.proton-vpn-local-agent: Build fails on aarch64-linux due to (semi-)upstream issue
+Date: Wed, 26 Nov 2025 20:14:29 +0000
+Message-ID: <465173.c3583063686@nixpkgs.nixlore.dev>
+In-Reply-To: <465173@nixpkgs.nixlore.dev>
+References: <465173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465352/commits/906b73a045b0d389ec7c5f5a77e4f3e426f4de87
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465173#issuecomment-3583063686
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8fe75e4949b7ff7443d0d5e5c217fc50076f8428)
----
- .../colcon-coveragepy-result/default.nix      | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-coveragepy-result/default.nix
+@themg95  Thanks for bringing that up! I haven't paid attention that they've hard-codded the architecture for some reason in that script...
 
-diff --git a/pkgs/development/python-modules/colcon-coveragepy-result/default.nix b/pkgs/development/python-modules/colcon-coveragepy-result/default.nix
-new file mode 100644
-index 000000000000..aa6ad8df8908
---- /dev/null
-+++ b/pkgs/development/python-modules/colcon-coveragepy-result/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  colcon,
-+  coverage,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  setuptools,
-+  scspell,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "colcon-coveragepy-result";
-+  version = "0.0.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "colcon";
-+    repo = "colcon-coveragepy-result";
-+    tag = version;
-+    hash = "sha256-+xjrmiWaDPjoRwjgP4Ui6+vuG4Nc4ur8DdC8ddiXAG0=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    colcon
-+    coverage
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+    scspell
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "colcon_coveragepy_result"
-+  ];
-+
-+  disabledTestPaths = [
-+    "test/test_flake8.py" # flake tests doesn't work currently
-+  ];
-+
-+  meta = {
-+    description = "Colcon extension for collecting coverage.py results";
-+    homepage = "https://colcon.readthedocs.io/";
-+    downloadPage = "https://github.com/colcon/colcon-coveragepy-result.git";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ guelakais ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24e5c4e35dbd..546b6e9256dc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2872,6 +2872,8 @@ self: super: with self; {
- 
-   colcon-cd = callPackage ../development/python-modules/colcon-cd { };
- 
-+  colcon-coveragepy-result = callPackage ../development/python-modules/colcon-coveragepy-result { };
-+
-   colcon-defaults = callPackage ../development/python-modules/colcon-defaults { };
- 
-   colcon-installed-package-information =
+Can you verify if the build is working as expected with this patch?
+`nix build github:Steinhagen/nixpkgs/fix-proton-vpn-local-agent#python3Packages.proton-vpn-local-agent`
+
+I don't have an aarch64 machine to test this myself...
