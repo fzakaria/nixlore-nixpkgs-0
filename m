@@ -1,36 +1,15 @@
-From: "7karni" <7karni@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [WIP] istat-menus:
-Date: Wed, 26 Nov 2025 10:06:07 +0000
-Message-ID: <465209.patch.23751cfcbd4c@nixpkgs.nixlore.dev>
-In-Reply-To: <465209@nixpkgs.nixlore.dev>
-References: <465209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytask: 0.5.6 -> 0.5.7
+Date: Wed, 26 Nov 2025 10:06:28 +0000
+Message-ID: <465074.merged.1764151588@nixpkgs.nixlore.dev>
+In-Reply-To: <465074@nixpkgs.nixlore.dev>
+References: <465074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465209/commits/23751cfcbd4c0e865f7184ef0ca5329748c7a4b7
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/istat-menus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/is/istat-menus/package.nix b/pkgs/by-name/is/istat-menus/package.nix
-index b01cbd3a3755..734c2366a2a7 100644
---- a/pkgs/by-name/is/istat-menus/package.nix
-+++ b/pkgs/by-name/is/istat-menus/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "istat-menus";
--  version = "7.10.4";
-+  version = "7.20";
- 
-   src = fetchurl {
-     url = "https://cdn.istatmenus.app/files/istatmenus${lib.versions.major finalAttrs.version}/versions/iStatMenus${finalAttrs.version}.zip";
--    hash = "sha256-9fw0J492ywzuKXGR47WAjL6IROCRByCn7KsbQecUU+w=";
-+    hash = lib.fakeHash;
-   };
- 
-   sourceRoot = ".";
+Merged into master as dfec9997d0f8e9eef445773ffb681f9835bd557a.
