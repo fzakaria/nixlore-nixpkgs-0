@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] umami: 3.0.0 -> 3.0.1
-Date: Wed, 26 Nov 2025 10:20:34 +0000
-Message-ID: <465211.merged.1764152434@nixpkgs.nixlore.dev>
-In-Reply-To: <465211@nixpkgs.nixlore.dev>
-References: <465211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subfinder: 2.10.0 -> 2.10.1
+Date: Wed, 26 Nov 2025 10:22:02 +0000
+Message-ID: <465145.merged.1764152522@nixpkgs.nixlore.dev>
+In-Reply-To: <465145@nixpkgs.nixlore.dev>
+References: <465145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465211
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465145
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 91341cd7352665ddaf2f234de2dcaa3be6573753.
+Merged into master as 8ddcd3d85ba8ea73304c45dd5bdf16a6958caec1.
