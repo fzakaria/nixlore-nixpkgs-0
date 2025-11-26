@@ -1,60 +1,40 @@
-From: "komar007" <komar007@users.noreply.github.com>
+From: "Michal Trybus" <komar007@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protols: fix well-known types/imports support
-Date: Wed, 26 Nov 2025 16:49:37 +0000
-Message-ID: <465302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protols: fix well-known types/imports support
+Date: Wed, 26 Nov 2025 16:49:38 +0000
+Message-ID: <465302.patch.efd21ac08bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <465302@nixpkgs.nixlore.dev>
+References: <465302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465302/commits/efd21ac08bdb98660a7488c54806ce1911ae016c
 X-GitHub-Login: komar007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well-known types/imports support in protols depends on *.proto files provided by protobuf, which are not shipped with protols. protols finds these files using pkg-config in runtime, but pkg-config was not a dependency of protols in nixpkgs.
-
-There were 3 viable ways of fixing this issue:
-- let the detection work by adding pkg-config and protobuf as buildInputs and forwarding PKG_CONFIG_PATH to a wrapped pkg-config so that it can actually process protobuf.pc and its dependencies in runtime (cumbersome),
-- ship the relevant *.proto files with protols and pass the directory containing them as --include-paths (redundant files added to nixpkgs),
-- pass the directory containing the *.proto files provided by protobuf (as expected by protols) as --include-paths (chosen solution).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use a new feature of protols-0.13.1 to set a fallback well-known *.proto
+files path to protobuf's include directory.
 ---
+ pkgs/by-name/pr/protols/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465302
-base-commit: a672be65651c80d3f592a89b3945466584a22069
+diff --git a/pkgs/by-name/pr/protols/package.nix b/pkgs/by-name/pr/protols/package.nix
+index f9463a49fd19..4856ee653078 100644
+--- a/pkgs/by-name/pr/protols/package.nix
++++ b/pkgs/by-name/pr/protols/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  protobuf,
+   rustPlatform,
+   fetchFromGitHub,
+ }:
+@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-q3GMizdBupQSMVCuRqLjuw0Mof1q3UYOdUBugmrTDMU=";
+ 
++  env.FALLBACK_INCLUDE_PATH = "${protobuf}/include";
++
+   meta = {
+     description = "Protocol Buffers language server written in Rust";
+     homepage = "https://github.com/coder3101/protols";
