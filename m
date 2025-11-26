@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typesetter: 0.5.1 -> 0.6.0
-Date: Wed, 26 Nov 2025 20:42:04 +0000
-Message-ID: <465228.merged.1764189724@nixpkgs.nixlore.dev>
-In-Reply-To: <465228@nixpkgs.nixlore.dev>
-References: <465228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.17.8 -> 6.17.9
+Date: Wed, 26 Nov 2025 20:42:13 +0000
+Message-ID: <465335.r3512690230@nixpkgs.nixlore.dev>
+In-Reply-To: <465335@nixpkgs.nixlore.dev>
+References: <465335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465228
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465335#pullrequestreview-3512690230
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7db5fddc6a380dae2c70f998534ba20c3f327c23.
+Approved.
+
+LGTM
+
+Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
