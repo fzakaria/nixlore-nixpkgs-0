@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "FreeCap23" <FreeCap23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: 2.26.1 -> 2.26.2
-Date: Wed, 26 Nov 2025 05:11:13 +0000
-Message-ID: <465048.merged.1764133873@nixpkgs.nixlore.dev>
-In-Reply-To: <465048@nixpkgs.nixlore.dev>
-References: <465048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feishin: 0.12.6 -> 0.21.2
+Date: Wed, 26 Nov 2025 05:52:35 +0000
+Message-ID: <464713.c3579329603@nixpkgs.nixlore.dev>
+In-Reply-To: <464713@nixpkgs.nixlore.dev>
+References: <464713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465048
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464713#issuecomment-3579329603
+X-GitHub-Login: FreeCap23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45af851ce7b0c1a95d7d901bb7a9816c3cb2378f.
+Hi @NickCao, thank you for your response. I'll give that another shot.
+
+Meanwhile could you please tell me why repackaging upstream binaries isn't recommended? It seems to me to be the easier, more flexible option, as updating the nixpkg is as easy as changing the version number and the hashes, whereas building from source would require keeping up with build system changes and slow down package installation for the end user. What are the benefits to building from source?
+
+Thanks again.
