@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {bitmap,editres,fonttosfnt,iceauth,oclock,setxkbmap}: refactor & move to pkgs/by-name from xorg namespace
-Date: Wed, 26 Nov 2025 15:15:21 +0000
-Message-ID: <464137.merged.1764170121@nixpkgs.nixlore.dev>
-In-Reply-To: <464137@nixpkgs.nixlore.dev>
-References: <464137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aquamarine: 0.9.5 -> 0.10.0; hyprutils: 0.10.2 -> 0.10.3
+Date: Wed, 26 Nov 2025 15:28:40 +0000
+Message-ID: <464503.merged.1764170920@nixpkgs.nixlore.dev>
+In-Reply-To: <464503@nixpkgs.nixlore.dev>
+References: <464503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464137
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464503
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 376d1ad26b3b0dbb7a6d61c1fbfaef70ee5d1b93.
+Merged into master as 20fbc8944ae79fafd8d5b553a94b7dcaa4b2f18c.
