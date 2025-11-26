@@ -1,48 +1,21 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "bptato" <bptato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] chawan: 0.2.2 -> 0.3.0
-Date: Wed, 26 Nov 2025 17:46:16 +0000
-Message-ID: <464253.c3582530843@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 18:14:06 +0000
+Message-ID: <464253.c3582631758@nixpkgs.nixlore.dev>
 In-Reply-To: <464253@nixpkgs.nixlore.dev>
 References: <464253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464253#issuecomment-3582530843
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464253#issuecomment-3582631758
+X-GitHub-Login: bptato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> By removing the `MANCHA_MAN` setting that forced `mandoc` use, the `mancha -k` problems appear resolved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That's good to hear, thanks a lot for getting this sorted out.
 
-Command: `nixpkgs-review pr 464253`
-Commit: `cffa3bc6b45cd8c613ee91e9ace8497e0f3f0a5d`
+> I removed the wrapper for `cha`, only keeping `wrapProgram $out/bin/mancha ${makeWrapperArgs}`. Is this configuration correct for the intended purpose of the environment variables?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chawan
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chawan
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- chawan
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- chawan
+Yes, that sounds good.
