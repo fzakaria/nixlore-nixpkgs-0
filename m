@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uiprotect: 7.23.0 -> 7.28.0
-Date: Wed, 26 Nov 2025 22:45:16 +0000
-Message-ID: <464799.rc2566661600@nixpkgs.nixlore.dev>
-In-Reply-To: <464799.patch.3b513a7ada9d@nixpkgs.nixlore.dev>
-References: <464799@nixpkgs.nixlore.dev> <464799.patch.3b513a7ada9d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.13.2_=E2=86=92_1.8.14?=
+Date: Wed, 26 Nov 2025 22:50:27 +0000
+Message-ID: <464759.c3583468647@nixpkgs.nixlore.dev>
+In-Reply-To: <464759@nixpkgs.nixlore.dev>
+References: <464759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464799#discussion_r2566661600
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464759#issuecomment-3583468647
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-> @@ -40,7 +40,7 @@
->  
->  buildPythonPackage rec {
->    pname = "uiprotect";
-> -  version = "7.23.0";
-> +  version = "7.28.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.10";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6101
