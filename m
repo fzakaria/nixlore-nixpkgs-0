@@ -1,27 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] fladder: init at 0.8.0
-Date: Wed, 26 Nov 2025 12:08:32 +0000
-Message-ID: <465019.rc2564741204@nixpkgs.nixlore.dev>
-In-Reply-To: <465019.patch.a21327ee6c06@nixpkgs.nixlore.dev>
-References: <465019@nixpkgs.nixlore.dev> <465019.patch.a21327ee6c06@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 12:08:55 +0000
+Message-ID: <465019.rc2564742304@nixpkgs.nixlore.dev>
+In-Reply-To: <465019.patch.55ff08b517d1@nixpkgs.nixlore.dev>
+References: <465019@nixpkgs.nixlore.dev> <465019.patch.55ff08b517d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#discussion_r2564741204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#discussion_r2564742304
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/package-source-builders/fvp/default.nix b/pkgs/development/compilers/dart/package-source-builders/fvp/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/fl/fladder/media_kit_libs_linux_donutware.nix b/pkgs/by-name/fl/fladder/media_kit_libs_linux_donutware.nix
+> @@ -0,0 +1,54 @@
 > [...]
 > +}:
 > +
 > +{ version, src, ... }:
 > +
 > +let
-> +  # MDK SDK required by fvp plugin
-> +  mdk-sdk = fetchurl {
-> +    url = "https://sourceforge.net/projects/mdk-sdk/files/nightly/mdk-sdk-linux-x64.tar.xz";
+> +  mimalloc = fetchurl {
+> +    url = "https://github.com/microsoft/mimalloc/archive/refs/tags/v${miMallocVersion}.tar.gz";
+> +    hash = "sha256-Kxv/b3F/lyXHC/jXnkeG2hPeiicAWeS6C90mKue+Rus=";
 
-`nightly`? This has a stable hash?
+Different versions have same hash???
