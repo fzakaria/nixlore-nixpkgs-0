@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtebench: init at 0.3.1
-Date: Wed, 26 Nov 2025 13:56:55 +0000
-Message-ID: <464489.merged.1764165415@nixpkgs.nixlore.dev>
-In-Reply-To: <464489@nixpkgs.nixlore.dev>
-References: <464489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashfocus: relax cffi dep
+Date: Wed, 26 Nov 2025 13:59:08 +0000
+Message-ID: <464272.c3581451021@nixpkgs.nixlore.dev>
+In-Reply-To: <464272@nixpkgs.nixlore.dev>
+References: <464272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464489
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464272#issuecomment-3581451021
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3136027958b0bd39fc244dfd96254302e278d40.
+oh then i actually can test, and it works
