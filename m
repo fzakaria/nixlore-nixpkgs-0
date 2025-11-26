@@ -1,52 +1,59 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ocamlPackages.hashcons: small cleaning
-Date: Wed, 26 Nov 2025 04:40:48 +0000
-Message-ID: <465149.patch.f5acb63359d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ocamlPackages.irmin-watcher: small cleaning
+Date: Wed, 26 Nov 2025 04:40:49 +0000
+Message-ID: <465149.patch.2146823fd776@nixpkgs.nixlore.dev>
 In-Reply-To: <465149@nixpkgs.nixlore.dev>
 References: <465149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465149/commits/f5acb63359d38de9ee8ba9632a6dede23f564298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465149/commits/2146823fd776aac331ad751366fd4c8fc3f1bb17
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/hashcons/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../ocaml-modules/irmin-watcher/default.nix        | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/hashcons/default.nix b/pkgs/development/ocaml-modules/hashcons/default.nix
-index 72f81ca051de..a8649341c964 100644
---- a/pkgs/development/ocaml-modules/hashcons/default.nix
-+++ b/pkgs/development/ocaml-modules/hashcons/default.nix
-@@ -4,19 +4,17 @@
-   buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/irmin-watcher/default.nix b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
+index 62c266750b79..cbbc72d5ff91 100644
+--- a/pkgs/development/ocaml-modules/irmin-watcher/default.nix
++++ b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
+@@ -5,25 +5,23 @@
+   astring,
+   fmt,
+   logs,
+-  ocaml_lwt,
++  lwt,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "hashcons";
--  version = "1.4";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "backtracking";
--    repo = "ocaml-${pname}";
-+    repo = "ocaml-hashcons";
-     rev = "d733325eeb55878bed285120c2c088daf78f0e2b";
--    sha256 = "0h4pvwj34pndaw3pajkhl710ywwinhc9pqimgllfmkl37wz2d8zq";
-+    hash = "sha256-+KMmPj+DzuoofTXimxi0kXMPwqFwSnUHV81eMiTfl0A=";
-   };
+   pname = "irmin-watcher";
+   version = "0.5.0";
  
 -  useDune2 = true;
 -
-   doCheck = true;
+   src = fetchurl {
+-    url = "https://github.com/mirage/irmin-watcher/releases/download/${version}/irmin-watcher-${version}.tbz";
+-    sha256 = "sha256-vq4kwaz4QUG9x0fGEbQMAuDGjlT3/6lm8xiXTUqJmZM=";
++    url = "https://github.com/mirage/irmin-watcher/releases/download/${finalAttrs.version}/irmin-watcher-${finalAttrs.version}.tbz";
++    hash = "sha256-vq4kwaz4QUG9x0fGEbQMAuDGjlT3/6lm8xiXTUqJmZM=";
+   };
+ 
+   propagatedBuildInputs = [
+     astring
+     fmt
+     logs
+-    ocaml_lwt
++    lwt
+   ];
  
    meta = {
-@@ -24,4 +22,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21;
-     maintainers = [ lib.maintainers.ulrikstrid ];
+@@ -33,4 +31,4 @@ buildDunePackage rec {
+     maintainers = [ lib.maintainers.vbgl ];
    };
+ 
 -}
 +})
