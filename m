@@ -1,21 +1,17 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: istat-menus: Changed hash?
-Date: Wed, 26 Nov 2025 11:47:38 +0000
-Message-ID: <464468.c3580944313@nixpkgs.nixlore.dev>
-In-Reply-To: <464468@nixpkgs.nixlore.dev>
-References: <464468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 22.6.0 -> 22.7.0
+Date: Wed, 26 Nov 2025 11:52:20 +0000
+Message-ID: <464208.c3580959477@nixpkgs.nixlore.dev>
+In-Reply-To: <464208@nixpkgs.nixlore.dev>
+References: <464208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464468#issuecomment-3580944313
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464208#issuecomment-3580959477
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-from v7.20 [changelog](https://bjango.com/mac/istatmenus/versionhistory/):
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Fixed a critical security issue with communication with the iStat Menus daemon.
-
-hence the redirect, probably
-
-https://github.com/NixOS/nixpkgs/pull/465229 updates to v7.20, fixes this
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2657
