@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.33.0 -> 0.34.0
-Date: Wed, 26 Nov 2025 07:44:00 +0000
-Message-ID: <465176.patch.dc364c0afa97@nixpkgs.nixlore.dev>
-In-Reply-To: <465176@nixpkgs.nixlore.dev>
-References: <465176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-cache-memoize: 0.2.1 -> 0-unstable-2025-05-05
+Date: Wed, 26 Nov 2025 07:46:23 +0000
+Message-ID: <465112.c3579891369@nixpkgs.nixlore.dev>
+In-Reply-To: <465112@nixpkgs.nixlore.dev>
+References: <465112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465176/commits/dc364c0afa97ed57d274c0ecb417842c14823d42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465112#issuecomment-3579891369
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pocketbase/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
-index 7872cb27092c..fed07269f3b0 100644
---- a/pkgs/by-name/po/pocketbase/package.nix
-+++ b/pkgs/by-name/po/pocketbase/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "pocketbase";
--  version = "0.33.0";
-+  version = "0.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = "pocketbase";
-     rev = "v${version}";
--    hash = "sha256-j7Df+pl1pzSUQAbglnrAB/kat4TMFdm2ch2ZNeJDi68=";
-+    hash = "sha256-kMj/JXPBsu30K0P7rCnAqb8xBTmBctGvVucDVwgKjjY=";
-   };
- 
--  vendorHash = "sha256-KhHW79vON4Kkw7TbNObKQtftBAlQepyFMpUjrRhUQh8=";
-+  vendorHash = "sha256-Ri9fgCMfWqc/TBteSm8gAUkjserhfg4ZZ8CpofQJOdI=";
- 
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465112`
+Commit: [`1de691fc83b26bbc2caceeefc28c81ef7d53058e`](https://github.com/NixOS/nixpkgs/commit/1de691fc83b26bbc2caceeefc28c81ef7d53058e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1de691fc83b26bbc2caceeefc28c81ef7d53058e..pull/465112/head))
+Merge: [`e438fb350281b9facb20713d1f6409a626759093`](https://github.com/NixOS/nixpkgs/commit/e438fb350281b9facb20713d1f6409a626759093)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19696032069
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.django-cache-memoize
+- python312Packages.django-cache-memoize.dist
+- python313Packages.django-cache-memoize
+- python313Packages.django-cache-memoize.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.django-cache-memoize
+- python312Packages.django-cache-memoize.dist
+- python313Packages.django-cache-memoize
+- python313Packages.django-cache-memoize.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.django-cache-memoize
+- python312Packages.django-cache-memoize.dist
+- python313Packages.django-cache-memoize
+- python313Packages.django-cache-memoize.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.django-cache-memoize
+- python312Packages.django-cache-memoize.dist
+- python313Packages.django-cache-memoize
+- python313Packages.django-cache-memoize.dist
