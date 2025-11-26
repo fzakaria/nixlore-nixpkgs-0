@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] image_optim: migrate to by-name
-Date: Wed, 26 Nov 2025 09:30:23 +0000
-Message-ID: <458489.merged.1764149423@nixpkgs.nixlore.dev>
-In-Reply-To: <458489@nixpkgs.nixlore.dev>
-References: <458489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpp: 25.06 -> 25.10, cleanup
+Date: Wed, 26 Nov 2025 17:12:50 +0000
+Message-ID: <458315.r3511974644@nixpkgs.nixlore.dev>
+In-Reply-To: <458315@nixpkgs.nixlore.dev>
+References: <458315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458489
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458315#pullrequestreview-3511974644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3776c6eb963ea50341031c1aef2260deddecb9c0.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
