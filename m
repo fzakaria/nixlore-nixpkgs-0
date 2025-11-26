@@ -1,21 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] dolibarr: 22.0.2 -> 22.0.3
-Date: Wed, 26 Nov 2025 00:15:59 +0000
-Message-ID: <465101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolibarr: 22.0.2 -> 22.0.3
+Date: Wed, 26 Nov 2025 00:16:00 +0000
+Message-ID: <465101.patch.988bd5769db4@nixpkgs.nixlore.dev>
+In-Reply-To: <465101@nixpkgs.nixlore.dev>
+References: <465101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465101/commits/988bd5769db454ff5285edf3cbf07ac494f04eb3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465057.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d94efbe5830037a7417abf2c6d53c7d162c73b48)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465101
-base-commit: a3d9a733507ddb8d0e4aecb2b0e261933922236e
+ pkgs/by-name/do/dolibarr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
+index 1687cf884749..6b21b14b1144 100644
+--- a/pkgs/by-name/do/dolibarr/package.nix
++++ b/pkgs/by-name/do/dolibarr/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dolibarr";
+-  version = "22.0.2";
++  version = "22.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Dolibarr";
+     repo = "dolibarr";
+     tag = finalAttrs.version;
+-    hash = "sha256-JKD601BuEQeu4sgVaL88dCGQivgjEkpIdauE9gs6BBk=";
++    hash = "sha256-3dcui1A8EzcFogQfUkf9+8A1C1CcFxHPFjOybDLKaCY=";
+   };
+ 
+   dontBuild = true;
