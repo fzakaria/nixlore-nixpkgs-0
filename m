@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.twilio: 9.8.6 -> 9.8.7
-Date: Wed, 26 Nov 2025 09:59:53 +0000
-Message-ID: <465146.r3510139454@nixpkgs.nixlore.dev>
-In-Reply-To: <465146@nixpkgs.nixlore.dev>
-References: <465146@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-25.11]_vicinae:_0.16.8_=E2=86=92_?= =?utf-8?q?0.16.10,_fix_build_with_strictDeps?=
+Date: Wed, 26 Nov 2025 10:00:01 +0000
+Message-ID: <465207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465146#pullrequestreview-3510139454
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #464457.
 
-Change looks good to me.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465207
+base-commit: 53fc713e233ea1b633b8f59aef28ec1079996797
