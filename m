@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.42.0 -> 2.43.0
-Date: Wed, 26 Nov 2025 09:25:25 +0000
-Message-ID: <445594.closed.1764149125@nixpkgs.nixlore.dev>
-In-Reply-To: <445594@nixpkgs.nixlore.dev>
-References: <445594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angrr: 0.1.1 -> 0.1.3
+Date: Wed, 26 Nov 2025 14:13:52 +0000
+Message-ID: <446006.c3581512520@nixpkgs.nixlore.dev>
+In-Reply-To: <446006@nixpkgs.nixlore.dev>
+References: <446006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446006#issuecomment-3581512520
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test angrr
