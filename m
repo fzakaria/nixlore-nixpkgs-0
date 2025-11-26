@@ -1,15 +1,15 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF/OVMF-cloud-hypervisor: Add cloud-hypervisor OVMF support for `aarch64`
-Date: Mon, 24 Nov 2025 09:11:06 +0000
-Message-ID: <450675.c3569665506@nixpkgs.nixlore.dev>
-In-Reply-To: <450675@nixpkgs.nixlore.dev>
-References: <450675@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gitui (aarch64-darwin)
+Date: Wed, 26 Nov 2025 05:56:42 +0000
+Message-ID: <450861.c3579340200@nixpkgs.nixlore.dev>
+In-Reply-To: <450861@nixpkgs.nixlore.dev>
+References: <450861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450675#issuecomment-3569665506
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450861#issuecomment-3579340200
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron @alyssais @adamcstephens Can I request another round of review; I've moved away from using the OVMF package for cloud-hypervisor now and set up a standalone derivation.
+I think this is an LLVM issue. I'm trying to bisect it. It builds with 20.1.8 but fails with 21.1.2.
