@@ -1,114 +1,33 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "dav-wolff" <dav-wolff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.repr:_0.7.0_=E2=86=92_0.8.0?=
-Date: Wed, 26 Nov 2025 10:31:42 +0000
-Message-ID: <465039.c3580669588@nixpkgs.nixlore.dev>
-In-Reply-To: <465039@nixpkgs.nixlore.dev>
-References: <465039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stylance-cli: 0.7.1 -> 0.7.4, add version test
+Date: Wed, 26 Nov 2025 10:38:40 +0000
+Message-ID: <464612.rc2564466771@nixpkgs.nixlore.dev>
+In-Reply-To: <464612.rc2564327665@nixpkgs.nixlore.dev>
+References: <464612@nixpkgs.nixlore.dev> <464612.rc2564327665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465039#issuecomment-3580669588
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464612#discussion_r2564466771
+X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/stylance-cli/package.nix b/pkgs/by-name/st/stylance-cli/package.nix
+> @@ -2,17 +2,26 @@
+>    lib,
+>    rustPlatform,
+>    fetchCrate,
+> +  testers,
+>  }:
+> -rustPlatform.buildRustPackage rec {
+> +let
+>    pname = "stylance-cli";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+From that comment:
+> It's clear why repo = finalAttrs.pname is an anti-pattern
 
-Command: `nixpkgs-review pr 465039`
-Commit: [`46a7f49ff8d5777f3611e067df76668130be4229`](https://github.com/NixOS/nixpkgs/commit/46a7f49ff8d5777f3611e067df76668130be4229) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46a7f49ff8d5777f3611e067df76668130be4229..pull/465039/head))
-Merge: [`1c12a2f313cfe24519c2e2f22cfe54c146b56de9`](https://github.com/NixOS/nixpkgs/commit/1c12a2f313cfe24519c2e2f22cfe54c146b56de9)
+Yet that's what you asked me to do.
 
-Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/19699919204
+Is there some consensus around this? Or do I just have to guess which approach to go with and hope it aligns with whoever is reviewing my PR?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- ocamlPackages.index
-- ocamlPackages.irmin
-- ocamlPackages.irmin-chunk
-- ocamlPackages.irmin-containers
-- ocamlPackages.irmin-fs
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-graphql
-- ocamlPackages.irmin-mirage
-- ocamlPackages.irmin-mirage-git
-- ocamlPackages.irmin-mirage-graphql
-- ocamlPackages.irmin-pack
-- ocamlPackages.irmin-test
-- ocamlPackages.irmin-tezos
-- ocamlPackages.ppx_irmin
-- ocamlPackages.ppx_repr
-- ocamlPackages.repr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- ocamlPackages.index
-- ocamlPackages.irmin
-- ocamlPackages.irmin-chunk
-- ocamlPackages.irmin-containers
-- ocamlPackages.irmin-fs
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-graphql
-- ocamlPackages.irmin-mirage
-- ocamlPackages.irmin-mirage-git
-- ocamlPackages.irmin-mirage-graphql
-- ocamlPackages.irmin-pack
-- ocamlPackages.irmin-test
-- ocamlPackages.irmin-tezos
-- ocamlPackages.ppx_irmin
-- ocamlPackages.ppx_repr
-- ocamlPackages.repr
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-graphql
-- ocamlPackages.irmin-mirage-git
-- ocamlPackages.irmin-mirage-graphql
-
-  :white_check_mark: 12 packages built:
-
-- ocamlPackages.index
-- ocamlPackages.irmin
-- ocamlPackages.irmin-chunk
-- ocamlPackages.irmin-containers
-- ocamlPackages.irmin-fs
-- ocamlPackages.irmin-mirage
-- ocamlPackages.irmin-pack
-- ocamlPackages.irmin-test
-- ocamlPackages.irmin-tezos
-- ocamlPackages.ppx_irmin
-- ocamlPackages.ppx_repr
-- ocamlPackages.repr
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- ocamlPackages.index
-- ocamlPackages.irmin
-- ocamlPackages.irmin-chunk
-- ocamlPackages.irmin-containers
-- ocamlPackages.irmin-fs
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-graphql
-- ocamlPackages.irmin-mirage
-- ocamlPackages.irmin-mirage-git
-- ocamlPackages.irmin-mirage-graphql
-- ocamlPackages.irmin-pack
-- ocamlPackages.irmin-test
-- ocamlPackages.irmin-tezos
-- ocamlPackages.ppx_irmin
-- ocamlPackages.ppx_repr
-- ocamlPackages.repr
+Also, as I stated `finalAttrs` isn't even being used now without `testers.testVersion`. Should I add it back just so overriding the version propagates into the src?
