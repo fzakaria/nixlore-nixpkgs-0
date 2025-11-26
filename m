@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: wrap binary so NVCC can always find compiler
-Date: Wed, 26 Nov 2025 20:52:11 +0000
-Message-ID: <465329.rc2566461778@nixpkgs.nixlore.dev>
-In-Reply-To: <465329.patch.2fe0be4dab26@nixpkgs.nixlore.dev>
-References: <465329@nixpkgs.nixlore.dev> <465329.patch.2fe0be4dab26@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 20:52:41 +0000
+Message-ID: <465329.rc2566462862@nixpkgs.nixlore.dev>
+In-Reply-To: <465329.rc2566461778@nixpkgs.nixlore.dev>
+References: <465329@nixpkgs.nixlore.dev> <465329.rc2566461778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465329#discussion_r2566461778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465329#discussion_r2566462862
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        PATH += "${backendStdenv.cc}/bin":
 > +        compiler-bindir = ${backendStdenv.cc}/bin
 
-Ah damn this is off by 1 again: nvcc here is `hostTarget`, and `cc` - `buildHost`
+OTOH, we never made cross actually work, might as well postpone the larping
