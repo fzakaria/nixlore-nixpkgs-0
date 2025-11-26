@@ -1,58 +1,50 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcosmicAppHook: use RUSTFLAGS instead of platform specific flags
+Subject: [PATCH 1/1] tailscale: 1.90.8 -> 1.90.9
 Date: Wed, 26 Nov 2025 01:25:43 +0000
-Message-ID: <465118.patch.27e07b058020@nixpkgs.nixlore.dev>
-In-Reply-To: <465118@nixpkgs.nixlore.dev>
-References: <465118@nixpkgs.nixlore.dev>
+Message-ID: <465119.patch.1a63bf4653a0@nixpkgs.nixlore.dev>
+In-Reply-To: <465119@nixpkgs.nixlore.dev>
+References: <465119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465118/commits/27e07b05802087d5cf1e5edcf13a7fcfd06e3967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465119/commits/1a63bf4653a02ff16c3cdc9517aa3d413fe2399e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures these flags are picked up correctly, after latest rust
-update. We can revert this if we solve the root cause later.
+Diff: https://github.com/tailscale/tailscale/compare/v1.90.8...v1.90.9
 
-See https://github.com/NixOS/nixpkgs/issues/464392
+Changelog: https://tailscale.com/changelog#client
 
-(cherry picked from commit d2c62217d3748a3ff8ac8d6c9281cb05f92ae641)
+Two fixes:
+
+* `tailscaled` no longer deadlocks during event bursts.
+* The client no longer hangs after wake up when [port mapping](https://tailscale.com/kb/1411/device-connectivity#port-mapping) is in use and interfaces are slow to become available.
+
+(cherry picked from commit 13cf9b94f25031451505a17b84fcbb15c6622890)
 ---
- pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh | 6 +++++-
- pkgs/by-name/li/libcosmicAppHook/package.nix           | 5 ++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh b/pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh
-index e6a523191956..7245d51495c0 100644
---- a/pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh
-+++ b/pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh
-@@ -15,7 +15,11 @@ libcosmicAppVergenHook() {
+diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
+index 426f7f9dcddb..9f55a5263c28 100644
+--- a/pkgs/by-name/ta/tailscale/package.nix
++++ b/pkgs/by-name/ta/tailscale/package.nix
+@@ -24,7 +24,7 @@
  
- libcosmicAppLinkerArgsHook() {
-   # Force linking to certain libraries like libEGL, which are always dlopen()ed
--  local flags="CARGO_TARGET_@cargoLinkerVar@_RUSTFLAGS"
-+  # local flags="CARGO_TARGET_@cargoLinkerVar@_RUSTFLAGS"
-+
-+  # Temporarily use this simpler solution, it should work for simple cross compilation
-+  # https://github.com/NixOS/nixpkgs/issues/464392
-+  local flags="RUSTFLAGS"
+ buildGoModule (finalAttrs: {
+   pname = "tailscale";
+-  version = "1.90.8";
++  version = "1.90.9";
  
-   export "$flags"="${!flags-} -C link-arg=-Wl,--push-state,--no-as-needed"
-   # shellcheck disable=SC2043
-diff --git a/pkgs/by-name/li/libcosmicAppHook/package.nix b/pkgs/by-name/li/libcosmicAppHook/package.nix
-index f3042e13ac8e..150bfd679762 100644
---- a/pkgs/by-name/li/libcosmicAppHook/package.nix
-+++ b/pkgs/by-name/li/libcosmicAppHook/package.nix
-@@ -55,7 +55,10 @@ makeSetupHook {
-       lib.makeSearchPath "share" (
-         lib.optionals includeSettings [ fallbackThemes ] ++ [ targetPackages.cosmic-icons ]
-       );
--    cargoLinkerVar = targetPackages.stdenv.hostPlatform.rust.cargoEnvVarTarget;
-+    # Temporarily using RUSTFLAGS: https://github.com/NixOS/nixpkgs/issues/464392
-+    # See ./libcosmic-app-hook.sh
-+    # cargoLinkerVar = targetPackages.stdenv.hostPlatform.rust.cargoEnvVarTarget;
-+
-     # force linking for all libraries that may be dlopen'd by libcosmic/iced apps
-     cargoLinkLibs = lib.escapeShellArgs (
-       [
+   outputs = [
+     "out"
+@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
+     owner = "tailscale";
+     repo = "tailscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-opZ0EsHGBXE+ZGUKuxu8+RH7aA9RXJ08BuHpqDuKX60=";
++    hash = "sha256-gfpjP1i9077VR/sDclnz+QXJcCffuS0i33m75zo91kM=";
+   };
+ 
+   vendorHash = "sha256-AUOjLomba75qfzb9Vxc0Sktyeces6hBSuOMgboWcDnE=";
