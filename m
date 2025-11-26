@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 1.119.2 -> 1.120.4
-Date: Wed, 26 Nov 2025 20:46:18 +0000
-Message-ID: <464608.merged.1764189978@nixpkgs.nixlore.dev>
-In-Reply-To: <464608@nixpkgs.nixlore.dev>
-References: <464608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juju: 3.6.11 -> 3.6.12
+Date: Wed, 26 Nov 2025 21:30:11 +0000
+Message-ID: <464949.r3512803667@nixpkgs.nixlore.dev>
+In-Reply-To: <464949@nixpkgs.nixlore.dev>
+References: <464949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464608
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464949#pullrequestreview-3512803667
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25c3d5643e7ff1048bcdca7d773f4b58b61523c2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
