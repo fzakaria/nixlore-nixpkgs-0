@@ -1,74 +1,57 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gnuradio: add man output
-Date: Wed, 26 Nov 2025 18:54:53 +0000
-Message-ID: <465330.patch.0b44f7e3f7da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] R: add man output
+Date: Wed, 26 Nov 2025 18:54:54 +0000
+Message-ID: <465330.patch.249678f609c9@nixpkgs.nixlore.dev>
 In-Reply-To: <465330@nixpkgs.nixlore.dev>
 References: <465330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465330/commits/0b44f7e3f7da51cbd712cbcc844ffaa7e2124e83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465330/commits/249678f609c91f32b1a914a0eb364d8b19bcb4b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9efeac16ca11eabff1f69eb196beff4f0d72dc4)
+(cherry picked from commit aa2285398433f652305ec2dee6573ab0ca8c2dc2)
 ---
- pkgs/applications/radio/gnuradio/shared.nix  |  4 ++++
- pkgs/applications/radio/gnuradio/wrapper.nix | 16 +++++++++++-----
- 2 files changed, 15 insertions(+), 5 deletions(-)
+ pkgs/applications/science/math/R/default.nix | 1 +
+ pkgs/development/r-modules/wrapper.nix       | 7 +++++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/pkgs/applications/radio/gnuradio/shared.nix b/pkgs/applications/radio/gnuradio/shared.nix
-index 3eac7df05476..a5722c9058ee 100644
---- a/pkgs/applications/radio/gnuradio/shared.nix
-+++ b/pkgs/applications/radio/gnuradio/shared.nix
-@@ -27,6 +27,10 @@ let
-   cross = stdenv.hostPlatform != stdenv.buildPlatform;
- in
- {
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index b39a005bfbd1..e306c33223ee 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   outputs = [
+     "out"
++    "man"
+     "tex"
+   ];
+ 
+diff --git a/pkgs/development/r-modules/wrapper.nix b/pkgs/development/r-modules/wrapper.nix
+index 8d7445a50e97..e1b96aecfe28 100644
+--- a/pkgs/development/r-modules/wrapper.nix
++++ b/pkgs/development/r-modules/wrapper.nix
+@@ -11,6 +11,11 @@ symlinkJoin {
+   preferLocalBuild = true;
+   allowSubstitutes = false;
+ 
 +  outputs = [
 +    "out"
 +    "man"
 +  ];
-   src =
-     if overrideSrc != { } then
-       overrideSrc
-diff --git a/pkgs/applications/radio/gnuradio/wrapper.nix b/pkgs/applications/radio/gnuradio/wrapper.nix
-index 59e7dd7fa5d5..f7b96b1c1b95 100644
---- a/pkgs/applications/radio/gnuradio/wrapper.nix
-+++ b/pkgs/applications/radio/gnuradio/wrapper.nix
-@@ -79,7 +79,7 @@ let
-   pythonEnv = unwrapped.python.withPackages (ps: pythonPkgs);
++
+   buildInputs = [ R ] ++ recommendedPackages ++ packages;
+   paths = [ R ];
  
-   pname = unwrapped.pname + "-wrapped";
--  inherit (unwrapped) version;
-+  inherit (unwrapped) outputs version;
-   makeWrapperArgs = builtins.concatStringsSep " " (
-     [
-     ]
-@@ -214,15 +214,21 @@ let
-   self =
-     if doWrap then
-       stdenv.mkDerivation {
--        inherit pname version passthru;
--        nativeBuildInputs = [ makeWrapper ];
--        buildInputs = [
-+        inherit
-+          pname
-+          outputs
-+          version
-+          passthru
-+          ;
-+        nativeBuildInputs = [
-+          makeWrapper
-           xorg.lndir
-         ];
-         buildCommand = ''
-           mkdir $out
-           cd $out
--          lndir -silent ${unwrapped}
-+          lndir -silent ${unwrapped.out}
-+          lndir -silent ${unwrapped.man}
-           ${lib.optionalString (extraPackages != [ ]) (
-             builtins.concatStringsSep "\n" (
-               map (pkg: ''
+@@ -24,6 +29,8 @@ symlinkJoin {
+       makeWrapper "${R}/bin/$exe" "$out/bin/$exe" \
+         --prefix "R_LIBS_SITE" ":" "$R_LIBS_SITE"
+     done
++
++    ln -s ${R.man} $man
+   '';
+ 
+   # Make the list of recommended R packages accessible to other packages such as rpy2
