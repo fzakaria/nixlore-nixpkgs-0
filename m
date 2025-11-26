@@ -1,27 +1,15 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 2.0.27 -> 2.0.30
-Date: Wed, 26 Nov 2025 10:57:38 +0000
-Message-ID: <465218.c3580771819@nixpkgs.nixlore.dev>
-In-Reply-To: <465218@nixpkgs.nixlore.dev>
-References: <465218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell: use nixpkgs-reviewFull
+Date: Wed, 26 Nov 2025 11:00:42 +0000
+Message-ID: <465059.merged.1764154842@nixpkgs.nixlore.dev>
+In-Reply-To: <465059@nixpkgs.nixlore.dev>
+References: <465059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465218#issuecomment-3580771819
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465059
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465218`
-Commit: `2869fc80ad39dd6626f0505436e15b1f2bdd9599`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zotero (zotero_7)
+Merged into master as 77c0936b382937bf542f00aa31fdd2c09f15c073.
