@@ -1,45 +1,36 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/k3s: replace usages of hiPrio with lib.hiPrio
-Date: Wed, 26 Nov 2025 21:11:26 +0000
-Message-ID: <465376.patch.88a9e6ab2a4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] k3s: replace go list command to work with vendored dependencies
+Date: Wed, 26 Nov 2025 21:11:27 +0000
+Message-ID: <465376.patch.3a6fc0a7643d@nixpkgs.nixlore.dev>
 In-Reply-To: <465376@nixpkgs.nixlore.dev>
 References: <465376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465376/commits/88a9e6ab2a4ef9b83ade1783fbf5adf85276786e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465376/commits/3a6fc0a7643da7c4273499d5b73060e319fa11da
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/k3s/auto-deploy.nix | 2 +-
- nixos/tests/k3s/single-node.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/k3s/builder.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/tests/k3s/auto-deploy.nix b/nixos/tests/k3s/auto-deploy.nix
-index d8ca4822abf0..6539284b4e3e 100644
---- a/nixos/tests/k3s/auto-deploy.nix
-+++ b/nixos/tests/k3s/auto-deploy.nix
-@@ -11,7 +11,7 @@ import ../make-test-python.nix (
-       name = "k3s-pause-image-env";
-       paths = with pkgs; [
-         tini
--        (hiPrio coreutils)
-+        (lib.hiPrio coreutils)
-         busybox
-       ];
-     };
-diff --git a/nixos/tests/k3s/single-node.nix b/nixos/tests/k3s/single-node.nix
-index 4ce38f5ceef0..0a6f688afddc 100644
---- a/nixos/tests/k3s/single-node.nix
-+++ b/nixos/tests/k3s/single-node.nix
-@@ -11,7 +11,7 @@ import ../make-test-python.nix (
-       name = "k3s-pause-image-env";
-       paths = with pkgs; [
-         tini
--        (hiPrio coreutils)
-+        (lib.hiPrio coreutils)
-         busybox
-       ];
-     };
+diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+index 2e002dd47777..ddb5a5221440 100644
+--- a/pkgs/applications/networking/cluster/k3s/builder.nix
++++ b/pkgs/applications/networking/cluster/k3s/builder.nix
+@@ -355,6 +355,13 @@ buildGoModule (finalAttrs: {
+                  GOARCH="${pkgsBuildBuild.go.GOARCH}" \
+                  CC="${pkgsBuildBuild.stdenv.cc}/bin/cc" \
+                  "''${GO}" generate'
++
++    # Add the -e flag to process "errornous" packages. We need to modify this because the upstream
++    # build-time version detection doesn't work with a vendor directory.
++    substituteInPlace scripts/version.sh \
++      --replace-fail \
++        "go list -mod=readonly -m -f '{{if .Replace}}{{.Replace.Version}}{{else}}{{.Version}}{{end}}' \$1" \
++        "go list -mod=readonly -e -m -f '{{if .Replace}}{{.Replace.Version}}{{else}}{{.Version}}{{end}}' \$1"
+   '';
+ 
+   # Important utilities used by the kubelet, see
