@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 144.0.2 -> 145.0.1
-Date: Wed, 26 Nov 2025 10:53:41 +0000
-Message-ID: <464705.c3580759188@nixpkgs.nixlore.dev>
-In-Reply-To: <464705@nixpkgs.nixlore.dev>
-References: <464705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dissect-regf: 3.13 -> 3.14
+Date: Wed, 26 Nov 2025 10:55:15 +0000
+Message-ID: <464985.r3510357450@nixpkgs.nixlore.dev>
+In-Reply-To: <464985@nixpkgs.nixlore.dev>
+References: <464985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464705#issuecomment-3580759188
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464985#pullrequestreview-3510357450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #465221
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
