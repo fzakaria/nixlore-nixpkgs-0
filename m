@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.90.8 -> 1.90.9
-Date: Wed, 26 Nov 2025 01:25:43 +0000
-Message-ID: <465025.c3578354968@nixpkgs.nixlore.dev>
-In-Reply-To: <465025@nixpkgs.nixlore.dev>
-References: <465025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2025-11-24
+Date: Wed, 26 Nov 2025 01:27:12 +0000
+Message-ID: <464616.c3578359464@nixpkgs.nixlore.dev>
+In-Reply-To: <464616@nixpkgs.nixlore.dev>
+References: <464616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465025#issuecomment-3578354968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464616#issuecomment-3578359464
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #465119
+@diogotcorreia Thanks, it works! It’s a bit more complicated to override a Lua plugin than other packages 😭
