@@ -1,32 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.5a -> 3.6
-Date: Wed, 26 Nov 2025 13:48:19 +0000
-Message-ID: <465187.c3581407146@nixpkgs.nixlore.dev>
-In-Reply-To: <465187@nixpkgs.nixlore.dev>
-References: <465187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus-cli: init at 1.0.0
+Date: Wed, 26 Nov 2025 13:48:56 +0000
+Message-ID: <465193.rc2565084366@nixpkgs.nixlore.dev>
+In-Reply-To: <465193.patch.f24c50f608ca@nixpkgs.nixlore.dev>
+References: <465193@nixpkgs.nixlore.dev> <465193.patch.f24c50f608ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465187#issuecomment-3581407146
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465193#discussion_r2565084366
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/by-name/ga/gatus-cli/package.nix b/pkgs/by-name/ga/gatus-cli/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-LNcGNPupeyztuq5hpyDt/tIxMEI/yemhFhJHsh3ZzOU=";
+> +
+> +  subPackages = [ "." ];
+> +
+> +  meta = {
+> +    description = "Client for Gatus";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: matthiasbeyer is a maintainer of all touched packages.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - fpletz
-
-:x: Pull Request could not be merged (#305350)
+```suggestion
+    description = "Client for Gatus, an automated developer-oriented status page";
+```
