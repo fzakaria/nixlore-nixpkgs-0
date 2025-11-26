@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.261.0 -> 0.262.0
-Date: Wed, 26 Nov 2025 23:51:10 +0000
-Message-ID: <465291.c3583574364@nixpkgs.nixlore.dev>
-In-Reply-To: <465291@nixpkgs.nixlore.dev>
-References: <465291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 2.60.0 -> 2.62.10
+Date: Wed, 26 Nov 2025 23:51:11 +0000
+Message-ID: <465285.c3583574419@nixpkgs.nixlore.dev>
+In-Reply-To: <465285@nixpkgs.nixlore.dev>
+References: <465285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465291#issuecomment-3583574364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465285#issuecomment-3583574419
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
