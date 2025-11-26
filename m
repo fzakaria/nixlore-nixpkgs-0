@@ -1,17 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin-media-player: 1.12.0 -> ???
-Date: Wed, 26 Nov 2025 19:42:32 +0000
-Message-ID: <465340.c3582966224@nixpkgs.nixlore.dev>
-In-Reply-To: <465340@nixpkgs.nixlore.dev>
-References: <465340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound-full: 1.24.1 -> 1.24.2
+Date: Wed, 26 Nov 2025 19:42:39 +0000
+Message-ID: <465262.merged.1764186159@nixpkgs.nixlore.dev>
+In-Reply-To: <465262@nixpkgs.nixlore.dev>
+References: <465262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465340#issuecomment-3582966224
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465262
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doh, just realized mio-19 already worked on that outside of Nixpkgs:  https://github.com/mio-19/nurpkgs/tree/bba2f2e4f1459ac2c98ff601dbaf1891160fc30a/pkgs/jellyfin-media-player
-
-TODO: we might need to take part of these diffs.
+Merged into staging as 900a1184a95a276d09198d7fd8702134deb09630.
