@@ -1,20 +1,17 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] migrate-to-uv: 0.7.3 -> 0.8.0
-Date: Wed, 26 Nov 2025 15:58:19 +0000
-Message-ID: <464199.r3511655171@nixpkgs.nixlore.dev>
-In-Reply-To: <464199@nixpkgs.nixlore.dev>
-References: <464199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cambalache: 0.94.1 -> 0.99.3
+Date: Wed, 26 Nov 2025 16:42:10 +0000
+Message-ID: <464076.c3582196416@nixpkgs.nixlore.dev>
+In-Reply-To: <464076@nixpkgs.nixlore.dev>
+References: <464076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464199#pullrequestreview-3511655171
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464076#issuecomment-3582196416
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I haven't noticed that. I didn't expected any stable release as the version still starts with 0.x.x.
 
-I also checked the upstream changelog
-LGTM
-
-Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
+Idk if it is better to go back to the last stable release that is [0.96.1 from May 2025](https://gitlab.gnome.org/jpu/cambalache/-/tags/0.96.1).
