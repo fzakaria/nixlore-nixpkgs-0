@@ -1,64 +1,53 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lilypond: add man output
-Date: Wed, 26 Nov 2025 18:54:56 +0000
-Message-ID: <465330.patch.58be42f1e553@nixpkgs.nixlore.dev>
-In-Reply-To: <465330@nixpkgs.nixlore.dev>
-References: <465330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amoebax: init at 0.2.1
+Date: Wed, 26 Nov 2025 18:56:11 +0000
+Message-ID: <465087.c3582785240@nixpkgs.nixlore.dev>
+In-Reply-To: <465087@nixpkgs.nixlore.dev>
+References: <465087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465330/commits/58be42f1e5534cf3d2e7f9fedbe1509f3929b526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465087#issuecomment-3582785240
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 041e76d21e8cbb85abecfdcc625199802c10caa5)
----
- pkgs/misc/lilypond/default.nix    |  4 ++++
- pkgs/misc/lilypond/with-fonts.nix | 11 +++++++++--
- 2 files changed, 13 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index 733aa6288957..9bd6351bd2b1 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -45,6 +45,10 @@
- stdenv.mkDerivation rec {
-   pname = "lilypond";
-   version = "2.24.4";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   src = fetchzip {
-     url = "http://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
-diff --git a/pkgs/misc/lilypond/with-fonts.nix b/pkgs/misc/lilypond/with-fonts.nix
-index ed2917b369a6..95bb75318e05 100644
---- a/pkgs/misc/lilypond/with-fonts.nix
-+++ b/pkgs/misc/lilypond/with-fonts.nix
-@@ -7,7 +7,12 @@
- }:
- 
- lib.appendToName "with-fonts" (symlinkJoin {
--  inherit (lilypond) meta name version;
-+  inherit (lilypond)
-+    pname
-+    outputs
-+    version
-+    meta
-+    ;
- 
-   paths = [ lilypond ] ++ openlilylib-fonts.all;
- 
-@@ -15,7 +20,9 @@ lib.appendToName "with-fonts" (symlinkJoin {
- 
-   postBuild = ''
-     for p in $out/bin/*; do
--        wrapProgram "$p" --set LILYPOND_DATADIR "$out/share/lilypond/${lilypond.version}"
-+      wrapProgram "$p" --set LILYPOND_DATADIR "$out/share/lilypond/${lilypond.version}"
-     done
-+
-+    ln -s ${lilypond.man} $man
-   '';
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465087`
+Commit: `b3219ff3d6881dc62dc09ce829a4f4f300698fac`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- amoebax
+
+---
+
+Error logs: `aarch64-darwin`
+
+amoebax
+<pre>checking for suffix of object files... o
+checking whether we are using the GNU C++ compiler... yes
+checking whether clang++ accepts -g... yes
+checking for style of include used by make... GNU
+checking dependency style of clang++... none
+checking for gcc... no
+checking for cc... cc
+checking whether we are using the GNU Objective C compiler... yes
+checking whether cc accepts -x objective-c... yes
+checking dependency style of cc... none
+checking dependency style of cc... (cached) none
+checking for windres... no
+checking for candle... no
+checking for light... no
+checking for doxygen... no
+checking for /proc/self/maps... (cached) y
+checking whether everything is installed to the same prefix... no
+checking whether binary relocation support should be enabled... no
+checking for SDL, version &gt;= 1.2.7... no
+configure: error: SDL library not found.</pre>
