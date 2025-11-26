@@ -1,36 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dissect-extfs: 3.14 -> 3.15
-Date: Wed, 26 Nov 2025 22:59:12 +0000
-Message-ID: <465279.c3583484812@nixpkgs.nixlore.dev>
-In-Reply-To: <465279@nixpkgs.nixlore.dev>
-References: <465279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] contour: fix build on darwin
+Date: Wed, 26 Nov 2025 22:59:42 +0000
+Message-ID: <465417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465279#issuecomment-3583484812
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465417
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 465279`
-Commit: `6cae859143f5408b41c0e7ef101fab1ad4811ca7`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- acquire (python313Packages.acquire)
-- acquire.dist (python313Packages.acquire.dist)
-- python312Packages.dissect-extfs
-- python312Packages.dissect-extfs.dist
-- python313Packages.dissect
-- python313Packages.dissect-extfs
-- python313Packages.dissect-extfs.dist
-- python313Packages.dissect-target
-- python313Packages.dissect-target.dist
-- python313Packages.dissect.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465417
+base-commit: 3a493b3e843c396f3ea2e802d6d50ecd552a0db6
