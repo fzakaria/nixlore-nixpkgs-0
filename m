@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gate: 0.58.1 -> 0.59.0
-Date: Wed, 26 Nov 2025 00:13:29 +0000
-Message-ID: <465099.patch.36e7b03bfb93@nixpkgs.nixlore.dev>
-In-Reply-To: <465099@nixpkgs.nixlore.dev>
-References: <465099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: add versionProgramArg
+Date: Wed, 26 Nov 2025 00:14:34 +0000
+Message-ID: <465090.c3578158911@nixpkgs.nixlore.dev>
+In-Reply-To: <465090@nixpkgs.nixlore.dev>
+References: <465090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465099/commits/36e7b03bfb93d5fdf7e89cc48ae1de18cf02d204
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465090#issuecomment-3578158911
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ga/gate/package.nix b/pkgs/by-name/ga/gate/package.nix
-index 473efacae860..40bc9d3d0064 100644
---- a/pkgs/by-name/ga/gate/package.nix
-+++ b/pkgs/by-name/ga/gate/package.nix
-@@ -6,7 +6,7 @@
- 
- let
-   pname = "gate";
--  version = "0.58.1";
-+  version = "0.59.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -15,10 +15,10 @@ buildGoModule {
-     owner = "minekube";
-     repo = "gate";
-     tag = "v${version}";
--    hash = "sha256-EOiLoZgIKRobULHOKoUVLws+KRK1XhJvCWjQmKjvjcM=";
-+    hash = "sha256-SB1rl5JjxFoA32Jyg6/ESuiOOS6RYsGp0HfL9O4tjyA=";
-   };
- 
--  vendorHash = "sha256-2ZRfvjIGUznHjn7KA20uzEpVbI7EByNUYu6xALJEUfo=";
-+  vendorHash = "sha256-f7SkECS80Lwkd0xSzHq+x05ZBjBYKXsA4rPidyIAYak=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465090`
+Commit: `f050ec84be987bae6e492704a6adda5b4f183c36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
