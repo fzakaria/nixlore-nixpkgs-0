@@ -1,29 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: init at 0.18.0
-Date: Wed, 26 Nov 2025 18:46:25 +0000
-Message-ID: <465169.rc2566126857@nixpkgs.nixlore.dev>
-In-Reply-To: <465169.patch.c1a4ccb383c0@nixpkgs.nixlore.dev>
-References: <465169@nixpkgs.nixlore.dev> <465169.patch.c1a4ccb383c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.18.3 -> 0.18.6
+Date: Wed, 26 Nov 2025 18:46:54 +0000
+Message-ID: <465188.c3582756131@nixpkgs.nixlore.dev>
+In-Reply-To: <465188@nixpkgs.nixlore.dev>
+References: <465188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465169#discussion_r2566126857
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465188#issuecomment-3582756131
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zerofs/package.nix b/pkgs/by-name/ze/zerofs/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  cargoHash = "sha256-JBE4b6xzTnpw/r+Djm6s6uYRkztOpJdIDhbwI+Fh/Co=";
-> +
-> +  sourceRoot = "${src.name}/zerofs";
-> +
-> +  buildInputs = [ rust-jemalloc-sys ];
-> +
-> +  meta = {
-> +    description = "ZeroFS - The Filesystem That Makes S3 your Primary Storage.";
+@x123 wants to merge this PR.
 
-```suggestion
-    description = "Filesystem That Makes S3 your Primary Storage";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: x123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: x123 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
