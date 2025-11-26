@@ -1,28 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-11-18 -> 11.7-unstable-2025-11-25
-Date: Wed, 26 Nov 2025 10:44:53 +0000
-Message-ID: <465216.c3580719759@nixpkgs.nixlore.dev>
-In-Reply-To: <465216@nixpkgs.nixlore.dev>
-References: <465216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 3.5a -> 3.6
+Date: Wed, 26 Nov 2025 10:46:47 +0000
+Message-ID: <465187.c3580731975@nixpkgs.nixlore.dev>
+In-Reply-To: <465187@nixpkgs.nixlore.dev>
+References: <465187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465216#issuecomment-3580719759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465187#issuecomment-3580731975
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rc-zb wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rc-zb is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 465187`
+Commit: `a251bb2e56e82a1b9cd7961666739d3b7dfdce60`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 22 packages built:
+
+- arsenal
+- arsenal.dist
+- byobu
+- germinal
+- hostmux
+- overmind
+- python312Packages.libtmux
+- python312Packages.libtmux.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- wemux
