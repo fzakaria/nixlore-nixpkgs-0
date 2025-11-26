@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Retroarch: Settings schema 'org.gtk.Settings.FileChooser' is not installed
-Date: Wed, 26 Nov 2025 09:41:24 +0000
-Message-ID: <465126.closed.1764150084@nixpkgs.nixlore.dev>
-In-Reply-To: <465126@nixpkgs.nixlore.dev>
-References: <465126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.14.2 -> 0.14.4
+Date: Wed, 26 Nov 2025 09:45:29 +0000
+Message-ID: <465186.merged.1764150329@nixpkgs.nixlore.dev>
+In-Reply-To: <465186@nixpkgs.nixlore.dev>
+References: <465186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465126
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465186
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bc5fe1a52f573d1bc0e9c06994eb37a4bd9a65f7.
