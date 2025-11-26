@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "dzervas" <dzervas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycuda: add maintainer and clean up
-Date: Wed, 26 Nov 2025 13:37:05 +0000
-Message-ID: <465047.c3581363285@nixpkgs.nixlore.dev>
-In-Reply-To: <465047@nixpkgs.nixlore.dev>
-References: <465047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: 0.1.11 -> 0.2.3
+Date: Wed, 26 Nov 2025 13:37:07 +0000
+Message-ID: <464818.r3511014208@nixpkgs.nixlore.dev>
+In-Reply-To: <464818@nixpkgs.nixlore.dev>
+References: <464818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465047#issuecomment-3581363285
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464818#pullrequestreview-3511014208
+X-GitHub-Login: dzervas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review`s are in progress.
+Approved.
+
+Reviewed-by: dzervas <dzervas@users.noreply.github.com>
