@@ -1,15 +1,15 @@
 From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tqftpserv: init at 1.1-unstable-2025-08-01
-Date: Wed, 26 Nov 2025 16:12:46 +0000
-Message-ID: <457180.closed.1764173566@nixpkgs.nixlore.dev>
-In-Reply-To: <457180@nixpkgs.nixlore.dev>
-References: <457180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrtr: init at 1.1
+Date: Wed, 26 Nov 2025 16:13:38 +0000
+Message-ID: <457178.c3582088366@nixpkgs.nixlore.dev>
+In-Reply-To: <457178@nixpkgs.nixlore.dev>
+References: <457178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457178#issuecomment-3582088366
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing due to https://github.com/NixOS/nixpkgs/pull/462279
