@@ -1,33 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.cweijan.vscode-database-client2: 8.4.2 -> 8.4.5
-Date: Wed, 26 Nov 2025 14:51:46 +0000
-Message-ID: <465280.patch.2e9e1e41e092@nixpkgs.nixlore.dev>
-In-Reply-To: <465280@nixpkgs.nixlore.dev>
-References: <465280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus-cli: init at 1.0.0
+Date: Wed, 26 Nov 2025 14:52:36 +0000
+Message-ID: <465193.rc2565314315@nixpkgs.nixlore.dev>
+In-Reply-To: <465193.rc2565092151@nixpkgs.nixlore.dev>
+References: <465193@nixpkgs.nixlore.dev> <465193.rc2565092151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465280/commits/2e9e1e41e09213f9d590923bafc0b26a8f664635
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465193#discussion_r2565314315
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ga/gatus-cli/package.nix b/pkgs/by-name/ga/gatus-cli/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-0acFtEIZCZMXDpYVW26u6DDwymKNJ1l9urNMgFlVXrU=";
+> +  };
+> +
+> +  vendorHash = "sha256-LNcGNPupeyztuq5hpyDt/tIxMEI/yemhFhJHsh3ZzOU=";
+> +
+> +  subPackages = [ "." ];
+> +
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ddb6425a6ec1..618dd0405672 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1127,8 +1127,8 @@ let
-         mktplcRef = {
-           name = "vscode-database-client2";
-           publisher = "cweijan";
--          version = "8.4.2";
--          hash = "sha256-SfvpR1ldrvo/q0nt0cLu55bzNXjwNNdqdSwBORN2Bjw=";
-+          version = "8.4.5";
-+          hash = "sha256-CViXcQ8k4eTd5adFvSK4cCFJDRov09wK80QBveziom4=";
-         };
-         meta = {
-           description = "Database Client For Visual Studio Code";
+I didn't check the Makefile :sweat_smile: thanks @Aleksanaa!
+
+`gatus-cli` has no `--version` option and doesn't print its version with `-h` either, so there is no version to check.
+
+Adding the `-X main.version` surely doesn't hurt though, especially since I have to add `-s -w` anyways.
