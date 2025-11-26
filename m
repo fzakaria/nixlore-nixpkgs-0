@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] fladder: init at 0.8.0
-Date: Wed, 26 Nov 2025 08:59:24 +0000
-Message-ID: <465019.rc2564076008@nixpkgs.nixlore.dev>
-In-Reply-To: <465019.patch.a21327ee6c06@nixpkgs.nixlore.dev>
-References: <465019@nixpkgs.nixlore.dev> <465019.patch.a21327ee6c06@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 09:00:04 +0000
+Message-ID: <465019.rc2564079318@nixpkgs.nixlore.dev>
+In-Reply-To: <465019.rc2564047207@nixpkgs.nixlore.dev>
+References: <465019@nixpkgs.nixlore.dev> <465019.rc2564047207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#discussion_r2564076008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#discussion_r2564079318
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fl/fladder/package.nix b/pkgs/by-name/fl/fladder/package.nix
 > @@ -0,0 +1,244 @@
 > [...]
-> +      $out/share/icons/hicolor/scalable/apps/fladder.svg
-> +  '';
 > +
-> +  # Wrap the executable to find libraries loaded at runtime (dlopen)
-> +  postFixup = ''
-> +    wrapProgram $out/bin/Fladder \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeDependencies}
-> +  '';
+> +  # mimalloc required by media_kit_libs_linux
+> +  mimalloc = fetchurl {
+> +    url = "https://github.com/microsoft/mimalloc/archive/refs/tags/v2.1.2.tar.gz";
+> +    hash = "sha256-Kxv/b3F/lyXHC/jXnkeG2hPeiicAWeS6C90mKue+Rus=";
+> +  };
+> +
+> +  runtimeDependencies = [
 
-```suggestion
-```
+And use `runtimeDependencies` in `buildFlutterApplication`. It will do what you want.
