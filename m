@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
-Date: Wed, 26 Nov 2025 08:28:33 +0000
-Message-ID: <459416.c3580092140@nixpkgs.nixlore.dev>
-In-Reply-To: <459416@nixpkgs.nixlore.dev>
-References: <459416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wemeet: fix Wayland crash caused by XSetInputFocus
+Date: Wed, 26 Nov 2025 12:12:22 +0000
+Message-ID: <459399.merged.1764159142@nixpkgs.nixlore.dev>
+In-Reply-To: <459399@nixpkgs.nixlore.dev>
+References: <459399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#issuecomment-3580092140
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459399
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good job guys!
+Merged into master as 2126304ed30bbecdd4b724a9fbed9ed1ef6d3336.
