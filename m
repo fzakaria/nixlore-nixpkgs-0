@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] open-watcom-v2-unwrapped: 0-unstable-2025-05-07 -> 0-unstable-2025-11-15, housekeeping, init full variant
-Date: Wed, 26 Nov 2025 13:13:03 +0000
-Message-ID: <462045.c3581271104@nixpkgs.nixlore.dev>
-In-Reply-To: <462045@nixpkgs.nixlore.dev>
-References: <462045@nixpkgs.nixlore.dev>
+Subject: Re: fish: Some completions are broken since 4.2.0
+Date: Wed, 26 Nov 2025 13:35:00 +0000
+Message-ID: <462025.c3581353705@nixpkgs.nixlore.dev>
+In-Reply-To: <462025@nixpkgs.nixlore.dev>
+References: <462025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462045#issuecomment-3581271104
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462025#issuecomment-3581353705
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #465255
+> ```nix
+>     programs.fish.interactiveShellInit = ''
+>       set -p fish_complete_path ${config.programs.fish.package}/share/fish/completions
+>     '';
+> ```
+
+That workaround had the side effect for me that autocompletion for "just" recipes with arguments were broken in graphical terminals like konsole or ghostty. It does work when logging in per ssh to the same host.
