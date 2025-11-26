@@ -1,79 +1,87 @@
-From: "moni-dz" <lythe1107@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] contour: fix build on darwin
-Date: Wed, 26 Nov 2025 22:59:43 +0000
-Message-ID: <465417.patch.92b163cbc9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <465417@nixpkgs.nixlore.dev>
-References: <465417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/tests: move throwTestFailures tests to standalone script
+Date: Wed, 26 Nov 2025 22:59:52 +0000
+Message-ID: <465418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465417/commits/92b163cbc9ccd7a18a985536e02fd261257a690c
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465418
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/contour/package.nix              | 11 +++++++----
- .../contour/remove-deep-flag-from-codesign.diff  | 16 ++++++++++++++++
- 2 files changed, 23 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/co/contour/remove-deep-flag-from-codesign.diff
+Hey :wave:
 
-diff --git a/pkgs/by-name/co/contour/package.nix b/pkgs/by-name/co/contour/package.nix
-index 61307ebbdf4d..df7d41f4883b 100644
---- a/pkgs/by-name/co/contour/package.nix
-+++ b/pkgs/by-name/co/contour/package.nix
-@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-jgasZhdcJ+UF3VIl8HLcxBayvbA/dkaOG8UtANRgeP4=";
-   };
- 
--  patches = [ ./dont-fix-app-bundle.diff ];
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-+    ./dont-fix-app-bundle.diff
-+    ./remove-deep-flag-from-codesign.diff
-+  ];
- 
-   outputs = [
-     "out"
-@@ -82,17 +85,17 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/nix-support $terminfo/share
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir $out/Applications
-+    mkdir $out/Applications $out/bin
-     cp -r $out/contour.app/Contents/Resources/terminfo $terminfo/share
-     mv $out/contour.app $out/Applications
--    ln -s $out/bin $out/Applications/contour.app/Contents/MacOS
-+    ln -s $out/Applications/contour.app/Contents/MacOS/contour $out/bin/contour
-   ''
-   + lib.optionalString stdenv.hostPlatform.isLinux ''
-     mv $out/share/terminfo $terminfo/share/
-+    rm -r $out/share/contour
-   ''
-   + ''
-     echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
--    rm -r $out/share/contour
-   '';
- 
-   passthru.tests.test = nixosTests.terminal-emulators.contour;
-diff --git a/pkgs/by-name/co/contour/remove-deep-flag-from-codesign.diff b/pkgs/by-name/co/contour/remove-deep-flag-from-codesign.diff
-new file mode 100644
-index 000000000000..c4166b41d963
---- /dev/null
-+++ b/pkgs/by-name/co/contour/remove-deep-flag-from-codesign.diff
-@@ -0,0 +1,16 @@
-+diff --git a/remove-deep-flag-from-codesign.diff b/remove-deep-flag-from-codesign.diff
-+new file mode 100644
-+index 0000000000..e69de29bb2
-+diff --git a/src/contour/CMakeLists.txt b/src/contour/CMakeLists.txt
-+index 3c7ac83720..55e6830bfc 100644
-+--- a/src/contour/CMakeLists.txt
-++++ b/src/contour/CMakeLists.txt
-+@@ -510,7 +510,7 @@
-+         # Ensure code signature
-+         execute_process(
-+             WORKING_DIRECTORY \"${CMAKE_CURRENT_BINARY_DIR}\"
-+-            COMMAND codesign --force --deep --sign \"${CODE_SIGN_CERTIFICATE_ID}\" \"${BUNDLE_APP}\"
-++            COMMAND codesign --force --sign \"${CODE_SIGN_CERTIFICATE_ID}\" \"${BUNDLE_APP}/Contents/MacOS/contour\"
-+         )
-+     ")
-+ else()
+Just found some confusing output in the `misc.nix` test. I've moved it into a separate test script as suggested by the comment at the top of `misc.nix`:
+
+https://github.com/NixOS/nixpkgs/blob/dc4cf169932b676fcd73825530e441718ddfcf0c/lib/tests/misc.nix#L1-L19
+
+The throwTestFailures tests in misc.nix produce confusing trace output that looks like test failures even when tests pass.
+
+This commit moves these tests to a new `lib/tests/debug.sh` script, following the pattern from modules.sh, sources.sh, and filesystem.sh.
+
+The confusing trace output does not appear in any logs anymore.
+
+Example of the confusing log:
+```
+trace: FAIL "testDerivation":
+Expected:
+<derivation a>
+
+Result:
+<derivation b>
+
+evaluation warning: Using `lib.generators.toPlist` without `escape = true` is deprecated [ ]
+```
+I've manually tested that both individual assertions can fail.
+
+This also adds a basic assertion about the message.
+Maybe that could also be improved?
+
+My main focus is on restoring the `misc.nix` UX.
+
+## Context
+
+- Introduced in https://github.com/NixOS/nixpkgs/pull/416207
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465418
+base-commit: a04245e65420b375c91fa470b13d4be14498f113
