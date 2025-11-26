@@ -1,46 +1,89 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Akshay Mankar" <itsakshaymankar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] element-desktop: 1.12.3 -> 1.12.4
-Date: Wed, 26 Nov 2025 21:08:58 +0000
-Message-ID: <465374.patch.58586fea04e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] element-web-unwrapped: Build shared-components
+Date: Wed, 26 Nov 2025 21:08:59 +0000
+Message-ID: <465374.patch.d45d12e45162@nixpkgs.nixlore.dev>
 In-Reply-To: <465374@nixpkgs.nixlore.dev>
 References: <465374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465374/commits/58586fea04e5231c932648343b619bc254126acb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465374/commits/d45d12e45162c019a1b6921dc1d95cca373c4459
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.12.4
-Changelog: https://github.com/element-hq/element-desktop/compare/v1.12.3...v1.12.4
+- add comment for offlineCacheSharedComponents
+- add webSharedComponentsYarnHash to update.sh
 ---
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- pkgs/by-name/el/element-desktop/yarn.nix                | 1 +
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-desktop/update.sh         |  5 +++++
+ .../el/element-web-unwrapped/element-web-pin.nix  |  1 +
+ pkgs/by-name/el/element-web-unwrapped/package.nix | 15 ++++++++++++++-
+ 3 files changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index a5034a0f1ae1..39f5b44f814c 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.12.3";
-+  "version" = "1.12.4";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-4pv6KxcTocguJo7DlBO+/pi+n8JbTHWukMtagaGaDy8=";
--    "desktopYarnHash" = "sha256-lQn5dAiC15O/2eaWfWJedFjBgmnglAlmAEOhz+in0DM=";
-+    "desktopSrcHash" = "sha256-6fgbwLccILdb1iCcLrKauBzWMjMAZQgKo09gZhJB9Gk=";
-+    "desktopYarnHash" = "sha256-7eYmz298m6ceREcaAo9CSMMFC3fB/ZC1+ArPb9pqc0o=";
+diff --git a/pkgs/by-name/el/element-desktop/update.sh b/pkgs/by-name/el/element-desktop/update.sh
+index ca573c6e994c..63ef2e2d39f1 100755
+--- a/pkgs/by-name/el/element-desktop/update.sh
++++ b/pkgs/by-name/el/element-desktop/update.sh
+@@ -54,6 +54,11 @@ getHashes() {
    };
  }
-diff --git a/pkgs/by-name/el/element-desktop/yarn.nix b/pkgs/by-name/el/element-desktop/yarn.nix
-index 159a1db2aaea..df839ddbc981 100644
---- a/pkgs/by-name/el/element-desktop/yarn.nix
-+++ b/pkgs/by-name/el/element-desktop/yarn.nix
-@@ -41,4 +41,5 @@ stdenvNoCC.mkDerivation {
- 
-   outputHash = hash;
-   outputHashMode = "recursive";
-+  outputHashAlgo = "sha256";
+ EOF
++
++  if [ "$variant" = "web" ]; then
++    local shared_components_yarn_hash="$(fixupHash "$(prefetch-yarn-deps "$src_path/packages/shared-components/yarn.lock")")"
++    sed -i "/^    \"webYarnHash/a \    \"webSharedComponentsYarnHash\" = \"$shared_components_yarn_hash\";" "$output"
++  fi
  }
+ 
+ getHashes web ../element-web-unwrapped/element-web-pin.nix
+diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+index 47037b899d13..a5d786ed2276 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+@@ -3,5 +3,6 @@
+   "hashes" = {
+     "webSrcHash" = "sha256-5sRKVgKbU4hr1cubY/0PdLDClBcFGxdu9TITORL6beI=";
+     "webYarnHash" = "sha256-S+glH2HkGyINEGHWn1TMK2y45gk7WtxTe+u4luqVgsw=";
++    "webSharedComponentsYarnHash" = "sha256-azvUG/Oyq38q/llJd0AtEliFCX0+TrEtzfHsd+UpaEs=";
+   };
+ }
+diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+index b747fafd8d91..850a5217a91e 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/package.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
+@@ -11,7 +11,7 @@
+ 
+ let
+   pinData = import ./element-web-pin.nix;
+-  inherit (pinData.hashes) webSrcHash webYarnHash;
++  inherit (pinData.hashes) webSrcHash webYarnHash webSharedComponentsYarnHash;
+   noPhoningHome = {
+     disable_guests = true; # disable automatic guest account registration at matrix.org
+   };
+@@ -35,6 +35,13 @@ stdenv.mkDerivation (
+       hash = webSrcHash;
+     };
+ 
++    # https://github.com/element-hq/element-web/commit/e883b05206129857aa00ca726252e10a0eb05cf9
++    # introduced a link: dependency that we need to fetch as well
++    offlineCacheSharedComponents = fetchYarnDeps {
++      yarnLock = finalAttrs.src + "/packages/shared-components/yarn.lock";
++      sha256 = webSharedComponentsYarnHash;
++    };
++
+     offlineCache = fetchYarnDeps {
+       yarnLock = finalAttrs.src + "/yarn.lock";
+       sha256 = webYarnHash;
+@@ -50,6 +57,12 @@ stdenv.mkDerivation (
+       runHook preBuild
+ 
+       export VERSION=${finalAttrs.version}
++
++      pushd packages/shared-components
++      yarnOfflineCache=${finalAttrs.offlineCacheSharedComponents} yarnConfigHook
++      popd
++      yarn --offline --cwd packages/shared-components prepare
++
+       yarn --offline build:res
+       yarn --offline build:module_system
+       yarn --offline build:bundle
