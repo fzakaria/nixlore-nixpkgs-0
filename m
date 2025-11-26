@@ -1,47 +1,56 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devenv: 1.10 -> 1.11.1
-Date: Wed, 26 Nov 2025 09:22:22 +0000
-Message-ID: <465195.patch.741e9d097118@nixpkgs.nixlore.dev>
-In-Reply-To: <465195@nixpkgs.nixlore.dev>
-References: <465195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spyder: 6.1.0 -> 6.1.1
+Date: Wed, 26 Nov 2025 09:22:29 +0000
+Message-ID: <465196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465195/commits/741e9d0971187d92d6adc184fe9d7bbe3beb359b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465196
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cachix/devenv/releases/tag/v1.11
-https://github.com/cachix/devenv/releases/tag/v1.11.1
-(cherry picked from commit 964f91a1cd0afb924fe8d61abcf5693a346b509c)
----
- pkgs/by-name/de/devenv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index 9baa9d1633dc..fa51d71fd330 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -16,7 +16,7 @@
- }:
- 
- let
--  version = "1.10";
-+  version = "1.11.1";
-   devenvNixVersion = "2.30.4";
- 
-   devenv_nix =
-@@ -43,10 +43,10 @@ rustPackages_1_89.rustPlatform.buildRustPackage {
-     owner = "cachix";
-     repo = "devenv";
-     tag = "v${version}";
--    hash = "sha256-rsb+6Wca43guzLL4Czoc89L394ZW9JZF2MShxaz2Sx4=";
-+    hash = "sha256-xfvW7aF2bDXDXzUeaSOXE+bARfcDbf4YCMVfNp8DTv0=";
-   };
- 
--  cargoHash = "sha256-Wt47YdBEtFXQACk1ByDwQyXzHU4/nGVQKY7gaZeQrQ4=";
-+  cargoHash = "sha256-jv/JwSdVMvL5ymO/1NxLNGbJ2Ly2QrVLGQHNTnSPpc0=";
- 
-   buildAndTestSubdir = "devenv";
- 
+## Things done
+
+Changelog: https://github.com/spyder-ide/spyder/blob/v6.1.1/changelogs/Spyder-6.md
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465196
+base-commit: 7199179cc4c36f1e717931293b4ca16850c68e7a
