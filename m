@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl, fetchgit: use `__structuredAttrs = true` and pass `curlOptsList` and `sparseCheckout` as lists
-Date: Wed, 26 Nov 2025 08:32:21 +0000
-Message-ID: <464475.c3580111713@nixpkgs.nixlore.dev>
-In-Reply-To: <464475@nixpkgs.nixlore.dev>
-References: <464475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssm: init at 1.0.1
+Date: Wed, 26 Nov 2025 08:32:59 +0000
+Message-ID: <464502.c3580114323@nixpkgs.nixlore.dev>
+In-Reply-To: <464502@nixpkgs.nixlore.dev>
+References: <464502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475#issuecomment-3580111713
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464502#issuecomment-3580114323
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mentioned a potential CPU time regression introduced in Nix 2.32.2 and remediated in Nix 2.32.3. We need local benchmark with Nix 2.32.3 to see if this PR is affected, and hopefully someone could help bump Nixpkgs's Nix version to 2.32.3.
+Usually two or more maintainers should submit review before merging, nothing need to do before following reviews.
 
-Nixpkgs CI is running Nix 2.32.4 since yesterday.
+If you are interested, you can refer to https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts and add an update script in the `package.nix`, btw, the current code is fine.
