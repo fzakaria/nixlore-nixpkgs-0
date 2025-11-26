@@ -1,27 +1,32 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: wrap binary so NVCC can always find compiler
-Date: Wed, 26 Nov 2025 20:52:41 +0000
-Message-ID: <465329.rc2566462862@nixpkgs.nixlore.dev>
-In-Reply-To: <465329.rc2566461778@nixpkgs.nixlore.dev>
-References: <465329@nixpkgs.nixlore.dev> <465329.rc2566461778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_29: fix darwin build
+Date: Wed, 26 Nov 2025 20:56:11 +0000
+Message-ID: <465362.rc2566472268@nixpkgs.nixlore.dev>
+In-Reply-To: <465362.rc2566460627@nixpkgs.nixlore.dev>
+References: <465362@nixpkgs.nixlore.dev> <465362.rc2566460627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465329#discussion_r2566462862
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465362#discussion_r2566472268
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-> @@ -144,13 +149,19 @@ buildRedist (finalAttrs: {
+> diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+> @@ -42,14 +42,23 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->        + ''
-> -        nixLog "adding backendStdenv.cc to nvcc.profile"
-> +        nixLog "setting compiler-bindir to backendStdenv.cc in nvcc.profile"
->          cat << EOF >> "''${!outputBin:?}/bin/nvcc.profile"
-> -
->          # Fix a compatible backend compiler
-> -        PATH += "${backendStdenv.cc}/bin":
-> +        compiler-bindir = ${backendStdenv.cc}/bin
+> +      })
+> +    ]
+> +    ++ lib.optionals (lib.versions.major version == "29") [
+> +      # fix temporary directory handling to avoid test failures on darwin
+> +      # https://github.com/NixOS/nixpkgs/issues/464439
+> +      (fetchpatch {
+> +        url = "https://github.com/protocolbuffers/protobuf/commit/0e9d0f6e77280b7a597ebe8361156d6bb1971dca.patch";
+> +        hash = "sha256-AP3IKXV2dI25U28U+ixWGHpiY4vQIRFHZP58+raZMmo=";
 
-OTOH, we never made cross actually work, might as well postpone the larping
+I have had this issue, ran `nix store fetch-url` and it gave me the right hash, and then kept working...
+
+What do you get when running this?
+
+$ nix store prefetch-file https://github.com/protocolbuffers/protobuf/commit/0e9d0f6e77280b7a597ebe8361156d6bb1971dca.patch 
+Downloaded 'https://github.com/protocolbuffers/protobuf/commit/0e9d0f6e77280b7a597ebe8361156d6bb1971dca.patch' to '/nix/store/hzrhgqv1f8iw5mjcl6xzj3v4yvwmsvg8-0e9d0f6e77280b7a597ebe8361156d6bb1971dca.patch' (hash 'sha256-AP3IKXV2dI25U28U+ixWGHpiY4vQIRFHZP58+raZMmo=').
