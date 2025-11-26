@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "code-instable" <code-instable@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gonzo: 0.2.1 -> 0.2.2
-Date: Wed, 26 Nov 2025 20:05:55 +0000
-Message-ID: <465350.patch.2313b974e258@nixpkgs.nixlore.dev>
-In-Reply-To: <465350@nixpkgs.nixlore.dev>
-References: <465350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2025-11-25
+Date: Wed, 26 Nov 2025 20:06:15 +0000
+Message-ID: <465075.c3583037656@nixpkgs.nixlore.dev>
+In-Reply-To: <465075@nixpkgs.nixlore.dev>
+References: <465075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465350/commits/2313b974e258e695b4cc61e0ba900a3a68b87fd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465075#issuecomment-3583037656
+X-GitHub-Login: code-instable
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gonzo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh sorry, I wanted to do this for quite some time, and it was also a way for me to contribute for the first time to the nixpkgs so I needed to get used to the process: I did not see that someone had just contributed ^^'
 
-diff --git a/pkgs/by-name/go/gonzo/package.nix b/pkgs/by-name/go/gonzo/package.nix
-index c6b6b6ba69c4..bdbf6d97628d 100644
---- a/pkgs/by-name/go/gonzo/package.nix
-+++ b/pkgs/by-name/go/gonzo/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gonzo";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "control-theory";
-     repo = "gonzo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P8Ntt8Dj5zq+Ff5MkZEvWabk2w5Cm6tXxl3ssMxDNok=";
-+    hash = "sha256-NoZDSKdFb805WjtXLwA8/bnbTdJgnCtFxk6FqbuEo/0=";
-   };
- 
-   vendorHash = "sha256-XKwtq8EF774lHLHtyFzveFa5agJa15CvhsuwwaQdJwU=";
+I guess this PR is no longer useful and can be closed ? I may update the packages in a month.
+
+Can you please tell me if the PR is up to the required standards of PR for the nixpkgs repo, and what should I continue or stop doing in the future if I want to contribute ? (sorry, first time for me)
+
+thx !
