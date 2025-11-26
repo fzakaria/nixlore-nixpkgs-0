@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baresip: 4.2.0 -> 4.3.0
-Date: Wed, 26 Nov 2025 10:51:16 +0000
-Message-ID: <465219.patch.d892dc8fee45@nixpkgs.nixlore.dev>
-In-Reply-To: <465219@nixpkgs.nixlore.dev>
-References: <465219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] librewolf-unwrapped: 144.0.2 -> 145.0.1
+Date: Wed, 26 Nov 2025 10:53:23 +0000
+Message-ID: <465220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465219/commits/d892dc8fee4587e49da39d8b5ef7f865fe7f8d10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/baresip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #464705.
 
-diff --git a/pkgs/by-name/ba/baresip/package.nix b/pkgs/by-name/ba/baresip/package.nix
-index 6f1b79be95e8..c1aed34808bf 100644
---- a/pkgs/by-name/ba/baresip/package.nix
-+++ b/pkgs/by-name/ba/baresip/package.nix
-@@ -31,14 +31,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "4.2.0";
-+  version = "4.3.0";
-   pname = "baresip";
- 
-   src = fetchFromGitHub {
-     owner = "baresip";
-     repo = "baresip";
-     rev = "v${version}";
--    hash = "sha256-kC1pqquIddjqIvGSIE9Rzlvr6qzTXF+mFsZlIzFBExI=";
-+    hash = "sha256-E8FfETn4VnPYscFtwrDGCaYB7L0KU0ZTkDMfBj1dfxA=";
-   };
- 
-   patches = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465220
+base-commit: c69a309bb5a9a71be97751a116b2f9e2b7647986
