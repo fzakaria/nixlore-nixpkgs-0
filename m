@@ -1,39 +1,66 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/10]_gnome-software:_49.1_=E2=86=92_49.2?=
-Date: Wed, 26 Nov 2025 15:41:55 +0000
-Message-ID: <465289.patch.f51637549b29@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/10]_gtranslator:_48.0_=E2=86=92_49.0?=
+Date: Wed, 26 Nov 2025 15:41:56 +0000
+Message-ID: <465289.patch.7ee9c50b89d4@nixpkgs.nixlore.dev>
 In-Reply-To: <465289@nixpkgs.nixlore.dev>
 References: <465289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465289/commits/f51637549b2992182c41108833f5c8ec8e9b1292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465289/commits/7ee9c50b89d4c077cf518f2d0068b0d322eb9aa0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-software/-/compare/49.1...49.2
+https://gitlab.gnome.org/GNOME/gtranslator/-/compare/48.0...49.0
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gn/gnome-software/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gt/gtranslator/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-software/package.nix b/pkgs/by-name/gn/gnome-software/package.nix
-index ac0b3685c4b4..580f3bff34ec 100644
---- a/pkgs/by-name/gn/gnome-software/package.nix
-+++ b/pkgs/by-name/gn/gnome-software/package.nix
-@@ -48,11 +48,11 @@ in
+diff --git a/pkgs/by-name/gt/gtranslator/package.nix b/pkgs/by-name/gt/gtranslator/package.nix
+index 75e84e533a32..c53f441603bb 100644
+--- a/pkgs/by-name/gt/gtranslator/package.nix
++++ b/pkgs/by-name/gt/gtranslator/package.nix
+@@ -11,7 +11,6 @@
+   wrapGAppsHook4,
+   libxml2,
+   libadwaita,
+-  libgda6,
+   libsoup_3,
+   libspelling,
+   json-glib,
+@@ -20,15 +19,16 @@
+   gtksourceview5,
+   gnome,
+   gsettings-desktop-schemas,
++  sqlite,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-software";
--  version = "49.1";
-+  version = "49.2";
+ stdenv.mkDerivation rec {
+   pname = "gtranslator";
+-  version = "48.0";
++  version = "49.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Sd/sp3kogBdW0MU4bB0gRUygd2AKXR7WbsRu4zoyxm0=";
-+    hash = "sha256-thC2kyqNZmQyvFjWx4xFaM1j1EKuc224vixMoBu8lGw=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-5468IAaiUdh5btHnK5wuU2R5c3B+ZbdNn5RSGwOSnp8=";
++    hash = "sha256-6qhWIJSdXCfBQiGfwYQoGyKdwx7qNxe1uG7ucNzcweY=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -47,12 +47,12 @@ stdenv.mkDerivation rec {
+     gtk4
+     gtksourceview5
+     libadwaita
+-    libgda6
+     libsoup_3
+     libspelling
+     json-glib
+     gettext
+     gsettings-desktop-schemas
++    sqlite
+   ];
+ 
+   passthru = {
