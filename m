@@ -1,15 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subfinder: 2.10.0 -> 2.10.1
-Date: Wed, 26 Nov 2025 10:22:02 +0000
-Message-ID: <465145.merged.1764152522@nixpkgs.nixlore.dev>
-In-Reply-To: <465145@nixpkgs.nixlore.dev>
-References: <465145@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tmux_3.5a_=E2=86=92_3.6?=
+Date: Wed, 26 Nov 2025 10:23:04 +0000
+Message-ID: <465213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465145
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465213
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ddcd3d85ba8ea73304c45dd5bdf16a6958caec1.
+https://github.com/tmux/tmux/releases/tag/3.6
+
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+tmux
+
+### Upstream version
+
+3.6
+
+### Nixpkgs version
+
+3.5a
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@tobias-hammerschmidt @fpletz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465213
