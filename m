@@ -1,17 +1,15 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.18.3 -> 0.18.6
-Date: Wed, 26 Nov 2025 18:36:29 +0000
-Message-ID: <465188.r3512288056@nixpkgs.nixlore.dev>
-In-Reply-To: <465188@nixpkgs.nixlore.dev>
-References: <465188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vpp: 25.06 -> 25.10, cleanup
+Date: Wed, 26 Nov 2025 18:38:26 +0000
+Message-ID: <465315.merged.1764182306@nixpkgs.nixlore.dev>
+In-Reply-To: <465315@nixpkgs.nixlore.dev>
+References: <465315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465188#pullrequestreview-3512288056
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465315
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: x123 <x123@users.noreply.github.com>
+Merged into release-25.11 as 43a711102b659ddc5813a2b2779b86dd0dc43e08.
