@@ -1,20 +1,21 @@
-From: "ocdlroux" <ocdlroux@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-cov: fix checkPhase using a writable $HOME
-Date: Wed, 26 Nov 2025 08:37:55 +0000
-Message-ID: <464928.c3580137473@nixpkgs.nixlore.dev>
-In-Reply-To: <464928@nixpkgs.nixlore.dev>
-References: <464928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] asciidoctor-with-extensions: 2.0.23 -> 2.0.26
+Date: Wed, 26 Nov 2025 08:40:17 +0000
+Message-ID: <464714.c3580148784@nixpkgs.nixlore.dev>
+In-Reply-To: <464714@nixpkgs.nixlore.dev>
+References: <464714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464928#issuecomment-3580137473
-X-GitHub-Login: ocdlroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464714#issuecomment-3580148784
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks :)
-
-- I usually do this, just forgot this time :)
-- The PR got auto-closed by GitHub following a broken rebase on my shallow clone, and wasn't able to be reopened even after fixing my branch; but I now learned that rebasing on origin/master from a shallow clone is squashing everything in that one shallow commit :clown_face:.
-
-Edit: is there some specific action I have to perform to get this merged, or it will be merged at some point following your approval ? (do you need to `nixpkgs-review approve` or `nixpkgs-review merge` ?)
+I verified the executable works but I got these warnings:
+```
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=rbs version=3.4.0 platform=ruby> because it is missing extensions
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=racc version=1.7.3 platform=ruby> because it is missing extensions
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=debug version=1.9.2 platform=ruby> because it is missing extensions
+```
+I think the release-25.05 users can live with this for a few months. What do you think?
