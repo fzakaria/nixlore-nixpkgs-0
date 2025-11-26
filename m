@@ -1,51 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: 2.26.1 -> 2.26.2
-Date: Wed, 26 Nov 2025 03:53:47 +0000
-Message-ID: <465048.c3578911948@nixpkgs.nixlore.dev>
-In-Reply-To: <465048@nixpkgs.nixlore.dev>
-References: <465048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.9.9 -> 0.9.12
+Date: Wed, 26 Nov 2025 04:06:20 +0000
+Message-ID: <465050.r3508517771@nixpkgs.nixlore.dev>
+In-Reply-To: <465050@nixpkgs.nixlore.dev>
+References: <465050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465048#issuecomment-3578911948
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465050#pullrequestreview-3508517771
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465048`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- pdm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- pdm
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- pdm
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- pdm
+We should rather cherry-pick 14e2270069c66050d42fb751f7837bdd5c34ae7e and ab9b7a428e7be941ea98ea50ce6a499834e2d6fd.
