@@ -1,32 +1,21 @@
-From: "M. Ian Graham" <games@miangraham.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: update 25.11 release notes to say ffmpeg defaults to v8
-Date: Wed, 26 Nov 2025 22:16:09 +0000
-Message-ID: <465403.patch.d67cc481e6bc@nixpkgs.nixlore.dev>
-In-Reply-To: <465403@nixpkgs.nixlore.dev>
-References: <465403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_zen: 6.17.8 -> 6.17.9
+Date: Wed, 26 Nov 2025 22:16:19 +0000
+Message-ID: <465404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465403/commits/d67cc481e6bcb69551b373214a7c6f0dbcc80387
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default changed as of https://github.com/NixOS/nixpkgs/pull/450436
----
- doc/release-notes/rl-2511.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #465335.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 53dc4b58f519..a30f582a0057 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -335,7 +335,7 @@
- 
- - `lisp-modules` were brought in sync with the [June 2025 Quicklisp release](http://blog.quicklisp.org/2025/07/june-2025-quicklisp-dist-now-available.html).
- 
--- `ffmpeg_8`, `ffmpeg_8-headless`, and `ffmpeg_8-full` have been added. The default version of FFmpeg remains ffmpeg_7 for now, though this may change before release.
-+- `ffmpeg_8`, `ffmpeg_8-headless`, and `ffmpeg_8-full` have been added. The default version of FFmpeg is now `ffmpeg_8`. You can install previous versions from package attributes such as `ffmpeg_7`.
- 
- - `searx` was updated to use `envsubst` instead of `sed` for parsing secrets from environment variables.
-   If your previous configuration included a secret reference like `server.secret_key = "@SEARX_SECRET_KEY@"`, you must migrate to the new envsubst syntax: `server.secret_key = "$SEARX_SECRET_KEY"`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465404
+base-commit: dcab162b6c4416f205dfb8c3603c76f2245644e2
