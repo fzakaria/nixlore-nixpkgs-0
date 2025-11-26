@@ -1,17 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fractal-l" <fractal-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-cpp: add optional FFmpeg support
-Date: Wed, 26 Nov 2025 10:23:50 +0000
-Message-ID: <463682.rc2564418463@nixpkgs.nixlore.dev>
-In-Reply-To: <463682.patch.807b6e921f66@nixpkgs.nixlore.dev>
-References: <463682@nixpkgs.nixlore.dev> <463682.patch.807b6e921f66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: add missing runtime geo deps
+Date: Wed, 26 Nov 2025 10:36:28 +0000
+Message-ID: <464007.c3580688075@nixpkgs.nixlore.dev>
+In-Reply-To: <464007@nixpkgs.nixlore.dev>
+References: <464007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463682#discussion_r2564418463
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464007#issuecomment-3580688075
+X-GitHub-Login: fractal-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
+> Not sure whether something is mssing or it's just a problem with GNOME's server (blocking my IP or etc) but with geocode-glib any point on the map is labeled as Switherland and I see this in terminal:
+> 
+> ```
+> (.Telegram-wrapped:170323): GLib-CRITICAL **: 18:30:50.201: g_ascii_strtod: assertion 'nptr != NULL' failed
+> ```
+> 
+> Which might be due to [nominatim.gnome.org](https://nominatim.gnome.org) returning something unexpected though (it always returns 403 if I try to open it via browser)...
+> 
+> Would be nice if anyone else checked.
 
-Wait, how is this related to metal?
+Can't reproduce. Also [nominatim.gnome.org](https://nominatim.gnome.org) returns `403 Forbidden` for me too.
