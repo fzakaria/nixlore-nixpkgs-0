@@ -1,56 +1,38 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "7karni" <7karni@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swig: 4.3.1 -> 4.4.0
-Date: Wed, 26 Nov 2025 21:02:50 +0000
-Message-ID: <465371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swig: 4.3.1 -> 4.4.0
+Date: Wed, 26 Nov 2025 21:02:51 +0000
+Message-ID: <465371.patch.6f2f42fb4985@nixpkgs.nixlore.dev>
+In-Reply-To: <465371@nixpkgs.nixlore.dev>
+References: <465371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465371/commits/6f2f42fb49855eb802c045a51b8bad4bb7725dbf
 X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/461088
-Changelog: https://github.com/swig/swig/blob/v4.4.0/CHANGES.current
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sw/swig/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465371
-base-commit: 900a1184a95a276d09198d7fd8702134deb09630
+diff --git a/pkgs/by-name/sw/swig/package.nix b/pkgs/by-name/sw/swig/package.nix
+index b247de5da3e2..b5e77cc61c77 100644
+--- a/pkgs/by-name/sw/swig/package.nix
++++ b/pkgs/by-name/sw/swig/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "swig";
+-  version = "4.3.1";
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "swig";
+     repo = "swig";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-wEqbKDgXVU8kQxdh7uC+EZ0u5leeoYh2d/61qB4guOg=";
++    hash = "sha256-5RGucdPHWAUJsB6FzZ8/5vgzZ2dUkY52obUtqlac2Zk=";
+   };
+ 
+   strictDeps = true;
