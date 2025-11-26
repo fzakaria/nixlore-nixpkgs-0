@@ -1,18 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/firefox: expose finalPackage
-Date: Wed, 26 Nov 2025 09:09:13 +0000
-Message-ID: <465191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] superlu_dist: 9.1.0 -> 9.2.0
+Date: Wed, 26 Nov 2025 09:09:36 +0000
+Message-ID: <465189.c3580310219@nixpkgs.nixlore.dev>
+In-Reply-To: <465189@nixpkgs.nixlore.dev>
+References: <465189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465191
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465189#issuecomment-3580310219
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to access the `firefox` derivation in my NixOS config but `config.programs.firefox.package` returns the non-overridden Firefox package which doesn't include the config options from the module applied.
-
-A bunch of other modules work around this by exposing a read only `finalPackage` option and I'm requesting that to be added for the `firefox` module as well.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/465191
+@NixOS/nixpkgs-merge-bot merge
