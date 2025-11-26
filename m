@@ -1,15 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.179 -> 4.2.229
-Date: Wed, 26 Nov 2025 03:49:07 +0000
-Message-ID: <464982.merged.1764128947@nixpkgs.nixlore.dev>
-In-Reply-To: <464982@nixpkgs.nixlore.dev>
-References: <464982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.26.1 -> 2.26.2
+Date: Wed, 26 Nov 2025 03:53:47 +0000
+Message-ID: <465048.c3578911948@nixpkgs.nixlore.dev>
+In-Reply-To: <465048@nixpkgs.nixlore.dev>
+References: <465048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464982
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465048#issuecomment-3578911948
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f5c3e0c268b3edd1c0111dfe10e1711ad363c56.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465048`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- pdm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- pdm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- pdm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- pdm
