@@ -1,21 +1,17 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish: Some completions are broken since 4.2.0
-Date: Wed, 26 Nov 2025 19:54:43 +0000
-Message-ID: <462025.c3583001500@nixpkgs.nixlore.dev>
-In-Reply-To: <462025@nixpkgs.nixlore.dev>
-References: <462025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 38.0.3 -> 39.0.1, adjust update script
+Date: Wed, 26 Nov 2025 20:41:26 +0000
+Message-ID: <461785.r3512688655@nixpkgs.nixlore.dev>
+In-Reply-To: <461785@nixpkgs.nixlore.dev>
+References: <461785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462025#issuecomment-3583001500
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461785#pullrequestreview-3512688655
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > programs.fish.interactiveShellInit = ''
-> >       set -p fish_complete_path ${config.programs.fish.package}/share/fish/completions
-> >     '';
-> 
-> That workaround had the side effect for me that autocompletion for "just" recipes with arguments were broken in graphical terminals like konsole or ghostty. It does work when logging in per ssh to the same host.
+Approved.
 
-How does it behave when you do `set -a` instead of `-p`? Maybe there are multiple completion functions for `just` 🤔
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
