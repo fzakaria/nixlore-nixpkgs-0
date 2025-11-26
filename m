@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.14.2 -> 0.14.4
-Date: Wed, 26 Nov 2025 09:45:29 +0000
-Message-ID: <465186.merged.1764150329@nixpkgs.nixlore.dev>
-In-Reply-To: <465186@nixpkgs.nixlore.dev>
-References: <465186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impression: 3.5.3 -> 3.5.4
+Date: Wed, 26 Nov 2025 09:47:06 +0000
+Message-ID: <465140.c3580492389@nixpkgs.nixlore.dev>
+In-Reply-To: <465140@nixpkgs.nixlore.dev>
+References: <465140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465186
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465140#issuecomment-3580492389
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc5fe1a52f573d1bc0e9c06994eb37a4bd9a65f7.
+Checked diff, tried writing arch to my usb
