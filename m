@@ -1,29 +1,17 @@
-From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] projtlauncher: add package
-Date: Wed, 26 Nov 2025 18:06:17 +0000
-Message-ID: <464679.c3582598256@nixpkgs.nixlore.dev>
-In-Reply-To: <464679@nixpkgs.nixlore.dev>
-References: <464679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] asciidoctor-with-extensions: 2.0.23 -> 2.0.26
+Date: Wed, 26 Nov 2025 18:08:00 +0000
+Message-ID: <464714.c3582603692@nixpkgs.nixlore.dev>
+In-Reply-To: <464714@nixpkgs.nixlore.dev>
+References: <464714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464679#issuecomment-3582598256
-X-GitHub-Login: YongDo-Hyun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464714#issuecomment-3582603692
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems like yet another fork of prismlauncher (which is a fork of polymc, which is a fork of multimc), with no stars. And they haven't even removed prismlauncher branding.
-> 
-> https://github.com/search?q=repo%3AProject-Tick%2FProjT-Launcher%20prismlauncher&type=code
-> 
-> Please stop this.
+The fix for that is to override bundlerApp's `ruby` to `ruby_3_4` (see #400243). Unfortunately, doing that breaks `asciidoctor-mathematical`!
 
-Hello! I fixed this but there are some things I can't change due to license conflicts, please forgive me.
-
-> OP, note that we have local title conventions (apply for both commits and PRs). The correct format should be `PROGRAM: CHANGES`, if you're editing a package, or `nixos/PROGRAM: CHANGES`, if it's a NixOS module.
-> 
-> See more in the contributing docs.
-> 
-> May `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you 🖖
-
-Hello! I have edited it as you requested.
+As dropping `asciidoctor-mathematical` extension on 25.05 would be a breaking change, I think merging this PR as-is is the better option (as the warnings are not really breaking, and it's only for a month). What do you think?
