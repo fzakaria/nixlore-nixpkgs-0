@@ -1,88 +1,92 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pyproject-api: 1.9.1 -> 1.10.0
-Date: Wed, 26 Nov 2025 19:41:45 +0000
-Message-ID: <465342.patch.1a37e13c2d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.tox: 4.28.4 -> 4.32.0
+Date: Wed, 26 Nov 2025 19:41:46 +0000
+Message-ID: <465342.patch.69ebe4465a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <465342@nixpkgs.nixlore.dev>
 References: <465342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465342/commits/1a37e13c2d031bd8ff97509d76d0d97ec58623bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465342/commits/69ebe4465a5a9045a8e42da916567ba3b237fd41
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/pyproject-api/compare/1.9.1...1.10.0
+Diff: https://github.com/tox-dev/tox/compare/4.28.4...4.32.0
 
-Changelog: https://github.com/tox-dev/pyproject-api/releases/tag/1.10.0
+Changelog: https://github.com/tox-dev/tox/releases/tag/4.32.0
 ---
- .../python-modules/pyproject-api/default.nix  | 27 +++++--------------
- 1 file changed, 7 insertions(+), 20 deletions(-)
+ .../python-modules/tox/default.nix            | 27 +++++++------------
+ 1 file changed, 10 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyproject-api/default.nix b/pkgs/development/python-modules/pyproject-api/default.nix
-index 21232a08ca6e..ca0f18c286d9 100644
---- a/pkgs/development/python-modules/pyproject-api/default.nix
-+++ b/pkgs/development/python-modules/pyproject-api/default.nix
-@@ -20,23 +20,18 @@
-   # tests
-   pytest-mock,
-   pytestCheckHook,
--  setuptools,
--  virtualenv,
--  wheel,
+diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
+index 93be8bfdb688..bb5b7fb092aa 100644
+--- a/pkgs/development/python-modules/tox/default.nix
++++ b/pkgs/development/python-modules/tox/default.nix
+@@ -5,10 +5,7 @@
+   pythonOlder,
+   packaging,
+   pluggy,
+-  py,
+-  six,
+   virtualenv,
+-  toml,
+   tomli,
+   filelock,
+   hatchling,
+@@ -20,31 +17,27 @@
+   cachetools,
+   testers,
+   tox,
++  typing-extensions,
  }:
  
  buildPythonPackage rec {
-   pname = "pyproject-api";
--  version = "1.9.1";
+   pname = "tox";
+-  version = "4.28.4";
 -  format = "pyproject";
--
--  disabled = pythonOlder "3.8";
-+  version = "1.10.0";
++  version = "4.32.0";
 +  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "tox-dev";
-     repo = "pyproject-api";
+     repo = "tox";
      tag = version;
--    hash = "sha256-Bf/FG5BNKbV3lfebEHFJ3cy80L1mWTYLXJfqPUzeNXc=";
-+    hash = "sha256-fWlGGVjB43NPfBRFfOWqZUDQuqOdrFP7jsqq9xOfvaw=";
+-    hash = "sha256-EKJsFf4LvfDi3OL6iNhKEBl5zlpdLET9RkfHEP7E9xU=";
++    hash = "sha256-n2tKjT0t8bm6iatukKKcGw0PC+5EJrQEABMIAumRaqE=";
    };
  
-   outputs = [
-@@ -44,31 +39,23 @@ buildPythonPackage rec {
-     "doc"
-   ];
- 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace "packaging>=22" "packaging"
+-  '';
+-
 -  nativeBuildInputs = [
 +  build-system = [
      hatchling
      hatch-vcs
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     cachetools
+     chardet
+     colorama
+@@ -52,13 +45,13 @@ buildPythonPackage rec {
+     packaging
+     platformdirs
+     pluggy
+-    py
+     pyproject-api
+-    six
+-    toml
+     virtualenv
+   ]
+-  ++ lib.optionals (pythonOlder "3.11") [ tomli ];
++  ++ lib.optionals (pythonOlder "3.11") [
++    tomli
++    typing-extensions
 +  ];
  
-+  nativeBuildInputs = [
-     # docs
-     sphinxHook
-     furo
-     sphinx-autodoc-typehints
-   ];
+   doCheck = false; # infinite recursion via devpi-client
  
--  propagatedBuildInputs = [ packaging ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
-+  dependencies = [ packaging ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
- 
-   nativeCheckInputs = [
-     pytest-mock
-     pytestCheckHook
--    setuptools
--    virtualenv
--    wheel
--  ];
--
--  disabledTests = [
--    # requires eol python2 interpreter
--    "test_can_build_on_python_2"
--    # different formatting for version specifier
--    "test_setuptools_prepare_metadata_for_build_wheel"
-   ];
- 
-   pythonImportsCheck = [ "pyproject_api" ];
