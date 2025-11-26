@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.zha-quirks: 0.0.149 -> 0.0.150
-Date: Wed, 26 Nov 2025 23:42:46 +0000
-Message-ID: <465427.patch.89c11b43fec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.zha: 0.0.79 -> 0.0.80
+Date: Wed, 26 Nov 2025 23:42:47 +0000
+Message-ID: <465427.patch.b668d4ea619d@nixpkgs.nixlore.dev>
 In-Reply-To: <465427@nixpkgs.nixlore.dev>
 References: <465427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465427/commits/89c11b43fec3fce1a8f0cdeb8c6c0f9af93833ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465427/commits/b668d4ea619dc3a00a101bfdccab0fe24ecb5585
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha-device-handlers/compare/0.0.149...0.0.150
+Diff: https://github.com/zigpy/zha/compare/0.0.79...0.0.80
 
-Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.150
+Changelog: https://github.com/zigpy/zha/releases/tag/0.0.80
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ pkgs/development/python-modules/zha/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 6f4a4700861c..171160c0e139 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index 138144f0f89e..1dae74548700 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.149";
-+  version = "0.0.150";
+   pname = "zha";
+-  version = "0.0.79";
++  version = "0.0.80";
    pyproject = true;
  
    disabled = pythonOlder "3.12";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zha-device-handlers";
+     repo = "zha";
      tag = version;
--    hash = "sha256-BAw7K4BrWEsMGcNpCVlcuG1ioiaTdEzBprtMnBton1Q=";
-+    hash = "sha256-kdbmg4SGMl3RYdPFLJhbUxfdMokQ/LrhG6hTlu8eujo=";
+-    hash = "sha256-rM0Hu/MjMBeQSyZ6HsNmHXZmWFDr3cMi0QoHaL/fKto=";
++    hash = "sha256-5zqF+EkpKcgmEkg4ZSjMsz3yZn/Y13ECbM/7fBhlnis=";
    };
  
    postPatch = ''
