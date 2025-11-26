@@ -1,21 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] Firefox: 145.0.1 -> 145.0.2
-Date: Wed, 26 Nov 2025 00:38:24 +0000
-Message-ID: <465109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox-unwrapped: 145.0.1 -> 145.0.2
+Date: Wed, 26 Nov 2025 00:38:25 +0000
+Message-ID: <465109.patch.4768062c34fa@nixpkgs.nixlore.dev>
+In-Reply-To: <465109@nixpkgs.nixlore.dev>
+References: <465109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465109/commits/4768062c34fada8649f5f1e2708a402412a11181
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465051.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+https://www.firefox.com/en-US/firefox/145.0.2/releasenotes/
+(cherry picked from commit a44c79caa28eb1f8e1e828f96556327409525012)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465109
-base-commit: a3d9a733507ddb8d0e4aecb2b0e261933922236e
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 899525352bb8..f7598deeab82 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "145.0.1";
++  version = "145.0.2";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "6e052fee46c31b2696ba5403f905e0b94b08ce354588cd6315d54ee1dcff9b82835d64ea5a57596dfb1866dd1518a29966fdaabdb4c3838103344bd2dc18c72d";
++    sha512 = "99d28daf7054c80bc521c8b73d1cf5c1beb77ac9b66904fdbb5890f89ddf5b12a2715deaf867ed86a4806cf4f44952f7bcceb38cc5f2faf9290b0a07be823418";
+   };
+ 
+   meta = {
