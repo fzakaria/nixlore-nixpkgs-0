@@ -1,35 +1,55 @@
-From: "ginkogruen" <jasper@wolter-koeln.de>
+From: "famfo" <famfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coredns: removed outdated test patch for darwin
-Date: Wed, 26 Nov 2025 20:18:19 +0000
-Message-ID: <465355.patch.fe9a4edd5444@nixpkgs.nixlore.dev>
-In-Reply-To: <465355@nixpkgs.nixlore.dev>
-References: <465355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] carapace-bridge: 1.2.10 -> 1.4.10
+Date: Wed, 26 Nov 2025 20:20:14 +0000
+Message-ID: <465356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465355/commits/fe9a4edd54445995fc385118cc7fc3b19f35a70b
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465356
+X-GitHub-Login: famfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A patch (on darwin) for an outdated test that no longer exists upstream was
-causing the build to fail therefore I removed it.
----
- pkgs/by-name/co/coredns/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+https://github.com/carapace-sh/carapace-bridge/releases
 
-diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
-index fe8733125926..ce62c79e8b1b 100644
---- a/pkgs/by-name/co/coredns/package.nix
-+++ b/pkgs/by-name/co/coredns/package.nix
-@@ -110,10 +110,6 @@ buildGoModule (finalAttrs: {
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # loopback interface is lo0 on macos
-     sed -E -i 's/\blo\b/lo0/' plugin/bind/setup_test.go
--
--    # test is apparently outdated but only exhibits this on darwin
--    substituteInPlace test/corefile_test.go \
--      --replace-fail "TestCorefile1" "SkipCorefile1"
-   '';
- 
-   __darwinAllowLocalNetworking = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465356
+base-commit: e0622a1cc2fb2148f941fdbaf5dcef79de2adccd
