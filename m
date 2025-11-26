@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] ciscoPacketTracer{7,8}: mark as vulnerable
-Date: Wed, 26 Nov 2025 23:45:55 +0000
-Message-ID: <465424.c3583564858@nixpkgs.nixlore.dev>
-In-Reply-To: <465424@nixpkgs.nixlore.dev>
-References: <465424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: 1.38.3 -> 1.41.0
+Date: Wed, 26 Nov 2025 23:49:31 +0000
+Message-ID: <465336.merged.1764200971@nixpkgs.nixlore.dev>
+In-Reply-To: <465336@nixpkgs.nixlore.dev>
+References: <465336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465424#issuecomment-3583564858
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465336
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocked on #439081? Feels weird to mark as vulnerable when the package that causes it is a-ok on stable.
+Merged into staging as 34d797755fb87b186f254e6e09e0d5a58f6f602d.
