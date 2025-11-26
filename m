@@ -1,27 +1,19 @@
 From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-bin: strip signatures on darwin
-Date: Wed, 26 Nov 2025 03:00:17 +0000
-Message-ID: <457408.rc2562722457@nixpkgs.nixlore.dev>
-In-Reply-To: <457408.rc2490443918@nixpkgs.nixlore.dev>
-References: <457408@nixpkgs.nixlore.dev> <457408.rc2490443918@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 03:01:02 +0000
+Message-ID: <457408.r3508285929@nixpkgs.nixlore.dev>
+In-Reply-To: <457408@nixpkgs.nixlore.dev>
+References: <457408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457408#discussion_r2562722457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457408#pullrequestreview-3508285929
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -35,10 +35,20 @@
-> [...]
-> +  browser =
-> +    # Wrapper breaks codesigning on macOS; though plugins that may require
-> +    # original mozilla signature (like 1Password) won't work with signatures
-> +    # stripped, at least the wrapped browser will launch.
-> +    if isDarwin then
-> +      browser_.overrideAttrs (oldAttrs: {
-> +        dontFixup = false;
-> +      })
+Approved.
 
-Hm, I guess just leaving it as is is probably fine?
+Looks fine to me
+
+Reviewed-by: Enzime <Enzime@users.noreply.github.com>
