@@ -1,27 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdbook-toc: 0.15.0 -> 0.15.1
-Date: Wed, 26 Nov 2025 09:46:47 +0000
-Message-ID: <465016.c3580490675@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 09:46:48 +0000
+Message-ID: <465016.r3510084600@nixpkgs.nixlore.dev>
 In-Reply-To: <465016@nixpkgs.nixlore.dev>
 References: <465016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465016#issuecomment-3580490675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465016#pullrequestreview-3510084600
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 465016`
-Commit: `8afc1f0e04f6b37a7f57d0dec27153e6c05be82d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mdbook-toc
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
