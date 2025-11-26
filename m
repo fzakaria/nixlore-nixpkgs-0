@@ -1,21 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish: Some completions are broken since 4.2.0
-Date: Wed, 26 Nov 2025 13:35:00 +0000
-Message-ID: <462025.c3581353705@nixpkgs.nixlore.dev>
-In-Reply-To: <462025@nixpkgs.nixlore.dev>
-References: <462025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwe: 0.0.33 -> 0.0.56
+Date: Wed, 26 Nov 2025 19:19:23 +0000
+Message-ID: <461711.c3582866386@nixpkgs.nixlore.dev>
+In-Reply-To: <461711@nixpkgs.nixlore.dev>
+References: <461711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462025#issuecomment-3581353705
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461711#issuecomment-3582866386
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
->     programs.fish.interactiveShellInit = ''
->       set -p fish_complete_path ${config.programs.fish.package}/share/fish/completions
->     '';
-> ```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That workaround had the side effect for me that autocompletion for "just" recipes with arguments were broken in graphical terminals like konsole or ghostty. It does work when logging in per ssh to the same host.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6099
