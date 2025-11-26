@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inferno: 0.12.3 -> 0.12.4
-Date: Wed, 26 Nov 2025 22:28:22 +0000
-Message-ID: <465107.merged.1764196102@nixpkgs.nixlore.dev>
-In-Reply-To: <465107@nixpkgs.nixlore.dev>
-References: <465107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.11.12 -> 2025.11.26
+Date: Wed, 26 Nov 2025 22:29:12 +0000
+Message-ID: <465295.r3512945042@nixpkgs.nixlore.dev>
+In-Reply-To: <465295@nixpkgs.nixlore.dev>
+References: <465295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465295#pullrequestreview-3512945042
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79dd9992c2740401c94adbff7b50cef515bfe8ad.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
