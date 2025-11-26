@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: add missing X11 dependencies (libXfixes, expat)
-Date: Tue, 25 Nov 2025 20:37:33 +0000
-Message-ID: <455421.merged.1764103053@nixpkgs.nixlore.dev>
-In-Reply-To: <455421@nixpkgs.nixlore.dev>
-References: <455421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: skip test-inspector-ip-detection on darwin
+Date: Wed, 26 Nov 2025 02:20:19 +0000
+Message-ID: <455438.c3578577198@nixpkgs.nixlore.dev>
+In-Reply-To: <455438@nixpkgs.nixlore.dev>
+References: <455438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455421
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455438#issuecomment-3578577198
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bfe2b73f9589b066dd319f13586fee3e111e6da.
+I don't have evidence that it's still happening.
