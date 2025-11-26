@@ -1,22 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.langchain-core: 1.0.7 -> 1.1.0; python3Packages.langchain-tests: 1.0.1 -> 1.0.2; python3Packages.anthropic: 0.71.0 -> 0.75.0; python3Packages.langchain-anthropic: 1.0.0 -> 1.2.0
-Date: Wed, 26 Nov 2025 22:54:45 +0000
-Message-ID: <464062.rc2566675289@nixpkgs.nixlore.dev>
-In-Reply-To: <464062.rc2566644791@nixpkgs.nixlore.dev>
-References: <464062@nixpkgs.nixlore.dev> <464062.rc2566644791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prmers: init at 4.15.35-alpha
+Date: Wed, 26 Nov 2025 23:07:02 +0000
+Message-ID: <464328.c3583499235@nixpkgs.nixlore.dev>
+In-Reply-To: <464328@nixpkgs.nixlore.dev>
+References: <464328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464062#discussion_r2566675289
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464328#issuecomment-3583499235
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-> @@ -19,6 +19,7 @@
->    pytest,
->  
->    # tests
-> +  blockbuster,
+## `nixpkgs-review` result for [#464328](https://github.com/NixOS/nixpkgs/pull/464328)
 
-blockbuster is not used in the langchain-tests expression, only in the langchain-anthropic expression
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464328`
+Commit: [`41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238`](https://github.com/NixOS/nixpkgs/commit/41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238..pull/464328/head))
+Merge: [`5c34647a6d35a71f0ecf83cb4b3fa97cfb7e1c3d`](https://github.com/NixOS/nixpkgs/commit/5c34647a6d35a71f0ecf83cb4b3fa97cfb7e1c3d)
+
+Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/19719672768
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prmers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prmers
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
