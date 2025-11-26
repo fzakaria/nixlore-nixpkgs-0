@@ -1,39 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] open-watcom-v2-unwrapped: 0-unstable-2025-05-07 -> 0-unstable-2025-11-15, housekeeping, init full variant
-Date: Wed, 26 Nov 2025 21:35:59 +0000
-Message-ID: <465255.r3512814697@nixpkgs.nixlore.dev>
-In-Reply-To: <465255@nixpkgs.nixlore.dev>
-References: <465255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: wrap binary so NVCC can always find compiler
+Date: Wed, 26 Nov 2025 21:36:29 +0000
+Message-ID: <465329.rc2566549292@nixpkgs.nixlore.dev>
+In-Reply-To: <465329.rc2566461778@nixpkgs.nixlore.dev>
+References: <465329@nixpkgs.nixlore.dev> <465329.rc2566461778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465255#pullrequestreview-3512814697
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465329#discussion_r2566549292
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+> @@ -144,13 +149,19 @@ buildRedist (finalAttrs: {
+> [...]
+>        + ''
+> -        nixLog "adding backendStdenv.cc to nvcc.profile"
+> +        nixLog "setting compiler-bindir to backendStdenv.cc in nvcc.profile"
+>          cat << EOF >> "''${!outputBin:?}/bin/nvcc.profile"
+> -
+>          # Fix a compatible backend compiler
+> -        PATH += "${backendStdenv.cc}/bin":
+> +        compiler-bindir = ${backendStdenv.cc}/bin
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465255`
-Commit: `7767c778434f5696ecca832e9266be91d4de81fc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- open-watcom-v2
-- open-watcom-v2-full
-- open-watcom-v2-full-unwrapped
-- open-watcom-v2-unwrapped
-
----
-
-`open-watcom-v2.passthru.tests`, `open-watcom-v2-full.passthru.tests` and `open-watcom-bin.passthru.tests` all pass.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+`cc` is unspliced but `backendStdenv` is spliced and from `pkgsHostTarget` (the default package set drawn from by `callPackage`) so I would hope `cc` is also from `hostTarget`.
