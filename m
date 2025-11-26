@@ -1,42 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioesphomeapi: 42.7.0 -> 42.8.0
-Date: Wed, 26 Nov 2025 20:22:58 +0000
-Message-ID: <465360.patch.ee3db5bc7321@nixpkgs.nixlore.dev>
-In-Reply-To: <465360@nixpkgs.nixlore.dev>
-References: <465360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2025.11.17.00 -> 2025.11.24.00
+Date: Wed, 26 Nov 2025 20:26:42 +0000
+Message-ID: <465314.c3583102184@nixpkgs.nixlore.dev>
+In-Reply-To: <465314@nixpkgs.nixlore.dev>
+References: <465314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465360/commits/ee3db5bc7321014f7c071c4add9330bb3a98a031
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465314#issuecomment-3583102184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/esphome/aioesphomeapi/compare/v42.7.0...v42.8.0
+@nickgerace wants to merge this PR.
 
-Changelog: https://github.com/esphome/aioesphomeapi/releases/tag/v42.8.0
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nickgerace is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nickgerace is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 4a1ab7dfa2d2..5057871ca8ff 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "42.7.0";
-+  version = "42.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     tag = "v${version}";
--    hash = "sha256-dMpAlblqkmwYsXdMLkxGxpVxbbS/sBkRJR46BwXs2PM=";
-+    hash = "sha256-33QldAjCuuZr/aqAN3chq57lKzfE8n0ZXybtrAoW4tc=";
-   };
- 
-   build-system = [
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
