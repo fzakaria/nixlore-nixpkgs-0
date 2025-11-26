@@ -1,17 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 38.0.3 -> 39.0.1, adjust update script
-Date: Wed, 26 Nov 2025 20:41:26 +0000
-Message-ID: <461785.r3512688655@nixpkgs.nixlore.dev>
-In-Reply-To: <461785@nixpkgs.nixlore.dev>
-References: <461785@nixpkgs.nixlore.dev>
+Subject: Re: fish: Some completions are broken since 4.2.0
+Date: Wed, 26 Nov 2025 21:29:12 +0000
+Message-ID: <462025.c3583268888@nixpkgs.nixlore.dev>
+In-Reply-To: <462025@nixpkgs.nixlore.dev>
+References: <462025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461785#pullrequestreview-3512688655
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462025#issuecomment-3583268888
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+`set -a` didn't fix the git shell completion and didn't break "just" shell completion. ️🤷🏻
