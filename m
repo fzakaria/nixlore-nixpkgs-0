@@ -1,55 +1,54 @@
-From: "famfo" <famfo@users.noreply.github.com>
+From: "famfo" <famfo@famfo.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] carapace-bridge: 1.2.10 -> 1.4.10
-Date: Wed, 26 Nov 2025 20:20:14 +0000
-Message-ID: <465356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] carapace-bridge: 1.2.10 -> 1.4.10
+Date: Wed, 26 Nov 2025 20:20:15 +0000
+Message-ID: <465356.patch.9d0a76b4e65e@nixpkgs.nixlore.dev>
+In-Reply-To: <465356@nixpkgs.nixlore.dev>
+References: <465356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465356/commits/9d0a76b4e65efbd77541896bfd6c2742f8924331
 X-GitHub-Login: famfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/carapace-sh/carapace-bridge/releases
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/carapace-bridge/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465356
-base-commit: e0622a1cc2fb2148f941fdbaf5dcef79de2adccd
+diff --git a/pkgs/by-name/ca/carapace-bridge/package.nix b/pkgs/by-name/ca/carapace-bridge/package.nix
+index a49ac279ace5..9d810524bd27 100644
+--- a/pkgs/by-name/ca/carapace-bridge/package.nix
++++ b/pkgs/by-name/ca/carapace-bridge/package.nix
+@@ -8,23 +8,26 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "carapace-bridge";
+-  version = "1.2.10";
++  version = "1.4.10";
+ 
+   src = fetchFromGitHub {
+     owner = "carapace-sh";
+     repo = "carapace-bridge";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XQtbOQw2a2B5zhTgFiAuECtY/uM7AQnbwyRpzoKcF8I=";
++    hash = "sha256-6CCLSwbAYkMelaM5ac1I1kwOlWKPSOU9M9/2Dybt55I=";
+   };
+ 
+-  # buildGoModule try to run `go mod vendor` instead of `go work vendor` on the
+-  # workspace if proxyVendor is off
++  # buildGoModule tries to run `go mod vendor` instead of `go work vendor` on
++  # the workspace if proxyVendor is off
+   proxyVendor = true;
+-  vendorHash = "sha256-01WRJJiAqxmb1grvz9gWdYJ4i9pVUYmxFg9BGEuUhdA=";
++  vendorHash = "sha256-DyFOCx+pCChbQRGRDou0QU2YTQzrcAgwO5Mc918Xm8k=";
+ 
+   postPatch = ''
+     substituteInPlace cmd/carapace-bridge/main.go \
+       --replace-fail "var version = \"develop\"" "var version = \"$version\""
++
++    # Remove docker examples
++    rm -r .docker
+   '';
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
