@@ -1,17 +1,15 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "redbeardymcgee" <redbeardymcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] less: 679 -> 685
-Date: Sun, 23 Nov 2025 22:43:06 +0000
-Message-ID: <452499.r3498065702@nixpkgs.nixlore.dev>
-In-Reply-To: <452499@nixpkgs.nixlore.dev>
-References: <452499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonvpn-cli,protonvpn-cli_2,python3Packages.protonvpn-nm-lib: remove
+Date: Wed, 26 Nov 2025 16:05:36 +0000
+Message-ID: <452524.c3582053691@nixpkgs.nixlore.dev>
+In-Reply-To: <452524@nixpkgs.nixlore.dev>
+References: <452524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452499#pullrequestreview-3498065702
-X-GitHub-Login: somasis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452524#issuecomment-3582053691
+X-GitHub-Login: redbeardymcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: somasis <somasis@users.noreply.github.com>
+Hi @anthonyroussel thanks for removing these broken and deprecated packages. I think it might be important to note that the `protonvpn-cli` has been replaced with [proton-vpn-cli](https://github.com/ProtonVPN/proton-vpn-cli), but no new package has been prepared for nix.
