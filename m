@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: replace `ffmpeg` with `ffmpeg-full`
-Date: Wed, 26 Nov 2025 11:34:48 +0000
-Message-ID: <463165.c3580900358@nixpkgs.nixlore.dev>
-In-Reply-To: <463165@nixpkgs.nixlore.dev>
-References: <463165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udisks: 2.10.2 -> 2.11.0
+Date: Wed, 26 Nov 2025 11:48:41 +0000
+Message-ID: <463391.c3580947795@nixpkgs.nixlore.dev>
+In-Reply-To: <463391@nixpkgs.nixlore.dev>
+References: <463391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463165#issuecomment-3580900358
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463391#issuecomment-3580947795
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I swear this thing fixed the issue last week... and it's again not working. It is driving me crazy.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@RohanHart May I ask you some help on debugging this thing out again?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2653
