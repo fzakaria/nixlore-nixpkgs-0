@@ -1,58 +1,73 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "Victor Nilsson" <victor.nilsson@etraveligroup.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.neovim-tips: init at 2025-11-25
-Date: Wed, 26 Nov 2025 10:15:42 +0000
-Message-ID: <465212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.neovim-tips: init at 2025-11-25
+Date: Wed, 26 Nov 2025 10:15:43 +0000
+Message-ID: <465212.patch.fd7a1b3a0f28@nixpkgs.nixlore.dev>
+In-Reply-To: <465212@nixpkgs.nixlore.dev>
+References: <465212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465212/commits/fd7a1b3a0f286ce2be4238ee2664b4841030c2f8
 X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add neovim plugin neovim-tips
-https://github.com/saxon1964/neovim-tips
-
-Generated with `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "saxon1964/neovim-tips"'`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  6 ++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465212
-base-commit: d6a7f277ee0a53cae919435749c569b5784ba1ec
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index a889c2515a7c..dab75ea4552a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10178,6 +10178,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  neovim-tips = buildVimPlugin {
++    pname = "neovim-tips";
++    version = "2025-11-25";
++    src = fetchFromGitHub {
++      owner = "saxon1964";
++      repo = "neovim-tips";
++      rev = "b8c02411907ce1a5ded18a922a894a5dfb5c89a5";
++      sha256 = "084m1g9pxgkxcsbi6yja3fd71x1r5i0j32bsxjnf63dxyzlf7v20";
++    };
++    meta.homepage = "https://github.com/saxon1964/neovim-tips/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   neovim-trunk = buildVimPlugin {
+     pname = "neovim-trunk";
+     version = "2025-07-23";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 1c72c9719cf2..72a524e91049 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2335,6 +2335,12 @@ assertNoAdditions {
+     ];
+   };
+ 
++  neovim-tips = super.neovim-tips.overrideAttrs {
++    dependencies = [
++      self.nui-nvim
++    ];
++  };
++
+   nlsp-settings-nvim = super.nlsp-settings-nvim.overrideAttrs {
+     dependencies = [ self.nvim-lspconfig ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 1f93f48a4fb6..52fe24d281c9 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -781,6 +781,7 @@ https://github.com/lawrence-laz/neotest-zig/,HEAD,
+ https://github.com/Shatur/neovim-ayu/,,
+ https://github.com/cloudhead/neovim-fuzzy/,,
+ https://github.com/jeffkreeftmeijer/neovim-sensible/,,
++https://github.com/saxon1964/neovim-tips/,HEAD,
+ https://github.com/trunk-io/neovim-trunk/,HEAD,
+ https://github.com/Shougo/neoyank.vim/,,
+ https://github.com/preservim/nerdcommenter/,,
