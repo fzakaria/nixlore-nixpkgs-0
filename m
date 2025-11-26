@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "storopoli" <storopoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-11-20 -> 0-unstable-2025-11-26
-Date: Wed, 26 Nov 2025 12:01:30 +0000
-Message-ID: <465230.c3580993689@nixpkgs.nixlore.dev>
-In-Reply-To: <465230@nixpkgs.nixlore.dev>
-References: <465230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-acp: 0.10.6 -> 0.10.8
+Date: Wed, 26 Nov 2025 12:03:53 +0000
+Message-ID: <465210.r3510602443@nixpkgs.nixlore.dev>
+In-Reply-To: <465210@nixpkgs.nixlore.dev>
+References: <465210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465230#issuecomment-3580993689
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465210#pullrequestreview-3510602443
+X-GitHub-Login: storopoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I have a weird issue: `fetchFromGitHub` returns different hashes for `linux` (`sha256-YRxLYCCBvl8CXsjv21EgPtzqHEKNsZ4fDJFvvYsUaCI=`) and  `darwin` (`sha256-wX4t10MtGX1qbUxNVau1nvu5qvnmmYNnUihLoe6RiM0=`) for the same revision (see https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19702394805/job/56441567178). What could be the issue here?
+Approved.
+
+Reviewed-by: storopoli <storopoli@users.noreply.github.com>
