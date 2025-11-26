@@ -1,17 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] asciidoctor-with-extensions: 2.0.23 -> 2.0.26
-Date: Wed, 26 Nov 2025 18:08:00 +0000
-Message-ID: <464714.c3582603692@nixpkgs.nixlore.dev>
-In-Reply-To: <464714@nixpkgs.nixlore.dev>
-References: <464714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarr: 2.5 -> 2.6
+Date: Wed, 26 Nov 2025 18:37:37 +0000
+Message-ID: <464878.c3582729729@nixpkgs.nixlore.dev>
+In-Reply-To: <464878@nixpkgs.nixlore.dev>
+References: <464878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464714#issuecomment-3582603692
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464878#issuecomment-3582729729
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for that is to override bundlerApp's `ruby` to `ruby_3_4` (see #400243). Unfortunately, doing that breaks `asciidoctor-mathematical`!
+## `nixpkgs-review` result
 
-As dropping `asciidoctor-mathematical` extension on 25.05 would be a breaking change, I think merging this PR as-is is the better option (as the warnings are not really breaking, and it's only for a month). What do you think?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464878`
+Commit: [`1460a3b6744d121ba7e6863af2708fe2e3f88592`](https://github.com/NixOS/nixpkgs/commit/1460a3b6744d121ba7e6863af2708fe2e3f88592) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1460a3b6744d121ba7e6863af2708fe2e3f88592..pull/464878/head))
+Merge: [`8de40cd3c4d77653226dcaefe2e462a9df3138ed`](https://github.com/NixOS/nixpkgs/commit/8de40cd3c4d77653226dcaefe2e462a9df3138ed)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19713346309
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yarr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yarr
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- yarr
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- yarr
