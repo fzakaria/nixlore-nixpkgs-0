@@ -1,27 +1,28 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: wrap binary so NVCC can always find compiler
-Date: Wed, 26 Nov 2025 20:41:41 +0000
-Message-ID: <465329.rc2566437956@nixpkgs.nixlore.dev>
-In-Reply-To: <465329.rc2566409030@nixpkgs.nixlore.dev>
-References: <465329@nixpkgs.nixlore.dev> <465329.rc2566409030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: 0.16.0 -> 0.16.1
+Date: Wed, 26 Nov 2025 20:41:59 +0000
+Message-ID: <465143.c3583150203@nixpkgs.nixlore.dev>
+In-Reply-To: <465143@nixpkgs.nixlore.dev>
+References: <465143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465329#discussion_r2566437956
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465143#issuecomment-3583150203
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-> @@ -144,13 +149,21 @@ buildRedist (finalAttrs: {
-> [...]
-> -
->          # Fix a compatible backend compiler
-> -        PATH += "${backendStdenv.cc}/bin":
-> +        compiler-bindir = ${backendStdenv.cc}/bin
->          EOF
-> +
-> +        nixLog "wrapping nvcc to add backendStdenv.cc to its PATH"
-> +        mv "''${!outputBin:?}/bin/nvcc" "''${!outputBin:?}/bin/.nvcc-wrapped"
+## `nixpkgs-review` result
 
-Whoops, used `makeBinaryWrapper` instead of `wrapProgramBinary`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465143`
+Commit: `860161af36b7feec905e6c471ac2776191f7dd32`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastly
+- viceroy
