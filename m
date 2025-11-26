@@ -1,21 +1,60 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cache-memoize: 0.2.1 -> 0-unstable-2025-05-05
-Date: Wed, 26 Nov 2025 07:51:43 +0000
-Message-ID: <465112.r3509480575@nixpkgs.nixlore.dev>
-In-Reply-To: <465112@nixpkgs.nixlore.dev>
-References: <465112@nixpkgs.nixlore.dev>
+Subject: Update Request: git 2.51.2 -> 2.52.0
+Date: Wed, 26 Nov 2025 07:52:34 +0000
+Message-ID: <465178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465112#pullrequestreview-3509480575
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465178
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Using the version tag while upstream doesn't have tags slipped in review, but it should be good, now.
+- Unstable (26.05)
 
-@NixOS/nixpkgs-merge-bot merge
+### Package name
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+git
+
+### Upstream version
+
+2.52.0
+
+### Nixpkgs version
+
+2.51.2
+
+### Changelog
+
+https://github.com/git/git/compare/v2.51.2...v2.52.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@wmertens @globin @kashw2 @me-and @philiptaron
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465178
