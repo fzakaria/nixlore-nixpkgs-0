@@ -1,37 +1,35 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] element-web-unwrapped: 1.12.4 -> 1.12.6
-Date: Wed, 26 Nov 2025 21:09:00 +0000
-Message-ID: <465374.patch.c2be4f810a06@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] element-desktop: 1.12.4 -> 1.12.6
+Date: Wed, 26 Nov 2025 21:09:01 +0000
+Message-ID: <465374.patch.d1bc225b837f@nixpkgs.nixlore.dev>
 In-Reply-To: <465374@nixpkgs.nixlore.dev>
 References: <465374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465374/commits/c2be4f810a06545befc4acb55ee377d0666767d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465374/commits/d1bc225b837f621fa9bfc804886cc8f43fa05851
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-web/releases/tag/v1.12.5
-Changelog: https://github.com/element-hq/element-web/compare/v1.12.4...v1.12.6
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.12.5
+Changelog: https://github.com/element-hq/element-desktop/compare/v1.12.4...v1.12.6
 ---
- pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-index a5d786ed2276..adaebeb66580 100644
---- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-@@ -1,8 +1,8 @@
+diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+index 39f5b44f814c..ae3089d89bb3 100644
+--- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
++++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+@@ -1,7 +1,7 @@
  {
 -  "version" = "1.12.4";
 +  "version" = "1.12.6";
    "hashes" = {
--    "webSrcHash" = "sha256-5sRKVgKbU4hr1cubY/0PdLDClBcFGxdu9TITORL6beI=";
--    "webYarnHash" = "sha256-S+glH2HkGyINEGHWn1TMK2y45gk7WtxTe+u4luqVgsw=";
--    "webSharedComponentsYarnHash" = "sha256-azvUG/Oyq38q/llJd0AtEliFCX0+TrEtzfHsd+UpaEs=";
-+    "webSrcHash" = "sha256-MZohRkaPNoevaLmOb60OcebYJDd0sI3UaPEFMXh7y38=";
-+    "webYarnHash" = "sha256-3iV2XXphubxDG+FzbNC9cHY+gjSTssv6iQK9U7BLMp0=";
-+    "webSharedComponentsYarnHash" = "sha256-fwRasJ3iI+4DjqfNNpZ5CceEydJITUTeB7brhcmqOKk=";
+-    "desktopSrcHash" = "sha256-6fgbwLccILdb1iCcLrKauBzWMjMAZQgKo09gZhJB9Gk=";
+-    "desktopYarnHash" = "sha256-7eYmz298m6ceREcaAo9CSMMFC3fB/ZC1+ArPb9pqc0o=";
++    "desktopSrcHash" = "sha256-3CuEFbota6MPVLPeHkXgtb0OmDW91w08+XVnT3mDHaI=";
++    "desktopYarnHash" = "sha256-SPXbp+6zmwXD0uN4ByV6kIni+DGQT8evYMioH1NZJVU=";
    };
  }
