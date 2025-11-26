@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.repr:_0.7.0_=E2=86=92_0.8.0?=
-Date: Wed, 26 Nov 2025 09:47:10 +0000
-Message-ID: <465039.r3510086545@nixpkgs.nixlore.dev>
-In-Reply-To: <465039@nixpkgs.nixlore.dev>
-References: <465039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-toc: 0.15.0 -> 0.15.1
+Date: Wed, 26 Nov 2025 09:47:59 +0000
+Message-ID: <465016.c3580496207@nixpkgs.nixlore.dev>
+In-Reply-To: <465016@nixpkgs.nixlore.dev>
+References: <465016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465039#pullrequestreview-3510086545
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465016#issuecomment-3580496207
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
