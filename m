@@ -1,90 +1,40 @@
 From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] corosync-qdevice: init at 3.0.4
-Date: Wed, 26 Nov 2025 13:38:11 +0000
-Message-ID: <465265.patch.3a1b46757828@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] corosync-qevice: remove with lib
+Date: Wed, 26 Nov 2025 13:38:12 +0000
+Message-ID: <465265.patch.1c048106fafd@nixpkgs.nixlore.dev>
 In-Reply-To: <465265@nixpkgs.nixlore.dev>
 References: <465265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465265/commits/3a1b467578287df38349eb663323f5c6bad2e593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465265/commits/1c048106fafd1cb747f80fd6e4594ec0b9910525
 X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/corosync-qdevice/package.nix | 65 ++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/co/corosync-qdevice/package.nix
+ pkgs/by-name/co/corosync-qdevice/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/co/corosync-qdevice/package.nix b/pkgs/by-name/co/corosync-qdevice/package.nix
-new file mode 100644
-index 000000000000..a6bbb1a29d14
---- /dev/null
+index a6bbb1a29d14..9989c7693c39 100644
+--- a/pkgs/by-name/co/corosync-qdevice/package.nix
 +++ b/pkgs/by-name/co/corosync-qdevice/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
-+  corosync,
-+  libqb,
-+  nss,
-+  nspr,
-+  systemd,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "corosync-qdevice";
-+  version = "3.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "corosync";
-+    repo = "corosync-qdevice";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JJYD1owtTtXW2yTZNhponzd6Sbj6zjfhein20m/7DQw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    corosync
-+    libqb
-+    nss
-+    nspr
-+    systemd
-+  ];
-+
-+  configureFlags = [
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-+    "--enable-systemd"
-+  ];
-+
-+  installFlags = [
-+    "sysconfdir=$(out)/etc"
-+    "localstatedir=$(out)/var"
-+    "COROSYSCONFDIR=$(out)/etc/corosync"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/corosync-qnetd";
-+  versionCheckProgramArg = "-v";
-+  doInstallCheck = true;
-+
-+  meta = with lib; {
-+    description = "Corosync Cluster Engine Qdevice";
-+    homepage = "https://github.com/corosync/corosync-qdevice";
-+    changelog = "https://github.com/corosync/corosync-qdevice/releases/tag/v${finalAttrs.version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ x123 ];
-+    mainProgram = "corosync-qdevice";
-+    platforms = platforms.linux;
-+  };
-+})
+@@ -53,13 +53,13 @@ stdenv.mkDerivation (finalAttrs: {
+   versionCheckProgramArg = "-v";
+   doInstallCheck = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Corosync Cluster Engine Qdevice";
+     homepage = "https://github.com/corosync/corosync-qdevice";
+     changelog = "https://github.com/corosync/corosync-qdevice/releases/tag/v${finalAttrs.version}";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ x123 ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ x123 ];
+     mainProgram = "corosync-qdevice";
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+ })
