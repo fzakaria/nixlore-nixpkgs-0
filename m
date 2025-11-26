@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] zed-editor: 0.213.7 -> 0.213.8
-Date: Wed, 26 Nov 2025 09:10:37 +0000
-Message-ID: <465181.merged.1764148237@nixpkgs.nixlore.dev>
-In-Reply-To: <465181@nixpkgs.nixlore.dev>
-References: <465181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dolibarr: 22.0.2 -> 22.0.3
+Date: Wed, 26 Nov 2025 09:12:55 +0000
+Message-ID: <465100.r3509901036@nixpkgs.nixlore.dev>
+In-Reply-To: <465100@nixpkgs.nixlore.dev>
+References: <465100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465181
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465100#pullrequestreview-3509901036
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f9a9557fb9f22308c1b4227ed7b61789ff6c5871.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
