@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-alertmanager-receiver: 2025.11.5 -> 2025.11.12
-Date: Wed, 26 Nov 2025 22:35:01 +0000
-Message-ID: <465296.merged.1764196501@nixpkgs.nixlore.dev>
-In-Reply-To: <465296@nixpkgs.nixlore.dev>
-References: <465296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txtpbfmt: 0-unstable-2025-10-16 -> 0-unstable-2025-11-24
+Date: Wed, 26 Nov 2025 22:35:10 +0000
+Message-ID: <465307.merged.1764196510@nixpkgs.nixlore.dev>
+In-Reply-To: <465307@nixpkgs.nixlore.dev>
+References: <465307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465307
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 45cf8338f87368c430bb063dd13f2d3006b0a9b6.
+Merged into master as 7cfd9793e1dc47408827ac715b4ed115dbfde3b7.
