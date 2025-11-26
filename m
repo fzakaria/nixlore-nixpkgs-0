@@ -1,23 +1,51 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.0.169 -> 0.0.181
-Date: Wed, 26 Nov 2025 11:58:50 +0000
-Message-ID: <464300.c3580982591@nixpkgs.nixlore.dev>
-In-Reply-To: <464300@nixpkgs.nixlore.dev>
-References: <464300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtebench: init at 0.3.1
+Date: Wed, 26 Nov 2025 13:51:23 +0000
+Message-ID: <464489.c3581418836@nixpkgs.nixlore.dev>
+In-Reply-To: <464489@nixpkgs.nixlore.dev>
+References: <464489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464300#issuecomment-3580982591
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464489#issuecomment-3581418836
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aarch64-darwin` build on Hydra succeeded.
+## `nixpkgs-review` result
 
-```console
-> hydra-check rumdl --arch aarch64-darwin
-Build Status for rumdl.aarch64-darwin on jobset nixpkgs/trunk
-https://hydra.nixos.org/job/nixpkgs/trunk/rumdl.aarch64-darwin
-✔                      rumdl-0.0.181  2025-11-25  https://hydra.nixos.org/build/315110601
-✔                      rumdl-0.0.169  2025-11-24  https://hydra.nixos.org/build/314532567
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464489`
+Commit: [`38f4ad7d7ce3cda636983addbd718292d68bb3ae`](https://github.com/NixOS/nixpkgs/commit/38f4ad7d7ce3cda636983addbd718292d68bb3ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38f4ad7d7ce3cda636983addbd718292d68bb3ae..pull/464489/head))
+Merge: [`13aeab2fa5a52096ac6618e8de9cec3915f4643e`](https://github.com/NixOS/nixpkgs/commit/13aeab2fa5a52096ac6618e8de9cec3915f4643e)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19705694491
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vtebench
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vtebench
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vtebench
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vtebench
