@@ -1,21 +1,95 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python313Packages.colcon-coveragepy-result: init at 0.0.8
-Date: Wed, 26 Nov 2025 20:14:09 +0000
-Message-ID: <465352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.colcon-coveragepy-result: init at 0.0.8
+Date: Wed, 26 Nov 2025 20:14:10 +0000
+Message-ID: <465352.patch.906b73a045b0@nixpkgs.nixlore.dev>
+In-Reply-To: <465352@nixpkgs.nixlore.dev>
+References: <465352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465352/commits/906b73a045b0d389ec7c5f5a77e4f3e426f4de87
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #411173.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8fe75e4949b7ff7443d0d5e5c217fc50076f8428)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465352
-base-commit: d64d3c37ac353bf0621880de2c90c58c865ab3fd
+ .../colcon-coveragepy-result/default.nix      | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-coveragepy-result/default.nix
+
+diff --git a/pkgs/development/python-modules/colcon-coveragepy-result/default.nix b/pkgs/development/python-modules/colcon-coveragepy-result/default.nix
+new file mode 100644
+index 000000000000..aa6ad8df8908
+--- /dev/null
++++ b/pkgs/development/python-modules/colcon-coveragepy-result/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  colcon,
++  coverage,
++  pytest-cov-stub,
++  pytestCheckHook,
++  setuptools,
++  scspell,
++  writableTmpDirAsHomeHook,
++}:
++
++buildPythonPackage rec {
++  pname = "colcon-coveragepy-result";
++  version = "0.0.8";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "colcon";
++    repo = "colcon-coveragepy-result";
++    tag = version;
++    hash = "sha256-+xjrmiWaDPjoRwjgP4Ui6+vuG4Nc4ur8DdC8ddiXAG0=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    colcon
++    coverage
++  ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++    scspell
++    writableTmpDirAsHomeHook
++  ];
++
++  pythonImportsCheck = [
++    "colcon_coveragepy_result"
++  ];
++
++  disabledTestPaths = [
++    "test/test_flake8.py" # flake tests doesn't work currently
++  ];
++
++  meta = {
++    description = "Colcon extension for collecting coverage.py results";
++    homepage = "https://colcon.readthedocs.io/";
++    downloadPage = "https://github.com/colcon/colcon-coveragepy-result.git";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ guelakais ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 24e5c4e35dbd..546b6e9256dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2872,6 +2872,8 @@ self: super: with self; {
+ 
+   colcon-cd = callPackage ../development/python-modules/colcon-cd { };
+ 
++  colcon-coveragepy-result = callPackage ../development/python-modules/colcon-coveragepy-result { };
++
+   colcon-defaults = callPackage ../development/python-modules/colcon-defaults { };
+ 
+   colcon-installed-package-information =
