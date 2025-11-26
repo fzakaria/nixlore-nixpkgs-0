@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flask-security: 5.7.0 -> 5.7.1
-Date: Wed, 26 Nov 2025 09:24:07 +0000
-Message-ID: <465124.merged.1764149047@nixpkgs.nixlore.dev>
-In-Reply-To: <465124@nixpkgs.nixlore.dev>
-References: <465124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.flask-security: 5.7.0 -> 5.7.1
+Date: Wed, 26 Nov 2025 09:24:45 +0000
+Message-ID: <465197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465124
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb3a504d9d712f60617390feb579acd7daaada1.
+Bot-based backport to `release-25.11`, triggered by a label in #465124.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465197
+base-commit: 53fc713e233ea1b633b8f59aef28ec1079996797
