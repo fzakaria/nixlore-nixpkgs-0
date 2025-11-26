@@ -1,46 +1,53 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinymist: 0.14.2 -> 0.14.4
-Date: Wed, 26 Nov 2025 08:45:45 +0000
-Message-ID: <465186.patch.0f2bc84dbf71@nixpkgs.nixlore.dev>
-In-Reply-To: <465186@nixpkgs.nixlore.dev>
-References: <465186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: 3.5a -> 3.6
+Date: Wed, 26 Nov 2025 08:47:03 +0000
+Message-ID: <465187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465186/commits/0f2bc84dbf71c9b63c9eb10c365c010a18ffb29d
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465187
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/Myriad-Dreamin/tinymist/releases/tag/v0.14.4
-Diff:
-https://github.com/Myriad-Dreamin/tinymist/compare/v0.14.2...v0.14.4
----
- pkgs/by-name/ti/tinymist/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
-index 7f735bf46ea0..b8858ccd48f1 100644
---- a/pkgs/by-name/ti/tinymist/package.nix
-+++ b/pkgs/by-name/ti/tinymist/package.nix
-@@ -15,16 +15,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tinymist";
-   # Please update the corresponding vscode extension when updating
-   # this derivation.
--  version = "0.14.2";
-+  version = "0.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "Myriad-Dreamin";
-     repo = "tinymist";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RKWEVfrAki9ZkN3WE0SD0Hrr1lmX97nddV8Gv74MFCE=";
-+    hash = "sha256-TbiihruRF5N0d9VQ/9NB320q4Hf1YlfAfkMhhTOOBGo=";
-   };
- 
--  cargoHash = "sha256-LISK+62cY1ZAIGLS3spF+8KvD8k0fZnIg+BuQ+25BoM=";
-+  cargoHash = "sha256-rg2PSQL3oHMvL/QMusF0hfxvrlv3ZxYh28FD1JZJDbE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465187
+base-commit: 1353e7bebc6423463691469e9b7b8503737b6924
