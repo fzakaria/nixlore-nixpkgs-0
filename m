@@ -1,27 +1,25 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] podman-desktop: 1.22.1 -> 1.23.1, update fetcherVersion
-Date: Tue, 25 Nov 2025 23:59:54 +0000
-Message-ID: <463074.c3578117223@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 01:58:23 +0000
+Message-ID: <463074.c3578494482@nixpkgs.nixlore.dev>
 In-Reply-To: <463074@nixpkgs.nixlore.dev>
 References: <463074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074#issuecomment-3578117223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463074#issuecomment-3578494482
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for digging out the electron wayland issue!
+> I am unsure if this is related to issue https://github.com/podman-desktop/podman-desktop/issues/14123, since I could launch the dashboard on Wayland with current 1.22.1 + electron_38.
+
+This is not true for me. If I run it from `c8d4dabc4357a22d1c249a9363998bdb00122544` that was the last version we built from electron_37, then the window is popping up (blurred!) while with current version (built with electron 38) it doesn't.
+
+Which makes me think that perhaps the dashboard missing issue is not specific to this bump - and perhaps better handled separately from this PR. I'd drop the x11 patch and land the version bump for now. WDYT?
 
 ---
 
-I tried it on my Linux desktop (barebones hyprland) and yes - the app correctly opens the window but the DPI looked crappy. See screenshot. (Note blurred fonts.)
+UPD: nevermind, I think my issue with blurry app was because xwayland wasn't configured to unscale wayland scaling. The blurriness was fixed for me with this change to my home manager config: https://github.com/booxter/nix/commit/167dad28699762a0cfab5bf33e6c3fa3c41abc3f
 
-https://github.com/user-attachments/assets/275233ec-0e39-40dc-b744-a573aa3b0caf
-
-Maybe I'm not configuring x11 emulation properly, not sure. But I didn't have this issue with the Wayland backend. Any ideas?
-
----
-
-I see https://github.com/electron/electron/pull/48600 was merged and is supposed to be the fix for the original issue that required the x11 hack. But it was included in electron-39-x-y branch, so I wonder what's going on here... And here someone was complaining that while a fix in Electron fixed crashes, the window not showing up is still an issue: https://github.com/podman-desktop/podman-desktop/issues/14123#issuecomment-3375317116
+Since there's a fix for the blurriness, I'm ok with merging the PR as-is.
