@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: build failures
-Date: Wed, 26 Nov 2025 11:54:34 +0000
-Message-ID: <461605.c3580966281@nixpkgs.nixlore.dev>
-In-Reply-To: <461605@nixpkgs.nixlore.dev>
-References: <461605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] open-watcom-v2-unwrapped: 0-unstable-2025-05-07 -> 0-unstable-2025-11-15, housekeeping, init full variant
+Date: Wed, 26 Nov 2025 13:12:30 +0000
+Message-ID: <462045.merged.1764162750@nixpkgs.nixlore.dev>
+In-Reply-To: <462045@nixpkgs.nixlore.dev>
+References: <462045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461605#issuecomment-3580966281
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462045
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/formalized-legacy-package-process-for-critical-updates-in-nixpkgs/72417/3
+Merged into master as 10dc1f6c88167198cba2c9329c07dd87c14a8ffe.
