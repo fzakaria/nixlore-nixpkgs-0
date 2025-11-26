@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clive: 0.12.12 -> 0.12.15
-Date: Wed, 26 Nov 2025 09:21:54 +0000
-Message-ID: <465194.patch.794b2eaa31f1@nixpkgs.nixlore.dev>
-In-Reply-To: <465194@nixpkgs.nixlore.dev>
-References: <465194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] devenv: 1.10 -> 1.11.1
+Date: Wed, 26 Nov 2025 09:22:21 +0000
+Message-ID: <465195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465194/commits/794b2eaa31f1afdcf54fb82ee97aa9edb7797942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465195
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clive/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #465035.
 
-diff --git a/pkgs/by-name/cl/clive/package.nix b/pkgs/by-name/cl/clive/package.nix
-index 37f904d2f3f8..239b60b916a0 100644
---- a/pkgs/by-name/cl/clive/package.nix
-+++ b/pkgs/by-name/cl/clive/package.nix
-@@ -11,16 +11,16 @@
- }:
- buildGoModule rec {
-   pname = "clive";
--  version = "0.12.12";
-+  version = "0.12.15";
- 
-   src = fetchFromGitHub {
-     owner = "koki-develop";
-     repo = "clive";
-     tag = "v${version}";
--    hash = "sha256-gycxHlNbwPLpR/ATxAsQ68Fetp/hptOUsRc+D3P7x1k=";
-+    hash = "sha256-WOcqcyhyv72tNmm7mETjboStesfFfVVAmN2ZdLFd1Uc=";
-   };
- 
--  vendorHash = "sha256-S2MR3eDfAiEz7boUetdPmOf0rQe7QrV6yO1RfMAEj4o=";
-+  vendorHash = "sha256-QfHCrou7Lr1CrRQqvLEnWTtQk8aDigkm4SBArLjMkyo=";
-   subPackages = [ "." ];
-   buildInputs = [ ttyd ];
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465195
+base-commit: c69a309bb5a9a71be97751a116b2f9e2b7647986
