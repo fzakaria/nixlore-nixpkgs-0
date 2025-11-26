@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssm: init at 1.0.1
-Date: Wed, 26 Nov 2025 11:56:03 +0000
-Message-ID: <464502.c3580971073@nixpkgs.nixlore.dev>
-In-Reply-To: <464502@nixpkgs.nixlore.dev>
-References: <464502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.169 -> 0.0.181
+Date: Wed, 26 Nov 2025 11:58:50 +0000
+Message-ID: <464300.c3580982591@nixpkgs.nixlore.dev>
+In-Reply-To: <464300@nixpkgs.nixlore.dev>
+References: <464300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464502#issuecomment-3580971073
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464300#issuecomment-3580982591
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+`aarch64-darwin` build on Hydra succeeded.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6094
+```console
+> hydra-check rumdl --arch aarch64-darwin
+Build Status for rumdl.aarch64-darwin on jobset nixpkgs/trunk
+https://hydra.nixos.org/job/nixpkgs/trunk/rumdl.aarch64-darwin
+✔                      rumdl-0.0.181  2025-11-25  https://hydra.nixos.org/build/315110601
+✔                      rumdl-0.0.169  2025-11-24  https://hydra.nixos.org/build/314532567
+```
