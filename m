@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 9.1.3 -> 9.3.1
-Date: Tue, 25 Nov 2025 10:33:13 +0000
-Message-ID: <457303.merged.1764066793@nixpkgs.nixlore.dev>
-In-Reply-To: <457303@nixpkgs.nixlore.dev>
-References: <457303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: strip signatures on darwin
+Date: Wed, 26 Nov 2025 03:00:17 +0000
+Message-ID: <457408.rc2562722457@nixpkgs.nixlore.dev>
+In-Reply-To: <457408.rc2490443918@nixpkgs.nixlore.dev>
+References: <457408@nixpkgs.nixlore.dev> <457408.rc2490443918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457303
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457408#discussion_r2562722457
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a7e8121dde259cfcf6411fc82ddd9e1e9068670.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -35,10 +35,20 @@
+> [...]
+> +  browser =
+> +    # Wrapper breaks codesigning on macOS; though plugins that may require
+> +    # original mozilla signature (like 1Password) won't work with signatures
+> +    # stripped, at least the wrapped browser will launch.
+> +    if isDarwin then
+> +      browser_.overrideAttrs (oldAttrs: {
+> +        dontFixup = false;
+> +      })
+
+Hm, I guess just leaving it as is is probably fine?
