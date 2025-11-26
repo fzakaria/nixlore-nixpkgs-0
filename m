@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris-free: Can't update games
-Date: Tue, 25 Nov 2025 19:46:18 +0000
-Message-ID: <446027.c3577313902@nixpkgs.nixlore.dev>
-In-Reply-To: <446027@nixpkgs.nixlore.dev>
-References: <446027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.42.0 -> 2.43.0
+Date: Wed, 26 Nov 2025 09:25:25 +0000
+Message-ID: <445594.closed.1764149125@nixpkgs.nixlore.dev>
+In-Reply-To: <445594@nixpkgs.nixlore.dev>
+References: <445594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446027#issuecomment-3577313902
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445594
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing with vulkan-tools and latest unstable…
-
-Update: Nope, exact same issue.
+Closed without merging.
