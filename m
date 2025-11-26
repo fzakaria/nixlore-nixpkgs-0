@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cygwin.w32api: limit platforms to cygwin
-Date: Wed, 26 Nov 2025 13:58:52 +0000
-Message-ID: <464974.c3581450156@nixpkgs.nixlore.dev>
-In-Reply-To: <464974@nixpkgs.nixlore.dev>
-References: <464974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpc-qt: 24.12.1-flatpak -> 25.07
+Date: Wed, 26 Nov 2025 14:00:46 +0000
+Message-ID: <465053.r3511108763@nixpkgs.nixlore.dev>
+In-Reply-To: <465053@nixpkgs.nixlore.dev>
+References: <465053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464974#issuecomment-3581450156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465053#pullrequestreview-3511108763
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #465270
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
