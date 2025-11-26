@@ -1,43 +1,80 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] {open-watcom-v2-full-unwrapped,open-watcom-v2-full}: init at 0-unstable-2025-11-15
-Date: Wed, 26 Nov 2025 13:13:05 +0000
-Message-ID: <465255.patch.f887c5b40857@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] open-watcom-v2-unwrapped: Only pull in DOSBox when building docs, fix docs build
+Date: Wed, 26 Nov 2025 13:13:06 +0000
+Message-ID: <465255.patch.7767c778434f@nixpkgs.nixlore.dev>
 In-Reply-To: <465255@nixpkgs.nixlore.dev>
 References: <465255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465255/commits/f887c5b40857235b8d77dfb4ae15c55ef436ee07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465255/commits/7767c778434f5696ecca832e9266be91d4de81fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To allow testing of docs & GUI building, to make sure this doesn't *completely* bitrot...
+We were doing it like this in the past, only changed to unconditionally pulling in DOSBox cus upstream said it
+might be necessary.
 
-(cherry picked from commit 791e9025d32c9cb9cc461fa9297925722a6e22d3)
+Turns out that the docs build hasn't worked in awhile cus DOSBox doesn't launch without OpenGL available to it.
+Since the docsless variant is unaffected, DOSBox does only seem necessary when building the docs.
+
+Also, fix the docs build by using llvmpipe for OpenGL.
+
+(cherry picked from commit 48886168b35d804dbb5625db12651d135b83c995)
 ---
- pkgs/top-level/all-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/open-watcom/v2.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91343f1f26f2..233c156a5bbe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5195,9 +5195,16 @@ with pkgs;
-   opam-installer = callPackage ../development/tools/ocaml/opam/installer.nix { };
+diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
+index 17b426340bd7..8e9091292f35 100644
+--- a/pkgs/development/compilers/open-watcom/v2.nix
++++ b/pkgs/development/compilers/open-watcom/v2.nix
+@@ -3,10 +3,11 @@
+   lib,
+   fetchFromGitHub,
+   unstableGitUpdater,
+-  dosbox,
  
-   wrapWatcom = callPackage ../development/compilers/open-watcom/wrapper.nix { };
-+
-   open-watcom-v2-unwrapped = callPackage ../development/compilers/open-watcom/v2.nix { };
--  open-watcom-v2 = wrapWatcom open-watcom-v2-unwrapped { };
-+  open-watcom-v2-full-unwrapped = open-watcom-v2-unwrapped.override {
-+    withDocs = true;
-+    withGUI = true;
-+  };
-   open-watcom-bin-unwrapped = callPackage ../development/compilers/open-watcom/bin.nix { };
-+
-+  open-watcom-v2 = wrapWatcom open-watcom-v2-unwrapped { };
-+  open-watcom-v2-full = wrapWatcom open-watcom-v2-full-unwrapped { };
-   open-watcom-bin = wrapWatcom open-watcom-bin-unwrapped { };
+   # Docs cause an immense increase in build time, up to 2 additional hours
+   withDocs ? false,
++  dosbox,
++  mesa,
+   ghostscript,
  
-   rml = callPackage ../development/compilers/rml {
+   # GUI tools aren't ported to non-MS platforms, building them usually just wastes time
+@@ -27,7 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs *.sh
+-
++  ''
++  # Patch references to current time & date into SOURCE_DATE_EPOCH-respecting ones
++  + ''
+     substituteInPlace bld/wipfc/configure \
+       --replace-fail '`date ' '`date -ud "@$SOURCE_DATE_EPOCH" '
+ 
+@@ -38,16 +41,20 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace build/makeinit \
+       --replace-fail '$+$(%__CYEAR__)$-' "$(date -ud "@$SOURCE_DATE_EPOCH" +'%Y')"
+   ''
++  # (SDL? DOSBox?) needs OpenGL now, and that doesn't seem to play nicely anymore with the dummy driver
++  + ''
++    substituteInPlace build/mif/wgmlcmd.mif \
++      --replace-fail 'SDL_VIDEODRIVER=dummy' 'SDL_VIDEODRIVER=offscreen'
++  ''
+   + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     substituteInPlace build/mif/local.mif \
+       --replace-fail '-static' ""
+   '';
+ 
+-  nativeBuildInputs = [
+-    dosbox
+-  ]
+-  ++ lib.optionals withDocs [
++  nativeBuildInputs = lib.optionals withDocs [
++    dosbox # running prebuilt WGML tool to create docs
+     ghostscript
++    mesa.llvmpipeHook # DOSBox doesn't seem to launch without OpenGL available, even on SDL dummy platform
+   ];
+ 
+   configurePhase = ''
