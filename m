@@ -1,19 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-calculator: 0.1.1 -> 0.2.0
-Date: Wed, 26 Nov 2025 12:13:00 +0000
-Message-ID: <462892.rc2564755789@nixpkgs.nixlore.dev>
-In-Reply-To: <462892.patch.cfec04fa0fec@nixpkgs.nixlore.dev>
-References: <462892@nixpkgs.nixlore.dev> <462892.patch.cfec04fa0fec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.52 -> 0.5.0
+Date: Wed, 26 Nov 2025 12:40:20 +0000
+Message-ID: <462777.c3581149290@nixpkgs.nixlore.dev>
+In-Reply-To: <462777@nixpkgs.nixlore.dev>
+References: <462777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462892#discussion_r2564755789
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462777#issuecomment-3581149290
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-ext-calculator/package.nix b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
+Nix and Lix builds are broken with the 0.5 version.
 
-They added these dependencies: https://github.com/cosmic-utils/calculator/compare/0.1.1...0.2.0#diff-9f65354f8812dab1c607246850a6005c089441fe34b0a1d2db3fdee71c77bbf9R33
+See https://github.com/NixOS/nix/issues/14628 and https://git.lix.systems/lix-project/lix/issues/1051
 
-We don't have to?
+I suggest we revert as I see no other quick path to a working system.
