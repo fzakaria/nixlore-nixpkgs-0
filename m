@@ -1,17 +1,15 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_vicinae:_0.16.8_?= =?utf-8?q?=E2=86=92_0.16.10,_fix_build_with_strictDeps?=
-Date: Wed, 26 Nov 2025 11:40:29 +0000
-Message-ID: <465207.r3510509132@nixpkgs.nixlore.dev>
-In-Reply-To: <465207@nixpkgs.nixlore.dev>
-References: <465207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.terraform-lxd_lxd: 2.6.0 -> 2.6.1
+Date: Wed, 26 Nov 2025 11:41:13 +0000
+Message-ID: <465224.merged.1764157273@nixpkgs.nixlore.dev>
+In-Reply-To: <465224@nixpkgs.nixlore.dev>
+References: <465224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465207#pullrequestreview-3510509132
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465224
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zstg <zstg@users.noreply.github.com>
+Merged into master as 6d843cb8175de6058b8eddfcea5c71c0d77df55d.
