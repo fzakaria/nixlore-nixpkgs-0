@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.10 -> 1.11.1
-Date: Wed, 26 Nov 2025 09:03:53 +0000
-Message-ID: <465035.c3580271122@nixpkgs.nixlore.dev>
-In-Reply-To: <465035@nixpkgs.nixlore.dev>
-References: <465035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: only set RUSTFLAGS if non-empty
+Date: Wed, 26 Nov 2025 09:13:07 +0000
+Message-ID: <464992.c3580335189@nixpkgs.nixlore.dev>
+In-Reply-To: <464992@nixpkgs.nixlore.dev>
+References: <464992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465035#issuecomment-3580271122
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464992#issuecomment-3580335189
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closing in favor of #464707
