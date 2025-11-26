@@ -1,48 +1,65 @@
 From: "Michal Trybus" <komar007@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] marksman: switch to versionCheckHook
-Date: Wed, 26 Nov 2025 05:30:25 +0000
-Message-ID: <465158.patch.66231cfa7dc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] marksman: switch to nix-update-script
+Date: Wed, 26 Nov 2025 05:30:26 +0000
+Message-ID: <465158.patch.a0a6530006bf@nixpkgs.nixlore.dev>
 In-Reply-To: <465158@nixpkgs.nixlore.dev>
 References: <465158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465158/commits/66231cfa7dc99cdee8974b9b58637871f7f92163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465158/commits/a0a6530006bfedc13e7f93ed3eb9a71e20d3b046
 X-GitHub-Login: komar007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/marksman/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/ma/marksman/package.nix |  3 ++-
+ pkgs/by-name/ma/marksman/update.sh   | 18 ------------------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100755 pkgs/by-name/ma/marksman/update.sh
 
 diff --git a/pkgs/by-name/ma/marksman/package.nix b/pkgs/by-name/ma/marksman/package.nix
-index f6376129e81d..c93feca80cf9 100644
+index c93feca80cf9..18886083b262 100644
 --- a/pkgs/by-name/ma/marksman/package.nix
 +++ b/pkgs/by-name/ma/marksman/package.nix
-@@ -3,8 +3,7 @@
+@@ -3,6 +3,7 @@
    fetchFromGitHub,
    buildDotnetModule,
    dotnetCorePackages,
--  marksman,
--  testers,
-+  versionCheckHook,
++  nix-update-script,
+   versionCheckHook,
  }:
  
- let
-@@ -40,12 +39,11 @@ buildDotnetModule (finalAttrs: {
+@@ -38,7 +39,7 @@ buildDotnetModule (finalAttrs: {
+   '';
  
    passthru = {
-     updateScript = ./update.sh;
--    tests.version = testers.testVersion {
--      package = marksman;
--      command = "marksman --version";
--    };
+-    updateScript = ./update.sh;
++    updateScript = nix-update-script { };
    };
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = with lib; {
-     description = "Language Server for Markdown";
-     longDescription = ''
+   nativeInstallCheckInputs = [ versionCheckHook ];
+diff --git a/pkgs/by-name/ma/marksman/update.sh b/pkgs/by-name/ma/marksman/update.sh
+deleted file mode 100755
+index b17097e683c4..000000000000
+--- a/pkgs/by-name/ma/marksman/update.sh
++++ /dev/null
+@@ -1,18 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
+-#shellcheck shell=bash
+-
+-set -eu -o pipefail
+-
+-version=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+-    https://api.github.com/repos/artempyanykh/marksman/releases/latest | jq -e -r .tag_name)
+-old_version=$(nix-instantiate --eval -A marksman.version | jq -e -r)
+-
+-if [[ $version == "$old_version" ]]; then
+-    echo "New version same as old version, nothing to do." >&2
+-    exit 0
+-fi
+-
+-update-source-version marksman "$version"
+-
+-$(nix-build -A marksman.fetch-deps --no-out-link)
