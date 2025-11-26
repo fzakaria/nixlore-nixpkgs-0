@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl, fetchgit: use `__structuredAttrs = true` and pass `curlOptsList` and `sparseCheckout` as lists
-Date: Wed, 26 Nov 2025 09:51:47 +0000
-Message-ID: <464475.c3580510188@nixpkgs.nixlore.dev>
-In-Reply-To: <464475@nixpkgs.nixlore.dev>
-References: <464475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: rehaul update script
+Date: Wed, 26 Nov 2025 09:58:58 +0000
+Message-ID: <464409.r3510135840@nixpkgs.nixlore.dev>
+In-Reply-To: <464409@nixpkgs.nixlore.dev>
+References: <464409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475#issuecomment-3580510188
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464409#pullrequestreview-3510135840
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you know what the CI uses as the comparison baseline?
+Approved.
 
-The baseline is always the last Eval run on the target branch, so master here.
+Looks sweet
 
-Note that you can also run these benchmarks locally, create your own baseline, compare this branch's performance against it. See `ci/eval/README.md`.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
