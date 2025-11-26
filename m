@@ -1,15 +1,60 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangowc: 0.10.5 -> 0.10.7
-Date: Wed, 26 Nov 2025 09:07:11 +0000
-Message-ID: <465175.c3580293612@nixpkgs.nixlore.dev>
-In-Reply-To: <465175@nixpkgs.nixlore.dev>
-References: <465175@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mindustry_152.2_=E2=86=92_153?=
+Date: Wed, 26 Nov 2025 09:07:12 +0000
+Message-ID: <465190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465175#issuecomment-3580293612
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465190
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this contains a breaking change and cannot be backported
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+mindustry
+
+### Upstream version
+
+153
+
+### Nixpkgs version
+
+152.2
+
+### Changelog
+
+https://github.com/Anuken/Mindustry/releases/tag/v153
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@chkno @fgaz @TheKostins
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465190
