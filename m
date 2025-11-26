@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] cygwin.w32api: limit platforms to cygwin
-Date: Wed, 26 Nov 2025 14:11:37 +0000
-Message-ID: <465270.merged.1764166297@nixpkgs.nixlore.dev>
-In-Reply-To: <465270@nixpkgs.nixlore.dev>
-References: <465270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lact: 0.8.2 -> 0.8.3
+Date: Wed, 26 Nov 2025 14:12:09 +0000
+Message-ID: <465201.r3511160316@nixpkgs.nixlore.dev>
+In-Reply-To: <465201@nixpkgs.nixlore.dev>
+References: <465201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465270
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465201#pullrequestreview-3511160316
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ba4f4e74efc778d163e775b3cea588215e6e6638.
+Diff looks okayish: https://github.com/ilya-zlobintsev/LACT/compare/v0.8.2...v0.8.3
