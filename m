@@ -1,17 +1,39 @@
-From: "EclStas" <EclStas@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipsec: 1.10.6 -> 1.13.17
-Date: Tue, 25 Nov 2025 18:06:03 +0000
-Message-ID: <454660.c3576889087@nixpkgs.nixlore.dev>
-In-Reply-To: <454660@nixpkgs.nixlore.dev>
-References: <454660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: add krunkit to wrapped closure
+Date: Wed, 26 Nov 2025 02:42:05 +0000
+Message-ID: <454729.c3578663714@nixpkgs.nixlore.dev>
+In-Reply-To: <454729@nixpkgs.nixlore.dev>
+References: <454729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454660#issuecomment-3576889087
-X-GitHub-Login: EclStas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454729#issuecomment-3578663714
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, what about including the [NixOS test](https://github.com/NixOS/nixpkgs/pull/454660#discussion_r2547925550) as well? (can be done in a followup)
+## `nixpkgs-review` result
 
-I'll gladly add it as a follow up! I feel as though testing it properly is a bit nontrivial and I'd like to plan it out a little bit better before adding it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454729`
+Commit: `012df6300f29dda9e719b507041c6f4a80d166ef`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-builder.dist (python313Packages.ansible-builder.dist)
+- ansible-navigator
+- ansible-navigator.dist
+- out-of-tree
+- podman
+- podman-desktop
+- podman.man
+- python312Packages.ansible-builder
+- python312Packages.ansible-builder.dist
+- ramalama
+- ramalama.dist
+- sh4d0wup
