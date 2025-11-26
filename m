@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: 2025/09/22 -> 2025/11/24
-Date: Wed, 26 Nov 2025 15:44:12 +0000
-Message-ID: <464565.c3581941934@nixpkgs.nixlore.dev>
-In-Reply-To: <464565@nixpkgs.nixlore.dev>
-References: <464565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] buildEnv: relax constraints about readdir contents
+Date: Wed, 26 Nov 2025 15:50:31 +0000
+Message-ID: <464591.merged.1764172231@nixpkgs.nixlore.dev>
+In-Reply-To: <464591@nixpkgs.nixlore.dev>
+References: <464591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464565#issuecomment-3581941934
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464591
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems better than the previous PR, heh.
-
-Please don't rub it in, I'm already bruised enough 😄
+Merged into staging-25.11 as 5b1ccdea17329c228116095d42a5dd439413bdb4.
