@@ -1,37 +1,93 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.10.5 -> 3.10.6
-Date: Wed, 26 Nov 2025 03:09:09 +0000
-Message-ID: <465138.patch.4c48e9ea8e2f@nixpkgs.nixlore.dev>
-In-Reply-To: <465138@nixpkgs.nixlore.dev>
-References: <465138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] intelephense: 1.14.4 -> 1.16.1
+Date: Wed, 26 Nov 2025 03:09:23 +0000
+Message-ID: <465132.c3578771233@nixpkgs.nixlore.dev>
+In-Reply-To: <465132@nixpkgs.nixlore.dev>
+References: <465132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465138/commits/4c48e9ea8e2f3323b5408c1702e58e7af0af2a7e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465132#issuecomment-3578771233
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.postfix.org/announcements/postfix-3.10.6.html
----
- pkgs/by-name/po/postfix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
-index ffabc89ef7a5..08a0f53ed9e2 100644
---- a/pkgs/by-name/po/postfix/package.nix
-+++ b/pkgs/by-name/po/postfix/package.nix
-@@ -74,11 +74,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "postfix";
--  version = "3.10.5";
-+  version = "3.10.6";
- 
-   src = fetchurl {
-     url = "https://de.postfix.org/ftpmirror/official/postfix-${version}.tar.gz";
--    hash = "sha256-apJr9wIXOGGwjkm8tR/KOi8mn5ozf3LvFZv0YFIIfjU=";
-+    hash = "sha256-cbOD9X1Ms2MgG+ijAby6/jBKrb5/OOveQc1blSJIRls=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465132`
+Commit: [`80cae34fa6c2d2552ad48abe3d8babd29d505774`](https://github.com/NixOS/nixpkgs/commit/80cae34fa6c2d2552ad48abe3d8babd29d505774) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80cae34fa6c2d2552ad48abe3d8babd29d505774..pull/465132/head))
+Merge: [`4a450c68969adc2aa807847f8207af7b3a41de39`](https://github.com/NixOS/nixpkgs/commit/4a450c68969adc2aa807847f8207af7b3a41de39)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19691049877
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-465132-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/x5xynpzb3bz2dxk1z7r75yf0mcqsfaj4-intelephense-1.16.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-465132-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/8swyq5006i2svs88kjab6x8fp771kxab-intelephense-1.16.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-465132-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/pa7a9zxxmg3c1h9f2phh4dkrjpa4pkgq-intelephense-1.16.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-465132-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/q21wwsqy9nk32brkbfazyhqg6m3xwani-intelephense-1.16.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- intelephense
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- intelephense
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- intelephense
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- intelephense
