@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meshtasticd: init at 2.6.11.25
-Date: Wed, 26 Nov 2025 15:52:56 +0000
-Message-ID: <465275.rc2565550363@nixpkgs.nixlore.dev>
-In-Reply-To: <465275.patch.c7a0cf6c369a@nixpkgs.nixlore.dev>
-References: <465275@nixpkgs.nixlore.dev> <465275.patch.c7a0cf6c369a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus-cli: init at 1.0.0
+Date: Wed, 26 Nov 2025 15:57:21 +0000
+Message-ID: <465193.merged.1764172641@nixpkgs.nixlore.dev>
+In-Reply-To: <465193@nixpkgs.nixlore.dev>
+References: <465193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465275#discussion_r2565550363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465193
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meshtasticd/package.nix b/pkgs/by-name/me/meshtasticd/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  ulfius,
-> +  yaml-cpp,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "meshtasticd-bin";
-> +  version = "2.6.11.25";
-> +
-> +  # Based on AUR package: https://aur.archlinux.org/packages/meshtasticd-bin
-
-```suggestion
-```
+Merged into master as 1423c748c259a1d6a72e628a99d6da4cca6d0d3a.
