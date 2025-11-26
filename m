@@ -1,68 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.hass-nabucasa: 1.5.1 -> 1.6.1
-Date: Wed, 26 Nov 2025 21:10:14 +0000
-Message-ID: <465375.patch.70391f471ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] aider-chat: fix build with litellm 1.80.0
+Date: Wed, 26 Nov 2025 21:10:15 +0000
+Message-ID: <465375.patch.8cfaa27f0261@nixpkgs.nixlore.dev>
 In-Reply-To: <465375@nixpkgs.nixlore.dev>
 References: <465375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465375/commits/70391f471ab91895862a95e78e75dc9bdd50f903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465375/commits/8cfaa27f026115ffedfb9be1c2e5fc045b3ba927
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nabucasa/hass-nabucasa/compare/1.5.1...1.6.1
-
-Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.6.0
-           https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.6.1
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/ai/aider-chat/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index a5480e992abe..66c13729c251 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -11,6 +11,7 @@
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index bf3cfc8d4f8e..a53fda1cb47e 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   python312Packages,
    fetchFromGitHub,
-   freezegun,
-   josepy,
-+  litellm,
-   pycognito,
-   pyjwt,
-   pytest-aiohttp,
-@@ -30,7 +31,7 @@
++  fetchpatch,
+   replaceVars,
+   gitMinimal,
+   portaudio,
+@@ -151,6 +152,13 @@ let
+       (replaceVars ./fix-flake8-invoke.patch {
+         flake8 = lib.getExe python3Packages.flake8;
+       })
++
++      # https://github.com/Aider-AI/aider/pull/4671
++      (fetchpatch {
++        name = "add-new-exceptions-to-LiteLLMExceptions.patch";
++        url = "https://github.com/Aider-AI/aider/commit/7201abc56539ae8ee2bf4ea0926f584c9ec5558c.patch";
++        hash = "sha256-bjL9nbEQGGNkFczm1hDOMP3b48eRJk17zcivXjOdVnw=";
++      })
+     ];
  
- buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "1.5.1";
-+  version = "1.6.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -39,7 +40,7 @@ buildPythonPackage rec {
-     owner = "nabucasa";
-     repo = "hass-nabucasa";
-     tag = version;
--    hash = "sha256-BYRVr8YWYG+6vmCFCEJH0v2s+EpefDxmcBMHkXHRCrA=";
-+    hash = "sha256-LBJPzMosSgfdONu2preIBKmlKhY4P+jFTmR8u2BKCZI=";
-   };
- 
-   postPatch = ''
-@@ -51,7 +52,6 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "acme"
--    "josepy"
-     "snitun"
-   ];
- 
-@@ -64,6 +64,7 @@ buildPythonPackage rec {
-     ciso8601
-     cryptography
-     josepy
-+    litellm
-     pycognito
-     pyjwt
-     sentence-stream
+     disabledTestPaths = [
