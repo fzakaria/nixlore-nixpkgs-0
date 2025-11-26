@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2025-11-25
-Date: Wed, 26 Nov 2025 19:04:22 +0000
-Message-ID: <465075.c3582810986@nixpkgs.nixlore.dev>
-In-Reply-To: <465075@nixpkgs.nixlore.dev>
-References: <465075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] os-agent: 1.7.2 -> 1.8.0
+Date: Wed, 26 Nov 2025 19:05:17 +0000
+Message-ID: <465164.merged.1764183917@nixpkgs.nixlore.dev>
+In-Reply-To: <465164@nixpkgs.nixlore.dev>
+References: <465164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465075#issuecomment-3582810986
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was just updated to 11-24 so this may not be required depending on what you are bumping it for, and if you still want to a rebase is required.
+Merged into master as 8503a7d484b84bf2902a28a210b723406d34deef.
