@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: Fix build on ppc64
-Date: Wed, 26 Nov 2025 19:00:44 +0000
-Message-ID: <462664.c3582799819@nixpkgs.nixlore.dev>
-In-Reply-To: <462664@nixpkgs.nixlore.dev>
-References: <462664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradio: 5.38.2 -> 5.49.1
+Date: Wed, 26 Nov 2025 23:00:54 +0000
+Message-ID: <462866.rc2566683172@nixpkgs.nixlore.dev>
+In-Reply-To: <462866.rc2553368517@nixpkgs.nixlore.dev>
+References: <462866@nixpkgs.nixlore.dev> <462866.rc2553368517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462664#issuecomment-3582799819
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462866#discussion_r2566683172
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #465332
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -179,16 +179,17 @@ buildPythonPackage rec {
+> [...]
+>    ++ pydantic.optional-dependencies.email;
+> 
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace-fail 'pillow>=8.0,<12.0' 'pillow>=8.0' \
+> +      --replace-fail 'gradio_client==1.13.3' 'gradio_client'
+> +  '';
+> +
+
+I agree. Please use `pythonRelaxDeps`.
+It's more important that the unpinning keeps working when the exact versions change.
