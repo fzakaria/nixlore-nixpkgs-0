@@ -1,75 +1,95 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "techie2000" <techie2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cloudpickle: modernize
-Date: Wed, 26 Nov 2025 18:39:47 +0000
-Message-ID: <465326.patch.2a361f3607e2@nixpkgs.nixlore.dev>
-In-Reply-To: <465326@nixpkgs.nixlore.dev>
-References: <465326@nixpkgs.nixlore.dev>
+Subject: Build failure: electricsheep
+Date: Wed, 26 Nov 2025 18:44:51 +0000
+Message-ID: <465327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465326/commits/2a361f3607e220e50da691d961df52f69158f555
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465327
+X-GitHub-Login: techie2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cloudpickle/default.nix           | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
-index 52dab834ee8d..048aca02e856 100644
---- a/pkgs/development/python-modules/cloudpickle/default.nix
-+++ b/pkgs/development/python-modules/cloudpickle/default.nix
-@@ -2,13 +2,11 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
- 
-   # build-system
-   flit-core,
- 
-   # tests
--  psutil,
-   pytestCheckHook,
- }:
- 
-@@ -17,8 +15,6 @@ buildPythonPackage rec {
-   version = "3.1.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
--
-   src = fetchFromGitHub {
-     owner = "cloudpipe";
-     repo = "cloudpickle";
-@@ -26,10 +22,9 @@ buildPythonPackage rec {
-     hash = "sha256-BsCOEpNCNqq8PS+SdbzF1wq0LXEmtcHJs0pdt2qFw/w=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
-   nativeCheckInputs = [
--    psutil
-     pytestCheckHook
-   ];
- 
-@@ -37,14 +32,15 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     # ModuleNotFoundError: No module named 'psutil'
-+    # (because _make_cwd_env() overwrites $PYTHONPATH)
-     "tests/cloudpickle_test.py"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/cloudpipe/cloudpickle/blob/${src.tag}/CHANGES.md";
-     description = "Extended pickling support for Python objects";
-     homepage = "https://github.com/cloudpipe/cloudpickle";
--    license = with licenses; [ bsd3 ];
-+    license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
- }
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Just a regular rebuild after a flake update (of a previously building instance with no previous errors)
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/314824961
+
+### Relevant log output
+```console
+error: Cannot build '/nix/store/2jyw3vq0dvc96yy2v8kifc57yfmd050g-electricsheep-3.0.2-unstable-2024-02-13.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/mxzbhf4k410fxbjahplb1mhfhh57x6wq-electricsheep-3.0.2-unstable-2024-02-13
+       Last 25 log lines:
+       > ../ContentDecoder/ContentDecoder.h:104:25: error: 'avcodec_close' was not declared in this scope; did you mean 'avio_close'?
+       >   104 |                         avcodec_close( m_pVideoCodecContext );
+       >       |                         ^~~~~~~~~~~~~
+       >       |                         avio_close
+       > In file included from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/smart_ptr/detail/deprecated_macros.hpp:8,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/smart_ptr/detail/sp_counted_base.hpp:22,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/smart_ptr/detail/shared_count.hpp:22,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/smart_ptr/shared_ptr.hpp:17,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/shared_ptr.hpp:17,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/date_time/time_clock.hpp:17,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/thread/thread_time.hpp:9,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/thread/lock_types.hpp:18,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/thread/pthread/thread_data.hpp:12,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/thread/thread_only.hpp:17,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/thread/thread.hpp:12,
+       >                  from /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/thread.hpp:13,
+       >                  from ../Common/Log.h:10,
+       >                  from Player.cpp:35:
+       > /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/detail/atomic_count.hpp: At global scope:
+       > /nix/store/k0m9kall5vjhn60sqs8q9qfn31i4f31f-boost-1.87.0-dev/include/boost/detail/atomic_count.hpp:10:1: note: '#pragma message: This header is deprecated. Use <boost/smart_ptr/detail/atomic_count.hpp> instead.'
+       >    10 | BOOST_HEADER_DEPRECATED("<boost/smart_ptr/detail/atomic_count.hpp>")
+       >       | ^~~~~~~~~~~~~~~~~~~~~~~
+       > make[1]: *** [Makefile:660: Player.o] Error 1
+       > make[1]: Leaving directory '/build/source/client_generic/Client'
+       > make: *** [Makefile:515: all-recursive] Error 1
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.57, NixOS, 25.11 (Xantusia), 25.11.20251105.ae814fd`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/mdf5s0a86b7lnh38b71mkgzz5ca9f8gm-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465327
