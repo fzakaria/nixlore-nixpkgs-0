@@ -1,67 +1,53 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.splinter: modernize
-Date: Thu, 27 Nov 2025 19:40:51 +0000
-Message-ID: <465719.patch.98d16344238d@nixpkgs.nixlore.dev>
-In-Reply-To: <465719@nixpkgs.nixlore.dev>
-References: <465719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.htpy: init 25.12.0
+Date: Thu, 27 Nov 2025 19:42:30 +0000
+Message-ID: <465708.rc2569856649@nixpkgs.nixlore.dev>
+In-Reply-To: <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
+References: <465708@nixpkgs.nixlore.dev> <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465719/commits/98d16344238dbadaf22e92727efe030f2b524820
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465708#discussion_r2569856649
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/splinter/default.nix            | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/python-modules/htpy/default.nix b/pkgs/development/python-modules/htpy/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  build-system = [
+> +    hatchling
+> +    hatch-vcs
+> +  ];
+> +
+> +  dependencies = [
+> +    markupsafe
+> +  ];
 
-diff --git a/pkgs/development/python-modules/splinter/default.nix b/pkgs/development/python-modules/splinter/default.nix
-index a181b0349bbe..298e2c1af625 100644
---- a/pkgs/development/python-modules/splinter/default.nix
-+++ b/pkgs/development/python-modules/splinter/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonOlder,
-   fetchFromGitHub,
-   setuptools,
-   urllib3,
-@@ -17,9 +16,6 @@
- buildPythonPackage rec {
-   pname = "splinter";
-   version = "0.21.0";
--
--  disabled = pythonOlder "3.8";
--
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -33,9 +29,9 @@ buildPythonPackage rec {
-     ./lxml-6.patch
-   ];
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ urllib3 ];
-+  dependencies = [ urllib3 ];
- 
-   optional-dependencies = {
-     "zope.testbrowser" = [
-@@ -88,11 +84,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "splinter" ];
- 
--  meta = with lib; {
-+  meta = {
-     changelog = "https://splinter.readthedocs.io/en/latest/news.html";
-     description = "Browser abstraction for web acceptance testing";
-     homepage = "https://github.com/cobrateam/splinter";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ dotlambda ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-   };
- }
+```suggestion
+  dependencies = [
+    markupsafe
+  ] ++ lib.optionals (pythonOlder "3.13") [
+    typing-extensions
+  ];
+```
+must have https://github.com/pelme/htpy/blob/54fc390ead71fd84265e31513d481c584473955d/pyproject.toml#L9, otherwise this happens with `python312Packages.htpy`:
+```
+$ result/bin/html2htpy -h
+Traceback (most recent call last):
+  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/lib/python3.12/site-packages/htpy/_contexts.py", line 10, in <module>
+    from warnings import deprecated  # type: ignore[attr-defined,unused-ignore]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'deprecated' from 'warnings' (/nix/store/fdibxyh7xcmqrc172y78awzhxs292gq1-python3-3.12.12/lib/python3.12/warnings.py). Did you mean: '_deprecated'?
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/bin/.html2htpy-wrapped", line 6, in <module>
+    from htpy.html2htpy import main
+  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/lib/python3.12/site-packages/htpy/__init__.py", line 3, in <module>
+    from htpy._contexts import Context as Context
+  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/lib/python3.12/site-packages/htpy/_contexts.py", line 12, in <module>
+    from typing_extensions import deprecated
+ModuleNotFoundError: No module named 'typing_extensions'
+```
