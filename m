@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blink1-tool: 2.2.0 -> 2.4.0
-Date: Thu, 27 Nov 2025 20:18:13 +0000
-Message-ID: <465728.patch.80b0f8328c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <465728@nixpkgs.nixlore.dev>
-References: <465728@nixpkgs.nixlore.dev>
+Subject: Re: plasma-keyboard: broken KCM
+Date: Thu, 27 Nov 2025 20:18:51 +0000
+Message-ID: <465720.c3587186800@nixpkgs.nixlore.dev>
+In-Reply-To: <465720@nixpkgs.nixlore.dev>
+References: <465720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465728/commits/80b0f8328c1b6cf9bb0a1e14bb576c01456c8953
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465720#issuecomment-3587186800
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blink1-tool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bl/blink1-tool/package.nix b/pkgs/by-name/bl/blink1-tool/package.nix
-index 5ab2630cb58c..7d98e21c4bbd 100644
---- a/pkgs/by-name/bl/blink1-tool/package.nix
-+++ b/pkgs/by-name/bl/blink1-tool/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "blink1";
--  version = "2.2.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "todbot";
-     repo = "blink1-tool";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-xuCjPSQUQ/KOcdsie/ndecUiEt+t46m4eI33PXJoAAY=";
-+    hash = "sha256-9kbWZ0vq+A3y8IeqvK1HnWWgxXaieu1eU8l+om5F2/w=";
-   };
- 
-   postPatch = ''
+You need to also install `qtvirtualkeyboard`. Unfortunately we don't have a good way to deal with QML dependencies within applications like this currently. In the future, it will be enabled by default with the Plasma module, so most setups will Just Work(tm).
