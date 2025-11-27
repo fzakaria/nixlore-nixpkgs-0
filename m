@@ -1,15 +1,16 @@
-From: "howtonotwin" <howtonotwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/agda: Keep `passthru` in `mkDerivation`
-Date: Thu, 27 Nov 2025 22:42:27 +0000
-Message-ID: <465615.c3587441928@nixpkgs.nixlore.dev>
-In-Reply-To: <465615@nixpkgs.nixlore.dev>
-References: <465615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-lc: 1.56.0 -> 1.65.0, setup update script
+Date: Thu, 27 Nov 2025 22:42:44 +0000
+Message-ID: <465694.c3587442184@nixpkgs.nixlore.dev>
+In-Reply-To: <465694@nixpkgs.nixlore.dev>
+References: <465694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465615#issuecomment-3587441928
-X-GitHub-Login: howtonotwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465694#issuecomment-3587442184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd make me nervous to apply `recursiveUpdate` to attrsets that can contain arbitrary values, especially derivations.
+Successfully created backport PR for `release-25.11`:
+- #465758
