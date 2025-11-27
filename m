@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_ocamlPackages.repr:_0.?= =?utf-8?q?7.0_=E2=86=92_0.8.0?=
-Date: Thu, 27 Nov 2025 10:11:26 +0000
-Message-ID: <465552.r3514421946@nixpkgs.nixlore.dev>
-In-Reply-To: <465552@nixpkgs.nixlore.dev>
-References: <465552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.38.2 -> 0.39.0
+Date: Thu, 27 Nov 2025 10:11:36 +0000
+Message-ID: <465493.c3585072886@nixpkgs.nixlore.dev>
+In-Reply-To: <465493@nixpkgs.nixlore.dev>
+References: <465493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465552#pullrequestreview-3514421946
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465493#issuecomment-3585072886
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
