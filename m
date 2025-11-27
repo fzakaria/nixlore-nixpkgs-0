@@ -1,41 +1,28 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchdata: disable test that times out on Darwin
-Date: Thu, 27 Nov 2025 00:08:39 +0000
-Message-ID: <465432.patch.9f16d5ad7812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchdata: disable test that times out on Darwin
+Date: Thu, 27 Nov 2025 00:09:39 +0000
+Message-ID: <465432.c3583604682@nixpkgs.nixlore.dev>
 In-Reply-To: <465432@nixpkgs.nixlore.dev>
 References: <465432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465432/commits/9f16d5ad7812ee5f58b8e0c524b3589714505519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465432#issuecomment-3583604682
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchdata/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/torchdata/default.nix b/pkgs/development/python-modules/torchdata/default.nix
-index 6dd33d7ba112..f74d9e159970 100644
---- a/pkgs/development/python-modules/torchdata/default.nix
-+++ b/pkgs/development/python-modules/torchdata/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -54,6 +55,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # RuntimeError: DataLoader timed out after 5 seconds
-+    "test_ind_worker_queue"
-+  ];
-+
-   meta = {
-     description = "Iterative enhancement to the PyTorch torch.utils.data.DataLoader and torch.utils.data.Dataset/IterableDataset";
-     homepage = "https://github.com/meta-pytorch/data";
+It may be worth disabling additional tests to speed the build time:
+```sh
+============================= slowest 10 durations =============================
+444.68s call     test/stateful_dataloader/test_dataloader.py::IntegrationTestDataLoaderDataPipe::test_shuffler_iterdatapipe
+308.63s call     test/stateful_dataloader/test_dataloader.py::TestDataLoader::test_iterable_style_dataset
+250.58s call     test/stateful_dataloader/test_hugging_face.py::TestStatefulDataLoaderIterable_shard0::test_mp_pw
+239.46s call     test/stateful_dataloader/test_state_dict.py::TestStatefulDataLoaderGeneratorNoState_shard2::test_mp_every_n_steps
+231.20s call     test/stateful_dataloader/test_state_dict.py::TestStatefulDataLoaderGenerator_shard2::test_mp_every_n_steps
+226.31s call     test/stateful_dataloader/test_state_dict.py::TestStatefulDataLoaderGenerator_shard2::test_mp_pw
+225.37s call     test/stateful_dataloader/test_state_dict.py::TestStatefulDataLoaderGeneratorNoState_shard2::test_mp_pw
+225.03s call     test/stateful_dataloader/test_dataloader.py::TestDataLoaderPersistentWorkers::test_iterable_style_dataset
+206.26s call     test/stateful_dataloader/test_state_dict.py::TestStatefulDataLoaderGenerator_shard2::test_mp_x
+205.95s call     test/stateful_dataloader/test_hugging_face.py::TestStatefulDataLoaderIterable_shard0::test_mp_every_n_steps
+```
