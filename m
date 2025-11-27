@@ -1,46 +1,28 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/formats.nix JSON to YAML conversion seems unable to produce literal block scalar values
-Date: Thu, 27 Nov 2025 23:58:53 +0000
-Message-ID: <465776.c3587531459@nixpkgs.nixlore.dev>
-In-Reply-To: <465776@nixpkgs.nixlore.dev>
-References: <465776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quisk: 4.2.46 -> 4.2.48
+Date: Thu, 27 Nov 2025 23:59:53 +0000
+Message-ID: <465771.c3587533270@nixpkgs.nixlore.dev>
+In-Reply-To: <465771@nixpkgs.nixlore.dev>
+References: <465771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465776#issuecomment-3587531459
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465771#issuecomment-3587533270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even `remarshal_0_17` seems to be capable of generating literal block scalar values via  `--yaml-style "|"` . I guess `formats.nix` would just need to pass that option.
+@kashw2 wants to merge this PR.
 
-```sh
-~ via ❄️  impure (shell)
-at 12:52:02 bash  ➜ remarshal -if json -of yaml --yaml-style "|"
-[
-  {
-    "config": {
-      "raw.qemu.conf": "[memory]\nmaxmem = \"10240M\""
-    }
-  }
-]
-- "config":
-    "raw.qemu.conf": |-
-      [memory]
-      maxmem = "10240M"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
 
-~ via ❄️  impure (shell)
-at 12:53:07 bash  ➜ remarshal -if json -of yaml --yaml-style "|"
-[
-  {
-    "config": {
-      "raw.qemu.conf": "[memory]\nmaxmem = \"10240M\"\n"
-    }
-  }
-]
-- "config":
-    "raw.qemu.conf": |
-      [memory]
-      maxmem = "10240M"
-
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
