@@ -1,53 +1,86 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "i-love-lean" <i-love-lean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.htpy: init 25.12.0
-Date: Thu, 27 Nov 2025 19:42:30 +0000
-Message-ID: <465708.rc2569856649@nixpkgs.nixlore.dev>
-In-Reply-To: <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
-References: <465708@nixpkgs.nixlore.dev> <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
+Subject: plasma-keyboard: broken KCM
+Date: Thu, 27 Nov 2025 19:43:18 +0000
+Message-ID: <465720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465708#discussion_r2569856649
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465720
+X-GitHub-Login: i-love-lean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/htpy/default.nix b/pkgs/development/python-modules/htpy/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  build-system = [
-> +    hatchling
-> +    hatch-vcs
-> +  ];
-> +
-> +  dependencies = [
-> +    markupsafe
-> +  ];
+### Nixpkgs version
 
-```suggestion
-  dependencies = [
-    markupsafe
-  ] ++ lib.optionals (pythonOlder "3.13") [
-    typing-extensions
-  ];
-```
-must have https://github.com/pelme/htpy/blob/54fc390ead71fd84265e31513d481c584473955d/pyproject.toml#L9, otherwise this happens with `python312Packages.htpy`:
-```
-$ result/bin/html2htpy -h
-Traceback (most recent call last):
-  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/lib/python3.12/site-packages/htpy/_contexts.py", line 10, in <module>
-    from warnings import deprecated  # type: ignore[attr-defined,unused-ignore]
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ImportError: cannot import name 'deprecated' from 'warnings' (/nix/store/fdibxyh7xcmqrc172y78awzhxs292gq1-python3-3.12.12/lib/python3.12/warnings.py). Did you mean: '_deprecated'?
+- Unstable (26.05)
 
-During handling of the above exception, another exception occurred:
+### Describe the bug
 
-Traceback (most recent call last):
-  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/bin/.html2htpy-wrapped", line 6, in <module>
-    from htpy.html2htpy import main
-  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/lib/python3.12/site-packages/htpy/__init__.py", line 3, in <module>
-    from htpy._contexts import Context as Context
-  File "/nix/store/ar0m1s4mbc4g58izfsmnk3x479qi37n3-python3.12-htpy-25.10.0/lib/python3.12/site-packages/htpy/_contexts.py", line 12, in <module>
-    from typing_extensions import deprecated
-ModuleNotFoundError: No module named 'typing_extensions'
+The KCM for the newly added plasma-keyboard package doesn't load properly and instead displays the error:
 ```
+Error loading QML file.
+
+qrc:/kcm/kcm_plasmakeyboard/main.qml:17 Type LocaleSelectorListView unavailable
+qrc:/kcm/kcm_plasmakeyboard/LocaleSelectorListView.qml:12 module "QtQuick.VirtualKeyboard.Settings" is not installed
+qrc:/kcm/kcm_plasmakeyboard/LocaleSelectorListView.qml:11 module "QtQuick.VirtualKeyboard" is not installed
+```
+
+My current workaround is to manually edit the config file `~/.config/plasmakeyboardrc`.
+
+### Steps to reproduce
+
+1. Open Plasma settings
+2. Go to the "On-Screen Keyboard" settings
+3. The KCM is broken
+
+### Expected behaviour
+
+The KCM should show locale and other settings for plasma-keyboard, and it works in Arch Linux
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.8, NixOS, 25.11 (Xantusia), 25.11.20251124.5ae3b07`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/g02rq8ap30x3fp8zrz07ip5v1s0pzidn-source`
+
+### Notify maintainers
+
+@K900 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465720
