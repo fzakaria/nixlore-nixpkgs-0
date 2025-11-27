@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.104.0 -> 0.104.1
-Date: Thu, 27 Nov 2025 10:40:30 +0000
-Message-ID: <465413.c3585181894@nixpkgs.nixlore.dev>
-In-Reply-To: <465413@nixpkgs.nixlore.dev>
-References: <465413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-local-agent: fix wheel build script for all architectures
+Date: Thu, 27 Nov 2025 10:40:35 +0000
+Message-ID: <465370.c3585182191@nixpkgs.nixlore.dev>
+In-Reply-To: <465370@nixpkgs.nixlore.dev>
+References: <465370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465413#issuecomment-3585181894
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465370#issuecomment-3585182191
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465413`
-Commit: `9b1e1df11b5ff8ff99a8d1a65777e8ccee303e70`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- grype
-- sbomnix
-- sbomnix.dist
+This was tested on both x86_64 and aarch64 and the build worked as expected.
