@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.repr:_0.7.0_=E2=86=92_0.8.0?=
-Date: Thu, 27 Nov 2025 09:44:16 +0000
-Message-ID: <465039.r3514321602@nixpkgs.nixlore.dev>
-In-Reply-To: <465039@nixpkgs.nixlore.dev>
-References: <465039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 2.7.3 -> 2.7.4
+Date: Thu, 27 Nov 2025 09:53:40 +0000
+Message-ID: <464648.r3514355504@nixpkgs.nixlore.dev>
+In-Reply-To: <464648@nixpkgs.nixlore.dev>
+References: <464648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465039#pullrequestreview-3514321602
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464648#pullrequestreview-3514355504
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
