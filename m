@@ -1,59 +1,57 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ocamlPackages.lacaml: small cleaning
-Date: Thu, 27 Nov 2025 10:03:28 +0000
-Message-ID: <465553.patch.5d8dda5c68dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ocamlPackages.ladspa: small cleaning
+Date: Thu, 27 Nov 2025 10:03:29 +0000
+Message-ID: <465553.patch.e13c2bfbadb4@nixpkgs.nixlore.dev>
 In-Reply-To: <465553@nixpkgs.nixlore.dev>
 References: <465553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465553/commits/5d8dda5c68ddc50a296ce4dfa49343505176644c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465553/commits/e13c2bfbadb4fd716038ed57b025f2615fce5b7c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd704b8b204d0d4849cdea101acfd90e77010193)
+(cherry picked from commit e4bea0f1c3e11990bdb7d8ad929fb30efc83dbdb)
 ---
- .../ocaml-modules/lacaml/default.nix           | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ .../development/ocaml-modules/ladspa/default.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lacaml/default.nix b/pkgs/development/ocaml-modules/lacaml/default.nix
-index d82525956943..ed777f9df77e 100644
---- a/pkgs/development/ocaml-modules/lacaml/default.nix
-+++ b/pkgs/development/ocaml-modules/lacaml/default.nix
-@@ -9,17 +9,13 @@
- 
- assert (!blas.isILP64) && (!lapack.isILP64);
+diff --git a/pkgs/development/ocaml-modules/ladspa/default.nix b/pkgs/development/ocaml-modules/ladspa/default.nix
+index 7ff7a0311356..2abd00b92f29 100644
+--- a/pkgs/development/ocaml-modules/ladspa/default.nix
++++ b/pkgs/development/ocaml-modules/ladspa/default.nix
+@@ -6,26 +6,24 @@
+   ladspaH,
+ }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "lacaml";
-   version = "11.1.1";
+   pname = "ladspa";
+   version = "0.2.2";
  
 -  useDune2 = true;
 -
--  minimalOCamlVersion = "4.08";
--
-   src = fetchurl {
--    url = "https://github.com/mmottl/lacaml/releases/download/${version}/lacaml-${version}.tbz";
--    sha256 = "sha256-NEs7A/lfA+8AE6k19EPW02e1pseDE7HobGSB/ZwLcoc=";
-+    url = "https://github.com/mmottl/lacaml/releases/download/${finalAttrs.version}/lacaml-${finalAttrs.version}.tbz";
-+    hash = "sha256-NEs7A/lfA+8AE6k19EPW02e1pseDE7HobGSB/ZwLcoc=";
+   src = fetchFromGitHub {
+     owner = "savonet";
+     repo = "ocaml-ladspa";
+-    rev = "v${version}";
+-    sha256 = "1y83infjaz9apzyvaaqw331zqdysmn3bpidfab061v3bczv4jzbz";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-f31J9mdr7GDAUq7Fu4at2jf8wxgcK7X9vyp9JZ2NA/k=";
    };
  
    buildInputs = [ dune-configurator ];
-@@ -28,10 +24,10 @@ buildDunePackage rec {
-     blas
-   ];
+   propagatedBuildInputs = [ ladspaH ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://mmottl.github.io/lacaml";
-     description = "OCaml bindings for BLAS and LAPACK";
--    license = licenses.lgpl21Plus;
--    maintainers = [ maintainers.vbgl ];
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = [ lib.maintainers.vbgl ];
+     homepage = "https://github.com/savonet/ocaml-alsa";
+     description = "Bindings for the LADSPA API which provides audio effects";
+-    license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [ dandellion ];
++    license = lib.licenses.lgpl21Only;
++    maintainers = [ lib.maintainers.dandellion ];
    };
 -}
 +})
