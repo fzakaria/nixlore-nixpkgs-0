@@ -1,15 +1,21 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 25.11.2 -> 25.11.4
-Date: Thu, 27 Nov 2025 03:42:46 +0000
-Message-ID: <465454.merged.1764214966@nixpkgs.nixlore.dev>
-In-Reply-To: <465454@nixpkgs.nixlore.dev>
-References: <465454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bookstack: 25.11.2 -> 25.11.4
+Date: Thu, 27 Nov 2025 03:43:22 +0000
+Message-ID: <465481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465481
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f53aaf70369decb63c9bc4804341d94a6ff2865.
+Bot-based backport to `release-25.11`, triggered by a label in #465454.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465481
+base-commit: d4ab9e921067f0953e9107d31ad589f2ae2d16ec
