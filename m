@@ -1,59 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zeldareal" <zeldareal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsdiag: 2.7.0 -> 2.9.1
-Date: Thu, 27 Nov 2025 15:32:03 +0000
-Message-ID: <465646.patch.9cb6fbfdf8be@nixpkgs.nixlore.dev>
-In-Reply-To: <465646@nixpkgs.nixlore.dev>
-References: <465646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fixed floorp hash
+Date: Thu, 27 Nov 2025 15:32:34 +0000
+Message-ID: <465647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465646/commits/9cb6fbfdf8be3fe5bfed57439b00e5223667967e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465647
+X-GitHub-Login: zeldareal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/farrokhi/dnsdiag/releases/tag/v2.9.1
----
- pkgs/by-name/dn/dnsdiag/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+<!--
+^ fixed floorp hash because it wont build ^
 
-diff --git a/pkgs/by-name/dn/dnsdiag/package.nix b/pkgs/by-name/dn/dnsdiag/package.nix
-index ae1da2edbd49..c182a89d86a7 100644
---- a/pkgs/by-name/dn/dnsdiag/package.nix
-+++ b/pkgs/by-name/dn/dnsdiag/package.nix
-@@ -1,21 +1,23 @@
- {
-   lib,
--  python3,
-   fetchFromGitHub,
-+  python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "dnsdiag";
--  version = "2.7.0";
-+  version = "2.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "farrokhi";
-     repo = "dnsdiag";
-     tag = "v${version}";
--    hash = "sha256-VTxIKqc7yFTLx7VLEjb4UwPKAmSD+4X+ZHrmriScVGA=";
-+    hash = "sha256-2sFOjWjPzIT1ot0G60KvMrvlS6anHxCf/Cbh1cAXypo=";
-   };
- 
-+  pythonRelaxDeps = [ "cryptography" ];
-+
-   build-system = with python3.pkgs; [ setuptools ];
- 
-   dependencies = with python3.pkgs; [
-@@ -33,7 +35,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = {
-     description = "DNS Measurement, Troubleshooting and Security Auditing Toolset";
-     homepage = "https://github.com/farrokhi/dnsdiag";
--    changelog = "https://github.com/farrokhi/dnsdiag/releases/tag/v${version}";
-+    changelog = "https://github.com/farrokhi/dnsdiag/releases/tag/${src.tag}";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "dnsdiag";
+- Built on platform:
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465647
+base-commit: 967aeb6a07cf787f89f00fc21a360084186ca42a
