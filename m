@@ -1,85 +1,39 @@
 From: "Petr Portnov" <mrjarviscraft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
-Date: Thu, 27 Nov 2025 15:01:00 +0000
-Message-ID: <465636.patch.7a6dab87e680@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cargo-bundle: add nix-update-script
+Date: Thu, 27 Nov 2025 15:01:01 +0000
+Message-ID: <465636.patch.fc1e10e42d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <465636@nixpkgs.nixlore.dev>
 References: <465636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636/commits/7a6dab87e68048516587f9ed033524ea9df8ab2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636/commits/fc1e10e42d4d5cdebd1282578109ba2b1a0d0b47
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-bundle/package.nix | 32 +++++++++++++++++-------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+ pkgs/by-name/ca/cargo-bundle/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
-index d1f0ff50d118..bd4c9a5f2753 100644
+index bd4c9a5f2753..54eb345f941b 100644
 --- a/pkgs/by-name/ca/cargo-bundle/package.nix
 +++ b/pkgs/by-name/ca/cargo-bundle/package.nix
-@@ -6,39 +6,53 @@
-   stdenv,
-   libxkbcommon,
-   wayland,
-+  openssl,
-+  squashfsTools,
-+  makeWrapper,
-+  versionCheckHook,
+@@ -10,6 +10,7 @@
+   squashfsTools,
+   makeWrapper,
+   versionCheckHook,
++  nix-update-script,
  }:
  
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-bundle";
--  # the latest stable release fails to build on darwin
--  version = "unstable-2023-08-18";
-+  version = "0.9.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -45,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
  
-   src = fetchFromGitHub {
-     owner = "burtonageo";
-     repo = "cargo-bundle";
--    rev = "c9f7a182d233f0dc4ad84e10b1ffa0d44522ea43";
--    hash = "sha256-n+c83pmCvFdNRAlcadmcZvYj+IRqUYeE8CJVWWYbWDQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8Ulah5NtjQh5dIB/nhTrDstnaub4LS9iH33E1iv1JpY=";
-   };
- 
--  cargoHash = "sha256-g898Oelrk/ok52raTEDhgtQ9psc0PFHd/uNnk1QeXCs=";
-+  cargoHash = "sha256-qE0ZDq0UJHfsivvI1W44u/pVjKMDGrghSl7sfau/pIY=";
- 
-   nativeBuildInputs = [
-     pkg-config
-+    makeWrapper
-   ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     libxkbcommon
-     wayland
-+    openssl
-   ];
- 
--  meta = with lib; {
-+  postFixup = ''
-+    wrapProgram $out/bin/cargo-bundle \
-+      --prefix PATH : ${lib.makeBinPath [ squashfsTools ]}
-+  '';
++  passthru.updateScript = nix-update-script { };
 +
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  meta = {
+   meta = {
      description = "Wrap rust executables in OS-specific app bundles";
      mainProgram = "cargo-bundle";
-     homepage = "https://github.com/burtonageo/cargo-bundle";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       asl20
-       mit
-     ];
-     maintainers = [ lib.maintainers.progrm_jarvis ];
-   };
--}
-+})
