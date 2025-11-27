@@ -1,52 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] python313Packages.dissect-btrfs: 1.7 -> 1.9
-Date: Thu, 27 Nov 2025 19:02:34 +0000
-Message-ID: <465706.patch.7123f9682e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] python313Packages.dissect-ntfs: 3.14 -> 3.15
+Date: Thu, 27 Nov 2025 19:02:35 +0000
+Message-ID: <465706.patch.e3524281f92a@nixpkgs.nixlore.dev>
 In-Reply-To: <465706@nixpkgs.nixlore.dev>
 References: <465706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/7123f9682e7aa21f1387f5c8facf7d8cac15340e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/e3524281f92abb00940f666e146352feec042ce7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.btrfs/compare/1.7...1.9
-
-Changelog: https://github.com/fox-it/dissect.btrfs/releases/tag/1.9
+Changelog: https://github.com/fox-it/dissect.ntfs/releases/tag/3.15
 ---
- pkgs/development/python-modules/dissect-btrfs/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/dissect-ntfs/default.nix       | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-btrfs/default.nix b/pkgs/development/python-modules/dissect-btrfs/default.nix
-index f1a5504d2418..f223bc6a46c6 100644
---- a/pkgs/development/python-modules/dissect-btrfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-btrfs/default.nix
-@@ -6,7 +6,6 @@
-   fetchFromGitHub,
-   google-crc32c,
-   python-lzo,
--  pythonOlder,
+diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
+index dbceefc817c0..6d2670f1aabe 100644
+--- a/pkgs/development/python-modules/dissect-ntfs/default.nix
++++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
+@@ -7,21 +7,18 @@
    setuptools,
    setuptools-scm,
-   zstandard,
-@@ -14,16 +13,14 @@
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "dissect-btrfs";
--  version = "1.7";
-+  version = "1.9";
+   pname = "dissect-ntfs";
+-  version = "3.14";
++  version = "3.15";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.11";
 -
    src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.btrfs";
+     repo = "dissect.ntfs";
      tag = version;
--    hash = "sha256-BREkGrQ1khz+uPahHeMwD0V8JytQY1K/oYa7nxP+bR0=";
-+    hash = "sha256-qOyPMDZtudrvZNlyiL16gv513zuTCd2O14Q4QwHMmoc=";
+-    hash = "sha256-C2tve1RVR8Q7t1Xz7Of1xRZH6IuLP9nL2l1cHbycFQ4=";
++    hash = "sha256-dd0AGkOXd+7VB6RIGiLoq1AFi4Uns1axW4V8MN8W7ao=";
    };
  
-   nativeBuildInputs = [
+   build-system = [
+@@ -43,6 +40,14 @@ buildPythonPackage rec {
+     "tests/test_index.py"
+   ];
+ 
++  disabledTests = [
++    # Issue with archive
++    "test_mft"
++    "test_ntfs"
++    "test_secure"
++    "test_fragmented_mft"
++  ];
++
+   meta = with lib; {
+     description = "Dissect module implementing a parser for the NTFS file system";
+     homepage = "https://github.com/fox-it/dissect.ntfs";
