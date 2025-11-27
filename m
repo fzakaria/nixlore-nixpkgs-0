@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rook-ceph: 0.9.4 -> 0.9.5
-Date: Thu, 27 Nov 2025 09:58:13 +0000
-Message-ID: <465484.merged.1764237493@nixpkgs.nixlore.dev>
-In-Reply-To: <465484@nixpkgs.nixlore.dev>
-References: <465484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.{markup,opti,ptmap,ptset,vector}: small cleaning
+Date: Thu, 27 Nov 2025 10:01:31 +0000
+Message-ID: <465516.merged.1764237691@nixpkgs.nixlore.dev>
+In-Reply-To: <465516@nixpkgs.nixlore.dev>
+References: <465516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465516
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1714483e023b6fd6d1e113e1a0e405bb3bac69ff.
+Merged into master as e7615b65d1a967e4434bc94295e6b74f6d7843ca.
