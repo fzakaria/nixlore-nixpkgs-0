@@ -1,62 +1,53 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.markup: small cleaning
-Date: Thu, 27 Nov 2025 07:32:31 +0000
-Message-ID: <465516.patch.dc0e174bbb7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ocamlPackages.opti: small cleaning
+Date: Thu, 27 Nov 2025 07:32:32 +0000
+Message-ID: <465516.patch.e38f06740a23@nixpkgs.nixlore.dev>
 In-Reply-To: <465516@nixpkgs.nixlore.dev>
 References: <465516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465516/commits/dc0e174bbb7c8f6c41bd51c809fac103437d6e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465516/commits/e38f06740a231e28b08f3fd04d7fd3e87288b666
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/markup/default.nix           | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../development/ocaml-modules/opti/default.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/markup/default.nix b/pkgs/development/ocaml-modules/markup/default.nix
-index 85a9afd80a22..4ef00e759c96 100644
---- a/pkgs/development/ocaml-modules/markup/default.nix
-+++ b/pkgs/development/ocaml-modules/markup/default.nix
-@@ -8,17 +8,15 @@
-   ounit2,
+diff --git a/pkgs/development/ocaml-modules/opti/default.nix b/pkgs/development/ocaml-modules/opti/default.nix
+index c0eec8aa06c7..31f2f91c26e5 100644
+--- a/pkgs/development/ocaml-modules/opti/default.nix
++++ b/pkgs/development/ocaml-modules/opti/default.nix
+@@ -4,23 +4,19 @@
+   buildDunePackage,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "markup";
+   pname = "opti";
    version = "1.0.3";
  
 -  useDune2 = true;
 -
-   src = fetchFromGitHub {
-     owner = "aantron";
-     repo = "markup.ml";
--    rev = version;
--    sha256 = "sha256-tsXz39qFSyL6vPYKG7P73zSEiraaFuOySL1n0uFij6k=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-tsXz39qFSyL6vPYKG7P73zSEiraaFuOySL1n0uFij6k=";
+-  minimalOCamlVersion = "4.02";
+-
+   src = fetchurl {
+-    url = "https://github.com/magnusjonsson/opti/releases/download/${version}/opti-${version}.tbz";
+-    sha256 = "ed9ba56dc06e9d2b1bf097964cc65ea37db787d4f239c13d0dd74693f5b50a1e";
++    url = "https://github.com/magnusjonsson/opti/releases/download/${finalAttrs.version}/opti-${finalAttrs.version}.tbz";
++    hash = "sha256-7ZulbcBunSsb8JeWTMZeo323h9TyOcE9DddGk/W1Ch4=";
    };
- 
-   propagatedBuildInputs = [
-@@ -27,13 +25,13 @@ buildDunePackage rec {
-   ];
- 
-   checkInputs = [ ounit2 ];
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/aantron/markup.ml/";
-     description = "Pair of best-effort parsers implementing the HTML5 and XML specifications";
--    license = licenses.mit;
--    maintainers = with maintainers; [ gal_bolle ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gal_bolle ];
+     description = "DSL to generate fast incremental C code from declarative specifications";
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.jmagnusj ];
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.jmagnusj ];
+     homepage = "https://github.com/magnusjonsson/opti";
    };
- 
 -}
 +})
