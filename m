@@ -1,15 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yte: 1.9.0 -> 1.9.3
-Date: Thu, 27 Nov 2025 15:24:05 +0000
-Message-ID: <465557.merged.1764257045@nixpkgs.nixlore.dev>
-In-Reply-To: <465557@nixpkgs.nixlore.dev>
-References: <465557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
+Date: Thu, 27 Nov 2025 15:24:53 +0000
+Message-ID: <465636.c3586439321@nixpkgs.nixlore.dev>
+In-Reply-To: <465636@nixpkgs.nixlore.dev>
+References: <465636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465557
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#issuecomment-3586439321
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f517d0d278fbba708b718083286cb29b277b60b7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465636 --package cargo-bundle`
+Commit: `768ea2dd8c7eca7dbf76455ee30e648cac32ab69`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bundle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bundle
