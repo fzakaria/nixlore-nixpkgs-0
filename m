@@ -1,21 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] onedrivegui: 1.2.2 -> 1.3.0
-Date: Thu, 27 Nov 2025 07:36:09 +0000
-Message-ID: <465519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onedrivegui: 1.2.2 -> 1.3.0
+Date: Thu, 27 Nov 2025 07:36:10 +0000
+Message-ID: <465519.patch.c9374e3fac5d@nixpkgs.nixlore.dev>
+In-Reply-To: <465519@nixpkgs.nixlore.dev>
+References: <465519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465519/commits/c9374e3fac5dd9f09309b298aaea60994499be23
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465203.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a5724ce8d6b65f246ea25e761379dccf447de9a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465519
-base-commit: 41401dd3888cc3a12da7f9b15262edb89caa1794
+ pkgs/by-name/on/onedrivegui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
+index 19439825a509..5fb289db7f84 100644
+--- a/pkgs/by-name/on/onedrivegui/package.nix
++++ b/pkgs/by-name/on/onedrivegui/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ 
+ let
+-  version = "1.2.2";
++  version = "1.3.0";
+ 
+   setupPy = writeText "setup.py" ''
+     from setuptools import setup
+@@ -36,7 +36,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "bpozdena";
+     repo = "OneDriveGUI";
+     tag = "v${version}";
+-    hash = "sha256-B563G4MfP0mjOyy9O3Iw5KSNB3PtRU7YViOT7trxTtg=";
++    hash = "sha256-Y2+5f8/v4SPO6uUnjVTaHrHcGGPEhzm2WExJvmF9M1A=";
+   };
+ 
+   build-system = with python3Packages; [
