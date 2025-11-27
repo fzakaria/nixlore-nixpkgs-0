@@ -1,21 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.3.6 -> 3.3.7
-Date: Thu, 27 Nov 2025 05:45:20 +0000
-Message-ID: <465504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eigenwallet: 3.3.6 -> 3.3.7
+Date: Thu, 27 Nov 2025 05:45:21 +0000
+Message-ID: <465504.patch.c4f6247540d0@nixpkgs.nixlore.dev>
+In-Reply-To: <465504@nixpkgs.nixlore.dev>
+References: <465504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465504/commits/c4f6247540d09b3c01c344a9bb6b3d5084f5fef1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #464868.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5946746495383d90e33187edd8075ceb3014eaf9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465504
-base-commit: fa4642c6d7921477b8f8236aa83055d4894fb1d1
+ pkgs/by-name/ei/eigenwallet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
+index 9bdb28b925dc..a2574ae9617d 100644
+--- a/pkgs/by-name/ei/eigenwallet/package.nix
++++ b/pkgs/by-name/ei/eigenwallet/package.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   name = "eigenwallet";
+-  version = "3.3.6";
++  version = "3.3.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/eigenwallet/core/releases/download/${finalAttrs.version}/eigenwallet_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-4Z7tfhpX6E7i1dov8j0czG+aDDrhUN1EtxOq2SOqILQ=";
++    hash = "sha256-F0EzdEG9/+LzINOL59wgYSvvzeTC0im8hB8UZxEphZM=";
+   };
+ 
+   nativeBuildInputs = [
