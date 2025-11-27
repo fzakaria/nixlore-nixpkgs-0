@@ -1,62 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] python313Packages.dissect-ntfs: 3.14 -> 3.15
-Date: Thu, 27 Nov 2025 19:02:35 +0000
-Message-ID: <465706.patch.e3524281f92a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] python313Packages.flow-record: 3.20 -> 3.21
+Date: Thu, 27 Nov 2025 19:02:36 +0000
+Message-ID: <465706.patch.ae1d13196fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <465706@nixpkgs.nixlore.dev>
 References: <465706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/e3524281f92abb00940f666e146352feec042ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/ae1d13196fa1e8a238b92b7177ec7a491cf4ee04
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fox-it/dissect.ntfs/releases/tag/3.15
+Changelog: https://github.com/fox-it/flow.record/releases/tag/3.21
 ---
- .../python-modules/dissect-ntfs/default.nix       | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../python-modules/flow-record/default.nix    | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
-index dbceefc817c0..6d2670f1aabe 100644
---- a/pkgs/development/python-modules/dissect-ntfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
-@@ -7,21 +7,18 @@
-   setuptools,
-   setuptools-scm,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/flow-record/default.nix b/pkgs/development/python-modules/flow-record/default.nix
+index 9900ba47f2ae..415ecd45623d 100644
+--- a/pkgs/development/python-modules/flow-record/default.nix
++++ b/pkgs/development/python-modules/flow-record/default.nix
+@@ -11,25 +11,24 @@
+   maxminddb,
+   msgpack,
+   pytest7CheckHook,
 -  pythonOlder,
+   pytz,
+   setuptools-scm,
+   setuptools,
++  structlog,
++  tqdm,
+   zstandard,
  }:
  
  buildPythonPackage rec {
-   pname = "dissect-ntfs";
--  version = "3.14";
-+  version = "3.15";
+   pname = "flow-record";
+-  version = "3.20";
++  version = "3.21";
    pyproject = true;
  
--  disabled = pythonOlder "3.11";
+-  disabled = pythonOlder "3.9";
 -
    src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.ntfs";
+     repo = "flow.record";
      tag = version;
--    hash = "sha256-C2tve1RVR8Q7t1Xz7Of1xRZH6IuLP9nL2l1cHbycFQ4=";
-+    hash = "sha256-dd0AGkOXd+7VB6RIGiLoq1AFi4Uns1axW4V8MN8W7ao=";
+-    hash = "sha256-3jXxKA+MHjKfzKqOuP0EJxVD5QPvwjWE3N4qhIEFNvM=";
++    hash = "sha256-hJZCWF81pMeHOZGc6zTA046hV1J0PNQGMlPD3mgyrRI=";
    };
  
    build-system = [
-@@ -43,6 +40,14 @@ buildPythonPackage rec {
-     "tests/test_index.py"
+@@ -52,6 +51,12 @@ buildPythonPackage rec {
+     geoip = [ maxminddb ];
+     avro = [ fastavro ] ++ fastavro.optional-dependencies.snappy;
+     splunk = [ httpx ];
++    # xlsx = [ openpyxl ]; # Not available
++    full = [
++      structlog
++      tqdm
++    ]
++    ++ optional-dependencies.compression;
+   };
+ 
+   nativeCheckInputs = [
+@@ -63,8 +68,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "flow.record" ];
+ 
+   disabledTestPaths = [
+-    # Test requires rdump
+-    "tests/test_rdump.py"
++    # Input not available
++    "tests/adapter/test_xlsx.py"
++    # Requires rdump
++    "tests/tools/test_rdump.py"
    ];
  
-+  disabledTests = [
-+    # Issue with archive
-+    "test_mft"
-+    "test_ntfs"
-+    "test_secure"
-+    "test_fragmented_mft"
-+  ];
-+
-   meta = with lib; {
-     description = "Dissect module implementing a parser for the NTFS file system";
-     homepage = "https://github.com/fox-it/dissect.ntfs";
+   disabledTests = [ "test_rdump_fieldtype_path_json" ];
