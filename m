@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-randr: build man pages
-Date: Thu, 27 Nov 2025 01:12:37 +0000
-Message-ID: <465061.merged.1764205957@nixpkgs.nixlore.dev>
-In-Reply-To: <465061@nixpkgs.nixlore.dev>
-References: <465061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/netbird: automated login using Setup Keys file
+Date: Thu, 27 Nov 2025 01:13:14 +0000
+Message-ID: <465447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465061
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdeafb6637b99c0633ee404a6d0c503e46f21ac2.
+Bot-based backport to `release-25.11`, triggered by a label in #444291.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465447
+base-commit: d8c4c665ff12d3014284e2428c919ecc2f448f4d
