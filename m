@@ -1,90 +1,45 @@
 From: "Leon Schumacher" <leonsch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] neo4j_4: init at 4.4.46
-Date: Thu, 27 Nov 2025 08:42:43 +0000
-Message-ID: <465533.patch.7cffc26be8b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] neo4j_4: abort if NEO4J_HOME isn't set
+Date: Thu, 27 Nov 2025 08:42:44 +0000
+Message-ID: <465533.patch.f8c1763f4541@nixpkgs.nixlore.dev>
 In-Reply-To: <465533@nixpkgs.nixlore.dev>
 References: <465533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465533/commits/7cffc26be8b0c544012ed36cc39350c268288467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465533/commits/f8c1763f45415b5bbd301fd2ad8398c6d26f8a1a
 X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/neo4j_4/package.nix | 65 +++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/ne/neo4j_4/package.nix
+ pkgs/by-name/ne/neo4j_4/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ne/neo4j_4/package.nix b/pkgs/by-name/ne/neo4j_4/package.nix
-new file mode 100644
-index 000000000000..651c9e529e64
---- /dev/null
+index 651c9e529e64..e6c828db0ec8 100644
+--- a/pkgs/by-name/ne/neo4j_4/package.nix
 +++ b/pkgs/by-name/ne/neo4j_4/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  coreutils,
-+  fetchzip,
-+  findutils,
-+  gawk,
-+  lib,
-+  makeWrapper,
-+  openjdk11,
-+  stdenvNoCC,
-+  versionCheckHook,
-+  which,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "neo4j";
-+  version = "4.4.46";
+@@ -42,13 +42,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+             which
+           ]
+         } \
+-        --set JAVA_HOME ${openjdk11}
++        --set JAVA_HOME ${openjdk11} \
++        --run '
++          if [ ! -v NEO4J_HOME ]; then
++            echo "error: NEO4J_HOME must be set!" >&2
++            exit 1
++          fi'
+     done
+ 
+     runHook postInstall
+   '';
+ 
++  env.NEO4J_HOME = "/tmp/neo4j";
 +
-+  src = fetchzip {
-+    url = "https://neo4j.com/artifact.php?name=neo4j-community-${finalAttrs.version}-unix.tar.gz";
-+    hash = "sha256-qeA6lP8gqvwtJSMdJgJ0Iy2MMrtGhhUIOa4A6traSNg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share/neo4j}
-+    cp -R * $out/share/neo4j
-+
-+    for NEO4J_SCRIPT in neo4j neo4j-admin cypher-shell; do
-+      f="$out/share/neo4j/bin/$NEO4J_SCRIPT"
-+      patchShebangs "$f"
-+      makeWrapper "$f" "$out/bin/$NEO4J_SCRIPT" \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            coreutils
-+            findutils
-+            gawk
-+            openjdk11
-+            which
-+          ]
-+        } \
-+        --set JAVA_HOME ${openjdk11}
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Highly scalable, robust (fully ACID) native graph database";
-+    homepage = "https://neo4j.com";
-+    changelog = "https://neo4j.com/release-notes/database/neo4j-${finalAttrs.version}";
-+    downloadPage = "https://neo4j.com/deployment-center";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.eleonora ];
-+    mainProgram = "neo4j";
-+  };
-+})
+   nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckKeepEnvironment = [ "NEO4J_HOME" ];
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
