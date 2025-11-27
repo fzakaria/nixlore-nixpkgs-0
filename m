@@ -1,53 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] python313Packages.acquire: 3.20.1 -> 3.21
-Date: Thu, 27 Nov 2025 19:02:22 +0000
-Message-ID: <465706@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] python313Packages.dissect-cstruct: 4.5 -> 4.7
+Date: Thu, 27 Nov 2025 19:02:23 +0000
+Message-ID: <465706.patch.2bfe803a48d2@nixpkgs.nixlore.dev>
+In-Reply-To: <465706@nixpkgs.nixlore.dev>
+References: <465706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/2bfe803a48d21b093235b67975b83c074b65f77b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/fox-it/dissect.cstruct/compare/4.5...4.7
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/fox-it/dissect.cstruct/releases/tag/4.7
 ---
+ .../development/python-modules/dissect-cstruct/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465706
-base-commit: ffe72c37cd240ca7043055765c1ae22678ce4638
+diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
+index 7b27df5d45c5..e211bcb3f19c 100644
+--- a/pkgs/development/python-modules/dissect-cstruct/default.nix
++++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
+@@ -5,21 +5,18 @@
+   setuptools,
+   setuptools-scm,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dissect-cstruct";
+-  version = "4.5";
++  version = "4.7";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "fox-it";
+     repo = "dissect.cstruct";
+     tag = version;
+-    hash = "sha256-2n7y6nHt7gJtJeJIKpobiC7A+dnD6O/o+psinfOnvT8=";
++    hash = "sha256-eEaKGFpArg0p3+/I2dH3mQ+eNIVJ8KsUbRcw4Ecrl7g=";
+   };
+ 
+   build-system = [
