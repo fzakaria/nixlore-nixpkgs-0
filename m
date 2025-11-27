@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/agda: Keep `passthru` in `mkDerivation`
-Date: Thu, 27 Nov 2025 22:46:38 +0000
-Message-ID: <465615.r3517043404@nixpkgs.nixlore.dev>
-In-Reply-To: <465615@nixpkgs.nixlore.dev>
-References: <465615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.39.2 -> 1.40.0
+Date: Thu, 27 Nov 2025 22:46:53 +0000
+Message-ID: <465580.merged.1764283613@nixpkgs.nixlore.dev>
+In-Reply-To: <465580@nixpkgs.nixlore.dev>
+References: <465580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465615#pullrequestreview-3517043404
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465580
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Merged into master as 835872e797bbedb6814542faf9cab32fc054dc28.
