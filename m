@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mike Kusold" <git@mikekusold.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mne: 1.10.2 -> 1.11.0
-Date: Thu, 27 Nov 2025 06:44:20 +0000
-Message-ID: <465513.patch.85b26b33c6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <465513@nixpkgs.nixlore.dev>
-References: <465513@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] fixup! nixos/tailscale-service: init Tailscale Service configuration module
+Date: Thu, 27 Nov 2025 06:44:21 +0000
+Message-ID: <465512.patch.b63587b4e232@nixpkgs.nixlore.dev>
+In-Reply-To: <465512@nixpkgs.nixlore.dev>
+References: <465512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465513/commits/85b26b33c6ad59850b8f3961616dae73757529fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512/commits/b63587b4e2323150ceb35cc191b1af119b193521
+X-GitHub-Login: kusold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mne/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/tailscale-services.nix         | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mne/default.nix b/pkgs/development/python-modules/mne/default.nix
-index 1a55f3a2a85f..f7373adc6c7c 100644
---- a/pkgs/development/python-modules/mne/default.nix
-+++ b/pkgs/development/python-modules/mne/default.nix
-@@ -28,7 +28,7 @@
+diff --git a/nixos/modules/services/networking/tailscale-services.nix b/nixos/modules/services/networking/tailscale-services.nix
+index e6c70bd2ac6b..dd8502ef3174 100644
+--- a/nixos/modules/services/networking/tailscale-services.nix
++++ b/nixos/modules/services/networking/tailscale-services.nix
+@@ -69,9 +69,11 @@ let
+     pkgs.writeShellScript "tailscale-service-${serviceName}" ''
+       set -e
  
- buildPythonPackage rec {
-   pname = "mne";
--  version = "1.10.2";
-+  version = "1.11.0";
-   pyproject = true;
+-      # Wait for tailscaled to be ready
++      # Wait for tailscaled to be ready with exponential backoff
+       echo "Waiting for tailscaled to be ready..."
+-      for i in {1..30}; do
++      max_wait_attempts=15
++      wait_attempt=1
++      while [ $wait_attempt -le $max_wait_attempts ]; do
+         if ${tailscaleBin} status --json >/dev/null 2>&1; then
+           STATE=$(${tailscaleBin} status --json | ${pkgs.jq}/bin/jq -r '.BackendState')
+           if [ "$STATE" = "Running" ]; then
+@@ -79,11 +81,20 @@ let
+             break
+           fi
+         fi
+-        if [ $i -eq 30 ]; then
+-          echo "Timeout waiting for tailscaled to be ready."
++
++        if [ $wait_attempt -eq $max_wait_attempts ]; then
++          echo "Timeout waiting for tailscaled to be ready after $max_wait_attempts attempts."
+           exit 1
+         fi
+-        sleep 1
++
++        # Exponential backoff: 2^(attempt-1) seconds, capped at 16 seconds
++        delay=$((2 ** ($wait_attempt - 1)))
++        if [ $delay -gt 16 ]; then
++          delay=16
++        fi
++        echo "Tailscaled not ready, waiting $delay seconds (attempt $wait_attempt/$max_wait_attempts)..."
++        sleep $delay
++        wait_attempt=$((wait_attempt + 1))
+       done
  
-   disabled = pythonOlder "3.10";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "mne-tools";
-     repo = "mne-python";
-     tag = "v${version}";
--    hash = "sha256-K99yjWpX7rt6Isp0ao0NJcUu7GBRNKVz2i+xVt2HBNY=";
-+    hash = "sha256-lssSHlWUj3TU0F/31jTFc+oFdBx1C+9aolee6M8mJtw=";
-   };
- 
-   postPatch = ''
+       # Function to run a command with retry on etag conflicts
