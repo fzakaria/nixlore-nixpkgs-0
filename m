@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
-Date: Thu, 27 Nov 2025 19:23:44 +0000
-Message-ID: <465711.patch.453b42a0071a@nixpkgs.nixlore.dev>
-In-Reply-To: <465711@nixpkgs.nixlore.dev>
-References: <465711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.htpy: init 25.12.0
+Date: Thu, 27 Nov 2025 19:25:13 +0000
+Message-ID: <465708.rc2569833462@nixpkgs.nixlore.dev>
+In-Reply-To: <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
+References: <465708@nixpkgs.nixlore.dev> <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465711/commits/453b42a0071aa29646e50eeb2e744d9cb939b5a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465708#discussion_r2569833462
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datalad-gooey/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/htpy/default.nix b/pkgs/development/python-modules/htpy/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "htpy";
+> +  version = "25.10.0";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.10";
+> +
+> +  src = fetchPypi {
 
-diff --git a/pkgs/development/python-modules/datalad-gooey/default.nix b/pkgs/development/python-modules/datalad-gooey/default.nix
-index aa3fbd19957e..091f82ba47df 100644
---- a/pkgs/development/python-modules/datalad-gooey/default.nix
-+++ b/pkgs/development/python-modules/datalad-gooey/default.nix
-@@ -17,7 +17,7 @@
- buildPythonPackage {
-   pname = "datalad-gooey";
-   # many bug fixes on `master` but no new release
--  version = "unstable-2024-02-20";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Git sources are preferred, unless the repo doesn't tag properly, and this repo does have proper tags here
