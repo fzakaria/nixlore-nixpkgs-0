@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] onedrivegui: 1.2.2 -> 1.3.0
-Date: Thu, 27 Nov 2025 07:51:25 +0000
-Message-ID: <465518.c3584568936@nixpkgs.nixlore.dev>
-In-Reply-To: <465518@nixpkgs.nixlore.dev>
-References: <465518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] onedrivegui: 1.2.2 -> 1.3.0
+Date: Thu, 27 Nov 2025 07:51:27 +0000
+Message-ID: <465519.c3584569011@nixpkgs.nixlore.dev>
+In-Reply-To: <465519@nixpkgs.nixlore.dev>
+References: <465519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465518#issuecomment-3584568936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465519#issuecomment-3584569011
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PhiliPdB is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: PhiliPdB is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
