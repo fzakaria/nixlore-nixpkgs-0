@@ -1,27 +1,28 @@
-From: "kusold" <kusold@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/tailscale-services: init Tailscale Service configuration module
-Date: Thu, 27 Nov 2025 18:29:35 +0000
-Message-ID: <465512.rc2569739643@nixpkgs.nixlore.dev>
-In-Reply-To: <465512.patch.a43a31d2774e@nixpkgs.nixlore.dev>
-References: <465512@nixpkgs.nixlore.dev> <465512.patch.a43a31d2774e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocm: 1.0.8 -> 1.0.9
+Date: Thu, 27 Nov 2025 18:32:33 +0000
+Message-ID: <465462.c3586999474@nixpkgs.nixlore.dev>
+In-Reply-To: <465462@nixpkgs.nixlore.dev>
+References: <465462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512#discussion_r2569739643
-X-GitHub-Login: kusold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465462#issuecomment-3586999474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale-services.nix b/nixos/modules/services/networking/tailscale-services.nix
-> @@ -0,0 +1,280 @@
-> [...]
-> +
-> +  # Filter enabled services
-> +  enabledServices = filterAttrs (_: serviceCfg: serviceCfg.enable) cfg;
-> +in
-> +{
-> +  meta.maintainers = with maintainers; [
-> +    kusold
-> +  ];
+@jfchevrette wants to merge this PR.
 
-@martinbaillie and @mfrw would you be interested in also becoming maintainers of this module? Logically it makes sense to me to have the `services.tailscale` maintainers be able to modify this module since they are closely related.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jfchevrette is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jfchevrette is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
