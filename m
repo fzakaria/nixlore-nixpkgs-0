@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwsafe: 1.22.0fp -> 1.23.0
-Date: Thu, 27 Nov 2025 10:12:30 +0000
-Message-ID: <465555.patch.90285942a697@nixpkgs.nixlore.dev>
-In-Reply-To: <465555@nixpkgs.nixlore.dev>
-References: <465555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oink: fix eval
+Date: Thu, 27 Nov 2025 10:15:36 +0000
+Message-ID: <465502.r3514437359@nixpkgs.nixlore.dev>
+In-Reply-To: <465502@nixpkgs.nixlore.dev>
+References: <465502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465555/commits/90285942a69759021043f95a63bd4def343d62bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465502#pullrequestreview-3514437359
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pw/pwsafe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pw/pwsafe/package.nix b/pkgs/by-name/pw/pwsafe/package.nix
-index 0a8d24d23336..d0c29c13d75a 100644
---- a/pkgs/by-name/pw/pwsafe/package.nix
-+++ b/pkgs/by-name/pw/pwsafe/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pwsafe";
--  version = "1.22.0fp"; # do NOT update to 3.x Windows releases
-+  version = "1.23.0"; # do NOT update to 3.x Windows releases
- 
-   src = fetchFromGitHub {
-     owner = "pwsafe";
-     repo = "pwsafe";
-     rev = version;
--    hash = "sha256-oVhpdJPpGNMqL1y67Kv3osa1Cx5YM8SyaNuRWeMfd9g=";
-+    hash = "sha256-54cwQZi93p32JxxLc2Mql2XbJPvwqA2Rfne5G+5i6eU=";
-   };
- 
-   strictDeps = true;
+the module works as expected with this change
+
+Reviewed-by: michaelBelsanti <michaelBelsanti@users.noreply.github.com>
