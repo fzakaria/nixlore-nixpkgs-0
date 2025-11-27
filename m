@@ -1,90 +1,50 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "maresb" <maresb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] micromamba: simplify as a wrapper over mamba-cpp
-Date: Thu, 27 Nov 2025 10:54:03 +0000
-Message-ID: <460788.c3585230714@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 12:45:58 +0000
+Message-ID: <460788.c3585678996@nixpkgs.nixlore.dev>
 In-Reply-To: <460788@nixpkgs.nixlore.dev>
 References: <460788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460788#issuecomment-3585230714
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460788#issuecomment-3585678996
+X-GitHub-Login: maresb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the symlink breaks the mamba initialization script. This can be difficult to test on a computer that is already setup for mamba. But inside a container:
+Oh, great catch @truh! I'm new here, so your detailed instructions for how to reproduce this were very educational. I confirm, and I understand what the problem is, but not yet how to solve it.
 
-```
-jakob@ ~/R/nixpkgs> podman run -v $PWD:/nixpkgs -it nixos/nix                                                                                                                                        8fc78541fa13
-bash-5.2# cd /nixpkgs/
-bash-5.2# nix shell --extra-experimental-features 'nix-command flakes' .#micromamba
-bash-5.2# micromamba activate
+For context, micromamba can't run as an ordinary process because `micromamba activate` modifies the user's shell. Specifically, under ordinary circumstances, shell commands run in a subprocess, and everything like environment variables is scoped to that subprocess, giving the parent shell protection and isolation. The `micromamba activate` command is a hack where you clobber the `micromamba` executable resolution by introducing a Bash function of the same name. This function usually acts as a pass-through to the executable, but it monitors for the `activate` subcommand and in that case it calls `micromamba` for commands to exec in the current shell.
 
-'mamba' is running as a subprocess and can't modify the parent shell.
-Thus you must initialize your shell before using activate and deactivate.
+The process of setting up this Bash function is called "initialization" in micromamba parlance. The text of the initialization script is available via the command `micromamba shell hook --shell bash`. Running `micromamba init` modifies your `~/.bashrc` to set up this Bash function for future shells, while the `eval "$(micromamba shell hook --shell bash)"` sets up the wrapper for the current shell.
 
-To initialize the current bash shell, run:
-    $ eval "$(mamba shell hook --shell bash)"
-and then activate or deactivate with:
-    $ mamba activate
-To automatically initialize all future (bash) shells, run:
-    $ mamba shell init --shell bash --root-prefix=~/.local/share/mamba
-If your shell was already initialized, reinitialize your shell with:
-    $ mamba shell reinit --shell bash
-Otherwise, this may be an issue. In the meantime you can run commands. See:
-    $ mamba run --help
+Inspecting the init script by looking at the output of `micromamba shell hook --shell bash`, we see the following snippet:
 
-Supported shells are {bash, zsh, csh, posix, xonsh, cmd.exe, powershell, fish, nu}.
-critical libmamba Shell not initialized
-bash-5.2# eval "$(mamba shell hook --shell bash)"
-bash: mamba: command not found
-bash-5.2# eval "$(micromamba shell hook --shell bash)"
-bash-5.2# micromamba activate
+```bash
+# We need to define a function with the same name as the executable to be called by the user.
+# There is no way to register it dynamically without relying on hacks or eval.
+__exe_name="$(basename "/nix/store/9rr5f795by37z3q33jayq0nwglbjkjji-mamba-cpp-2.3.3/bin/mamba")"
+__exe_name="${__exe_name%.*}"
 
-'mamba' is running as a subprocess and can't modify the parent shell.
-Thus you must initialize your shell before using activate and deactivate.
-
-To initialize the current bash shell, run:
-    $ eval "$(mamba shell hook --shell bash)"
-and then activate or deactivate with:
-    $ mamba activate
-To automatically initialize all future (bash) shells, run:
-    $ mamba shell init --shell bash --root-prefix=~/.local/share/mamba
-If your shell was already initialized, reinitialize your shell with:
-    $ mamba shell reinit --shell bash
-Otherwise, this may be an issue. In the meantime you can run commands. See:
-    $ mamba run --help
-
-Supported shells are {bash, zsh, csh, posix, xonsh, cmd.exe, powershell, fish, nu}.
-critical libmamba Shell not initialized
+case "${__exe_name}" in
+    micromamba)
+        micromamba() {
+            __mamba_wrap "$@"
+        }
+        ;;
+    mamba)
+        mamba() {
+            __mamba_wrap "$@"
+        }
+        ;;
+    *)
+        echo "Error unknown MAMBA_EXE: \"/nix/store/9rr5f795by37z3q33jayq0nwglbjkjji-mamba-cpp-2.3.3/bin/mamba\", filename must be mamba or micromamba" 1>&2
+        ;;
+esac
 ```
 
-This problem doesn't occur when you copy the executable instead of symlinking it.
+This detects whether the Bash function should be `mamba` or `micromamba` based on the basename of the resolved symlink, which in this case is `mamba`. Thus `mamba activate` will work, but unfortunately `micromamba` will not. As for why we're seeing the resolved name from `micromamba init`, that seems to come down to `fs::read_symlink("/proc/self/exe")` [here](https://github.com/mamba-org/mamba/blob/c6418117fe7e75175528a8188153324e79941c12/libmamba/src/core/util_os.cpp#L105).
 
+I don't have any clever ideas for how to make a symlink work.
 
-```
-bash-5.2# cd /nixpkgs/
-bash-5.2# nix shell --extra-experimental-features 'nix-command flakes' .#micromamba
-warning: Git tree '/nixpkgs' is dirty
-bash-5.2# micromamba activate
-
-'micromamba' is running as a subprocess and can't modify the parent shell.
-Thus you must initialize your shell before using activate and deactivate.
-
-To initialize the current bash shell, run:
-    $ eval "$(micromamba shell hook --shell bash)"
-and then activate or deactivate with:
-    $ micromamba activate
-To automatically initialize all future (bash) shells, run:
-    $ micromamba shell init --shell bash --root-prefix=~/.local/share/mamba
-If your shell was already initialized, reinitialize your shell with:
-    $ micromamba shell reinit --shell bash
-Otherwise, this may be an issue. In the meantime you can run commands. See:
-    $ micromamba run --help
-
-Supported shells are {bash, zsh, csh, posix, xonsh, cmd.exe, powershell, fish, nu}.
-critical libmamba Shell not initialized
-bash-5.2# eval "$(micromamba shell hook --shell bash)"
-bash-5.2# micromamba activate
-(base) bash-5.2#
-```
+**Given that the executable is only 2MB, wouldn't copying instead of a symlink be acceptable?**
