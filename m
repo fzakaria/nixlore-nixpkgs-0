@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakemake: 9.13.7 -> 9.14.0
-Date: Thu, 27 Nov 2025 19:21:01 +0000
-Message-ID: <465709.patch.1d58e50ab86f@nixpkgs.nixlore.dev>
-In-Reply-To: <465709@nixpkgs.nixlore.dev>
-References: <465709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.htpy: init 25.12.0
+Date: Thu, 27 Nov 2025 19:21:59 +0000
+Message-ID: <465708.rc2569827827@nixpkgs.nixlore.dev>
+In-Reply-To: <465708.rc2569819103@nixpkgs.nixlore.dev>
+References: <465708@nixpkgs.nixlore.dev> <465708.rc2569819103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465709/commits/1d58e50ab86fd8c2f16612036a7fc33bc0b3d8cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465708#discussion_r2569827827
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snakemake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/htpy/default.nix b/pkgs/development/python-modules/htpy/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  pythonImportsCheck = [ "htpy" ];
+> +
+> +  meta = with lib; {
+> +    description = "Generate HTML in Python without a template language";
+> +    license = licenses.mit;
+> +    homepage = "https://htpy.dev";
+> +    maintainers = with maintainers; [ dunderrrrrr ];
+> +  };
 
-diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
-index d91a307ba777..00489e42f100 100644
---- a/pkgs/by-name/sn/snakemake/package.nix
-+++ b/pkgs/by-name/sn/snakemake/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "9.13.7";
-+  version = "9.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = "snakemake";
-     tag = "v${version}";
--    hash = "sha256-hYITdHXV5qRmxXOTHnUgkR9xVXOyqP470a8zOhlCoLo=";
-+    hash = "sha256-XkPzv6W/SsF92V8hvs7+SQ+o7QeP9Sne3pvZyy8YBlA=";
-   };
- 
-   postPatch = ''
+also the [only executable](https://github.com/pelme/htpy/blob/54fc390ead71fd84265e31513d481c584473955d/pyproject.toml#L60-L61) must be set as `meta.mainProgram`
