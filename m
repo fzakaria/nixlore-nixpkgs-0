@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.43.2 -> 1.44.2
-Date: Thu, 27 Nov 2025 13:41:36 +0000
-Message-ID: <465574.c3585932900@nixpkgs.nixlore.dev>
-In-Reply-To: <465574@nixpkgs.nixlore.dev>
-References: <465574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-all-features: 1.11.0 -> 1.12.0
+Date: Thu, 27 Nov 2025 13:41:39 +0000
+Message-ID: <465587.c3585933221@nixpkgs.nixlore.dev>
+In-Reply-To: <465587@nixpkgs.nixlore.dev>
+References: <465587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465574#issuecomment-3585932900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465587#issuecomment-3585933221
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
