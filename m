@@ -1,10 +1,12 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pfsshell: 1.1.1 -> 1.1.1-unstable-2025-07-13
-Date: Thu, 27 Nov 2025 15:30:56 +0000
-Message-ID: <465645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pfsshell: 1.1.1 -> 1.1.1-unstable-2025-07-13
+Date: Thu, 27 Nov 2025 15:30:57 +0000
+Message-ID: <465645.patch.10b726cf79d7@nixpkgs.nixlore.dev>
+In-Reply-To: <465645@nixpkgs.nixlore.dev>
+References: <465645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465645/commits/10b726cf79d727a2e8a8e50f415fbdcb2467b623
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,53 @@ Content-Transfer-Encoding: 8bit
 remove disabled hardening and build pfsfuse to mount ps2 pfs images as a file system
 
 1.1.1 release is almost 5 years old but development has continued
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pf/pfsshell/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465645
-base-commit: 61f8a5c6968cc0b9ac2932d98cd6438830450ad0
+diff --git a/pkgs/by-name/pf/pfsshell/package.nix b/pkgs/by-name/pf/pfsshell/package.nix
+index 88373f689c6f..b1356ef647af 100644
+--- a/pkgs/by-name/pf/pfsshell/package.nix
++++ b/pkgs/by-name/pf/pfsshell/package.nix
+@@ -1,30 +1,34 @@
+ {
++  cmake,
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fuse,
+   meson,
+   ninja,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.1.1";
++  version = "1.1.1-unstable-2025-07-13";
+   pname = "pfsshell";
+ 
+   src = fetchFromGitHub {
+-    owner = "uyjulian";
++    owner = "ps2homebrew";
+     repo = "pfsshell";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "0cr91al3knsbfim75rzl7rxdsglcc144x0nizn7q4jx5cad3zbn8";
++    rev = "8192de3907a05bb1844afcb1ae490179a38d4ed6";
++    fetchSubmodules = true;
++    hash = "sha256-drQNnCIqwM+Lnix5LewkD2ov8G6Mbu60xVKQKvCFbPY=";
+   };
+ 
+   nativeBuildInputs = [
++    fuse
+     meson
+     ninja
++    pkg-config
+   ];
+ 
+-  # Build errors since 1.1.1 when format hardening is enabled:
+-  #   cc1: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]
+-  hardeningDisable = [ "format" ];
++  mesonFlags = [ (lib.mesonBool "enable_pfsfuse" true) ];
+ 
+   meta = {
+     inherit (finalAttrs.src.meta) homepage;
