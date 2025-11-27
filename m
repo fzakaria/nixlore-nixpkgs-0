@@ -1,55 +1,38 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform-providers: sap-cloud-infrastructure_sci: init, sapcc_ccloud: delete
-Date: Thu, 27 Nov 2025 08:16:32 +0000
-Message-ID: <465529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers.sap-cloud-infrastructure_sci: init at 2.2.0
+Date: Thu, 27 Nov 2025 08:16:33 +0000
+Message-ID: <465529.patch.38c914080dc0@nixpkgs.nixlore.dev>
+In-Reply-To: <465529@nixpkgs.nixlore.dev>
+References: <465529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465529/commits/38c914080dc09dae06669fd6bdb3c7624db84cfb
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This provider has moved to [SAP-cloud-infrastructure/sci](https://registry.terraform.io/providers/SAP-cloud-infrastructure/sci). Please update your configurations to point to the new provider.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../cluster/terraform-providers/providers.json           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465529
-base-commit: ee2162fc512175b9b953a1c391bf1b6aa5543ca5
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index b0a917ddabe4..137edce6ce67 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1155,6 +1155,15 @@
+     "spdx": "Apache-2.0",
+     "vendorHash": "sha256-b1ziyrDKVUbTrN31t1IRFcK8EjsDSBP4FfArPkHKlBc="
+   },
++  "sap-cloud-infrastructure_sci": {
++    "hash": "sha256-kaN08pFrWdTJ4V1gzFfFwb5sHpLBGVJ34GlXIjZddr4=",
++    "homepage": "https://registry.terraform.io/providers/sap-cloud-infrastructure/sci",
++    "owner": "SAP-cloud-infrastructure",
++    "repo": "terraform-provider-sci",
++    "rev": "v2.2.0",
++    "spdx": "MPL-2.0",
++    "vendorHash": "sha256-vA195MDvuiIacKMO0BTz6/OK4bVfVdonbg92iCzrrQc="
++  },
+   "sap_btp": {
+     "hash": "sha256-55SNzeOaMyaidEbCjGPNF20qhQgddNHOl2xNqd7OZU4=",
+     "homepage": "https://registry.terraform.io/providers/SAP/btp",
