@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] typora: 1.12.3 -> 1.12.4
-Date: Thu, 27 Nov 2025 02:05:21 +0000
-Message-ID: <465464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: 1.12.3 -> 1.12.4
+Date: Thu, 27 Nov 2025 02:05:22 +0000
+Message-ID: <465334.c3583928309@nixpkgs.nixlore.dev>
+In-Reply-To: <465334@nixpkgs.nixlore.dev>
+References: <465334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465334#issuecomment-3583928309
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465334.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465464
-base-commit: cff86c82d54b63c8c9a95b56432062d107fb0265
+Successfully created backport PR for `release-25.11`:
+- #465464
