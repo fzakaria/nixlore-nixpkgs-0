@@ -1,48 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.gradio: 5.38.2 -> 5.49.1
-Date: Thu, 27 Nov 2025 18:54:01 +0000
-Message-ID: <462866.c3587039398@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 18:54:33 +0000
+Message-ID: <462866.r3516676091@nixpkgs.nixlore.dev>
 In-Reply-To: <462866@nixpkgs.nixlore.dev>
 References: <462866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462866#issuecomment-3587039398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462866#pullrequestreview-3516676091
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462866`
-Commit: `defcf8cb9cb46b620313c6a464da84036b858098`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.gradio
-- python313Packages.gradio-client
-- python313Packages.gradio-client.dist
-- python313Packages.gradio-pdf
-- python313Packages.gradio-pdf.dist
-- python313Packages.gradio.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- rembg
-- rembg.dist
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
