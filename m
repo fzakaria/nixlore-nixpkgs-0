@@ -1,56 +1,65 @@
-From: "42LoCo42" <42LoCo42@users.noreply.github.com>
+From: "Leon Schumacher" <leonsch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pspy: init at 1.2.1
-Date: Thu, 27 Nov 2025 14:31:58 +0000
-Message-ID: <465624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pspy: init at 1.2.1
+Date: Thu, 27 Nov 2025 14:31:59 +0000
+Message-ID: <465624.patch.f42829a8f34e@nixpkgs.nixlore.dev>
+In-Reply-To: <465624@nixpkgs.nixlore.dev>
+References: <465624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624/commits/f42829a8f34e8d6cf3f101c11cb8c01ed5665f1e
 X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds pspy, a tool for Linux that logs newly created processes without requiring root.
-Since it's supposed to be copied to any target machine, I'm building a static binary here.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ps/pspy/package.nix | 40 ++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ps/pspy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465624
-base-commit: fabb3c3a61523727140c45b94b012cdeda462844
+diff --git a/pkgs/by-name/ps/pspy/package.nix b/pkgs/by-name/ps/pspy/package.nix
+new file mode 100644
+index 000000000000..8e134fe25dc1
+--- /dev/null
++++ b/pkgs/by-name/ps/pspy/package.nix
+@@ -0,0 +1,40 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++}:
++buildGoModule (finalAttrs: {
++  pname = "pspy";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "DominicBreuker";
++    repo = "pspy";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7R4Tp0Q7wjAuTDukiehtRZOcTABr0YTnvrod9Jdwjok=";
++  };
++
++  env.CGO_ENABLED = "0";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  # the various TestStart* tests defined in $src/internal/pspy/pspy_test.go
++  # can in rare cases hit a race condition
++  # ("Did not get message in time" or "Wrong message")
++  checkFlags = [ "-skip=^TestStart" ];
++
++  vendorHash = "sha256-mgAsy2ufMDNpeCXG/cZ10zdmzFoGfcpCzPWIABnvJWU=";
++
++  meta = with lib; {
++    description = "Monitor linux processes without root permissions";
++    homepage = "https://github.com/DominicBreuker/pspy";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ eleonora ];
++    mainProgram = "pspy";
++  };
++})
