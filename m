@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.5a -> 3.6
-Date: Thu, 27 Nov 2025 06:38:01 +0000
-Message-ID: <465187.c3584404165@nixpkgs.nixlore.dev>
-In-Reply-To: <465187@nixpkgs.nixlore.dev>
-References: <465187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.51.1 -> 0.52.1
+Date: Thu, 27 Nov 2025 06:41:07 +0000
+Message-ID: <465359.c3584410502@nixpkgs.nixlore.dev>
+In-Reply-To: <465359@nixpkgs.nixlore.dev>
+References: <465359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465187#issuecomment-3584404165
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465359#issuecomment-3584410502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have these sessions been created with the previous version and you try to attach them with the new version? Because that has been an issue with all terminal multiplexers (zellij has the same "issue"), and I think there's nothing we can do about that, at least not on the packaging side of things.
+@Anninzy wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Anninzy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
