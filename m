@@ -1,51 +1,63 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.succulent: refactor
-Date: Thu, 27 Nov 2025 18:52:36 +0000
-Message-ID: <465701.patch.c200b14893d3@nixpkgs.nixlore.dev>
-In-Reply-To: <465701@nixpkgs.nixlore.dev>
-References: <465701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.yaramod: fix build with cmake 4
+Date: Thu, 27 Nov 2025 18:53:12 +0000
+Message-ID: <465697.c3587038142@nixpkgs.nixlore.dev>
+In-Reply-To: <465697@nixpkgs.nixlore.dev>
+References: <465697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465701/commits/c200b14893d35465c8fce9bf29e47b238c3fdfee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465697#issuecomment-3587038142
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/succulent/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result for [#465697](https://github.com/NixOS/nixpkgs/pull/465697)
 
-diff --git a/pkgs/development/python-modules/succulent/default.nix b/pkgs/development/python-modules/succulent/default.nix
-index 02fbfd792c2d..b542f80e409c 100644
---- a/pkgs/development/python-modules/succulent/default.nix
-+++ b/pkgs/development/python-modules/succulent/default.nix
-@@ -29,11 +29,11 @@ buildPythonPackage rec {
-     "numpy"
-   ];
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     flask
-     lxml
-     numpy
-@@ -45,11 +45,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "succulent" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Collect POST requests";
-     homepage = "https://github.com/firefly-cpp/succulent";
-     changelog = "https://github.com/firefly-cpp/succulent/releases/tag/${src.tag}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ firefly-cpp ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ firefly-cpp ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465697`
+Commit: [`f066a321c2066834228e0903d7440626ead1f9e6`](https://github.com/NixOS/nixpkgs/commit/f066a321c2066834228e0903d7440626ead1f9e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f066a321c2066834228e0903d7440626ead1f9e6..pull/465697/head))
+Merge: [`ead368af9709f704dfae1f6a3c55f953b98eef1d`](https://github.com/NixOS/nixpkgs/commit/ead368af9709f704dfae1f6a3c55f953b98eef1d)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/19745337329
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yaramod
+- python312Packages.yaramod.dist
+- python313Packages.yaramod
+- python313Packages.yaramod.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yaramod
+- python312Packages.yaramod.dist
+- python313Packages.yaramod
+- python313Packages.yaramod.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yaramod
+- python312Packages.yaramod.dist
+- python313Packages.yaramod
+- python313Packages.yaramod.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yaramod
+- python312Packages.yaramod.dist
+- python313Packages.yaramod
+- python313Packages.yaramod.dist
