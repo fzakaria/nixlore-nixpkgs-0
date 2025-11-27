@@ -1,97 +1,30 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libguestfs-with-appliance: switch fixed appliance from `libguestfs-appliance-fedora` to `libguestfs-appliance-nixos`
-Date: Thu, 27 Nov 2025 12:22:15 +0000
-Message-ID: <465581.patch.719c6079319b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add libguestfs appliance nixos
+Date: Thu, 27 Nov 2025 12:23:28 +0000
+Message-ID: <465581.c3585587744@nixpkgs.nixlore.dev>
 In-Reply-To: <465581@nixpkgs.nixlore.dev>
 References: <465581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465581/commits/719c6079319b0490f932d00198e16180be276e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465581#issuecomment-3585587744
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../li/libguestfs-with-appliance/package.nix  | 26 ++-----------------
- pkgs/by-name/li/libguestfs/package.nix        | 25 +++++++++++++++---
- 2 files changed, 23 insertions(+), 28 deletions(-)
+The resulting `root` images are fairly minimal:
+```
+$ file $(realpath ./result)/kernel
+/nix/store/a6awrpsi5gr09pld9jlym7j18a5m36vk-libguestfs-appliance-nixos-1.0.0/kernel: Linux kernel ARM64 boot executable Image, little-endian, 4K pages
 
-diff --git a/pkgs/by-name/li/libguestfs-with-appliance/package.nix b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
-index b8764514a3ee..7584db1ad284 100644
---- a/pkgs/by-name/li/libguestfs-with-appliance/package.nix
-+++ b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
-@@ -1,28 +1,6 @@
- {
--  lib,
-   libguestfs,
--  libguestfs-appliance-fedora,
-+  libguestfs-appliance-nixos,
- }:
- 
--let
--  appliance = libguestfs-appliance-fedora;
--  # check explicit forward compatibility declaration:
--  # then do not warn if older appliance if known to work fine with newer libguestfs
--  libguestfsCompatible =
--    if lib.hasAttr "libguestfsCompatible" appliance then
--      appliance.libguestfsCompatible libguestfs
--    else
--      false;
--in
--# https://github.com/NixOS/nixpkgs/issues/280881
--lib.warnIf
--  (
--    builtins.compareVersions (lib.versions.majorMinor libguestfs.version) (
--      lib.versions.majorMinor appliance.version
--    ) > 0
--    && !libguestfsCompatible
--  )
--  "libguestfs has a different version than ${appliance.pname} (${libguestfs.version} > ${appliance.version}), runtime errors may occur!"
--
--  libguestfs.override
--  { inherit appliance; }
-+libguestfs.override { appliance = libguestfs-appliance-nixos; }
-diff --git a/pkgs/by-name/li/libguestfs/package.nix b/pkgs/by-name/li/libguestfs/package.nix
-index de1c64979b86..749244f7ec82 100644
---- a/pkgs/by-name/li/libguestfs/package.nix
-+++ b/pkgs/by-name/li/libguestfs/package.nix
-@@ -149,9 +149,24 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     mv "$out/lib/ocaml/guestfs" "$OCAMLFIND_DESTDIR/guestfs"
-     for bin in $out/bin/*; do
--      wrapProgram "$bin" \
--        --prefix PATH     : "$out/bin:${hivex}/bin:${qemu}/bin" \
--        --prefix PERL5LIB : "$out/${perlPackages.perl.libPrefix}"
-+      ${
-+        # the fixed appliance built from NixOS requires `init=` to be
-+        # specified for a successful boot and unlike FHS systems, we
-+        # cannot use `init=/` so this is our way of specifying `init=`
-+        if (appliance ? appendToCmdline) then
-+          ''
-+            wrapProgram "$bin" \
-+              --prefix PATH     : "$out/bin:${hivex}/bin:${qemu}/bin" \
-+              --prefix PERL5LIB : "$out/${perlPackages.perl.libPrefix}" \
-+              --set LIBGUESTFS_APPEND "${appliance.appendToCmdline}"
-+          ''
-+        else
-+          ''
-+            wrapProgram "$bin" \
-+              --prefix PATH     : "$out/bin:${hivex}/bin:${qemu}/bin" \
-+              --prefix PERL5LIB : "$out/${perlPackages.perl.libPrefix}"
-+          ''
-+      }
-     done
-   '';
- 
-@@ -169,7 +184,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     ${qemu}/bin/qemu-img create -f qcow2 disk1.img 10G
- 
--    $out/bin/guestfish <<'EOF'
-+    # set `LIBGUESTFS_DEBUG` and `LIBGUESTFS_TRACE` to debug any
-+    # potential issues caused by updates/changes to/in the appliance
-+    LIBGUESTFS_DEBUG=1 LIBGUESTFS_TRACE=1 $out/bin/guestfish <<'EOF'
-     add-drive disk1.img
-     run
-     list-filesystems
+$ du -sh /nix/store/a6awrpsi5gr09pld9jlym7j18a5m36vk-libguestfs-appliance-nixos-1.0.0/root
+528M    /nix/store/a6awrpsi5gr09pld9jlym7j18a5m36vk-libguestfs-appliance-nixos-1.0.0/root
+```
+
+```
+$ file $(realpath ./result)/kernel
+/nix/store/9w1v9l7g8300dlwbh69s5m0k0scx9y3m-libguestfs-appliance-nixos-1.0.0/kernel: Linux kernel x86 boot executable bzImage, version 6.12.59 (nixbld@localhost) #1-NixOS SMP PREEMPT_DYNAMIC Mon Nov 24 09:36:08 UTC 2025, RO-rootFS, swap_dev 0XB, Normal VGA
+
+$ du -sh /nix/store/9w1v9l7g8300dlwbh69s5m0k0scx9y3m-libguestfs-appliance-nixos-1.0.0/root
+509M    /nix/store/9w1v9l7g8300dlwbh69s5m0k0scx9y3m-libguestfs-appliance-nixos-1.0.0/root
+```
