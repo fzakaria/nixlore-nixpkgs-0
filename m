@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beads: init at 0.27.2
-Date: Thu, 27 Nov 2025 01:55:44 +0000
-Message-ID: <464143.rc2566943431@nixpkgs.nixlore.dev>
-In-Reply-To: <464143.patch.847f180a9d23@nixpkgs.nixlore.dev>
-References: <464143@nixpkgs.nixlore.dev> <464143.patch.847f180a9d23@nixpkgs.nixlore.dev>
+Subject: Re: mpvScripts.uosc: no fonts on Darwin
+Date: Thu, 27 Nov 2025 05:06:51 +0000
+Message-ID: <464174.c3584222011@nixpkgs.nixlore.dev>
+In-Reply-To: <464174@nixpkgs.nixlore.dev>
+References: <464174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464143#discussion_r2566943431
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464174#issuecomment-3584222011
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beads/package.nix b/pkgs/by-name/be/beads/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  # Tests require the bd binary to be in PATH
-> +  doCheck = false;
-> +
-
-Please add `versionCheckHook`
+It does work if I explicitly pass this option, which I didn't know about. Not sure if this situation could be improved through packaging so feel free to close. Certainly some documentation could help.
