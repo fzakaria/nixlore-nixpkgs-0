@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.langchain-core: 1.0.7 -> 1.1.0; python3Packages.langchain-tests: 1.0.1 -> 1.0.2; python3Packages.anthropic: 0.71.0 -> 0.75.0; python3Packages.langchain-anthropic: 1.0.0 -> 1.2.0
-Date: Thu, 27 Nov 2025 19:37:44 +0000
-Message-ID: <464062.c3587117418@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 20:03:51 +0000
+Message-ID: <464062.c3587159534@nixpkgs.nixlore.dev>
 In-Reply-To: <464062@nixpkgs.nixlore.dev>
 References: <464062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464062#issuecomment-3587117418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464062#issuecomment-3587159534
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,44 +20,56 @@ Command: `nixpkgs-review pr 464062`
 Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :x: 27 packages failed to build:
 
-- open-webui
-- open-webui.dist
-
-  :white_check_mark: 270 packages built:
-
-- aider-chat
 - aider-chat-full
 - aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index
+- python312Packages.llama-index.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.torchtune
+- python312Packages.torchtune.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.llama-index
+- python313Packages.llama-index.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+
+  :white_check_mark: 218 packages built:
+
+- aider-chat
 - aider-chat-with-bedrock
 - aider-chat-with-bedrock.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
 - aider-chat-with-playwright
 - aider-chat-with-playwright.dist
 - aider-chat.dist
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- gnome-frog
 - gpt-cli
 - gpt-cli.dist
-- home-assistant-component-tests.anthropic
 - langgraph-cli (python313Packages.langgraph-cli)
 - langgraph-cli.dist (python313Packages.langgraph-cli.dist)
 - mcp-nixos
 - mcp-nixos.dist
 - mlflow-server
 - mlflow-server.dist
-- newelle
-- open-interpreter (python313Packages.open-interpreter)
-- open-interpreter.dist (python313Packages.open-interpreter.dist)
 - pentestgpt
 - pentestgpt.dist
 - python312Packages.anthropic
@@ -66,8 +78,6 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python312Packages.chatlas.dist
 - python312Packages.chromadb
 - python312Packages.chromadb.dist
-- python312Packages.crewai
-- python312Packages.crewai.dist
 - python312Packages.databricks-sdk
 - python312Packages.databricks-sdk.dist
 - python312Packages.great-tables
@@ -78,8 +88,6 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python312Packages.jupysql-plugin
 - python312Packages.jupysql-plugin.dist
 - python312Packages.jupysql.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
 - python312Packages.langchain
 - python312Packages.langchain-anthropic
 - python312Packages.langchain-anthropic.dist
@@ -105,8 +113,6 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python312Packages.langchain-google-genai.dist
 - python312Packages.langchain-groq
 - python312Packages.langchain-groq.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
 - python312Packages.langchain-mistralai
 - python312Packages.langchain-mistralai.dist
 - python312Packages.langchain-mongodb
@@ -144,22 +150,14 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python312Packages.langgraph.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
-- python312Packages.llama-index
 - python312Packages.llama-index-cli
 - python312Packages.llama-index-cli.dist
 - python312Packages.llama-index-vector-stores-chroma
 - python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
 - python312Packages.llm-anthropic
 - python312Packages.llm-anthropic.dist
 - python312Packages.mlflow
 - python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
 - python312Packages.outlines
 - python312Packages.outlines.dist
 - python312Packages.ploomber-core
@@ -172,12 +170,6 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python312Packages.sagemaker-mlflow.dist
 - python312Packages.shiny
 - python312Packages.shiny.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.torchtune
-- python312Packages.torchtune.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
 - python313Packages.anthropic
 - python313Packages.anthropic.dist
 - python313Packages.chatlas
@@ -194,8 +186,6 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python313Packages.jupysql-plugin
 - python313Packages.jupysql-plugin.dist
 - python313Packages.jupysql.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
 - python313Packages.langchain
 - python313Packages.langchain-anthropic
 - python313Packages.langchain-anthropic.dist
@@ -221,8 +211,6 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python313Packages.langchain-google-genai.dist
 - python313Packages.langchain-groq
 - python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
 - python313Packages.langchain-mistralai
 - python313Packages.langchain-mistralai.dist
 - python313Packages.langchain-mongodb
@@ -258,20 +246,14 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python313Packages.langgraph.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
-- python313Packages.llama-index
 - python313Packages.llama-index-cli
 - python313Packages.llama-index-cli.dist
 - python313Packages.llama-index-vector-stores-chroma
 - python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index.dist
 - python313Packages.llm-anthropic
 - python313Packages.llm-anthropic.dist
 - python313Packages.mlflow
 - python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
 - python313Packages.outlines
 - python313Packages.outlines.dist
 - python313Packages.ploomber-core
@@ -284,18 +266,79 @@ Commit: `d189fa26822cf466b1d789a6f6302ddb40b933a0`
 - python313Packages.sagemaker-mlflow.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
 - seagoat
 - seagoat.dist
 - shell-gpt
 - shell-gpt.dist
 - tftui
 - tftui.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.mmengine
+<pre>tests/test_config/test_config.py ......................sss...            [  7%]
+tests/test_config/test_lazy.py ...                                       [  8%]
+tests/test_data/test_data_utils.py ..                                    [  8%]
+tests/test_dataset/test_base_dataset.py ................................ [ 11%]
+........                                                                 [ 12%]
+tests/test_dataset/test_sampler.py .......                               [ 13%]
+tests/test_device/test_device.py .                                       [ 13%]
+tests/test_dist/test_dist.py ...........sssssssssssssssssss              [ 17%]
+tests/test_dist/test_utils.py .s.........sssssssssssssssssssss           [ 20%]
+tests/test_evaluator/test_evaluator.py ....s....                         [ 21%]
+tests/test_evaluator/test_metric.py ...                                  [ 21%]
+tests/test_fileio/test_backends/test_backend_utils.py .                  [ 22%]
+tests/test_fileio/test_backends/test_base_storage_backend.py .           [ 22%]
+tests/test_fileio/test_backends/test_lmdb_backend.py ...                 [ 22%]
+tests/test_fileio/test_backends/test_local_backend.py .................. [ 24%]
+.......                                                                  [ 25%]
+tests/test_fileio/test_backends/test_memcached_backend.py ...            [ 25%]
+tests/test_fileio/test_fileio.py .......                                 [ 26%]
+tests/test_fileio/test_io.py ..............                              [ 27%]
+tests/test_hooks/test_checkpoint_hook.py ...../nix/store/09c9sskp507h4kd6id9gn0yijs5y3mhd-pytest-check-hook/nix-support/setup-hook: line 23: 10447 Trace/BPT trap: 5          /nix/store/nrk1773m026hlgkk7vlpvc2s6zlwf1rh-python3-3.12.12/bin/python3.12 &quot;${flagsArray[@]}&quot;</pre>
+
+python313Packages.mmengine
+<pre>tests/test_config/test_config.py ......................sss...            [  7%]
+tests/test_config/test_lazy.py ...                                       [  8%]
+tests/test_data/test_data_utils.py ..                                    [  8%]
+tests/test_dataset/test_base_dataset.py ................................ [ 11%]
+........                                                                 [ 12%]
+tests/test_dataset/test_sampler.py .......                               [ 13%]
+tests/test_device/test_device.py .                                       [ 13%]
+tests/test_dist/test_dist.py ...........sssssssssssssssssss              [ 17%]
+tests/test_dist/test_utils.py .s.........sssssssssssssssssssss           [ 20%]
+tests/test_evaluator/test_evaluator.py ....s....                         [ 21%]
+tests/test_evaluator/test_metric.py ...                                  [ 21%]
+tests/test_fileio/test_backends/test_backend_utils.py .                  [ 22%]
+tests/test_fileio/test_backends/test_base_storage_backend.py .           [ 22%]
+tests/test_fileio/test_backends/test_lmdb_backend.py ...                 [ 22%]
+tests/test_fileio/test_backends/test_local_backend.py .................. [ 24%]
+.......                                                                  [ 25%]
+tests/test_fileio/test_backends/test_memcached_backend.py ...            [ 25%]
+tests/test_fileio/test_fileio.py .......                                 [ 26%]
+tests/test_fileio/test_io.py ..............                              [ 27%]
+tests/test_hooks/test_checkpoint_hook.py ...../nix/store/f6pxvw5v5s6w9f59f5vz44yr6il407g3-pytest-check-hook/nix-support/setup-hook: line 23: 93920 Trace/BPT trap: 5          /nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
+
+python313Packages.torchtune
+<pre>stripping (with command strip and flags -S) in  /nix/store/wjhwf4qc9b94vs82hdd7a258rkw62z13-python3.13-torchtune-0.6.1/lib /nix/store/wjhwf4qc9b94vs82hdd7a258rkw62z13-python3.13-torchtune-0.6.1/bin
+checking for references to /nix/var/nix/builds/nix-build-python3.13-torchtune-0.6.1.drv-0/b/ in /nix/store/dv4cpxacqc10xlrd8q7g5mhaxcms0fxr-python3.13-torchtune-0.6.1-dist...
+patching script interpreter paths in /nix/store/dv4cpxacqc10xlrd8q7g5mhaxcms0fxr-python3.13-torchtune-0.6.1-dist
+Rewriting #!/nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9/bin/python3.13 to #!/nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9
+wrapping `/nix/store/wjhwf4qc9b94vs82hdd7a258rkw62z13-python3.13-torchtune-0.6.1/bin/tune&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: torchtune
+W1127 19:58:05.943000 91881 torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+/nix/store/kndkyd1azzqfsab9dxy0gv6xbjqfsj9n-python-imports-check-hook.sh/nix-support/setup-hook: line 6: 91881 Segmentation fault: 11     ( cd &quot;$pythonImportsCheckOutput&quot; &amp;&amp; /nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9/bin/python3.13 -c &#x27;import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))&#x27; ${pythonImportsCheck[*]} )</pre>
