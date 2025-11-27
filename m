@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2025.06.27 -> 2025.11.26
-Date: Thu, 27 Nov 2025 07:41:02 +0000
-Message-ID: <465440.merged.1764229262@nixpkgs.nixlore.dev>
-In-Reply-To: <465440@nixpkgs.nixlore.dev>
-References: <465440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] onedrivegui: 1.2.2 -> 1.3.0
+Date: Thu, 27 Nov 2025 07:42:33 +0000
+Message-ID: <465519.r3513878576@nixpkgs.nixlore.dev>
+In-Reply-To: <465519@nixpkgs.nixlore.dev>
+References: <465519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465519#pullrequestreview-3513878576
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a33d1dda4b52296719b7b4a09f103080fe5d47a7.
+Approved.
+
+Reviewed-by: PhiliPdB <PhiliPdB@users.noreply.github.com>
