@@ -1,33 +1,40 @@
-From: "Mike Kusold" <git@mikekusold.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/tailscale-service: assign maintainer
+Subject: [PATCH 1/2] python3Packages.mne: 1.10.2 -> 1.11.0
 Date: Thu, 27 Nov 2025 06:44:20 +0000
-Message-ID: <465512.patch.aec54343c93d@nixpkgs.nixlore.dev>
-In-Reply-To: <465512@nixpkgs.nixlore.dev>
-References: <465512@nixpkgs.nixlore.dev>
+Message-ID: <465513.patch.85b26b33c6ad@nixpkgs.nixlore.dev>
+In-Reply-To: <465513@nixpkgs.nixlore.dev>
+References: <465513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512/commits/aec54343c93de98cc47d2166eda4b71a300413a2
-X-GitHub-Login: kusold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465513/commits/85b26b33c6ad59850b8f3961616dae73757529fe
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/tailscale-services.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/mne/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tailscale-services.nix b/nixos/modules/services/networking/tailscale-services.nix
-index adaf9a70762f..e6c70bd2ac6b 100644
---- a/nixos/modules/services/networking/tailscale-services.nix
-+++ b/nixos/modules/services/networking/tailscale-services.nix
-@@ -170,6 +170,10 @@ let
-   enabledServices = filterAttrs (_: serviceCfg: serviceCfg.enable) cfg;
- in
- {
-+  meta.maintainers = with maintainers; [
-+    kusold
-+  ];
-+
-   options = {
-     services.tailscale.service = mkOption {
-       type = types.attrsOf (
+diff --git a/pkgs/development/python-modules/mne/default.nix b/pkgs/development/python-modules/mne/default.nix
+index 1a55f3a2a85f..f7373adc6c7c 100644
+--- a/pkgs/development/python-modules/mne/default.nix
++++ b/pkgs/development/python-modules/mne/default.nix
+@@ -28,7 +28,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mne";
+-  version = "1.10.2";
++  version = "1.11.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     owner = "mne-tools";
+     repo = "mne-python";
+     tag = "v${version}";
+-    hash = "sha256-K99yjWpX7rt6Isp0ao0NJcUu7GBRNKVz2i+xVt2HBNY=";
++    hash = "sha256-lssSHlWUj3TU0F/31jTFc+oFdBx1C+9aolee6M8mJtw=";
+   };
+ 
+   postPatch = ''
