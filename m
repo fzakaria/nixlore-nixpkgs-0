@@ -1,15 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.3 -> 0.14.5
-Date: Thu, 27 Nov 2025 13:28:23 +0000
-Message-ID: <465506.c3585868302@nixpkgs.nixlore.dev>
-In-Reply-To: <465506@nixpkgs.nixlore.dev>
-References: <465506@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.proton-vpn-local-agent: Build fails on aarch64-linux due to (semi-)upstream issue
+Date: Thu, 27 Nov 2025 13:30:51 +0000
+Message-ID: <465173.c3585881008@nixpkgs.nixlore.dev>
+In-Reply-To: <465173@nixpkgs.nixlore.dev>
+References: <465173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465506#issuecomment-3585868302
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465173#issuecomment-3585881008
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The fix was merged into master. It's a matter of time before it reaches unstable. Thanks again for raising this and for doing the investigation on it!
