@@ -1,80 +1,107 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/43] python3Packages.hueble: init at 1.0.8
-Date: Thu, 27 Nov 2025 00:21:34 +0000
-Message-ID: <465435.patch.25796aa3ca8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/43] python3Packages.python-xbox: init at 0.1.2
+Date: Thu, 27 Nov 2025 00:21:35 +0000
+Message-ID: <465435.patch.ac0c5df8725d@nixpkgs.nixlore.dev>
 In-Reply-To: <465435@nixpkgs.nixlore.dev>
 References: <465435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/25796aa3ca8dbf093dbd31330b3c53874df97eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/ac0c5df8725d8dc53c0c442bbf5ce5a32f02a9bc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hueble/default.nix         | 41 +++++++++++++++++++
+ .../python-modules/python-xbox/default.nix    | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/hueble/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-xbox/default.nix
 
-diff --git a/pkgs/development/python-modules/hueble/default.nix b/pkgs/development/python-modules/hueble/default.nix
+diff --git a/pkgs/development/python-modules/python-xbox/default.nix b/pkgs/development/python-modules/python-xbox/default.nix
 new file mode 100644
-index 000000000000..5cc3e17bc98f
+index 000000000000..e056254e11ec
 --- /dev/null
-+++ b/pkgs/development/python-modules/hueble/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/python-xbox/default.nix
+@@ -0,0 +1,68 @@
 +{
-+  lib,
 +  buildPythonPackage,
++  ecdsa,
 +  fetchFromGitHub,
-+  setuptools,
-+  bleak,
-+  bleak-retry-connector,
++  freezegun,
++  hatch-regex-commit,
++  hatchling,
++  httpx,
++  lib,
++  ms-cv,
++  platformdirs,
++  pydantic,
++  pytest-asyncio,
++  pytestCheckHook,
++  respx,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hueble";
-+  version = "1.0.8";
++  pname = "python-xbox";
++  version = "0.1.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "flip-dots";
-+    repo = "HueBLE";
++    owner = "tr4nt0r";
++    repo = "python-xbox";
 +    tag = "v${version}";
-+    hash = "sha256-4/NB9dPidsvWXb+H5cK7STfdTfnRgh2W0l2bBCLq/ks=";
++    hash = "sha256-YP8iK7uGycwKlWwAUmfk3qXI+c6cddg9nQ4NMQF7wDQ=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    bleak
-+    bleak-retry-connector
++  build-system = [
++    hatch-regex-commit
++    hatchling
 +  ];
 +
-+  pythonImportsCheck = [ "HueBLE" ];
++  pythonRelaxDeps = [
++    "pydantic"
++  ];
 +
-+  # upstream has no tests
-+  doCheck = false;
++  dependencies = [
++    ecdsa
++    httpx
++    ms-cv
++    pydantic
++  ];
++
++  optional-dependencies = {
++    cli = [
++      platformdirs
++    ];
++  };
++
++  pythonImportsCheck = [ "pythonxbox" ];
++
++  nativeCheckInputs = [
++    freezegun
++    pytest-asyncio
++    pytestCheckHook
++    respx
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/flip-dots/HueBLE/blob/${src.tag}/CHANGELOG.rst";
-+    description = "Python module for controlling Bluetooth Philips Hue lights";
-+    homepage = "https://github.com/flip-dots/HueBLE";
++    changelog = "https://github.com/tr4nt0r/python-xbox/releases/tag/${src.tag}";
++    description = ":ibrary to authenticate with Xbox Network and use their API";
++    homepage = "https://github.com/tr4nt0r/python-xbox";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e11b0181ed7b..27627cf47399 100644
+index 27627cf47399..edfb5e78ebf5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6979,6 +6979,8 @@ self: super: with self; {
+@@ -15475,6 +15475,8 @@ self: super: with self; {
+       ;
+   };
  
-   huawei-lte-api = callPackage ../development/python-modules/huawei-lte-api { };
- 
-+  hueble = callPackage ../development/python-modules/hueble { };
++  python-xbox = callPackage ../development/python-modules/python-xbox { };
 +
-   huepy = callPackage ../development/python-modules/huepy { };
+   python-xmp-toolkit = callPackage ../development/python-modules/python-xmp-toolkit { };
  
-   huey = callPackage ../development/python-modules/huey { };
+   python-xz = callPackage ../development/python-modules/python-xz { };
