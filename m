@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.zha: 0.0.79 -> 0.0.80
-Date: Thu, 27 Nov 2025 19:41:47 +0000
-Message-ID: <465427.reopened.1764272507@nixpkgs.nixlore.dev>
-In-Reply-To: <465427@nixpkgs.nixlore.dev>
-References: <465427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylamarzocco: 2.1.3 -> 2.2.2
+Date: Thu, 27 Nov 2025 19:41:57 +0000
+Message-ID: <465411.merged.1764272517@nixpkgs.nixlore.dev>
+In-Reply-To: <465411@nixpkgs.nixlore.dev>
+References: <465411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465411
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into wip-home-assistant as 723862727e41d748e5be680923edf310f5076b90.
