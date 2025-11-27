@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dmitriiStepanidenko" <dmitriiStepanidenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-discord-presence: 0.9.0 -> 0.9.1
-Date: Thu, 27 Nov 2025 11:14:37 +0000
-Message-ID: <465501.c3585303950@nixpkgs.nixlore.dev>
-In-Reply-To: <465501@nixpkgs.nixlore.dev>
-References: <465501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] surrealist: fix `node_modules` hashes
+Date: Thu, 27 Nov 2025 11:19:01 +0000
+Message-ID: <465473.r3514709705@nixpkgs.nixlore.dev>
+In-Reply-To: <465473@nixpkgs.nixlore.dev>
+References: <465473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465501#issuecomment-3585303950
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465473#pullrequestreview-3514709705
+X-GitHub-Login: dmitriiStepanidenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bddvlpr wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: bddvlpr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bddvlpr is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: dmitriiStepanidenko <dmitriiStepanidenko@users.noreply.github.com>
