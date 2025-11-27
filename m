@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
-Date: Thu, 27 Nov 2025 19:19:22 +0000
-Message-ID: <455502.merged.1764271162@nixpkgs.nixlore.dev>
-In-Reply-To: <455502@nixpkgs.nixlore.dev>
-References: <455502@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 19:26:03 +0000
+Message-ID: <455502.rc2569834607@nixpkgs.nixlore.dev>
+In-Reply-To: <455502.rc2555997603@nixpkgs.nixlore.dev>
+References: <455502@nixpkgs.nixlore.dev> <455502.rc2555997603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2569834607
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4443d910634de1965e57d5e1a9f67b54e72afbb.
+> diff --git a/pkgs/by-name/co/corepack/package.nix b/pkgs/by-name/co/corepack/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  nativeInstallCheckInputs = [
+> +    cacert
+> +    versionCheckHook
+> +  ];
+> +  # Built-in SQLite support is only available in Node.js 22+, and required to run the tests.
+> +  preInstallCheck = lib.optional (lib.versionAtLeast nodejs.version "22") ''
+> +    # Exclude test files that require internet access.
+> +    NOCK_ENV=replay yarn test --reporter tap --exclude tests/config.test.ts --exclude tests/Use.test.ts
+
+You have to use it outside of bash.
