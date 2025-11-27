@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cryptomator-cli: init at 0.6.2
-Date: Thu, 27 Nov 2025 20:55:49 +0000
-Message-ID: <462118.merged.1764276949@nixpkgs.nixlore.dev>
-In-Reply-To: <462118@nixpkgs.nixlore.dev>
-References: <462118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librechat: init
+Date: Thu, 27 Nov 2025 23:02:31 +0000
+Message-ID: <462287.c3587462136@nixpkgs.nixlore.dev>
+In-Reply-To: <462287@nixpkgs.nixlore.dev>
+References: <462287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462118
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#issuecomment-3587462136
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e5124eae518805236ecae1c73951ad1063c782a.
+Rebased to master and moved the release note to 26.05.
