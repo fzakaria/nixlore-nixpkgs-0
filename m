@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shear: 1.6.3 -> 1.6.6
-Date: Thu, 27 Nov 2025 12:16:36 +0000
-Message-ID: <465530.c3585558006@nixpkgs.nixlore.dev>
-In-Reply-To: <465530@nixpkgs.nixlore.dev>
-References: <465530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidb: 8.5.3 -> 8.5.4
+Date: Thu, 27 Nov 2025 12:16:38 +0000
+Message-ID: <465534.c3585558123@nixpkgs.nixlore.dev>
+In-Reply-To: <465534@nixpkgs.nixlore.dev>
+References: <465534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465530#issuecomment-3585558006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465534#issuecomment-3585558123
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,6 +27,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - CathalMullan
+> - makuru-org
 
 :x: Pull Request could not be merged (#305350)
