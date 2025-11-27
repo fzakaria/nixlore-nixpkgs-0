@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop bryanasdev000
-Date: Thu, 27 Nov 2025 01:48:58 +0000
-Message-ID: <465287.merged.1764208138@nixpkgs.nixlore.dev>
-In-Reply-To: <465287@nixpkgs.nixlore.dev>
-References: <465287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdatagen: init at v0.135.0
+Date: Thu, 27 Nov 2025 01:49:25 +0000
+Message-ID: <465442.c3583904223@nixpkgs.nixlore.dev>
+In-Reply-To: <465442@nixpkgs.nixlore.dev>
+References: <465442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465287
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465442#issuecomment-3583904223
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 977e7e701f9ba0a34150132e456a20ba20fa812e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465442`
+Commit: `2c81ba0dea734d765a9f845aa59cd822eb4f2c6e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdatagen
