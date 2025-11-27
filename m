@@ -1,31 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] pixieditor: 2.0.1.14 -> 2.0.1.18, add updateScript
-Date: Thu, 27 Nov 2025 08:14:52 +0000
-Message-ID: <461631.c3584658687@nixpkgs.nixlore.dev>
-In-Reply-To: <461631@nixpkgs.nixlore.dev>
-References: <461631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {go,go_latest}: Default to gccgo on platforms that normal Go doesn't support
+Date: Thu, 27 Nov 2025 12:54:04 +0000
+Message-ID: <461644.rc2568546751@nixpkgs.nixlore.dev>
+In-Reply-To: <461644.patch.5d4c1447ccf3@nixpkgs.nixlore.dev>
+References: <461644@nixpkgs.nixlore.dev> <461644.patch.5d4c1447ccf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461631#issuecomment-3584658687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461644#discussion_r2568546751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@griffi-gh wants to merge this PR.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8793,11 +8793,23 @@ with pkgs;
+> [...]
+>    # the unversioned attributes should always point to the same go version
+> -  go = go_1_25;
+> -  buildGoModule = buildGo125Module;
+> +  go =
+> +    let
+> +      normalGo = go_1_25;
+> +    in
+> +    if (lib.meta.availableOn stdenv.hostPlatform normalGo) then normalGo else gccgo;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: griffi-gh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: griffi-gh is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+I do not want to decide that
