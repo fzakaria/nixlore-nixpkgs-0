@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rns: 1.0.3 -> 1.0.4
-Date: Thu, 27 Nov 2025 10:49:00 +0000
-Message-ID: <465455.merged.1764240540@nixpkgs.nixlore.dev>
-In-Reply-To: <465455@nixpkgs.nixlore.dev>
-References: <465455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] discord: 0.0.115 -> 0.0.116
+Date: Thu, 27 Nov 2025 10:51:27 +0000
+Message-ID: <465547.merged.1764240687@nixpkgs.nixlore.dev>
+In-Reply-To: <465547@nixpkgs.nixlore.dev>
+References: <465547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465455
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465547
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5478ffc8e9c92de6b944d2096d0e5022f5f2bd64.
+Merged into release-25.11 as b02a8e1c83417ec434d272d418b92936c6cabf4f.
