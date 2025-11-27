@@ -1,67 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_vte:_0.82.1_=E2=86=92_0.82.2?=
-Date: Thu, 27 Nov 2025 23:53:06 +0000
-Message-ID: <465778.patch.356c0281e7a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/terminal-emulators: Kill mlterm
+Date: Thu, 27 Nov 2025 23:53:07 +0000
+Message-ID: <465778.patch.dbb6bf91db3d@nixpkgs.nixlore.dev>
 In-Reply-To: <465778@nixpkgs.nixlore.dev>
 References: <465778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465778/commits/356c0281e7a7abd4611ff0877c919f0f1f72bdf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465778/commits/dbb6bf91db3d530b4008e42429149845d841d98e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.82.1...0.82.2
-
-Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
+Without any investigation hopefully this can make the
+mlterm test less flaky.
 ---
- pkgs/by-name/vt/vte/package.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ nixos/tests/terminal-emulators.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index cf32cd427a99..5ea4aab814da 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -39,7 +39,7 @@
+diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
+index 4da365954e3f..3f745b21f873 100644
+--- a/nixos/tests/terminal-emulators.nix
++++ b/nixos/tests/terminal-emulators.nix
+@@ -65,6 +65,7 @@ let
+     mate-terminal.cmd = "SHELL=$command mate-terminal --disable-factory"; # factory mode uses dbus, and we don't have a proper dbus session set up
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.82.1";
-+  version = "0.82.2";
+     mlterm.pkg = p: p.mlterm;
++    mlterm.kill = true;
  
-   outputs = [
-     "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    hash = "sha256-eTdtcEAtJx4tOEJEGOGupyNXk00nLjIeOQa3Fwanjjo=";
-+    hash = "sha256-4Slar8RoKztVDxI13CZ5uqD3FXDY7VQ8ABwSg9UwvpE=";
-   };
- 
-   patches = [
-@@ -62,23 +62,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
-     })
- 
--    # Skip test depending on gdk when building without gtk3 and gtk4
--    (fetchpatch {
--      url = "https://github.com/GNOME/vte/commit/f946e5bacf97305453d731c507885c52d4c34171.patch";
--      hash = "sha256-axi16Fpt4d32akFYeAR+SuUIwzRhjhK2oHp/yAXVRgk=";
--    })
-     # https://gitlab.gnome.org/GNOME/vte/-/merge_requests/11
-     (fetchpatch {
-       url = "https://gitlab.gnome.org/GNOME/vte/-/commit/f672ed15a88dd3e25c33aa0a5ef6f6d291a6d5c7.patch";
-       hash = "sha256-JdLDild5j7marvR5n2heW9YD00+bwzJIoxDlzO5r/6w=";
-     })
- 
--    # Add option to not build the vte application
--    (fetchpatch {
--      url = "https://github.com/GNOME/vte/commit/6b7a6a7df9df99368b7ce5ac5903bd2578167567.patch";
--      hash = "sha256-s3HigfTZLtGmsZS6dfD3YE95ZdBjB4WOWDvuoatOu3o=";
--    })
--
-     (fetchpatch {
-       name = "qemu-backspace.patch";
-       url = "https://gitlab.gnome.org/GNOME/vte/-/commit/79d5fea437185e52a740130d5a276b83dfdcd558.patch";
+     qterminal.pkg = p: p.lxqt.qterminal;
+     qterminal.kill = true;
