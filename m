@@ -1,44 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/10]_gdm:_49.1_=E2=86=92_49.2?=
-Date: Thu, 27 Nov 2025 13:03:41 +0000
-Message-ID: <465596.patch.5d0dbcad7551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/10]_gnome-boxes:_49.0_=E2=86=92_49.1?=
+Date: Thu, 27 Nov 2025 13:03:42 +0000
+Message-ID: <465596.patch.5ea844d71370@nixpkgs.nixlore.dev>
 In-Reply-To: <465596@nixpkgs.nixlore.dev>
 References: <465596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465596/commits/5d0dbcad75511e7b3a7e59cf2d114085f6e2e58e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465596/commits/5ea844d71370f7c4f86a78f44497a992821de011
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gdm/-/compare/49.1...49.2
+https://gitlab.gnome.org/GNOME/gnome-boxes/-/compare/49.0...49.1
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
-(cherry picked from commit 63663c447e7bd604d8426efa8bee95c6d4295444)
+(cherry picked from commit 197fdf9b0e3025887c92d88c2d5dd6b0c5e7b9c4)
 ---
- pkgs/by-name/gd/gdm/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-boxes/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdm/package.nix b/pkgs/by-name/gd/gdm/package.nix
-index b47e16314df3..37d95214492d 100644
---- a/pkgs/by-name/gd/gdm/package.nix
-+++ b/pkgs/by-name/gd/gdm/package.nix
-@@ -43,7 +43,7 @@ in
+diff --git a/pkgs/by-name/gn/gnome-boxes/package.nix b/pkgs/by-name/gn/gnome-boxes/package.nix
+index a2a4547ba5ef..9607fe28b216 100644
+--- a/pkgs/by-name/gn/gnome-boxes/package.nix
++++ b/pkgs/by-name/gn/gnome-boxes/package.nix
+@@ -50,11 +50,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdm";
--  version = "49.1";
-+  version = "49.2";
- 
-   outputs = [
-     "out"
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "gnome-boxes";
+-  version = "49.0";
++  version = "49.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gdm/${lib.versions.major finalAttrs.version}/gdm-${finalAttrs.version}.tar.xz";
--    hash = "sha256-adpdExncLGit9c05StWb7Jm7LiTyhARaG7Ss13QAROU=";
-+    hash = "sha256-mBNjH59fD4YOoUpDeGbmDvx77TAjt8O3Zcxd4d5ZegY=";
+     url = "mirror://gnome/sources/gnome-boxes/${lib.versions.major version}/gnome-boxes-${version}.tar.xz";
+-    hash = "sha256-+kcmbab173qQTFuHadTYcbzNTmtjmjY8MjVDjXsOdXo=";
++    hash = "sha256-VUeIAd3Qg4IL0yMZKoN04E879CoOcSYy0F5olVMORMo=";
    };
  
-   mesonFlags = [
+   patches = [
