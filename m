@@ -1,24 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.5a -> 3.6
-Date: Thu, 27 Nov 2025 06:33:10 +0000
-Message-ID: <465187.c3584394287@nixpkgs.nixlore.dev>
-In-Reply-To: <465187@nixpkgs.nixlore.dev>
-References: <465187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] http-prompt: drop
+Date: Thu, 27 Nov 2025 06:33:59 +0000
+Message-ID: <465451.c3584395914@nixpkgs.nixlore.dev>
+In-Reply-To: <465451@nixpkgs.nixlore.dev>
+References: <465451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465187#issuecomment-3584394287
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465451#issuecomment-3584395914
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the system is updated from `3.5` with running `tmux` with `nixos-rebuild switch` then  `tmux` / `tmux a` don't work:
+https://hydra.nixos.org/build/314372067 shows last successful build was half a year ago.
 
-```
-$ tmux a
-open terminal failed: not a terminal
-$ tmux
-open terminal failed: not a terminal
-```
-
-Rolling back just `tmux` to `3.5` gives access to existing sessions back.
+You mean 25.05? I'm only dropping it from 25.11
