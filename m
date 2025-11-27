@@ -1,304 +1,35 @@
-From: "Mike Kusold" <kusold@users.noreply.github.com>
+From: "Mike Kusold" <git@mikekusold.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/tailscale-service: init Tailscale Service configuration module
-Date: Thu, 27 Nov 2025 06:44:18 +0000
-Message-ID: <465512.patch.89c26c456ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] maintainers: add kusold
+Date: Thu, 27 Nov 2025 06:44:19 +0000
+Message-ID: <465512.patch.de5ac31ac2e1@nixpkgs.nixlore.dev>
 In-Reply-To: <465512@nixpkgs.nixlore.dev>
 References: <465512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512/commits/89c26c456ba8a69af2bcb44ca722c3d9543651fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512/commits/de5ac31ac2e180489e1f64668863af37c24c53d0
 X-GitHub-Login: kusold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exposes services through the tailnet.
-
-https://tailscale.com/kb/1552/tailscale-services
 ---
- .../networking/tailscale-services.nix         | 276 ++++++++++++++++++
- 1 file changed, 276 insertions(+)
- create mode 100644 nixos/modules/services/networking/tailscale-services.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/networking/tailscale-services.nix b/nixos/modules/services/networking/tailscale-services.nix
-new file mode 100644
-index 000000000000..adaf9a70762f
---- /dev/null
-+++ b/nixos/modules/services/networking/tailscale-services.nix
-@@ -0,0 +1,276 @@
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+with lib;
-+let
-+  cfg = config.services.tailscale.service;
-+
-+  # Parse endpoint key into components
-+  # Format: "protocol:port" or "protocol:port:path"
-+  # Examples: "https:443", "http:80", "tcp:5432", "https:443:/api"
-+  parseEndpoint =
-+    endpointKey:
-+    let
-+      parts = splitString ":" endpointKey;
-+      protocol = elemAt parts 0;
-+      port = elemAt parts 1;
-+      path = if length parts > 2 then concatStringsSep ":" (drop 2 parts) else null;
-+    in
-+    {
-+      inherit protocol port path;
-+    };
-+
-+  # Generate tailscale serve command for an endpoint
-+  mkServeCommand =
-+    serviceName: endpointKey: target:
-+    let
-+      endpoint = parseEndpoint endpointKey;
-+      protocolFlag =
-+        if endpoint.protocol == "https" then
-+          "--https"
-+        else if endpoint.protocol == "http" then
-+          "--http"
-+        else if endpoint.protocol == "tcp" then
-+          "--tcp"
-+        else if endpoint.protocol == "tls-terminated-tcp" then
-+          "--tls-terminated-tcp"
-+        else
-+          throw "Unsupported protocol: ${endpoint.protocol}";
-+      pathFlag = optionalString (endpoint.path != null) "--set-path ${endpoint.path}";
-+    in
-+    "${protocolFlag}=${endpoint.port} ${pathFlag} ${target}";
-+
-+  # Generate the configuration script for a service
-+  mkServiceScript =
-+    serviceName: serviceCfg:
-+    let
-+      tailscaleBin = "${config.services.tailscale.package}/bin/tailscale";
-+
-+      # Generate serve commands for each endpoint
-+      serveCommands = mapAttrsToList (
-+        endpointKey: target:
-+        let
-+          cmd = mkServeCommand serviceName endpointKey target;
-+        in
-+        "${tailscaleBin} serve --service=svc:${serviceName} ${cmd}"
-+      ) serviceCfg.endpoints;
-+
-+      # Add TUN mode if enabled
-+      tunCommand = optionalString serviceCfg.tun "${tailscaleBin} serve --service=svc:${serviceName} --tun";
-+
-+      # Advertise the service
-+      advertiseCommand = "${tailscaleBin} serve advertise svc:${serviceName}";
-+
-+      allCommands = serveCommands ++ optional serviceCfg.tun tunCommand ++ [ advertiseCommand ];
-+    in
-+    pkgs.writeShellScript "tailscale-service-${serviceName}" ''
-+      set -e
-+
-+      # Wait for tailscaled to be ready
-+      echo "Waiting for tailscaled to be ready..."
-+      for i in {1..30}; do
-+        if ${tailscaleBin} status --json >/dev/null 2>&1; then
-+          STATE=$(${tailscaleBin} status --json | ${pkgs.jq}/bin/jq -r '.BackendState')
-+          if [ "$STATE" = "Running" ]; then
-+            echo "Tailscaled is ready."
-+            break
-+          fi
-+        fi
-+        if [ $i -eq 30 ]; then
-+          echo "Timeout waiting for tailscaled to be ready."
-+          exit 1
-+        fi
-+        sleep 1
-+      done
-+
-+      # Function to run a command with retry on etag conflicts
-+      run_with_retry() {
-+        local max_attempts=10
-+        local attempt=1
-+        local base_delay=1
-+
-+        while [ $attempt -le $max_attempts ]; do
-+          if output=$(eval "$@" 2>&1); then
-+            echo "$output"
-+            return 0
-+          else
-+            # Check if it's an etag/concurrent modification error
-+            if echo "$output" | grep -q -E "(etag mismatch|Another client is changing|Preconditions failed)"; then
-+              if [ $attempt -eq $max_attempts ]; then
-+                echo "Failed after $max_attempts attempts due to concurrent modifications" >&2
-+                echo "$output" >&2
-+                return 1
-+              fi
-+
-+              # Exponential backoff with jitter
-+              local delay=$((base_delay * attempt + RANDOM % 3))
-+              echo "Concurrent modification detected, retrying in ''${delay}s (attempt $attempt/$max_attempts)..." >&2
-+              sleep $delay
-+              attempt=$((attempt + 1))
-+            else
-+              # Different error, don't retry
-+              echo "$output" >&2
-+              return 1
-+            fi
-+          fi
-+        done
-+      }
-+
-+      # Execute commands with retry logic
-+      ${concatStringsSep "\n" (map (cmd: "run_with_retry ${cmd}") allCommands)}
-+    '';
-+
-+  # Generate the cleanup script for stopping a service
-+  mkCleanupScript =
-+    serviceName: serviceCfg:
-+    let
-+      tailscaleBin = "${config.services.tailscale.package}/bin/tailscale";
-+    in
-+    pkgs.writeShellScript "tailscale-service-${serviceName}-cleanup" ''
-+      set -e
-+
-+      # Drain the service (stops accepting new connections)
-+      echo "Draining service svc:${serviceName}..."
-+      ${tailscaleBin} serve drain svc:${serviceName} || true
-+
-+      # Wait for connections to close gracefully
-+      echo "Waiting for connections to close..."
-+      sleep ${toString serviceCfg.drainTimeout}
-+
-+      # Remove all endpoint configurations for this service
-+      echo "Clearing service configuration..."
-+      ${tailscaleBin} serve clear svc:${serviceName} || true
-+
-+      echo "Service svc:${serviceName} stopped and cleaned up."
-+    '';
-+
-+  # Create systemd service for each enabled Tailscale Service
-+  mkSystemdService =
-+    serviceName: serviceCfg:
-+    nameValuePair "tailscale-service-${serviceName}" {
-+      description = "Tailscale Service: ${serviceName}";
-+      after = [ "tailscaled.service" ];
-+      requires = [ "tailscaled.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = {
-+        Type = "oneshot";
-+        RemainAfterExit = true;
-+        ExecStart = mkServiceScript serviceName serviceCfg;
-+        ExecStop = mkCleanupScript serviceName serviceCfg;
-+        # Ensure we have time to drain connections
-+        TimeoutStopSec = serviceCfg.drainTimeout + 10;
-+      };
-+    };
-+
-+  # Filter enabled services
-+  enabledServices = filterAttrs (_: serviceCfg: serviceCfg.enable) cfg;
-+in
-+{
-+  options = {
-+    services.tailscale.service = mkOption {
-+      type = types.attrsOf (
-+        types.submodule (
-+          { name, ... }:
-+          {
-+            options = {
-+              enable = mkEnableOption "Tailscale Service ${name}";
-+
-+              endpoints = mkOption {
-+                type = types.attrsOf types.str;
-+                default = { };
-+                description = ''
-+                  Endpoint mappings for the Tailscale Service.
-+
-+                  Format: "protocol:port[:path]" = "target"
-+
-+                  Supported protocols:
-+                  - https: Layer 7 HTTPS endpoint
-+                  - http: Layer 7 HTTP endpoint
-+                  - tcp: Layer 4 TCP endpoint
-+                  - tls-terminated-tcp: Layer 4 TLS-terminated TCP endpoint
-+
-+                  Examples:
-+                  - "https:443" = "http://localhost:8080"
-+                  - "http:80" = "http://localhost:3000"
-+                  - "tcp:5432" = "tcp://localhost:5432"
-+                  - "https:443:/api" = "http://localhost:8081"
-+                '';
-+                example = {
-+                  "https:443" = "http://localhost:8080";
-+                  "http:80" = "http://localhost:8080";
-+                  "tcp:5432" = "tcp://localhost:5432";
-+                };
-+              };
-+
-+              tun = mkOption {
-+                type = types.bool;
-+                default = false;
-+                description = ''
-+                  Enable Layer 3 (TUN) mode for this service.
-+                  This creates a protocol-agnostic endpoint that forwards all traffic
-+                  to the local device without modification.
-+
-+                  Only works on Linux and requires additional OS configuration.
-+                '';
-+              };
-+
-+              drainTimeout = mkOption {
-+                type = types.int;
-+                default = 5;
-+                description = ''
-+                  Time in seconds to wait after draining the service for connections
-+                  to close gracefully before clearing the configuration.
-+                '';
-+              };
-+            };
-+          }
-+        )
-+      );
-+      default = { };
-+      description = ''
-+        Tailscale Services configuration.
-+
-+        Each attribute defines a Tailscale Service that will be advertised
-+        from this host. The service must already be defined in your tailnet
-+        through the Tailscale admin console.
-+
-+        This host must use a tag-based identity to act as a service host.
-+      '';
-+      example = {
-+        web-server = {
-+          enable = true;
-+          endpoints = {
-+            "https:443" = "http://localhost:8080";
-+            "http:80" = "http://localhost:8080";
-+          };
-+        };
-+        database = {
-+          enable = true;
-+          endpoints = {
-+            "tcp:5432" = "tcp://localhost:5432";
-+          };
-+        };
-+      };
-+    };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index da66dd850817..19d7512459bf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14233,6 +14233,12 @@
+     githubId = 2943605;
+     name = "Evgeny Kurnevsky";
+   };
++  kusold = {
++    email = "git@mikekusold.com";
++    github = "kusold";
++    githubId = 509966;
++    name = "Mike Kusold";
 +  };
-+
-+  config = mkIf (enabledServices != { }) {
-+    # Assert that Tailscale is enabled
-+    assertions = [
-+      {
-+        assertion = config.services.tailscale.enable;
-+        message = ''
-+          Tailscale Services requires services.tailscale.enable = true.
-+          Please enable the base Tailscale service before configuring Tailscale Services.
-+        '';
-+      }
-+    ];
-+
-+    # Create systemd services for each enabled Tailscale Service
-+    systemd.services = listToAttrs (mapAttrsToList mkSystemdService enabledServices);
-+  };
-+}
+   kuwii = {
+     name = "kuwii";
+     email = "kuwii.someone@gmail.com";
