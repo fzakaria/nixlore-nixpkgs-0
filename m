@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sap-cloud-infrastructure_sci: init at 2.2.0
-Date: Thu, 27 Nov 2025 09:06:44 +0000
-Message-ID: <465531.c3584840496@nixpkgs.nixlore.dev>
-In-Reply-To: <465531@nixpkgs.nixlore.dev>
-References: <465531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.213.8 -> 0.214.5
+Date: Thu, 27 Nov 2025 09:07:21 +0000
+Message-ID: <465452.r3514166487@nixpkgs.nixlore.dev>
+In-Reply-To: <465452@nixpkgs.nixlore.dev>
+References: <465452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465531#issuecomment-3584840496
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465452#pullrequestreview-3514166487
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please cherry pick the first commit from https://github.com/NixOS/nixpkgs/pull/465529.
+Approved.
+
+Lots of bug fixes in this one, nice to see!
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
