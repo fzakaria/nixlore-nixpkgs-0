@@ -1,116 +1,59 @@
-From: "Leon Schumacher" <leonsch@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pspy: also build 32 bit and compressed binaries
-Date: Thu, 27 Nov 2025 14:32:01 +0000
-Message-ID: <465624.patch.073fdaefcad8@nixpkgs.nixlore.dev>
-In-Reply-To: <465624@nixpkgs.nixlore.dev>
-References: <465624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.orbax-checkpoint: 0.11.28 -> 0.11.30
+Date: Thu, 27 Nov 2025 14:35:22 +0000
+Message-ID: <465625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624/commits/073fdaefcad85faf19ac47eb4f803aec29ba09ae
-X-GitHub-Login: 42LoCo42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465625
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pspy/package.nix | 66 ++++++++++++++++++++++++++++----
- 1 file changed, 59 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ps/pspy/package.nix b/pkgs/by-name/ps/pspy/package.nix
-index 1150fec589b6..4c909e58fe36 100644
---- a/pkgs/by-name/ps/pspy/package.nix
-+++ b/pkgs/by-name/ps/pspy/package.nix
-@@ -2,8 +2,26 @@
-   buildGoModule,
-   fetchFromGitHub,
-   lib,
-+  upx,
-   versionCheckHook,
-+  stdenv,
- }:
-+let
-+  inherit (stdenv.hostPlatform) system;
-+  arch =
-+    {
-+      aarch64-linux = {
-+        _32 = "arm";
-+        _64 = "arm64";
-+      };
-+
-+      x86_64-linux = {
-+        _32 = "386";
-+        _64 = "amd64";
-+      };
-+    }
-+    .${system} or (throw "Unsupported system ${system}!");
-+in
- buildGoModule (finalAttrs: {
-   pname = "pspy";
-   version = "1.2.1";
-@@ -32,25 +50,59 @@ buildGoModule (finalAttrs: {
-     "-X main.version=${finalAttrs.version}"
-   ];
- 
--  preBuild = ''
-+  nativeBuildInputs = [ upx ];
-+
-+  # we build both 32 and 64 bit binaries just like upstream does
-+  # however our "small" versions are not dynamically linked, only compressed
-+  # since dynamically linked binaries would refer to missing Nix store paths
-+  # when they are copied onto a target system
-+  buildPhase = ''
-+    runHook preBuild
-+
-     ldflags+=" -X main.commit=$(<.git_head)"
-+
-+    GOARCH=${arch._32} go build -ldflags "$ldflags" -o bin/pspy32
-+    GOARCH=${arch._64} go build -ldflags "$ldflags" -o bin/pspy64
-+
-+    upx bin/pspy32 -o bin/pspy32s
-+    upx bin/pspy64 -o bin/pspy64s
-+
-+    runHook postBuild
-   '';
- 
-   # the various TestStart* tests defined in $src/internal/pspy/pspy_test.go
-   # can in rare cases hit a race condition
-   # ("Did not get message in time" or "Wrong message")
--  checkFlags = [ "-skip=^TestStart" ];
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    go test -skip='^TestStart' ./...
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    mv bin $out
-+
-+    runHook postInstall
-+  '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--help";
-   doInstallCheck = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Monitor linux processes without root permissions";
-     homepage = "https://github.com/DominicBreuker/pspy";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ eleonora ];
--    mainProgram = "pspy";
-+    license = lib.licenses.gpl3;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    maintainers = [ lib.maintainers.eleonora ];
-+    mainProgram = "pspy64";
-   };
- })
+## Things done
+
+Diff: https://github.com/google/orbax/compare/v0.11.28...v0.11.30
+Changelog: https://github.com/google/orbax/blob/v0.11.30/checkpoint/CHANGELOG.md
+
+cc @fabaff
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465625
+base-commit: fad0870a689210ac3989dd4582b9781e75b6325e
