@@ -1,77 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.standard-uu: init at 3.13.0
-Date: Thu, 27 Nov 2025 20:51:01 +0000
-Message-ID: <465735.patch.712181ed29f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sapling: use Python 3.13
+Date: Thu, 27 Nov 2025 20:51:02 +0000
+Message-ID: <465735.patch.616ebd62e00d@nixpkgs.nixlore.dev>
 In-Reply-To: <465735@nixpkgs.nixlore.dev>
 References: <465735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465735/commits/712181ed29f818bd3b8224f27fc6ebfa1c2b2f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465735/commits/616ebd62e00dddf9e7cc0a01d9ad63d0eb7c6771
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/standard-uu/default.nix    | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  3 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/standard-uu/default.nix
+ pkgs/by-name/sa/sapling/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/standard-uu/default.nix b/pkgs/development/python-modules/standard-uu/default.nix
-new file mode 100644
-index 000000000000..03d78e984da4
---- /dev/null
-+++ b/pkgs/development/python-modules/standard-uu/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "standard-uu";
-+  version = "3.13.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "youknowone";
-+    repo = "python-deadlib";
-+    tag = "v${version}";
-+    hash = "sha256-vhGFTd1yXL4Frqli5D1GwOatwByDjvcP8sxgkdu6Jqg=";
-+  };
-+
-+  sourceRoot = "${src.name}/uu";
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "uu" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
+diff --git a/pkgs/by-name/sa/sapling/package.nix b/pkgs/by-name/sa/sapling/package.nix
+index b47d8078a512..f7a6bb314eb7 100644
+--- a/pkgs/by-name/sa/sapling/package.nix
++++ b/pkgs/by-name/sa/sapling/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  python311Packages,
++  python3Packages,
+   fetchFromGitHub,
+   fetchurl,
+   cargo,
+@@ -33,7 +33,7 @@ let
+   # compilation, which doesn't work on macOS anyway so we can just stub it
+   # on macOS.
+   #
+-  # See https://github.com/NixOS/nixpkgs/pull/198311#issuecomment-1326894295
++  # See https://github.com/NixOS/nixpkgs/pull/1983#issuecomment-1326894295
+   myCargoSetupHook = rustPlatform.cargoSetupHook.overrideAttrs (old: {
+     cargoConfig = lib.optionalString (!stdenv.hostPlatform.isDarwin) old.cargoConfig;
+   });
+@@ -78,7 +78,7 @@ let
+       substituteInPlace build-tar.py \
+         --replace-fail 'run(yarn + ["--cwd", src_join(), "install", "--prefer-offline"])' 'pass'
+ 
+-      ${python311Packages.python}/bin/python3 build-tar.py \
++      ${python3Packages.python}/bin/python3 build-tar.py \
+         --output isl-dist.tar.xz \
+         --yarn 'yarn --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress'
+ 
+@@ -96,7 +96,7 @@ let
+   };
+ in
+ # Builds the main `sl` binary and its Python extensions
+-python311Packages.buildPythonApplication {
++python3Packages.buildPythonApplication {
+   format = "setuptools";
+   pname = "sapling";
+   inherit src version;
+@@ -161,6 +161,11 @@ python311Packages.buildPythonApplication {
+     libiconv
+   ];
+ 
++  dependencies = with python3Packages; [
++    standard-pipes
++    standard-uu
 +  ];
 +
-+  meta = {
-+    description = "Standard library sndhdr redistribution";
-+    homepage = "https://github.com/youknowone/python-deadlib/tree/main/uu";
-+    license = lib.licenses.psfl;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ef277c2d54d..f27a614047d3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17940,6 +17940,9 @@ self: super: with self; {
-     else
-       null;
- 
-+  standard-uu =
-+    if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-uu { } else null;
-+
-   standardwebhooks = callPackage ../development/python-modules/standardwebhooks { };
- 
-   stanio = callPackage ../development/python-modules/stanio { };
+   HGNAME = "sl";
+   SAPLING_OSS_BUILD = "true";
+   SAPLING_VERSION_HASH = versionHash;
