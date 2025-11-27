@@ -1,17 +1,15 @@
-From: "Anninzy" <Anninzy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.51.1 -> 0.52.1
-Date: Thu, 27 Nov 2025 13:03:53 +0000
-Message-ID: <465359.r3515252064@nixpkgs.nixlore.dev>
-In-Reply-To: <465359@nixpkgs.nixlore.dev>
-References: <465359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-local-agent: fix wheel build script for all architectures
+Date: Thu, 27 Nov 2025 13:06:31 +0000
+Message-ID: <465370.merged.1764248791@nixpkgs.nixlore.dev>
+In-Reply-To: <465370@nixpkgs.nixlore.dev>
+References: <465370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465359#pullrequestreview-3515252064
-X-GitHub-Login: Anninzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Anninzy <Anninzy@users.noreply.github.com>
+Merged into master as a72aeea62469e618402096aed5fe1ac5753ebc11.
