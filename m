@@ -1,73 +1,89 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/43] python3Packages.fiscalyear: init at 0.4.0
-Date: Thu, 27 Nov 2025 00:21:55 +0000
-Message-ID: <465435.patch.f9dd7635e75e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/43] python3Packages.pyanglianwater: init at 2.2.0
+Date: Thu, 27 Nov 2025 00:21:56 +0000
+Message-ID: <465435.patch.30af724c3c32@nixpkgs.nixlore.dev>
 In-Reply-To: <465435@nixpkgs.nixlore.dev>
 References: <465435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/f9dd7635e75e8e499d562647c7d5991fbef94c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/30af724c3c32436fd22d557a584ea940717905e2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fiscalyear/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/fiscalyear/default.nix
+ .../python-modules/pyanglianwater/default.nix | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyanglianwater/default.nix
 
-diff --git a/pkgs/development/python-modules/fiscalyear/default.nix b/pkgs/development/python-modules/fiscalyear/default.nix
+diff --git a/pkgs/development/python-modules/pyanglianwater/default.nix b/pkgs/development/python-modules/pyanglianwater/default.nix
 new file mode 100644
-index 000000000000..94ce0129a5fe
+index 000000000000..4ea302be6037
 --- /dev/null
-+++ b/pkgs/development/python-modules/fiscalyear/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/pyanglianwater/default.nix
+@@ -0,0 +1,50 @@
 +{
++  aiohttp,
 +  buildPythonPackage,
++  cryptography,
 +  fetchFromGitHub,
 +  lib,
++  pyjwt,
++  pytest-asyncio,
++  pytestCheckHook,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fiscalyear";
-+  version = "0.4.0";
++  pname = "pyanglianwater";
++  version = "2.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "adamjstewart";
-+    repo = "fiscalyear";
-+    tag = "v${version}";
-+    hash = "sha256-2wejJRTmVHWiM8LoodyaOyMbMqCx5It6JHCQUWpGsxs=";
++    owner = "pantherale0";
++    repo = "pyanglianwater";
++    tag = version;
++    hash = "sha256-GfFRqQb1RXh6a7giy7eJWp4nAJzDtpQkWFfEfe9jxfY=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "fiscalyear" ];
++  dependencies = [
++    aiohttp
++    cryptography
++    pyjwt
++  ];
 +
-+  # upstream has no tests
++  pythonImportsCheck = [ "pyanglianwater" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  # tests are out of date
 +  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/adamjstewart/fiscalyear/releases/tag/${src.tag}";
-+    description = "Utilities for managing the fiscal calendar";
-+    homepage = "https://github.com/adamjstewart/fiscalyear";
++    changelog = "https://github.com/pantherale0/pyanglianwater/releases/tag/${src.tag}";
++    description = "Python API to interact with Anglian Water";
++    homepage = "https://github.com/pantherale0/pyanglianwater";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7df4a1e79995..c70f157b49bb 100644
+index c70f157b49bb..68e197729b9d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5378,6 +5378,8 @@ self: super: with self; {
+@@ -12819,6 +12819,8 @@ self: super: with self; {
  
-   first = callPackage ../development/python-modules/first { };
+   pyaml-env = callPackage ../development/python-modules/pyaml-env { };
  
-+  fiscalyear = callPackage ../development/python-modules/fiscalyear { };
++  pyanglianwater = callPackage ../development/python-modules/pyanglianwater { };
 +
-   fissix = callPackage ../development/python-modules/fissix { };
+   pyannotate = callPackage ../development/python-modules/pyannotate { };
  
-   fitbit = callPackage ../development/python-modules/fitbit { };
+   pyannote-audio = callPackage ../development/python-modules/pyannote-audio { };
