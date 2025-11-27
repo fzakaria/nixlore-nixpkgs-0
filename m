@@ -1,15 +1,21 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2025.11.18 -> 2025.11.27
-Date: Thu, 27 Nov 2025 22:54:53 +0000
-Message-ID: <465755.merged.1764284093@nixpkgs.nixlore.dev>
-In-Reply-To: <465755@nixpkgs.nixlore.dev>
-References: <465755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dwarf-fortress-packages: DF 53.05 -> DF 53.06
+Date: Thu, 27 Nov 2025 22:55:07 +0000
+Message-ID: <465765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465755
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eee08659cb5f4e0b9925738421946eab7045174.
+Bot-based backport to `release-25.11`, triggered by a label in #464737.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465765
+base-commit: a65c5584e46be74447a56357f545eb33352e4826
