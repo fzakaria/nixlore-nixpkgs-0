@@ -1,15 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tcp_wrappers: 7.6.q-33 -> 7.6.q-36
-Date: Thu, 27 Nov 2025 11:43:43 +0000
-Message-ID: <456509.c3585415476@nixpkgs.nixlore.dev>
-In-Reply-To: <456509@nixpkgs.nixlore.dev>
-References: <456509@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 12:31:17 +0000
+Message-ID: <456509.rc2568447572@nixpkgs.nixlore.dev>
+In-Reply-To: <456509.patch.c18477d26ac7@nixpkgs.nixlore.dev>
+References: <456509@nixpkgs.nixlore.dev> <456509.patch.c18477d26ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456509#issuecomment-3585415476
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456509#discussion_r2568447572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this seems unmaintained we should also consider dropping it imo... it still seems used in a few places but it's not obvious to me that it's essential.
+> diff --git a/pkgs/by-name/tc/tcp_wrappers/package.nix b/pkgs/by-name/tc/tcp_wrappers/package.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+>  
+>    debian = fetchurl {
+>      url = "mirror://debian/pool/main/t/tcp-wrappers/tcp-wrappers_${version}.debian.tar.xz";
+
+This is not a stable download url. Do we have some source repo or so available?
