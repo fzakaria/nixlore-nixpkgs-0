@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.caldav: 2.0.1 -> 2.1.0
-Date: Thu, 27 Nov 2025 19:47:27 +0000
-Message-ID: <459917.closed.1764272847@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 19:47:28 +0000
+Message-ID: <459917.reopened.1764272848@nixpkgs.nixlore.dev>
 In-Reply-To: <459917@nixpkgs.nixlore.dev>
 References: <459917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
