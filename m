@@ -1,43 +1,39 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/systemd-boot: use new combined memtest86plus binary
-Date: Thu, 27 Nov 2025 06:21:18 +0000
-Message-ID: <465509.patch.e95bd0bf1c57@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] memtest86plus: add nixosTests.systemd-boot.memtest86 to tests
+Date: Thu, 27 Nov 2025 06:21:19 +0000
+Message-ID: <465509.patch.b4b8da315265@nixpkgs.nixlore.dev>
 In-Reply-To: <465509@nixpkgs.nixlore.dev>
 References: <465509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465509/commits/e95bd0bf1c57f935c8eab658e3affbdde77a2ffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465509/commits/b4b8da3152652f1ad79736ea7684a483d7a293ea
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-memtest86plus puts the path to the binary at a passthru attr
-
-after memtest86plus 8 there's a single combined EFI+legacy file
 ---
- .../modules/system/boot/loader/systemd-boot/systemd-boot.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/memtest86plus/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 487c9995e0c8..c4275d0410c3 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -391,7 +391,7 @@ in
-       type = types.attrsOf types.path;
-       default = { };
-       example = literalExpression ''
--        { "efi/memtest86/memtest.efi" = "''${pkgs.memtest86plus}/memtest.efi"; }
-+        { "efi/memtest86/memtest.efi" = pkgs.memtest86plus.efi; }
-       '';
-       description = ''
-         A set of files to be copied to {file}`$BOOT`.
-@@ -578,7 +578,7 @@ in
+diff --git a/pkgs/by-name/me/memtest86plus/package.nix b/pkgs/by-name/me/memtest86plus/package.nix
+index 0822e4605e21..cbdeb15fd66b 100644
+--- a/pkgs/by-name/me/memtest86plus/package.nix
++++ b/pkgs/by-name/me/memtest86plus/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  nixosTests,
+ }:
  
-     boot.loader.systemd-boot.extraFiles = mkMerge [
-       (mkIf cfg.memtest86.enable {
--        "efi/memtest86/memtest.efi" = "${pkgs.memtest86plus.efi}";
-+        "efi/memtest86/memtest.efi" = pkgs.memtest86plus.efi;
-       })
-       (mkIf cfg.netbootxyz.enable {
-         "efi/netbootxyz/netboot.xyz.efi" = "${pkgs.netbootxyz-efi}";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm0444 mt86plus $out/mt86plus.efi
+   '';
+ 
++  passthru.tests.systemd-boot-memtest = nixosTests.systemd-boot.memtest86;
++
+   meta = {
+     homepage = "https://www.memtest.org/";
+     description = "Tool to detect memory errors";
