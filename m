@@ -1,57 +1,51 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 7.6.3797.63 -> 7.7.3851.54
-Date: Thu, 27 Nov 2025 22:56:12 +0000
-Message-ID: <465767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 7.6.3797.63 -> 7.7.3851.54
+Date: Thu, 27 Nov 2025 22:56:13 +0000
+Message-ID: <465767.patch.f3d512ed5e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <465767@nixpkgs.nixlore.dev>
+References: <465767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465767/commits/f3d512ed5e4a4f182c717a02a20aeec2b5f9df80
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://vivaldi.com/hu/changelog-vivaldi-browser-7-7/
-
-## Things done
-
-22 pixel product logo has been removed from upstream
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/vivaldi/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465767
-base-commit: 7c4debd535bc9ee790a8f1b5ba60fe9d55214b8e
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index 801d7da56e73..e64ae020a5b3 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -66,7 +66,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "7.6.3797.63";
++  version = "7.7.3851.54";
+ 
+   suffix =
+     {
+@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
+     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
+     hash =
+       {
+-        aarch64-linux = "sha256-byMooo6J8ycd6Nhmd8UUXJgDZA+Da+rCZauXQRWXIq8=";
+-        x86_64-linux = "sha256-6ernnmXIg+h8lOYo4MTDTuCDuTJ87VIR8UNDr2EHIJA=";
++        aarch64-linux = "sha256-qt+ahh/B9xahVbIMeWgKqg9YXKqFsen1gELas/GBtyU=";
++        x86_64-linux = "sha256-MkIufX19GLXuPH9IlRQboEZrtvrnNlgpMMnVhSj1hUw=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+@@ -202,7 +202,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace "$out"/share/applications/*.desktop \
+       --replace-fail vivaldi-stable vivaldi
+     local d
+-    for d in 16 22 24 32 48 64 128 256; do
++    for d in 16 24 32 48 64 128 256; do
+       mkdir -p "$out"/share/icons/hicolor/''${d}x''${d}/apps
+       ln -s \
+         "$out"/opt/vivaldi/product_logo_''${d}.png \
