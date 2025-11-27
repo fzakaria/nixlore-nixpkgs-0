@@ -1,53 +1,101 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencloud-desktop: 2.0.0 -> 3.0.2, drop hacks
-Date: Thu, 27 Nov 2025 21:56:42 +0000
-Message-ID: <465750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencloud-desktop: 2.0.0 -> 3.0.2, drop hacks
+Date: Thu, 27 Nov 2025 21:56:43 +0000
+Message-ID: <465750.patch.22b836e2f6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <465750@nixpkgs.nixlore.dev>
+References: <465750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465750/commits/22b836e2f6c7e5e5e98c8a5c701134d51914912c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opencloud-desktop/package.nix | 32 ++-----------------
+ .../op/opencloud-desktop/qt-6.10.1.patch      | 13 --------
+ 2 files changed, 3 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/op/opencloud-desktop/qt-6.10.1.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465750
-base-commit: 45d3c39fc013ef15db3cf308a21fbd4b2d69a73d
+diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+index da1dfad4fbeb..c6c77bd75e74 100644
+--- a/pkgs/by-name/op/opencloud-desktop/package.nix
++++ b/pkgs/by-name/op/opencloud-desktop/package.nix
+@@ -3,7 +3,6 @@
+   cmake,
+   kdePackages,
+   fetchFromGitHub,
+-  fetchFromGitLab,
+   libre-graph-api-cpp-qt-client,
+   kdsingleapplication,
+   nix-update-script,
+@@ -11,46 +10,21 @@
+   versionCheckHook,
+   stdenv,
+ }:
+-let
+-  # See issue https://github.com/NixOS/nixpkgs/issues/455981
+-  # It was spotted upstream that ecm 6.19.0 caused this issue
+-  # Therefore we pin ecm 6.18.0 which makes opencloud function correctly
+-  ecm618 = kdePackages.extra-cmake-modules.overrideAttrs (
+-    finalAttrs: prevAttrs: {
+-      version = "6.18.0";
+-      src = fetchFromGitLab {
+-        domain = "invent.kde.org";
+-        owner = "frameworks";
+-        repo = "extra-cmake-modules";
+-        tag = "v${finalAttrs.version}";
+-        hash = "sha256-hpqczRaV32yyXXRWxR30tOBEUNWDkeSzVrv0SHMrz1Y=";
+-      };
+-      patches = [ ];
+-    }
+-  );
+-
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencloud-desktop";
+-  version = "2.0.0";
++  version = "3.0.2";
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NM9SspeMXu1q3tfpcFk4OuLapu/clbotJLu2u4nmAlY=";
++    hash = "sha256-ILOapZfySDJWZJDVFwNs46SEw/yPpe/+2dctyRl8iJ8=";
+   };
+ 
+-  # Fix build with Qt 6.10.1
+-  # Submitted upstream: https://github.com/opencloud-eu/desktop/pull/710
+-  patches = [
+-    ./qt-6.10.1.patch
+-  ];
+-
+   buildInputs = [
+-    ecm618
+     qt6.qtbase
+     qt6.qtdeclarative
+     qt6.qttools
++    kdePackages.extra-cmake-modules
+     kdePackages.qtkeychain
+     libre-graph-api-cpp-qt-client
+     kdsingleapplication
+diff --git a/pkgs/by-name/op/opencloud-desktop/qt-6.10.1.patch b/pkgs/by-name/op/opencloud-desktop/qt-6.10.1.patch
+deleted file mode 100644
+index c3e59ca05482..000000000000
+--- a/pkgs/by-name/op/opencloud-desktop/qt-6.10.1.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/libsync/globalconfig.h b/src/libsync/globalconfig.h
+-index 7094385b4..2ef8a44d2 100644
+---- a/src/libsync/globalconfig.h
+-+++ b/src/libsync/globalconfig.h
+-@@ -6,7 +6,7 @@
+- #include "libsync/opencloudsynclib.h"
+- 
+- #include <QVariant>
+--#include <QtQmlMeta>
+-+#include <QtQmlIntegration/QtQmlIntegration>
+- 
+- namespace OCC {
+- class OPENCLOUD_SYNC_EXPORT GlobalConfig : public QObject
