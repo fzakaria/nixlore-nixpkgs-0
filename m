@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.georss-client: 0.18 -> 0.19
-Date: Thu, 27 Nov 2025 20:02:48 +0000
-Message-ID: <463829.rc2569884461@nixpkgs.nixlore.dev>
-In-Reply-To: <463829.patch.f4eea1d87cee@nixpkgs.nixlore.dev>
-References: <463829@nixpkgs.nixlore.dev> <463829.patch.f4eea1d87cee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scuba: 2.14.0 -> 2.14.1
+Date: Thu, 27 Nov 2025 20:22:09 +0000
+Message-ID: <464029.merged.1764274929@nixpkgs.nixlore.dev>
+In-Reply-To: <464029@nixpkgs.nixlore.dev>
+References: <464029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463829#discussion_r2569884461
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464029
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/georss-client/default.nix b/pkgs/development/python-modules/georss-client/default.nix
-> @@ -1,49 +1,52 @@
-> [...]
->    nativeCheckInputs = [ pytestCheckHook ];
->  
->    pythonImportsCheck = [ "georss_client" ];
->  
-> -  meta = with lib; {
-> -    broken = lib.versionAtLeast xmltodict.version "1";
-> +  meta = {
-> +    broken = lib.versionOlder xmltodict.version "1";
-
-```suggestion
-```
-We ship a compatible version.
+Merged into master as 8358fd43a66594d8b3445d87006185fa76d4be6e.
