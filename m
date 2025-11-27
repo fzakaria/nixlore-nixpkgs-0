@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jaanonim" <jaanonim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mew: init at 1.0-unstable-2025-06-20
-Date: Thu, 27 Nov 2025 13:01:58 +0000
-Message-ID: <463370.rc2568583609@nixpkgs.nixlore.dev>
-In-Reply-To: <463370.patch.935631dc4dc6@nixpkgs.nixlore.dev>
-References: <463370@nixpkgs.nixlore.dev> <463370.patch.935631dc4dc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chuffed: init at 0.13.2
+Date: Thu, 27 Nov 2025 22:44:01 +0000
+Message-ID: <463547.c3587443482@nixpkgs.nixlore.dev>
+In-Reply-To: <463547@nixpkgs.nixlore.dev>
+References: <463547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463370#discussion_r2568583609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463547#issuecomment-3587443482
+X-GitHub-Login: jaanonim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mew/package.nix b/pkgs/by-name/me/mew/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    fcft
-> +    libxkbcommon
-> +    pixman
-> +    wayland
-> +    wayland-protocols
-> +    wayland-scanner
+@acid-bong sorry for bothering you.
+But i have no idea on how can i get this meged? 
+I see that ofBorg "failed" on x86_64-darwin. I have no idea how to fix it and don't have mac to test it.
+https://logs.ofborg.org/?key=nixos/nixpkgs.463547&attempt_id=0cd54878-31d5-4129-91f1-605b41a854be
 
-I think scanner went into nativeBuildInputs for cross
+Shoudl i set `meta.badPlatforms = [ lib.platforms.x86_64-darwin ]`?
