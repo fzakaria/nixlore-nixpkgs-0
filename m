@@ -1,17 +1,27 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord-canary: fails to launch with OpenASAR
-Date: Thu, 27 Nov 2025 12:19:33 +0000
-Message-ID: <465226.c3585571494@nixpkgs.nixlore.dev>
-In-Reply-To: <465226@nixpkgs.nixlore.dev>
-References: <465226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: 1.6.3 -> 1.6.6
+Date: Thu, 27 Nov 2025 12:20:41 +0000
+Message-ID: <465530.c3585576380@nixpkgs.nixlore.dev>
+In-Reply-To: <465530@nixpkgs.nixlore.dev>
+References: <465530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465226#issuecomment-3585571494
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465530#issuecomment-3585576380
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you check if it works with [#465401](https://github.com/NixOS/nixpkgs/pull/465401)?
+## `nixpkgs-review` result
 
-Can confirm this works for canary `0.0.811`, thank you! If this is helpful, I also noticed that if I fetch both the Discord client and openASAR from the nixpkgs pin in that PR, then the canary version is updated  `0.0.812`, and it will again crash with the same error.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465530`
+Commit: `367e304cd9394725bed2fd901883e8ef9772b7f3`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-shear
