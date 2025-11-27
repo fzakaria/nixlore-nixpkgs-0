@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.51.1 -> 0.52.1
-Date: Thu, 27 Nov 2025 13:14:41 +0000
-Message-ID: <465359.merged.1764249281@nixpkgs.nixlore.dev>
-In-Reply-To: <465359@nixpkgs.nixlore.dev>
-References: <465359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.hass-nabucasa: 1.5.1 -> 1.6.1
+Date: Thu, 27 Nov 2025 13:16:24 +0000
+Message-ID: <465375.c3585811994@nixpkgs.nixlore.dev>
+In-Reply-To: <465375@nixpkgs.nixlore.dev>
+References: <465375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465359
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465375#issuecomment-3585811994
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15fec50a73e9de27d2be4bcbcb09d546a53ee06e.
+> append `?full_index=1` to patch is a good idea
+
+only needed for fetchpatch2
