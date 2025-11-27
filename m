@@ -1,19 +1,38 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxcd: 2.7.4 -> 2.7.5
-Date: Thu, 27 Nov 2025 16:30:41 +0000
-Message-ID: <465668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxcd: 2.7.4 -> 2.7.5
+Date: Thu, 27 Nov 2025 16:30:42 +0000
+Message-ID: <465668.patch.153ce91e9e44@nixpkgs.nixlore.dev>
+In-Reply-To: <465668@nixpkgs.nixlore.dev>
+References: <465668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465668/commits/153ce91e9e44c170307774337b596396266b86b6
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fluxcd: 2.7.4 -> 2.7.5
-
 Release: https://github.com/fluxcd/flux2/releases/tag/v2.7.5
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465668
-base-commit: 63f95b64bc53d282b175b071b4c6a9ece1f5da00
+ pkgs/by-name/fl/fluxcd/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluxcd/package.nix b/pkgs/by-name/fl/fluxcd/package.nix
+index 4ce504ab5e39..c0d0a99cda63 100644
+--- a/pkgs/by-name/fl/fluxcd/package.nix
++++ b/pkgs/by-name/fl/fluxcd/package.nix
+@@ -8,10 +8,10 @@
+ }:
+ 
+ let
+-  version = "2.7.4";
+-  srcHash = "sha256-O3YaT8fFQz4iF8dZmwIVms/6XtJ+v/8hRw0wlSN2jq0=";
+-  vendorHash = "sha256-vrIh4gI5SwhNpquNb5jz821ZHjoYlEHod84ljQkQQE4=";
+-  manifestsHash = "sha256-5Bohn437eZcTKQ+7FP7eYdTuTq2X7/ennfKqIm58Lgg=";
++  version = "2.7.5";
++  srcHash = "sha256-vTb1YE73xxCC4GlR6UW5Ibu+ck+N+KKYUg50csb7eUA=";
++  vendorHash = "sha256-AgWDvlXVZXXprWCeoNeAMDb6LeYfa9yG5afc7TNISQs=";
++  manifestsHash = "sha256-CmYuHhEiKxkSRtN+fri2/4ILxpwRy2xGwGqCqcfsQwU=";
+ 
+   manifests = fetchzip {
+     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
