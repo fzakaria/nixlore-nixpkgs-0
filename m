@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: 3.6.18 -> 3.7.6
-Date: Thu, 27 Nov 2025 04:44:58 +0000
-Message-ID: <465491.c3584185796@nixpkgs.nixlore.dev>
-In-Reply-To: <465491@nixpkgs.nixlore.dev>
-References: <465491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.2.2 -> 0.2.3
+Date: Thu, 27 Nov 2025 04:46:29 +0000
+Message-ID: <465438.c3584188139@nixpkgs.nixlore.dev>
+In-Reply-To: <465438@nixpkgs.nixlore.dev>
+References: <465438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465491#issuecomment-3584185796
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465438#issuecomment-3584188139
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 465438`
+Commit: [`2d5ffe748204ac815a2f50d668b8d383bf2393f3`](https://github.com/NixOS/nixpkgs/commit/2d5ffe748204ac815a2f50d668b8d383bf2393f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d5ffe748204ac815a2f50d668b8d383bf2393f3..pull/465438/head))
+Merge: [`4c1024c0ad28cae7ce9abb77d8f921710bcb7c68`](https://github.com/NixOS/nixpkgs/commit/4c1024c0ad28cae7ce9abb77d8f921710bcb7c68)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/19725332157
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
