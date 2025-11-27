@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-11-19 -> 0-unstable-2025-12-02
-Date: Thu, 27 Nov 2025 12:16:35 +0000
-Message-ID: <465520.c3585557957@nixpkgs.nixlore.dev>
-In-Reply-To: <465520@nixpkgs.nixlore.dev>
-References: <465520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: 1.6.3 -> 1.6.6
+Date: Thu, 27 Nov 2025 12:16:36 +0000
+Message-ID: <465530.c3585558006@nixpkgs.nixlore.dev>
+In-Reply-To: <465530@nixpkgs.nixlore.dev>
+References: <465530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465520#issuecomment-3585557957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465530#issuecomment-3585558006
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,6 +27,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - nadiaholmquist
+> - CathalMullan
 
 :x: Pull Request could not be merged (#305350)
