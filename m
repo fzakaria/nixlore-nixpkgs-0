@@ -1,42 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reolink-aio: 0.16.5 -> 0.16.6
-Date: Thu, 27 Nov 2025 18:53:55 +0000
-Message-ID: <465702.patch.2ae77cfd059b@nixpkgs.nixlore.dev>
-In-Reply-To: <465702@nixpkgs.nixlore.dev>
-References: <465702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.renault-api: 0.5.0 -> 0.5.1
+Date: Thu, 27 Nov 2025 18:56:20 +0000
+Message-ID: <465700.c3587043072@nixpkgs.nixlore.dev>
+In-Reply-To: <465700@nixpkgs.nixlore.dev>
+References: <465700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465702/commits/2ae77cfd059bbbe7367ccf3aa29e629eb5295184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465700#issuecomment-3587043072
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/0.16.5...0.16.6
+## `nixpkgs-review` result
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.16.6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465700`
+Commit: `140c3bfbdd75f3d91073d54281c36815b75ccd0b`
+
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 928e61c5c420..0c8fdd5830ff 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.16.5";
-+  version = "0.16.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = version;
--    hash = "sha256-crQl7zNjLijv+e+frjssUSuXMGjdcja4B325lBCkBt8=";
-+    hash = "sha256-IrUu9bWBNWBM4EdzVnz76kjYMOyei+CoStVIzyqWOQw=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.renault
+- python312Packages.renault-api
+- python312Packages.renault-api.dist
+- python313Packages.renault-api
+- python313Packages.renault-api.dist
