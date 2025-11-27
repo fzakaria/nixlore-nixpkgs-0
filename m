@@ -1,44 +1,44 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/12]_mutter:_49.1.1_=E2=86=92_49.2?=
-Date: Thu, 27 Nov 2025 20:56:12 +0000
-Message-ID: <465736.patch.fab6e086a68c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/12]_nautilus:_49.1_=E2=86=92_49.2?=
+Date: Thu, 27 Nov 2025 20:56:13 +0000
+Message-ID: <465736.patch.f2cad655e321@nixpkgs.nixlore.dev>
 In-Reply-To: <465736@nixpkgs.nixlore.dev>
 References: <465736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465736/commits/fab6e086a68c0517393c38ade35de6751cfa0b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465736/commits/f2cad655e32177ea3c51af738b686e6679664a51
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/49.1.1...49.2
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/49.1...49.2
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
-(cherry picked from commit 5cd16501f5584c64efbda794de12173d6d1d7a5f)
+(cherry picked from commit 84f8202b417e8a277206e247bd84a15edfdc3cc1)
 ---
- pkgs/by-name/mu/mutter/package.nix | 4 ++--
+ pkgs/by-name/na/nautilus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 105fb476ba33..0751c6cc2eea 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -71,7 +71,7 @@
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index 8d3924e4ee8d..e8992233fc18 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -41,7 +41,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "49.1.1";
+   pname = "nautilus";
+-  version = "49.1";
 +  version = "49.2";
  
    outputs = [
      "out"
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-EykM/0l0EA4r/XsPrlwG+X+nXSH9xA8fXn5ILzPL0Cc=";
-+    hash = "sha256-J2ORoIDlCVaSQKyGECVdd4q2qIoyUPmxd0AlXxNOPAo=";
+     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-rdKg5BD9ItooUd3QxbPSLJ6djDMRFRHzNpYeO0YbU14=";
++    hash = "sha256-JXazS+0ngaifCQUeyfyuOuF+txcs175nj1kqoU5MJrE=";
    };
  
-   mesonFlags = [
+   patches = [
