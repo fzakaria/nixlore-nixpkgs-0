@@ -1,21 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] opentimelineio: 0.17 -> 0.18.1
-Date: Thu, 27 Nov 2025 14:54:09 +0000
-Message-ID: <465632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opentimelineio: 0.17.0 -> 0.18.1
+Date: Thu, 27 Nov 2025 14:54:10 +0000
+Message-ID: <465632.patch.e4e32a86017f@nixpkgs.nixlore.dev>
+In-Reply-To: <465632@nixpkgs.nixlore.dev>
+References: <465632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465632/commits/e4e32a86017ff0329881aecea9bebbbab11e3aa7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465618.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/AcademySoftwareFoundation/OpenTimelineIO/compare/v0.17.0...v0.18.1
+(cherry picked from commit b6fa9a24d127a02b472fb8a9f7d870576a52c195)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465632
-base-commit: 526da4ef86511c7f539908e0914c3ff854e40021
+ pkgs/by-name/op/opentimelineio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opentimelineio/package.nix b/pkgs/by-name/op/opentimelineio/package.nix
+index d309537ed0ce..bdb239cb635b 100644
+--- a/pkgs/by-name/op/opentimelineio/package.nix
++++ b/pkgs/by-name/op/opentimelineio/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "opentimelineio";
+-  version = "0.17.0";
++  version = "0.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "OpenTimelineIO";
+     rev = "v${version}";
+-    hash = "sha256-53KXjbhHxuEtu6iRGWrirvFamuZ/WbOTcKCfs1iqKmM=";
++    hash = "sha256-PEqQraLx6wiJecytp37q15VayOn2fvaSlOeLs3qrRqo=";
+   };
+ 
+   nativeBuildInputs = [
