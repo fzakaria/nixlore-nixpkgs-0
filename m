@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.210.1 -> 0.210.2
-Date: Thu, 27 Nov 2025 16:01:29 +0000
-Message-ID: <465658.patch.6f2f7f92fc90@nixpkgs.nixlore.dev>
-In-Reply-To: <465658@nixpkgs.nixlore.dev>
-References: <465658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.38.1 -> 3.38.3
+Date: Thu, 27 Nov 2025 16:02:06 +0000
+Message-ID: <465623.c3586588750@nixpkgs.nixlore.dev>
+In-Reply-To: <465623@nixpkgs.nixlore.dev>
+References: <465623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465658/commits/6f2f7f92fc90c0e37f4cd2bb4c9c4679b43cccfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465623#issuecomment-3586588750
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/evcc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 372a58253168..742ea62f648a 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,13 +17,13 @@
- }:
- 
- let
--  version = "0.210.1";
-+  version = "0.210.2";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-F2gRuvu/WCQp+Kac8nwjmoevSuVkg40pN3zVOY9EnWs=";
-+    hash = "sha256-163giiFxlvu0Jq+59fOM4W2NTKb2ZVZ4rBdT7cY1HyE=";
-   };
- 
-   vendorHash = "sha256-arrEWH3rspwynRXf43sElliEJ2kBxhikz1ZGS1+gDes=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465623`
+Commit: [`d07b065bc918bcbcc654333147c6d0a27f825e69`](https://github.com/NixOS/nixpkgs/commit/d07b065bc918bcbcc654333147c6d0a27f825e69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d07b065bc918bcbcc654333147c6d0a27f825e69..pull/465623/head))
+Merge: [`e966b70872ba50a9d429202d955924aca2731b5f`](https://github.com/NixOS/nixpkgs/commit/e966b70872ba50a9d429202d955924aca2731b5f)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19741787582
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
