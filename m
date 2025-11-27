@@ -1,42 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/43] python3Packages.google-nest-sdm: 9.1.1 -> 9.1.2
-Date: Thu, 27 Nov 2025 00:22:02 +0000
-Message-ID: <465435.patch.f8c68c8e1454@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/43] python3Packages.deebot-client: 16.4.0 -> 17.0.0
+Date: Thu, 27 Nov 2025 00:22:03 +0000
+Message-ID: <465435.patch.cb36609df4d1@nixpkgs.nixlore.dev>
 In-Reply-To: <465435@nixpkgs.nixlore.dev>
 References: <465435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/f8c68c8e1454f175ff39f1c8de18190b7a60e420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/cb36609df4d161daadfd26c7d037225f3a6977d0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/python-google-nest-sdm/compare/9.1.1...9.1.2
+Diff: https://github.com/DeebotUniverse/client.py/compare/16.4.0...17.0.0
 
-Changelog: https://github.com/allenporter/python-google-nest-sdm/releases/tag/9.1.2
+Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/17.0.0
 ---
- pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-index f68b9bcc1efa..8ab8261a5e15 100644
---- a/pkgs/development/python-modules/google-nest-sdm/default.nix
-+++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index c856765d088b..8ff88995f9a6 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "google-nest-sdm";
--  version = "9.1.1";
-+  version = "9.1.2";
+   pname = "deebot-client";
+-  version = "16.4.0";
++  version = "17.0.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "allenporter";
-     repo = "python-google-nest-sdm";
+   disabled = pythonOlder "3.13";
+@@ -31,12 +31,12 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
      tag = version;
--    hash = "sha256-qbw5KryI/h+uBddFrYBCQHXxFAhXR1SHdkuIeUKxbVw=";
-+    hash = "sha256-yElmh+ajNVbjhsnNsUtQ3mJw9fvJtXqgS58iow+Nwi8=";
+-    hash = "sha256-R62z102kvdsZVdRcE0lBtwgynl3SECOXCoyaj0xXv2s=";
++    hash = "sha256-QreF2ivdPfu2KiYY4At3zpif8bx7d7AzbpXNgL3zXzE=";
    };
  
-   build-system = [ setuptools ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-ir3HZ3DiHcL34kGtyUwyKQZA6fiSj45eXBKL/71eqCs=";
++    hash = "sha256-n3lvezBP7oT9jLqPCFZ7hwdBGuSJYos+hob9HBX2zIY=";
+   };
+ 
+   pythonRelaxDeps = [
