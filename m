@@ -1,17 +1,15 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: update all packages
-Date: Thu, 27 Nov 2025 06:59:32 +0000
-Message-ID: <465376.r3513775288@nixpkgs.nixlore.dev>
-In-Reply-To: <465376@nixpkgs.nixlore.dev>
-References: <465376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.2.0 -> 2.3.1
+Date: Thu, 27 Nov 2025 07:00:52 +0000
+Message-ID: <465150.merged.1764226852@nixpkgs.nixlore.dev>
+In-Reply-To: <465150@nixpkgs.nixlore.dev>
+References: <465150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465376#pullrequestreview-3513775288
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465150
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: frederictobiasc <frederictobiasc@users.noreply.github.com>
+Merged into master as f21a8ce266aaf07d0cbe2470fda96f246691b924.
