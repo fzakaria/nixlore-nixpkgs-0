@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant: remove xmltodict override
-Date: Thu, 27 Nov 2025 03:17:06 +0000
-Message-ID: <465474.c3584045652@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 03:23:10 +0000
+Message-ID: <465474.c3584055771@nixpkgs.nixlore.dev>
 In-Reply-To: <465474@nixpkgs.nixlore.dev>
 References: <465474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465474#issuecomment-3584045652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465474#issuecomment-3584055771
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,13 +26,12 @@ Commit: `170685da9c57a82282aa300d9992100552afd08d`
 
 - home-assistant-component-tests.xbox
 
-  :x: 3 packages failed to build:
+  :x: 2 packages failed to build:
 
 - home-assistant-component-tests.shelly
-- home-assistant-component-tests.stream
 - home-assistant-component-tests.tuya
 
-  :white_check_mark: 1029 packages built:
+  :white_check_mark: 1030 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -862,6 +861,7 @@ Commit: `170685da9c57a82282aa300d9992100552afd08d`
 - home-assistant-component-tests.steamist
 - home-assistant-component-tests.stiebel_eltron
 - home-assistant-component-tests.stookwijzer
+- home-assistant-component-tests.stream
 - home-assistant-component-tests.streamlabswater
 - home-assistant-component-tests.stt
 - home-assistant-component-tests.subaru
@@ -1065,4 +1065,27 @@ Commit: `170685da9c57a82282aa300d9992100552afd08d`
 - python313Packages.homeassistant-stubs.dist
 
 ---
-WARNING: Some logs were not included in this report: there were too many.
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.tuya
+<pre>2025-11-27 03:22:06.263 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new sensor.tuya entity: sensor.humid_pelargonia_humidity
+2025-11-27 03:22:06.263 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new sensor.tuya entity: sensor.humid_pelargonia_battery
+2025-11-27 03:22:06.264 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new sensor.tuya entity: sensor.humid_pelargonia_battery_state
+2025-11-27 03:22:06.264 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new sensor.tuya entity: sensor.patates_temperature
+2025-11-27 03:22:06.265 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new sensor.tuya entity: sensor.patates_humidity
+2025-11-27 03:22:06.265 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new sensor.tuya entity: sensor.patates_battery
+2025-11-27 03:22:06.265 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new sensor.tuya entity: sensor.patates_battery_state
+2025-11-27 03:22:06.266 WARNING  MainThread asyncio:base_events.py:2045 Executing &lt;Task finished name=&#x27;config entry forward setup Test Tuya entry tuya 01KB1NA6C8CGEQDPSW1RMJZ1DH sensor&#x27; coro=&lt;ConfigEntries._async_forward_entry_setup() done, defined at /build/source/homeassistant/config_entries.py:2629&gt; result=True created at /build/source/homeassistant/util/async_.py:44&gt; took 0.235 seconds
+2025-11-27 03:22:06.505 WARNING  MainThread asyncio:base_events.py:2045 Executing &lt;Task finished name=&#x27;Task-1953&#x27; coro=&lt;test_platform_setup_and_discovery() done, defined at /nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/lib/python3.13/unittest/mock.py:1438&gt; exception=AssertionError(&quot;assert \x1b[0m\x1b[48;5;195m\x1b[38;5;23m[+ received]\x1b[0m == \x1b[48;5;225m\x1b[38;5;90m[- snapshot]\x1b[0m\x1b[0m\n  Snapshot &#x27;test_platform_setup_and_discovery[sensor.kattenbak_excretion_duration-entry]&#x27; does not exist!\n  \x1b[0m\x1b[48;5;195m\x1b[38;5;23m+\x1b[0m\x1b[48;5;195m\x1b[38;5;23m \x1b[0m\x1b[48;5;195m\x1b[38;5;23mE\x1b[0m\x1b[48;5;195m\x1b[38;5;23mn\x1b[0m\x1b[48;5;195m\x1b[38;5;23mt\x1b[0m\x1b[48;5;195m\x1b[38;5;23mi\x1b[0m\x1b[48;5;195m\x1b[38;5;23mt\x1b[0m\x1b[48;5;195m\x1b[38;5;23my\x1b[0m\x1b[48;5;195m\x1b[38;5;23mR\x1b[0m\x1b[48;5;195m\x1b[38;5;23me\x1b[0m\x1b[48;5;195m\x1b[38;5;23mg\x1b[0m\x1b[48;5;195m\x1b[38;5;23mi\x1b[0m\x1b[48;5;195m\x1b[38;5;23ms\x1b[0m\x1b[48;5;195m\x1b[38;5;23mt\x1b[0m\x1b[48;5;195m\x1b[38;5;23mr\x1b[0m\x1b[48;5;195m\x1b[38;5;23my\x1b[0m\x1b[48;5;195m\x1b[38;5;23mE\x1b[0m\x1b[48;...\n  \n  ...Full output truncated (36 lines hidden), use &#x27;-vv&#x27; to show&quot;) created at /nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/lib/python3.13/asyncio/runners.py:100&gt; took 0.238 seconds
+--------------------------- Captured stderr teardown ---------------------------
+WARNING:asyncio:Executing &lt;Task pending name=&#x27;Task-2200&#x27; coro=&lt;_wrap_asyncgen_fixture.&lt;locals&gt;._asyncgen_fixture_wrapper.&lt;locals&gt;.finalizer.&lt;locals&gt;.async_finalizer() running at /nix/store/fm3575308n2s8n6vzvavx8sh8cp97pcb-python3.13-pytest-asyncio-1.2.0/lib/python3.13/site-packages/pytest_asyncio/plugin.py:327&gt; cb=[_run_until_complete_cb() at /nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/lib/python3.13/asyncio/base_events.py:181] created at /nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/lib/python3.13/asyncio/runners.py:100&gt; took 0.108 seconds
+---------------------------- Captured log teardown -----------------------------
+2025-11-27 03:22:06.696 WARNING  MainThread asyncio:base_events.py:2045 Executing &lt;Task pending name=&#x27;Task-2200&#x27; coro=&lt;_wrap_asyncgen_fixture.&lt;locals&gt;._asyncgen_fixture_wrapper.&lt;locals&gt;.finalizer.&lt;locals&gt;.async_finalizer() running at /nix/store/fm3575308n2s8n6vzvavx8sh8cp97pcb-python3.13-pytest-asyncio-1.2.0/lib/python3.13/site-packages/pytest_asyncio/plugin.py:327&gt; cb=[_run_until_complete_cb() at /nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/lib/python3.13/asyncio/base_events.py:181] created at /nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/lib/python3.13/asyncio/runners.py:100&gt; took 0.108 seconds
+--------------------------- snapshot report summary ----------------------------
+1 snapshot failed. 1724 snapshots passed. 370 snapshots unused.
+
+Re-run pytest with --snapshot-update to delete unused snapshots.
+=========================== short test summary info ============================
+FAILED tests/components/tuya/test_sensor.py::test_platform_setup_and_discovery - AssertionError: assert [+ received] == [- snapshot]
+======================== 1 failed, 76 passed in 18.53s =========================</pre>
