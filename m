@@ -1,17 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
-Date: Thu, 27 Nov 2025 23:45:03 +0000
-Message-ID: <465636.c3587511191@nixpkgs.nixlore.dev>
-In-Reply-To: <465636@nixpkgs.nixlore.dev>
-References: <465636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.10.0 -> 1.11.0
+Date: Thu, 27 Nov 2025 23:46:00 +0000
+Message-ID: <465722.merged.1764287160@nixpkgs.nixlore.dev>
+In-Reply-To: <465722@nixpkgs.nixlore.dev>
+References: <465722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#issuecomment-3587511191
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bengsparks, Thanks for your review
-
-All fixed now
+Merged into master as db3199dbf68172f75f83fd1199eba4d4e9e36887.
