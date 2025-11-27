@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dissect-cramfs: 1.0 -> 1.1
-Date: Thu, 27 Nov 2025 00:25:33 +0000
-Message-ID: <465437.patch.63dda0bf306e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.dissect-cramfs: modernize
+Date: Thu, 27 Nov 2025 00:25:34 +0000
+Message-ID: <465437.patch.1e28cafea41e@nixpkgs.nixlore.dev>
 In-Reply-To: <465437@nixpkgs.nixlore.dev>
 References: <465437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465437/commits/63dda0bf306ee296aaf8cdf63834007e7a336517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465437/commits/1e28cafea41e466ba650a412fcf6d829ec564706
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dissect-cramfs/default.nix b/pkgs/development/python-modules/dissect-cramfs/default.nix
-index 378814bee641..8dd6a8b93da8 100644
+index 8dd6a8b93da8..9867389a8643 100644
 --- a/pkgs/development/python-modules/dissect-cramfs/default.nix
 +++ b/pkgs/development/python-modules/dissect-cramfs/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-cramfs";
--  version = "1.0";
-+  version = "1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect.cramfs";
-     tag = version;
--    hash = "sha256-0BHt7v2sI9uxZFUVsTkPZHy+wC6twaHeBmgH04anmp0=";
-+    hash = "sha256-hoH93iQwJ1m8RqrpSOtLCUCQOgT7llkAiqCsJUcNr84=";
+@@ -20,12 +20,12 @@ buildPythonPackage rec {
+     hash = "sha256-hoH93iQwJ1m8RqrpSOtLCUCQOgT7llkAiqCsJUcNr84=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     dissect-cstruct
+     dissect-util
+   ];
