@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "stewild" <stewild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.logs: 0.9.0 -> 0.10.0
-Date: Thu, 27 Nov 2025 06:31:29 +0000
-Message-ID: <464710.merged.1764225089@nixpkgs.nixlore.dev>
-In-Reply-To: <464710@nixpkgs.nixlore.dev>
-References: <464710@nixpkgs.nixlore.dev>
+Subject: Re: dotnet10: not possible to run dotnet9 projects (can't find net core app 9)
+Date: Thu, 27 Nov 2025 08:03:29 +0000
+Message-ID: <464575.c3584610485@nixpkgs.nixlore.dev>
+In-Reply-To: <464575@nixpkgs.nixlore.dev>
+References: <464575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464710
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464575#issuecomment-3584610485
+X-GitHub-Login: stewild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8749cb83a3a4fb33e70e3ef3cbfb5f216477398a.
+For me, explicitly setting `DOTNET_ROOT_X64` resolves this issue.
+
+```sh
+DOTNET_ROOT_X64="$DOTNET_ROOT"
+```
+See related discussion in dotnet/sdk#51693
