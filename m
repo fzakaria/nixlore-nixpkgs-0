@@ -1,70 +1,116 @@
 From: "Leon Schumacher" <leonsch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pspy: include commit hash
-Date: Thu, 27 Nov 2025 14:32:00 +0000
-Message-ID: <465624.patch.fc848602b2b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pspy: also build 32 bit and compressed binaries
+Date: Thu, 27 Nov 2025 14:32:01 +0000
+Message-ID: <465624.patch.073fdaefcad8@nixpkgs.nixlore.dev>
 In-Reply-To: <465624@nixpkgs.nixlore.dev>
 References: <465624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624/commits/fc848602b2b6d0c4eeaff452ef90612299a6679f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624/commits/073fdaefcad85faf19ac47eb4f803aec29ba09ae
 X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/pspy/package.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/by-name/ps/pspy/package.nix | 66 ++++++++++++++++++++++++++++----
+ 1 file changed, 59 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ps/pspy/package.nix b/pkgs/by-name/ps/pspy/package.nix
-index 8e134fe25dc1..1150fec589b6 100644
+index 1150fec589b6..4c909e58fe36 100644
 --- a/pkgs/by-name/ps/pspy/package.nix
 +++ b/pkgs/by-name/ps/pspy/package.nix
-@@ -2,6 +2,7 @@
+@@ -2,8 +2,26 @@
    buildGoModule,
    fetchFromGitHub,
    lib,
-+  versionCheckHook,
++  upx,
+   versionCheckHook,
++  stdenv,
  }:
++let
++  inherit (stdenv.hostPlatform) system;
++  arch =
++    {
++      aarch64-linux = {
++        _32 = "arm";
++        _64 = "arm64";
++      };
++
++      x86_64-linux = {
++        _32 = "386";
++        _64 = "amd64";
++      };
++    }
++    .${system} or (throw "Unsupported system ${system}!");
++in
  buildGoModule (finalAttrs: {
    pname = "pspy";
-@@ -11,9 +12,18 @@ buildGoModule (finalAttrs: {
-     owner = "DominicBreuker";
-     repo = "pspy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7R4Tp0Q7wjAuTDukiehtRZOcTABr0YTnvrod9Jdwjok=";
-+
-+    leaveDotGit = true;
-+    postFetch = ''
-+      git -C $out rev-parse HEAD > $out/.git_head
-+      rm -rf $out/.git
-+    '';
-+
-+    hash = "sha256-CPWoKxmjlGYP2kAC+LscOtrPpUjzpRoGTeohlw0mmh4=";
-   };
- 
-+  vendorHash = "sha256-mgAsy2ufMDNpeCXG/cZ10zdmzFoGfcpCzPWIABnvJWU=";
-+
-   env.CGO_ENABLED = "0";
- 
-   ldflags = [
-@@ -22,12 +32,18 @@ buildGoModule (finalAttrs: {
+   version = "1.2.1";
+@@ -32,25 +50,59 @@ buildGoModule (finalAttrs: {
      "-X main.version=${finalAttrs.version}"
    ];
  
-+  preBuild = ''
-+    ldflags+=" -X main.commit=$(<.git_head)"
-+  '';
+-  preBuild = ''
++  nativeBuildInputs = [ upx ];
 +
++  # we build both 32 and 64 bit binaries just like upstream does
++  # however our "small" versions are not dynamically linked, only compressed
++  # since dynamically linked binaries would refer to missing Nix store paths
++  # when they are copied onto a target system
++  buildPhase = ''
++    runHook preBuild
++
+     ldflags+=" -X main.commit=$(<.git_head)"
++
++    GOARCH=${arch._32} go build -ldflags "$ldflags" -o bin/pspy32
++    GOARCH=${arch._64} go build -ldflags "$ldflags" -o bin/pspy64
++
++    upx bin/pspy32 -o bin/pspy32s
++    upx bin/pspy64 -o bin/pspy64s
++
++    runHook postBuild
+   '';
+ 
    # the various TestStart* tests defined in $src/internal/pspy/pspy_test.go
    # can in rare cases hit a race condition
    # ("Did not get message in time" or "Wrong message")
-   checkFlags = [ "-skip=^TestStart" ];
+-  checkFlags = [ "-skip=^TestStart" ];
++  checkPhase = ''
++    runHook preCheck
++
++    go test -skip='^TestStart' ./...
++
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    mv bin $out
++
++    runHook postInstall
++  '';
  
--  vendorHash = "sha256-mgAsy2ufMDNpeCXG/cZ10zdmzFoGfcpCzPWIABnvJWU=";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--help";
-+  doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--help";
+   doInstallCheck = true;
  
-   meta = with lib; {
+-  meta = with lib; {
++  meta = {
      description = "Monitor linux processes without root permissions";
+     homepage = "https://github.com/DominicBreuker/pspy";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ eleonora ];
+-    mainProgram = "pspy";
++    license = lib.licenses.gpl3;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    maintainers = [ lib.maintainers.eleonora ];
++    mainProgram = "pspy64";
+   };
+ })
