@@ -1,15 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.logs: 0.9.0 -> 0.10.0
-Date: Thu, 27 Nov 2025 10:31:24 +0000
-Message-ID: <464710.c3585144541@nixpkgs.nixlore.dev>
-In-Reply-To: <464710@nixpkgs.nixlore.dev>
-References: <464710@nixpkgs.nixlore.dev>
+Subject: Re: coreutils: `date` fails to run on macOS 11
+Date: Thu, 27 Nov 2025 11:22:34 +0000
+Message-ID: <465026.c3585335557@nixpkgs.nixlore.dev>
+In-Reply-To: <465026@nixpkgs.nixlore.dev>
+References: <465026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464710#issuecomment-3585144541
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465026#issuecomment-3585335557
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@DUOLabs333 https://github.com/dortania/OpenCore-Legacy-Patcher
