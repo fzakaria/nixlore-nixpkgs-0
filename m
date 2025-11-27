@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redumper: 664 -> 665
-Date: Thu, 27 Nov 2025 19:53:46 +0000
-Message-ID: <465725.patch.8b29513ac065@nixpkgs.nixlore.dev>
-In-Reply-To: <465725@nixpkgs.nixlore.dev>
-References: <465725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager-ssh: init at 1.4.2
+Date: Thu, 27 Nov 2025 19:54:59 +0000
+Message-ID: <465634.rc2569873175@nixpkgs.nixlore.dev>
+In-Reply-To: <465634.r3516787063@nixpkgs.nixlore.dev>
+References: <465634@nixpkgs.nixlore.dev> <465634.r3516787063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465725/commits/8b29513ac065055fa693a9ad39d1313d53074498
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465634#discussion_r2569873175
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redumper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/networkmanager-ssh/fix-paths.patch b/pkgs/by-name/ne/networkmanager-ssh/fix-paths.patch
+> @@ -0,0 +1,33 @@
+> [...]
+> +--- source.orig/src/nm-ssh-service.c
+> ++++ source/src/nm-ssh-service.c
+> +@@ -755,6 +755,7 @@ static const char *
+> + nm_find_ssh (void)
+> + {
+> + 	static const char *ssh_binary_paths[] = {
+> ++		"/run/current-system/sw/bin/ssh",
+> + 		"/usr/bin/ssh",
 
-diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
-index 7c14c117fdb0..0588bf4cd8ba 100644
---- a/pkgs/by-name/re/redumper/package.nix
-+++ b/pkgs/by-name/re/redumper/package.nix
-@@ -9,13 +9,13 @@
- # redumper is using C++ modules, this requires latest C++20 compiler and build tools
- llvmPackages.libcxxStdenv.mkDerivation (finalAttrs: {
-   pname = "redumper";
--  version = "664";
-+  version = "665";
- 
-   src = fetchFromGitHub {
-     owner = "superg";
-     repo = "redumper";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-fc3M6Pim+x/UwHOWZDp3yjLx7ajcNaIfYgamskwPDSA=";
-+    hash = "sha256-eKoQuQD2Z2WzcyZNf/MloEoAH8SlwbKihCPON2Sj1NY=";
-   };
- 
-   nativeBuildInputs = [
+instead of this entire patch, i'd suggest just substituting ssh and sshpass executables
