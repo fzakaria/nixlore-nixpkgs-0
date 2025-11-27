@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elastic-transport: Flaky test_sniff_before_requests, test_sniff_on_node_failure
-Date: Thu, 27 Nov 2025 15:24:07 +0000
-Message-ID: <456677.closed.1764257047@nixpkgs.nixlore.dev>
-In-Reply-To: <456677@nixpkgs.nixlore.dev>
-References: <456677@nixpkgs.nixlore.dev>
+Subject: Re: darwin: stdenv manpages aren't available on devshells
+Date: Thu, 27 Nov 2025 19:58:38 +0000
+Message-ID: <456879.c3587149399@nixpkgs.nixlore.dev>
+In-Reply-To: <456879@nixpkgs.nixlore.dev>
+References: <456879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456677
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456879#issuecomment-3587149399
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+the workaround that I have found is `DEVELOPER_DIR= SDKROOT= man otool`, which is not ideal but probably nicer than your other alternatives
