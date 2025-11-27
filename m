@@ -1,27 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Thu, 27 Nov 2025 12:38:22 +0000
-Message-ID: <452275.rc2568475355@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 15:24:06 +0000
+Message-ID: <452275.c3586436313@nixpkgs.nixlore.dev>
 In-Reply-To: <452275@nixpkgs.nixlore.dev>
 References: <452275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2568475355
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#issuecomment-3586436313
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/grammars.nix b/pkgs/by-name/he/helix/grammars.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +        if [[ -e src/scanner.cc ]]; then
-> +          $CXX -c src/scanner.cc -o scanner.o $FLAGS
-> +        elif [[ -e src/scanner.c ]]; then
-> +          $CC -c src/scanner.c -o scanner.o $FLAGS
-> +        fi
-> +
-> +        $CC -c src/parser.c -o parser.o $FLAGS
-> +        $CXX -shared -o $NAME.so *.o
+## `nixpkgs-review` result
 
-The file extension should also be removed here. Probably stdenv.targetPlatform.extensions.sharedLibrary should be put on a let in.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452275`
+Commit: `7f52e3db611161be7f3a501d69453c41fa796560`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- evil-helix
+- helix
+- helix.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- evil-helix
+- helix
+- helix.doc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- evil-helix
+- helix
+- helix.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- evil-helix
+- helix
+- helix.doc
