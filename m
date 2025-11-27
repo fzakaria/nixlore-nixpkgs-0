@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pretix: 2025.9.2 -> 2025.10.0
-Date: Thu, 27 Nov 2025 15:25:23 +0000
-Message-ID: <465637.merged.1764257123@nixpkgs.nixlore.dev>
-In-Reply-To: <465637@nixpkgs.nixlore.dev>
-References: <465637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
+Date: Thu, 27 Nov 2025 15:27:01 +0000
+Message-ID: <465636.rc2569251440@nixpkgs.nixlore.dev>
+In-Reply-To: <465636.patch.fc1e10e42d4d@nixpkgs.nixlore.dev>
+References: <465636@nixpkgs.nixlore.dev> <465636.patch.fc1e10e42d4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465637
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#discussion_r2569251440
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 405143542a6ac1b8e6d344aa82690f87b09c2561.
+> diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
+> @@ -29,6 +30,7 @@ rustPlatform.buildRustPackage {
+>    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+>      libxkbcommon
+>      wayland
+> +    openssl
+>    ];
+
+Consider adding a `versionCheckHook` here to ensure the update has worked correctly.
+
+```nix
+doInstallCheck = true;
+nativeInstallCheckInputs = [ versionCheckHook ];
+versionCheckProgramArg = "--version";
+```
