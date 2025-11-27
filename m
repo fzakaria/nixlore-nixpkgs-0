@@ -1,107 +1,104 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/43] python3Packages.xbox-webapi: drop
-Date: Thu, 27 Nov 2025 00:22:09 +0000
-Message-ID: <465435.patch.2f6f9d63f297@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/43] python3Packages.pyflick: drop
+Date: Thu, 27 Nov 2025 00:22:10 +0000
+Message-ID: <465435.patch.e99479e34e1d@nixpkgs.nixlore.dev>
 In-Reply-To: <465435@nixpkgs.nixlore.dev>
 References: <465435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/2f6f9d63f297bfebd2b565b314845887d177d31f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/e99479e34e1dc4ffb303fb7ce01b138801afd73d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xbox-webapi/default.nix    | 55 -------------------
+ .../python-modules/pyflick/default.nix        | 52 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 57 deletions(-)
- delete mode 100644 pkgs/development/python-modules/xbox-webapi/default.nix
+ 3 files changed, 1 insertion(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyflick/default.nix
 
-diff --git a/pkgs/development/python-modules/xbox-webapi/default.nix b/pkgs/development/python-modules/xbox-webapi/default.nix
+diff --git a/pkgs/development/python-modules/pyflick/default.nix b/pkgs/development/python-modules/pyflick/default.nix
 deleted file mode 100644
-index 53932099f0dc..000000000000
---- a/pkgs/development/python-modules/xbox-webapi/default.nix
+index 8f657c52db51..000000000000
+--- a/pkgs/development/python-modules/pyflick/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,52 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
 -  buildPythonPackage,
--  pythonOlder,
 -  fetchFromGitHub,
+-  json-api-doc,
+-  python-dateutil,
+-  setuptools-scm,
 -  setuptools,
--  appdirs,
--  ecdsa,
--  httpx,
--  ms-cv,
--  pydantic,
--  pytest-asyncio_0,
--  pytestCheckHook,
--  respx,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "xbox-webapi";
--  version = "2.1.0";
+-  pname = "pyflick";
+-  version = "1.1.3";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "OpenXbox";
--    repo = "xbox-webapi-python";
--    rev = "v${version}";
--    hash = "sha256-9A3gdSlRjBCx5fBW+jkaSWsFuGieXQKvbEbZzGzLf94=";
+-    owner = "ZephireNZ";
+-    repo = "PyFlick";
+-    tag = "v${version}";
+-    hash = "sha256-JROtklRimr6I1/6+yYaDL6rNGSj7O15nI/C9ZSj6eFo=";
 -  };
 -
--  build-system = [ setuptools ];
+-  pythonRelaxDeps = [ "aiohttp" ];
+-
+-  build-system = [
+-    setuptools
+-    setuptools-scm
+-  ];
 -
 -  dependencies = [
--    appdirs
--    ecdsa
--    httpx
--    ms-cv
--    pydantic
+-    aiohttp
+-    json-api-doc
+-    python-dateutil
 -  ];
 -
--  nativeCheckInputs = [
--    pytest-asyncio_0
--    pytestCheckHook
--    respx
+-  # no tests implemented
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "pyflick"
+-    "pyflick.authentication"
 -  ];
 -
--  # https://github.com/OpenXbox/xbox-webapi-python/issues/114
--  disabledTests = [ "test_import" ];
--
--  meta = with lib; {
--    changelog = "https://github.com/OpenXbox/xbox-webapi-python/blob/${src.rev}/CHANGELOG.md";
--    description = "Library to authenticate with Windows Live/Xbox Live and use their API";
--    homepage = "https://github.com/OpenXbox/xbox-webapi-python";
--    license = licenses.mit;
--    maintainers = with maintainers; [ dotlambda ];
+-  meta = {
+-    description = "Python API For Flick Electric in New Zealand";
+-    homepage = "https://github.com/ZephireNZ/PyFlick";
+-    changelog = "https://github.com/ZephireNZ/PyFlick/releases/tag/v${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 321d01c9ba12..8b5e09cf80f6 100644
+index 8b5e09cf80f6..9488dba5f256 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -504,6 +504,7 @@ mapAliases {
-   wxPython_4_2 = throw "'wxPython_4_2' has been renamed to/replaced by 'wxpython'"; # Converted to throw 2025-10-29
-   x11_hash = throw "'x11_hash' has been renamed to/replaced by 'x11-hash'"; # Converted to throw 2025-10-29
-   xapp = throw "'xapp' has been renamed to/replaced by 'python-xapp'"; # Converted to throw 2025-10-29
-+  xbox-webapi = throw "xbox-webapi was removed because Home Assistant switched to python-xbox"; # added 2025-12-03
-   XlsxWriter = throw "'XlsxWriter' has been renamed to/replaced by 'xlsxwriter'"; # Converted to throw 2025-10-29
-   Yapsy = throw "'Yapsy' has been renamed to/replaced by 'yapsy'"; # Converted to throw 2025-10-29
-   z3 = throw "'z3' has been renamed to/replaced by 'z3-solver'"; # Converted to throw 2025-10-29
+@@ -327,6 +327,7 @@ mapAliases {
+   pyechonest = throw "pyechonest was removed because it was broken and unmaintained"; # added 2025-08-26
+   pyezviz = throw "pyeziz has been removed in favor of pyevizapi, where development continues"; # added 2025-06-11
+   pyfantom = throw "pyfantom has been removed because it does not work with python3 and has not been updated for 12 years"; # added 2025-03-25
++  pyflick = throw "pyflick was removed because Flick Electric no longer exists"; # added 2025-12-03
+   pyflunearyou = throw "'pyflunearyou' has been renamed to/replaced by 'pyoutbreaksnearme'"; # Converted to throw 2025-10-29
+   pygame_sdl2 = throw "'pygame_sdl2' has been renamed to/replaced by 'pygame-sdl2'"; # Converted to throw 2025-10-29
+   PyGithub = throw "'PyGithub' has been renamed to/replaced by 'pygithub'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d1f817c5cfa0..aede3c4a560a 100644
+index aede3c4a560a..7f1535c2b558 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20595,8 +20595,6 @@ self: super: with self; {
+@@ -13289,8 +13289,6 @@ self: super: with self; {
  
-   xattr = callPackage ../development/python-modules/xattr { };
+   pyflic = callPackage ../development/python-modules/pyflic { };
  
--  xbox-webapi = callPackage ../development/python-modules/xbox-webapi { };
+-  pyflick = callPackage ../development/python-modules/pyflick { };
 -
-   xboxapi = callPackage ../development/python-modules/xboxapi { };
+   pyflipper = callPackage ../development/python-modules/pyflipper { };
  
-   xcaplib = callPackage ../development/python-modules/xcaplib { };
+   pyfluidsynth = callPackage ../development/python-modules/pyfluidsynth { };
