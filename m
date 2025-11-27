@@ -1,51 +1,28 @@
-From: "Narendra S" <narendra.s1232@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dell-bios-fancontrol: Make requested changes
-Date: Thu, 27 Nov 2025 23:22:06 +0000
-Message-ID: <465772.patch.7324322b6f0a@nixpkgs.nixlore.dev>
-In-Reply-To: <465772@nixpkgs.nixlore.dev>
-References: <465772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.6.3797.63 -> 7.7.3851.54
+Date: Thu, 27 Nov 2025 23:27:23 +0000
+Message-ID: <465767.c3587488303@nixpkgs.nixlore.dev>
+In-Reply-To: <465767@nixpkgs.nixlore.dev>
+References: <465767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465772/commits/7324322b6f0ab5d0a5a3ce37c628b604fb097011
-X-GitHub-Login: TotalyEnglizLitrate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465767#issuecomment-3587488303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use `fetchFromGitHub` instead of `fetchgit`
-- Modify version to adhere to convention
-- remove buildPhase as it calls make by default
----
- pkgs/by-name/de/dell-bios-fan-control/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@max06 wants to merge this PR.
 
-diff --git a/pkgs/by-name/de/dell-bios-fan-control/package.nix b/pkgs/by-name/de/dell-bios-fan-control/package.nix
-index 38a1917f3fe3..d8b35b1dba9e 100644
---- a/pkgs/by-name/de/dell-bios-fan-control/package.nix
-+++ b/pkgs/by-name/de/dell-bios-fan-control/package.nix
-@@ -1,20 +1,20 @@
- {
-   lib,
-   stdenv,
--  fetchgit,
-+  fetchFromGitHub,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dell-bios-fan-control";
--  version = "20220119"; # upstream does not use versioning - use date of last commit
-+  version = "0-unstable-2022-01-19";
- 
--  src = fetchgit {
--    url = "https://github.com/TomFreudenberg/dell-bios-fan-control.git";
-+  src = fetchFromGitHub {
-+    owner = "TomFreudenberg";
-+    repo = "dell-bios-fan-control";
-     rev = "27006106595bccd6c309da4d1499f93d38903f9a";
-     hash = "sha256-3ihzvwL86c9VJDfGpbWpkOwZ7qU0E5U2UuOeCwPMR1s=";
-   };
- 
--  buildPhase = ''make'';
-   installPhase = ''
-     mkdir -p $out/bin
-     cp dell-bios-fan-control $out/bin
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
