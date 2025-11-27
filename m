@@ -1,42 +1,28 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.9.12 -> 0.9.13
-Date: Thu, 27 Nov 2025 02:19:43 +0000
-Message-ID: <465467.patch.5c5b74b03779@nixpkgs.nixlore.dev>
-In-Reply-To: <465467@nixpkgs.nixlore.dev>
-References: <465467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin-media-player: 1.12.0 -> ???
+Date: Thu, 27 Nov 2025 02:20:24 +0000
+Message-ID: <465340.c3583958128@nixpkgs.nixlore.dev>
+In-Reply-To: <465340@nixpkgs.nixlore.dev>
+References: <465340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465467/commits/5c5b74b03779ab191f7144ddda74a2bb0ddee9cf
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465340#issuecomment-3583958128
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 5b2d7e3968fd..593ce00e29be 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.9.12";
-+  version = "0.9.13";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-Lm2LQlNcHwak0939MiXb6kOrI9qwYGnkLXbJ9ujLBdQ=";
-+    hash = "sha256-KhJN9aYWeeo3Hc7pprNkzTZS2xsogdJmK5rDKlcjWp4=";
-   };
- 
--  cargoHash = "sha256-hiH3eraJoyz9GXupsYNNZoGlh3sHlhcIMWKbF+Ktc+Y=";
-+  cargoHash = "sha256-IZ168ImtJ4iBz23KOZzY27urHpj+PexE8IGco0Kd1eg=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+```
+export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1  # mpvqt
+nix run .#jellyfin-media-player --impure
+```
+some of my diffs should fix library not loaded errors on darwin
+```
+❯ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+user in NixMac.local in nixpkgs on  pic/jellyfin-qt6
+❯ nix run .#jellyfin-media-player --impure
+dyld[81341]: Library not loaded: @executable_path/../Frameworks/libmpv.2.dylib
+  Referenced from: <392A3E6E-A461-33A4-A4BB-0EF501937E18> /nix/store/fy64w4cx7vfc6h9w24kb4k789njqlqr9-jellyfin-media-player-6c7a37d5e61da281e4cc4b1d51892f785e9566ad/Applications/Jellyfin Media Player.app/Contents/MacOS/.Jellyfin Media Player-wrapped
+  Reason: tried: '/nix/store/fy64w4cx7vfc6h9w24kb4k789njqlqr9-jellyfin-media-player-6c7a37d5e61da281e4cc4b1d51892f785e9566ad/Applications/Jellyfin Media Player.app/Contents/Frameworks/libmpv.2.dylib' (cannot link against a main executable '/nix/store/fy64w4cx7vfc6h9w24kb4k789njqlqr9-jellyfin-media-player-6c7a37d5e61da281e4cc4b1d51892f785e9566ad/Applications/Jellyfin Media Player.app/Contents/Frameworks/libmpv.2.dylib')
+zsh: abort      nix run .#jellyfin-media-player --impure
+```
