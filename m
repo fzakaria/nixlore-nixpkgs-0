@@ -1,44 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnquery: 12.10.0 -> 12.11.0
-Date: Thu, 27 Nov 2025 20:05:36 +0000
-Message-ID: <465727.patch.10f6bc1f991e@nixpkgs.nixlore.dev>
-In-Reply-To: <465727@nixpkgs.nixlore.dev>
-References: <465727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] undock: init at 0.10.0
+Date: Thu, 27 Nov 2025 20:05:58 +0000
+Message-ID: <465564.rc2569888382@nixpkgs.nixlore.dev>
+In-Reply-To: <465564.patch.1f80447ba5a1@nixpkgs.nixlore.dev>
+References: <465564@nixpkgs.nixlore.dev> <465564.patch.1f80447ba5a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465727/commits/10f6bc1f991ed66c63b04d54ce5a71ac8a00b850
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465564#discussion_r2569888382
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnquery/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/un/undock/package.nix b/pkgs/by-name/un/undock/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  postInstall = ''
+> +    mv $out/bin/cmd $out/bin/undock
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Extract contents of a container image in a local folder";
+> +    homepage = "https://crazymax.dev/undock/";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/by-name/cn/cnquery/package.nix b/pkgs/by-name/cn/cnquery/package.nix
-index 763262a67059..5839dbfc8299 100644
---- a/pkgs/by-name/cn/cnquery/package.nix
-+++ b/pkgs/by-name/cn/cnquery/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnquery";
--  version = "12.10.0";
-+  version = "12.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnquery";
-     tag = "v${version}";
--    hash = "sha256-vzdh/cB78C2ug0QlpgpTyCYgiyF+tBIOQeJhjufg8Xs=";
-+    hash = "sha256-SJslEdoLGl2Amu0iChIajcO2m1YXewGh8P6MZ7/Up/I=";
-   };
- 
-   subPackages = [ "apps/cnquery" ];
- 
--  vendorHash = "sha256-V2h+n6JVi3vPcNFVvnBTIq9+gorbTFi30mdBuraH/LU=";
-+  vendorHash = "sha256-RFhF0OoznlHTvQesHA68gG7UhAbhUBdop8pX/szypUM=";
- 
-   ldflags = [
-     "-w"
+```suggestion
+  meta = {
+    description = "Extract contents of a container image in a local folder";
+    homepage = "https://crazymax.dev/undock/";
+    license = lib.licenses.mit;
+```
+`with` before attrsets (especially `with lib;`, _especially_ file-wide ones, _**especially**_ multiple ones) has been abused to death in the past and is now frowned upon[^1]. Just prepend `lib.` where necessary
+
+[^1]: `with` before small scopes, like lists, is fine
