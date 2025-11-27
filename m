@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "42LoCo42" <42LoCo42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.1.5 -> 3.1.6
-Date: Thu, 27 Nov 2025 14:40:56 +0000
-Message-ID: <465627.patch.a0aaa1f6be10@nixpkgs.nixlore.dev>
-In-Reply-To: <465627@nixpkgs.nixlore.dev>
-References: <465627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pspy: init at 1.2.1
+Date: Thu, 27 Nov 2025 14:42:26 +0000
+Message-ID: <465624.c3586239029@nixpkgs.nixlore.dev>
+In-Reply-To: <465624@nixpkgs.nixlore.dev>
+References: <465624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465627/commits/a0aaa1f6be1039d2d315b01565061ac399fa2283
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624#issuecomment-3586239029
+X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index 359b11c28a91..4a79630308b3 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.1.5";
-+  version = "3.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${version}";
--    hash = "sha256-RFeARCkzFRj8j5aS/1dpvuMqApz9HfnDMtAg9k7trsE=";
-+    hash = "sha256-H0+XAOVXg9UAvWQC1hVUQs5AbqCVpw9NKtRKhm7m9Lw=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465624`
+Commit: [`f42829a8f34e8d6cf3f101c11cb8c01ed5665f1e`](https://github.com/NixOS/nixpkgs/commit/f42829a8f34e8d6cf3f101c11cb8c01ed5665f1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f42829a8f34e8d6cf3f101c11cb8c01ed5665f1e..pull/465624/head))
+Merge: [`6476c3bb4cadbf19f755ee24271c4bfb2c66f4ac`](https://github.com/NixOS/nixpkgs/commit/6476c3bb4cadbf19f755ee24271c4bfb2c66f4ac)
+
+Logs: https://github.com/42LoCo42/nixpkgs-review-gha/actions/runs/19739639060
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pspy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pspy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
