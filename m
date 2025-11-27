@@ -1,13 +1,13 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.2.2 -> 0.2.3
-Date: Thu, 27 Nov 2025 04:46:32 +0000
-Message-ID: <465438.c3584188222@nixpkgs.nixlore.dev>
-In-Reply-To: <465438@nixpkgs.nixlore.dev>
-References: <465438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] bookstack: 25.11.2 -> 25.11.4
+Date: Thu, 27 Nov 2025 04:47:27 +0000
+Message-ID: <465481.c3584189684@nixpkgs.nixlore.dev>
+In-Reply-To: <465481@nixpkgs.nixlore.dev>
+References: <465481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465438#issuecomment-3584188222
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465481#issuecomment-3584189684
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
