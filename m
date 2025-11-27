@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topiary: 0.7.1 -> 0.7.2
-Date: Thu, 27 Nov 2025 15:14:28 +0000
-Message-ID: <465640.patch.894cfe767f64@nixpkgs.nixlore.dev>
-In-Reply-To: <465640@nixpkgs.nixlore.dev>
-References: <465640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yte: 1.9.0 -> 1.9.3
+Date: Thu, 27 Nov 2025 15:17:34 +0000
+Message-ID: <465557.c3586406824@nixpkgs.nixlore.dev>
+In-Reply-To: <465557@nixpkgs.nixlore.dev>
+References: <465557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465640/commits/894cfe767f64d37cbd25ff848a33358d0e2ad214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465557#issuecomment-3586406824
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topiary/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/topiary/package.nix b/pkgs/by-name/to/topiary/package.nix
-index 86955b18c8a7..70b9a6243187 100644
---- a/pkgs/by-name/to/topiary/package.nix
-+++ b/pkgs/by-name/to/topiary/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "topiary";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "tweag";
-     repo = "topiary";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IhNgR73CgfUf84yEUfDKmGTXFM9cQYBbwVdmfr02PAM=";
-+    hash = "sha256-9jBgZd8RD/yhxoqOIh1yYd8brnmcLcybgQQeMPOCvj0=";
-   };
- 
--  cargoHash = "sha256-R1t8AZsIztsLlpP+Gmaolg+HydfuQL/9mCuHfKq/njA=";
-+  cargoHash = "sha256-opNXJqR+q/f7ip6CWZ+QCdmDHvDFH/WVAwCnwZGVQKk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465557`
+Commit: `9f34476a7a2d5da73653577ad7b480bdc9898086`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.snakemake
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+- python312Packages.yte
+- python312Packages.yte.dist
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
+- python313Packages.yte
+- python313Packages.yte.dist
