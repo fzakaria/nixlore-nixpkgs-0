@@ -1,15 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zig{-shell-completions}: source from codeberg
-Date: Thu, 27 Nov 2025 09:51:12 +0000
-Message-ID: <465546.c3584997470@nixpkgs.nixlore.dev>
-In-Reply-To: <465546@nixpkgs.nixlore.dev>
-References: <465546@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 09:51:13 +0000
+Message-ID: <465546.rc2567842742@nixpkgs.nixlore.dev>
+In-Reply-To: <465546.patch.3b685976b203@nixpkgs.nixlore.dev>
+References: <465546@nixpkgs.nixlore.dev> <465546.patch.3b685976b203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465546#issuecomment-3584997470
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465546#discussion_r2567842742
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I also update [zig-vim](https://github.com/NixOS/nixpkgs/blob/5ae3b07d8d6527c42f17c876e404993199144b6a/pkgs/applications/editors/vim/plugins/generated.nix#L22865) even though [the top of the file](https://github.com/NixOS/nixpkgs/blob/5ae3b07d8d6527c42f17c876e404993199144b6a/pkgs/applications/editors/vim/plugins/generated.nix#L1) says `Do not edit!`?
+> diff --git a/pkgs/by-name/zi/zig-shell-completions/package.nix b/pkgs/by-name/zi/zig-shell-completions/package.nix
+
+Have you double checked if the hash really didn't change?
