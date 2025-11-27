@@ -1,45 +1,31 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prmers: init at 4.15.35-alpha
-Date: Wed, 26 Nov 2025 23:07:02 +0000
-Message-ID: <464328.c3583499235@nixpkgs.nixlore.dev>
-In-Reply-To: <464328@nixpkgs.nixlore.dev>
-References: <464328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beads: init at 0.27.2
+Date: Thu, 27 Nov 2025 01:53:37 +0000
+Message-ID: <464143.rc2566940950@nixpkgs.nixlore.dev>
+In-Reply-To: <464143.patch.847f180a9d23@nixpkgs.nixlore.dev>
+References: <464143@nixpkgs.nixlore.dev> <464143.patch.847f180a9d23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464328#issuecomment-3583499235
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464143#discussion_r2566940950
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#464328](https://github.com/NixOS/nixpkgs/pull/464328)
+> diff --git a/pkgs/by-name/be/beads/package.nix b/pkgs/by-name/be/beads/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  subPackages = [ "cmd/bd" ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  # Tests require the bd binary to be in PATH
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 464328`
-Commit: [`41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238`](https://github.com/NixOS/nixpkgs/commit/41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238..pull/464328/head))
-Merge: [`5c34647a6d35a71f0ecf83cb4b3fa97cfb7e1c3d`](https://github.com/NixOS/nixpkgs/commit/5c34647a6d35a71f0ecf83cb4b3fa97cfb7e1c3d)
-
-Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/19719672768
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prmers
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prmers
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```
+preCheck = ''
+  export PATH="$out/bin:$PATH"
+'';
+```
