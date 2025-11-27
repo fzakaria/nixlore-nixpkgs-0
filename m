@@ -1,60 +1,59 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.irmin-watcher: small cleaning
-Date: Thu, 27 Nov 2025 10:03:27 +0000
-Message-ID: <465553.patch.7c71812641ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.lacaml: small cleaning
+Date: Thu, 27 Nov 2025 10:03:28 +0000
+Message-ID: <465553.patch.5d8dda5c68dd@nixpkgs.nixlore.dev>
 In-Reply-To: <465553@nixpkgs.nixlore.dev>
 References: <465553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465553/commits/7c71812641ba0cbe33c0db55d485c5a589fa3fb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465553/commits/5d8dda5c68ddc50a296ce4dfa49343505176644c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2146823fd776aac331ad751366fd4c8fc3f1bb17)
+(cherry picked from commit dd704b8b204d0d4849cdea101acfd90e77010193)
 ---
- .../ocaml-modules/irmin-watcher/default.nix        | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../ocaml-modules/lacaml/default.nix           | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/irmin-watcher/default.nix b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
-index 62c266750b79..cbbc72d5ff91 100644
---- a/pkgs/development/ocaml-modules/irmin-watcher/default.nix
-+++ b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
-@@ -5,25 +5,23 @@
-   astring,
-   fmt,
-   logs,
--  ocaml_lwt,
-+  lwt,
- }:
+diff --git a/pkgs/development/ocaml-modules/lacaml/default.nix b/pkgs/development/ocaml-modules/lacaml/default.nix
+index d82525956943..ed777f9df77e 100644
+--- a/pkgs/development/ocaml-modules/lacaml/default.nix
++++ b/pkgs/development/ocaml-modules/lacaml/default.nix
+@@ -9,17 +9,13 @@
+ 
+ assert (!blas.isILP64) && (!lapack.isILP64);
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "irmin-watcher";
-   version = "0.5.0";
+   pname = "lacaml";
+   version = "11.1.1";
  
 -  useDune2 = true;
 -
+-  minimalOCamlVersion = "4.08";
+-
    src = fetchurl {
--    url = "https://github.com/mirage/irmin-watcher/releases/download/${version}/irmin-watcher-${version}.tbz";
--    sha256 = "sha256-vq4kwaz4QUG9x0fGEbQMAuDGjlT3/6lm8xiXTUqJmZM=";
-+    url = "https://github.com/mirage/irmin-watcher/releases/download/${finalAttrs.version}/irmin-watcher-${finalAttrs.version}.tbz";
-+    hash = "sha256-vq4kwaz4QUG9x0fGEbQMAuDGjlT3/6lm8xiXTUqJmZM=";
+-    url = "https://github.com/mmottl/lacaml/releases/download/${version}/lacaml-${version}.tbz";
+-    sha256 = "sha256-NEs7A/lfA+8AE6k19EPW02e1pseDE7HobGSB/ZwLcoc=";
++    url = "https://github.com/mmottl/lacaml/releases/download/${finalAttrs.version}/lacaml-${finalAttrs.version}.tbz";
++    hash = "sha256-NEs7A/lfA+8AE6k19EPW02e1pseDE7HobGSB/ZwLcoc=";
    };
  
-   propagatedBuildInputs = [
-     astring
-     fmt
-     logs
--    ocaml_lwt
-+    lwt
+   buildInputs = [ dune-configurator ];
+@@ -28,10 +24,10 @@ buildDunePackage rec {
+     blas
    ];
  
-   meta = {
-@@ -33,4 +31,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
+-  meta = with lib; {
++  meta = {
+     homepage = "https://mmottl.github.io/lacaml";
+     description = "OCaml bindings for BLAS and LAPACK";
+-    license = licenses.lgpl21Plus;
+-    maintainers = [ maintainers.vbgl ];
++    license = lib.licenses.lgpl21Plus;
++    maintainers = [ lib.maintainers.vbgl ];
    };
- 
 -}
 +})
