@@ -2,29 +2,29 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] docs: gitlab-runner with example & VM test (shell-runner & podman-runner)
 Date: Thu, 27 Nov 2025 11:43:30 +0000
-Message-ID: <441161.rc2568257135@nixpkgs.nixlore.dev>
-In-Reply-To: <441161.patch.9369697ded5c@nixpkgs.nixlore.dev>
-References: <441161@nixpkgs.nixlore.dev> <441161.patch.9369697ded5c@nixpkgs.nixlore.dev>
+Message-ID: <441161.rc2568257166@nixpkgs.nixlore.dev>
+In-Reply-To: <441161.patch.762916259a6c@nixpkgs.nixlore.dev>
+References: <441161@nixpkgs.nixlore.dev> <441161.patch.762916259a6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#discussion_r2568257135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#discussion_r2568257166
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gitlab/runner.nix b/nixos/tests/gitlab/runner.nix
-> @@ -0,0 +1,178 @@
+> diff --git a/nixos/modules/services/misc/gitlab.md b/nixos/modules/services/misc/gitlab.md
+> @@ -116,6 +119,89 @@ will have to run the command as the user that you configured to run
 > [...]
-> +            runnerConfig = runnerConfigs.shell;
-> +          })
-> +        ]
-> +        # Only enable the podman runner on x86_64
-> +        # cause of built images.
-> +        ++ (lib.optional pkgs.stdenv.buildPlatform.isx86_64 (
-> +          import ./runner/podman-runner {
-> +            runnerConfig = runnerConfigs.shell;
+> +    (variable `alpineImage`).
+> +  - `local/ubuntu`: An image based on Ubuntu with a Nix installation
+> +    (variable `ubuntuImage`).
+> +  - `local/nix`: An image based on Nix which only comes with `nix`
+> +    installed(variable `nixImage`).
+> +
+> +  **Images for VM Setup**:
+> +  - `local/nix-daemon-image`: An image with with a Nix daemon which is
 
-The podman runner is being configured with the shell runner's configuration (`runnerConfigs.shell`). This should be `runnerConfigs.podman` to use the correct configuration.
+Duplicate word 'with' should be removed.
 ```suggestion
-            runnerConfig = runnerConfigs.podman;
+  - `local/nix-daemon-image`: An image with a Nix daemon which is
 ```
