@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opa-envoy-plugin: 1.10.0-envoy -> 1.11.0-envoy
-Date: Thu, 27 Nov 2025 13:29:40 +0000
-Message-ID: <465606.patch.7ba01d502515@nixpkgs.nixlore.dev>
-In-Reply-To: <465606@nixpkgs.nixlore.dev>
-References: <465606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.55 -> 1.8.57
+Date: Thu, 27 Nov 2025 13:32:39 +0000
+Message-ID: <465585.c3585889265@nixpkgs.nixlore.dev>
+In-Reply-To: <465585@nixpkgs.nixlore.dev>
+References: <465585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465606/commits/7ba01d5025150ef4580e99251092564c033e97aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465585#issuecomment-3585889265
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opa-envoy-plugin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opa-envoy-plugin/package.nix b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-index b63bca544378..dea0fd6cfb3c 100644
---- a/pkgs/by-name/op/opa-envoy-plugin/package.nix
-+++ b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-@@ -14,16 +14,16 @@ assert
- 
- buildGoModule rec {
-   pname = "opa-envoy-plugin";
--  version = "1.10.0-envoy";
-+  version = "1.11.0-envoy";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa-envoy-plugin";
-     tag = "v${version}";
--    hash = "sha256-qKLeSpVy/ImeJ2WPLa3uQSHA/6Y4Visb9lgC4PkURkI=";
-+    hash = "sha256-BYNwr4smlY5evtja1CdCeVzKZIY0pFjiJwwhWOFHIm0=";
-   };
- 
--  vendorHash = "sha256-l/0IaHz1wTNqX/Im8g0fjTqVOtMHSdqSpl0Oo1ByyxA=";
-+  vendorHash = "sha256-wwXl115vhqUro5yhaMmlR8ms/uJMhFw9IzsX9mGRy+0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465585`
+Commit: `c99195225d7bfcb018d66bf4cf57e609730dabe6`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.pkg-config.defaultPkgConfigPackages.tests-combined
+
+  :white_check_mark: 15 packages built:
+
+- _64gram
+- ayugram-desktop
+- haskellPackages.tdlib
+- haskellPackages.tdlib.doc
+- kotatogram-desktop
+- materialgram
+- python312Packages.python-telegram
+- python312Packages.python-telegram.dist
+- python313Packages.python-telegram
+- python313Packages.python-telegram.dist
+- tdlib
+- telegram-desktop
+- tests.pkg-config.defaultPkgConfigPackages.tdjson
+- tg
+- tg.dist
