@@ -1,90 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] python313Packages.dissect-database: init at 1.0
-Date: Thu, 27 Nov 2025 19:02:29 +0000
-Message-ID: <465706.patch.d0391026128c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] python313Packages.dissect-esedb: 3.17 -> 3.18
+Date: Thu, 27 Nov 2025 19:02:30 +0000
+Message-ID: <465706.patch.21b469d96373@nixpkgs.nixlore.dev>
 In-Reply-To: <465706@nixpkgs.nixlore.dev>
 References: <465706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/d0391026128cd48db7e80f4f039fea6047f82c61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/21b469d96373e4e6c7c643984ce830dfec700c28
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dissect module implementing a parser for various database formats
+Diff: https://github.com/fox-it/dissect.esedb/compare/3.17...3.18
 
-https://github.com/fox-it/dissect.database
+Changelog: https://github.com/fox-it/dissect.esedb/releases/tag/3.18
 ---
- .../dissect-database/default.nix              | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-database/default.nix
+ pkgs/development/python-modules/dissect-esedb/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-database/default.nix b/pkgs/development/python-modules/dissect-database/default.nix
-new file mode 100644
-index 000000000000..3b03fccf0179
---- /dev/null
-+++ b/pkgs/development/python-modules/dissect-database/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  dissect-cstruct,
-+  dissect-util,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  setuptools-scm,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dissect-database";
-+  version = "1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "fox-it";
-+    repo = "dissect.database";
-+    tag = version;
-+    hash = "sha256-ZMiYPAiumPg9nd7+OAnrVAwrnx0I5reClRgIerStpfE=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    dissect-cstruct
-+    dissect-util
-+  ];
-+
-+  # Test files are not ready
-+  doCheck = false;
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "dissect.database" ];
-+
-+  meta = with lib; {
-+    description = "Dissect module implementing a parser for various database formats";
-+    homepage = "https://github.com/fox-it/dissect.database";
-+    changelog = "https://github.com/fox-it/dissect.database/releases/tag/${src.tag}";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 180fde65477a..fdd3e206cd5c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3853,6 +3853,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/dissect-esedb/default.nix b/pkgs/development/python-modules/dissect-esedb/default.nix
+index 4cdd57611c24..36ab10d7bdb2 100644
+--- a/pkgs/development/python-modules/dissect-esedb/default.nix
++++ b/pkgs/development/python-modules/dissect-esedb/default.nix
+@@ -5,7 +5,6 @@
+   dissect-util,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+   setuptools-scm,
+ }:
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "3.18";
+   pyproject = true;
  
-   dissect-cstruct = callPackage ../development/python-modules/dissect-cstruct { };
- 
-+  dissect-database = callPackage ../development/python-modules/dissect-database { };
-+
-   dissect-esedb = callPackage ../development/python-modules/dissect-esedb { };
- 
-   dissect-etl = callPackage ../development/python-modules/dissect-etl { };
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "fox-it";
+     repo = "dissect.esedb";
