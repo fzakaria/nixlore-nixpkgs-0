@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] librewolf-unwrapped: 144.0.2 -> 145.0.1
-Date: Thu, 27 Nov 2025 22:57:06 +0000
-Message-ID: <465220.merged.1764284226@nixpkgs.nixlore.dev>
-In-Reply-To: <465220@nixpkgs.nixlore.dev>
-References: <465220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`
+Date: Thu, 27 Nov 2025 23:23:12 +0000
+Message-ID: <465497.r3517068812@nixpkgs.nixlore.dev>
+In-Reply-To: <465497@nixpkgs.nixlore.dev>
+References: <465497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465220
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#pullrequestreview-3517068812
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 03c9f8909d4747f3cbb5f3fc6eac657a09970020.
+This sounds and looks sensible to me
