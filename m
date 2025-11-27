@@ -1,30 +1,15 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] docs: gitlab-runner with example & VM test (shell-runner & podman-runner)
-Date: Thu, 27 Nov 2025 11:43:31 +0000
-Message-ID: <441161.rc2568257235@nixpkgs.nixlore.dev>
-In-Reply-To: <441161.patch.6e36fe8d5e70@nixpkgs.nixlore.dev>
-References: <441161@nixpkgs.nixlore.dev> <441161.patch.6e36fe8d5e70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/firmware: remove restrictive hardware.enableAllFirmware assertion
+Date: Thu, 27 Nov 2025 13:56:31 +0000
+Message-ID: <441240.merged.1764251791@nixpkgs.nixlore.dev>
+In-Reply-To: <441240@nixpkgs.nixlore.dev>
+References: <441240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#discussion_r2568257235
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner/runner.md b/nixos/modules/services/continuous-integration/gitlab-runner/runner.md
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  **Container Images for Gitlab Jobs**:
-> +  - `local/alpine`: An image based on Alpine with a Nix installation
-> +    (variable `alpineImage`).
-> +  - `local/ubuntu`: An image based on Ubuntu with a Nix installation
-> +    (variable `ubuntuImage`).
-> +  - `local/nix`: An image based on Nix which only comes with `nix`
-> +    installed(variable `nixImage`).
-
-Missing space before opening parenthesis in 'installed(variable'.
-```suggestion
-    installed (variable `nixImage`).
-```
+Merged into master as 93fec6dc49abf120a9d528ce6e2b578b9efb0472.
