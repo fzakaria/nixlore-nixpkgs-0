@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkp224o: add optional regex support
-Date: Thu, 27 Nov 2025 09:53:30 +0000
-Message-ID: <465288.merged.1764237210@nixpkgs.nixlore.dev>
-In-Reply-To: <465288@nixpkgs.nixlore.dev>
-References: <465288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] surrealist: fix `node_modules` hashes
+Date: Thu, 27 Nov 2025 09:53:35 +0000
+Message-ID: <465473.r3514355261@nixpkgs.nixlore.dev>
+In-Reply-To: <465473@nixpkgs.nixlore.dev>
+References: <465473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465288
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465473#pullrequestreview-3514355261
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8f6758242087953976fccb6bd52ddab9a256518.
+Approved.
+
+ZHF: #457852
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
