@@ -1,19 +1,16 @@
-From: "k3a" <k3a@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboardview: 9.95.0 -> 9.95.2; unbreak CI
-Date: Thu, 27 Nov 2025 14:03:08 +0000
-Message-ID: <465066.r3515566011@nixpkgs.nixlore.dev>
-In-Reply-To: <465066@nixpkgs.nixlore.dev>
-References: <465066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.12 -> 0.9.13
+Date: Thu, 27 Nov 2025 14:14:01 +0000
+Message-ID: <465467.c3586087965@nixpkgs.nixlore.dev>
+In-Reply-To: <465467@nixpkgs.nixlore.dev>
+References: <465467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465066#pullrequestreview-3515566011
-X-GitHub-Login: k3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465467#issuecomment-3586087965
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am ok with this. Btw I've re-learned that .90. versions are alpha and .95. versions are beta and it is actually possible that they won't use pre-releases ever again. You were right, probably not worth making the update script in the near term, sorry for the yesterday.
-
-Reviewed-by: k3a <k3a@users.noreply.github.com>
+Ah these failures have been occurring before this PR:
+https://cache.nixos.org/log/jj7ivgncn7b69cym6mkhz37dr09245mg-hatch-1.14.2.drv
