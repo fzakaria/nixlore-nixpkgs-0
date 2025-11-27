@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-prompt: drop
-Date: Thu, 27 Nov 2025 01:27:08 +0000
-Message-ID: <465393.merged.1764206828@nixpkgs.nixlore.dev>
-In-Reply-To: <465393@nixpkgs.nixlore.dev>
-References: <465393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] http-prompt: drop
+Date: Thu, 27 Nov 2025 01:27:43 +0000
+Message-ID: <465451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465393
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465451
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50ebfd56d7b3fc8f18932eba6cba733a947e47d7.
+Bot-based backport to `release-25.11`, triggered by a label in #465393.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465451
+base-commit: d8c4c665ff12d3014284e2428c919ecc2f448f4d
