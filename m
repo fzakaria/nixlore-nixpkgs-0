@@ -1,39 +1,43 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/12]_gnome-user-share:_48.1_=E2=86=92_48.2?=
-Date: Thu, 27 Nov 2025 15:13:45 +0000
-Message-ID: <465639.patch.d5bb8a9fee5a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/12]_mutter:_49.1.1_=E2=86=92_49.2?=
+Date: Thu, 27 Nov 2025 15:13:46 +0000
+Message-ID: <465639.patch.5cd16501f558@nixpkgs.nixlore.dev>
 In-Reply-To: <465639@nixpkgs.nixlore.dev>
 References: <465639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465639/commits/d5bb8a9fee5a1f19de3b53a0e0be144d95b1ca4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465639/commits/5cd16501f5584c64efbda794de12173d6d1d7a5f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-user-share/-/compare/48.1...48.2
+https://gitlab.gnome.org/GNOME/mutter/-/compare/49.1.1...49.2
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gn/gnome-user-share/package.nix | 4 ++--
+ pkgs/by-name/mu/mutter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-user-share/package.nix b/pkgs/by-name/gn/gnome-user-share/package.nix
-index 237c137cba30..54023e345f23 100644
---- a/pkgs/by-name/gn/gnome-user-share/package.nix
-+++ b/pkgs/by-name/gn/gnome-user-share/package.nix
-@@ -26,11 +26,11 @@ in
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 105fb476ba33..0751c6cc2eea 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -71,7 +71,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-user-share";
--  version = "48.1";
-+  version = "48.2";
+   pname = "mutter";
+-  version = "49.1.1";
++  version = "49.2";
+ 
+   outputs = [
+     "out"
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-user-share/${lib.versions.major finalAttrs.version}/gnome-user-share-${finalAttrs.version}.tar.xz";
--    hash = "sha256-grz9TvPqf9eyr3+6mkW0dOF03NgowcS/5/+KLvhYunc=";
-+    hash = "sha256-Ayho1Ar4UIC6Thi6XatGwOZj7H5DiUnwgsgFeV9ivwY=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-EykM/0l0EA4r/XsPrlwG+X+nXSH9xA8fXn5ILzPL0Cc=";
++    hash = "sha256-J2ORoIDlCVaSQKyGECVdd4q2qIoyUPmxd0AlXxNOPAo=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+   mesonFlags = [
