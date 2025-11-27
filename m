@@ -1,65 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] python313Packages.dissect: 3.20.1 -> 3.21
-Date: Thu, 27 Nov 2025 19:02:39 +0000
-Message-ID: <465706.patch.666d8b4b864c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] python313Packages.acquire: 3.20.1 -> 3.21
+Date: Thu, 27 Nov 2025 19:02:40 +0000
+Message-ID: <465706.patch.6a9326f2c437@nixpkgs.nixlore.dev>
 In-Reply-To: <465706@nixpkgs.nixlore.dev>
 References: <465706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/666d8b4b864c74e75edfba8366136d6215668499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/6a9326f2c437337247169486e270abfa2cb44986
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fox-it/dissect/releases/tag/3.21
----
- pkgs/development/python-modules/dissect/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Diff: https://github.com/fox-it/acquire/compare/3.20.1...3.21
 
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index 0015349fb296..70d8aca0b4ea 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  dissect-apfs,
-   dissect-archive,
-   dissect-btrfs,
-   dissect-cim,
-@@ -31,23 +32,20 @@
-   dissect-volume,
-   dissect-xfs,
-   fetchFromGitHub,
--  pythonOlder,
-   setuptools,
-   setuptools-scm,
- }:
+Changelog: https://github.com/fox-it/acquire/releases/tag/3.21
+---
+ pkgs/development/python-modules/acquire/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/acquire/default.nix b/pkgs/development/python-modules/acquire/default.nix
+index 979cc397b533..3208ce2fa9f9 100644
+--- a/pkgs/development/python-modules/acquire/default.nix
++++ b/pkgs/development/python-modules/acquire/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "dissect";
+   pname = "acquire";
 -  version = "3.20.1";
 +  version = "3.21";
    pyproject = true;
  
--  disabled = pythonOlder "3.11";
--
    src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect";
+     repo = "acquire";
      tag = version;
--    hash = "sha256-Zc9NBrRDbSP5Yk3gJoMG+6nAGFxBHiPKvvfQLMcu+tk=";
-+    hash = "sha256-INqZwN3x5MzrACyaUOa2A7mrKvld9reN1PJVxkq837o=";
+-    hash = "sha256-QX7rPoJJqBPdvN2LzSBw8kGDSsIHLm65TJ0uXuhwB4Q=";
++    hash = "sha256-CVwPMMQFGqvyxm5tK7JMEX8/dgiF25wwRNaLNfLLWto=";
    };
  
-   pythonRelaxDeps = true;
-@@ -58,6 +56,7 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    dissect-apfs
-     dissect-archive
-     dissect-btrfs
-     dissect-cim
+   build-system = [
