@@ -1,15 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] GNOME 49.2
-Date: Thu, 27 Nov 2025 14:10:46 +0000
-Message-ID: <465604.c3586072172@nixpkgs.nixlore.dev>
-In-Reply-To: <465604@nixpkgs.nixlore.dev>
-References: <465604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pretix: 2025.9.0 -> 2025.9.2
+Date: Thu, 27 Nov 2025 14:10:54 +0000
+Message-ID: <465617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465604#issuecomment-3586072172
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/pull/465616
+Bot-based backport to `release-25.11`, triggered by a label in #465608.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465617
+base-commit: c6dcde42eeed3d1adf315f5d347fc7be2b334d74
