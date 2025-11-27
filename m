@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libnice: 0.1.22 -> 0.1.23
-Date: Thu, 27 Nov 2025 12:28:21 +0000
-Message-ID: <465582.patch.40092a228d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libnice: add meta.changelog
+Date: Thu, 27 Nov 2025 12:28:22 +0000
+Message-ID: <465582.patch.ca76ad5f3d2a@nixpkgs.nixlore.dev>
 In-Reply-To: <465582@nixpkgs.nixlore.dev>
 References: <465582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465582/commits/40092a228d3a850f924a0f3cc723fb39bac15752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465582/commits/ca76ad5f3d2a3dd2bace6e5f45e82298eb8e2920
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libnice/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libnice/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
-index 6d2361b25d2e..99b58d0dc778 100644
+index 99b58d0dc778..93c4e7de9df1 100644
 --- a/pkgs/by-name/li/libnice/package.nix
 +++ b/pkgs/by-name/li/libnice/package.nix
-@@ -19,7 +19,7 @@
+@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = false;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libnice";
--  version = "0.1.22";
-+  version = "0.1.23";
- 
-   outputs = [
-     "bin"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://libnice.freedesktop.org/releases/libnice-${finalAttrs.version}.tar.gz";
--    hash = "sha256-pfckzwnq5QxBp1FxQdidpKYeyerKMtpKAHP67VQXrX4=";
-+    hash = "sha256-YY/E6N45O3GbFkHB2O7AGCbU050VrekmedIhx/Xk5w0=";
-   };
- 
-   patches = [
+   meta = {
++    changelog = "https://gitlab.freedesktop.org/libnice/libnice/-/blob/${finalAttrs.version}/NEWS";
+     description = "GLib ICE implementation";
+     longDescription = ''
+       Libnice is an implementation of the IETF's Interactice Connectivity
