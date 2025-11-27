@@ -1,33 +1,25 @@
-From: =?utf-8?q?Manuel_V=C3=B6gele?= <manuel.voegele@rub.de>
+From: "zeus-x99" <zeus-x99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: Fix invalid variable name in nextcloud-config.php
-Date: Thu, 27 Nov 2025 16:08:21 +0000
-Message-ID: <465660.patch.15d2df41caad@nixpkgs.nixlore.dev>
-In-Reply-To: <465660@nixpkgs.nixlore.dev>
-References: <465660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/frp: guard server-only systemd options
+Date: Thu, 27 Nov 2025 16:12:29 +0000
+Message-ID: <465661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465660/commits/15d2df41caad12c31bb187cd93e7be8df512e10b
-X-GitHub-Login: manuelVo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465661
+X-GitHub-Login: zeus-x99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The variable $file does not exist in nix_read_secret_and_decode_json_file.
-This PR updates the code to use the parameter $credential_name instead.
----
- nixos/modules/services/web-apps/nextcloud.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+frp client units were emitting empty StateDirectoryMode/UMask values, which systemd rejects with “Failed to parse … Invalid argument”. These options are only meaningful for the server role.
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index c866f1b7c062..265c455992cf 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -264,7 +264,7 @@ let
-           $decoded = json_decode(nix_read_secret($credential_name), true);
- 
-           if (json_last_error() !== JSON_ERROR_NONE) {
--            error_log(sprintf("Cannot decode %s, because: %s", $file, json_last_error_msg()));
-+            error_log(sprintf("Cannot decode %s, because: %s", $credential_name, json_last_error_msg()));
-             exit(1);
-           }
- 
+###### Things done
+- Only add StateDirectory/StateDirectoryMode/UMask when role == server; also set StateDirectory="frp" explicitly.
+- Built nixosTests.frp locally.
+
+###### Testing
+- nixosTests.frp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465661
+base-commit: 4cb4cad37637078b73196980f40961e9946da427
