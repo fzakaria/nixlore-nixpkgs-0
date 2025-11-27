@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.buildkite_buildkite: 1.26.0 -> 1.27.0
-Date: Thu, 27 Nov 2025 23:50:18 +0000
-Message-ID: <465648.merged.1764287418@nixpkgs.nixlore.dev>
-In-Reply-To: <465648@nixpkgs.nixlore.dev>
-References: <465648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.17.3-1 -> 1.17.3-2
+Date: Thu, 27 Nov 2025 23:50:40 +0000
+Message-ID: <465745.c3587520252@nixpkgs.nixlore.dev>
+In-Reply-To: <465745@nixpkgs.nixlore.dev>
+References: <465745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465648
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465745#issuecomment-3587520252
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba424b0e801dfbd4b98bb847ec56d86cc2359502.
+@NixOS/nixpkgs-merge-bot merge
