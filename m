@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: 2025.11.18 -> 2025.11.27
-Date: Thu, 27 Nov 2025 22:28:05 +0000
-Message-ID: <465755.patch.d350a8fa5a44@nixpkgs.nixlore.dev>
-In-Reply-To: <465755@nixpkgs.nixlore.dev>
-References: <465755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] python313Packages.succulent: 0.4.2 -> 0.4.3
+Date: Thu, 27 Nov 2025 22:42:05 +0000
+Message-ID: <465757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465755/commits/d350a8fa5a443d26756a708ae9da7609b8fc74ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465757
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #465701.
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index 28b1de2841ef..7195fb38d968 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2025.11.18";
-+  version = "2025.11.27";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jmbannon";
-     repo = "ytdl-sub";
-     tag = version;
--    hash = "sha256-dvgQoHSSPsiJdve5O+Mf4oFWAc/1/fuAzzOp2ywe0kU=";
-+    hash = "sha256-HkdDcTQza4pw72FuQgss+GRiiHPtKFRSCJ87fIYPdq4=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465757
+base-commit: a65c5584e46be74447a56357f545eb33352e4826
