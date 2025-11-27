@@ -1,34 +1,55 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/terminal-emulators: Kill mlterm
-Date: Thu, 27 Nov 2025 15:00:27 +0000
-Message-ID: <465635.patch.3ab214532570@nixpkgs.nixlore.dev>
-In-Reply-To: <465635@nixpkgs.nixlore.dev>
-References: <465635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
+Date: Thu, 27 Nov 2025 15:00:58 +0000
+Message-ID: <465636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465635/commits/3ab214532570a91a2a744fdddbb9fa441e0cbb7d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without any investigation hopefully this can make the
-mlterm test less flaky.
+## Things done
 
-(cherry picked from commit dbb6bf91db3d530b4008e42429149845d841d98e)
+This updates `cargo-bundle` to `0.9.0` (from commit-picked `unstable-2023-08-18`) and adds me as the package maintaner (see #458096).
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/terminal-emulators.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
-index 4da365954e3f..3f745b21f873 100644
---- a/nixos/tests/terminal-emulators.nix
-+++ b/nixos/tests/terminal-emulators.nix
-@@ -65,6 +65,7 @@ let
-     mate-terminal.cmd = "SHELL=$command mate-terminal --disable-factory"; # factory mode uses dbus, and we don't have a proper dbus session set up
- 
-     mlterm.pkg = p: p.mlterm;
-+    mlterm.kill = true;
- 
-     qterminal.pkg = p: p.lxqt.qterminal;
-     qterminal.kill = true;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465636
+base-commit: cd5fedfc384cb98d9fd3827b55f4522f49efda42
