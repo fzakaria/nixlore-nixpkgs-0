@@ -1,47 +1,47 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.ptmap: small cleaning
-Date: Thu, 27 Nov 2025 07:32:33 +0000
-Message-ID: <465516.patch.ed09646e9058@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.ptset: small cleaning
+Date: Thu, 27 Nov 2025 07:32:34 +0000
+Message-ID: <465516.patch.256a78f4df19@nixpkgs.nixlore.dev>
 In-Reply-To: <465516@nixpkgs.nixlore.dev>
 References: <465516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465516/commits/ed09646e90589d94c59a143fb028017864197638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465516/commits/256a78f4df194abd554cfca62317402032793112
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ptmap/default.nix | 10 ++++------
+ pkgs/development/ocaml-modules/ptset/default.nix | 10 ++++------
  1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ptmap/default.nix b/pkgs/development/ocaml-modules/ptmap/default.nix
-index da24c5757f36..1dd944ede8ac 100644
---- a/pkgs/development/ocaml-modules/ptmap/default.nix
-+++ b/pkgs/development/ocaml-modules/ptmap/default.nix
-@@ -6,15 +6,13 @@
+diff --git a/pkgs/development/ocaml-modules/ptset/default.nix b/pkgs/development/ocaml-modules/ptset/default.nix
+index bdf39ad27e3e..9058730fade6 100644
+--- a/pkgs/development/ocaml-modules/ptset/default.nix
++++ b/pkgs/development/ocaml-modules/ptset/default.nix
+@@ -5,15 +5,13 @@
    stdlib-shims,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ptmap";
-   version = "2.0.5";
+   pname = "ptset";
+   version = "1.0.1";
  
 -  useDune2 = true;
 -
    src = fetchurl {
--    url = "https://github.com/backtracking/ptmap/releases/download/${version}/ptmap-${version}.tbz";
--    sha256 = "1apk61fc1y1g7x3m3c91fnskvxp6i0vk5nxwvipj56k7x2pzilgb";
-+    url = "https://github.com/backtracking/ptmap/releases/download/${finalAttrs.version}/ptmap-${finalAttrs.version}.tbz";
-+    hash = "sha256-69H4r+hnmiJv3LzbMjeI5vY9tXUhsVFHPy/4wFww86o=";
+-    url = "https://github.com/backtracking/ptset/releases/download/${version}/ptset-${version}.tbz";
+-    sha256 = "1pr80mgk12l93mdq1wfsv2b6ccraxs334d5h92qzjh7bw2g13424";
++    url = "https://github.com/backtracking/ptset/releases/download/${finalAttrs.version}/ptset-${finalAttrs.version}.tbz";
++    hash = "sha256-RJARnuDrQPmxSLA0MobuKjNmltja8YBbHYmKMF8FKN8=";
    };
  
-   buildInputs = [ stdlib-shims ];
-@@ -28,4 +26,4 @@ buildDunePackage rec {
+   doCheck = true;
+@@ -26,4 +24,4 @@ buildDunePackage rec {
      license = lib.licenses.lgpl21;
-     maintainers = [ ];
+     maintainers = [ lib.maintainers.vbgl ];
    };
 -}
 +})
