@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/oink: removed options prevent evaluation
-Date: Thu, 27 Nov 2025 12:58:53 +0000
-Message-ID: <465428.closed.1764248333@nixpkgs.nixlore.dev>
-In-Reply-To: <465428@nixpkgs.nixlore.dev>
-References: <465428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oink: fix eval
+Date: Thu, 27 Nov 2025 12:59:31 +0000
+Message-ID: <465502.c3585737322@nixpkgs.nixlore.dev>
+In-Reply-To: <465502@nixpkgs.nixlore.dev>
+References: <465502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465428
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465502#issuecomment-3585737322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.11`:
+- #465595
