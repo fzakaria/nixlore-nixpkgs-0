@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Thu, 27 Nov 2025 12:29:09 +0000
-Message-ID: <427723.rc2568439047@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 12:51:56 +0000
+Message-ID: <427723.rc2568535616@nixpkgs.nixlore.dev>
 In-Reply-To: <427723.rc2499633970@nixpkgs.nixlore.dev>
 References: <427723@nixpkgs.nixlore.dev> <427723.rc2499633970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2568439047
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#discussion_r2568535616
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
 > +      + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
 
-I think the expected way is that the program would read the env and it is not send through args. Then it also appears in /proc for other processes to read them, eg top
+That certainly seems reasonable, but the use case for this is using something like agenix. Would that still work? Since agenix creates a file that's not in the nix store, the idea is to be able to fill that with environmentFile and the use it wherever (including args).
