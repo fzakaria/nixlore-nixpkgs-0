@@ -1,91 +1,52 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/12]_orca:_49.4_=E2=86=92_49.5?=
-Date: Thu, 27 Nov 2025 15:13:48 +0000
-Message-ID: <465639.patch.cfc86ec765fb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/12]_papers:_49.1_=E2=86=92_49.2?=
+Date: Thu, 27 Nov 2025 15:13:49 +0000
+Message-ID: <465639.patch.35da008867c5@nixpkgs.nixlore.dev>
 In-Reply-To: <465639@nixpkgs.nixlore.dev>
 References: <465639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465639/commits/cfc86ec765fb92436dbe81a898cc56a004cf0e8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465639/commits/35da008867c544cd45e4b96b56e2f11294aebdd7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/orca/-/compare/49.4...49.5
+https://gitlab.gnome.org/GNOME/papers/-/compare/49.1...49.2
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/or/orca/fix-paths.patch | 22 +++++++++++-----------
- pkgs/by-name/or/orca/package.nix     |  4 ++--
- 2 files changed, 13 insertions(+), 13 deletions(-)
+ pkgs/by-name/pa/papers/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/or/orca/fix-paths.patch b/pkgs/by-name/or/orca/fix-paths.patch
-index 49142eed47d9..8cb8d9406307 100644
---- a/pkgs/by-name/or/orca/fix-paths.patch
-+++ b/pkgs/by-name/or/orca/fix-paths.patch
-@@ -38,33 +38,33 @@ index 3fc845dc3..a82947911 100755
-                            stdout=subprocess.PIPE) as proc:
-          pids = proc.stdout.read() if proc.stdout else b""
- diff --git a/src/orca/orca_modifier_manager.py b/src/orca/orca_modifier_manager.py
--index 3407be009..452297a3f 100644
-+index 098b0a033..e7b040d82 100644
- --- a/src/orca/orca_modifier_manager.py
- +++ b/src/orca/orca_modifier_manager.py
--@@ -230,7 +230,7 @@ class OrcaModifierManager:
--         debug.print_message(debug.LEVEL_INFO, msg, True)
-+@@ -236,7 +236,7 @@ class OrcaModifierManager:
-+             return
-  
-          self.unset_orca_modifiers(reason)
---        with subprocess.Popen(["xkbcomp", os.environ["DISPLAY"], "-"],
--+        with subprocess.Popen(["@xkbcomp@", os.environ["DISPLAY"], "-"],
-+-        with subprocess.Popen(["xkbcomp", display, "-"],
-++        with subprocess.Popen(["@xkbcomp@", display, "-"],
-                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as p:
-              self._original_xmodmap, _ = p.communicate()
-          self._create_orca_xmodmap()
--@@ -262,7 +262,7 @@ class OrcaModifierManager:
-+@@ -274,7 +274,7 @@ class OrcaModifierManager:
-              return
-  
-          self._caps_lock_cleared = False
---        with subprocess.Popen(["xkbcomp", "-w0", "-", os.environ["DISPLAY"]],
--+        with subprocess.Popen(["@xkbcomp@", "-w0", "-", os.environ["DISPLAY"]],
-+-        with subprocess.Popen(["xkbcomp", "-w0", "-", display],
-++        with subprocess.Popen(["@xkbcomp@", "-w0", "-", display],
-                                stdin=subprocess.PIPE, stdout=None, stderr=None) as p:
-              p.communicate(self._original_xmodmap)
-  
--@@ -325,7 +325,7 @@ class OrcaModifierManager:
-+@@ -349,7 +349,7 @@ class OrcaModifierManager:
-              debug.print_message(debug.LEVEL_INFO, msg, True)
-  
-  
---            with subprocess.Popen(["xkbcomp", "-w0", "-", os.environ["DISPLAY"]],
--+            with subprocess.Popen(["@xkbcomp@", "-w0", "-", os.environ["DISPLAY"]],
-+-            with subprocess.Popen(["xkbcomp", "-w0", "-", display],
-++            with subprocess.Popen(["@xkbcomp@", "-w0", "-", display],
-                                stdin=subprocess.PIPE, stdout=None, stderr=None) as p:
-                  p.communicate(bytes('\n'.join(lines), 'UTF-8'))
-          else:
-diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
-index 2016bd025d7d..7d0482be0f00 100644
---- a/pkgs/by-name/or/orca/package.nix
-+++ b/pkgs/by-name/or/orca/package.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+index 5285fd828211..2beebde04ec1 100644
+--- a/pkgs/by-name/pa/papers/package.nix
++++ b/pkgs/by-name/pa/papers/package.nix
+@@ -41,7 +41,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "orca";
--  version = "49.4";
-+  version = "49.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "papers";
+-  version = "49.1";
++  version = "49.2";
  
-   format = "other";
+   outputs = [
+     "out"
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/orca/${lib.versions.major version}/orca-${version}.tar.xz";
--    hash = "sha256-trpMxYeEEcNKfVt+6bLFybHQSt0Qv9IPbiMx1ZQWUgc=";
-+    hash = "sha256-U99BVYMZ6XwehK1gSYmVegK10P9TFBkZDwWH6mslYDQ=";
+     url = "mirror://gnome/sources/papers/${lib.versions.major finalAttrs.version}/papers-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-SrI6Z4l73da+LWKYIQ//YCz+wPNWiLxb/ycDYLB4TCk=";
++    hash = "sha256-SanKL2LFWY+ObKTmfIf09ZxewN5wTTspnVFkyR0fakE=";
    };
  
-   patches = [
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pname
+       version
+       ;
+-    hash = "sha256-Pjhpo44Zau2z6aWEQEcIPy3aUYplwdF/XIkO/1Zl+kg=";
++    hash = "sha256-aOVPknBqBV7AWO9LxvWRjiL2H2UQHAcpGpKY5YeoQrc=";
+   };
+ 
+   nativeBuildInputs = [
