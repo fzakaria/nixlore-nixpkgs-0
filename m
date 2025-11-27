@@ -1,57 +1,143 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add libguestfs appliance nixos
-Date: Thu, 27 Nov 2025 12:22:12 +0000
-Message-ID: <465581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libguestfs-appliance: rename to libguestfs-appliance-fedora
+Date: Thu, 27 Nov 2025 12:22:13 +0000
+Message-ID: <465581.patch.60a6c9786461@nixpkgs.nixlore.dev>
+In-Reply-To: <465581@nixpkgs.nixlore.dev>
+References: <465581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465581/commits/60a6c978646153d7a17f20297a5cac0d3ef19cda
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to #381224 but with NixOS instead of Debian and without needing to worry about IFDs.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../libguestfs-appliance-fedora/package.nix   | 39 +++++++++++++++++++
+ .../li/libguestfs-appliance/package.nix       | 39 -------------------
+ .../li/libguestfs-with-appliance/package.nix  |  4 +-
+ pkgs/top-level/aliases.nix                    |  1 +
+ 4 files changed, 42 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/li/libguestfs-appliance-fedora/package.nix
+ delete mode 100644 pkgs/by-name/li/libguestfs-appliance/package.nix
 
-cc: @offlinehacker @lukts30
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465581
-base-commit: 3aaad6f46b06b1423e25f4c37474ce6f722ece1b
+diff --git a/pkgs/by-name/li/libguestfs-appliance-fedora/package.nix b/pkgs/by-name/li/libguestfs-appliance-fedora/package.nix
+new file mode 100644
+index 000000000000..584943cf88b0
+--- /dev/null
++++ b/pkgs/by-name/li/libguestfs-appliance-fedora/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "libguestfs-appliance-fedora";
++  version = "1.56.0";
++
++  src = fetchurl {
++    url = "http://download.libguestfs.org/binaries/appliance/appliance-${version}.tar.xz";
++    hash = "sha256-YbJlNaogMyutdtc7d+etyJvdd//yE8tedsZfkGXJr54=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp README.fixed initrd kernel root $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "VM appliance disk image used in libguestfs package";
++    homepage = "https://libguestfs.org";
++    license = with licenses; [
++      gpl2Plus
++      lgpl2Plus
++    ];
++    maintainers = with maintainers; [ lukts30 ];
++    platforms = [
++      "i686-linux"
++      "x86_64-linux"
++    ];
++    hydraPlatforms = [ ]; # Hydra fails with "Output limit exceeded"
++  };
++}
+diff --git a/pkgs/by-name/li/libguestfs-appliance/package.nix b/pkgs/by-name/li/libguestfs-appliance/package.nix
+deleted file mode 100644
+index 76afaad99eff..000000000000
+--- a/pkgs/by-name/li/libguestfs-appliance/package.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  fetchurl,
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "libguestfs-appliance";
+-  version = "1.56.0";
+-
+-  src = fetchurl {
+-    url = "http://download.libguestfs.org/binaries/appliance/appliance-${version}.tar.xz";
+-    hash = "sha256-YbJlNaogMyutdtc7d+etyJvdd//yE8tedsZfkGXJr54=";
+-  };
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp README.fixed initrd kernel root $out
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "VM appliance disk image used in libguestfs package";
+-    homepage = "https://libguestfs.org";
+-    license = with licenses; [
+-      gpl2Plus
+-      lgpl2Plus
+-    ];
+-    maintainers = with maintainers; [ lukts30 ];
+-    platforms = [
+-      "i686-linux"
+-      "x86_64-linux"
+-    ];
+-    hydraPlatforms = [ ]; # Hydra fails with "Output limit exceeded"
+-  };
+-}
+diff --git a/pkgs/by-name/li/libguestfs-with-appliance/package.nix b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
+index 255177a193ba..b8764514a3ee 100644
+--- a/pkgs/by-name/li/libguestfs-with-appliance/package.nix
++++ b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+   libguestfs,
+-  libguestfs-appliance,
++  libguestfs-appliance-fedora,
+ }:
+ 
+ let
+-  appliance = libguestfs-appliance;
++  appliance = libguestfs-appliance-fedora;
+   # check explicit forward compatibility declaration:
+   # then do not warn if older appliance if known to work fine with newer libguestfs
+   libguestfsCompatible =
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8907b04285ff..981da49207ec 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -828,6 +828,7 @@ mapAliases {
+   libgda = throw "'libgda' has been renamed to/replaced by 'libgda5'"; # Converted to throw 2025-10-27
+   libgme = throw "'libgme' has been renamed to/replaced by 'game-music-emu'"; # Converted to throw 2025-10-27
+   libgnome-keyring3 = throw "'libgnome-keyring3' has been renamed to/replaced by 'libgnome-keyring'"; # Converted to throw 2025-10-27
++  libguestfs-appliance = lib.warnOnInstantiate "'libguestfs-appliance' has been renamed to 'libguestfs-appliance-fedora'; also consider using 'libguestfs-appliance-nixos' instead" libguestfs-appliance-fedora; # Added 2025-11-28
+   libheimdal = throw "'libheimdal' has been renamed to/replaced by 'heimdal'"; # Converted to throw 2025-10-27
+   libiconv-darwin = throw "'libiconv-darwin' has been renamed to/replaced by 'darwin.libiconv'"; # Converted to throw 2025-10-27
+   libixp_hg = throw "'libixp_hg' has been renamed to/replaced by 'libixp'"; # Converted to throw 2025-10-27
