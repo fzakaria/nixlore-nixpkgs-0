@@ -1,15 +1,21 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 5.4.0 -> 5.6.0
-Date: Thu, 27 Nov 2025 09:07:36 +0000
-Message-ID: <465537.c3584843845@nixpkgs.nixlore.dev>
-In-Reply-To: <465537@nixpkgs.nixlore.dev>
-References: <465537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] radicle-ci-broker: 0.22.0 -> 0.23.0
+Date: Thu, 27 Nov 2025 09:09:02 +0000
+Message-ID: <465539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465537#issuecomment-3584843845
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465539
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #464970.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465539
+base-commit: ef13020601f8ea0b98a04f905bc6141f79ddb9f1
