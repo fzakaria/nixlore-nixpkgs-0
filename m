@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [nixos-25.05] wasm-bindgen-cli_0_2_104: init at 0.2.104
-Date: Thu, 27 Nov 2025 13:26:06 +0000
-Message-ID: <461408.r3515361029@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 13:28:55 +0000
+Message-ID: <461408.r3515374946@nixpkgs.nixlore.dev>
 In-Reply-To: <461408@nixpkgs.nixlore.dev>
 References: <461408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461408#pullrequestreview-3515361029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461408#pullrequestreview-3515374946
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,7 @@ If you need to merge this PR despite the warnings, please [dismiss](https://docs
 <blockquote>
 
 [!WARNING]
-Difference between 999b43c11367be4d8d8e0343bfcdbb718fc1bc20 and original 08dd663b9be560bcf6775c613cac7cf22722d740 may warrant inspection.
+Difference between 7c204a8db4339e5f5df71397749c956bc90848a6 and original 08dd663b9be560bcf6775c613cac7cf22722d740 may warrant inspection.
 Show diff
 ``````````diff
 @@ Commit message
@@ -45,21 +45,22 @@ Show diff
         asl20 # or
         mit
 @@ pkgs/by-name/wa/wasm-bindgen-cli_0_2_104/package.nix (new)
- 
-  ## pkgs/top-level/aliases.nix ##
- @@ pkgs/top-level/aliases.nix: mapAliases {
-+   wakatime = wakatime-cli; # 2024-05-30
-    wal_e = throw "wal_e was removed as it is unmaintained upstream and depends on the removed boto package; upstream recommends using wal-g or pgbackrest"; # Added 2024-09-22
-    wapp = tclPackages.wapp; # Added 2024-10-02
+ +    hash = "sha256-V0AV5jkve37a5B/UvJ9B3kwOW72vWblST8Zxs8oDctE=";
+ +  };
+ +}
+-
+- ## pkgs/top-level/aliases.nix ##
+-@@ pkgs/top-level/aliases.nix: mapAliases {
+-   wal_e = throw "wal_e was removed as it is unmaintained upstream and depends on the removed boto package; upstream recommends using wal-g or pgbackrest"; # Added 2024-09-22
+-   wapp = tclPackages.wapp; # Added 2024-10-02
 -   wavebox = throw "'wavebox' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-06-24
- -  wasm-bindgen-cli = wasm-bindgen-cli_0_2_100;
- +  wasm-bindgen-cli = wasm-bindgen-cli_0_2_104;
+--  wasm-bindgen-cli = wasm-bindgen-cli_0_2_100;
+-+  wasm-bindgen-cli = wasm-bindgen-cli_0_2_104;
 -   watershot = throw "'watershot' has been removed as it is unmaintained upstream and no longer works"; # Added 2025-06-01
-    wayfireApplications-unwrapped = throw ''
-      'wayfireApplications-unwrapped.wayfire' has been renamed to/replaced by 'wayfire'
-+     'wayfireApplications-unwrapped.wayfirePlugins' has been renamed to/replaced by 'wayfirePlugins'
+-   wayfireApplications-unwrapped = throw ''
+-     'wayfireApplications-unwrapped.wayfire' has been renamed to/replaced by 'wayfire'
 
 ``````````
 </blockquote>
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/19737792903/job/56553860445?pr=461408) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/19737857620/job/56554114887?pr=461408) with slightly better highlighting._
