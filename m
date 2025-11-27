@@ -2,14 +2,14 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.stringzilla: 4.2.3 -> 4.3.0
 Date: Thu, 27 Nov 2025 17:45:15 +0000
-Message-ID: <465680.c3586911047@nixpkgs.nixlore.dev>
+Message-ID: <465680.closed.1764265515@nixpkgs.nixlore.dev>
 In-Reply-To: <465680@nixpkgs.nixlore.dev>
 References: <465680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465680#issuecomment-3586911047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465680
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #465522
+Closed without merging.
