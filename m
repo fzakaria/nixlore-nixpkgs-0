@@ -1,116 +1,218 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python313Packages.osc: crashes due to missing package
-Date: Thu, 27 Nov 2025 16:15:06 +0000
-Message-ID: <465662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.orbax-checkpoint: 0.11.28 -> 0.11.30
+Date: Thu, 27 Nov 2025 16:15:45 +0000
+Message-ID: <465625.c3586635158@nixpkgs.nixlore.dev>
+In-Reply-To: <465625@nixpkgs.nixlore.dev>
+References: <465625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465662
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465625#issuecomment-3586635158
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Executing `osc` will lead to a crash, as a python package is missing.
-
-### Steps to reproduce
-
-1. Spawn a nix shell with `nix shell nixpkgspython3Packages.osc`
-2. Execute `osc` when a config file exists
-
-### Expected behaviour
-
-OSC should parse the config files and be fully functional
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-Traceback (most recent call last):
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/bin/.osc-wrapped", line 9, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/babysitter.py", line 256, in main
-    sys.exit(run(commandline.OscMainCommand()))
-             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/babysitter.py", line 54, in run
-    prg.main(argv)
-    ~~~~~~~~^^^^^^
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/commandline.py", line 292, in main
-    exit_code = cmd.run(args)
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/commandline_common.py", line 219, in run
-    self.post_parse_args(args)
-    ~~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/commandline.py", line 155, in post_parse_args
-    conf.get_config(
-    ~~~~~~~~~~~~~~~^
-        override_apiurl=args.apiurl,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<10 lines>...
-        store_dir=Path.cwd(),
-        ^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/conf.py", line 2048, in get_config
-    store = osc_store.get_store(store_dir)
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/store.py", line 33, in get_store
-    store = git_scm.GitStore(path, check)
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/git_scm/store.py", line 532, in __init__
-    super().__init__(path, check=check)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/git_scm/store.py", line 111, in __init__
-    from ..gitea_api import Git
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/gitea_api/__init__.py", line 1, in <module>
-    from .connection import Connection
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/gitea_api/connection.py", line 15, in <module>
-    from .conf import Login
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/gitea_api/conf.py", line 9, in <module>
-    from osc.util import yaml as osc_yaml
-  File "/nix/store/921c9a65p9xpbhg58b5wrqs4xrf5ajnf-python3.13-osc-1.22.0/lib/python3.13/site-packages/osc/util/yaml.py", line 16, in <module>
-    import ruamel.yaml
-ModuleNotFoundError: No module named 'ruamel'
-```
-### Additional context
-
-This issue is being opened solely for documentational purposes, a PR to fix this is on the way.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.8, NixOS, 26.05 (Yarara), 26.05.20251126.5c46f3b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/4g3kvbi43h3yizg07ydr6vy113vwhy7g-source`
-
-### Notify maintainers
-
-@peti @saschagrunert
+Command: `nixpkgs-review pr 465625`
+Commit: `035ae46b0f47e4e724a94a7efa407558817d9d24`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 88 packages built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorstore
+- python312Packages.tensorstore.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tensorstore
+- python313Packages.tensorstore.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/465662
+### `aarch64-linux`
+
+  :white_check_mark: 84 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorstore
+- python312Packages.tensorstore.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.evosax
+- python313Packages.evosax.dist
+- python313Packages.flax
+- python313Packages.flax.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tensorstore
+- python313Packages.tensorstore.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.vqgan-jax
+- python313Packages.vqgan-jax.dist
+- python313Packages.waymax
+- python313Packages.waymax.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.tensorstore
+- python312Packages.tensorstore.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.tensorstore
+- python313Packages.tensorstore.dist
