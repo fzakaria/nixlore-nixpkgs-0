@@ -1,62 +1,86 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.splinter: fix build with lxml 6
-Date: Thu, 27 Nov 2025 19:40:49 +0000
-Message-ID: <465719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.splinter: fix build with lxml 6
+Date: Thu, 27 Nov 2025 19:40:50 +0000
+Message-ID: <465719.patch.b055793dde56@nixpkgs.nixlore.dev>
+In-Reply-To: <465719@nixpkgs.nixlore.dev>
+References: <465719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465719/commits/b055793dde56e314c0400607b1414b78a3e5facf
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lxml 6 doesn't find a `<body>` tag via the XPath expression `//body` anymore when the parsed HTML doesn't contain any tags at all. This causes some of splinter's tests to fail when lxml 6 is used.
-
-The lxml HTML parser generally seems to behave rather erratically when there is no `<body>` tag in the parsed HTML, so consumers probably shouldn't rely on this behavior anyway.
-
-Upstream patch: https://github.com/cobrateam/splinter/pull/1334
-
-Hydra: https://hydra.nixos.org/build/314264704/nixlog/1
-ZHF: https://github.com/NixOS/nixpkgs/issues/457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+lxml 6 doesn't find a `<body>` tag via the XPath expression `//body`
+anymore when the parsed HTML doesn't contain any tags at all. This
+causes some of splinter's tests to fail when lxml 6 is used.
 ---
+ .../python-modules/splinter/default.nix       |  4 ++
+ .../python-modules/splinter/lxml-6.patch      | 42 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/splinter/lxml-6.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465719
-base-commit: f13ec9852ca452df38492a0c30ad60b49efc1e50
+diff --git a/pkgs/development/python-modules/splinter/default.nix b/pkgs/development/python-modules/splinter/default.nix
+index b63e1876e002..a181b0349bbe 100644
+--- a/pkgs/development/python-modules/splinter/default.nix
++++ b/pkgs/development/python-modules/splinter/default.nix
+@@ -29,6 +29,10 @@ buildPythonPackage rec {
+     hash = "sha256-PGGql8yI1YosoUBAyDoI/8k7s4sVYnXEV7eow3GHH88=";
+   };
+ 
++  patches = [
++    ./lxml-6.patch
++  ];
++
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [ urllib3 ];
+diff --git a/pkgs/development/python-modules/splinter/lxml-6.patch b/pkgs/development/python-modules/splinter/lxml-6.patch
+new file mode 100644
+index 000000000000..1be98665cd11
+--- /dev/null
++++ b/pkgs/development/python-modules/splinter/lxml-6.patch
+@@ -0,0 +1,42 @@
++diff --git a/tests/fake_django/urls.py b/tests/fake_django/urls.py
++index 2ab75ff..bd736ab 100644
++--- a/tests/fake_django/urls.py
+++++ b/tests/fake_django/urls.py
++@@ -52,7 +52,8 @@ def post_form(request):
++ 
++ 
++ def request_headers(request):
++-    body = "\n".join(f"{key}: {value}" for key, value in request.META.items())
+++    headers = "\n".join(f"{key}: {value}" for key, value in request.META.items())
+++    body = f"<html><body>{headers}</body></html>"
++     return HttpResponse(body)
++ 
++ 
++@@ -67,7 +68,7 @@ def upload_file(request):
++ 
++ 
++ def foo(request):
++-    return HttpResponse("BAR!")
+++    return HttpResponse("<html><body>BAR!</body></html>")
++ 
++ 
++ def query_string(request):
++diff --git a/tests/fake_webapp.py b/tests/fake_webapp.py
++index ccd5bab..efc31c5 100644
++--- a/tests/fake_webapp.py
+++++ b/tests/fake_webapp.py
++@@ -119,12 +119,12 @@ def upload_file():
++ 
++ @app.route("/headers", methods=["GET"])
++ def request_headers():
++-    return str(request.headers)
+++    return f"<html><body>{request.headers}</body></html>"
++ 
++ 
++ @app.route("/foo")
++ def foo():
++-    return "BAR!"
+++    return "<html><body>BAR!</body></html>"
++ 
++ 
++ @app.route("/query", methods=["GET"])
