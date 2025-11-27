@@ -1,19 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baresip: 4.2.0 -> 4.3.0
-Date: Thu, 27 Nov 2025 10:01:39 +0000
-Message-ID: <465219.r3514385336@nixpkgs.nixlore.dev>
-In-Reply-To: <465219@nixpkgs.nixlore.dev>
-References: <465219@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_ocamlPackages.repr:_0.7.0_?= =?utf-8?q?=E2=86=92_0.8.0?=
+Date: Thu, 27 Nov 2025 10:01:51 +0000
+Message-ID: <465552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465219#pullrequestreview-3514385336
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465552
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #465039.
 
-Built and tested, looks ok.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465552
+base-commit: a925bfa4a69e20d4d7ca54715f08f106678ef452
