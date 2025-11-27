@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Thu, 27 Nov 2025 12:37:42 +0000
-Message-ID: <452275.rc2568472585@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 12:37:54 +0000
+Message-ID: <452275.rc2568473582@nixpkgs.nixlore.dev>
 In-Reply-To: <452275@nixpkgs.nixlore.dev>
 References: <452275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2568472585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2568473582
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/he/helix/grammars.nix b/pkgs/by-name/he/helix/grammars.nix
 > @@ -0,0 +1,73 @@
 > [...]
-> +
-> +        runHook postInstall
+> +        runHook postBuild
 > +      '';
 > +
-> +      fixupPhase = ''
-> +        runHook preFixup
+> +      installPhase = ''
+> +        runHook preInstall
 > +
-> +        $STRIP $out/$NAME.so
+> +        mkdir $out
+> +        mv $NAME.so $out/
 
 ```suggestion
-        $STRIP $out/$NAME${stdenv.targetPlatform.extensions.sharedLibrary}
+        mv $NAME${stdenv.targetPlatform.extensions.sharedLibrary} $out/
 ```
