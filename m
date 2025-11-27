@@ -1,45 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hot-resize: 0.1.4 -> 0.1.5
-Date: Thu, 27 Nov 2025 19:52:33 +0000
-Message-ID: <465721.c3587140174@nixpkgs.nixlore.dev>
-In-Reply-To: <465721@nixpkgs.nixlore.dev>
-References: <465721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager-ssh: init at 1.4.2
+Date: Thu, 27 Nov 2025 19:52:47 +0000
+Message-ID: <465634.rc2569870305@nixpkgs.nixlore.dev>
+In-Reply-To: <465634.patch.fd4160770720@nixpkgs.nixlore.dev>
+References: <465634@nixpkgs.nixlore.dev> <465634.patch.fd4160770720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465721#issuecomment-3587140174
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465634#discussion_r2569870305
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/networkmanager-ssh/package.nix b/pkgs/by-name/ne/networkmanager-ssh/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    gtk4
+> +    libsecret
+> +    libnma
+> +    libnma-gtk4
+> +  ];
+> +
+> +  configureFlags = [
+> +    "--with-gtk4"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 465721`
-Commit: [`81fdb4f1fcc9fb6995da4c014d3e7e8c536b6cd0`](https://github.com/NixOS/nixpkgs/commit/81fdb4f1fcc9fb6995da4c014d3e7e8c536b6cd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81fdb4f1fcc9fb6995da4c014d3e7e8c536b6cd0..pull/465721/head))
-Merge: [`f4d730c02d6c9368465b25a79019a6ca70056559`](https://github.com/NixOS/nixpkgs/commit/f4d730c02d6c9368465b25a79019a6ca70056559)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/19746515755
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hot-resize
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hot-resize
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+especially since you specify gtk4
