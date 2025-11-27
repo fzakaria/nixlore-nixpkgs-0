@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mne: 1.10.2 -> 1.11.0
-Date: Thu, 27 Nov 2025 15:38:55 +0000
-Message-ID: <465513.c3586496970@nixpkgs.nixlore.dev>
-In-Reply-To: <465513@nixpkgs.nixlore.dev>
-References: <465513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 4.118.0 -> 4.124.0
+Date: Thu, 27 Nov 2025 15:44:40 +0000
+Message-ID: <465528.c3586525255@nixpkgs.nixlore.dev>
+In-Reply-To: <465528@nixpkgs.nixlore.dev>
+References: <465528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465513#issuecomment-3586496970
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465528#issuecomment-3586525255
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 465513`
-Commit: `310017f25723d6b9f88363a171247d1e37c9e053`
+Command: `nixpkgs-review pr 465528`
+Commit: `7a9ff5eecd13050ada6a7d8c34758d4ae881c4ef`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.mne
-- python312Packages.mne.dist
-- python313Packages.mne
-- python313Packages.mne.dist
+- vscode-extensions.kilocode.kilo-code
