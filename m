@@ -1,52 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.renault-api: 0.5.0 -> 0.5.1
-Date: Thu, 27 Nov 2025 18:51:26 +0000
-Message-ID: <465700.patch.140c3bfbdd75@nixpkgs.nixlore.dev>
-In-Reply-To: <465700@nixpkgs.nixlore.dev>
-References: <465700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.succulent: 0.4.2 -> 0.4.3
+Date: Thu, 27 Nov 2025 18:52:34 +0000
+Message-ID: <465701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465700/commits/140c3bfbdd75f3d91073d54281c36815b75ccd0b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465701
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hacf-fr/renault-api/compare/v0.5.0...v0.5.1
+Changelog: https://github.com/firefly-cpp/succulent/releases/tag/0.4.3
+Diff: https://github.com/firefly-cpp/succulent/compare/0.4.2...0.4.3
 
-Changelog: https://github.com/hacf-fr/renault-api/releases/tag/v0.5.1
+Hydra: https://hydra.nixos.org/build/314265016/nixlog/1
+ZHF: https://github.com/NixOS/nixpkgs/issues/457852
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/renault-api/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
-index 1aa56d1a50bf..73db03afa62e 100644
---- a/pkgs/development/python-modules/renault-api/default.nix
-+++ b/pkgs/development/python-modules/renault-api/default.nix
-@@ -10,7 +10,6 @@
-   marshmallow-dataclass,
-   poetry-core,
-   pyjwt,
--  pythonOlder,
-   pytest-asyncio,
-   pytestCheckHook,
-   syrupy,
-@@ -20,16 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "renault-api";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "hacf-fr";
-     repo = "renault-api";
-     tag = "v${version}";
--    hash = "sha256-0fV7nPerG2b37KmLaDlsBnmZSHBItQbx++nxobvLCRg=";
-+    hash = "sha256-FH6x+hknNGgrSHaOt7RTYeuVLqb/DNy7X3065VvcFwA=";
-   };
- 
-   build-system = [ poetry-core ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465701
+base-commit: b1f1a49b30f7070b73c01b4323987483afb41a82
