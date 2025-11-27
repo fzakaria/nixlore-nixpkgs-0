@@ -1,15 +1,30 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] GNOME updates 2025-11-27
-Date: Thu, 27 Nov 2025 16:42:16 +0000
-Message-ID: <465639.c3586740196@nixpkgs.nixlore.dev>
-In-Reply-To: <465639@nixpkgs.nixlore.dev>
-References: <465639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] node-gyp-build: migrate from nodePackages
+Date: Thu, 27 Nov 2025 16:47:05 +0000
+Message-ID: <465670.c3586755646@nixpkgs.nixlore.dev>
+In-Reply-To: <465670@nixpkgs.nixlore.dev>
+References: <465670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465639#issuecomment-3586740196
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465670#issuecomment-3586755646
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Is this superseding #465616? I asked on the Matrix channel and in my original PR what the processes are for updating GNOME, I'd like to help out in future updates!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465670`
+Commit: `aee17cd6f361c073789bce6aee273dbc1f8ce456`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- homepage-dashboard
+- marktext
+- matrix-appservice-irc
+- node-gyp-build
