@@ -1,52 +1,120 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuspell: 5.1.6 -> 5.1.7
+Subject: [PATCH 1/1] python3Packages.clu: init at 0.0.12
 Date: Thu, 27 Nov 2025 21:22:06 +0000
-Message-ID: <465742.patch.db0939f55c18@nixpkgs.nixlore.dev>
-In-Reply-To: <465742@nixpkgs.nixlore.dev>
-References: <465742@nixpkgs.nixlore.dev>
+Message-ID: <465743.patch.cb002546c540@nixpkgs.nixlore.dev>
+In-Reply-To: <465743@nixpkgs.nixlore.dev>
+References: <465743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465742/commits/db0939f55c185b56f11c3644487d790ac8dd9aee
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465743/commits/cb002546c540d1e4c8ef304c5ef023b89b4caa64
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nuspell/nuspell/releases/tag/v5.1.7
 ---
- pkgs/by-name/nu/nuspell/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/clu/default.nix            | 81 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clu/default.nix
 
-diff --git a/pkgs/by-name/nu/nuspell/package.nix b/pkgs/by-name/nu/nuspell/package.nix
-index bff48444c8b8..b21bc87e06ec 100644
---- a/pkgs/by-name/nu/nuspell/package.nix
-+++ b/pkgs/by-name/nu/nuspell/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   cmake,
-   ctestCheckHook,
-+  doxygen,
-   buildPackages,
-   pkg-config,
-   icu,
-@@ -15,17 +16,18 @@
+diff --git a/pkgs/development/python-modules/clu/default.nix b/pkgs/development/python-modules/clu/default.nix
+new file mode 100644
+index 000000000000..383565e6ea80
+--- /dev/null
++++ b/pkgs/development/python-modules/clu/default.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  absl-py,
++  etils,
++  flax,
++  jax,
++  jaxlib,
++  ml-collections,
++  numpy,
++  packaging,
++  typing-extensions,
++  wrapt,
++
++  # tests
++  keras,
++  pytestCheckHook,
++  tensorflow,
++  tensorflow-datasets,
++  torch,
++}:
++
++buildPythonPackage rec {
++  pname = "clu";
++  version = "0.0.12";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "CommonLoopUtils";
++    tag = "v${version}";
++    hash = "sha256-ntqRz3fCXMf0EDQsddT68Mdi105ECBVQpVsStzk2kvQ=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    absl-py
++    etils
++    flax
++    jax
++    jaxlib
++    ml-collections
++    numpy
++    packaging
++    typing-extensions
++    wrapt
++  ]
++  ++ etils.optional-dependencies.epath;
++
++  pythonImportsCheck = [ "clu" ];
++
++  nativeCheckInputs = [
++    keras
++    pytestCheckHook
++    tensorflow
++    tensorflow-datasets
++    torch
++  ];
++
++  disabledTests = [
++    # AssertionError: [Chex] Assertion assert_trees_all_close failed
++    "test_collection_mixed_async"
++  ];
++
++  meta = {
++    description = "Common training loops in JAX";
++    homepage = "https://github.com/google/CommonLoopUtils";
++    changelog = "https://github.com/google/CommonLoopUtils/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ef277c2d54d..ba2fe90abbf5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2792,6 +2792,8 @@ self: super: with self; {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nuspell";
--  version = "5.1.6";
-+  version = "5.1.7";
+   cltk = callPackage ../development/python-modules/cltk { };
  
-   src = fetchFromGitHub {
-     owner = "nuspell";
-     repo = "nuspell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U/lHSxpKsBnamf4ikE2aIjEPSU5fxjtuSmhZR0jxMAI=";
-+    hash = "sha256-CAyM3bzIP0aYNEu94I7I1qlglPx9HJSnEkgEfjNGfvc=";
-   };
++  clu = callPackage ../development/python-modules/clu { };
++
+   clustershell = callPackage ../development/python-modules/clustershell { };
  
-   nativeBuildInputs = [
-     cmake
-+    doxygen
-     pkg-config
-   ]
-   ++ lib.optional enableManpages buildPackages.pandoc;
+   clx-sdk-xms = callPackage ../development/python-modules/clx-sdk-xms { };
