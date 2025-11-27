@@ -1,34 +1,21 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchdata: disable test that times out on Darwin
-Date: Thu, 27 Nov 2025 00:24:23 +0000
-Message-ID: <465432.c3583630236@nixpkgs.nixlore.dev>
-In-Reply-To: <465432@nixpkgs.nixlore.dev>
-References: <465432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/ncps: support sign narinfo option
+Date: Thu, 27 Nov 2025 00:24:57 +0000
+Message-ID: <465436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465432#issuecomment-3583630236
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #428138.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 465432`
-Commit: `9f16d5ad7812ee5f58b8e0c524b3589714505519`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.torchdata
-- python312Packages.torchdata.dist
-- python312Packages.torchtune
-- python312Packages.torchtune.dist
-- python313Packages.torchdata
-- python313Packages.torchdata.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/465436
+base-commit: d8c4c665ff12d3014284e2428c919ecc2f448f4d
