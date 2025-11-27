@@ -1,68 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python313Packages.dissect-archive: 1.6 -> 1.8
-Date: Thu, 27 Nov 2025 19:02:33 +0000
-Message-ID: <465706.patch.26405c899d9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python313Packages.dissect-btrfs: 1.7 -> 1.9
+Date: Thu, 27 Nov 2025 19:02:34 +0000
+Message-ID: <465706.patch.7123f9682e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <465706@nixpkgs.nixlore.dev>
 References: <465706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/26405c899d9a044e6bc8b545a1d0351fd6d10700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465706/commits/7123f9682e7aa21f1387f5c8facf7d8cac15340e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fox-it/dissect.archive/releases/tag/1.8
----
- .../python-modules/dissect-archive/default.nix  | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Diff: https://github.com/fox-it/dissect.btrfs/compare/1.7...1.9
 
-diff --git a/pkgs/development/python-modules/dissect-archive/default.nix b/pkgs/development/python-modules/dissect-archive/default.nix
-index 79a23a310d2d..e3f1ca21591a 100644
---- a/pkgs/development/python-modules/dissect-archive/default.nix
-+++ b/pkgs/development/python-modules/dissect-archive/default.nix
-@@ -4,23 +4,21 @@
-   dissect-cstruct,
-   dissect-util,
+Changelog: https://github.com/fox-it/dissect.btrfs/releases/tag/1.9
+---
+ pkgs/development/python-modules/dissect-btrfs/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dissect-btrfs/default.nix b/pkgs/development/python-modules/dissect-btrfs/default.nix
+index f1a5504d2418..f223bc6a46c6 100644
+--- a/pkgs/development/python-modules/dissect-btrfs/default.nix
++++ b/pkgs/development/python-modules/dissect-btrfs/default.nix
+@@ -6,7 +6,6 @@
    fetchFromGitHub,
+   google-crc32c,
+   python-lzo,
 -  pythonOlder,
-+  pytestCheckHook,
    setuptools,
    setuptools-scm,
- }:
+   zstandard,
+@@ -14,16 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "dissect-archive";
--  version = "1.6";
-+  version = "1.8";
+   pname = "dissect-btrfs";
+-  version = "1.7";
++  version = "1.9";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.7";
 -
    src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.archive";
+     repo = "dissect.btrfs";
      tag = version;
--    hash = "sha256-TaNSgUL9Ia7Qz9qy+I+4vRFn5gGnsYxAgbsrI6iYrlo=";
-+    hash = "sha256-HNbnluJPn275BYEdfBQdGtXlXlvZKFvDkJTpe0zgpdc=";
+-    hash = "sha256-BREkGrQ1khz+uPahHeMwD0V8JytQY1K/oYa7nxP+bR0=";
++    hash = "sha256-qOyPMDZtudrvZNlyiL16gv513zuTCd2O14Q4QwHMmoc=";
    };
  
-   build-system = [
-@@ -33,8 +31,17 @@ buildPythonPackage rec {
-     dissect-util
-   ];
- 
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "dissect.archive" ];
- 
-+  disabledTests = [
-+    # Issue with archives
-+    "test_vbk"
-+    "test_vma"
-+    "test_wim"
-+  ];
-+
-   meta = with lib; {
-     description = "Dissect module implementing parsers for various archive and backup formats";
-     homepage = "https://github.com/fox-it/dissect.archive";
+   nativeBuildInputs = [
