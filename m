@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {go,go_latest}: Default to gccgo on platforms that normal Go doesn't support
-Date: Thu, 27 Nov 2025 18:48:57 +0000
-Message-ID: <461644.rc2569770279@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2025 18:48:59 +0000
+Message-ID: <461644.rc2569770338@nixpkgs.nixlore.dev>
 In-Reply-To: <461644.rc2568546751@nixpkgs.nixlore.dev>
 References: <461644@nixpkgs.nixlore.dev> <461644.rc2568546751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461644#discussion_r2569770279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461644#discussion_r2569770338
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
