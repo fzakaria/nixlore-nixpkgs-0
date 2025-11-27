@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.4.0 -> 3.4.1
-Date: Thu, 27 Nov 2025 07:00:52 +0000
-Message-ID: <465322.merged.1764226852@nixpkgs.nixlore.dev>
-In-Reply-To: <465322@nixpkgs.nixlore.dev>
-References: <465322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: 202508.01 -> 202511
+Date: Thu, 27 Nov 2025 07:15:45 +0000
+Message-ID: <465449.c3584485324@nixpkgs.nixlore.dev>
+In-Reply-To: <465449@nixpkgs.nixlore.dev>
+References: <465449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465449#issuecomment-3584485324
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deccbdea9dc44b4cc0fc745784a798744fa1f311.
+Failure looks unrelated and will be fixed by #465509
+
+```
+> xorriso : FAILURE : Cannot determine attributes of source file '/nix/store/q8y58s2628mcysmxpgkfc6kv2hgvdib0-memtest86+-8.00/memtest.bin' : No such file or directory
+```
