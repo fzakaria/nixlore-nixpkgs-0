@@ -1,15 +1,19 @@
-From: "liveifsh" <liveifsh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: devenv: Shell fails to build after devenv init
-Date: Thu, 27 Nov 2025 23:25:46 +0000
-Message-ID: <465749.c3587486928@nixpkgs.nixlore.dev>
-In-Reply-To: <465749@nixpkgs.nixlore.dev>
-References: <465749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.10.0 -> 1.11.0
+Date: Thu, 27 Nov 2025 23:41:03 +0000
+Message-ID: <465722.r3517094576@nixpkgs.nixlore.dev>
+In-Reply-To: <465722@nixpkgs.nixlore.dev>
+References: <465722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465749#issuecomment-3587486928
-X-GitHub-Login: liveifsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465722#pullrequestreview-3517094576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sandydoo oh, sorry for reaching out in the wrong place and thanks for the fix!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
