@@ -1,51 +1,15 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 7.6.3797.63 -> 7.7.3851.54
-Date: Thu, 27 Nov 2025 22:56:13 +0000
-Message-ID: <465767.patch.f3d512ed5e4a@nixpkgs.nixlore.dev>
-In-Reply-To: <465767@nixpkgs.nixlore.dev>
-References: <465767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vbam: fix build by downgrading to ffmpeg_7
+Date: Thu, 27 Nov 2025 22:56:55 +0000
+Message-ID: <465761.merged.1764284215@nixpkgs.nixlore.dev>
+In-Reply-To: <465761@nixpkgs.nixlore.dev>
+References: <465761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465767/commits/f3d512ed5e4a4f182c717a02a20aeec2b5f9df80
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465761
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index 801d7da56e73..e64ae020a5b3 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -66,7 +66,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "7.6.3797.63";
-+  version = "7.7.3851.54";
- 
-   suffix =
-     {
-@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-byMooo6J8ycd6Nhmd8UUXJgDZA+Da+rCZauXQRWXIq8=";
--        x86_64-linux = "sha256-6ernnmXIg+h8lOYo4MTDTuCDuTJ87VIR8UNDr2EHIJA=";
-+        aarch64-linux = "sha256-qt+ahh/B9xahVbIMeWgKqg9YXKqFsen1gELas/GBtyU=";
-+        x86_64-linux = "sha256-MkIufX19GLXuPH9IlRQboEZrtvrnNlgpMMnVhSj1hUw=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
-@@ -202,7 +202,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace "$out"/share/applications/*.desktop \
-       --replace-fail vivaldi-stable vivaldi
-     local d
--    for d in 16 22 24 32 48 64 128 256; do
-+    for d in 16 24 32 48 64 128 256; do
-       mkdir -p "$out"/share/icons/hicolor/''${d}x''${d}/apps
-       ln -s \
-         "$out"/opt/vivaldi/product_logo_''${d}.png \
+Merged into release-25.11 as f8d3af603e7c1836b4bab4cbfa8393ce2fa72506.
