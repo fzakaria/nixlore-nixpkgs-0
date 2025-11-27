@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/43] python3Packages.actron-neo-api: 0.1.84 -> 0.1.87
-Date: Thu, 27 Nov 2025 00:21:37 +0000
-Message-ID: <465435.patch.724c12f8077f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/43] python3Packages.aioamazondevices: 8.0.1 -> 10.0.0
+Date: Thu, 27 Nov 2025 00:21:38 +0000
+Message-ID: <465435.patch.9c8c522be0aa@nixpkgs.nixlore.dev>
 In-Reply-To: <465435@nixpkgs.nixlore.dev>
 References: <465435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/724c12f8077f0500bd837681899243e26bee4fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465435/commits/9c8c522be0aadbc9b441429655784aeb70e61f20
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/actron-neo-api/default.nix | 4 ++--
+ pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/actron-neo-api/default.nix b/pkgs/development/python-modules/actron-neo-api/default.nix
-index bd64ad0e9547..5abba9e3fad4 100644
---- a/pkgs/development/python-modules/actron-neo-api/default.nix
-+++ b/pkgs/development/python-modules/actron-neo-api/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
+index 8be76a60d0b3..1adf0ba2249d 100644
+--- a/pkgs/development/python-modules/aioamazondevices/default.nix
++++ b/pkgs/development/python-modules/aioamazondevices/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "actron-neo-api";
--  version = "0.1.84";
-+  version = "0.1.87";
+   pname = "aioamazondevices";
+-  version = "8.0.1";
++  version = "10.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "kclif9";
-     repo = "actronneoapi";
+     owner = "chemelli74";
+     repo = "aioamazondevices";
      tag = "v${version}";
--    hash = "sha256-ihIg264ZX0tCfRwVLkiq62ke2G125ObcrVabPCDrc4c=";
-+    hash = "sha256-8Y1vl+KjjAnobb9wORZCcXTLStuGOth3dlX0Goq+pxE=";
+-    hash = "sha256-q8wmBBXZSu69BAZ1wY4/tlW/usiWwlwVCnAEOOZs5TE=";
++    hash = "sha256-OS6qROAnH3JnlhAJJWevfLvMq5PQGL/lQM4XToqHZEU=";
    };
  
-   build-system = [
+   build-system = [ poetry-core ];
