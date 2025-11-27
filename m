@@ -1,31 +1,60 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnuastro: fix darwin build
-Date: Thu, 27 Nov 2025 12:38:56 +0000
-Message-ID: <465588.patch.98be341c0351@nixpkgs.nixlore.dev>
-In-Reply-To: <465588@nixpkgs.nixlore.dev>
-References: <465588@nixpkgs.nixlore.dev>
+Subject: Update Request: libdvdread 6.1.3 -> 7.0.1
+Date: Thu, 27 Nov 2025 12:39:14 +0000
+Message-ID: <465589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465588/commits/98be341c0351957fb598e16d5b8c69936b952146
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465589
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnuastro/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gn/gnuastro/package.nix b/pkgs/by-name/gn/gnuastro/package.nix
-index db5be46f3c32..824deb4449a0 100644
---- a/pkgs/by-name/gn/gnuastro/package.nix
-+++ b/pkgs/by-name/gn/gnuastro/package.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  hardeningDisable = lib.optionals stdenv.hostPlatform.isDarwin [ "format" ];
-+
-   meta = {
-     description = "GNU astronomy utilities and library";
-     homepage = "https://www.gnu.org/software/gnuastro/";
+- Unstable (26.05)
+
+### Package name
+
+libdvdread
+
+### Upstream version
+
+7.0.1
+
+### Nixpkgs version
+
+6.1.3
+
+### Changelog
+
+https://code.videolan.org/videolan/libdvdread/-/compare/6.1.3...7.0.1?from_project_id=76
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@wmertens
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465589
