@@ -1,21 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildDotnetModule: requite useRuntime for `--runtime` flag in configurePhase
-Date: Thu, 27 Nov 2025 16:14:06 +0000
-Message-ID: <464114.c3586629873@nixpkgs.nixlore.dev>
-In-Reply-To: <464114@nixpkgs.nixlore.dev>
-References: <464114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.langchain-core: 1.0.7 -> 1.1.0; python3Packages.langchain-tests: 1.0.1 -> 1.0.2; python3Packages.anthropic: 0.71.0 -> 0.75.0; python3Packages.langchain-anthropic: 1.0.0 -> 1.2.0
+Date: Thu, 27 Nov 2025 19:17:27 +0000
+Message-ID: <464062.rc2569816785@nixpkgs.nixlore.dev>
+In-Reply-To: <464062.rc2566644791@nixpkgs.nixlore.dev>
+References: <464062@nixpkgs.nixlore.dev> <464062.rc2566644791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464114#issuecomment-3586629873
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464062#discussion_r2569816785
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you explain what goes wrong with iceshrimp when the flag is passed?
+> diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+> @@ -19,6 +19,7 @@
+>    pytest,
+>  
+>    # tests
+> +  blockbuster,
 
-I'm not familiar enough with dotNet to explain why including `--runtime` causes a build failure. Perhaps @hesiod could explain this? I discovered this inconsistency by comparing the custom phases in his pull requests to the defaults in `dotnet-hook.sh`.
-
-> We need to make sure this doesn't break fetch-deps for anything, as well as testing that everything builds.
-
-I had hoped that the automated tests would be able to catch this.
+You're right -- it builds fine if I remove `blockbuster`. I wonder what it's doing in `uv.lock`.
