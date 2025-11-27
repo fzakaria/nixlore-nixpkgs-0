@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jq-lsp: 0.1.14 -> 0.1.15
-Date: Thu, 27 Nov 2025 13:55:38 +0000
-Message-ID: <465612.patch.02d14adc20ae@nixpkgs.nixlore.dev>
-In-Reply-To: <465612@nixpkgs.nixlore.dev>
-References: <465612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] GNOME 49.2
+Date: Thu, 27 Nov 2025 13:57:00 +0000
+Message-ID: <465604.c3586004661@nixpkgs.nixlore.dev>
+In-Reply-To: <465604@nixpkgs.nixlore.dev>
+References: <465604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465612/commits/02d14adc20ae630020f3f6cb92b7e636f728e823
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465604#issuecomment-3586004661
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jq/jq-lsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/jq/jq-lsp/package.nix b/pkgs/by-name/jq/jq-lsp/package.nix
-index 44ebd3bb4dfd..92c18134de7c 100644
---- a/pkgs/by-name/jq/jq-lsp/package.nix
-+++ b/pkgs/by-name/jq/jq-lsp/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "jq-lsp";
--  version = "0.1.14";
-+  version = "0.1.15";
- 
-   src = fetchFromGitHub {
-     owner = "wader";
-     repo = "jq-lsp";
-     tag = "v${version}";
--    hash = "sha256-VWZZFa+mMFAbfHTrFqf5vEEqA20DiCz4VjX50mgTuzw=";
-+    hash = "sha256-5z5CTamk13QL50Hof2XeQ02NqRWMh4cECDhD6egGcnE=";
-   };
- 
-   vendorHash = "sha256-oiy80U6WmpG0lHl5yTF017gZbiB2cWuM+cQJB0bs+RU=";
+Reopening in a `nixos/nixpkgs` branch, and will target `staging`.
