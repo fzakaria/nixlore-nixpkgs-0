@@ -1,59 +1,106 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boulder: 2025-04-17 -> v0.20251118.0, fix build
-Date: Thu, 27 Nov 2025 17:24:19 +0000
-Message-ID: <465679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boulder: 2025-04-17 -> v0.20251118.0, fix build
+Date: Thu, 27 Nov 2025 17:24:20 +0000
+Message-ID: <465679.patch.edcf84b730c3@nixpkgs.nixlore.dev>
+In-Reply-To: <465679@nixpkgs.nixlore.dev>
+References: <465679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465679/commits/edcf84b730c31331c9b90471d24e95629ba2121b
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boulder has mostly removed keys and certificates for testing in the meantime. They have to be generated on-the-fly. The ipki keys just require minica. The webpki keys would require softhsm and this somehow fails. We currently get away without them, probably because we have disabled all the tests that require them.
-
-This fixes the current build failures as well: https://hydra.nixos.org/build/314817587. Not sure if we can backport this update to 25.11.
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Boulder has mostly removed keys and certificates for testing in the
+meantime. They have to be generated on-the-fly. The ipki keys just
+require minica. The webpki keys would require softhsm and this somehow
+fails. We currently get away without them, probably because we have
+disabled all the tests that require them.
 ---
+ pkgs/by-name/bo/boulder/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465679
-base-commit: 8052e2736bb4614cf6bbe35222637815045ccb15
+diff --git a/pkgs/by-name/bo/boulder/package.nix b/pkgs/by-name/bo/boulder/package.nix
+index bf412476d179..71a066a55262 100644
+--- a/pkgs/by-name/bo/boulder/package.nix
++++ b/pkgs/by-name/bo/boulder/package.nix
+@@ -4,17 +4,18 @@
+   buildGoModule,
+   testers,
+   boulder,
++  minica,
+   nix-update-script,
+ }:
+ 
+ buildGoModule rec {
+   pname = "boulder";
+-  version = "2025-04-17";
++  version = "0.20251118.0";
+ 
+   src = fetchFromGitHub {
+     owner = "letsencrypt";
+     repo = "boulder";
+-    tag = "release-${version}";
++    tag = "v${version}";
+     leaveDotGit = true;
+     postFetch = ''
+       pushd $out
+@@ -22,11 +23,16 @@ buildGoModule rec {
+       find $out -name .git -print0 | xargs -0 rm -rf
+       popd
+     '';
+-    hash = "sha256-FXk+JZJ1azpgN6IQ9aYmpUEO1CGs9/3sog1NjrfB4d8=";
++    hash = "sha256-JVkIu8Fh5F8WQXa45I0hnSedAaIQIOFidtWVpVHbAWA=";
+   };
+ 
+   vendorHash = null;
+ 
++  postPatch = ''
++    # We already built the application with custom settings. This fails, so we have to disable it.
++    substituteInPlace test/certs/generate.sh --replace-fail 'make build' ""
++  '';
++
+   subPackages = [ "cmd/boulder" ];
+ 
+   ldflags = [
+@@ -40,9 +46,14 @@ buildGoModule rec {
+     ldflags+=" -X \"github.com/letsencrypt/boulder/core.BuildTime=$(date -u -d @0)\""
+   '';
+ 
++  nativeCheckInputs = [ minica ];
++
+   preCheck = ''
+     # Test all targets.
+     unset subPackages
++    # Generate integration test certificates, but skip webpki certificates that are hard to make without errors and are currently unneeded.
++    mkdir test/certs/webpki
++    bash test/certs/generate.sh
+   '';
+ 
+   # Tests that fail or require additional services.
+@@ -58,6 +69,7 @@ buildGoModule rec {
+     "TestAddPrecertificateIncomplete"
+     "TestAddPrecertificateKeyHash"
+     "TestAddPrecertificateNoOCSP"
++    "TestAddRateLimitOverride"
+     "TestAddRegistration"
+     "TestAddReplacementOrder"
+     "TestAddSerial"
+@@ -110,6 +122,7 @@ buildGoModule rec {
+     "TestEnforceJWSAuthType"
+     "TestExactPublicSuffixCertLimit"
+     "TestExtractJWK"
++    "TestExtractRequestTarget"
+     "TestFQDNSetExists"
+     "TestFQDNSetTimestampsForWindow"
+     "TestFQDNSets"
+@@ -249,6 +262,8 @@ buildGoModule rec {
+     "TestRecheckCAAFail"
+     "TestRecheckCAAInternalServerError"
+     "TestRecheckCAASuccess"
++    "TestRecheckInvalidIdentifierType"
++    "TestRecheckSkipIPAddress"
+     "TestRedisSource_BatchSetAndGet"
+     "TestRedisSource_Ping"
+     "TestRegistrationsPerIPOverrideUsage"
