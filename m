@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gliner: 0.2.22 -> 0.2.24
-Date: Thu, 27 Nov 2025 15:11:22 +0000
-Message-ID: <465638.patch.dfe622c785f4@nixpkgs.nixlore.dev>
-In-Reply-To: <465638@nixpkgs.nixlore.dev>
-References: <465638@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] GNOME updates 2025-11-27
+Date: Thu, 27 Nov 2025 15:13:40 +0000
+Message-ID: <465639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465638/commits/dfe622c785f4f8802c536b2a5716f5775b06ec13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465639
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gliner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Partially picked from: #465616.
+- Previous: #465289.
+- Closes: #465570.
 
-diff --git a/pkgs/development/python-modules/gliner/default.nix b/pkgs/development/python-modules/gliner/default.nix
-index 743aa3d357d5..0beea9f23897 100644
---- a/pkgs/development/python-modules/gliner/default.nix
-+++ b/pkgs/development/python-modules/gliner/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "gliner";
--  version = "0.2.22";
-+  version = "0.2.24";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "urchade";
-     repo = "GLiNER";
-     tag = "v${version}";
--    hash = "sha256-UyqKn4cvrLUtSnfZoivgj7tw/mH/c8kmFwRQFrTIwhU=";
-+    hash = "sha256-6kSt+c2UT0rvJDFHzRPTDffBG9X/2Mxs7RSZVgWG7jo=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465639
+base-commit: 4cb4cad37637078b73196980f40961e9946da427
