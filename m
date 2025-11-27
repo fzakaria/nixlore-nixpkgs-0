@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.17.0 -> 1.18.0
-Date: Thu, 27 Nov 2025 08:03:34 +0000
-Message-ID: <464196.merged.1764230614@nixpkgs.nixlore.dev>
-In-Reply-To: <464196@nixpkgs.nixlore.dev>
-References: <464196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/merge: disallow committers from using merge bot
+Date: Thu, 27 Nov 2025 12:26:58 +0000
+Message-ID: <464170.rc2568429594@nixpkgs.nixlore.dev>
+In-Reply-To: <464170.patch.fda76dad92d9@nixpkgs.nixlore.dev>
+References: <464170@nixpkgs.nixlore.dev> <464170.patch.fda76dad92d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464196
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464170#discussion_r2568429594
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d59e0290eefe0f12512043842d7096c4070f30e.
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -294,12 +308,32 @@ async function handleMerge({
+>        )
+>        body.push(
+>          '> [!TIP]',
+> -        '> Maintainers eligible to merge are:',
+> +        '> Maintainers eligible to merge with the merge bot are:',
+
+```suggestion
+        '> Maintainers eligible to merge using the merge bot are:',
+```
