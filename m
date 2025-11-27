@@ -1,18 +1,18 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuspell: 5.1.6 -> 5.1.7
+Subject: [PATCH 0/1] python3Packages.clu: init at 0.0.12
 Date: Thu, 27 Nov 2025 21:22:05 +0000
-Message-ID: <465742@nixpkgs.nixlore.dev>
+Message-ID: <465743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465742
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465743
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nuspell/nuspell/releases/tag/v5.1.7
-
 ## Things done
+
+Add [clu](https://github.com/google/CommonLoopUtils) (Common Loop Utils), common functionality for writing ML training loops.
 
 - Built on platform:
   - [x] x86_64-linux
@@ -23,7 +23,7 @@ Changes: https://github.com/nuspell/nuspell/releases/tag/v5.1.7
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465742
+GitHub: https://github.com/NixOS/nixpkgs/pull/465743
 base-commit: 2e5124eae518805236ecae1c73951ad1063c782a
