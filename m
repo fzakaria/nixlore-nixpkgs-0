@@ -1,15 +1,21 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laravel: 5.23.0 -> 5.23.1
-Date: Thu, 27 Nov 2025 10:47:03 +0000
-Message-ID: <465558.c3585206347@nixpkgs.nixlore.dev>
-In-Reply-To: <465558@nixpkgs.nixlore.dev>
-References: <465558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openasar: 0-unstable-2025-09-17 -> 0-unstable-2025-11-21
+Date: Thu, 27 Nov 2025 10:48:16 +0000
+Message-ID: <465561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465558#issuecomment-3585206347
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465561
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #465401.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465561
+base-commit: 1249bb645bce05b33206daf2173334eeaa4478aa
