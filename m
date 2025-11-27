@@ -1,27 +1,15 @@
-From: "kusold" <kusold@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/tailscale-services: init Tailscale Service configuration module
-Date: Thu, 27 Nov 2025 18:55:10 +0000
-Message-ID: <465512.rc2569781136@nixpkgs.nixlore.dev>
-In-Reply-To: <465512.patch.a43a31d2774e@nixpkgs.nixlore.dev>
-References: <465512@nixpkgs.nixlore.dev> <465512.patch.a43a31d2774e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-pooldose: 0.7.8 -> 0.8.0
+Date: Thu, 27 Nov 2025 18:59:40 +0000
+Message-ID: <465523.merged.1764269980@nixpkgs.nixlore.dev>
+In-Reply-To: <465523@nixpkgs.nixlore.dev>
+References: <465523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512#discussion_r2569781136
-X-GitHub-Login: kusold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465523
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale-services.nix b/nixos/modules/services/networking/tailscale-services.nix
-> @@ -0,0 +1,276 @@
-> [...]
-> +      advertiseCommand = "${tailscaleBin} serve advertise svc:${serviceName}";
-> +
-> +      allCommands = serveCommands ++ optional serviceCfg.tun tunCommand ++ [ advertiseCommand ];
-> +    in
-> +    pkgs.writeShellScript "tailscale-service-${serviceName}" ''
-> +      set -e
-> +
-> +      # Wait for tailscaled to be ready
-
-Added in b63587b
+Merged into master as d7a911dd0f97d7770a3981377f9af58fdf8d2594.
