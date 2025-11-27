@@ -1,38 +1,60 @@
 From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terraform-providers.sap-cloud-infrastructure_sci: init at 2.2.0
-Date: Thu, 27 Nov 2025 08:16:33 +0000
-Message-ID: <465529.patch.38c914080dc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terraform-providers.sapcc_ccloud: delete
+Date: Thu, 27 Nov 2025 08:16:34 +0000
+Message-ID: <465529.patch.9e7961908213@nixpkgs.nixlore.dev>
 In-Reply-To: <465529@nixpkgs.nixlore.dev>
 References: <465529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465529/commits/38c914080dc09dae06669fd6bdb3c7624db84cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465529/commits/9e79619082137a09112e09253639c05c1cdbdfd3
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/terraform-providers/providers.json           | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../networking/cluster/terraform-providers/default.nix   | 3 ++-
+ .../cluster/terraform-providers/providers.json           | 9 ---------
+ 2 files changed, 2 insertions(+), 10 deletions(-)
 
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index 89894ddcb3f5..b08f8a18ebac 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -125,6 +125,8 @@ let
+       metal = archived "metal" "2025/10";
+       stackpath = archived "stackpath" "2025/10";
+       vra7 = archived "vra7" "2025/10";
++      ccloud = removed "ccloud" "2025/11. Try sap-cloud-infrastructure_sci instead.";
++      sapcc_ccloud = removed "sapcc_ccloud" "2025/11. Try sap-cloud-infrastructure_sci instead.";
+     };
+ 
+   # added 2025-10-12
+@@ -260,7 +262,6 @@ let
+     rundeck = lib.warnOnInstantiate "terraform-providers.rundeck has been renamed to terraform-providers.rundeck_rundeck" actualProviders.rundeck_rundeck;
+     sakuracloud = lib.warnOnInstantiate "terraform-providers.sakuracloud has been renamed to terraform-providers.sacloud_sakuracloud" actualProviders.sacloud_sakuracloud;
+     btp = lib.warnOnInstantiate "terraform-providers.btp has been renamed to terraform-providers.sap_btp" actualProviders.sap_btp;
+-    ccloud = lib.warnOnInstantiate "terraform-providers.ccloud has been renamed to terraform-providers.sapcc_ccloud" actualProviders.sapcc_ccloud;
+     scaleway = lib.warnOnInstantiate "terraform-providers.scaleway has been renamed to terraform-providers.scaleway_scaleway" actualProviders.scaleway_scaleway;
+     shell = lib.warnOnInstantiate "terraform-providers.shell has been renamed to terraform-providers.scottwinkler_shell" actualProviders.scottwinkler_shell;
+     selectel = lib.warnOnInstantiate "terraform-providers.selectel has been renamed to terraform-providers.selectel_selectel" actualProviders.selectel_selectel;
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b0a917ddabe4..137edce6ce67 100644
+index 137edce6ce67..49dca65fb957 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1155,6 +1155,15 @@
+@@ -1173,15 +1173,6 @@
      "spdx": "Apache-2.0",
-     "vendorHash": "sha256-b1ziyrDKVUbTrN31t1IRFcK8EjsDSBP4FfArPkHKlBc="
+     "vendorHash": "sha256-v+yPo9ueuhC8QNEeiQGngk7o5t+QeIJaxqKE5Yb1eug="
    },
-+  "sap-cloud-infrastructure_sci": {
-+    "hash": "sha256-kaN08pFrWdTJ4V1gzFfFwb5sHpLBGVJ34GlXIjZddr4=",
-+    "homepage": "https://registry.terraform.io/providers/sap-cloud-infrastructure/sci",
-+    "owner": "SAP-cloud-infrastructure",
-+    "repo": "terraform-provider-sci",
-+    "rev": "v2.2.0",
-+    "spdx": "MPL-2.0",
-+    "vendorHash": "sha256-vA195MDvuiIacKMO0BTz6/OK4bVfVdonbg92iCzrrQc="
-+  },
-   "sap_btp": {
-     "hash": "sha256-55SNzeOaMyaidEbCjGPNF20qhQgddNHOl2xNqd7OZU4=",
-     "homepage": "https://registry.terraform.io/providers/SAP/btp",
+-  "sapcc_ccloud": {
+-    "hash": "sha256-Dpx0eugcHCJV8GNPqjxx4P9ohgJgB10DTnHr+CeN/iQ=",
+-    "homepage": "https://registry.terraform.io/providers/sapcc/ccloud",
+-    "owner": "sapcc",
+-    "repo": "terraform-provider-ccloud",
+-    "rev": "v1.6.7",
+-    "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-OqbnkuEy9w6F1DxmlYhRNYhBaYhWV0FtMK4wdwSybh8="
+-  },
+   "scaleway_scaleway": {
+     "hash": "sha256-QVl06Yzl2QREcAIlyWeg0elq2yPL/VCgIM/OvOSELuI=",
+     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
