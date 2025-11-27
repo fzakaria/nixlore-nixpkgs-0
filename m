@@ -1,27 +1,61 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixpkgs-manual:_`passthru.shell`=E2=80=99s_`redirects`_comm?= =?utf-8?q?and_fails_if_path_to_`doc/shell.nix`_contains_spaces?=
-Date: Thu, 27 Nov 2025 22:03:11 +0000
-Message-ID: <465609.c3587381585@nixpkgs.nixlore.dev>
-In-Reply-To: <465609@nixpkgs.nixlore.dev>
-References: <465609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clu: init at 0.0.12
+Date: Thu, 27 Nov 2025 22:05:16 +0000
+Message-ID: <465743.c3587386401@nixpkgs.nixlore.dev>
+In-Reply-To: <465743@nixpkgs.nixlore.dev>
+References: <465743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465609#issuecomment-3587381585
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465743#issuecomment-3587386401
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll take a look at this in a bit, but meanwhile, why is the reproducer as big if, as you said, the issue can occur simply if the path to my local clone has spaces in it?
+## `nixpkgs-review` result
 
-The steps to reproduce are so long because I was trying to do the following:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Automate the process. That way there’s less room for human error. It also allows me to be more confident when testing potential fixes for this problem.
+Command: `nixpkgs-review pr 465743`
+Commit: `cb002546c540d1e4c8ef304c5ef023b89b4caa64`
 
-- Reproduce the bug in a mostly pure manner. This makes it very unlikely that the bug would reproduce on my machine but not reproduce on someone else’s machine.
+---
+### `x86_64-linux`
 
-- Make sure that there are no extra files or directories left over after reproducing the bug (other than extra Nix store paths that can be garbage collected).
+  :x: 2 packages failed to build:
 
-> If I just move my local clone to a path with spaces, can I not reproduce?
+- python313Packages.clu
+- python313Packages.clu.dist
 
-On my machine, I can reproduce this bug by storing my local clone in a path that contains spaces and then running `cd <nixpkgs directory>/doc && nix-shell --run 'redirects --help'`. I don’t know whether or not doing that same thing on your system will reproduce this bug for you or not.
+  :white_check_mark: 2 packages built:
+
+- python312Packages.clu
+- python312Packages.clu.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.clu
+<pre>    new_node = getattr(to, cls)()
+
+clu/metrics_test.py::MetricsTest::test_loss_std
+  /nix/store/h1nv6gkfigqqriz0r2ybyq79xxrwxm8p-python3.13-jax-0.8.1/lib/python3.13/site-packages/jax/_src/linear_util.py:421: DeprecationWarning: Passing arguments &#x27;a&#x27;, &#x27;a_min&#x27; or &#x27;a_max&#x27; to jax.numpy.clip is deprecated. Please use &#x27;arr&#x27;, &#x27;min&#x27; or &#x27;max&#x27; respectively instead.
+    ans = _fun(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED clu/periodic_actions_test.py::PeriodicCallbackTest::test_async_execution - AssertionError: Lists differ: [0, 2, 1, 3] != [0, 1, 2, 3]
+
+First differing element 1:
+2
+1
+
+- [0, 2, 1, 3]
+?        ---
+
++ [0, 1, 2, 3]
+?     +++
+==== 1 failed, 328 passed, 11 skipped, 1 deselected, 517 warnings in 11.66s ====</pre>
+
+flaky test, passed second time
