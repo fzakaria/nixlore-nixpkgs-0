@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dazl: 8.8.0 -> 8.9.0
-Date: Thu, 27 Nov 2025 20:57:10 +0000
-Message-ID: <465737.patch.4f2461bb7739@nixpkgs.nixlore.dev>
-In-Reply-To: <465737@nixpkgs.nixlore.dev>
-References: <465737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 2025-04-17 -> v0.20251118.0, fix build
+Date: Thu, 27 Nov 2025 20:57:56 +0000
+Message-ID: <465679.c3587257635@nixpkgs.nixlore.dev>
+In-Reply-To: <465679@nixpkgs.nixlore.dev>
+References: <465679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465737/commits/4f2461bb773937817c0dc7867ac464c4b2bfb28d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465679#issuecomment-3587257635
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dazl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#465679](https://github.com/NixOS/nixpkgs/pull/465679)
 
-diff --git a/pkgs/development/python-modules/dazl/default.nix b/pkgs/development/python-modules/dazl/default.nix
-index cc980dc937a7..1acc1ffc0c96 100644
---- a/pkgs/development/python-modules/dazl/default.nix
-+++ b/pkgs/development/python-modules/dazl/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "dazl";
--  version = "8.8.0";
-+  version = "8.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "digital-asset";
-     repo = "dazl-client";
-     tag = "v${version}";
--    hash = "sha256-8J7sSGOZSE/U8NPuOKIXtpEpvJwMUG/mctp/nN4OK5A=";
-+    hash = "sha256-ZJBaamazyNAYU5xbUvNGLUV5OsyymCdJCoUvoUlIkm4=";
-   };
- 
-   pythonRelaxDeps = [
+**Now with disabled sandbox**
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465679`
+Commit: [`86704062783019b09656a306280281e16ece21e5`](https://github.com/NixOS/nixpkgs/commit/86704062783019b09656a306280281e16ece21e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86704062783019b09656a306280281e16ece21e5..pull/465679/head))
+Merge: [`3a2ad040207eaaa8487a2f8c18fd14c409d7c1d8`](https://github.com/NixOS/nixpkgs/commit/3a2ad040207eaaa8487a2f8c18fd14c409d7c1d8)
+
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/19747327659
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- boulder
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- boulder
