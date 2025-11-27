@@ -1,23 +1,55 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin-media-player: 1.12.0 -> ???
-Date: Thu, 27 Nov 2025 08:23:13 +0000
-Message-ID: <465340.c3584687086@nixpkgs.nixlore.dev>
-In-Reply-To: <465340@nixpkgs.nixlore.dev>
-References: <465340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.sap-cloud-infrastructure_sci: init at 2.2.0
+Date: Thu, 27 Nov 2025 08:31:46 +0000
+Message-ID: <465531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465340#issuecomment-3584687086
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465531
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we know what's broken exactly? Could somebody paste failed build log somewhere?
+the sapcc provider will not receive further updates nor fixes, the new one should be available per opt-in already: https://github.com/NixOS/nixpkgs/pull/465529
 
-it is not actually broken but darwin isn't marked as supported. We just need to add darwin to meta.platforms of mpvqt and a qtcmake derivation
+## Things done
 
-This pr works with the Randy patch on Randy's darwin device but not my darwin device. There is other error on my device:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-Detected locale "C" with character encoding "US-ASCII", which is not UTF-8. Qt depends on a UTF-8 locale, and has switched to "UTF-8" instead. If this causes problems, reconfigure your locale. See the locale(1) manual for more information. DisplayManager : unable to retrieve current video mode Slot for host command missing, or has incorrect signature! [49587:259:1127/153935.932187:ERROR:service_utils.cc(339)] Skia Graphite backend = "" not found - falling back to Ganesh! [49587:259:1127/153935.936711:ERROR:service_utils.cc(339)] Skia Graphite backend = "" not found - falling back to Ganesh! libc++abi: terminating due to uncaught exception of type FatalException: std::exception Received signal 6  [0x00011d6444b0]  [0x00011d62f9f0]  [0x00011d6443c8]  [0x0001992216a4]  [0x0001991e7848]  [0x0001990f09e4]  [0x00019919d384]  [0x00019918bcd8]  [0x000198e10de4]  [0x00019919c698]  [0x00019919fc30]  [0x00019919fbd8]  [0x00010098afb0]  [0x000104d98508]  [0x0001033f97a8]  [0x0001033f9cc0]  [0x0001009876b0]  [0x000198e46b98] [end of stack trace] zsh: abort      nix run .#jellyfin-media-player --impure
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465531
+base-commit: ef13020601f8ea0b98a04f905bc6141f79ddb9f1
