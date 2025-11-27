@@ -1,19 +1,28 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oink: fix eval
-Date: Thu, 27 Nov 2025 10:15:36 +0000
-Message-ID: <465502.r3514437359@nixpkgs.nixlore.dev>
-In-Reply-To: <465502@nixpkgs.nixlore.dev>
-References: <465502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.38.2 -> 0.39.0
+Date: Thu, 27 Nov 2025 10:18:07 +0000
+Message-ID: <465493.c3585096320@nixpkgs.nixlore.dev>
+In-Reply-To: <465493@nixpkgs.nixlore.dev>
+References: <465493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465502#pullrequestreview-3514437359
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465493#issuecomment-3585096320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Luflosi wants to merge this PR.
 
-the module works as expected with this change
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Luflosi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Luflosi is a maintainer of all touched packages.
 
-Reviewed-by: michaelBelsanti <michaelBelsanti@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
