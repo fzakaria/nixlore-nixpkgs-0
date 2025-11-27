@@ -1,85 +1,59 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treewide: nodePackages.node-gyp-build -> node-gyp-build
-Date: Thu, 27 Nov 2025 16:35:08 +0000
-Message-ID: <465670.patch.aee17cd6f361@nixpkgs.nixlore.dev>
-In-Reply-To: <465670@nixpkgs.nixlore.dev>
-References: <465670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dvdstyler: fix build, pin to ffmpeg_7
+Date: Thu, 27 Nov 2025 16:35:14 +0000
+Message-ID: <465671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465670/commits/aee17cd6f361c073789bce6aee273dbc1f8ce456
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465671
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homepage-dashboard/package.nix    | 4 ++--
- pkgs/by-name/ma/marktext/package.nix              | 4 ++--
- pkgs/by-name/ma/matrix-appservice-irc/package.nix | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+Fixes hydra build: https://hydra.nixos.org/build/314824552
 
-diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
-index 4f93a29d7d5b..901792fe5e31 100644
---- a/pkgs/by-name/ho/homepage-dashboard/package.nix
-+++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
-@@ -1,6 +1,6 @@
- {
-   fetchFromGitHub,
--  nodePackages,
-+  node-gyp-build,
-   makeBinaryWrapper,
-   nodejs,
-   pnpm_10,
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
- 
-   buildInputs = [
--    nodePackages.node-gyp-build
-+    node-gyp-build
-   ];
- 
-   env.PYTHON = "${python3}/bin/python";
-diff --git a/pkgs/by-name/ma/marktext/package.nix b/pkgs/by-name/ma/marktext/package.nix
-index 3c6035d47174..a272bb06e9b4 100644
---- a/pkgs/by-name/ma/marktext/package.nix
-+++ b/pkgs/by-name/ma/marktext/package.nix
-@@ -10,7 +10,7 @@
-   python3,
-   xorg,
-   fontconfig,
--  nodePackages,
-+  node-gyp-build,
-   ripgrep,
-   pkg-config,
-   libsecret,
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (python3.withPackages (ps: with ps; [ packaging ]))
-     pkg-config
-     nodejs
--    nodePackages.node-gyp-build
-+    node-gyp-build
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     xcbuild
-diff --git a/pkgs/by-name/ma/matrix-appservice-irc/package.nix b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-index 69a6be233806..52e4d4b8d854 100644
---- a/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-+++ b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   fetchYarnDeps,
-   fixup-yarn-lock,
--  nodejs,
-+  node-gyp-build,
-   nodejs-slim,
-   matrix-sdk-crypto-nodejs,
-   nixosTests,
-@@ -44,7 +44,7 @@ stdenv.mkDerivation {
-     fixup-yarn-lock
-     nodejs-slim
-     yarn
--    nodejs.pkgs.node-gyp-build
-+    node-gyp-build
-   ];
- 
-   configurePhase = ''
+This is a fallout from https://github.com/NixOS/nixpkgs/pull/450436.
+
+ZHF: #457852
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465671
+base-commit: fa85089ab2de2db7d8b12f459b268f502e36ac8d
