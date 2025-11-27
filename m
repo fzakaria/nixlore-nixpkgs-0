@@ -1,54 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.dissect-eventlog: modernize
-Date: Thu, 27 Nov 2025 04:42:12 +0000
-Message-ID: <465494.patch.35229765e4c2@nixpkgs.nixlore.dev>
-In-Reply-To: <465494@nixpkgs.nixlore.dev>
-References: <465494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: 3.6.18 -> 3.7.6
+Date: Thu, 27 Nov 2025 04:44:58 +0000
+Message-ID: <465491.c3584185796@nixpkgs.nixlore.dev>
+In-Reply-To: <465491@nixpkgs.nixlore.dev>
+References: <465491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465494/commits/35229765e4c29b8f6f0bcdc4166c5df90e3ce41d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465491#issuecomment-3584185796
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dissect-eventlog/default.nix          | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/dissect-eventlog/default.nix b/pkgs/development/python-modules/dissect-eventlog/default.nix
-index b720e58beaae..9a9f7073f280 100644
---- a/pkgs/development/python-modules/dissect-eventlog/default.nix
-+++ b/pkgs/development/python-modules/dissect-eventlog/default.nix
-@@ -7,15 +7,12 @@
-   setuptools,
-   setuptools-scm,
-   pytestCheckHook,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "dissect-eventlog";
-   version = "3.11";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.9";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fox-it";
-@@ -24,12 +21,12 @@ buildPythonPackage rec {
-     hash = "sha256-q9pbNBtTnrq7E8faW0a9v63oh7/8r9njeZOZeUFpt2k=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     dissect-cstruct
-     dissect-util
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
