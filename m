@@ -1,15 +1,19 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kani: init at 0.67.0
-Date: Fri, 28 Nov 2025 23:08:24 +0000
-Message-ID: <465718.r3520189427@nixpkgs.nixlore.dev>
-In-Reply-To: <465718@nixpkgs.nixlore.dev>
-References: <465718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.14 -> 2.4.15
+Date: Fri, 28 Nov 2025 23:11:32 +0000
+Message-ID: <465756.r3520206664@nixpkgs.nixlore.dev>
+In-Reply-To: <465756@nixpkgs.nixlore.dev>
+References: <465756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465718#pullrequestreview-3520189427
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465756#pullrequestreview-3520206664
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Builds locally.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
