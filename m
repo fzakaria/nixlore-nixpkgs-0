@@ -1,42 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsonschema-cli: 0.37.1 -> 0.37.2
-Date: Fri, 28 Nov 2025 11:37:09 +0000
-Message-ID: <465919.patch.89bf4f923830@nixpkgs.nixlore.dev>
-In-Reply-To: <465919@nixpkgs.nixlore.dev>
-References: <465919@nixpkgs.nixlore.dev>
+Subject: Build failure: cuda_compat-12.8
+Date: Fri, 28 Nov 2025 11:40:06 +0000
+Message-ID: <465920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465919/commits/89bf4f923830bbf16eb6d4dc43328c2114b223be
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465920
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 102d8f5090fb5c4b9f3329d23c903f32b3fb58a1)
----
- pkgs/by-name/js/jsonschema-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
-index c31c5c12ddfb..698a3533364b 100644
---- a/pkgs/by-name/js/jsonschema-cli/package.nix
-+++ b/pkgs/by-name/js/jsonschema-cli/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jsonschema-cli";
--  version = "0.37.1";
-+  version = "0.37.2";
- 
-   src = fetchCrate {
-     pname = "jsonschema-cli";
-     inherit (finalAttrs) version;
--    hash = "sha256-JjXRQ4u5ZbMO53vJJLSCqOhl4EeEH6sTyz4WTK7k55A=";
-+    hash = "sha256-d/l43flElIooDs/daz7kNVumY7WophO3RwnxMsUGXzc=";
-   };
- 
--  cargoHash = "sha256-AP38iKce1UAwidTsakaryGOopC/BalAKfzOnvwOWg/0=";
-+  cargoHash = "sha256-8fiAzUsYvWNjNhurvh6U2BXiQsBpTzsTo5DstK2MSB4=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+- Beta (25.11)
+
+### Steps to reproduce
+
+after switch 25.05->25.11
+```
+unpacking source archive /nix/store/yls438743fh1nih0yx3j03vqs9fzhxgx-cuda_nvcc-linux-x86_64-12.8.93-archive.tar.xz
+variable $src or $srcs should point to the source
+error: builder for '/nix/store/lpvqdy34d4i4d2x3p0zzzisbfda4l8mw-cuda12.8-cuda_compat-12.8.39468522.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/8vlfds54w7k62zqp73jks06jymf91m4x-auto-add-cuda-compat-runpath-hook.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/y8gg3jk7c7y8h616k5d79rjgyki4xpib-cuda12.8-cuda_cudart-12.8.90.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/s9fiyxcdc8iqahs9knrggqfas5zk8h27-hwloc-2.12.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/lqv1ch77rr9hrjrfl67v1biqz2c2in7f-onetbb-2022.3.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/s275n8g10mlm2mb7p368w72sj9v6hxhk-libblake3-1.8.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/2k87b9qf9glgbbczrn7w75fhyl6gr3c8-nix-util-2.31.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kx8jxzbsqj1afickh7nkjz960pgvmv0m-nix-2.31.2.drv' failed to build
+```
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+unpacking source archive /nix/store/yls438743fh1nih0yx3j03vqs9fzhxgx-cuda_nvcc-linux-x86_64-12.8.93-archive.tar.xz
+variable $src or $srcs should point to the source
+error: builder for '/nix/store/lpvqdy34d4i4d2x3p0zzzisbfda4l8mw-cuda12.8-cuda_compat-12.8.39468522.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/8vlfds54w7k62zqp73jks06jymf91m4x-auto-add-cuda-compat-runpath-hook.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/y8gg3jk7c7y8h616k5d79rjgyki4xpib-cuda12.8-cuda_cudart-12.8.90.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/s9fiyxcdc8iqahs9knrggqfas5zk8h27-hwloc-2.12.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/lqv1ch77rr9hrjrfl67v1biqz2c2in7f-onetbb-2022.3.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/s275n8g10mlm2mb7p368w72sj9v6hxhk-libblake3-1.8.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/2k87b9qf9glgbbczrn7w75fhyl6gr3c8-nix-util-2.31.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kx8jxzbsqj1afickh7nkjz960pgvmv0m-nix-2.31.2.drv' failed to build
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/niqdd7rqnk92r6kmvnmhnvz0r60x10jc-nix-info
+copying path '/nix/store/niqdd7rqnk92r6kmvnmhnvz0r60x10jc-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.8, NixOS, 25.05 (Warbler), 25.05.813095.1c8ba8d3f763`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/zb2m9jgzcqsncf940nhncflx2874rc2j-nixos-25.11/nixos`
+
+
+### Notify maintainers
+
+@NixOS/cuda-maintainers 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465920
