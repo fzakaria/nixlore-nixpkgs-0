@@ -1,15 +1,21 @@
-From: "aleclearmind" <aleclearmind@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fix error message sourcing bash completions
-Date: Fri, 28 Nov 2025 07:49:47 +0000
-Message-ID: <465860.c3588270511@nixpkgs.nixlore.dev>
-In-Reply-To: <465860@nixpkgs.nixlore.dev>
-References: <465860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-typescript: 0.95.12 -> 0.95.13
+Date: Fri, 28 Nov 2025 07:50:07 +0000
+Message-ID: <465871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465860#issuecomment-3588270511
-X-GitHub-Login: aleclearmind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465871
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would push your comment in this PR in the commit message for future reference.
+Bot-based backport to `release-25.11`, triggered by a label in #465811.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465871
+base-commit: b8125da721150abc904a317ad4f4cad2619df326
