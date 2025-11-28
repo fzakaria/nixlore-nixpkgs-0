@@ -1,24 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable amdgpu-virtio (native context) support
-Date: Fri, 28 Nov 2025 07:23:03 +0000
-Message-ID: <465852.rc2570681068@nixpkgs.nixlore.dev>
-In-Reply-To: <465852.rc2570603050@nixpkgs.nixlore.dev>
-References: <465852@nixpkgs.nixlore.dev> <465852.rc2570603050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2025-11-20 -> 0-unstable-2025-11-27
+Date: Fri, 28 Nov 2025 07:26:27 +0000
+Message-ID: <465818.c3588219322@nixpkgs.nixlore.dev>
+In-Reply-To: <465818@nixpkgs.nixlore.dev>
+References: <465818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465852#discussion_r2570681068
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465818#issuecomment-3588219322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -217,6 +217,10 @@ stdenv.mkDerivation {
->      # is ignored when freedreno is not being built.
->      (lib.mesonOption "freedreno-kmds" "msm,kgsl,virtio,wsl")
->  
-> +    # Enable virtio-gpu kernel mode driver (native context) support for amdgpu as well.
-> +    # This option is ignored when RadeonSI/RADV are not being built.
-> +    (lib.mesonBool "amdgpu-virtio" true)
+@eljamm wants to merge this PR.
 
-Those drivers don't even exist on Darwin. The only things that Mesa can build on Darwin are GLX via AppleGL and KosmicKrisp, a Vulkan layer on top of Metal.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
