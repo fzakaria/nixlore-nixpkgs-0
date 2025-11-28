@@ -1,84 +1,32 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] cosmic-osd: 1.0.0-beta.7 -> 1.0.0-beta.8
-Date: Fri, 28 Nov 2025 13:38:37 +0000
-Message-ID: <465945.patch.12945fa86072@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] cosmic-panel: 1.0.0-beta.7 -> 1.0.0-beta.8
+Date: Fri, 28 Nov 2025 13:38:38 +0000
+Message-ID: <465945.patch.56c661ffbc7d@nixpkgs.nixlore.dev>
 In-Reply-To: <465945@nixpkgs.nixlore.dev>
 References: <465945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/12945fa860729afa82df72ea85bb725523b61486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/56c661ffbc7da01ed7a427bbefa01dab13c3bea8
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-osd/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
+Diff: https://github.com/pop-os/cosmic-panel/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
 ---
- pkgs/by-name/co/cosmic-osd/package.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-panel/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-index 5b19c4de318b..7df34845f39f 100644
---- a/pkgs/by-name/co/cosmic-osd/package.nix
-+++ b/pkgs/by-name/co/cosmic-osd/package.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   libcosmicAppHook,
-+  just,
-   pulseaudio,
-   pipewire,
-   libinput,
-@@ -13,19 +15,20 @@
+diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
+index f1539687b7b1..9fc2c803691c 100644
+--- a/pkgs/by-name/co/cosmic-panel/package.nix
++++ b/pkgs/by-name/co/cosmic-panel/package.nix
+@@ -11,7 +11,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-osd";
+   pname = "cosmic-panel";
 -  version = "1.0.0-beta.7";
 +  version = "1.0.0-beta.8";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-osd";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-gAmsLScFKgs2bUf0c4NuP2Zuuz+vz8Y7w4uQtKzXSRo=";
-+    hash = "sha256-mbsTDxd8vvkY0EQCOI8sXxY80odJgSAuuP2gNzy6HXo=";
-   };
- 
-   cargoHash = "sha256-cpNp/by8TU2lbb2d3smxUr48mTSLnoPXseiRZScwSXI=";
- 
-   nativeBuildInputs = [
-+    just
-     libcosmicAppHook
-     rustPlatform.bindgenHook
-   ];
-@@ -37,6 +40,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     pipewire
-   ];
- 
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
-+
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "cargo-target-dir"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-+  ];
-+
-   env.POLKIT_AGENT_HELPER_1 = "/run/wrappers/bin/polkit-agent-helper-1";
- 
-   passthru = {
-@@ -48,6 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         cosmic-autologin-noxwayland
-         ;
-     };
-+
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version"
