@@ -1,16 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yutto: 2.1.0 -> 2.1.1
-Date: Fri, 28 Nov 2025 13:00:59 +0000
-Message-ID: <465868.c3589270754@nixpkgs.nixlore.dev>
-In-Reply-To: <465868@nixpkgs.nixlore.dev>
-References: <465868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/zram-as-tmp: fix boot failure caused by e2fsprogs not available
+Date: Fri, 28 Nov 2025 13:05:22 +0000
+Message-ID: <465934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465868#issuecomment-3589270754
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465934
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yutto-dev/yutto/compare/v2.1.0...v2.1.1
-no notable changes
+Bot-based backport to `release-25.11`, triggered by a label in #465161.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465934
+base-commit: 726f74044e04ad2601dafe4daf6883334d925447
