@@ -1,61 +1,59 @@
-From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcupsfilters: apply patches CVE-2025-64503 and CVE-2025-57812
-Date: Fri, 28 Nov 2025 23:30:15 +0000
-Message-ID: <466096.patch.d9bd6dc3d0f8@nixpkgs.nixlore.dev>
-In-Reply-To: <466096@nixpkgs.nixlore.dev>
-References: <466096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] furtherance: 1.8.3 -> 25.3.0
+Date: Fri, 28 Nov 2025 23:30:37 +0000
+Message-ID: <466097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466096/commits/d9bd6dc3d0f86b1afab00aaaf4f51fb39e702c8d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466097
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-jpxg-qc2c-hgv4
-https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-rc6w-jmvv-v7gx
-https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-fmvr-45mx-43c6
-https://github.com/OpenPrinting/cups-filters/security/advisories/GHSA-893j-2wr2-wrh9
-(cherry picked from commit 98fbc45e13fd8351c49fd5247de771fec33e5e78)
----
- pkgs/by-name/li/libcupsfilters/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Since 1.8.3, furtherance switched from gtk to iced, thus removing gtk requirements. And its namespace has been moved to the ` unobserved-io`.
 
-diff --git a/pkgs/by-name/li/libcupsfilters/package.nix b/pkgs/by-name/li/libcupsfilters/package.nix
-index 65a4d293d91a..8630c5fc3d72 100644
---- a/pkgs/by-name/li/libcupsfilters/package.nix
-+++ b/pkgs/by-name/li/libcupsfilters/package.nix
-@@ -4,6 +4,7 @@
-   dbus,
-   dejavu_fonts,
-   fetchFromGitHub,
-+  fetchpatch,
-   fontconfig,
-   ghostscript,
-   lcms2,
-@@ -31,6 +32,25 @@ stdenv.mkDerivation {
-     hash = "sha256-WEcg+NSsny/N1VAR1ejytM+3nOF3JlNuIUPf4w6N2ew=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/OpenPrinting/cups-filters/security/advisories/GHSA-893j-2wr2-wrh9
-+      name = "CVE-2025-64503.patch";
-+      url = "https://github.com/OpenPrinting/libcupsfilters/commit/fd01543f372ca3ba1f1c27bd3427110fa0094e3f.patch";
-+      # File has been renamed before the fix
-+      decode = "sed -e 's/pdftoraster\.c/pdftoraster\.cxx/g'";
-+      hash = "sha256-cKbDHZEc/A51M+ce3kVsRxjRUWA96ynGv/avpq4iUHU=";
-+    })
-+    (fetchpatch {
-+      # https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-jpxg-qc2c-hgv4
-+      # https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-rc6w-jmvv-v7gx
-+      # https://github.com/OpenPrinting/libcupsfilters/security/advisories/GHSA-fmvr-45mx-43c6
-+      name = "CVE-2025-57812.patch";
-+      url = "https://github.com/OpenPrinting/libcupsfilters/commit/b69dfacec7f176281782e2f7ac44f04bf9633cfa.patch";
-+      hash = "sha256-rPUbgtTu7j3uUZrtUhUPO1vFbV6naxIWsHf6x3JhS74=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+~~I did not test it on wayland.~~ (edit: it is now tested)
+
+A previous attempt was made for this update #401288, I do not know why it was abandoned
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466097
+base-commit: a49ad52b82aebd28addfa9fcd7822b795358f9ff
