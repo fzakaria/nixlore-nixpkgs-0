@@ -1,109 +1,62 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] eslint: 9.20.0 -> 9.39.1
-Date: Fri, 28 Nov 2025 16:07:56 +0000
-Message-ID: <465969.c3589820256@nixpkgs.nixlore.dev>
-In-Reply-To: <465969@nixpkgs.nixlore.dev>
-References: <465969@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[25.11]_python313Packages.vxi11:_disable_for_python?= =?utf-8?q?_=E2=89=A53.13?=
+Date: Fri, 28 Nov 2025 16:09:37 +0000
+Message-ID: <465971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465969#issuecomment-3589820256
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465971
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Follow-up to https://github.com/NixOS/nixpkgs/pull/465682#issuecomment-3589305037
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This package relies on [xdrlib](https://docs.python.org/3.14/library/xdrlib.html), a standard library module that was deprecated since Python 3.11 and removed in 3.13.
 
-Command: `nixpkgs-review pr 465969`
-Commit: [`0da1d3f6a525f34433f4a593e9beba333b7f5b62`](https://github.com/NixOS/nixpkgs/commit/0da1d3f6a525f34433f4a593e9beba333b7f5b62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0da1d3f6a525f34433f4a593e9beba333b7f5b62..pull/465969/head))
-Merge: [`a754400e9094b085c1a0a6b87472ef95c3b681fb`](https://github.com/NixOS/nixpkgs/commit/a754400e9094b085c1a0a6b87472ef95c3b681fb)
+Because of this, `python313Packages.vxi11` currently fails to build on Hydra: https://hydra.nixos.org/build/314267474
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19768661440
+Broken ancient packages: https://github.com/NixOS/nixpkgs/issues/459759
+ZHF: #457852
 
-Download packages from cache:
+## Things done
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/xvv16grw5zcmrrr3809n3blmvxx55kzv-eslint-9.39.1 \
-  /nix/store/9s6j0b475v0z7kwn6cmy293pvkqjl910-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/5bvlybs0qxz78i69vhgcfp08h661hcm7-vscode-langservers-extracted-4.10.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/5iyrrypxl54m95wzqg2dyy7blfpwmvhw-eslint-9.39.1 \
-  /nix/store/8mv8iajm2fv440l0qz842qmp4hnr2gwy-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/ljncp6c4svzg90gd40n8jx856m72jrmy-vscode-langservers-extracted-4.10.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/caslgmdar0s18byqa8svn0r5vvmg7xfq-eslint-9.39.1 \
-  /nix/store/5nb35higpjdy0aalsm63yvngjh648a7l-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/3lgnizhyqq4x586g4wfajl5q4b0x1k3n-vscode-langservers-extracted-4.10.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/lm4zazsvz8xic7bfish6ahhqhqni8rdx-eslint-9.39.1 \
-  /nix/store/hr2fd5ypl1yq13azs3s5hi2r1qvj1ixj-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/r52wyx1bwwrgnhm89i4jsc0s9jjp9q0v-vscode-langservers-extracted-4.10.0
-```
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 3 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
+GitHub: https://github.com/NixOS/nixpkgs/pull/465971
+base-commit: 0e58d907f7b0f0d7b12d615f2aaffcbd1040e9d7
