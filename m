@@ -1,67 +1,59 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sharedown: 5.3.6 -> 5.3.6-unstable-2025-10-29
-Date: Fri, 28 Nov 2025 06:06:41 +0000
-Message-ID: <465846.c3588028204@nixpkgs.nixlore.dev>
-In-Reply-To: <465846@nixpkgs.nixlore.dev>
-References: <465846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chit: drop
+Date: Fri, 28 Nov 2025 06:15:22 +0000
+Message-ID: <465849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465846#issuecomment-3588028204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465849
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- **chit: regenerate lockfile, mark vulnerable** 3fd88d0578f5abb104b988040b058302fe43c414
+  Included in this PR so that I can easily cherry-pick it for backports.
+  Builds and unit tests pass on {aarch64,x86_64}-{darwin,linux}.
+- **chit: drop** b85246a5046251758ba4d89659f1957be8c83f88
+  Unmaintained upstream for 5 years, has security issues with dependencies that cannot be fixed by (semver-compatible) dependency upgrades.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 465846`
-Commit: [`539a4b50ca476b1cbb311deb0843d3414be1d989`](https://github.com/NixOS/nixpkgs/commit/539a4b50ca476b1cbb311deb0843d3414be1d989) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/539a4b50ca476b1cbb311deb0843d3414be1d989..pull/465846/head))
-Merge: [`4a88ce72eeff313c0958fcce960c7b45c485dddd`](https://github.com/NixOS/nixpkgs/commit/4a88ce72eeff313c0958fcce960c7b45c485dddd)
+- Built 3fd88d0578f5abb104b988040b058302fe43c414 on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on 3fd88d0578f5abb104b988040b058302fe43c414. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19755467845
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-465846-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/wi9k6sxllh0dm9bnc22zs91rmnwhj9w8-Sharedown-5.3.6-unstable-2025-10-29
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-465846-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/mbx6p1c17xknz2dfvwd8akrp0j6pr50h-Sharedown-5.3.6-unstable-2025-10-29
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sharedown
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- sharedown
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/465849
+base-commit: eb3522b23cc662af849ad47d6d4d8170b31f0b12
