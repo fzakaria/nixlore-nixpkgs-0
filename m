@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netron: 8.7.3 -> 8.7.5
-Date: Fri, 28 Nov 2025 16:26:32 +0000
-Message-ID: <465981.patch.17a1e6db68e0@nixpkgs.nixlore.dev>
-In-Reply-To: <465981@nixpkgs.nixlore.dev>
-References: <465981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.1 -> 2.42.3
+Date: Fri, 28 Nov 2025 16:27:24 +0000
+Message-ID: <465918.c3589865434@nixpkgs.nixlore.dev>
+In-Reply-To: <465918@nixpkgs.nixlore.dev>
+References: <465918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465981/commits/17a1e6db68e076622e1b11e087ce1f25c6e194ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465918#issuecomment-3589865434
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 495f2ee98d027686ff698f7ec229a3765dc6c04d)
----
- pkgs/by-name/ne/netron/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Gerg-L wants to merge this PR.
 
-diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
-index 33f06a2867a2..b76c74b0d894 100644
---- a/pkgs/by-name/ne/netron/package.nix
-+++ b/pkgs/by-name/ne/netron/package.nix
-@@ -16,16 +16,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "netron";
--  version = "8.7.3";
-+  version = "8.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "lutzroeder";
-     repo = "netron";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4ATVEPOOju2nz7vsl+qCwG4A6F1HRx3/1MkFSUKPD2Q=";
-+    hash = "sha256-wK6aKoTnERW1qkCv1zy4Pea00VP0mOPZGFxLbGQ6IFg=";
-   };
- 
--  npmDepsHash = "sha256-TTAemrFZoXKlkPSHjQWZh0zree+s5ZWYXT0cy8xUBA0=";
-+  npmDepsHash = "sha256-+beWln/XjFyRc1g4ERvWACt7XRSimDX7G1x9R3YP3Eg=";
- 
-   nativeBuildInputs = [ jq ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Gerg-L is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gerg-L is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
