@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mindstorms6" <mindstorms6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.colombe: 0.12.0 -> 0.12.1
-Date: Fri, 28 Nov 2025 19:28:07 +0000
-Message-ID: <466030.patch.e6b1423c2f4a@nixpkgs.nixlore.dev>
-In-Reply-To: <466030@nixpkgs.nixlore.dev>
-References: <466030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.adaptive_lighting: 1.26.0 -> 1.28.0
+Date: Fri, 28 Nov 2025 19:28:11 +0000
+Message-ID: <465997.r3519772351@nixpkgs.nixlore.dev>
+In-Reply-To: <465997@nixpkgs.nixlore.dev>
+References: <465997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466030/commits/e6b1423c2f4a2d4402b56c91befae639b49b34d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465997#pullrequestreview-3519772351
+X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/colombe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/colombe/default.nix b/pkgs/development/ocaml-modules/colombe/default.nix
-index d0ed2b870e54..8b67fc6e21d3 100644
---- a/pkgs/development/ocaml-modules/colombe/default.nix
-+++ b/pkgs/development/ocaml-modules/colombe/default.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "colombe";
--  version = "0.12.0";
-+  version = "0.12.1";
- in
- buildDunePackage {
-   inherit pname version;
-   minimalOCamlVersion = "4.03";
-   src = fetchurl {
-     url = "https://github.com/mirage/colombe/releases/download/v${version}/colombe-${version}.tbz";
--    hash = "sha256-9g9l0wTzlXtESNeoBxhjMxlX0bRFY19T2+PN1lZ7ojE=";
-+    hash = "sha256-6LHsxHUe5zGuNvgcIpJjg17gmx4QrKiO4UDIZcTB2CM=";
-   };
-   propagatedBuildInputs = [
-     angstrom
+Reviewed-by: mindstorms6 <mindstorms6@users.noreply.github.com>
