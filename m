@@ -1,55 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cdktf-cli: disable versionCheckHook on darwin
-Date: Fri, 28 Nov 2025 13:41:16 +0000
-Message-ID: <465947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cdktf-cli: disable versionCheckHook on darwin
+Date: Fri, 28 Nov 2025 13:41:17 +0000
+Message-ID: <465947.patch.9cd61a47a9cb@nixpkgs.nixlore.dev>
+In-Reply-To: <465947@nixpkgs.nixlore.dev>
+References: <465947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465947/commits/9cd61a47a9cb7f26e45c55058d1a0316c3a2132e
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/pull/465006#issuecomment-3589359373
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cd/cdktf-cli/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465947
-base-commit: be7d4ff529f278c968e316b250305db53226746f
+diff --git a/pkgs/by-name/cd/cdktf-cli/package.nix b/pkgs/by-name/cd/cdktf-cli/package.nix
+index 307a09748376..7573abdb5eaa 100644
+--- a/pkgs/by-name/cd/cdktf-cli/package.nix
++++ b/pkgs/by-name/cd/cdktf-cli/package.nix
+@@ -142,8 +142,13 @@ stdenv.mkDerivation (finalAttrs: {
+       "$out/lib/node_modules/cdktf-cli/node_modules/@cdktf/hcl2json/main.wasm"
+   '';
+ 
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  # Tries to write to /var/empty/.terraform.d on darwin
++  # even with writableTmpDirAsHomeHook and CHECKPOINT_DISABLE=1
++  doInstallCheck = stdenv.hostPlatform.isLinux;
+ 
+   passthru = {
+     tests.version = testers.testVersion {
