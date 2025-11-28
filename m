@@ -1,17 +1,17 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netdata: add setting openFirewall
-Date: Fri, 28 Nov 2025 22:02:50 +0000
-Message-ID: <464984.r3520160794@nixpkgs.nixlore.dev>
-In-Reply-To: <464984@nixpkgs.nixlore.dev>
-References: <464984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles-unwrapped: 52.1 -> 60.1
+Date: Fri, 28 Nov 2025 23:40:52 +0000
+Message-ID: <464657.c3590700520@nixpkgs.nixlore.dev>
+In-Reply-To: <464657@nixpkgs.nixlore.dev>
+References: <464657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464984#pullrequestreview-3520160794
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464657#issuecomment-3590700520
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bumped to `60.1` https://github.com/bottlesdevs/Bottles/compare/60.0...60.1
 
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+I haven't been able to figure out why wine-wayland refuses to work yet.
