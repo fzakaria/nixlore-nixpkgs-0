@@ -1,31 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
-Date: Fri, 28 Nov 2025 00:49:25 +0000
-Message-ID: <465636.rc2570214550@nixpkgs.nixlore.dev>
-In-Reply-To: <465636.rc2570210494@nixpkgs.nixlore.dev>
-References: <465636@nixpkgs.nixlore.dev> <465636.rc2570210494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-11-19 -> 1.21.1-unstable-2025-11-26
+Date: Fri, 28 Nov 2025 00:52:43 +0000
+Message-ID: <465712.merged.1764291163@nixpkgs.nixlore.dev>
+In-Reply-To: <465712@nixpkgs.nixlore.dev>
+References: <465712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#discussion_r2570214550
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465712
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
-> @@ -6,39 +6,59 @@
-> [...]
->    nativeBuildInputs = [
->      pkg-config
-> +    makeWrapper
->    ];
->  
-> -  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-> +  buildInputs = [
-> +    squashfsTools
-
-Yup, `cargo-bundle` invokes it as a command:
-
-https://github.com/burtonageo/cargo-bundle/blob/01ae2539d0d49384bc3f7d2d151dbda297f45abf/src/bundle/linux/appimage_bundle.rs#L48
-
-But, hmm, linking may be unnecessary so I will try removing it now.
+Merged into master as cd5fedfc384cb98d9fd3827b55f4522f49efda42.
