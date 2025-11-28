@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netron: 8.7.3 -> 8.7.5
-Date: Fri, 28 Nov 2025 16:25:38 +0000
-Message-ID: <465894.merged.1764347138@nixpkgs.nixlore.dev>
-In-Reply-To: <465894@nixpkgs.nixlore.dev>
-References: <465894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.1 -> 2.42.3
+Date: Fri, 28 Nov 2025 16:25:52 +0000
+Message-ID: <465918.c3589862031@nixpkgs.nixlore.dev>
+In-Reply-To: <465918@nixpkgs.nixlore.dev>
+References: <465918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465894
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465918#issuecomment-3589862031
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3f350e4e5176b51d0d6316983de8a435dc55d15.
+@NixOS/nixpkgs-merge-bot merge
