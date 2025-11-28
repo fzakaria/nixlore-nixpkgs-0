@@ -1,74 +1,105 @@
-From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
+From: "InvalidFunction0" <InvalidFunction0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin-desktop: 0.1.11 -> 0.2.3
-Date: Fri, 28 Nov 2025 13:15:46 +0000
-Message-ID: <465939.patch.aa8340083897@nixpkgs.nixlore.dev>
-In-Reply-To: <465939@nixpkgs.nixlore.dev>
-References: <465939@nixpkgs.nixlore.dev>
+Subject: Build failure: gnome-shell
+Date: Fri, 28 Nov 2025 13:15:50 +0000
+Message-ID: <465940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465939/commits/aa8340083897d6636575f673782a199d2c46f9d7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465940
+X-GitHub-Login: InvalidFunction0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb5cd4c0a133062d4673ad8bec11cdee3f301f0f)
----
- pkgs/by-name/at/atuin-desktop/package.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
-index c72891b100e2..642ddff62162 100644
---- a/pkgs/by-name/at/atuin-desktop/package.nix
-+++ b/pkgs/by-name/at/atuin-desktop/package.nix
-@@ -18,23 +18,22 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "atuin-desktop";
--  version = "0.1.11";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "atuinsh";
-     repo = "desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ySws3R4CatOrKjjGrLJQU9feXIb5MdVX1uKK0fFV21s=";
-+    hash = "sha256-jBCf6Wq7xTgI2VjhQ+RZ3uN7LVh+ZlQ3TDJ0epsGj0M=";
-   };
- 
--  cargoRoot = "backend";
--  buildAndTestSubdir = finalAttrs.cargoRoot;
--  cargoHash = "sha256-gyDg8XBPiMovOtzmb0eHVWuXmavZTBMvPPgbcdNU6xo=";
-+  cargoRoot = "./.";
-+  cargoHash = "sha256-329uNcc8LSNreD8CgPCpEhGCR2PebpmFoaRwZn+oscE=";
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 2;
--    hash = "sha256-6YDYrFo5iCelRGBnDFoI8V3Nv/8w3XPNwuArc+nSShU=";
-+    hash = "sha256-2i1mL4HwwiXrmM1qaWvHhm27U2/oElbOpnXh09ziamo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -54,8 +53,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   env = {
--    # Used upstream: https://github.com/atuinsh/desktop/blob/2f9a90963c4a6299bf35d8a49b0a2ffb8a28ee32/.envrc.
--    NODE_OPTIONS = "--max-old-space-size=5120";
-+    # Used upstream: https://github.com/atuinsh/desktop/blob/6ddebdf66c70042defe5587f7f6c433f889b9ef4/.envrc#L1
-+    NODE_OPTIONS = "--max-old-space-size=6144";
-   };
- 
-   # Otherwise tauri will look for a private key we don't have.
-@@ -72,8 +71,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   checkFlags = [
--    # Failing for unknown reason.
--    "--skip=runtime::blocks::handlers::script_output_test::tests::test_multiple_scripts"
-+    "--skip=ui::viewport::tests::test_add_line_scrolling"
-+    "--skip=ui::viewport::tests::test_line_wrapping"
-   ];
-   doCheck = !stdenv.isDarwin;
- 
+- Unstable (26.05)
+
+### Steps to reproduce
+
+1. attempt to build a system with gnome-shell depended upon
+2. fail to build due to webkitgtk dependency
+
+### Can Hydra reproduce this build failure?
+
+The last build job was manually cancelled.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+┏━ 1 Errors:
+ ⋮
+┃              |     ^
+┃            28|       lib.removeAttrs alias [ "recurseForDerivations" ]
+┃
+┃        … from call site
+┃          at /nix/store/fqyqwsw82v7jr6ncgrrg7cama5sl577r-source/pkgs/top-level/aliases.nix:220:67:
+┃           219|   mapAliases =
+┃           220|     aliases: lib.mapAttrs (n: alias: removeRecurseForDerivations (checkInPkgs n alias)) aliases;
+┃              |                                                                   ^
+┃           221|
+┃
+┃        … while calling 'checkInPkgs'
+┃          at /nix/store/fqyqwsw82v7jr6ncgrrg7cama5sl577r-source/pkgs/top-level/aliases.nix:216:8:
+┃           215|   checkInPkgs =
+┃           216|     n: alias:
+┃              |        ^
+┃           217|     if builtins.hasAttr n super then abort "Alias ${n} is still in all-packages.nix" else alias;
+┃
+┃        … while calling the 'throw' builtin
+┃          at /nix/store/fqyqwsw82v7jr6ncgrrg7cama5sl577r-source/pkgs/top-level/aliases.nix:1655:15:
+┃          1654|   webfontkitgenerator = webfont-bundler; # Added 2025-07-27
+┃          1655|   webkitgtk = throw "'webkitgtk' attribute has been removed from nixpkgs, use attribute with ABI version set explicitly"; #…
+┃              |               ^
+┃          1656|   webkitgtk_4_0 = throw "'webkitgtk_4_0' has been removed, port to `libsoup_3` and switch to `webkitgtk_4_1`"; # Added 2025…
+┃
+┃        error: 'webkitgtk' attribute has been removed from nixpkgs, use attribute with ABI version set explicitly
+┣━━━
+┗━ ∑ ⚠ Exited with 1 errors reported by nix at 12:59:46 after 14s
+Error:
+   0: Failed to build configuration
+   1: Command exited with status Exited(1)
+```
+
+### Additional context
+
+I use NixOS unstable, but am stuck on nixpkgs 25.11 due to this build failure.
+
+`gnome-shell` is only a dependency of home-manager on my system.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.56, NixOS, 25.11 (Xantusia), 25.11.20251031.2fb006b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/xjjq52iwslhz6lbc621a31v0nfdhr5ks-source`
+
+### Notify maintainers
+
+@bobby285271 @dasj19 @hedning @jtojnar
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/465940
