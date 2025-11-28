@@ -1,62 +1,32 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.accelerate: 1.11.0 -> 1.12.0
-Date: Fri, 28 Nov 2025 19:16:32 +0000
-Message-ID: <466028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.accelerate: disable test_can_pickle_dataloader on Darwin
+Date: Fri, 28 Nov 2025 19:16:33 +0000
+Message-ID: <466028.patch.6877e1944885@nixpkgs.nixlore.dev>
+In-Reply-To: <466028@nixpkgs.nixlore.dev>
+References: <466028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466028/commits/6877e19448851556f207bcfc7e95c020c213d063
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/315117242
-
-1. `test_can_pickle_dataloader` crashes on Darwin. Disabled. (This fixes the Hydra error.)
-2. Version bump to 1.12.0:
-CHANGELOG: https://github.com/huggingface/accelerate/releases/tag/v1.12.0
-DIFF: https://github.com/huggingface/accelerate/compare/v1.11.0...v1.12.0
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/accelerate/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466028
-base-commit: 13c7329b547e108cc99cc24f5f37e7e76181b1fc
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index b8c2be527e7f..9c609195cf9d 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -155,6 +155,9 @@ buildPythonPackage rec {
+     # Fails with `sandbox=false` by mis-configuring the model it's using.
+     # AttributeError: 'DistributedDataParallel' object has no attribute '_ignored_modules'. Did you mean: 'named_modules'?
+     "test_ignored_modules_regex"
++
++    # Illegal instruction (x86_64) / Trace/BPT Error 5 (aarch64)
++    "test_can_pickle_dataloader"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+     # RuntimeError: torch_shm_manager: execl failed: Permission denied
