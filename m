@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ChrisBr" <ChrisBr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jsonschema-cli: 0.37.1 -> 0.37.2
-Date: Fri, 28 Nov 2025 12:01:02 +0000
-Message-ID: <465919.c3589060350@nixpkgs.nixlore.dev>
-In-Reply-To: <465919@nixpkgs.nixlore.dev>
-References: <465919@nixpkgs.nixlore.dev>
+Subject: Re: Setting /etc/hosts and hostname dynamically
+Date: Fri, 28 Nov 2025 12:01:52 +0000
+Message-ID: <465922.c3589062811@nixpkgs.nixlore.dev>
+In-Reply-To: <465922@nixpkgs.nixlore.dev>
+References: <465922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465919#issuecomment-3589060350
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465922#issuecomment-3589062811
+X-GitHub-Login: ChrisBr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+For reference, this is what Google does on Debian 
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+https://gist.github.com/DazWorrall/4ef7b59d1f7f31d70322eb7a6d18da95
