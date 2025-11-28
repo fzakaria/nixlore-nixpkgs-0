@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpm-sequoia: 1.9.0 -> 1.10.0
-Date: Fri, 28 Nov 2025 02:01:52 +0000
-Message-ID: <465797.patch.371e01fd3b57@nixpkgs.nixlore.dev>
-In-Reply-To: <465797@nixpkgs.nixlore.dev>
-References: <465797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darklua: 0.17.2 -> 0.17.3
+Date: Fri, 28 Nov 2025 02:12:50 +0000
+Message-ID: <465760.merged.1764295970@nixpkgs.nixlore.dev>
+In-Reply-To: <465760@nixpkgs.nixlore.dev>
+References: <465760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465797/commits/371e01fd3b572987040ec0894aad514fb2c3e550
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465760
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpm-sequoia/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/rp/rpm-sequoia/package.nix b/pkgs/by-name/rp/rpm-sequoia/package.nix
-index cf06eeb51fb9..c0454dc67337 100644
---- a/pkgs/by-name/rp/rpm-sequoia/package.nix
-+++ b/pkgs/by-name/rp/rpm-sequoia/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rpm-sequoia";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "rpm-software-management";
-     repo = "rpm-sequoia";
-     tag = "v${version}";
--    hash = "sha256-KYoxQwQTcc75VEwWXEhHd+GNowzC7JlcIf6r7WM4Els=";
-+    hash = "sha256-/PdbCBpEWig+acLvrN5nhJ6ca+tAh2bpqDLTRJoFuWU=";
-   };
- 
--  cargoHash = "sha256-oKk768pgMYMJ3NTSlzqV1Y61fyu2DxY62JOpLKfUUY4=";
-+  cargoHash = "sha256-Qi46nlgX/k2rRAvCToXkfZpjt7ERu25/4WUIIQUOC/I=";
- 
-   patches = [
-     ./objdump.patch
+Merged into master as c18ccc44c0bccdc1a6ff12b893f1598bfff7bc70.
