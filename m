@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.10 -> 1.11.1
-Date: Fri, 28 Nov 2025 05:09:23 +0000
-Message-ID: <465035.c3587941194@nixpkgs.nixlore.dev>
-In-Reply-To: <465035@nixpkgs.nixlore.dev>
-References: <465035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tuios: init at 0.3.4
+Date: Fri, 28 Nov 2025 05:13:54 +0000
+Message-ID: <464904.merged.1764306834@nixpkgs.nixlore.dev>
+In-Reply-To: <464904@nixpkgs.nixlore.dev>
+References: <464904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465035#issuecomment-3587941194
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464904
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #465837
+Merged into release-25.11 as 65f341d66ebce879e95b296ab7429b5273b54659.
