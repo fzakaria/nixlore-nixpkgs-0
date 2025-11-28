@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] planify: 4.16.0 -> 4.16.1
-Date: Fri, 28 Nov 2025 00:51:16 +0000
-Message-ID: <465787.patch.b821e2145c23@nixpkgs.nixlore.dev>
-In-Reply-To: <465787@nixpkgs.nixlore.dev>
-References: <465787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spacetimedb: 1.5.0 -> 1.10.0, add nix-update-script
+Date: Fri, 28 Nov 2025 00:51:40 +0000
+Message-ID: <465769.c3587609567@nixpkgs.nixlore.dev>
+In-Reply-To: <465769@nixpkgs.nixlore.dev>
+References: <465769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465787/commits/b821e2145c231f8b0d4c3c8e327e0201cc2edcd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465769#issuecomment-3587609567
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/planify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/planify/package.nix b/pkgs/by-name/pl/planify/package.nix
-index 2b1694ef74f4..d97e2b635a10 100644
---- a/pkgs/by-name/pl/planify/package.nix
-+++ b/pkgs/by-name/pl/planify/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "planify";
--  version = "4.16.0";
-+  version = "4.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "alainm23";
-     repo = "planify";
-     tag = "v${version}";
--    hash = "sha256-uNcTP//9YpdwHbZ49jKlrvK8wxCJK3oSrOMjoGAcDjk=";
-+    hash = "sha256-jQW82nnIfuKhTWPlJQD2Mcl+Yl+NqnTbRnMn5+sfuD4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465769`
+Commit: [`995c7a01a3fbfb7018cc688e9e364a613bc76605`](https://github.com/NixOS/nixpkgs/commit/995c7a01a3fbfb7018cc688e9e364a613bc76605) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/995c7a01a3fbfb7018cc688e9e364a613bc76605..pull/465769/head))
+Merge: [`222be4b066d376ab1e4528aa460a2677d238cf9d`](https://github.com/NixOS/nixpkgs/commit/222be4b066d376ab1e4528aa460a2677d238cf9d)
+
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/19750282997
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
