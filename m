@@ -1,15 +1,21 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.1 -> 2.42.3
-Date: Fri, 28 Nov 2025 16:25:52 +0000
-Message-ID: <465918.c3589862031@nixpkgs.nixlore.dev>
-In-Reply-To: <465918@nixpkgs.nixlore.dev>
-References: <465918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] netron: 8.7.3 -> 8.7.5
+Date: Fri, 28 Nov 2025 16:26:15 +0000
+Message-ID: <465980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465918#issuecomment-3589862031
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.05`, triggered by a label in #465894.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465980
+base-commit: 9a7b80b6f82a71ea04270d7ba11b48855681c4b0
