@@ -1,15 +1,15 @@
 From: "shamil2" <shamil2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] [Backport release-25.05] osquery: 5.19.0 -> 5.20.0 (#462289)
-Date: Fri, 28 Nov 2025 16:50:47 +0000
-Message-ID: <465987.patch.a41af98fa8bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] [25.05] opensmtpd: 7.6.0p1 -> 7.8.0p0 (#457614)
+Date: Fri, 28 Nov 2025 16:50:48 +0000
+Message-ID: <465987.patch.aed6e115ae82@nixpkgs.nixlore.dev>
 In-Reply-To: <465987@nixpkgs.nixlore.dev>
 References: <465987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465987/commits/a41af98fa8bb52bf233d3f9950aee9bd94763ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465987/commits/aed6e115ae82fd164ec26aecd95ff90a32e92834
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a41af98fa8bb52bf233d3f9950aee9bd94763ad1 is a merge and has no patch of its own.]
+[nixlore: commit aed6e115ae82fd164ec26aecd95ff90a32e92834 is a merge and has no patch of its own.]
