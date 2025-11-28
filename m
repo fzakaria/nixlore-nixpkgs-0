@@ -1,27 +1,17 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: init at 0-unstable-2025-12-15
-Date: Fri, 28 Nov 2025 23:38:19 +0000
-Message-ID: <465089.rc2572656413@nixpkgs.nixlore.dev>
-In-Reply-To: <465089.rc2572649482@nixpkgs.nixlore.dev>
-References: <465089@nixpkgs.nixlore.dev> <465089.rc2572649482@nixpkgs.nixlore.dev>
+Subject: Re: discord-canary: fails to launch with OpenASAR
+Date: Fri, 28 Nov 2025 23:53:30 +0000
+Message-ID: <465226.c3590708536@nixpkgs.nixlore.dev>
+In-Reply-To: <465226@nixpkgs.nixlore.dev>
+References: <465226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465089#discussion_r2572656413
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465226#issuecomment-3590708536
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openmeters/package.nix b/pkgs/by-name/op/openmeters/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +          xorg.libXi
-> +          xorg.libXrandr
-> +        ]
-> +      }
-> +  '';
-> +
-> +  meta = {
-> +    description = " A fast and simple audio metering/visualization program for Linux.";
+https://github.com/user-attachments/assets/1b05b862-a89b-40f0-ab40-ddbeab48bf85
 
-Added, thanks!
+do you have quickstart enabled here by any chance? Try disable it if you do. I have had issues on many client updates with this option enabled.
