@@ -1,22 +1,21 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`
-Date: Fri, 28 Nov 2025 06:28:58 +0000
-Message-ID: <465497.c3588076455@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 06:34:08 +0000
+Message-ID: <465497.c3588084878@nixpkgs.nixlore.dev>
 In-Reply-To: <465497@nixpkgs.nixlore.dev>
 References: <465497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#issuecomment-3588076455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#issuecomment-3588084878
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Be aware that `git describe` is not a reproducible command. Cloning a repo at two different times can produce different `git describe` results even if the working tree is checked out at the same commit.
-> 
-> Is there a reproducer to demonstrate this non-reproducibility?
+> Also, wouldn't this only occur when upstream changes tags retroactively?
 
-1. Create repo with commit abcd123 and tag 1.0-rc1 at that commit.
-2. Fetch repo at commit abc123. Capture the hash of it (and the git describe output) in Nix.
-3. The next day, someone pushes a new tag on the same commit: 1.0
-4. Fetches since then will be rejected by Nix, since `git describe` returns a different output and the hash does not match anymore.
+Not only _change_. It can happen if they _add_ a tag anywhere that `git describe` finds quicker than the previous tag (EDIT: s/commit/tag/).
+
+> That's not a case our regular fetchgit can handle gracefully either.
+
+Right, if you specify `fetchgit { tag = ...; }` instead of `{fetchgit { rev = ...; }`. (Hm, I haven't though about that before.)
