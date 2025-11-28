@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "conatsera" <conatsera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laravel: 5.23.0 -> 5.23.1
-Date: Fri, 28 Nov 2025 19:12:56 +0000
-Message-ID: <465558.c3590167092@nixpkgs.nixlore.dev>
-In-Reply-To: <465558@nixpkgs.nixlore.dev>
-References: <465558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcp_wrappers: 7.6.q-33 -> 7.6.q-36 and fetch patches from salsa
+Date: Fri, 28 Nov 2025 19:16:41 +0000
+Message-ID: <465685.rc2572338442@nixpkgs.nixlore.dev>
+In-Reply-To: <465685.rc2572306452@nixpkgs.nixlore.dev>
+References: <465685@nixpkgs.nixlore.dev> <465685.rc2572306452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465558#issuecomment-3590167092
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465685#discussion_r2572338442
+X-GitHub-Login: conatsera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@heisfer wants to merge this PR.
+> diff --git a/pkgs/by-name/tc/tcp_wrappers/package.nix b/pkgs/by-name/tc/tcp_wrappers/package.nix
+> @@ -1,30 +1,27 @@
+> [...]
+> +    hash = "sha256-SPJmhtgysChnxlta5l1huRq66YcEmHvx1Xs4k7iznTg=";
+>    };
+>  
+>    prePatch = ''
+> -    tar -xaf $debian
+>      patches="$(cat debian/patches/series | sed 's,^,debian/patches/,') $patches"
+>  
+>      substituteInPlace Makefile --replace STRINGS STRINGDEFS
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: heisfer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: heisfer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Honestly I can't tell you why this substitution is being made, but it is making one functional substitution in both files. I'm inclined to leave it be
