@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/agda: Keep `passthru` in `mkDerivation`
-Date: Fri, 28 Nov 2025 14:30:58 +0000
-Message-ID: <465615.r3519205845@nixpkgs.nixlore.dev>
-In-Reply-To: <465615@nixpkgs.nixlore.dev>
-References: <465615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10: 10.23.0 -> 10.24.0
+Date: Fri, 28 Nov 2025 14:53:12 +0000
+Message-ID: <465675.merged.1764341592@nixpkgs.nixlore.dev>
+In-Reply-To: <465675@nixpkgs.nixlore.dev>
+References: <465675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465615#pullrequestreview-3519205845
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465675
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as b1a6c3fb70d00b96210b79eb9b6d3783c7c18145.
