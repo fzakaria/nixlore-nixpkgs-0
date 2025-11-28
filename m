@@ -1,56 +1,66 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdvdread: 6.1.3 -> 7.0.1
-Date: Fri, 28 Nov 2025 11:48:54 +0000
-Message-ID: <465923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdvdread: 6.1.3 -> 7.0.1
+Date: Fri, 28 Nov 2025 11:48:55 +0000
+Message-ID: <465923.patch.9ba29a2fd8c8@nixpkgs.nixlore.dev>
+In-Reply-To: <465923@nixpkgs.nixlore.dev>
+References: <465923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465923/commits/9ba29a2fd8c821df1a0df8603b3255f670e64baf
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/465589
-Diff : https://code.videolan.org/videolan/libdvdread/-/compare/6.1.3...7.0.1?from_project_id=76
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../libraries/libdvdread/default.nix          | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465923
-base-commit: d01592bc2c5fd14cbdd47e566ac07e34ca9b14fc
+diff --git a/pkgs/development/libraries/libdvdread/default.nix b/pkgs/development/libraries/libdvdread/default.nix
+index 5daa6063932f..4b2bd41af972 100644
+--- a/pkgs/development/libraries/libdvdread/default.nix
++++ b/pkgs/development/libraries/libdvdread/default.nix
+@@ -2,21 +2,32 @@
+   lib,
+   stdenv,
+   fetchurl,
++  meson,
++  ninja,
++  pkg-config,
+   libdvdcss,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libdvdread";
+-  version = "6.1.3";
++  version = "7.0.1";
+ 
+   src = fetchurl {
+-    url = "http://get.videolan.org/libdvdread/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-zjVFSZeiCMvlDpEjLw5z+xrDRxllgToTuHMKjxihU2k=";
++    url = "http://get.videolan.org/libdvdread/${finalAttrs.version}/libdvdread-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Lj4EowXBXDljqgOuG5qDwdI5iAAD/PPd6YbTlDNV1Ac=";
+   };
+ 
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
+   buildInputs = [ libdvdcss ];
+ 
+-  NIX_LDFLAGS = "-ldvdcss";
++  mesonFlags = [
++    (lib.mesonEnable "libdvdcss" true)
++  ];
+ 
+   postInstall = ''
+     ln -s dvdread $out/include/libdvdread
+@@ -29,4 +40,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ lib.maintainers.wmertens ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
