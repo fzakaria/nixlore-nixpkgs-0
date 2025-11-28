@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.georss-client: 0.18 -> 0.19
-Date: Fri, 28 Nov 2025 18:45:38 +0000
-Message-ID: <463829.c3590125493@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 18:45:44 +0000
+Message-ID: <463829.c3590125647@nixpkgs.nixlore.dev>
 In-Reply-To: <463829@nixpkgs.nixlore.dev>
 References: <463829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463829#issuecomment-3590125493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463829#issuecomment-3590125647
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,13 +20,10 @@ Command: `nixpkgs-review pr 463829`
 Commit: `90fda2bf6d24abdcf245d18078249aead53d3130`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 31 packages built:
+  :white_check_mark: 28 packages built:
 
-- home-assistant-component-tests.geo_rss_events
-- home-assistant-component-tests.ign_sismologia
-- home-assistant-component-tests.qld_bushfire
 - python312Packages.georss-client
 - python312Packages.georss-client.dist
 - python312Packages.georss-generic-client
