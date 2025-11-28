@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 11.70.6 -> 11.72.9
-Date: Fri, 28 Nov 2025 17:00:03 +0000
-Message-ID: <462885.merged.1764349203@nixpkgs.nixlore.dev>
-In-Reply-To: <462885@nixpkgs.nixlore.dev>
-References: <462885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magika-cli: init at 1.0.1
+Date: Fri, 28 Nov 2025 18:00:50 +0000
+Message-ID: <462668.rc2572250141@nixpkgs.nixlore.dev>
+In-Reply-To: <462668.patch.f94858a3696d@nixpkgs.nixlore.dev>
+References: <462668@nixpkgs.nixlore.dev> <462668.patch.f94858a3696d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462668#discussion_r2572250141
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 921f06852867d06373bb0fa7ec570d14275b436d.
+> diff --git a/pkgs/by-name/ma/magika-cli/package.nix b/pkgs/by-name/ma/magika-cli/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    OPENSSL_NO_VENDOR = "true";
+> +  };
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = "--version";
+
+#463218 has been merged, however, it is not yet available in the master branch. I can remove this flag in the next manual package update if necessary.
