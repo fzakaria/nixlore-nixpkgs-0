@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.htpy: init 25.12.0
-Date: Fri, 28 Nov 2025 08:37:42 +0000
-Message-ID: <465708.rc2570828181@nixpkgs.nixlore.dev>
-In-Reply-To: <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
-References: <465708@nixpkgs.nixlore.dev> <465708.patch.ab246daf4616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rehex: 0.63.3 -> 0.63.4
+Date: Fri, 28 Nov 2025 08:38:07 +0000
+Message-ID: <465681.merged.1764319087@nixpkgs.nixlore.dev>
+In-Reply-To: <465681@nixpkgs.nixlore.dev>
+References: <465681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465708#discussion_r2570828181
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/htpy/default.nix b/pkgs/development/python-modules/htpy/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  pname = "htpy";
-> +  version = "25.10.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pelme";
-> +    repo = "htpy";
-> +    rev = version;
-
-```suggestion
-    tag = version;
-```
+Merged into master as 47145e971e3a45ad4cc45923c7fc84990a85c4b8.
