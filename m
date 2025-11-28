@@ -1,63 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-foundation: 1.10.1 -> 1.11.0
-Date: Fri, 28 Nov 2025 13:30:57 +0000
-Message-ID: <465931.c3589357222@nixpkgs.nixlore.dev>
-In-Reply-To: <465931@nixpkgs.nixlore.dev>
-References: <465931@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-25.11] python3Packages.qiskit*: update qiskit and remove deprecated packages
+Date: Fri, 28 Nov 2025 13:32:11 +0000
+Message-ID: <465944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465931#issuecomment-3589357222
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465944
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #357208.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 465931`
-Commit: [`704e613ec68794d7cfbe5772e070ba38f09c5407`](https://github.com/NixOS/nixpkgs/commit/704e613ec68794d7cfbe5772e070ba38f09c5407) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/704e613ec68794d7cfbe5772e070ba38f09c5407..pull/465931/head))
-Merge: [`e2a1a49d851a023109fa003b7e2083bfd75a0156`](https://github.com/NixOS/nixpkgs/commit/e2a1a49d851a023109fa003b7e2083bfd75a0156)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19764987340
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-- the-foundation
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-- the-foundation
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-- the-foundation
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-- the-foundation
+GitHub: https://github.com/NixOS/nixpkgs/pull/465944
+base-commit: a515f8db5e99901b6337e54e64055500b431b87b
