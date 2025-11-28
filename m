@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-openai: 1.0.3 -> 1.1.0
-Date: Fri, 28 Nov 2025 19:14:26 +0000
-Message-ID: <465855.r3519748568@nixpkgs.nixlore.dev>
-In-Reply-To: <465855@nixpkgs.nixlore.dev>
-References: <465855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nfs-utils: 2.7.1 -> 2.8.4
+Date: Fri, 28 Nov 2025 19:14:37 +0000
+Message-ID: <466008.rc2572336229@nixpkgs.nixlore.dev>
+In-Reply-To: <466008.rc2572257961@nixpkgs.nixlore.dev>
+References: <466008@nixpkgs.nixlore.dev> <466008.rc2572257961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465855#pullrequestreview-3519748568
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466008#discussion_r2572336229
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/nf/nfs-utils/package.nix b/pkgs/by-name/nf/nfs-utils/package.nix
+> @@ -39,11 +41,11 @@ in
+> [...]
+>    pname = "nfs-utils";
+> -  version = "2.7.1";
+> +  version = "2.8.4";
+>  
+>    src = fetchurl {
+> -    url = "mirror://kernel/linux/utils/nfs-utils/${version}/${pname}-${version}.tar.xz";
+> -    hash = "sha256-iFyUioSli8pBSPRZWI+ac2nbtA3MRm8E5FXGsQ/Qqkg=";
+> +    url = "mirror://kernel/linux/utils/nfs-utils/${version}/nfs-utils-${version}.tar.xz";
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I ended up writing a short update script.
