@@ -1,21 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] cups: 2.4.14 -> 2.4.15
-Date: Fri, 28 Nov 2025 23:19:08 +0000
-Message-ID: <466091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: 2.4.14 -> 2.4.15
+Date: Fri, 28 Nov 2025 23:19:09 +0000
+Message-ID: <466091.patch.f3d5b3aae3e9@nixpkgs.nixlore.dev>
+In-Reply-To: <466091@nixpkgs.nixlore.dev>
+References: <466091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466091/commits/f3d5b3aae3e9d32cbbcd18f6a47cd38c0f4b662e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #465756.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d30c24e7316a34231c9c3e99967941236f2e65fa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466091
-base-commit: 75ee96a03dc971402751224bec9fc5fe548968cf
+ pkgs/by-name/cu/cups/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index 9af3d80d2e4f..3470fc8a334f 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -25,11 +25,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cups";
+-  version = "2.4.14";
++  version = "2.4.15";
+ 
+   src = fetchurl {
+     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
+-    hash = "sha256-ZgKIAg3W95yveZgRxMGjIHpIaJiZrCCTlZ1wo73Ldpk=";
++    hash = "sha256-7/C71I/xq8u45G4o6Frvr/o5Gh2cTY3JKrOCKhMAjX8=";
+   };
+ 
+   outputs = [
