@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.101.1 -> 1.102.2
-Date: Fri, 28 Nov 2025 08:24:25 +0000
-Message-ID: <465876.patch.17f63742fe59@nixpkgs.nixlore.dev>
-In-Reply-To: <465876@nixpkgs.nixlore.dev>
-References: <465876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.114 -> 1.0.119
+Date: Fri, 28 Nov 2025 08:24:38 +0000
+Message-ID: <465875.c3588352266@nixpkgs.nixlore.dev>
+In-Reply-To: <465875@nixpkgs.nixlore.dev>
+References: <465875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465876/commits/17f63742fe59c25aa4d9d8e6675f5c6dd99ef289
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465875#issuecomment-3588352266
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index e4c647cd4f98..4402b8e64168 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -39,13 +39,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.101.1";
-+  version = "1.102.2";
- 
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gPbvzbbgm13HjXISPY5hpcCgUejQ5OHkmMu2zCwm/sQ=";
-+    hash = "sha256-0mZa5g6YK5dImoTOXIMyoc8zQkHh4ytOdH1cDOzUjZU=";
-   };
- 
-   enableParallelBuilding = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465875`
+Commit: [`fa4a775ca6b4075390ce9601db39f09f48d034e2`](https://github.com/NixOS/nixpkgs/commit/fa4a775ca6b4075390ce9601db39f09f48d034e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa4a775ca6b4075390ce9601db39f09f48d034e2..pull/465875/head))
+Merge: [`2b2f6f8405dc3dac4642d09e27f0046ff80aed83`](https://github.com/NixOS/nixpkgs/commit/2b2f6f8405dc3dac4642d09e27f0046ff80aed83)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/19757883322
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
