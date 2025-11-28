@@ -1,40 +1,44 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] cosmic-store: 1.0.0-beta.7 -> 1.0.0-beta.8
-Date: Fri, 28 Nov 2025 13:38:45 +0000
-Message-ID: <465945.patch.15f2bb29d8c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] cosmic-term: 1.0.0-beta.7 -> 1.0.0-beta.8
+Date: Fri, 28 Nov 2025 13:38:46 +0000
+Message-ID: <465945.patch.52af3ec17aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <465945@nixpkgs.nixlore.dev>
 References: <465945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/15f2bb29d8c0134c0258e7599bb4fdda8544f61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/52af3ec17aa5c466c265df8375819279314e5a6b
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-store/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
+Diff: https://github.com/pop-os/cosmic-term/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
 ---
- pkgs/by-name/co/cosmic-store/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-term/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
-index 3c060790157b..8d2df5c76e0e 100644
---- a/pkgs/by-name/co/cosmic-store/package.nix
-+++ b/pkgs/by-name/co/cosmic-store/package.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+index 789751c7e352..75eed0912f66 100644
+--- a/pkgs/by-name/co/cosmic-term/package.nix
++++ b/pkgs/by-name/co/cosmic-term/package.nix
+@@ -15,17 +15,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-store";
+   pname = "cosmic-term";
 -  version = "1.0.0-beta.7";
 +  version = "1.0.0-beta.8";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-store";
+     repo = "cosmic-term";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-6Qn9+kwuiArxTHpN410gy+7bKXBwv87OPPDMatAYr38=";
-+    hash = "sha256-rrM0ibnapXv+IYDPqw/dXQJ44cDWPNlz7rREVQw5J1o=";
+-    hash = "sha256-kyswCFnor2tg64BodSwiRYqzjxRN6r7zqm2z/egmX1I=";
++    hash = "sha256-RSW5oy5lYY15PbZaoxEwLy6g1+I0pOFBNR3pN5HuEqE=";
    };
  
-   cargoHash = "sha256-nJLowAuWvj5JfmPyExQyfCJ9pqNJ0OdzPPku9z7RDWc=";
+-  cargoHash = "sha256-7+1tvJ/B+YITI5XXr1A+jlRRNRoNZ1ZsGeeAfGPT/00=";
++  cargoHash = "sha256-gLPNX9CEortxDPM9+QYiHlCTPINnoYL1P90HWVPcezY=";
+ 
+   nativeBuildInputs = [
+     just
