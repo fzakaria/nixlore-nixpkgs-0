@@ -1,43 +1,28 @@
-From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simavr: add Patryk27 as maintainer
-Date: Fri, 28 Nov 2025 17:06:44 +0000
-Message-ID: <465994.patch.339719b0b4e4@nixpkgs.nixlore.dev>
-In-Reply-To: <465994@nixpkgs.nixlore.dev>
-References: <465994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] y-cruncher: 0.8.6.9545 -> 0.8.7.9547
+Date: Fri, 28 Nov 2025 17:06:58 +0000
+Message-ID: <465988.c3589960645@nixpkgs.nixlore.dev>
+In-Reply-To: <465988@nixpkgs.nixlore.dev>
+References: <465988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465994/commits/339719b0b4e4f655148f860b7510982b5097cc83
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465988#issuecomment-3589960645
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/simavr/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+@normalcea wants to merge this PR.
 
-diff --git a/pkgs/development/tools/simavr/default.nix b/pkgs/development/tools/simavr/default.nix
-index 19a993f07896..b6488baca834 100644
---- a/pkgs/development/tools/simavr/default.nix
-+++ b/pkgs/development/tools/simavr/default.nix
-@@ -21,6 +21,7 @@ let
-       avrSuffixSalt = avrgcc.suffixSalt;
-     };
-   } ./setup-hook-darwin.sh;
-+
- in
- stdenv.mkDerivation rec {
-   pname = "simavr";
-@@ -68,7 +69,10 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/buserror/simavr";
-     license = licenses.gpl3;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ goodrone ];
--  };
- 
-+    maintainers = with maintainers; [
-+      goodrone
-+      patryk27
-+    ];
-+  };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: normalcea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: normalcea is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
