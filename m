@@ -1,56 +1,56 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.37.1 -> 0.37.2
-Date: Fri, 28 Nov 2025 10:57:19 +0000
-Message-ID: <465909.r3518483368@nixpkgs.nixlore.dev>
-In-Reply-To: <465909@nixpkgs.nixlore.dev>
-References: <465909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdvdread: 6.1.3 -> 7.0.1
+Date: Fri, 28 Nov 2025 11:01:34 +0000
+Message-ID: <465913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465909#pullrequestreview-3518483368
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465913
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Fix : https://github.com/NixOS/nixpkgs/issues/465589
+Diff : https://code.videolan.org/videolan/libdvdread/-/compare/6.1.3...7.0.1?from_project_id=76
 
-- Upstream repository introduced a new tag format, `cli-*`, in recent releases that seems appropriate for this package.
-- Upstream has not released `cli-0.37.2` yet. `0.37.1` is the current latest CLI version.
+## Things done
 
-~I will postpone this version, even for a patch update.~
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```console
-> git tag -l 'rust-v0.3*'
-rust-v0.30.0
-rust-v0.31.0
-rust-v0.32.0
-rust-v0.32.1
-rust-v0.33.0
-rust-v0.34.0
-rust-v0.35.0
-rust-v0.36.0
-rust-v0.37.0
-rust-v0.37.1
-rust-v0.37.2
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> git tag -l 'cli-v*'
-cli-v0.36.0
-cli-v0.37.0
-cli-v0.37.1
-```
-
-~I'll create another PR.~
-
----
-
-I will close/postpone this PR and prepare a new one for version 0.37.3 or later.
-
-The reasoning is:
-
-This package uses crates.io because the repository does not contain a `Cargo.lock` file. So, only updating `meta.changelog` in a separate PR would be enough to follow the new `cli-*` tags.
-
-But, 0.37.1 is already old. The latest version is 0.37.3, which requires a fresh update anyway.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Hmm... crates.io for `jsonschema-cli` has both 0.37.2 and 0.37.3, but repository only having 0.37.1. Using `cli-` tag might not fit for now.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465913
+base-commit: eae40ca0dd2f9737ddaf8df10d6169a5003213f0
