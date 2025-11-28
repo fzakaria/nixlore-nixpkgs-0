@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] y-cruncher: 0.8.6.9545 -> 0.8.7.9547
-Date: Fri, 28 Nov 2025 17:01:25 +0000
-Message-ID: <465988.c3589949220@nixpkgs.nixlore.dev>
-In-Reply-To: <465988@nixpkgs.nixlore.dev>
-References: <465988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simavr: add Patryk27 as maintainer
+Date: Fri, 28 Nov 2025 17:06:43 +0000
+Message-ID: <465994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465988#issuecomment-3589949220
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465994
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I'm the maintainer of [AVR backend in rustc](https://github.com/rust-lang/rust/blob/9050733395f7c10560d49f549e022f411fa28cea/src/doc/rustc/src/platform-support/avr-none.md), also got some projects that rely on simavr (e.g. [avr-tester](https://codeberg.org/pwy/avr-tester)), so it only makes sense I help out in nixpkgs as well 😄
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465994
+base-commit: 921f06852867d06373bb0fa7ec570d14275b436d
