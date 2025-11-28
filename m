@@ -1,15 +1,19 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] waifu2x-ncnn-vulkan: init at 20250915
-Date: Fri, 28 Nov 2025 04:14:16 +0000
-Message-ID: <464214.c3587861678@nixpkgs.nixlore.dev>
-In-Reply-To: <464214@nixpkgs.nixlore.dev>
-References: <464214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zrok: 1.0.4 -> 1.1.10, add Darwin support
+Date: Fri, 28 Nov 2025 08:32:29 +0000
+Message-ID: <464419.r3517933128@nixpkgs.nixlore.dev>
+In-Reply-To: <464419@nixpkgs.nixlore.dev>
+References: <464419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464214#issuecomment-3587861678
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464419#pullrequestreview-3517933128
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
+
+LGTM and works on MacOS 15 with the public zrok.io instance. Thank you!
+
+Reviewed-by: bennyandresen <bennyandresen@users.noreply.github.com>
