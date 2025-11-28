@@ -1,31 +1,56 @@
-From: "ChrisBr" <ChrisBr@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setting /etc/hosts and hostname dynamically
-Date: Fri, 28 Nov 2025 11:48:41 +0000
-Message-ID: <465922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdvdread: 6.1.3 -> 7.0.1
+Date: Fri, 28 Nov 2025 11:48:54 +0000
+Message-ID: <465923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465922
-X-GitHub-Login: ChrisBr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465923
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using dhcp NixOS already assigns the hostname dynamically
+Fix : https://github.com/NixOS/nixpkgs/issues/465589
+Diff : https://code.videolan.org/videolan/libdvdread/-/compare/6.1.3...7.0.1?from_project_id=76
 
-https://github.com/NixOS/nixpkgs/blob/600ee093dacdc7f21cdd099a0a34e2e80e1d6ae7/nixos/modules/services/networking/dhcpcd.nix#L302-L306
+## Things done
 
-However, there are a couple of problems
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-1) dhcp passes the FQDN to hostname which can be too long. This is especially true in the Cloud e.g. GCE uses `$MACHINE_NAME.$REGION.c.$PROJECT.internal` as FQDN. We can workaround this by installing a custom hostname wrapper but should NixOS truncate the hostname to only `MACHINE_NAME` by default?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-2) NixOS should add an entry for the FQDN to `/etc/hosts` so `hostname -I` and `hostname -f` work correctly
-
-Adding an entry to `/etc/hosts` seems quite cumbersome because
-
-1) You have to make `/etc/hosts` writable with 644.
-2) You cannot write to `/etc/hosts` from dhcpcd exit run hook because it runs as [dhcpcd user](https://github.com/NixOS/nixpkgs/blob/600ee093dacdc7f21cdd099a0a34e2e80e1d6ae7/nixos/modules/services/networking/dhcpcd.nix#L314-L315) and `/etc/hosts` should be owned by root and have 644 permissions. You would need to e.g. write FQDN & IP in an exit hook to a temporary location and have another service watching the location and updating /etc/hosts. Or give dhcpcd more permissions (`allowSetuid` ?).
-
-Should NixOS write /etc/hosts automatically when dhcpcd is enabled?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/465922
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465923
+base-commit: d01592bc2c5fd14cbdd47e566ac07e34ca9b14fc
