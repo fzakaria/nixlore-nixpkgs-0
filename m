@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] imv: 5.0.0 -> 5.0.1 and modernize
-Date: Fri, 28 Nov 2025 04:59:51 +0000
-Message-ID: <465731.c3587926508@nixpkgs.nixlore.dev>
-In-Reply-To: <465731@nixpkgs.nixlore.dev>
-References: <465731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.19.0 -> 1.20.0
+Date: Fri, 28 Nov 2025 05:03:12 +0000
+Message-ID: <465753.merged.1764306192@nixpkgs.nixlore.dev>
+In-Reply-To: <465753@nixpkgs.nixlore.dev>
+References: <465753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465731#issuecomment-3587926508
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465753
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #465831
+Merged into master as acde43339d727890337fe174b16a9bd0027e96fc.
