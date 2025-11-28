@@ -1,15 +1,21 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partclone-utils: init at 0.4.3
-Date: Fri, 28 Nov 2025 23:18:56 +0000
-Message-ID: <466077.r3520209679@nixpkgs.nixlore.dev>
-In-Reply-To: <466077@nixpkgs.nixlore.dev>
-References: <466077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] cups: 2.4.14 -> 2.4.15
+Date: Fri, 28 Nov 2025 23:19:08 +0000
+Message-ID: <466091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466077#pullrequestreview-3520209679
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466091
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `staging-25.11`, triggered by a label in #465756.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466091
+base-commit: 75ee96a03dc971402751224bec9fc5fe548968cf
