@@ -1,27 +1,21 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partclone-utils: init at 0.4.3
-Date: Fri, 28 Nov 2025 23:29:50 +0000
-Message-ID: <466077.rc2572652196@nixpkgs.nixlore.dev>
-In-Reply-To: <466077.rc2572646295@nixpkgs.nixlore.dev>
-References: <466077@nixpkgs.nixlore.dev> <466077.rc2572646295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] libcupsfilters: apply patches for CVE-2025-64503 and CVE-2025-57812
+Date: Fri, 28 Nov 2025 23:29:59 +0000
+Message-ID: <466095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466077#discussion_r2572652196
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/partclone-utils/package.nix b/pkgs/by-name/pa/partclone-utils/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  ...
-> +}:
-> +let
-> +  pname = "partclone-utils";
-> +  version = "0.4.3";
-> +in
-> +stdenv.mkDerivation {
-> +  inherit pname version;
+Bot-based backport to `release-25.05`, triggered by a label in #461597.
 
-`finalAttrs` is the currently accepted pattern to recycle this information
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466095
+base-commit: 779078ea1b9715debbf1670d1007b6cb36d98680
