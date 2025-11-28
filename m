@@ -1,27 +1,15 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: wrap binary so NVCC can always find compiler
-Date: Fri, 28 Nov 2025 10:42:35 +0000
-Message-ID: <465329.rc2571226174@nixpkgs.nixlore.dev>
-In-Reply-To: <465329.rc2566461778@nixpkgs.nixlore.dev>
-References: <465329@nixpkgs.nixlore.dev> <465329.rc2566461778@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 10:47:31 +0000
+Message-ID: <465329.merged.1764326851@nixpkgs.nixlore.dev>
+In-Reply-To: <465329@nixpkgs.nixlore.dev>
+References: <465329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465329#discussion_r2571226174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465329
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-> @@ -144,13 +149,19 @@ buildRedist (finalAttrs: {
-> [...]
->        + ''
-> -        nixLog "adding backendStdenv.cc to nvcc.profile"
-> +        nixLog "setting compiler-bindir to backendStdenv.cc in nvcc.profile"
->          cat << EOF >> "''${!outputBin:?}/bin/nvcc.profile"
-> -
->          # Fix a compatible backend compiler
-> -        PATH += "${backendStdenv.cc}/bin":
-> +        compiler-bindir = ${backendStdenv.cc}/bin
-
-Yeah screw it
+Merged into master as b39ee51351e09e1df5dcb19b2125b3fb29568902.
