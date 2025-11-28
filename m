@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hercules-ci-agent: Fix build on aarch64-darwin
-Date: Fri, 28 Nov 2025 10:27:39 +0000
-Message-ID: <463879.c3588741169@nixpkgs.nixlore.dev>
-In-Reply-To: <463879@nixpkgs.nixlore.dev>
-References: <463879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {_64gram,kotatogram-desktop}: fix dependency conditions
+Date: Fri, 28 Nov 2025 10:32:03 +0000
+Message-ID: <463972.merged.1764325923@nixpkgs.nixlore.dev>
+In-Reply-To: <463972@nixpkgs.nixlore.dev>
+References: <463972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463879#issuecomment-3588741169
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463972
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was this working fine with 9.8.4 then?
+Merged into master as 96b7a4a148b524ebd667f2ca605ad6ab886c1121.
