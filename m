@@ -1,15 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.georss-client: 0.18 -> 0.19
-Date: Fri, 28 Nov 2025 18:41:17 +0000
-Message-ID: <463829.c3590118693@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 18:45:38 +0000
+Message-ID: <463829.c3590125493@nixpkgs.nixlore.dev>
 In-Reply-To: <463829@nixpkgs.nixlore.dev>
 References: <463829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463829#issuecomment-3590118693
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463829#issuecomment-3590125493
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no version 0.1.8 and 0.1.9. Please fix the commit message.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463829`
+Commit: `90fda2bf6d24abdcf245d18078249aead53d3130`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- home-assistant-component-tests.geo_rss_events
+- home-assistant-component-tests.ign_sismologia
+- home-assistant-component-tests.qld_bushfire
+- python312Packages.georss-client
+- python312Packages.georss-client.dist
+- python312Packages.georss-generic-client
+- python312Packages.georss-generic-client.dist
+- python312Packages.georss-ign-sismologia-client
+- python312Packages.georss-ign-sismologia-client.dist
+- python312Packages.georss-nrcan-earthquakes-client
+- python312Packages.georss-nrcan-earthquakes-client.dist
+- python312Packages.georss-qld-bushfire-alert-client
+- python312Packages.georss-qld-bushfire-alert-client.dist
+- python312Packages.georss-tfs-incidents-client
+- python312Packages.georss-tfs-incidents-client.dist
+- python312Packages.georss-wa-dfes-client
+- python312Packages.georss-wa-dfes-client.dist
+- python313Packages.georss-client
+- python313Packages.georss-client.dist
+- python313Packages.georss-generic-client
+- python313Packages.georss-generic-client.dist
+- python313Packages.georss-ign-sismologia-client
+- python313Packages.georss-ign-sismologia-client.dist
+- python313Packages.georss-nrcan-earthquakes-client
+- python313Packages.georss-nrcan-earthquakes-client.dist
+- python313Packages.georss-qld-bushfire-alert-client
+- python313Packages.georss-qld-bushfire-alert-client.dist
+- python313Packages.georss-tfs-incidents-client
+- python313Packages.georss-tfs-incidents-client.dist
+- python313Packages.georss-wa-dfes-client
+- python313Packages.georss-wa-dfes-client.dist
