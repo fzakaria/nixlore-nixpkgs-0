@@ -1,37 +1,34 @@
-From: "ljxfstorm" <ljxf.storm@live.cn>
+From: "Val Packett" <val@invisiblethingslab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] gemini-cli-bin: 0.17.1 -> 0.18.4
-Date: Fri, 28 Nov 2025 22:24:41 +0000
-Message-ID: <466080.patch.036498649924@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] mesa: enable amdgpu-virtio (native context) support
+Date: Fri, 28 Nov 2025 22:24:42 +0000
+Message-ID: <466080.patch.d9f16a2f590a@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/03649864992466e60fdd5c3b7296efdebb7f3fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/d9f16a2f590aeaffc19fcd8c47f33fd767d83931
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google-gemini/gemini-cli/releases/tag/v0.18.4
+Fixes #441300
 ---
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mesa/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index 3f7780ef1564..108053fa6894 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -8,11 +8,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.17.1";
-+  version = "0.18.4";
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 31b284c3cc49..ffda0f7b8092 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -217,6 +217,10 @@ stdenv.mkDerivation {
+     # is ignored when freedreno is not being built.
+     (lib.mesonOption "freedreno-kmds" "msm,kgsl,virtio,wsl")
  
-   src = fetchurl {
-     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini.js";
--    hash = "sha256-TKuI7UC9ofUzRZFqdjY2LEiagjdE2IC471iXkhUCAyw=";
-+    hash = "sha256-hKtmIGysnJ2zlpfpd6W2yA2OqPwQW2xdaND6jMe7lgs=";
-   };
++    # Enable virtio-gpu kernel mode driver (native context) support for amdgpu as well.
++    # This option is ignored when RadeonSI/RADV are not being built.
++    (lib.mesonBool "amdgpu-virtio" true)
++
+     # Required for OpenCL
+     (lib.mesonOption "clang-libdir" "${lib.getLib llvmPackages.clang-unwrapped}/lib")
  
-   dontUnpack = true;
