@@ -1,36 +1,37 @@
 From: "ManUtopiK" <emmanuel.salomon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] feat: add me to maintainer list
-Date: Fri, 28 Nov 2025 22:25:49 +0000
-Message-ID: <466081.patch.55fd7ef109d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fix: should pass treefmt
+Date: Fri, 28 Nov 2025 22:25:50 +0000
+Message-ID: <466081.patch.d7c35aad4b18@nixpkgs.nixlore.dev>
 In-Reply-To: <466081@nixpkgs.nixlore.dev>
 References: <466081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466081/commits/55fd7ef109d2fc4fefca1348dc2491663f37ac71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466081/commits/d7c35aad4b189de68c56929032287d5248a31322
 X-GitHub-Login: ManUtopiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/we/webcamize/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 166dfd255343..173d87f92eb0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15935,6 +15935,13 @@
-     githubId = 7802795;
-     name = "Manoj Karthick";
-   };
-+  ManUtopiK = {
-+    email = "emmanuel.salomon@gmail.com";
-+    matrix = "@ManUtopiK:matrix.org";
-+    github = "ManUtopiK";
-+    githubId = 188172;
-+    name = "Emmanuel Salomon";
-+  };
-   manveru = {
-     email = "m.fellinger@gmail.com";
-     matrix = "@manveru:matrix.org";
+diff --git a/pkgs/by-name/we/webcamize/package.nix b/pkgs/by-name/we/webcamize/package.nix
+index 7fafc12750dc..bb5ec4b4d65f 100644
+--- a/pkgs/by-name/we/webcamize/package.nix
++++ b/pkgs/by-name/we/webcamize/package.nix
+@@ -38,10 +38,10 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Use (almost) any camera as a webcam on Linux";
+     longDescription = ''
+-       Webcamize allows you to use basically any modern camera as a webcam on Linux—your DSLR,
+-       mirrorless, camcorder, point-and-shoot, and even some smartphones/tablets. It also gets
+-       many webcams that don't work out of the box on Linux up and running.
+-     '';
++      Webcamize allows you to use basically any modern camera as a webcam on Linux—your DSLR,
++      mirrorless, camcorder, point-and-shoot, and even some smartphones/tablets. It also gets
++      many webcams that don't work out of the box on Linux up and running.
++    '';
+     homepage = "https://github.com/cowtoolz/webcamize";
+     changelog = "https://github.com/cowtoolz/webcamize/releases/tag/v${version}";
+     license = lib.licenses.bsd2;
