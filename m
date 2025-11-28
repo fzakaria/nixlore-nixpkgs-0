@@ -1,19 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
-Date: Fri, 28 Nov 2025 16:54:50 +0000
-Message-ID: <451447.r3519548828@nixpkgs.nixlore.dev>
-In-Reply-To: <451447@nixpkgs.nixlore.dev>
-References: <451447@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.avr.buildPackages.gcc: build error e.g. in QMK as -fPIC and -fPIE are added per default
+Date: Fri, 28 Nov 2025 16:59:01 +0000
+Message-ID: <451396.c3589944314@nixpkgs.nixlore.dev>
+In-Reply-To: <451396@nixpkgs.nixlore.dev>
+References: <451396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#pullrequestreview-3519548828
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451396#issuecomment-3589944314
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Seems to have been (magically? 😅) fixed in the meantime?
 
-Sounds good (at least from my perspective for oven-media-engine). Are you planning on marking these as broken in 25.11 as well?
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+At least simavr now builds, not sure on QMK.
