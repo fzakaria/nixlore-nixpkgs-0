@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.avr.buildPackages.gcc: build error e.g. in QMK as -fPIC and -fPIE are added per default
-Date: Fri, 28 Nov 2025 16:59:01 +0000
-Message-ID: <451396.c3589944314@nixpkgs.nixlore.dev>
-In-Reply-To: <451396@nixpkgs.nixlore.dev>
-References: <451396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
+Date: Fri, 28 Nov 2025 17:47:50 +0000
+Message-ID: <451447.c3590031120@nixpkgs.nixlore.dev>
+In-Reply-To: <451447@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451396#issuecomment-3589944314
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#issuecomment-3590031120
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to have been (magically? 😅) fixed in the meantime?
-
-At least simavr now builds, not sure on QMK.
+Yes, I was going to backport this. Thanks for the reminder!
