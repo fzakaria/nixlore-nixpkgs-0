@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bosch-alarm-mode2: 0.4.7 -> 0.4.8
-Date: Fri, 28 Nov 2025 06:01:45 +0000
-Message-ID: <465848.patch.8ad1fe56a74d@nixpkgs.nixlore.dev>
-In-Reply-To: <465848@nixpkgs.nixlore.dev>
-References: <465848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dolphin-emu-primehack: fix build on release 25.11
+Date: Fri, 28 Nov 2025 06:03:44 +0000
+Message-ID: <465842.merged.1764309824@nixpkgs.nixlore.dev>
+In-Reply-To: <465842@nixpkgs.nixlore.dev>
+References: <465842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465848/commits/8ad1fe56a74d490e2084a11db9675b68f2a536b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465842
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bosch-alarm-mode2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bosch-alarm-mode2/default.nix b/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-index f5e833f1f844..279a3bacc00b 100644
---- a/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-+++ b/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "bosch-alarm-mode2";
--  version = "0.4.7";
-+  version = "0.4.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mag1024";
-     repo = "bosch-alarm-mode2";
-     tag = "v${version}";
--    hash = "sha256-3eb9Exhu3ME++m+JRCVNpiUVIE3QSb9NRmvi+wZf/QY=";
-+    hash = "sha256-UafhNafZ1qb/OYXSvMGaIzDxVGf4jVmdGyv4xrcU43g=";
-   };
- 
-   build-system = [
+Merged into release-25.11 as 4012059e7578cde7f4795918ad093bfefb5d36c8.
