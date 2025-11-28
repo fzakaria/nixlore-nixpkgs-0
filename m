@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obfs4: 0.6.2 -> 0.7.0
+Subject: Re: [PATCH 0/1] terraform-mcp-server: 0.3.2 -> 0.3.3
 Date: Fri, 28 Nov 2025 16:33:38 +0000
-Message-ID: <465917.merged.1764347618@nixpkgs.nixlore.dev>
-In-Reply-To: <465917@nixpkgs.nixlore.dev>
-References: <465917@nixpkgs.nixlore.dev>
+Message-ID: <465929.merged.1764347618@nixpkgs.nixlore.dev>
+In-Reply-To: <465929@nixpkgs.nixlore.dev>
+References: <465929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465917
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9566ca802e3b3b1fb151f7d73625c82d23f84a8f.
+Merged into master as 7eb7508ab2de4fbaaaa511e09e462d5a50b9fe93.
