@@ -1,17 +1,21 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.13.10 -> 0.13.12
-Date: Fri, 28 Nov 2025 16:20:53 +0000
-Message-ID: <465883.c3589851174@nixpkgs.nixlore.dev>
-In-Reply-To: <465883@nixpkgs.nixlore.dev>
-References: <465883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] {ovn,evolution}: Fix command not found
+Date: Fri, 28 Nov 2025 16:21:33 +0000
+Message-ID: <465975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465883#issuecomment-3589851174
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you update to 0.13.12 directly? It just came out
+Bot-based backport to `release-25.11`, triggered by a label in #465591.
 
-Done
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465975
+base-commit: 0e58d907f7b0f0d7b12d615f2aaffcbd1040e9d7
