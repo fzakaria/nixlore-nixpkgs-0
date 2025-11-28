@@ -1,55 +1,42 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] eslint: add mdaniels5757 as comaintainer
-Date: Fri, 28 Nov 2025 23:13:24 +0000
-Message-ID: <466089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eslint: add mdaniels5757 as comaintainer
+Date: Fri, 28 Nov 2025 23:13:25 +0000
+Message-ID: <466089.patch.59f5f3c3e61a@nixpkgs.nixlore.dev>
+In-Reply-To: <466089@nixpkgs.nixlore.dev>
+References: <466089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466089/commits/59f5f3c3e61a6ccd8db063b3a300892cac589058
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #465970.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 08eeb6c1fb8e8cb025a82c6c815d939cbc22f062)
 ---
+ pkgs/by-name/es/eslint/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466089
-base-commit: 779078ea1b9715debbf1670d1007b6cb36d98680
+diff --git a/pkgs/by-name/es/eslint/package.nix b/pkgs/by-name/es/eslint/package.nix
+index 91e0a7cd3f3c..aeae03a995aa 100644
+--- a/pkgs/by-name/es/eslint/package.nix
++++ b/pkgs/by-name/es/eslint/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  stdenv,
+ }:
+ buildNpmPackage rec {
+   pname = "eslint";
+@@ -34,6 +33,9 @@ buildNpmPackage rec {
+     description = "Find and fix problems in your JavaScript code";
+     homepage = "https://eslint.org";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.onny ];
++    maintainers = with lib.maintainers; [
++      mdaniels5757
++      onny
++    ];
+   };
+ }
