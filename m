@@ -1,102 +1,77 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.wxpython: enable tests
-Date: Fri, 28 Nov 2025 13:09:10 +0000
-Message-ID: <465935.patch.8a95cd2b0ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.wxpython: 4.2.3 -> 4.2.4
+Date: Fri, 28 Nov 2025 13:09:11 +0000
+Message-ID: <465935.patch.ebbdb1b6cf15@nixpkgs.nixlore.dev>
 In-Reply-To: <465935@nixpkgs.nixlore.dev>
 References: <465935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465935/commits/8a95cd2b0ce18baeebbf35bf98be05a6379421da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465935/commits/ebbdb1b6cf159ee8085f4953a36c30d643fae4c6
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/wxWidgets/Phoenix/blob/refs/tags/wxPython-4.2.4/CHANGES.rst
+https://github.com/wxWidgets/Phoenix/compare/refs/tags/wxPython-4.2.3...refs/tags/wxPython-4.2.4
 ---
- .../python-modules/wxpython/4.2.nix           | 52 ++++++++++++++++---
- 1 file changed, 44 insertions(+), 8 deletions(-)
+ .../development/python-modules/wxpython/4.2.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wxpython/4.2.nix b/pkgs/development/python-modules/wxpython/4.2.nix
-index 6346fefa0014..68bee00914d6 100644
+index 68bee00914d6..8dfeb074c16b 100644
 --- a/pkgs/development/python-modules/wxpython/4.2.nix
 +++ b/pkgs/development/python-modules/wxpython/4.2.nix
-@@ -38,6 +38,12 @@
-   numpy,
-   pillow,
-   six,
-+
-+  # checks
-+  py,
-+  pytest,
-+  pytest-forked,
-+  xvfb-run,
- }:
+@@ -4,11 +4,13 @@
+   buildPythonPackage,
+   setuptools,
+   fetchPypi,
++  fetchpatch,
+   replaceVars,
+ 
+   # build
+   autoPatchelfHook,
+   attrdict,
++  cython,
+   doxygen,
+   pkg-config,
+   python,
+@@ -48,13 +50,12 @@
  
  buildPythonPackage rec {
-@@ -64,7 +70,8 @@ buildPythonPackage rec {
-   postPatch = ''
-     ln -s ${lib.getExe buildPackages.waf} bin/waf
-     substituteInPlace build.py \
--      --replace-fail "distutils.dep_util" "setuptools.modified"
-+      --replace-fail "distutils.dep_util" "setuptools.modified" \
-+      --replace-fail "runcmd(cmd, fatal=False)" "runcmd(cmd, fatal=True)" # fail when pytest reports errors
-   '';
+   pname = "wxpython";
+-  version = "4.2.3";
++  version = "4.2.4";
+   format = "other";
  
-   nativeBuildInputs = [
-@@ -102,6 +109,13 @@ buildPythonPackage rec {
-     six
+   src = fetchPypi {
+-    pname = "wxPython";
+-    inherit version;
+-    hash = "sha256-INbgySfifO2FZDcZvWPp9/1QHfbpqKqxSJsDmJf9fAE=";
++    inherit pname version;
++    hash = "sha256-LrEjl5yHvLMp6KJFImnWD/j59lHpvyXGdXnlPE67rjw=";
+   };
+ 
+   patches = [
+@@ -64,6 +65,13 @@ buildPythonPackage rec {
+       libcairo = "${lib.getLib cairo}/lib/libcairo${stdenv.hostPlatform.extensions.sharedLibrary}";
+     })
+     ./0001-add-missing-bool-c.patch # Add missing bool.c from old source
++    # TODO: drop when updating beyond version 4.2.4
++    # https://github.com/wxWidgets/Phoenix/pull/2822
++    (fetchpatch {
++      name = "Fix-wx.svg-to-work-with-cython-3.1-generated-code.patch";
++      url = "https://github.com/wxWidgets/Phoenix/commit/31303649ab0a0fed0789e0951a7487d172b65bfa.patch";
++      hash = "sha256-OAnAsyqHGPNEAiOxLLpdEGcd92K7TCxqEBYceuIb8so=";
++    })
    ];
  
-+  nativeCheckInputs = [
-+    py # py must be ordered before pytest (see https://github.com/pytest-dev/pytest-forked/issues/88)
-+    pytest
-+    pytest-forked
-+    xvfb-run
-+  ];
-+
-   wafPath = "bin/waf";
+   # https://github.com/wxWidgets/Phoenix/issues/2575
+@@ -76,6 +84,7 @@ buildPythonPackage rec {
  
-   buildPhase = ''
-@@ -124,13 +138,35 @@ buildPythonPackage rec {
-     runHook postInstall
-   '';
- 
--  checkPhase = ''
--    runHook preCheck
--
--    ${python.interpreter} build.py -v test
--
--    runHook postCheck
--  '';
-+  # The majority of the tests require a graphical environment, but xvfb-run is available only on Linux.
-+  # Tests on aarch64-linux fail randomly on OfBorg.
-+  doCheck = stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isLinux;
-+
-+  checkPhase =
-+    let
-+      # Some tests appear to be incompatible with xvfb-run.
-+      skippedTests = [
-+        "dirdlg"
-+        "display"
-+        "filectrl"
-+        "filedlg"
-+        "filedlgcustomize"
-+        "frame"
-+        "glcanvas"
-+        "pickers"
-+        "windowid"
-+      ];
-+      testArguments = lib.concatMapStringsSep " " (
-+        test: "--ignore unittests/test_${test}.py"
-+      ) skippedTests;
-+    in
-+    ''
-+      runHook preCheck
-+
-+      HOME=$(mktemp -d) xvfb-run ${python.interpreter} build.py -v --extra_pytest='${testArguments}' test
-+
-+      runHook postCheck
-+    '';
- 
-   meta = with lib; {
-     changelog = "https://github.com/wxWidgets/Phoenix/blob/wxPython-${version}/CHANGES.rst";
+   nativeBuildInputs = [
+     attrdict
++    cython
+     pkg-config
+     requests
+     setuptools
