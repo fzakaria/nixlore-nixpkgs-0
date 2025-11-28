@@ -1,57 +1,130 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sharedown: 5.3.6 -> 5.3.6-unstable-2025-10-29
-Date: Fri, 28 Nov 2025 05:58:57 +0000
-Message-ID: <465846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sharedown: use latest commits, refactor for updateScript
+Date: Fri, 28 Nov 2025 05:58:58 +0000
+Message-ID: <465846.patch.fac5e8c43829@nixpkgs.nixlore.dev>
+In-Reply-To: <465846@nixpkgs.nixlore.dev>
+References: <465846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465846/commits/fac5e8c43829bfb39a60f30a29f0b040acd10030
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kylon/Sharedown/compare/3d788aae37a026777d058ed44db07a667fc12be8..f3d587cc3e24f7ff8fe4732e1465cb92eb420be3
-
-Also regenerate the lockfile, which contains security fixes for CVE-2025-7783, CVE-2025-59343, CVE-2025-48387, and others.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sh/sharedown/package.nix | 27 +++++++++++++++++---------
+ pkgs/by-name/sh/sharedown/update.sh   | 28 +++++++++++++++------------
+ 2 files changed, 34 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465846
-base-commit: 28f395ff775b856e5bc35d1ac40e86560c8fbb57
+diff --git a/pkgs/by-name/sh/sharedown/package.nix b/pkgs/by-name/sh/sharedown/package.nix
+index 5d8fa6f1c651..7e1f5d71d42d 100644
+--- a/pkgs/by-name/sh/sharedown/package.nix
++++ b/pkgs/by-name/sh/sharedown/package.nix
+@@ -17,6 +17,13 @@
+   chromium,
+ }:
+ 
++let
++  yarnLock = ./yarn.lock;
++  offlineCache = fetchYarnDeps {
++    inherit yarnLock;
++    hash = "sha256-9Mdn18jJTXyAVQMGl9ImIEbzlkK6walPrgkGzupLPFQ=";
++  };
++in
+ stdenvNoCC.mkDerivation rec {
+   pname = "Sharedown";
+   version = "5.3.6";
+@@ -24,7 +31,7 @@ stdenvNoCC.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "kylon";
+     repo = "Sharedown";
+-    tag = version;
++    rev = "3d788aae37a026777d058ed44db07a667fc12be8";
+     hash = "sha256-5t/71T/eBg4vkDZTj7mtCkXhS+AuiVhBmx0Zzrry5Lg=";
+   };
+ 
+@@ -58,7 +65,12 @@ stdenvNoCC.mkDerivation rec {
+ 
+       modules = yarn2nix-moretea.mkYarnModules rec {
+         name = "Sharedown-modules-${version}";
+-        inherit pname version;
++        inherit
++          pname
++          version
++          offlineCache
++          yarnLock
++          ;
+ 
+         yarnFlags = [ "--production" ];
+ 
+@@ -93,12 +105,6 @@ stdenvNoCC.mkDerivation rec {
+         '';
+ 
+         packageJSON = "${src}/package.json";
+-        yarnLock = ./yarn.lock;
+-
+-        offlineCache = fetchYarnDeps {
+-          inherit yarnLock;
+-          hash = "sha256-9Mdn18jJTXyAVQMGl9ImIEbzlkK6walPrgkGzupLPFQ=";
+-        };
+       };
+     in
+     ''
+@@ -121,7 +127,10 @@ stdenvNoCC.mkDerivation rec {
+       runHook postInstall
+     '';
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    inherit offlineCache;
++    updateScript = ./update.sh;
++  };
+ 
+   meta = {
+     description = "Application to save your Sharepoint videos for offline usage";
+diff --git a/pkgs/by-name/sh/sharedown/update.sh b/pkgs/by-name/sh/sharedown/update.sh
+index 574f24c2273c..fc060df4a877 100755
+--- a/pkgs/by-name/sh/sharedown/update.sh
++++ b/pkgs/by-name/sh/sharedown/update.sh
+@@ -1,24 +1,28 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p common-updater-scripts curl jq yarn yarn2nix-moretea.yarn2nix nodejs
++#!nix-shell -i bash -p common-updater-scripts curl gnugrep jq yarn yarn2nix-moretea.yarn2nix nix-update nodejs
++# See git history for the version of this script that updated to tagged versions.
+ 
+ set -euo pipefail
+ 
+-latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL "https://api.github.com/repos/kylon/Sharedown/releases/latest" | jq -r '.tag_name')
+-currentVersion=$(nix-instantiate --eval --expr 'with import ./. {}; sharedown.version' | tr -d '"')
++nixpkgsDir="$PWD"
+ 
+-if [[ "$currentVersion" == "$latestVersion" && "${BUMP_LOCK-}" != "1" ]]; then
+-    # Skip update when already on the latest version.
+-    exit 0
+-fi
+-
+-update-source-version sharedown "$latestVersion"
++currentRev=$(nix-instantiate --eval --expr 'with import ./. {}; sharedown.src.rev' | tr -d '"')
++nix-update --version=branch --src-only sharedown
+ 
++latestRev=$(nix-instantiate --eval --expr 'with import ./. {}; sharedown.src.rev' | tr -d '"')
+ dirname="$(realpath "$(dirname "$0")")"
+ sourceDir="$(nix-build -A sharedown.src --no-out-link)"
+ tempDir="$(mktemp -d)"
++trap 'chmod -R u+w $tempDir && rm -rf $tempDir' EXIT
++
++if [[ "$currentRev" == "$latestRev" && "${BUMP_LOCK-}" != "1" ]]; then
++    # Skip update when already on the latest version.
++    exit 0
++fi
+ 
+ cp -r "$sourceDir"/* "$tempDir"
+ cd "$tempDir"
+-PUPPETEER_SKIP_DOWNLOAD=1 yarn install
+-yarn2nix >"$dirname/yarndeps.nix"
+-cp -r yarn.lock "$dirname"
++PUPPETEER_SKIP_DOWNLOAD=1 yarn install --mode update-lockfile
++cp yarn.lock "$dirname"
++cd "$nixpkgsDir"
++update-source-version sharedown --ignore-same-version --source-key=offlineCache
