@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "1def52" <1def52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildDotnetModule: requite useRuntime for `--runtime` flag in configurePhase
-Date: Fri, 28 Nov 2025 14:32:58 +0000
-Message-ID: <464114.c3589552763@nixpkgs.nixlore.dev>
-In-Reply-To: <464114@nixpkgs.nixlore.dev>
-References: <464114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats: replace remarshal with yj where possible
+Date: Fri, 28 Nov 2025 14:45:39 +0000
+Message-ID: <464514.c3589591700@nixpkgs.nixlore.dev>
+In-Reply-To: <464514@nixpkgs.nixlore.dev>
+References: <464514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464114#issuecomment-3589552763
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464514#issuecomment-3589591700
+X-GitHub-Login: 1def52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had hoped that the automated tests would be able to catch this.
-
-Unfortunately there's no automated process for updating the dependencies.  It's usually just done in update scripts.  The only thing we have for doing it globally is `maintainers/scripts/update-dotnet-lockfiles.nix`.
+If you want to argue against reducing the size of the build graph then arguing for reducing quality and increasing code churn would be one way to do it.
