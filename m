@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
-Date: Fri, 28 Nov 2025 00:44:17 +0000
-Message-ID: <465636.rc2570210494@nixpkgs.nixlore.dev>
-In-Reply-To: <465636.patch.fc1e10e42d4d@nixpkgs.nixlore.dev>
-References: <465636@nixpkgs.nixlore.dev> <465636.patch.fc1e10e42d4d@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 00:49:25 +0000
+Message-ID: <465636.rc2570214550@nixpkgs.nixlore.dev>
+In-Reply-To: <465636.rc2570210494@nixpkgs.nixlore.dev>
+References: <465636@nixpkgs.nixlore.dev> <465636.rc2570210494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#discussion_r2570210494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#discussion_r2570214550
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    squashfsTools
 
-Just to be sure: we link against squasfsTools and need the cli at runtime?
+Yup, `cargo-bundle` invokes it as a command:
+
+https://github.com/burtonageo/cargo-bundle/blob/01ae2539d0d49384bc3f7d2d151dbda297f45abf/src/bundle/linux/appimage_bundle.rs#L48
+
+But, hmm, linking may be unnecessary so I will try removing it now.
