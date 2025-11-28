@@ -1,21 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] {ovn,evolution}: Fix command not found
-Date: Fri, 28 Nov 2025 16:21:33 +0000
-Message-ID: <465975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ovn: Fix command not found
+Date: Fri, 28 Nov 2025 16:21:34 +0000
+Message-ID: <465975.patch.643f06f9f1d6@nixpkgs.nixlore.dev>
+In-Reply-To: <465975@nixpkgs.nixlore.dev>
+References: <465975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465975/commits/643f06f9f1d68e6f6ef99430df8fe63118cad17c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465591.
+Fixes https://www.github.com/NixOS/nixpkgs/issues/464825
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8c8c5abaa091c62206983dec5779f63e47a58d2b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465975
-base-commit: 0e58d907f7b0f0d7b12d615f2aaffcbd1040e9d7
+ pkgs/by-name/ov/ovn/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ov/ovn/package.nix b/pkgs/by-name/ov/ovn/package.nix
+index 6751a8123df7..404fe20bc9b5 100644
+--- a/pkgs/by-name/ov/ovn/package.nix
++++ b/pkgs/by-name/ov/ovn/package.nix
+@@ -15,6 +15,10 @@
+   unbound,
+   xdp-tools,
+   openvswitch,
++  gawk,
++  coreutils,
++  gnugrep,
++  gnused,
+   makeWrapper,
+ }:
+ let
+@@ -117,7 +121,15 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s ${openvswitch}/share/openvswitch/scripts/ovs-lib $out/share/openvswitch/scripts/ovs-lib
+ 
+     wrapProgram $out/share/ovn/scripts/ovn-ctl \
+-      --prefix PATH : ${lib.makeBinPath [ openvswitch ]}
++      --prefix PATH : ${
++        lib.makeBinPath [
++          openvswitch
++          gawk
++          coreutils # tr
++          gnugrep
++          gnused
++        ]
++      }
+   '';
+ 
+   env = {
