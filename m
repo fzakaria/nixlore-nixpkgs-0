@@ -1,40 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2025.11.1 -> 2025.11.2
-Date: Fri, 28 Nov 2025 00:30:05 +0000
-Message-ID: <465783.patch.26247107fdce@nixpkgs.nixlore.dev>
-In-Reply-To: <465783@nixpkgs.nixlore.dev>
-References: <465783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hovercraft: migrate to pyproject and modernize build inputs
+Date: Fri, 28 Nov 2025 00:34:57 +0000
+Message-ID: <465781.c3587591427@nixpkgs.nixlore.dev>
+In-Reply-To: <465781@nixpkgs.nixlore.dev>
+References: <465781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465783/commits/26247107fdcec3819a51df15d42d7b7884981cb1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465781#issuecomment-3587591427
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.11.2
----
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 26974dfc5450..a58ffeca8d03 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.11.1";
-+  version = "2025.11.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-7tLe1GjL6rk6YvgYaU2x6RmUOCYcnZFAfaYifmpMLVo=";
-+    hash = "sha256-nu5sJkihCptZ3KSBE/8xR31yl7gnFQQdT+auLQ2qEw0=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465781`
+Commit: [`1576cb2a916f4a387bbe9962c1f549c30094b32f`](https://github.com/NixOS/nixpkgs/commit/1576cb2a916f4a387bbe9962c1f549c30094b32f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1576cb2a916f4a387bbe9962c1f549c30094b32f..pull/465781/head))
+Merge: [`4330d619021e27f5eb1ed813c62c5c45f00e78a4`](https://github.com/NixOS/nixpkgs/commit/4330d619021e27f5eb1ed813c62c5c45f00e78a4)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19750612957
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hovercraft
+- hovercraft.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hovercraft
+- hovercraft.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- hovercraft
+- hovercraft.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- hovercraft
+- hovercraft.dist
