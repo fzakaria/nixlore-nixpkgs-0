@@ -1,44 +1,59 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python313Packages.vxi11:_disable_for_python_?= =?utf-8?q?=E2=89=A53.13?=
-Date: Fri, 28 Nov 2025 16:09:38 +0000
-Message-ID: <465971.patch.b59805c3fb9f@nixpkgs.nixlore.dev>
-In-Reply-To: <465971@nixpkgs.nixlore.dev>
-References: <465971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avahi: move package to by-name and add avahi-compat override
+Date: Fri, 28 Nov 2025 16:09:41 +0000
+Message-ID: <465972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465971/commits/b59805c3fb9fe11cba70c6f58b08fe2ec8adfc5f
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465972
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package relies on xdrlib, a standard library module that was
-deprecated since Python 3.11 and removed in 3.13.
+- Move avahi package from pkgs/development/libraries to pkgs/by-name/av/avahi (rename path for consistency with by-name layout).
+- Add avahi-compat overlay at pkgs/by-name/av/avahi-compat that enables withLibdnssdCompat via avahi.override.
+- Remove the old avahi and avahi-compat entries from top-level all-packages.nix.
 
-https://docs.python.org/3.14/library/xdrlib.html
+This keeps the package index organized under by-name and provides a convenient avahi-compat alias for consumers that need libdnssd compatibility.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/vxi11/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/vxi11/default.nix b/pkgs/development/python-modules/vxi11/default.nix
-index c7950914b3fd..b99b3e2505ea 100644
---- a/pkgs/development/python-modules/vxi11/default.nix
-+++ b/pkgs/development/python-modules/vxi11/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  pythonAtLeast,
-   fetchFromGitHub,
-   pytestCheckHook,
-   fetchpatch2,
-@@ -11,6 +12,9 @@ buildPythonPackage rec {
-   version = "0.9";
-   format = "setuptools";
- 
-+  # vxi11 relies on xdrlib, which was removed in Python 3.13
-+  disabled = pythonAtLeast "3.13";
-+
-   # no tests in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "python-ivi";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465972
+base-commit: 44cf52f75dcab083df145be71804c52a5e35a48e
