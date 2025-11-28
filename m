@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fix error message sourcing bash completions
-Date: Fri, 28 Nov 2025 23:02:10 +0000
-Message-ID: <465860.c3590670754@nixpkgs.nixlore.dev>
-In-Reply-To: <465860@nixpkgs.nixlore.dev>
-References: <465860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Test, do not merge] Test cherry-pick/revert CI change
+Date: Fri, 28 Nov 2025 23:09:13 +0000
+Message-ID: <466036.closed.1764371353@nixpkgs.nixlore.dev>
+In-Reply-To: <466036@nixpkgs.nixlore.dev>
+References: <466036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465860#issuecomment-3590670754
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466036
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice catch, btw!
+Closed without merging.
