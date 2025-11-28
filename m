@@ -1,15 +1,34 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rust-analyzer-unwrapped: describe as a language server
-Date: Fri, 28 Nov 2025 20:42:13 +0000
-Message-ID: <465998.merged.1764362533@nixpkgs.nixlore.dev>
-In-Reply-To: <465998@nixpkgs.nixlore.dev>
-References: <465998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hot-resize: 0.1.4 -> 0.1.5
+Date: Fri, 28 Nov 2025 20:44:39 +0000
+Message-ID: <466048.c3590404607@nixpkgs.nixlore.dev>
+In-Reply-To: <466048@nixpkgs.nixlore.dev>
+References: <466048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465998
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466048#issuecomment-3590404607
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 846d826b2a1476be0c27ad496389ca5f882fe58d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466048`
+Commit: `631b5be8169fd889d0ef318792bed3dde606899d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hot-resize
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hot-resize
