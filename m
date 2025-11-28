@@ -1,44 +1,31 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] _64gram: remove unneeded overrides
-Date: Fri, 28 Nov 2025 10:32:41 +0000
-Message-ID: <465905.patch.c8fadc3e98ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kotatogram-desktop: fix dependency conditions
+Date: Fri, 28 Nov 2025 10:32:42 +0000
+Message-ID: <465905.patch.b9b7268e4acb@nixpkgs.nixlore.dev>
 In-Reply-To: <465905@nixpkgs.nixlore.dev>
 References: <465905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465905/commits/c8fadc3e98ee3c83e26ebdbc3d9cc779988e8f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465905/commits/b9b7268e4acb49d3817e02964247805b5b5f278f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no practical need to derivate in cmake arguments or build inputs since 64gram is based on recent enough tdesktop.
-
 This returns Darwin build which stopped to happen since b7af891bce4bad6c2ce1e5cd63bdf9b4b7621174.
 
-(cherry picked from commit 84017483665af59ad0ec1cdbc99fdd18aa698e77)
+(cherry picked from commit c953590cfedce60a30955a9e0226532a655d2930)
 ---
- pkgs/by-name/_6/_64gram/package.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ .../telegram/kotatogram-desktop/default.nix      | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 4788f5b14e25..bedfb4245a9a 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -2,10 +2,6 @@
-   lib,
-   fetchFromGitHub,
-   telegram-desktop,
--  alsa-lib,
--  jemalloc,
--  libopus,
--  libpulseaudio,
-   withWebkit ? true,
- }:
- 
-@@ -24,17 +20,6 @@ telegram-desktop.override {
-       fetchSubmodules = true;
-     };
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index 2a3ae39447f9..1030e3604eb1 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -69,12 +69,16 @@ telegram-desktop.override {
+       })
+     ];
  
 -    buildInputs = (old.buildInputs or [ ]) ++ [
 -      alsa-lib
@@ -46,11 +33,16 @@ index 4788f5b14e25..bedfb4245a9a 100644
 -      libopus
 -      libpulseaudio
 -    ];
--
--    cmakeFlags = (old.cmakeFlags or [ ]) ++ [
--      (lib.cmakeBool "DESKTOP_APP_DISABLE_AUTOUPDATE" true)
--    ];
--
++    buildInputs =
++      (old.buildInputs or [ ])
++      ++ [
++        libopus
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isLinux [
++        alsa-lib
++        jemalloc
++        libpulseaudio
++      ];
+ 
      meta = {
-       description = "Unofficial Telegram Desktop providing Windows 64bit build and extra features";
-       license = lib.licenses.gpl3Only;
+       description = "Kotatogram – experimental Telegram Desktop fork";
