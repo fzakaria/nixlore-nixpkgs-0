@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2025-11-21 -> 0-unstable-2025-11-25
-Date: Fri, 28 Nov 2025 14:35:07 +0000
-Message-ID: <465874.merged.1764340507@nixpkgs.nixlore.dev>
-In-Reply-To: <465874@nixpkgs.nixlore.dev>
-References: <465874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volanta: 1.14.1 -> 1.14.3
+Date: Fri, 28 Nov 2025 14:35:23 +0000
+Message-ID: <465925.merged.1764340523@nixpkgs.nixlore.dev>
+In-Reply-To: <465925@nixpkgs.nixlore.dev>
+References: <465925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465925
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2892581a0f773948348ea48b183b576e86d85f46.
+Merged into master as ca3746f2f8b6892b3a9a1e2aa057db7740da3083.
