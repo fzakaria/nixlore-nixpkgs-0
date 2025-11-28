@@ -1,49 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.adaptive_lighting: 1.26.0 -> 1.28.0
-Date: Fri, 28 Nov 2025 17:16:53 +0000
-Message-ID: <465997.patch.e522acb58213@nixpkgs.nixlore.dev>
-In-Reply-To: <465997@nixpkgs.nixlore.dev>
-References: <465997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kdeconnect-kde: fix CVE-2025-66270
+Date: Fri, 28 Nov 2025 17:19:34 +0000
+Message-ID: <465986.c3589983296@nixpkgs.nixlore.dev>
+In-Reply-To: <465986@nixpkgs.nixlore.dev>
+References: <465986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465997/commits/e522acb58213e3d2b87c2a99e64fb59f2249abf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465986#issuecomment-3589983296
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/basnijholt/adaptive-lighting/releases/tag/v1.27.0
-https://github.com/basnijholt/adaptive-lighting/releases/tag/v1.28.0
----
- .../custom-components/adaptive_lighting/package.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix b/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix
-index 6a6fcf5e01ce..1847719d66e9 100644
---- a/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/adaptive_lighting/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "basnijholt";
-   domain = "adaptive_lighting";
--  version = "1.26.0";
-+  version = "1.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "basnijholt";
-     repo = "adaptive-lighting";
-     tag = "v${version}";
--    hash = "sha256-I8pay2cWj604PQxOBLkaWjcj56dtbaAiBCv6LQQM6XI=";
-+    hash = "sha256-FyDspw/Sk7h5Kh3lq17DmGbkJlVP0CLfAX0GL7DVF0k=";
-   };
- 
-   dependencies = [
-@@ -22,7 +22,7 @@ buildHomeAssistantComponent rec {
-   ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/basnijholt/adaptive-lighting/releases/tag/${version}";
-+    changelog = "https://github.com/basnijholt/adaptive-lighting/releases/tag/${src.tag}";
-     description = "Home Assistant Adaptive Lighting Plugin - Sun Synchronized Lighting";
-     homepage = "https://github.com/basnijholt/adaptive-lighting";
-     maintainers = with maintainers; [ mindstorms6 ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465986`
+Commit: `b86a7917bfa3317b1b49db39ccd3ff0e17f19cab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kdePackages.kdeconnect-kde
+- kdePackages.kdeconnect-kde.debug
+- kdePackages.kdeconnect-kde.dev
+- kdePackages.kdeconnect-kde.devtools
