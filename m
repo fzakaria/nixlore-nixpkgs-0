@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wstunnel: 10.5.0 -> 10.5.1
-Date: Fri, 28 Nov 2025 09:35:51 +0000
-Message-ID: <465891.patch.e669493b4110@nixpkgs.nixlore.dev>
-In-Reply-To: <465891@nixpkgs.nixlore.dev>
-References: <465891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woeusb-ng: migrate to pyproject and modernize packaging
+Date: Fri, 28 Nov 2025 09:36:51 +0000
+Message-ID: <465788.rc2571000415@nixpkgs.nixlore.dev>
+In-Reply-To: <465788.rc2570222075@nixpkgs.nixlore.dev>
+References: <465788@nixpkgs.nixlore.dev> <465788.rc2570222075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465891/commits/e669493b4110238a7f586e6a37e5bb5ce63f12c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465788#discussion_r2571000415
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ws/wstunnel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/wo/woeusb-ng/package.nix b/pkgs/by-name/wo/woeusb-ng/package.nix
+> @@ -38,13 +38,13 @@ buildPythonApplication rec {
+> [...]
+>      grub2
+> -    termcolor
+> -    wxpython
+> -    six
+> +    python3Packages.termcolor
+> +    python3Packages.wxpython
+> +    python3Packages.six
+>    ];
 
-diff --git a/pkgs/by-name/ws/wstunnel/package.nix b/pkgs/by-name/ws/wstunnel/package.nix
-index 90229c95b91d..b513fda7ce47 100644
---- a/pkgs/by-name/ws/wstunnel/package.nix
-+++ b/pkgs/by-name/ws/wstunnel/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wstunnel";
--  version = "10.5.0";
-+  version = "10.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "erebe";
-     repo = "wstunnel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z+hlmlvVXyt6tVl4HqTLmPHYLr7CtR055L6MHe+uhnc=";
-+    hash = "sha256-2KNqxhi5fFfw54iPKZrJF0G0q6I0uNWzdC81T19GyaE=";
-   };
- 
--  cargoHash = "sha256-n+0n+tLT0wbNXe/uVb8OJVXsgk16tL/hBIcvnW6OYzs=";
-+  cargoHash = "sha256-2A3t1l8iBSufBcl/IjZBJoPv3ZfKH2bdBQjnZxLWFBE=";
- 
-   cargoBuildFlags = [ "--package wstunnel-cli" ];
- 
+The bot is right
