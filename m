@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] tandoor-recipes: 2.3.3 -> 2.3.6, fix update script
-Date: Fri, 28 Nov 2025 09:36:08 +0000
-Message-ID: <465754.merged.1764322568@nixpkgs.nixlore.dev>
-In-Reply-To: <465754@nixpkgs.nixlore.dev>
-References: <465754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marge-bot: 0.18.0 -> 1.0.0
+Date: Fri, 28 Nov 2025 09:39:28 +0000
+Message-ID: <465673.c3588571139@nixpkgs.nixlore.dev>
+In-Reply-To: <465673@nixpkgs.nixlore.dev>
+References: <465673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465673#issuecomment-3588571139
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f6736cee05f58a960f5cf57888e9b28e322ee023.
+https://gitlab.com/marge-org/marge-bot/-/compare/0.18.0...1.0.0
