@@ -2,24 +2,33 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hovercraft: migrate to pyproject and modernize build inputs
 Date: Fri, 28 Nov 2025 00:26:39 +0000
-Message-ID: <465781.r3517164776@nixpkgs.nixlore.dev>
-In-Reply-To: <465781@nixpkgs.nixlore.dev>
-References: <465781@nixpkgs.nixlore.dev>
+Message-ID: <465781.rc2570181038@nixpkgs.nixlore.dev>
+In-Reply-To: <465781.patch.1576cb2a916f@nixpkgs.nixlore.dev>
+References: <465781@nixpkgs.nixlore.dev> <465781.patch.1576cb2a916f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465781#pullrequestreview-3517164776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465781#discussion_r2570181038
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/ho/hovercraft/package.nix b/pkgs/by-name/ho/hovercraft/package.nix
+> @@ -18,7 +18,9 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+> -  nativeCheckInputs = with python3Packages; [ manuel ];
+> +  build-system = [ python3Packages.setuptools ];
+> +
+> +  nativeCheckInputs = [ python3Packages.manuel ];
+>  
+>    dependencies = with python3Packages; [
+>      setuptools
 
-This PR modernizes the hovercraft package by migrating from the legacy `format = "setuptools"` to the more recent `pyproject = true` build approach. The changes align with current Nixpkgs Python packaging standards without modifying the package version or source.
+[nitpick] With the migration to `pyproject = true`, setuptools is now correctly specified in `build-system` for build-time use. However, it also appears in `dependencies` (line 26) which suggests a runtime dependency.
 
-- Replaces `format = "setuptools"` with `pyproject = true` and explicit `build-system` declaration
-- Normalizes `nativeCheckInputs` by removing the `with` pattern for clearer dependencies
-- Standardizes `maintainers` to use a list format
+If hovercraft uses setuptools features at runtime (like `pkg_resources`), keeping it in `dependencies` is correct. Otherwise, consider removing setuptools from `dependencies` as it's typically only needed at build time when using `pyproject = true`.
 
----
+You can verify if setuptools is needed at runtime by checking if the application imports from `setuptools` or `pkg_resources` during normal operation.
+```suggestion
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+```
