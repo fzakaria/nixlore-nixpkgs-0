@@ -1,19 +1,17 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "alex-robbins" <alex-robbins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats: replace remarshal with yj where possible
-Date: Fri, 28 Nov 2025 18:34:18 +0000
-Message-ID: <464514.c3590107373@nixpkgs.nixlore.dev>
-In-Reply-To: <464514@nixpkgs.nixlore.dev>
-References: <464514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shikane: Fix man page output path
+Date: Fri, 28 Nov 2025 22:28:04 +0000
+Message-ID: <464529.c3590638211@nixpkgs.nixlore.dev>
+In-Reply-To: <464529@nixpkgs.nixlore.dev>
+References: <464529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464514#issuecomment-3590107373
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464529#issuecomment-3590638211
+X-GitHub-Login: alex-robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We are using the old remarshal for yaml 1.1. For 1.2 we are using the new one.
+Actually this isn't quite right: the man page for `shikanectl` is still not available.
 
-Just to clarify, I noted [here](https://github.com/NixOS/nixpkgs/issues/465776#issuecomment-3587531459) that even the older remarshal version we're currently using for yaml 1.1 _can_ produce the desired output, but it requires passing `--yaml-style "|"`, which might remain true of the newer version also.
-
-Not sure what happens if multiple styles are desired for multi-line content in the same document though.
+I guess it isn't matched by the `./build/man/shikane.*` pattern that this commit uses. If there are no other files in that directory, I suppose that `./build/man/*` would be better.
