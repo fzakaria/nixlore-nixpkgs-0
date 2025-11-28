@@ -1,163 +1,82 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.accelerate: 1.11.0 -> 1.12.0
-Date: Fri, 28 Nov 2025 20:37:50 +0000
-Message-ID: <466028.c3590386923@nixpkgs.nixlore.dev>
-In-Reply-To: <466028@nixpkgs.nixlore.dev>
-References: <466028@nixpkgs.nixlore.dev>
+Subject: openssh: pkcs11 key enumeration fails with "pin required"
+Date: Fri, 28 Nov 2025 20:38:25 +0000
+Message-ID: <466049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466028#issuecomment-3590386923
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466049
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Beta (25.11)
 
-Command: `nixpkgs-review pr 466028`
-Commit: `3f7c9896de777571d9ab41c05d148c0b167203b3`
+### Describe the bug
 
----
-### `x86_64-linux`
+Observing exactly this bug after upgrading to NixOS 25.11: https://gitlab.archlinux.org/archlinux/packaging/packages/openssh/-/issues/23
+OpenSSH fails to enumerate pkcs11 keys, with "pin required" message (visible using `ssh -v`).
 
-  :x: 4 packages failed to build:
+### Steps to reproduce
 
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
+- Use a SSH key stored inside a PKCS11 device (such as Yubikey PIV).
+- Try to SSH to remote server with `-v` option.
 
-  :white_check_mark: 104 packages built:
+### Expected behaviour
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
-- open-webui
-- open-webui.dist
-- python312Packages.accelerate
-- python312Packages.accelerate.dist
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
-- python312Packages.argostranslate
-- python312Packages.argostranslate.dist
-- python312Packages.k-diffusion
-- python312Packages.k-diffusion.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.libretranslate
-- python312Packages.libretranslate.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llm-sentence-transformers
-- python312Packages.llm-sentence-transformers.dist
-- python312Packages.lm-eval
-- python312Packages.lm-eval.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.peacasso
-- python312Packages.peacasso.dist
-- python312Packages.peft
-- python312Packages.peft.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.stanza
-- python312Packages.stanza.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.translatehtml
-- python312Packages.translatehtml.dist
-- python312Packages.trl
-- python312Packages.trl.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.unstructured-inference
-- python312Packages.unstructured-inference.dist
-- python313Packages.accelerate
-- python313Packages.accelerate.dist
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
-- python313Packages.argostranslate
-- python313Packages.argostranslate.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llm-sentence-transformers
-- python313Packages.llm-sentence-transformers.dist
-- python313Packages.lm-eval
-- python313Packages.lm-eval.dist
-- python313Packages.manifest-ml
-- python313Packages.manifest-ml.dist
-- python313Packages.peacasso
-- python313Packages.peacasso.dist
-- python313Packages.peft
-- python313Packages.peft.dist
-- python313Packages.sentence-transformers
-- python313Packages.sentence-transformers.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.stanza
-- python313Packages.stanza.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.translatehtml
-- python313Packages.translatehtml.dist
-- python313Packages.trl
-- python313Packages.trl.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
-- tts
-- tts.dist
-- unstructured-api
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+SSH should be able to use the PKCS11 key. This was working in NixOS 25.05.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+debug3: process_add: add /nix/store/8ab57wrrv7ph4045c8cmg170w0p0l5hz-opensc-0.26.1/lib/opensc-pkcs11.so
+debug1: provider /nix/store/8ab57wrrv7ph4045c8cmg170w0p0l5hz-opensc-0.26.1/lib/opensc-pkcs11.so: manufacturerID <OpenSC Project> cryptokiVersion 2.20 libraryDescription <OpenSC smartcard framework> libraryVersion 0.26
+debug1: provider /nix/store/8ab57wrrv7ph4045c8cmg170w0p0l5hz-opensc-0.26.1/lib/opensc-pkcs11.so slot 0: label <SSH> manufacturerID <piv_II> model <PKCS#15 emulated> serial <redacted> flags 0x40d
+pin required
+debug1: pkcs11_provider_finalize: provider "/nix/store/8ab57wrrv7ph4045c8cmg170w0p0l5hz-opensc-0.26.1/lib/opensc-pkcs11.so" refcount 1 valid 1
+debug1: pkcs11_provider_unref: provider "/nix/store/8ab57wrrv7ph4045c8cmg170w0p0l5hz-opensc-0.26.1/lib/opensc-pkcs11.so" refcount 1
+debug1: pkcs11_add_provider: provider /nix/store/8ab57wrrv7ph4045c8cmg170w0p0l5hz-opensc-0.26.1/lib/opensc-pkcs11.so returned no keys
+debug1: pkcs11_add_provider: no keys; terminate helper
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.59, NixOS, 25.11 (Xantusia), 25.11.20251126.2fecba9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/lnikp51ffqsg336rhdph941jiyrf9bfz-source`
+
+### Notify maintainers
+
+@philiptaron @dasJ @Conni2461 @helsinki-Jo
 
 ---
 
-Error logs: `x86_64-linux`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-python312Packages.docling-ibm-models
-<pre>adding &#x27;docling_ibm_models/tableformer/utils/mem_monitor.py&#x27;
-adding &#x27;docling_ibm_models/tableformer/utils/utils.py&#x27;
-adding &#x27;docling_ibm_models-3.9.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;docling_ibm_models-3.9.1.dist-info/METADATA&#x27;
-adding &#x27;docling_ibm_models-3.9.1.dist-info/WHEEL&#x27;
-adding &#x27;docling_ibm_models-3.9.1.dist-info/top_level.txt&#x27;
-adding &#x27;docling_ibm_models-3.9.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built docling_ibm_models-3.9.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/docling_ibm_models-3.9.1...OK
-Repacking wheel as ./docling_ibm_models-3.9.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for docling_ibm_models-3.9.1-py3-none-any.whl
-  - pillow&lt;12.0.0,&gt;=10.0.0 not satisfied by version 12.0.0</pre>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/466049
