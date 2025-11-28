@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] refine: 0.6.0 -> 0.6.3
-Date: Fri, 28 Nov 2025 05:12:04 +0000
-Message-ID: <465465.merged.1764306724@nixpkgs.nixlore.dev>
-In-Reply-To: <465465@nixpkgs.nixlore.dev>
-References: <465465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowblade: set GDK_BACKEND=x11 and SDL_VIDEODRIVER=x11 as it doesn't support wayland
+Date: Fri, 28 Nov 2025 05:12:30 +0000
+Message-ID: <465503.c3587945849@nixpkgs.nixlore.dev>
+In-Reply-To: <465503@nixpkgs.nixlore.dev>
+References: <465503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465465
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465503#issuecomment-3587945849
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 858ef7ca230ce3cfa4cf88521355459abebabdc4.
+Successfully created backport PR for `release-25.11`:
+- #465839
