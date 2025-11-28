@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager-ssh: init at 1.4.2
-Date: Fri, 28 Nov 2025 06:31:45 +0000
-Message-ID: <465634.c3588081024@nixpkgs.nixlore.dev>
-In-Reply-To: <465634@nixpkgs.nixlore.dev>
-References: <465634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openai: 2.7.2 -> 2.8.1
+Date: Fri, 28 Nov 2025 06:33:54 +0000
+Message-ID: <465713.closed.1764311634@nixpkgs.nixlore.dev>
+In-Reply-To: <465713@nixpkgs.nixlore.dev>
+References: <465713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465634#issuecomment-3588081024
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465713
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainer entry should _precede_ newly added content. Rebase this branch in two commits: new maintainer entry, then new package
+Closed without merging.
