@@ -1,40 +1,44 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] cosmic-bg: 1.0.0-beta.7 -> 1.0.0-beta.8
-Date: Fri, 28 Nov 2025 13:38:27 +0000
-Message-ID: <465945.patch.cbd4d1feaa59@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] cosmic-comp: 1.0.0-beta.7 -> 1.0.0-beta.8
+Date: Fri, 28 Nov 2025 13:38:28 +0000
+Message-ID: <465945.patch.e127ef5d3f40@nixpkgs.nixlore.dev>
 In-Reply-To: <465945@nixpkgs.nixlore.dev>
 References: <465945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/cbd4d1feaa598d92157071f993138859ab826fb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/e127ef5d3f40c01c69f1dfd665c58878d7f0ef25
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-bg/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
+Diff: https://github.com/pop-os/cosmic-comp/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
 ---
- pkgs/by-name/co/cosmic-bg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-comp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
-index 801e3ec0ba06..98e5eebbe1c0 100644
---- a/pkgs/by-name/co/cosmic-bg/package.nix
-+++ b/pkgs/by-name/co/cosmic-bg/package.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
+index 6283fd14850a..28508219b387 100644
+--- a/pkgs/by-name/co/cosmic-comp/package.nix
++++ b/pkgs/by-name/co/cosmic-comp/package.nix
+@@ -20,17 +20,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-bg";
+   pname = "cosmic-comp";
 -  version = "1.0.0-beta.7";
 +  version = "1.0.0-beta.8";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-bg";
+     repo = "cosmic-comp";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-RPVPiMEwMh4DRixaC8A4oK9KzGIbi2CFlVAthICalt0=";
-+    hash = "sha256-xChEpJFxilcJW07VgGiy8LNjDdjxbpBtYLEemrxp/2g=";
+-    hash = "sha256-qE+m/LEe1ky+7A4PAzQrhZyguRsCID7IFwCx/yriYQE=";
++    hash = "sha256-MyE2C7oUMSIkNn03am/ytc1/oJITsAO7Ok3XV231EmA=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-xaA0qwOxT/RNyUXOazJeO8oVR5pzxW15KFZ+IrWsL5o=";
++  cargoHash = "sha256-qlfCCHqjKX72hVj5Bgh1wKT7pMsy5vG1VEIqJk4prR8=";
+ 
+   separateDebugInfo = true;
+ 
