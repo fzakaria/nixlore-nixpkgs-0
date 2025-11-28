@@ -1,33 +1,30 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system.build.images: warn if system.build.image is defined...
-Date: Fri, 28 Nov 2025 17:07:38 +0000
-Message-ID: <465102.rc2572175448@nixpkgs.nixlore.dev>
-In-Reply-To: <465102.rc2572069612@nixpkgs.nixlore.dev>
-References: <465102@nixpkgs.nixlore.dev> <465102.rc2572069612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neo4j_4: init at 4.4.46
+Date: Fri, 28 Nov 2025 18:23:25 +0000
+Message-ID: <465533.rc2572278413@nixpkgs.nixlore.dev>
+In-Reply-To: <465533.patch.f8c1763f4541@nixpkgs.nixlore.dev>
+References: <465533@nixpkgs.nixlore.dev> <465533.patch.f8c1763f4541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465102#discussion_r2572175448
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465533#discussion_r2572278413
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
-> @@ -81,22 +81,30 @@ in
+> diff --git a/pkgs/by-name/ne/neo4j_4/package.nix b/pkgs/by-name/ne/neo4j_4/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> -          inherit config filePath;
-> -        };
-> -      }
-> -    ) imageConfigs
-> -  );
-> +  config.image.modules = imageModules;
-> +  config.system.build.images =
-> +    lib.warnIf (config.system.build ? image)
+> +        --set JAVA_HOME ${openjdk11}
+> +    done
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Highly scalable, robust (fully ACID) native graph database";
+> +    homepage = "https://neo4j.com";
+> +    changelog = "https://neo4j.com/release-notes/database/neo4j-4.4.46";
 
-All "image builders" in nixpkgs, as defined by `imageModules`, and a few others (e.g. systemd-repart) do expose that attribute. It is used by e.g. `nixos-rebuild build-image`. 
-
-The problem here is that those images do generally not compose. I.e. if your closure already includes, say, `google-compute-image.nix` and you want to build `system.build.images.amazon`, not only `system.build.images` would collide but many others (i.e. `fileSystems`) as well.
-
-Still, if you are only interested in a single image, you'd probably continue to just import e.g. `google-compute-image` into your closure. We still want to support that, but warn users if they use system.build.images in the very same closure.
-
-Does that make sense?
+do not set the version static, do it like this:
+```nix
+changelog = "https://neo4j.com/release-notes/database/neo4j-${finalAttrs.version}";
+```
