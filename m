@@ -1,67 +1,213 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
-Date: Fri, 28 Nov 2025 15:27:09 +0000
-Message-ID: <465963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/cockpit: add plugin system
+Date: Fri, 28 Nov 2025 15:27:10 +0000
+Message-ID: <465963.patch.f8ba1757c62d@nixpkgs.nixlore.dev>
+In-Reply-To: <465963@nixpkgs.nixlore.dev>
+References: <465963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963/commits/f8ba1757c62df450eacf549740ed8fa5b45de973
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Package cockpit-zfs.
-Because of how Cockpit works currently, I had to patch all the calls to any binary in the code, which I think is not the cleanest package possible, but doing it in another way would require modifying Cockpit itself.
-
-Currently, Cockpit discovers its plugins by checking /run/current-system/sw/share/cockpit.
-Then it serves the HTML/CSS/JS code to the client, and this JS code is calling Cockpit (the service) to spawn some commands.
-So we want not to patch the cockpit app; we would need to add the command to the path of the cockpit service, which is currently not possible.
-
-However, adding a plugins option to the Cockpit module has been mentioned at #447043
-
-https://github.com/user-attachments/assets/10b1547c-ad0e-42d7-a366-7bf41d7caa93
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/monitoring/cockpit.nix | 40 +++++++++--
+ nixos/tests/cockpit.nix                       | 69 +++++++++++++++++++
+ pkgs/by-name/co/cockpit/package.nix           |  6 +-
+ 3 files changed, 106 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@lucasew
-@andre4ik3
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465963
-base-commit: 0dd301cfa2ecff382d438dd62f190bdb3db8105c
+diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
+index 706574ca8296..8a7192f635eb 100644
+--- a/nixos/modules/services/monitoring/cockpit.nix
++++ b/nixos/modules/services/monitoring/cockpit.nix
+@@ -25,11 +25,24 @@ in
+         default = [ "cockpit" ];
+       };
+ 
++      plugins = lib.mkOption {
++        type = types.listOf types.package;
++        default = [ ];
++        description = ''
++          List of cockpit plugins.
++
++          This add the passthru.cockpitPath of the packages to the systemd cockpit service.
++        '';
++        example = lib.literalExpression ''
++          [
++            pkgs.cockpit-zfs
++          ]
++        '';
++      };
++
+       allowed-origins = lib.mkOption {
+         type = types.listOf types.str;
+-
+         default = [ ];
+-
+         description = ''
+           List of allowed origins.
+ 
+@@ -71,11 +84,6 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    # expose cockpit-bridge system-wide
+-    environment.systemPackages = [ cfg.package ];
+-
+-    # allow cockpit to find its plugins
+-    environment.pathsToLink = [ "/share/cockpit" ];
+ 
+     environment.etc = {
+       # generate cockpit settings
+@@ -90,6 +98,24 @@ in
+         enable = cfg.showBanner;
+         source = "/run/cockpit/issue";
+       };
++
++      # Add plugins in discoverable folder
++      "cockpit/share/cockpit".source = "${
++        pkgs.buildEnv {
++          name = "cockpit-plugins";
++          paths = cfg.plugins ++ [ cfg.package ];
++          pathsToLink = [ "/share/cockpit" ];
++        }
++      }/share/cockpit";
++
++      # Add plugins dependencies
++      "cockpit/bin".source = "${
++        pkgs.buildEnv {
++          name = "cockpit-path";
++          paths = lib.concatMap (p: p.passthru.cockpitPath or [ ]) cfg.plugins;
++          pathsToLink = [ "/bin" ];
++        }
++      }/bin";
+     };
+ 
+     security.pam.services.cockpit = {
+diff --git a/nixos/tests/cockpit.nix b/nixos/tests/cockpit.nix
+index b05c4b4dc93d..6144450d3469 100644
+--- a/nixos/tests/cockpit.nix
++++ b/nixos/tests/cockpit.nix
+@@ -3,6 +3,63 @@
+ let
+   user = "alice"; # from ./common/user-account.nix
+   password = "foobar"; # from ./common/user-account.nix
++
++  # A minimal Cockpit plugin that runs `hello` and displays the output
++  # This tests that the cockpitPath mechanism works correctly
++  helloPlugin =
++    pkgs.runCommand "cockpit-hello-test" { } ''
++      mkdir -p $out/share/cockpit/hello-test
++
++      cat > $out/share/cockpit/hello-test/manifest.json << 'EOF'
++      {
++        "name": "hello-test",
++        "menu": {
++          "index": {
++            "label": "Hello Test",
++            "order": 100
++          }
++        }
++      }
++      EOF
++
++      cat > $out/share/cockpit/hello-test/index.html << 'EOF'
++      <!DOCTYPE html>
++      <html>
++      <head>
++        <title>Hello Test</title>
++        <meta charset="utf-8">
++        <script src="../base1/cockpit.js"></script>
++      </head>
++      <body>
++        <h1>Hello Test Plugin</h1>
++        <div id="output">Loading...</div>
++        <script src="test.js"></script>
++      </body>
++      </html>
++      EOF
++
++      cat > $out/share/cockpit/hello-test/test.js << 'EOF'
++      (function() {
++        var output = document.getElementById("output");
++
++        if (typeof cockpit === "undefined") {
++          output.innerText = "FAILED: cockpit.js not loaded";
++          return;
++        }
++
++        cockpit.spawn(["hello"], { err: "message" })
++          .then(function(data) {
++            output.innerText = "SUCCESS: " + data;
++          })
++          .catch(function(error) {
++            output.innerText = "FAILED: " + (error ? error.message : "unknown error");
++          });
++      })();
++      EOF
++    ''
++    // {
++      passthru.cockpitPath = [ pkgs.hello ];
++    };
+ in
+ {
+   name = "cockpit";
+@@ -22,6 +79,7 @@ in
+           enable = true;
+           port = 7890;
+           openFirewall = true;
++          plugins = [ helloPlugin ];
+           allowed-origins = [
+             "https://server:${toString config.services.cockpit.port}"
+           ];
+@@ -129,6 +187,17 @@ in
+                   assert '/nonexistent' not in driver.page_source
+                   assert len(driver.find_elements(By.CSS_SELECTOR, '#machine-reconnect')) == 0
+ 
++                  log("Checking plugin path")
++                  driver.get("https://server:7890/hello-test")
++                  sleep(2)
++                  for iframe in driver.find_elements(By.TAG_NAME, "iframe"):
++                      if "hello-test" in (iframe.get_attribute("src") or ""):
++                          driver.switch_to.frame(iframe)
++                          break
++                  text = driver.find_element(By.ID, "output").text
++                  sleep(1)
++                  assert "SUCCESS: Hello, world!" in text, f"Plugin failed: {text}"
++
+                   driver.close()
+                 '';
+           in
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index 54dc46b58035..b7e58b076a6e 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -36,6 +36,7 @@
+   sscg,
+   systemd,
+   udev,
++  util-linux,
+   xmlto,
+   # Enables lightweight NixOS branding, replacing the default Cockpit icons
+   withBranding ? true,
+@@ -167,7 +168,7 @@ stdenv.mkDerivation (finalAttrs: {
+   configureFlags = [
+     "--enable-prefix-only=yes"
+     "--disable-pcp" # TODO: figure out how to package its dependency
+-    "--with-default-session-path=/run/wrappers/bin:/run/current-system/sw/bin"
++    "--with-default-session-path=${placeholder "out"}/bin:/etc/cockpit/bin:${util-linux}/bin:/run/wrappers/bin:/run/current-system/sw/bin"
+     "--with-admin-group=root" # TODO: really? Maybe "wheel"?
+   ];
+ 
+@@ -191,7 +192,8 @@ stdenv.mkDerivation (finalAttrs: {
+     for binary in $out/bin/cockpit-bridge $out/libexec/cockpit-askpass; do
+       chmod +x $binary
+       wrapProgram $binary \
+-        --prefix PYTHONPATH : $out/${python3Packages.python.sitePackages}
++        --prefix PYTHONPATH : $out/${python3Packages.python.sitePackages} \
++        --prefix XDG_DATA_DIRS : /etc/cockpit/share # Cockpit apps will be stored at /etc/cockpit/share/cockpit/ (managed by Cockpit nixos service)
+     done
+ 
+     patchShebangs $out/share/cockpit/issue/update-issue
