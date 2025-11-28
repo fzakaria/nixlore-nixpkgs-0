@@ -1,89 +1,71 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.georss-client: modernize
-Date: Fri, 28 Nov 2025 18:56:18 +0000
-Message-ID: <466023.patch.b77990fcea2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.georss-client: 0.18 -> 0.19
+Date: Fri, 28 Nov 2025 18:56:19 +0000
+Message-ID: <466023.patch.3f05c79a6a92@nixpkgs.nixlore.dev>
 In-Reply-To: <466023@nixpkgs.nixlore.dev>
 References: <466023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466023/commits/b77990fcea2ddba86dc8696ba7dd6b7d5652abb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466023/commits/3f05c79a6a9268160940cbacf43f8b775453929f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3dd9929761230a0359b4d3ec0d3517d4d02dd4db)
+CHANGELOG: https://github.com/exxamalte/python-georss-client/releases/tag/v0.19
+DIFF: https://github.com/exxamalte/python-georss-client/compare/v0.18...v0.19
+(cherry picked from commit f4eea1d87cee11a20be99b6b9efd5f116d1f5332)
 ---
- .../python-modules/georss-client/default.nix  | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ .../python-modules/georss-client/default.nix         | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/georss-client/default.nix b/pkgs/development/python-modules/georss-client/default.nix
-index 77660982bcaf..3f82bec578e0 100644
+index 3f82bec578e0..48df41452ef1 100644
 --- a/pkgs/development/python-modules/georss-client/default.nix
 +++ b/pkgs/development/python-modules/georss-client/default.nix
-@@ -1,14 +1,19 @@
- {
-   lib,
-   buildPythonPackage,
+@@ -7,32 +7,31 @@
+   setuptools,
+ 
+   # dependencies
 -  dateparser,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  dateparser,
    haversine,
--  pytestCheckHook,
--  pythonOlder,
++  python-dateutil,
    requests,
--  setuptools,
    xmltodict,
-+
-+  # tests
-+  pytestCheckHook,
+ 
+-  # tests
++  # testing
+   pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-@@ -16,8 +21,6 @@ buildPythonPackage rec {
-   version = "0.18";
+   pname = "georss-client";
+-  version = "0.18";
++  version = "0.19";
    pyproject = true;
- 
--  disabled = pythonOlder "3.8";
 -
    src = fetchFromGitHub {
      owner = "exxamalte";
      repo = "python-georss-client";
-@@ -25,25 +28,25 @@ buildPythonPackage rec {
-     hash = "sha256-KtndXsNvmjSGwqfKqkGAimHbapIC3I0yi4JuDh6cMzs=";
+     tag = "v${version}";
+-    hash = "sha256-KtndXsNvmjSGwqfKqkGAimHbapIC3I0yi4JuDh6cMzs=";
++    hash = "sha256-+CmauNb+5mDbZXQCd8ZxZCz6FSfEPAnktkMjvQueiO0=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+   build-system = [ setuptools ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-+    dateparser
-     haversine
--    xmltodict
-     requests
+   dependencies = [
 -    dateparser
-+    xmltodict
+     haversine
++    python-dateutil
+     requests
+     xmltodict
    ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+@@ -42,7 +41,6 @@ buildPythonPackage rec {
    pythonImportsCheck = [ "georss_client" ];
  
--  meta = with lib; {
-+  meta = {
-     broken = lib.versionAtLeast xmltodict.version "1";
+   meta = {
+-    broken = lib.versionAtLeast xmltodict.version "1";
      description = "Python library for accessing GeoRSS feeds";
      homepage = "https://github.com/exxamalte/python-georss-client";
      changelog = "https://github.com/exxamalte/python-georss-client/releases/tag/${src.tag}";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
