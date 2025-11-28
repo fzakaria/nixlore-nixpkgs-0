@@ -1,56 +1,30 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ollama: remove `acceleration` option in favor of setting `package`
-Date: Fri, 28 Nov 2025 17:36:02 +0000
-Message-ID: <466004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ollama-cpu: init
+Date: Fri, 28 Nov 2025 17:36:03 +0000
+Message-ID: <466004.patch.778cc3144c13@nixpkgs.nixlore.dev>
+In-Reply-To: <466004@nixpkgs.nixlore.dev>
+References: <466004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466004/commits/778cc3144c1362eaaf2d65e3ef95d058c509f7f7
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the `acceleration` option. Setting `services.ollama.package` should have always been how the hardware acceleration was selected; it's more flexible, and more consistent with other modules. The `acceleration` option's implementation makes it impossible to use an unstable acceleration option in a stable `services.ollama` module; the module itself must be overridden with the unstable module, which is quite inconvenient, not user friendly, and not a widely known process.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-    - `nix build -f default.nix ollama.tests`
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466004
-base-commit: 3635c3da55f74817efb43d4af48083d3aaade903
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 594372aac537..6e8debd51e9b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -390,6 +390,7 @@ with pkgs;
+ 
+   oletools = with python3.pkgs; toPythonApplication oletools;
+ 
++  ollama-cpu = callPackage ../by-name/ol/ollama/package.nix { acceleration = false; };
+   ollama-rocm = callPackage ../by-name/ol/ollama/package.nix { acceleration = "rocm"; };
+   ollama-cuda = callPackage ../by-name/ol/ollama/package.nix { acceleration = "cuda"; };
+   ollama-vulkan = callPackage ../by-name/ol/ollama/package.nix { acceleration = "vulkan"; };
