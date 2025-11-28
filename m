@@ -1,21 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Philip Kannegaard Hayes" <philiphayes9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] util-linux: fix error message sourcing bash completions
-Date: Fri, 28 Nov 2025 22:37:49 +0000
-Message-ID: <466084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: fix error message sourcing bash completions
+Date: Fri, 28 Nov 2025 22:37:50 +0000
+Message-ID: <466084.patch.e534c79baab5@nixpkgs.nixlore.dev>
+In-Reply-To: <466084@nixpkgs.nixlore.dev>
+References: <466084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466084/commits/e534c79baab50030f0a32f3361bc22d5802bafab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #465860.
+`util-linux.bin` is accidentally copying over a Makefile into its
+`share/bash-completion/completions/` output directory, which leads to
+these annoying error messages when opening a new shell:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+```
+-bash: /run/current-system/sw/share/bash-completion/completions/Makemodule.am: line 198: syntax error near unexpected token `else'
+-bash: /run/current-system/sw/share/bash-completion/completions/Makemodule.am: line 198: `else'
+```
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+We'll fix the issue by removing the `Makemodule.am` file before it gets
+copied over.
 
+(cherry picked from commit e17130a3fef33c5d9869887ffcea3c26714514a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466084
-base-commit: 9f854dd285bbf3b939d80bc51a547200dd50a8fe
+ pkgs/by-name/ut/util-linux/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index 6b5a028ca029..cd354611f9ac 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -178,6 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -svf "$bin/bin/hexdump" "$bin/bin/hd"
+     ln -svf "$man/share/man/man1/hexdump.1" "$man/share/man/man1/hd.1"
+ 
++    rm -f bash-completion/Makemodule.am
+     installShellCompletion --bash bash-completion/*
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
