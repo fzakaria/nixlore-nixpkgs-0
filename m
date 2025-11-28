@@ -1,60 +1,49 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bisq2: 2.1.7 -> 2.1.9
-Date: Fri, 28 Nov 2025 19:32:48 +0000
-Message-ID: <466032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bisq2: 2.1.7 -> 2.1.9
+Date: Fri, 28 Nov 2025 19:32:49 +0000
+Message-ID: <466032.patch.9783b9b66633@nixpkgs.nixlore.dev>
+In-Reply-To: <466032@nixpkgs.nixlore.dev>
+References: <466032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466032/commits/9783b9b66633de73c3dd53eaae0d8828df1fa3d0
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates bisq2 from version 2.1.7 to 2.1.9. See release notes:
-
-- https://github.com/bisq-network/bisq2/releases/tag/v2.1.8
-- https://github.com/bisq-network/bisq2/releases/tag/v2.1.9
-
-No major changes were necessary.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bisq2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466032
-base-commit: daee2a58b52342c4ce4feea9aeb16b0b4357080a
+diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
+index 6e8e2073dc0c..6118b432d20d 100644
+--- a/pkgs/by-name/bi/bisq2/package.nix
++++ b/pkgs/by-name/bi/bisq2/package.nix
+@@ -24,7 +24,7 @@
+ }:
+ 
+ let
+-  version = "2.1.7";
++  version = "2.1.9";
+ 
+   jdk = zulu25.override { enableJavaFX = true; };
+ 
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: rec {
+   # nixpkgs-update: no auto update
+   src = fetchurl {
+     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb";
+-    hash = "sha256-kNQbTZoHFR2qFw/Jjc9iaEews/oUOYoJanmbVH/vs44=";
++    hash = "sha256-E7GV4YGbF0Nj6aWVqJNUUpwLH1G5v5bEQamHP7OUzQY=";
+ 
+     # Verify the upstream Debian package prior to extraction.
+     # See https://bisq.wiki/Bisq_2#Installation
+@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: rec {
+ 
+   signature = fetchurl {
+     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb.asc";
+-    hash = "sha256-Cl9EIp+ycD8Tp/bx5dXQK206jZzrYJkI/U9ItfXDRWw=";
++    hash = "sha256-bNZNRbm9uNGfLzGvshXNaRLUNX38Uz58GGy6WqJwV1E=";
+   };
+ 
+   nativeBuildInputs = [
