@@ -1,32 +1,17 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_19: 1.19.3 -> 1.19.4
-Date: Fri, 28 Nov 2025 16:20:52 +0000
-Message-ID: <465974.patch.ffd43209df01@nixpkgs.nixlore.dev>
-In-Reply-To: <465974@nixpkgs.nixlore.dev>
-References: <465974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.13.10 -> 0.13.12
+Date: Fri, 28 Nov 2025 16:20:53 +0000
+Message-ID: <465883.c3589851174@nixpkgs.nixlore.dev>
+In-Reply-To: <465883@nixpkgs.nixlore.dev>
+References: <465883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465974/commits/ffd43209df013641907bff94e4edac5ba0d2b742
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465883#issuecomment-3589851174
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elixir-lang/elixir/releases/tag/v1.19.4
----
- pkgs/development/interpreters/elixir/1.19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Could you update to 0.13.12 directly? It just came out
 
-diff --git a/pkgs/development/interpreters/elixir/1.19.nix b/pkgs/development/interpreters/elixir/1.19.nix
-index da8d3dcc0f1b..b7979d498f9c 100644
---- a/pkgs/development/interpreters/elixir/1.19.nix
-+++ b/pkgs/development/interpreters/elixir/1.19.nix
-@@ -1,6 +1,6 @@
- import ./generic-builder.nix {
--  version = "1.19.3";
--  hash = "sha256-hO9dggp9qQu9RhDSdzUtTGjHBDXpf92JeWWcDOwOsPg=";
-+  version = "1.19.4";
-+  hash = "sha256-lJC/xXkVIsX6AgL3ynU6C9AncBDwHPsUGxyYlTRdaMY=";
-   # https://hexdocs.pm/elixir/1.19.0-rc.1/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
-   minimumOTPVersion = "26";
-   maximumOTPVersion = "28";
+Done
