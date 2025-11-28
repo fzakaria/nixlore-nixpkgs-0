@@ -1,15 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.3.3 -> 1.4.0
-Date: Fri, 28 Nov 2025 10:05:23 +0000
-Message-ID: <465833.c3588660302@nixpkgs.nixlore.dev>
-In-Reply-To: <465833@nixpkgs.nixlore.dev>
-References: <465833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nxwitness-client: 6.0.3.40736 -> 6.0.6.41837
+Date: Fri, 28 Nov 2025 10:05:37 +0000
+Message-ID: <465895.merged.1764324337@nixpkgs.nixlore.dev>
+In-Reply-To: <465895@nixpkgs.nixlore.dev>
+References: <465895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465833#issuecomment-3588660302
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465895
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 89aacc0eef8538733da01781b1b59c409bda8ce9.
