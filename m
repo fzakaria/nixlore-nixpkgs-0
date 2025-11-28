@@ -1,31 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdvdread: 6.1.3 -> 7.0.1
-Date: Fri, 28 Nov 2025 12:31:43 +0000
-Message-ID: <465923.rc2571520547@nixpkgs.nixlore.dev>
-In-Reply-To: <465923.rc2571472645@nixpkgs.nixlore.dev>
-References: <465923@nixpkgs.nixlore.dev> <465923.rc2571472645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fut: init at 3.2.13
+Date: Fri, 28 Nov 2025 12:36:13 +0000
+Message-ID: <465926.c3589180352@nixpkgs.nixlore.dev>
+In-Reply-To: <465926@nixpkgs.nixlore.dev>
+References: <465926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465923#discussion_r2571520547
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465926#issuecomment-3589180352
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdvdread/default.nix b/pkgs/development/libraries/libdvdread/default.nix
-> @@ -2,21 +2,31 @@
-> [...]
-> -  version = "6.1.3";
-> +  version = "7.0.1";
->  
->    src = fetchurl {
-> -    url = "http://get.videolan.org/libdvdread/${version}/${pname}-${version}.tar.bz2";
-> -    sha256 = "sha256-zjVFSZeiCMvlDpEjLw5z+xrDRxllgToTuHMKjxihU2k=";
-> +    url = "http://get.videolan.org/libdvdread/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
-> +    sha256 = "sha256-Lj4EowXBXDljqgOuG5qDwdI5iAAD/PPd6YbTlDNV1Ac=";
+## `nixpkgs-review` result
 
-Hi,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks have miss that.
+Command: `nixpkgs-review pr 465926`
+Commit: `ccfd3a03d442e8a8012493013ed9be83effaa2c0`
 
-Best Regards
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fut
