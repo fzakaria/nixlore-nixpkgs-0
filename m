@@ -1,19 +1,27 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "42LoCo42" <42LoCo42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neo4j_4: init at 4.4.46
-Date: Fri, 28 Nov 2025 18:52:58 +0000
-Message-ID: <465533.c3590138011@nixpkgs.nixlore.dev>
-In-Reply-To: <465533@nixpkgs.nixlore.dev>
-References: <465533@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 18:53:40 +0000
+Message-ID: <465533.rc2572312659@nixpkgs.nixlore.dev>
+In-Reply-To: <465533.rc2572278413@nixpkgs.nixlore.dev>
+References: <465533@nixpkgs.nixlore.dev> <465533.rc2572278413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465533#issuecomment-3590138011
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465533#discussion_r2572312659
+X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Besides the nitpicks and improvements neo4j fails to start for me:
-> 
-> Yep, that's to be expected. To actually run Neo4j, one must at least set NEO4J_HOME to a writable directory. I might add a corresponding NixOS module or adapt the one we currently have to also support this edition.
+> diff --git a/pkgs/by-name/ne/neo4j_4/package.nix b/pkgs/by-name/ne/neo4j_4/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +        --set JAVA_HOME ${openjdk11}
+> +    done
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Highly scalable, robust (fully ACID) native graph database";
+> +    homepage = "https://neo4j.com";
+> +    changelog = "https://neo4j.com/release-notes/database/neo4j-4.4.46";
 
-at least add a comment then, I'm not sure what the correct procedure here is, is it the same case with the regular neo4j package?
+Done!
