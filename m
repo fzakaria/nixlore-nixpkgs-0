@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.17 -> 1.4.18
-Date: Fri, 28 Nov 2025 19:44:31 +0000
-Message-ID: <465073.c3590220832@nixpkgs.nixlore.dev>
-In-Reply-To: <465073@nixpkgs.nixlore.dev>
-References: <465073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.2.18 -> 1.2.20
+Date: Fri, 28 Nov 2025 19:44:32 +0000
+Message-ID: <465300.c3590220870@nixpkgs.nixlore.dev>
+In-Reply-To: <465300@nixpkgs.nixlore.dev>
+References: <465300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465073#issuecomment-3590220832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465300#issuecomment-3590220870
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
