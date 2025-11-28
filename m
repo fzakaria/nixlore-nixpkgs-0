@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "komar007" <komar007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system.build.images: warn if system.build.image is defined...
-Date: Fri, 28 Nov 2025 16:07:09 +0000
-Message-ID: <465102.rc2572069612@nixpkgs.nixlore.dev>
-In-Reply-To: <465102.patch.c0da60564f2b@nixpkgs.nixlore.dev>
-References: <465102@nixpkgs.nixlore.dev> <465102.patch.c0da60564f2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] marksman: 2024-12-18 -> 2025-11-30
+Date: Fri, 28 Nov 2025 16:11:49 +0000
+Message-ID: <465158.c3589829646@nixpkgs.nixlore.dev>
+In-Reply-To: <465158@nixpkgs.nixlore.dev>
+References: <465158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465102#discussion_r2572069612
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465158#issuecomment-3589829646
+X-GitHub-Login: komar007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
-> @@ -81,22 +81,30 @@ in
-> [...]
-> -          inherit config filePath;
-> -        };
-> -      }
-> -    ) imageConfigs
-> -  );
-> +  config.image.modules = imageModules;
-> +  config.system.build.images =
-> +    lib.warnIf (config.system.build ? image)
+> Hey @komar007, nice first contribution. Two things I would add is implementing `finalAttrs` and also replacing the `tests.version` with `versionCheckHook` - you can find a bunch of examples in my recent PRs.
 
-I don't understand, how is it possible to assign value to `system.build.image`?
+Hi!
+
+I submitted this PR but then I saw that marksman updates are automatic, right?. In fact this PR is just a result of running update.sh which I then assumed is performed by a bot. So I guess it's irrelevant.
