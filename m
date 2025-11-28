@@ -1,19 +1,15 @@
-From: "erooke" <erooke@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-gen-files: 0.5.0 -> 0.6.0
-Date: Fri, 28 Nov 2025 00:11:47 +0000
-Message-ID: <464384.r3517144533@nixpkgs.nixlore.dev>
-In-Reply-To: <464384@nixpkgs.nixlore.dev>
-References: <464384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper, libswell: fix directory opening
+Date: Fri, 28 Nov 2025 01:15:37 +0000
+Message-ID: <464248.c3587633808@nixpkgs.nixlore.dev>
+In-Reply-To: <464248@nixpkgs.nixlore.dev>
+References: <464248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464384#pullrequestreview-3517144533
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464248#issuecomment-3587633808
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good
-
-Reviewed-by: erooke <erooke@users.noreply.github.com>
+7.55 was just released with a fix!!
