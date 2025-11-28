@@ -1,27 +1,19 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "InvalidFunction0" <InvalidFunction0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slimevr-server: init
-Date: Fri, 28 Nov 2025 21:12:26 +0000
-Message-ID: <466042.rc2572520238@nixpkgs.nixlore.dev>
-In-Reply-To: <466042.patch.d142f89e6772@nixpkgs.nixlore.dev>
-References: <466042@nixpkgs.nixlore.dev> <466042.patch.d142f89e6772@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnome-shell
+Date: Fri, 28 Nov 2025 21:13:09 +0000
+Message-ID: <465940.c3590488688@nixpkgs.nixlore.dev>
+In-Reply-To: <465940@nixpkgs.nixlore.dev>
+References: <465940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466042#discussion_r2572520238
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465940#issuecomment-3590488688
+X-GitHub-Login: InvalidFunction0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/slimevr-server.nix b/nixos/modules/services/hardware/slimevr-server.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +      after = [ "network-online.target" ];
-> +      wants = [ "network-online.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        ExecStart = "${cfg.ackage}/bin/slimevr-server run";
+My configuration is at https://github.com/invalidfunction0/nixos. Be warned it is a MESS because I'm in the middle of refactoring it all.
 
-thx
+The only package that requires webkitgtk according to `nix-store -q --referrers` is `gnome-shell`.
+
+Here is the full [error log](https://github.com/user-attachments/files/23829653/errorlog.txt)
