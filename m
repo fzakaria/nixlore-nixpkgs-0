@@ -1,27 +1,51 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
-Date: Fri, 28 Nov 2025 10:48:37 +0000
-Message-ID: <462407.rc2571242795@nixpkgs.nixlore.dev>
-In-Reply-To: <462407.rc2547487929@nixpkgs.nixlore.dev>
-References: <462407@nixpkgs.nixlore.dev> <462407.rc2547487929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toolblex: init at 0.17
+Date: Fri, 28 Nov 2025 13:35:18 +0000
+Message-ID: <462355.c3589370920@nixpkgs.nixlore.dev>
+In-Reply-To: <462355@nixpkgs.nixlore.dev>
+References: <462355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407#discussion_r2571242795
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462355#issuecomment-3589370920
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3211,9 +3211,9 @@ with pkgs;
-> [...]
->    nixnote2 = libsForQt5.callPackage ../applications/misc/nixnote2 { };
->  
-> -  nodejs = nodejs_22;
-> -  nodejs-slim = nodejs-slim_22;
-> -  corepack = corepack_22;
-> +  nodejs = nodejs_24;
-> +  nodejs-slim = nodejs-slim_24;
-> +  corepack = corepack_24;
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/pull/455502 has merged, you need to rebase
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 462355`
+Commit: [`dab251aade00fc6a78e3993f2851814ad8471ac0`](https://github.com/NixOS/nixpkgs/commit/dab251aade00fc6a78e3993f2851814ad8471ac0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dab251aade00fc6a78e3993f2851814ad8471ac0..pull/462355/head))
+Merge: [`39401c0cd3dfc7d4b46541fa815b76b5deee2e6c`](https://github.com/NixOS/nixpkgs/commit/39401c0cd3dfc7d4b46541fa815b76b5deee2e6c)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19765042018
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- toolblex
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- toolblex
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- toolblex
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- toolblex
