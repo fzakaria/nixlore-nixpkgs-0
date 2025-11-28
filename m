@@ -1,15 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh: pkcs11 key enumeration fails with "pin required"
-Date: Fri, 28 Nov 2025 20:39:38 +0000
-Message-ID: <466049.c3590391727@nixpkgs.nixlore.dev>
-In-Reply-To: <466049@nixpkgs.nixlore.dev>
-References: <466049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] eslint: add mdaniels5757 as comaintainer
+Date: Fri, 28 Nov 2025 20:39:45 +0000
+Message-ID: <466050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466049#issuecomment-3590391727
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @numinit also and @scottstephens
+Bot-based backport to `release-25.11`, triggered by a label in #465970.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466050
+base-commit: d181b04c4c2282287ceb77bbe2d5f2e44d205042
