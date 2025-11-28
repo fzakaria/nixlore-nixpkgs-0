@@ -1,21 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MidAutumnMoon" <me@418.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/zram-as-tmp: fix boot failure caused by e2fsprogs not available
-Date: Fri, 28 Nov 2025 13:05:22 +0000
-Message-ID: <465934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zram-as-tmp: fix boot failure caused by e2fsprogs not available
+Date: Fri, 28 Nov 2025 13:05:23 +0000
+Message-ID: <465934.patch.4c13c933229d@nixpkgs.nixlore.dev>
+In-Reply-To: <465934@nixpkgs.nixlore.dev>
+References: <465934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465934/commits/4c13c933229d62de6e3928508b2f81a878b43e6d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465161.
+This module made the assumption that `e2fsprogs` will always be
+available in `system.fsPackages`, whereas on my system with tmpfs as
+root+btrfs setup, e2fsprogs is not added to `fsPackages`, causing zram-generator
+failed to find mkfs.ext4.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Related log:
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+```
+systemd-makefs[555]: mkfs binary for ext4 is not available.
+```
 
+(cherry picked from commit fb093b46b596527484d311f799d1568ad467862d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/465934
-base-commit: 726f74044e04ad2601dafe4daf6883334d925447
+ nixos/modules/system/boot/zram-as-tmp.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/system/boot/zram-as-tmp.nix b/nixos/modules/system/boot/zram-as-tmp.nix
+index 194e7c1659ff..b87bd373ed24 100644
+--- a/nixos/modules/system/boot/zram-as-tmp.nix
++++ b/nixos/modules/system/boot/zram-as-tmp.nix
+@@ -85,6 +85,10 @@ in
+       }
+     ];
+ 
++    boot.supportedFilesystems = {
++      ${cfg.zramSettings.fs-type} = true;
++    };
++
+     services.zram-generator.enable = true;
+     services.zram-generator.settings =
+       let
