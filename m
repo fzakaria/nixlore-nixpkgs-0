@@ -1,34 +1,42 @@
-From: "Val Packett" <val@invisiblethingslab.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] mesa: enable amdgpu-virtio (native context) support
-Date: Fri, 28 Nov 2025 22:24:42 +0000
-Message-ID: <466080.patch.d9f16a2f590a@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] Revert "libwacom: 2.16.1 -> 2.17.0"
+Date: Fri, 28 Nov 2025 22:24:43 +0000
+Message-ID: <466080.patch.a32e37df2695@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/d9f16a2f590aeaffc19fcd8c47f33fd767d83931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/a32e37df2695781b89d5fac6863b46990956a263
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #441300
+This reverts commit e2ce824ee6f368fdb573596224dc38c3da2a65d0 because it
+broke libwacom-surface.
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/li/libwacom/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 31b284c3cc49..ffda0f7b8092 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -217,6 +217,10 @@ stdenv.mkDerivation {
-     # is ignored when freedreno is not being built.
-     (lib.mesonOption "freedreno-kmds" "msm,kgsl,virtio,wsl")
+diff --git a/pkgs/by-name/li/libwacom/package.nix b/pkgs/by-name/li/libwacom/package.nix
+index 090986245f88..17b41e59128f 100644
+--- a/pkgs/by-name/li/libwacom/package.nix
++++ b/pkgs/by-name/li/libwacom/package.nix
+@@ -16,7 +16,7 @@
  
-+    # Enable virtio-gpu kernel mode driver (native context) support for amdgpu as well.
-+    # This option is ignored when RadeonSI/RADV are not being built.
-+    (lib.mesonBool "amdgpu-virtio" true)
-+
-     # Required for OpenCL
-     (lib.mesonOption "clang-libdir" "${lib.getLib llvmPackages.clang-unwrapped}/lib")
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libwacom";
+-  version = "2.17.0";
++  version = "2.16.1";
  
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "linuxwacom";
+     repo = "libwacom";
+     rev = "libwacom-${finalAttrs.version}";
+-    hash = "sha256-2JbO3B/PqsLKnaCeQcn1x9Z2pQL4kScuS39F1JlpDpc=";
++    hash = "sha256-YP6z+2HyIRmIAJIdJMbVTQA0rf3EXBZvlCdM4jrmHXM=";
+   };
+ 
+   postPatch = ''
