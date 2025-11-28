@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "m4r1vs" <m4r1vs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-11-19 -> 0-unstable-2025-11-27
-Date: Fri, 28 Nov 2025 14:42:45 +0000
-Message-ID: <465927.merged.1764340965@nixpkgs.nixlore.dev>
-In-Reply-To: <465927@nixpkgs.nixlore.dev>
-References: <465927@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: eb-garamond
+Date: Fri, 28 Nov 2025 14:50:38 +0000
+Message-ID: <465954.c3589608838@nixpkgs.nixlore.dev>
+In-Reply-To: <465954@nixpkgs.nixlore.dev>
+References: <465954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465927
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465954#issuecomment-3589608838
+X-GitHub-Login: m4r1vs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3ee15c30dc40e4a9faa169459233b382155a718.
+Fixed on darwin by directly adding fontforge to buildInputs and removing python3packages.fontforge
+
+I'll test this on linux and open a PR if it works there too
