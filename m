@@ -1,41 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] podman-desktop: 1.19.1 -> 1.19.2
+Subject: [PATCH 1/1] y-cruncher: 0.8.6.9545 -> 0.8.7.9547
 Date: Fri, 28 Nov 2025 16:50:22 +0000
-Message-ID: <465987.patch.3d33809114c5@nixpkgs.nixlore.dev>
-In-Reply-To: <465987@nixpkgs.nixlore.dev>
-References: <465987@nixpkgs.nixlore.dev>
+Message-ID: <465988.patch.49549fe7c9d9@nixpkgs.nixlore.dev>
+In-Reply-To: <465988@nixpkgs.nixlore.dev>
+References: <465988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465987/commits/3d33809114c5f2d1541918719c543f6359a8dfaf
-X-GitHub-Login: shamil2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465988/commits/49549fe7c9d99edb1708e8ea76d1725736d2debd
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e68b951844d15ae3699cc221261627432a0ca55)
+(cherry picked from commit b8f255ae1cbf46334bdd3f8ba7416dbbdad5ff96)
 ---
- pkgs/by-name/po/podman-desktop/package.nix | 4 ++--
+ pkgs/by-name/y-/y-cruncher/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 2f08d75b5d30..76adb80c3a3a 100644
---- a/pkgs/by-name/po/podman-desktop/package.nix
-+++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -22,7 +22,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.19.1";
-+  version = "1.19.2";
+diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
+index d5b90c162be0..ae5f35446e26 100644
+--- a/pkgs/by-name/y-/y-cruncher/package.nix
++++ b/pkgs/by-name/y-/y-cruncher/package.nix
+@@ -8,11 +8,11 @@
  
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "containers";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HTfrbMwXw+GGseVzJR2eagBJ7AmuPeFMuy/lO7EADmY=";
-+    hash = "sha256-Yw4HPHtMMxaI7MLamZy+MglvHHpO6h4/kHY2TBXWErg=";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "y-cruncher";
+-  version = "0.8.6.9545";
++  version = "0.8.7.9547";
+ 
+   src = fetchurl {
+     url = "https://github.com/Mysticial/y-cruncher/releases/download/v${finalAttrs.version}/y-cruncher.v${finalAttrs.version}-static.tar.xz";
+-    hash = "sha256-R57uTP45CXGi3+dcH0eyxR2ewjZKNxIyGHyh6mh7FUk=";
++    hash = "sha256-4i/zRPQnY1INIzHxntYXfzp8eKxb1GLpwGDDgmcYFJA=";
    };
  
-   pnpmDeps = pnpm_10.fetchDeps {
+   nativeBuildInputs = [
