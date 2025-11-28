@@ -1,17 +1,28 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles-unwrapped: 52.1 -> 60.1
-Date: Fri, 28 Nov 2025 23:40:52 +0000
-Message-ID: <464657.c3590700520@nixpkgs.nixlore.dev>
-In-Reply-To: <464657@nixpkgs.nixlore.dev>
-References: <464657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot: add options to configure stage 1 and stage 2 boot greetings
+Date: Fri, 28 Nov 2025 23:46:16 +0000
+Message-ID: <464685.rc2572660324@nixpkgs.nixlore.dev>
+In-Reply-To: <464685.patch.3eb679206a9f@nixpkgs.nixlore.dev>
+References: <464685@nixpkgs.nixlore.dev> <464685.patch.3eb679206a9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464657#issuecomment-3590700520
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464685#discussion_r2572660324
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to `60.1` https://github.com/bottlesdevs/Bottles/compare/60.0...60.1
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -686,6 +687,24 @@ in
+>        '';
+>      };
+> 
+> +    boot.initrd.stage1Greeting = mkOption {
+> +      type = types.str;
+> +      default = "<<< ${config.system.nixos.distroName} Stage 1 >>>";
+> +      defaultText = lib.literalExpression ''"<<< ''${config.system.nixos.distroName} Stage 1 >>>"'';
 
-I haven't been able to figure out why wine-wayland refuses to work yet.
+```suggestion
+      defaultText = literalExpression ''"<<< ''${config.system.nixos.distroName} Stage 1 >>>"'';
+```
+Might as well, since this file uses `with lib;`.
