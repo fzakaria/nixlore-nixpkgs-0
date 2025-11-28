@@ -1,31 +1,19 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] doc/stdenv/platform-notes: update default minimum and SDK versions
+Subject: Re: [PATCH 000/100] Apidog init
 Date: Fri, 28 Nov 2025 22:23:55 +0000
-Message-ID: <466080.patch.8cb151b37a10@nixpkgs.nixlore.dev>
+Message-ID: <466080.r3520175596@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/8cb151b37a105486d41cc3cc704d15d1c8be2cf5
-X-GitHub-Login: DomagojAlaber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080#pullrequestreview-3520175596
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/platform-notes.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-index e8b99f234bba..2aeee55ba2cd 100644
---- a/doc/stdenv/platform-notes.chapter.md
-+++ b/doc/stdenv/platform-notes.chapter.md
-@@ -130,7 +130,7 @@ The current default version of the SDK and deployment target (minimum supported
- Because of the ways that minimum version and SDK can be changed that are not visible to Nix, they should be treated as lower bounds.
- If you need to parameterize over a specific version, create a function that takes the version as a parameter instead of relying on these attributes.
- 
--On macOS, the `darwinMinVersion` and `darwinSdkVersion` are always the same, and are currently set to 11.3.
-+On macOS, the `darwinMinVersion` is 14.0, and the `darwinSdkVersion` is 14.4.
- 
- 
- #### `xcrun` cannot find a binary {#sec-darwin-troubleshooting-xcrun}
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `master` instead.
