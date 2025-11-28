@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: align formatting in dependency type tables
-Date: Fri, 28 Nov 2025 12:34:54 +0000
-Message-ID: <448875.rc2571528553@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 12:36:42 +0000
+Message-ID: <448875.rc2571534526@nixpkgs.nixlore.dev>
 In-Reply-To: <448875.rc2545988863@nixpkgs.nixlore.dev>
 References: <448875@nixpkgs.nixlore.dev> <448875.rc2545988863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448875#discussion_r2571528553
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448875#discussion_r2571534526
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -| target → target | target                     | target                       |
 > +| `host → target`   | Dependency’s host platform | Dependency’s target platform |
 
-Ah. Yeah seems like a typo.
+But, the latter one is already `host → target`...
