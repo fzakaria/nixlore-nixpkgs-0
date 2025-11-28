@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zram-as-tmp: fix boot failure caused by e2fsprogs not available
-Date: Fri, 28 Nov 2025 13:05:23 +0000
-Message-ID: <465161.c3589283513@nixpkgs.nixlore.dev>
-In-Reply-To: <465161@nixpkgs.nixlore.dev>
-References: <465161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meshtasticd: init at 2.6.11.25
+Date: Fri, 28 Nov 2025 13:07:36 +0000
+Message-ID: <465275.rc2571645562@nixpkgs.nixlore.dev>
+In-Reply-To: <465275.rc2565550023@nixpkgs.nixlore.dev>
+References: <465275@nixpkgs.nixlore.dev> <465275.rc2565550023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465161#issuecomment-3589283513
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465275#discussion_r2571645562
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #465934
+> diff --git a/pkgs/by-name/me/meshtasticd-bin/package.nix b/pkgs/by-name/me/meshtasticd-bin/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  libuv,
+> +  libxkbcommon,
+> +  udevCheckHook,
+> +  ulfius,
+> +  yaml-cpp,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "meshtasticd-bin";
+
+It's just about the name. That it is binary is reflected via meta.
