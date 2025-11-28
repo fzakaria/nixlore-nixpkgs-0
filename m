@@ -1,24 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable amdgpu-virtio (native context) support
-Date: Fri, 28 Nov 2025 06:43:10 +0000
-Message-ID: <465852.rc2570615179@nixpkgs.nixlore.dev>
-In-Reply-To: <465852.rc2570603050@nixpkgs.nixlore.dev>
-References: <465852@nixpkgs.nixlore.dev> <465852.rc2570603050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.11.2 -> 25.11.5
+Date: Fri, 28 Nov 2025 06:43:38 +0000
+Message-ID: <465785.r3517652841@nixpkgs.nixlore.dev>
+In-Reply-To: <465785@nixpkgs.nixlore.dev>
+References: <465785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465852#discussion_r2570615179
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465785#pullrequestreview-3517652841
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -217,6 +217,10 @@ stdenv.mkDerivation {
->      # is ignored when freedreno is not being built.
->      (lib.mesonOption "freedreno-kmds" "msm,kgsl,virtio,wsl")
->  
-> +    # Enable virtio-gpu kernel mode driver (native context) support for amdgpu as well.
-> +    # This option is ignored when RadeonSI/RADV are not being built.
-> +    (lib.mesonBool "amdgpu-virtio" true)
+Approved.
 
-Please don't add any more options to the Mesa expression, there's already too many.
+Reviewed-by: pbek <pbek@users.noreply.github.com>
