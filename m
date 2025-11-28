@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vhdl-ls: 0.85.0 -> 0.86.0
-Date: Fri, 28 Nov 2025 05:21:08 +0000
-Message-ID: <465843.patch.d2c35d181acc@nixpkgs.nixlore.dev>
-In-Reply-To: <465843@nixpkgs.nixlore.dev>
-References: <465843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] flowblade: set GDK_BACKEND=x11 and SDL_VIDEODRIVER=x11 as it doesn't support wayland
+Date: Fri, 28 Nov 2025 05:24:13 +0000
+Message-ID: <465839.merged.1764307453@nixpkgs.nixlore.dev>
+In-Reply-To: <465839@nixpkgs.nixlore.dev>
+References: <465839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465843/commits/d2c35d181accf2c97c1d97a963e49fce20fd4dee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465839
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vh/vhdl-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vh/vhdl-ls/package.nix b/pkgs/by-name/vh/vhdl-ls/package.nix
-index 398c2734c5c5..e85a9d95f54d 100644
---- a/pkgs/by-name/vh/vhdl-ls/package.nix
-+++ b/pkgs/by-name/vh/vhdl-ls/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "vhdl-ls";
--  version = "0.85.0";
-+  version = "0.86.0";
- 
-   src = fetchFromGitHub {
-     owner = "VHDL-LS";
-     repo = "rust_hdl";
-     rev = "v${version}";
--    hash = "sha256-uqJiPJ86zX9r44F8D6tabw7Cp24WQoQTen3VqnjlYu0=";
-+    hash = "sha256-H8s4YZPpe7Z3IafY4lt4Gn/jjeULJFSA/6kMb9IrV50=";
-   };
- 
--  cargoHash = "sha256-ZC9HwMwrK3xWKr+gnf3SGMUcSRkvV3HL5h9R2lmfW9Q=";
-+  cargoHash = "sha256-ULJpmT8DXSr6hqBxn6weWJUmplCboxhSekxaWmu4aHE=";
- 
-   postPatch = ''
-     substituteInPlace vhdl_lang/src/config.rs \
+Merged into release-25.11 as 6f4f375a4a4962bfe1b445f4e8413745986faa30.
