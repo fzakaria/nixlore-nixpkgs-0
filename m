@@ -1,44 +1,40 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] cosmic-randr: 1.0.0-beta.7 -> 1.0.0-beta.8
-Date: Fri, 28 Nov 2025 13:38:40 +0000
-Message-ID: <465945.patch.90de8ac78d6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/25] cosmic-screenshot: 1.0.0-beta.7 -> 1.0.0-beta.8
+Date: Fri, 28 Nov 2025 13:38:41 +0000
+Message-ID: <465945.patch.b58f38a588a2@nixpkgs.nixlore.dev>
 In-Reply-To: <465945@nixpkgs.nixlore.dev>
 References: <465945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/90de8ac78d6c75d1f63faafae68ba9a9abd994fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/b58f38a588a278ce7af4e406b17214dd9aaab56b
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-randr/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
+Diff: https://github.com/pop-os/cosmic-screenshot/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
 ---
- pkgs/by-name/co/cosmic-randr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-screenshot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-randr/package.nix b/pkgs/by-name/co/cosmic-randr/package.nix
-index a921ee941fe8..1101e31c9c92 100644
---- a/pkgs/by-name/co/cosmic-randr/package.nix
-+++ b/pkgs/by-name/co/cosmic-randr/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+index aa0f12a16fcf..dde40f17d679 100644
+--- a/pkgs/by-name/co/cosmic-screenshot/package.nix
++++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
+@@ -11,14 +11,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-randr";
+   pname = "cosmic-screenshot";
 -  version = "1.0.0-beta.7";
 +  version = "1.0.0-beta.8";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-randr";
+     repo = "cosmic-screenshot";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-daP2YZ7B1LXzqh2n0KoSTJbitdK+hlZO+Ydt9behzmQ=";
-+    hash = "sha256-g5s4TIk8nS3qPIAlWQC4D5A936+DYMbEEnU6v8iO9TI=";
+-    hash = "sha256-LaKopOd7HuDvXfE9zudoudCxGYfMkpru/PISzIrEARo=";
++    hash = "sha256-80PNYY6jiyKDFusF8c1feS6z4Is/6Azj9uEPlm0Ae3I=";
    };
  
--  cargoHash = "sha256-tkmBthh+nM3Mb9WoSjxMbx3t0NTf6lv91TwEwEANS6U=";
-+  cargoHash = "sha256-ZStjzRqgCnRy1v2K1upUbioedmDaa1ml1gRNZc32Q00=";
- 
-   nativeBuildInputs = [
-     just
+   cargoHash = "sha256-O8fFeg1TkKCg+QbTnNjsH52xln4+ophh/BW/b4zQs9o=";
