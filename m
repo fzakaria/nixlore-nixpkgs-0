@@ -1,51 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dim: 0-unstable-2023-12-29 -> 0-unstable-2025-09-21
-Date: Fri, 28 Nov 2025 04:25:21 +0000
-Message-ID: <465816.c3587882614@nixpkgs.nixlore.dev>
-In-Reply-To: <465816@nixpkgs.nixlore.dev>
-References: <465816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dvdstyler: fix build, pin to ffmpeg_7
+Date: Fri, 28 Nov 2025 04:29:02 +0000
+Message-ID: <465822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465816#issuecomment-3587882614
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #465671.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 465816`
-Commit: [`75bb5c2722b1f4063001e279174646542214fbb6`](https://github.com/NixOS/nixpkgs/commit/75bb5c2722b1f4063001e279174646542214fbb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75bb5c2722b1f4063001e279174646542214fbb6..pull/465816/head))
-Merge: [`9edabdebaef7f2f7254f95e7e67c76310a44c75c`](https://github.com/NixOS/nixpkgs/commit/9edabdebaef7f2f7254f95e7e67c76310a44c75c)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19753742029
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- dim
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- dim
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- dim
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- dim
+GitHub: https://github.com/NixOS/nixpkgs/pull/465822
+base-commit: 1b87732320c2f17ac625f7af4c7b93d88dd76f80
