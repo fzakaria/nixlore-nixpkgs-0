@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.12.2 -> 0.9.12.3
-Date: Fri, 28 Nov 2025 07:08:46 +0000
-Message-ID: <465775.c3588168491@nixpkgs.nixlore.dev>
-In-Reply-To: <465775@nixpkgs.nixlore.dev>
-References: <465775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2025-11-20 -> 0-unstable-2025-11-27
+Date: Fri, 28 Nov 2025 07:09:11 +0000
+Message-ID: <465818.c3588170127@nixpkgs.nixlore.dev>
+In-Reply-To: <465818@nixpkgs.nixlore.dev>
+References: <465818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465775#issuecomment-3588168491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465818#issuecomment-3588170127
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ymstnt wants to merge this PR.
+## `nixpkgs-review` result for [#465818](https://github.com/NixOS/nixpkgs/pull/465818)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ymstnt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ymstnt is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 465818`
+Commit: [`08ddc18f4ecbbe3f4829f93f1f22ae3004a18287`](https://github.com/NixOS/nixpkgs/commit/08ddc18f4ecbbe3f4829f93f1f22ae3004a18287) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08ddc18f4ecbbe3f4829f93f1f22ae3004a18287..pull/465818/head))
+Merge: [`d4facec629062484ef5aaa83ded7c56c4e2ea713`](https://github.com/NixOS/nixpkgs/commit/d4facec629062484ef5aaa83ded7c56c4e2ea713)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19756531585
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
