@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.12 -> 0.95.13
-Date: Fri, 28 Nov 2025 07:49:20 +0000
-Message-ID: <465811.c3588269544@nixpkgs.nixlore.dev>
-In-Reply-To: <465811@nixpkgs.nixlore.dev>
-References: <465811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: fix error message sourcing bash completions
+Date: Fri, 28 Nov 2025 07:49:47 +0000
+Message-ID: <465860.c3588270511@nixpkgs.nixlore.dev>
+In-Reply-To: <465860@nixpkgs.nixlore.dev>
+References: <465860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465811#issuecomment-3588269544
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465860#issuecomment-3588270511
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't know that thanks
+I would push your comment in this PR in the commit message for future reference.
