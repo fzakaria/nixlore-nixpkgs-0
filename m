@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zram-as-tmp: fix boot failure caused by e2fsprogs not available
-Date: Fri, 28 Nov 2025 08:39:24 +0000
-Message-ID: <465161.c3588388703@nixpkgs.nixlore.dev>
-In-Reply-To: <465161@nixpkgs.nixlore.dev>
-References: <465161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin-media-player: 1.12.0 -> ???
+Date: Fri, 28 Nov 2025 08:58:43 +0000
+Message-ID: <465340.c3588436937@nixpkgs.nixlore.dev>
+In-Reply-To: <465340@nixpkgs.nixlore.dev>
+References: <465340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465161#issuecomment-3588388703
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465340#issuecomment-3588436937
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test zram-generator
+Dumb question to rule out an upstream bug: do you also get this infinite spinner building the application the same way as the GH action?  https://github.com/jellyfin/jellyfin-media-player/blob/master/.github/workflows/main.yml#L51
