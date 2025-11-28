@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Xinyao Zhang" <zhangxy_2023@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] searxng: 0-unstable-2025-11-21 -> 0-unstable-2025-11-25
-Date: Fri, 28 Nov 2025 22:25:01 +0000
-Message-ID: <466080.patch.2a928bca5f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] maintainers: add zhangxy
+Date: Fri, 28 Nov 2025 22:25:02 +0000
+Message-ID: <466080.patch.f00421fbe78d@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/2a928bca5f4157cf57b0f243b2b61dd27528b618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/f00421fbe78d6fbd5c2ce23e28f687a1a0753818
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/searxng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index 7f3077669a36..3a8eb085e8b2 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -13,14 +13,14 @@ in
- python.pkgs.toPythonModule (
-   python.pkgs.buildPythonApplication rec {
-     pname = "searxng";
--    version = "0-unstable-2025-11-21";
-+    version = "0-unstable-2025-11-25";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "searxng";
-       repo = "searxng";
--      rev = "b876d0bed01422687f3f044658cab0afa9e0e19f";
--      hash = "sha256-K9nGtWOkVksxmD/3QIiSt/uVCBBghxA6baCgqoVoaj0=";
-+      rev = "ebb9ea45715d655072400b2b5925f03ec96cf5eb";
-+      hash = "sha256-tRPaQcM7EzDuD4MOK4t81uY8mhl9lzvnC955CS7j/u8=";
-     };
- 
-     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index da66dd850817..1720605b5c50 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29299,6 +29299,12 @@
+     github = "Zhaith-Izaliel";
+     githubId = 39216756;
+   };
++  zhangxy = {
++    email = "zhangxy_2023@163.com";
++    github = "zhangxy-2023";
++    githubId = 246511921;
++    name = "Xinyao Zhang";
++  };
+   zhaofengli = {
+     email = "hello@zhaofeng.li";
+     matrix = "@zhaofeng:zhaofeng.li";
