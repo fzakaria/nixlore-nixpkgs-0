@@ -1,15 +1,27 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/plasma6: fix fingerprint unlocking
-Date: Fri, 28 Nov 2025 23:33:04 +0000
-Message-ID: <466094.c3590695064@nixpkgs.nixlore.dev>
-In-Reply-To: <466094@nixpkgs.nixlore.dev>
-References: <466094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partclone-utils: init at 0.4.3
+Date: Fri, 28 Nov 2025 23:34:18 +0000
+Message-ID: <466077.rc2572654175@nixpkgs.nixlore.dev>
+In-Reply-To: <466077.rc2572646295@nixpkgs.nixlore.dev>
+References: <466077@nixpkgs.nixlore.dev> <466077.rc2572646295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466094#issuecomment-3590695064
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466077#discussion_r2572654175
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think probably `p11Auth = false;` should also be set? However I have no means to test it
+> diff --git a/pkgs/by-name/pa/partclone-utils/package.nix b/pkgs/by-name/pa/partclone-utils/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  ...
+> +}:
+> +let
+> +  pname = "partclone-utils";
+> +  version = "0.4.3";
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname version;
+
+Done.
