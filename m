@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] rpm-sequoia: 1.9.0 -> 1.10.0
-Date: Fri, 28 Nov 2025 22:23:57 +0000
-Message-ID: <466080.patch.371e01fd3b57@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] libretro.vba-m: 0-unstable-2025-11-05 -> 0-unstable-2025-11-25
+Date: Fri, 28 Nov 2025 22:23:58 +0000
+Message-ID: <466080.patch.e78fdf3e1616@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/371e01fd3b572987040ec0894aad514fb2c3e550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/e78fdf3e16161fcb898926076d1ea5a9115c02c2
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rp/rpm-sequoia/package.nix | 6 +++---
+ pkgs/applications/emulators/libretro/cores/vba-m.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/rp/rpm-sequoia/package.nix b/pkgs/by-name/rp/rpm-sequoia/package.nix
-index cf06eeb51fb9..c0454dc67337 100644
---- a/pkgs/by-name/rp/rpm-sequoia/package.nix
-+++ b/pkgs/by-name/rp/rpm-sequoia/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rpm-sequoia";
--  version = "1.9.0";
-+  version = "1.10.0";
+diff --git a/pkgs/applications/emulators/libretro/cores/vba-m.nix b/pkgs/applications/emulators/libretro/cores/vba-m.nix
+index 1a25a66478dd..6587893baed3 100644
+--- a/pkgs/applications/emulators/libretro/cores/vba-m.nix
++++ b/pkgs/applications/emulators/libretro/cores/vba-m.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "vbam";
+-  version = "0-unstable-2025-11-05";
++  version = "0-unstable-2025-11-25";
  
    src = fetchFromGitHub {
-     owner = "rpm-software-management";
-     repo = "rpm-sequoia";
-     tag = "v${version}";
--    hash = "sha256-KYoxQwQTcc75VEwWXEhHd+GNowzC7JlcIf6r7WM4Els=";
-+    hash = "sha256-/PdbCBpEWig+acLvrN5nhJ6ca+tAh2bpqDLTRJoFuWU=";
+     owner = "libretro";
+     repo = "vbam-libretro";
+-    rev = "d0787aee43d260675da203c2f85ba9fa226c0c66";
+-    hash = "sha256-WhsiKsDk7jEIklrOw1YFCcWSlAmLK4vCCji3Mnsgwmw=";
++    rev = "c3db5dc221a3038ee54572047304963cbca15cd6";
++    hash = "sha256-e+elKAcQXTVH2VtW0J4FG2p6bJTWSuxrIrnMHwjaO9I=";
    };
  
--  cargoHash = "sha256-oKk768pgMYMJ3NTSlzqV1Y61fyu2DxY62JOpLKfUUY4=";
-+  cargoHash = "sha256-Qi46nlgX/k2rRAvCToXkfZpjt7ERu25/4WUIIQUOC/I=";
- 
-   patches = [
-     ./objdump.patch
+   makefile = "Makefile";
