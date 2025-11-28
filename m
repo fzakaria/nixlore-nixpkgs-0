@@ -1,19 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librechat: init
-Date: Thu, 27 Nov 2025 23:04:26 +0000
-Message-ID: <462287.r3517055597@nixpkgs.nixlore.dev>
-In-Reply-To: <462287@nixpkgs.nixlore.dev>
-References: <462287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-env: wrap python executable with --resolve-argv0
+Date: Fri, 28 Nov 2025 01:29:03 +0000
+Message-ID: <462090.c3587647622@nixpkgs.nixlore.dev>
+In-Reply-To: <462090@nixpkgs.nixlore.dev>
+References: <462090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462287#pullrequestreview-3517055597
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462090#issuecomment-3587647622
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+FYI workaround:
+Tracker: https://nixpk.gs/pr-tracker.html?pr=462090
 
-Still LGTM
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+```nix
+  # https://github.com/NixOS/nixpkgs/pull/462090
+  horribleHackToFixPythonWithPackages =
+    ppkgs:
+    ppkgs.overrideAttrs (oldAttrs: {
+      postBuild =
+        assert !(lib.hasInfix "--resolve-argv0" oldAttrs.postBuild);
+        lib.replaceString "--inherit-argv0" "--inherit-argv0 --resolve-argv0" oldAttrs.postBuild;
+    });
+```
