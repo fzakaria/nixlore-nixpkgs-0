@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.18.5 -> 0.18.6
-Date: Fri, 28 Nov 2025 12:19:52 +0000
-Message-ID: <465898.r3518758279@nixpkgs.nixlore.dev>
-In-Reply-To: <465898@nixpkgs.nixlore.dev>
-References: <465898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-manager: 0-unstable-2025-11-17 -> 0-unstable-2025-11-27
+Date: Fri, 28 Nov 2025 12:27:23 +0000
+Message-ID: <465864.merged.1764332843@nixpkgs.nixlore.dev>
+In-Reply-To: <465864@nixpkgs.nixlore.dev>
+References: <465864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465898#pullrequestreview-3518758279
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465864
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 63e2be0383b995c4573743a8574018884a161d99.
