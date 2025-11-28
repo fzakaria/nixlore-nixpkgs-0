@@ -1,30 +1,47 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] grafana: Add changelog
-Date: Fri, 28 Nov 2025 15:48:09 +0000
-Message-ID: <465967.patch.ddc1dbb01d75@nixpkgs.nixlore.dev>
-In-Reply-To: <465967@nixpkgs.nixlore.dev>
-References: <465967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firecracker: Add versionCheckHook
+Date: Fri, 28 Nov 2025 15:49:04 +0000
+Message-ID: <465961.c3589775475@nixpkgs.nixlore.dev>
+In-Reply-To: <465961@nixpkgs.nixlore.dev>
+References: <465961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465967/commits/ddc1dbb01d7599e1e9216a7dbbf260571aaf6b02
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465961#issuecomment-3589775475
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index ae21474d2074..389a4c4d9461 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -154,6 +154,7 @@ buildGoModule (finalAttrs: {
-     description = "Gorgeous metric viz, dashboards & editors for Graphite, InfluxDB & OpenTSDB";
-     license = licenses.agpl3Only;
-     homepage = "https://grafana.com";
-+    changelog = "https://github.com/grafana/grafana/releases/tag/v${finalAttrs.version}";
-     maintainers = with maintainers; [
-       offline
-       fpletz
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465961`
+Commit: [`4130d2099939f39cb772d840a527efff5a263778`](https://github.com/NixOS/nixpkgs/commit/4130d2099939f39cb772d840a527efff5a263778) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4130d2099939f39cb772d840a527efff5a263778..pull/465961/head))
+Merge: [`cecf77034f0d9ad1b30bc8ce2bdb4b7f82deaf27`](https://github.com/NixOS/nixpkgs/commit/cecf77034f0d9ad1b30bc8ce2bdb4b7f82deaf27)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19768256187
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firecracker
+- flintlock
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firecracker
+- flintlock
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
