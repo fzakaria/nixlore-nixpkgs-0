@@ -1,99 +1,58 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grafana: Add versionCheckHook
-Date: Fri, 28 Nov 2025 16:46:20 +0000
-Message-ID: <465967.c3589913527@nixpkgs.nixlore.dev>
-In-Reply-To: <465967@nixpkgs.nixlore.dev>
-References: <465967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages.kdeconnect-kde: fix CVE-2025-66270
+Date: Fri, 28 Nov 2025 16:46:22 +0000
+Message-ID: <465986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465967#issuecomment-3589913527
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465986
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+this applies a patch for a critical vulnerability in KDEConnect: https://kde.org/info/security/advisory-20251128-1.txt
 
-Command: `nixpkgs-review pr 465967`
-Commit: [`ddc1dbb01d7599e1e9216a7dbbf260571aaf6b02`](https://github.com/NixOS/nixpkgs/commit/ddc1dbb01d7599e1e9216a7dbbf260571aaf6b02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ddc1dbb01d7599e1e9216a7dbbf260571aaf6b02..pull/465967/head))
-Merge: [`2b3b8e27fc9e0a2561e974a1c5cb3f5c20e5e29a`](https://github.com/NixOS/nixpkgs/commit/2b3b8e27fc9e0a2561e974a1c5cb3f5c20e5e29a)
+The patch cleanly applies to both release-25.05 and release-25.11 so an automated backport for both branches would be great!
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19768553143
+Note: The upcoming KDE Gear 25.12 release (-> https://github.com/NixOS/nixpkgs/pull/464987) includes the fix and should un-apply this PR.
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 1 package built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable: Verified that the fix works.
+- [x] Ran `nixpkgs-review` on this PR: Only impacts `kdePackages.kdeconnect-kde`
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- grafana
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- grafana
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- grafana
-
----
-
-Error logs: `x86_64-darwin`
-
-grafana
-<pre>
-webpack 5.101.0 compiled with 2 warnings in 179045 ms
-
-———————————————————————————————————————————————————————————————————————————————
-
- NX   Successfully ran target build for project grafana and 14 tasks it depends on
-
-bundled plugins are no longer supported
-buildPhase completed in 20 minutes 31 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-panic: open /etc/protocols: operation not permitted
-
-goroutine 1 [running]:
-modernc.org/libc/honnef.co/go/netdb.init.0()
-	/nix/build/nix-8168-1493309245/go/pkg/mod/modernc.org/libc@v1.66.10/honnef.co/go/netdb/netdb.go:700 +0x713
-FAIL	github.com/grafana/grafana/pkg/cmd/grafana	21.115s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- grafana
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-grafana
-<pre>
-webpack 5.101.0 compiled with 2 warnings in 91035 ms
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-———————————————————————————————————————————————————————————————————————————————
-
- NX   Successfully ran target build for project grafana and 14 tasks it depends on
-
-bundled plugins are no longer supported
-buildPhase completed in 8 minutes 50 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-panic: open /etc/protocols: operation not permitted
-
-goroutine 1 [running]:
-modernc.org/libc/honnef.co/go/netdb.init.0()
-	/nix/build/nix-6113-1581124670/go/pkg/mod/modernc.org/libc@v1.66.10/honnef.co/go/netdb/netdb.go:700 +0x5b8
-FAIL	github.com/grafana/grafana/pkg/cmd/grafana	0.077s
-FAIL</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465986
+base-commit: 9566ca802e3b3b1fb151f7d73625c82d23f84a8f
