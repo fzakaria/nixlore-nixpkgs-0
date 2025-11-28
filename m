@@ -1,50 +1,42 @@
-From: "botnk" <github-botnk@korz.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] zed-editor: 0.214.5 -> 0.214.6
-Date: Fri, 28 Nov 2025 22:23:56 +0000
-Message-ID: <466080.patch.07ab467a68bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] rpm-sequoia: 1.9.0 -> 1.10.0
+Date: Fri, 28 Nov 2025 22:23:57 +0000
+Message-ID: <466080.patch.371e01fd3b57@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/07ab467a68bc6eb3dd8b42e3065d8f7fc1697832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/371e01fd3b572987040ec0894aad514fb2c3e550
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v0.214.6
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
+ pkgs/by-name/rp/rpm-sequoia/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index c3d721e1977c..2569b5c68397 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -101,7 +101,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.214.5";
-+  version = "0.214.6";
+diff --git a/pkgs/by-name/rp/rpm-sequoia/package.nix b/pkgs/by-name/rp/rpm-sequoia/package.nix
+index cf06eeb51fb9..c0454dc67337 100644
+--- a/pkgs/by-name/rp/rpm-sequoia/package.nix
++++ b/pkgs/by-name/rp/rpm-sequoia/package.nix
+@@ -11,16 +11,16 @@
  
-   outputs = [
-     "out"
-@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z22/Fbj5nu7T8vI7TECHXN5oIsEf7b2LHdBWWvDmDL4=";
-+    hash = "sha256-QEhvp0/ywD6bZff0VZ1mrs2oB3UGHaZl707kWBaZJOk=";
+ rustPlatform.buildRustPackage rec {
+   pname = "rpm-sequoia";
+-  version = "1.9.0";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rpm-software-management";
+     repo = "rpm-sequoia";
+     tag = "v${version}";
+-    hash = "sha256-KYoxQwQTcc75VEwWXEhHd+GNowzC7JlcIf6r7WM4Els=";
++    hash = "sha256-/PdbCBpEWig+acLvrN5nhJ6ca+tAh2bpqDLTRJoFuWU=";
    };
  
-   postPatch = ''
-@@ -134,7 +134,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
+-  cargoHash = "sha256-oKk768pgMYMJ3NTSlzqV1Y61fyu2DxY62JOpLKfUUY4=";
++  cargoHash = "sha256-Qi46nlgX/k2rRAvCToXkfZpjt7ERu25/4WUIIQUOC/I=";
  
--  cargoHash = "sha256-cJSvmo6Bz+X3m9NoSVLEYNX0ezFf6AFGjs2xw0MBmpY=";
-+  cargoHash = "sha256-y5hFHYoG1tM+O/64cDhjLbbQxiL0pTgSPRxVVuo0Bs4=";
- 
-   nativeBuildInputs = [
-     cmake
+   patches = [
+     ./objdump.patch
