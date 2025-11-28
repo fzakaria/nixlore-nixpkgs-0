@@ -1,17 +1,30 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbench-pro: use glaze without openssl
-Date: Fri, 28 Nov 2025 23:14:53 +0000
-Message-ID: <465400.r3520208124@nixpkgs.nixlore.dev>
-In-Reply-To: <465400@nixpkgs.nixlore.dev>
-References: <465400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-paddle-ocr: init at 1.4.2
+Date: Fri, 28 Nov 2025 23:14:59 +0000
+Message-ID: <465378.rc2572644445@nixpkgs.nixlore.dev>
+In-Reply-To: <465378.patch.4f61f9157338@nixpkgs.nixlore.dev>
+References: <465378@nixpkgs.nixlore.dev> <465378.patch.4f61f9157338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465400#pullrequestreview-3520208124
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465378#discussion_r2572644445
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ru/rust-paddle-ocr/package.nix b/pkgs/by-name/ru/rust-paddle-ocr/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  buildFeatures = [ "v5" ];
+> +
+> +  nativeBuildInputs = [
+> +    rustPlatform.bindgenHook
+> +    cmake
+> +  ];
+> +
+> +  meta = with lib; {
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+```suggestion
+  meta = {
+```
+#208242
