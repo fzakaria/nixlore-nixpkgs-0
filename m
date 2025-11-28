@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytorch-lightning: 2.6.0 -> 2.6.1
-Date: Fri, 28 Nov 2025 15:49:58 +0000
-Message-ID: <465968.patch.57db55040ede@nixpkgs.nixlore.dev>
-In-Reply-To: <465968@nixpkgs.nixlore.dev>
-References: <465968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.106.27818 -> 1.106.37943
+Date: Fri, 28 Nov 2025 15:50:38 +0000
+Message-ID: <465884.merged.1764345038@nixpkgs.nixlore.dev>
+In-Reply-To: <465884@nixpkgs.nixlore.dev>
+References: <465884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465968/commits/57db55040edefafeb0dd1946a4f8ca91a497afcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465884
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch-lightning/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
-index fd46a69c14ef..292d3fab9a0b 100644
---- a/pkgs/development/python-modules/pytorch-lightning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytorch-lightning";
--  version = "2.6.0";
-+  version = "2.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Lightning-AI";
-     repo = "pytorch-lightning";
-     tag = version;
--    hash = "sha256-zmFA9/tz0C06LmQ37wHeoR1kBHKdoz/D1cKWMoeWHzs=";
-+    hash = "sha256-zOSV2X3yZy0uh1lJ2yNl/hHBvfIDcIrATHtiRwThsQA=";
-   };
- 
-   preConfigure = ''
+Merged into master as acaa186ec79e133d83d4df819de617bbc7b62a23.
