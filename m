@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-pagetoc: 0.2.2 -> 0.3.0
-Date: Fri, 28 Nov 2025 08:14:46 +0000
-Message-ID: <465717.c3588327491@nixpkgs.nixlore.dev>
-In-Reply-To: <465717@nixpkgs.nixlore.dev>
-References: <465717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] undock: init at 0.10.0
+Date: Fri, 28 Nov 2025 08:15:02 +0000
+Message-ID: <465564.rc2570774373@nixpkgs.nixlore.dev>
+In-Reply-To: <465564.rc2569886964@nixpkgs.nixlore.dev>
+References: <465564@nixpkgs.nixlore.dev> <465564.rc2569886964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465717#issuecomment-3588327491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465564#discussion_r2570774373
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/by-name/un/undock/package.nix b/pkgs/by-name/un/undock/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    description = "Extract contents of a container image in a local folder";
+> +    homepage = "https://crazymax.dev/undock/";
+> +    license = licenses.mit;
+> +    mainProgram = "undock";
+> +    maintainers = with lib.maintainers; [
+> +      nolith
+> +    ];
+> +    platforms = lib.platforms.all;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+I explicitly added it because it's mentioned in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#new-packages both in the guidelines for new packages and reviewers for new packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Should I do another PR to explicitly say that it's necessary only if not `platforms = lib.platforms.all;`?
