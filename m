@@ -1,58 +1,43 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kdeconnect-kde: fix CVE-2025-66270
-Date: Fri, 28 Nov 2025 16:46:22 +0000
-Message-ID: <465986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kdeconnect-kde: fix CVE-2025-66270
+Date: Fri, 28 Nov 2025 16:46:23 +0000
+Message-ID: <465986.patch.b86a7917bfa3@nixpkgs.nixlore.dev>
+In-Reply-To: <465986@nixpkgs.nixlore.dev>
+References: <465986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465986/commits/b86a7917bfa3317b1b49db39ccd3ff0e17f19cab
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-this applies a patch for a critical vulnerability in KDEConnect: https://kde.org/info/security/advisory-20251128-1.txt
-
-The patch cleanly applies to both release-25.05 and release-25.11 so an automated backport for both branches would be great!
-
-Note: The upcoming KDE Gear 25.12 release (-> https://github.com/NixOS/nixpkgs/pull/464987) includes the fix and should un-apply this PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable: Verified that the fix works.
-- [x] Ran `nixpkgs-review` on this PR: Only impacts `kdePackages.kdeconnect-kde`
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/kde/gear/kdeconnect-kde/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465986
-base-commit: 9566ca802e3b3b1fb151f7d73625c82d23f84a8f
+diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
+index a9c95f7b6fb5..795cc5b7106e 100644
+--- a/pkgs/kde/gear/kdeconnect-kde/default.nix
++++ b/pkgs/kde/gear/kdeconnect-kde/default.nix
+@@ -10,6 +10,7 @@
+   wayland,
+   wayland-protocols,
+   libfakekey,
++  fetchpatch,
+ }:
+ mkKdeDerivation {
+   pname = "kdeconnect-kde";
+@@ -18,6 +19,12 @@ mkKdeDerivation {
+     (replaceVars ./hardcode-sshfs-path.patch {
+       sshfs = lib.getExe sshfs;
+     })
++    # Fix CVE-2025-66270 (https://kde.org/info/security/advisory-20251128-1.txt)
++    (fetchpatch {
++      name = "CVE-2025-66270.patch";
++      url = "https://invent.kde.org/network/kdeconnect-kde/-/commit/4e53bcdd5d4c28bd9fefd114b807ce35d7b3373e.patch";
++      hash = "sha256-qtcXNJ5qL4xtZQ70R/wWVCzFGzXNltr6XTgs0fpkTi4=";
++    })
+   ];
+ 
+   # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
