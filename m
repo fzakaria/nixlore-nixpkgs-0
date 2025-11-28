@@ -1,20 +1,28 @@
-From: "baileylu121" <baileylu121@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildMix, mixRelease: Default to `__darwinAllowLocalNetworking = true`
-Date: Fri, 28 Nov 2025 18:31:26 +0000
-Message-ID: <466015.c3590103278@nixpkgs.nixlore.dev>
-In-Reply-To: <466015@nixpkgs.nixlore.dev>
-References: <466015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinact: 3.4.4 -> 3.4.5
+Date: Fri, 28 Nov 2025 18:32:27 +0000
+Message-ID: <466011.c3590104816@nixpkgs.nixlore.dev>
+In-Reply-To: <466011@nixpkgs.nixlore.dev>
+References: <466011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466015#issuecomment-3590103278
-X-GitHub-Login: baileylu121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466011#issuecomment-3590104816
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@kachick wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 466015`
-Commit: `c277543b39d1a04891da20da10f3a1bc6edb640f`
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
