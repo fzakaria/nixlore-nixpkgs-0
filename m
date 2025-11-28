@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partclone-utils: init at 0.4.3
-Date: Fri, 28 Nov 2025 23:34:19 +0000
-Message-ID: <466077.r3520216064@nixpkgs.nixlore.dev>
-In-Reply-To: <466077@nixpkgs.nixlore.dev>
-References: <466077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsies: 2025.10.09 -> 2025.11.23
+Date: Fri, 28 Nov 2025 23:38:11 +0000
+Message-ID: <466086.merged.1764373091@nixpkgs.nixlore.dev>
+In-Reply-To: <466086@nixpkgs.nixlore.dev>
+References: <466086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466077#pullrequestreview-3520216064
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466086
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+Merged into master as fe5471f440dcdb667d205659e7ff655c526a91b8.
