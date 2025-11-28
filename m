@@ -1,15 +1,15 @@
-From: "juliuskreutz" <juliuskreutz@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hayase: init at 6.4.38
-Date: Fri, 28 Nov 2025 15:36:03 +0000
-Message-ID: <465960.c3589742675@nixpkgs.nixlore.dev>
-In-Reply-To: <465960@nixpkgs.nixlore.dev>
-References: <465960@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vte:_0.82.1_=E2=86=92_0.82.2?=
+Date: Fri, 28 Nov 2025 15:36:47 +0000
+Message-ID: <465778.merged.1764344207@nixpkgs.nixlore.dev>
+In-Reply-To: <465778@nixpkgs.nixlore.dev>
+References: <465778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465960#issuecomment-3589742675
-X-GitHub-Login: juliuskreutz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465778
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamperkowski I wouldn't mind your review again :D
+Merged into master as 9e71f664ba6096d0e8aff097a1793bef93629b43.
