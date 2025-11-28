@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdvdread: 6.1.3 -> 7.0.1
-Date: Fri, 28 Nov 2025 13:10:20 +0000
-Message-ID: <465923.rc2571652189@nixpkgs.nixlore.dev>
-In-Reply-To: <465923.patch.9ba29a2fd8c8@nixpkgs.nixlore.dev>
-References: <465923@nixpkgs.nixlore.dev> <465923.patch.9ba29a2fd8c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] eslint: 9.35.0 -> 9.39.1
+Date: Fri, 28 Nov 2025 13:11:18 +0000
+Message-ID: <465936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465923#discussion_r2571652189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdvdread/default.nix b/pkgs/development/libraries/libdvdread/default.nix
-> @@ -2,21 +2,31 @@
-> [...]
->    pname = "libdvdread";
-> -  version = "6.1.3";
-> +  version = "7.0.1";
->  
->    src = fetchurl {
-> -    url = "http://get.videolan.org/libdvdread/${version}/${pname}-${version}.tar.bz2";
-> -    sha256 = "sha256-zjVFSZeiCMvlDpEjLw5z+xrDRxllgToTuHMKjxihU2k=";
-> +    url = "http://get.videolan.org/libdvdread/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
+Bot-based backport to `release-25.11`, triggered by a label in #463903.
 
-```suggestion
-    url = "http://get.videolan.org/libdvdread/${finalAttrs.version}/libdvdread-${finalAttrs.version}.tar.xz";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465936
+base-commit: 726f74044e04ad2601dafe4daf6883334d925447
