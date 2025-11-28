@@ -1,17 +1,19 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket, racket-minimal: 8.18 -> 9.0
-Date: Fri, 28 Nov 2025 05:38:57 +0000
-Message-ID: <465707.r3517538805@nixpkgs.nixlore.dev>
-In-Reply-To: <465707@nixpkgs.nixlore.dev>
-References: <465707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faunadb-shell: migrate from nodePackages
+Date: Fri, 28 Nov 2025 05:40:25 +0000
+Message-ID: <465683.r3517541029@nixpkgs.nixlore.dev>
+In-Reply-To: <465683@nixpkgs.nixlore.dev>
+References: <465683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465707#pullrequestreview-3517538805
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465683#pullrequestreview-3517541029
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rc-zb <rc-zb@users.noreply.github.com>
+Diff lgtm, thank you 🚀
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
