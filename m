@@ -1,27 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nfs-utils: 2.7.1 -> 2.8.4
-Date: Fri, 28 Nov 2025 18:21:45 +0000
-Message-ID: <466008.rc2572276278@nixpkgs.nixlore.dev>
-In-Reply-To: <466008.rc2572257961@nixpkgs.nixlore.dev>
-References: <466008@nixpkgs.nixlore.dev> <466008.rc2572257961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kodiPackages.sendtokodi: add deno to the kodi `PATH`
+Date: Fri, 28 Nov 2025 18:22:26 +0000
+Message-ID: <466014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466008#discussion_r2572276278
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466014
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nf/nfs-utils/package.nix b/pkgs/by-name/nf/nfs-utils/package.nix
-> @@ -39,11 +41,11 @@ in
-> [...]
->    pname = "nfs-utils";
-> -  version = "2.7.1";
-> +  version = "2.8.4";
->  
->    src = fetchurl {
-> -    url = "mirror://kernel/linux/utils/nfs-utils/${version}/${pname}-${version}.tar.xz";
-> -    hash = "sha256-iFyUioSli8pBSPRZWI+ac2nbtA3MRm8E5FXGsQ/Qqkg=";
-> +    url = "mirror://kernel/linux/utils/nfs-utils/${version}/nfs-utils-${version}.tar.xz";
+I described the problem in https://github.com/NixOS/nixpkgs/issues/466006.
 
-It might help with future updates but not this time because @r-ryantm wouldn't have known to add dependencies.
+~~In my local testing, I didn't see the successful "solving JS challenge with deno" log entry, but I also didn't see any other log entries from yt-dlp.~~ Edit: with debug logging you can find the relevant line (see https://github.com/NixOS/nixpkgs/issues/466006#issuecomment-3592020101). However, this properly adds deno to the `PATH` of kodi (and kodi-standalone). With that, testing would be appreciated.
+
+I'm also not happy with the `pathPackages` name. Please suggest a better name 🙃.
+
+Closes https://github.com/NixOS/nixpkgs/issues/466006.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466014
+base-commit: 947daa0b78d1cc4248e93f8419fab52462bf13fa
