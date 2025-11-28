@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komga: 1.23.5 -> 1.23.6
-Date: Fri, 28 Nov 2025 07:36:51 +0000
-Message-ID: <465869.patch.d53ca650490f@nixpkgs.nixlore.dev>
-In-Reply-To: <465869@nixpkgs.nixlore.dev>
-References: <465869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] imv: 5.0.0 -> 5.0.1 and modernize
+Date: Fri, 28 Nov 2025 07:40:14 +0000
+Message-ID: <465831.c3588250248@nixpkgs.nixlore.dev>
+In-Reply-To: <465831@nixpkgs.nixlore.dev>
+References: <465831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465869/commits/d53ca650490fd8a8797db85dfd2c6cb1cb18a78b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465831#issuecomment-3588250248
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/komga/package.nix b/pkgs/by-name/ko/komga/package.nix
-index 3572acb97885..693cca332a72 100644
---- a/pkgs/by-name/ko/komga/package.nix
-+++ b/pkgs/by-name/ko/komga/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "1.23.5";
-+  version = "1.23.6";
- 
-   src = fetchurl {
-     url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
--    sha256 = "sha256-b8HoXPY6ww4oXtI7ADWh/Mx4W6f2s8OVc7lQ7g3rOiI=";
-+    sha256 = "sha256-MU3U9vFtFVUBOKtynwteQfvsCCsyoGHIKwc+0XqDswY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465831`
+Commit: [`16528e8ab642a5660363b31c458aec8e4c2bdb70`](https://github.com/NixOS/nixpkgs/commit/16528e8ab642a5660363b31c458aec8e4c2bdb70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16528e8ab642a5660363b31c458aec8e4c2bdb70..pull/465831/head))
+Merge: [`cf9128c6a9a384e989617e445f1914d518cb6ea3`](https://github.com/NixOS/nixpkgs/commit/cf9128c6a9a384e989617e445f1914d518cb6ea3)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/19757239218
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- imv
+- imv.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- imv
+- imv.man
