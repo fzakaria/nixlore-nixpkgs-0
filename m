@@ -1,15 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-foundation: 1.10.1 -> 1.11.0
-Date: Fri, 28 Nov 2025 14:14:13 +0000
-Message-ID: <465931.merged.1764339253@nixpkgs.nixlore.dev>
-In-Reply-To: <465931@nixpkgs.nixlore.dev>
-References: <465931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcping-rs: 1.2.19 -> 1.2.21
+Date: Fri, 28 Nov 2025 14:14:15 +0000
+Message-ID: <465901.c3589494782@nixpkgs.nixlore.dev>
+In-Reply-To: <465901@nixpkgs.nixlore.dev>
+References: <465901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465931
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465901#issuecomment-3589494782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40c7476e375b64fc23223b75a3d419534b778003.
+@heitorPB wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: heitorPB is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: heitorPB is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
