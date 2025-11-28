@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kdeconnect-kde: fix CVE-2025-66270
-Date: Fri, 28 Nov 2025 17:19:34 +0000
-Message-ID: <465986.c3589983296@nixpkgs.nixlore.dev>
-In-Reply-To: <465986@nixpkgs.nixlore.dev>
-References: <465986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: describe as a language server
+Date: Fri, 28 Nov 2025 17:22:09 +0000
+Message-ID: <465870.merged.1764350529@nixpkgs.nixlore.dev>
+In-Reply-To: <465870@nixpkgs.nixlore.dev>
+References: <465870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465986#issuecomment-3589983296
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465870
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465986`
-Commit: `b86a7917bfa3317b1b49db39ccd3ff0e17f19cab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kdePackages.kdeconnect-kde
-- kdePackages.kdeconnect-kde.debug
-- kdePackages.kdeconnect-kde.dev
-- kdePackages.kdeconnect-kde.devtools
+Merged into master as 579a219e3b58eecc0ec164e9ba8593bd0c3dbb57.
