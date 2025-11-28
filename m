@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topiary: 0.7.1 -> 0.7.2
-Date: Fri, 28 Nov 2025 15:10:12 +0000
-Message-ID: <465640.merged.1764342612@nixpkgs.nixlore.dev>
-In-Reply-To: <465640@nixpkgs.nixlore.dev>
-References: <465640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcp_wrappers: 7.6.q-33 -> 7.6.q-36 and fetch patches from salsa
+Date: Fri, 28 Nov 2025 15:24:46 +0000
+Message-ID: <465685.r3519353235@nixpkgs.nixlore.dev>
+In-Reply-To: <465685@nixpkgs.nixlore.dev>
+References: <465685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465640
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465685#pullrequestreview-3519353235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69bc4bf3151b8baa5e1e2aa00725065b703c280d.
+Approved.
+
+As a follow up, we could clean up the prePatch and split it into patches and postPatch and use --replace-fail
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
