@@ -1,42 +1,72 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytorch-lightning: 2.5.6 -> 2.6.0
-Date: Fri, 28 Nov 2025 19:58:47 +0000
-Message-ID: <466039.patch.2a586d564f7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.gluonts: fetch patch to fix failing test
+Date: Fri, 28 Nov 2025 19:58:48 +0000
+Message-ID: <466039.patch.e2268b7f8cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <466039@nixpkgs.nixlore.dev>
 References: <466039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466039/commits/2a586d564f7dd78dfe782e3740693907fdece945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466039/commits/e2268b7f8cc67a478793502b0dc62feb1aa897f3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lightning-AI/pytorch-lightning/compare/2.5.6...2.6.0
-
-Changelog: https://github.com/Lightning-AI/pytorch-lightning/releases/tag/2.6.0
+https://github.com/awslabs/gluonts/pull/3269
 ---
- pkgs/development/python-modules/pytorch-lightning/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/gluonts/default.nix          | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
-index 979f6c4b0fa8..fd46a69c14ef 100644
---- a/pkgs/development/python-modules/pytorch-lightning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/gluonts/default.nix b/pkgs/development/python-modules/gluonts/default.nix
+index 8ec0ec353c85..0335550d148b 100644
+--- a/pkgs/development/python-modules/gluonts/default.nix
++++ b/pkgs/development/python-modules/gluonts/default.nix
+@@ -3,6 +3,9 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
++
++  # build-system
+   setuptools,
  
- buildPythonPackage rec {
-   pname = "pytorch-lightning";
--  version = "2.5.6";
-+  version = "2.6.0";
-   pyproject = true;
+   # dependencies
+@@ -23,6 +26,7 @@
+   matplotlib,
+   pyarrow,
+   statsmodels,
++  writableTmpDirAsHomeHook,
+   which,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "Lightning-AI";
-     repo = "pytorch-lightning";
-     tag = version;
--    hash = "sha256-ojmE0d6Wy4UqQu4kBBE2qtQ4AYqplHOB7wJ7hEte664=";
-+    hash = "sha256-zmFA9/tz0C06LmQ37wHeoR1kBHKdoz/D1cKWMoeWHzs=";
+@@ -38,6 +42,16 @@ buildPythonPackage rec {
+     hash = "sha256-h0+RYgGMz0gPchiKGIu0/NGcWBky5AWNTJKzoupn/iQ=";
    };
  
-   preConfigure = ''
++  patches = [
++    # Fixes _pickle.UnpicklingError: Weights only load failed.
++    # https://github.com/awslabs/gluonts/pull/3269
++    (fetchpatch {
++      name = "fix-torch-load_from_checkpoint";
++      url = "https://github.com/awslabs/gluonts/pull/3269/commits/6420e75cfbeabcd94e2ff09dfed3b2eeb4881710.patch";
++      hash = "sha256-UeLjgKra+Y3uPoTBle+YCxD0a1ahu6d5anrMHn4HH2I=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+   ];
+@@ -83,12 +97,11 @@ buildPythonPackage rec {
+     matplotlib
+     pyarrow
+     statsmodels
++    writableTmpDirAsHomeHook
+     which
+   ]
+   ++ optional-dependencies.torch;
+ 
+-  preCheck = ''export HOME=$(mktemp -d)'';
+-
+   disabledTestPaths = [
+     # requires `cpflows`, not in Nixpkgs
+     "test/torch/model"
