@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volanta: 1.14.1 -> 1.14.3
-Date: Fri, 28 Nov 2025 14:30:04 +0000
-Message-ID: <465925.c3589543939@nixpkgs.nixlore.dev>
-In-Reply-To: <465925@nixpkgs.nixlore.dev>
-References: <465925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdktf-cli: disable versionCheckHook on darwin
+Date: Fri, 28 Nov 2025 14:30:20 +0000
+Message-ID: <465947.c3589544912@nixpkgs.nixlore.dev>
+In-Reply-To: <465947@nixpkgs.nixlore.dev>
+References: <465947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465925#issuecomment-3589543939
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465947#issuecomment-3589544912
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SirBerg wants to merge this PR.
+@Aleksanaa I still get the same error with your changes here.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: SirBerg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: SirBerg is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+By the way, we are already working around a similar thing by setting a variable here: https://github.com/NixOS/nixpkgs/blob/03c8ce63a1bf4b0f62dd9671480eea165d8f857e/pkgs/by-name/cd/cdktf-cli/package.nix#L86-L87 is it worth creating a writable home directory for that as well, or just leave it as it is?
