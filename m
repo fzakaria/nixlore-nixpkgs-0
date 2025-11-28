@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] home-manager: 0-unstable-2025-11-17 -> 0-unstable-2025-11-24
-Date: Fri, 28 Nov 2025 07:19:50 +0000
-Message-ID: <465864.patch.4a1b2136b428@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-manager: 0-unstable-2025-11-24 -> 0-unstable-2025-11-27
+Date: Fri, 28 Nov 2025 07:19:51 +0000
+Message-ID: <465864.patch.0d1c51b2c1aa@nixpkgs.nixlore.dev>
 In-Reply-To: <465864@nixpkgs.nixlore.dev>
 References: <465864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465864/commits/4a1b2136b4284a74935d40843cf836a4f5d4abb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465864/commits/0d1c51b2c1aa7259cdf04249ac824342b7c629a0
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index 6fd20e9a92ce..85612fee2e6a 100644
+index 85612fee2e6a..dd3728f6a74a 100644
 --- a/pkgs/by-name/ho/home-manager/package.nix
 +++ b/pkgs/by-name/ho/home-manager/package.nix
 @@ -19,14 +19,14 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "home-manager";
--  version = "0-unstable-2025-11-17";
-+  version = "0-unstable-2025-11-24";
+-  version = "0-unstable-2025-11-24";
++  version = "0-unstable-2025-11-27";
  
    src = fetchFromGitHub {
      name = "home-manager-source";
      owner = "nix-community";
      repo = "home-manager";
--    rev = "7538d965352d3bfd4c380f5b3aa618bc839a84b4";
--    hash = "sha256-GuG3PW8U41f8XqROreZQaUvrcjQt+Gh92g16X7zBUck=";
-+    rev = "b9c0dae3e474631d4813c685187f5b4e01c34d39";
-+    hash = "sha256-hLIvcdKAtwt5eZchw+7AZFXx3NniHPbZ7puYruofsD8=";
+-    rev = "b9c0dae3e474631d4813c685187f5b4e01c34d39";
+-    hash = "sha256-hLIvcdKAtwt5eZchw+7AZFXx3NniHPbZ7puYruofsD8=";
++    rev = "86ff0ef506c209bb397849706e85cc3a913cb577";
++    hash = "sha256-bO7FN/bF6gG7TlZpKAZjO3VvfsLaPFkefeUfJJ7F/7w=";
    };
  
    nativeBuildInputs = [
