@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] qownnotes: 25.11.2 -> 25.11.5
-Date: Fri, 28 Nov 2025 22:23:51 +0000
-Message-ID: <466080.patch.5c04a56dcfb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] planify: 4.16.0 -> 4.16.1
+Date: Fri, 28 Nov 2025 22:23:52 +0000
+Message-ID: <466080.patch.b821e2145c23@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/5c04a56dcfb34308ff90d2c1d2b42a6a83048241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/b821e2145c231f8b0d4c3c8e327e0201cc2edcd1
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
+ pkgs/by-name/pl/planify/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index 671c194a0f49..52ff85df8297 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -19,11 +19,11 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "25.11.2";
-+  version = "25.11.5";
+diff --git a/pkgs/by-name/pl/planify/package.nix b/pkgs/by-name/pl/planify/package.nix
+index 2b1694ef74f4..d97e2b635a10 100644
+--- a/pkgs/by-name/pl/planify/package.nix
++++ b/pkgs/by-name/pl/planify/package.nix
+@@ -29,13 +29,13 @@
  
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
--    hash = "sha256-SkHtuS43pYHzPyCxB6tvPI074T/GONm3I/nXGzwMHns=";
-+    hash = "sha256-wXPrYcIAH4X4BP3RfWtVrgHPcc+IWPZcbOFdWdV57Ec=";
+ stdenv.mkDerivation rec {
+   pname = "planify";
+-  version = "4.16.0";
++  version = "4.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "alainm23";
+     repo = "planify";
+     tag = "v${version}";
+-    hash = "sha256-uNcTP//9YpdwHbZ49jKlrvK8wxCJK3oSrOMjoGAcDjk=";
++    hash = "sha256-jQW82nnIfuKhTWPlJQD2Mcl+Yl+NqnTbRnMn5+sfuD4=";
    };
  
    nativeBuildInputs = [
