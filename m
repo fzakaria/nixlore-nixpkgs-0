@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprtoolkit: 0.3.0 -> 0.4.0
-Date: Fri, 28 Nov 2025 03:57:10 +0000
-Message-ID: <465815.patch.24e0d988e9bf@nixpkgs.nixlore.dev>
-In-Reply-To: <465815@nixpkgs.nixlore.dev>
-References: <465815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dim: 0-unstable-2023-12-29 -> 0-unstable-2025-09-21
+Date: Fri, 28 Nov 2025 03:58:38 +0000
+Message-ID: <465816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465815/commits/24e0d988e9bf3594dc690cd25b6bcfcfd701eadb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465816
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprtoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/Dusk-Labs/dim/compare/3ccb4ab05fc1d7dbd4ebbba9ff2de0ecc9139b27...d9a4bd0b7e985398ee4f494bf6da8884ab84b8ef
 
-diff --git a/pkgs/by-name/hy/hyprtoolkit/package.nix b/pkgs/by-name/hy/hyprtoolkit/package.nix
-index 62e3eb0a6068..1dabc024beae 100644
---- a/pkgs/by-name/hy/hyprtoolkit/package.nix
-+++ b/pkgs/by-name/hy/hyprtoolkit/package.nix
-@@ -25,13 +25,13 @@
- 
- gcc15Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprtoolkit";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprtoolkit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M+mlYKvzqW+TSoJ4MH9U+HcFoUmWc1etiXehyLEVB2M=";
-+    hash = "sha256-hbd5QccWWkzo+3FJzT8lxIKrEZM7naCRuMO7/hcBqWU=";
-   };
- 
-   nativeBuildInputs = [
+I also regenerated the npm lockfile, which fixed some security issues (CVE-2025-7783, CVE-2025-64756, CVE-2025-66031, and others).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/465816
+base-commit: fe4612e9fa29263117985524e085f407235c304b
