@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fix error message sourcing bash completions
-Date: Fri, 28 Nov 2025 18:34:09 +0000
-Message-ID: <465860.c3590107151@nixpkgs.nixlore.dev>
-In-Reply-To: <465860@nixpkgs.nixlore.dev>
-References: <465860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfhummus: 4.7.0 -> 4.8.0
+Date: Fri, 28 Nov 2025 18:35:50 +0000
+Message-ID: <465946.merged.1764354950@nixpkgs.nixlore.dev>
+In-Reply-To: <465946@nixpkgs.nixlore.dev>
+References: <465946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465860#issuecomment-3590107151
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465946
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should go to staging.
+Merged into master as 445fb348f42a05d9652ed27d0040f3026bbfa40d.
