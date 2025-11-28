@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ljxfstorm" <ljxf.storm@live.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] y-cruncher: 0.8.6.9545 -> 0.8.7.9547
-Date: Fri, 28 Nov 2025 22:24:40 +0000
-Message-ID: <466080.patch.b8f255ae1cbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] gemini-cli-bin: 0.17.1 -> 0.18.4
+Date: Fri, 28 Nov 2025 22:24:41 +0000
+Message-ID: <466080.patch.036498649924@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/b8f255ae1cbf46334bdd3f8ba7416dbbdad5ff96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/03649864992466e60fdd5c3b7296efdebb7f3fca
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/google-gemini/gemini-cli/releases/tag/v0.18.4
 ---
- pkgs/by-name/y-/y-cruncher/package.nix | 4 ++--
+ pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/y-/y-cruncher/package.nix b/pkgs/by-name/y-/y-cruncher/package.nix
-index d5b90c162be0..ae5f35446e26 100644
---- a/pkgs/by-name/y-/y-cruncher/package.nix
-+++ b/pkgs/by-name/y-/y-cruncher/package.nix
+diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+index 3f7780ef1564..108053fa6894 100644
+--- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
++++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
 @@ -8,11 +8,11 @@
- 
+ }:
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "y-cruncher";
--  version = "0.8.6.9545";
-+  version = "0.8.7.9547";
+   pname = "gemini-cli-bin";
+-  version = "0.17.1";
++  version = "0.18.4";
  
    src = fetchurl {
-     url = "https://github.com/Mysticial/y-cruncher/releases/download/v${finalAttrs.version}/y-cruncher.v${finalAttrs.version}-static.tar.xz";
--    hash = "sha256-R57uTP45CXGi3+dcH0eyxR2ewjZKNxIyGHyh6mh7FUk=";
-+    hash = "sha256-4i/zRPQnY1INIzHxntYXfzp8eKxb1GLpwGDDgmcYFJA=";
+     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini.js";
+-    hash = "sha256-TKuI7UC9ofUzRZFqdjY2LEiagjdE2IC471iXkhUCAyw=";
++    hash = "sha256-hKtmIGysnJ2zlpfpd6W2yA2OqPwQW2xdaND6jMe7lgs=";
    };
  
-   nativeBuildInputs = [
+   dontUnpack = true;
