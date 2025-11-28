@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-abbr: 6.3.3 -> 6.4.0
-Date: Fri, 28 Nov 2025 05:25:59 +0000
-Message-ID: <465844.patch.85f8f15ec0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <465844@nixpkgs.nixlore.dev>
-References: <465844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: 1.3.0 -> 1.3.3
+Date: Fri, 28 Nov 2025 05:26:38 +0000
+Message-ID: <465838.c3587966566@nixpkgs.nixlore.dev>
+In-Reply-To: <465838@nixpkgs.nixlore.dev>
+References: <465838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465844/commits/85f8f15ec0c357ead5fb5fb0ea7e13aff2028d5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465838#issuecomment-3587966566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-abbr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lafrenierejm wants to merge this PR.
 
-diff --git a/pkgs/by-name/zs/zsh-abbr/package.nix b/pkgs/by-name/zs/zsh-abbr/package.nix
-index 57e89ab7d1c2..5a70a2ca0b43 100644
---- a/pkgs/by-name/zs/zsh-abbr/package.nix
-+++ b/pkgs/by-name/zs/zsh-abbr/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "zsh-abbr";
--  version = "6.3.3";
-+  version = "6.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "olets";
-     repo = "zsh-abbr";
-     tag = "v${version}";
--    hash = "sha256-vu17UAainZDD+8y/t+vBdGUe2NTF5XZdnHy5T15pNUE=";
-+    hash = "sha256-nfkXtRZ7CB/MnmzMe1ivKz26Vv5duP4zTAv7EZwpMTM=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lafrenierejm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lafrenierejm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
