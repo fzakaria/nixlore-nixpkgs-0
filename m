@@ -1,34 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] thunderbird-140-unwrapped: 140.4.0esr -> 140.5.0esr
-Date: Fri, 28 Nov 2025 16:50:44 +0000
-Message-ID: <465987.patch.34d2a76b725c@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] osquery: 5.19.0 -> 5.20.0
+Date: Fri, 28 Nov 2025 16:50:45 +0000
+Message-ID: <465987.patch.694c07b097aa@nixpkgs.nixlore.dev>
 In-Reply-To: <465987@nixpkgs.nixlore.dev>
 References: <465987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465987/commits/34d2a76b725cb65407b990cf75651fd54d5db4c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465987/commits/694c07b097aaae5c42dff25f869d117d14f3e3a0
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4acc5c4432cc4b89438ed0ddc4588d9706abdf30)
+(cherry picked from commit b90ce705a43c8463b1b90aa5f19cf7d040145689)
 ---
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ pkgs/by-name/os/osquery/info.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index c889d5d2c0f8..fd50adaf4820 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -108,8 +108,8 @@ rec {
-   thunderbird-140 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "140.4.0esr";
--    sha512 = "23a7c99f51a346f9df6e0da257040a78da0b9afd70966a0fd5c0f5a4dcd4806520f8d510a382cf5d76a099aa889219a5eec185b774a6a9b65c4ccdcb75662554";
-+    version = "140.5.0esr";
-+    sha512 = "ce0d0ab4715831656e6c841d75a69109db6d64b4151ab69ecc954f1d3a045abf64e641e0fa46113cc7f3149bfe237687d4c11de1c14d013ce76e55679cadb1c5";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-140";
+diff --git a/pkgs/by-name/os/osquery/info.json b/pkgs/by-name/os/osquery/info.json
+index e7ae2785b883..ec830a52ebed 100644
+--- a/pkgs/by-name/os/osquery/info.json
++++ b/pkgs/by-name/os/osquery/info.json
+@@ -5,9 +5,9 @@
+     },
+     "osquery": {
+         "fetchSubmodules": true,
+-        "hash": "sha256-O5FfbPZt0cxl7Zia8gSn4xLhLyTlA9Z0SDDvGSgTTyw=",
++        "hash": "sha256-VWe4dh5Y+9Umzt+MXL/eIqSGhGq7X6UWqDUBsBLSudE=",
+         "owner": "osquery",
+         "repo": "osquery",
+-        "rev": "5.19.0"
++        "rev": "5.20.0"
+     }
+ }
