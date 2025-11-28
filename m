@@ -1,19 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] undock: init at 0.10.0
-Date: Fri, 28 Nov 2025 08:47:42 +0000
-Message-ID: <465564.r3517977837@nixpkgs.nixlore.dev>
-In-Reply-To: <465564@nixpkgs.nixlore.dev>
-References: <465564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
+Date: Fri, 28 Nov 2025 09:18:03 +0000
+Message-ID: <465636.c3588503889@nixpkgs.nixlore.dev>
+In-Reply-To: <465636@nixpkgs.nixlore.dev>
+References: <465636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465564#pullrequestreview-3517977837
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#issuecomment-3588503889
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Command: `nixpkgs-review pr 465636 --package cargo-bundle`
+Commit: `fc1e10e42d4d5cdebd1282578109ba2b1a0d0b47`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bundle
