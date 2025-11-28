@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faunadb-shell: migrate from nodePackages
-Date: Fri, 28 Nov 2025 05:45:47 +0000
-Message-ID: <465683.merged.1764308747@nixpkgs.nixlore.dev>
-In-Reply-To: <465683@nixpkgs.nixlore.dev>
-References: <465683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager-ssh: init at 1.4.2
+Date: Fri, 28 Nov 2025 05:58:05 +0000
+Message-ID: <465634.c3588013327@nixpkgs.nixlore.dev>
+In-Reply-To: <465634@nixpkgs.nixlore.dev>
+References: <465634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465683
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465634#issuecomment-3588013327
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb3522b23cc662af849ad47d6d4d8170b31f0b12.
+@ofborg build networkmanager-ssh
