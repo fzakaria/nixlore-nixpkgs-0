@@ -1,67 +1,107 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ony" <ony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ray: 2.52.0 -> 2.52.1
-Date: Fri, 28 Nov 2025 21:01:57 +0000
-Message-ID: <466057.patch.86a4d0e0ce6b@nixpkgs.nixlore.dev>
-In-Reply-To: <466057@nixpkgs.nixlore.dev>
-References: <466057@nixpkgs.nixlore.dev>
+Subject: nixos/tiddlywiki: fails to start service (wrong path to node wrapper)
+Date: Fri, 28 Nov 2025 21:04:52 +0000
+Message-ID: <466058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466057/commits/86a4d0e0ce6b75a4893f818c0d02654e99ae49b2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466058
+X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.52.1
----
- .../python-modules/ray/default.nix            | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
-index ab83a4f77e56..5a3c141bf44e 100644
---- a/pkgs/development/python-modules/ray/default.nix
-+++ b/pkgs/development/python-modules/ray/default.nix
-@@ -74,7 +74,7 @@
- 
- let
-   pname = "ray";
--  version = "2.52.0";
-+  version = "2.52.1";
- in
- buildPythonPackage rec {
-   inherit pname version;
-@@ -94,22 +94,22 @@ buildPythonPackage rec {
-       # Results are in ./ray-hashes.nix
-       hashes = {
-         x86_64-linux = {
--          cp310 = "sha256-iPeskSt4y0NrSo5bNwrRFjGPkm1U+HMQIAMs+wnPx9w=";
--          cp311 = "sha256-WaItjqIbrU5wOsWjoZR8L8CaQ7TpBDZm2fjTls7ruXQ=";
--          cp312 = "sha256-VAxy0ZDsgn4xIkiEhakpoakIRgqlH9IkdpaoU0O3qxY=";
--          cp313 = "sha256-NvmUXgFmH2oQEPREDVqVXKot6hC5MPe9Na5kAWtYEpw=";
-+          cp310 = "sha256-s/nmG3mfs8yP1wd6PS62dt3+99tkT2tqK2V8XDIUzxk=";
-+          cp311 = "sha256-paPCaNRQYMUM0CmXnsxfHqrsBAsZ+ojdT+npJ9Gf8T4=";
-+          cp312 = "sha256-hDwBCK1yu3/Gwjoi4p5gmVRqXqrTrWdceKFG2QgPbsY=";
-+          cp313 = "sha256-u+SSx4CjmmS9PQdmytENVM8SIi34jSh+wtjy1S3jfHk=";
-         };
-         aarch64-linux = {
--          cp310 = "sha256-D1XiF+55XKyziEui6vleRn+ilTJiaqZ/c8GmS39BPUQ=";
--          cp311 = "sha256-qZCjrmzRPboh7cO1ZOJXOvVYu4KrY9LZJTKkNqh4v3w=";
--          cp312 = "sha256-9u3su848Tq4zXpcTTT/6yVP0Yz+nxvEuPeppY0kYqKI=";
--          cp313 = "sha256-tU6gRycJrC1NdhjNecx6EL90m+7hCxKWRHTo6EEl+g8=";
-+          cp310 = "sha256-Zb9GH9/k/6ZnxG+UVfh0CyrWwfpHG0YdX1z2t7rxd7U=";
-+          cp311 = "sha256-K1fvJyoqCg265tGNcKpUHqtiC0/jtE1QRm06UzwW+dk=";
-+          cp312 = "sha256-COuPX9VSkrpr7jY6MkkRNqXlSvVOAH+B4GA5hvvqQaQ=";
-+          cp313 = "sha256-44Jq605Dmd4MaIW9i+fOL2KfoAEPABPxGD4HJrPSXkA=";
-         };
-         aarch64-darwin = {
--          cp310 = "sha256-T6s0v0vZBUYaSMzlfG+QHbo/LlLZLk8LA3ODEQhJS+w=";
--          cp311 = "sha256-pe8+qUnfLplVJ/6R4C4p1Vqr6FbTV+kBn0OsA70rnvQ=";
--          cp312 = "sha256-5wCpzAoPnUqSsea64/QQHo0Gh3rUOSnuOpKlchBP9Q8=";
--          cp313 = "sha256-jWpJg3XWwFRA6ljlr+WCE01wDNjUWntrEocbdbIRcZ0=";
-+          cp310 = "sha256-mTGUqL5wVA4PgZhiAxu/GaZEAfvmwxtCBl/TE7pGbTQ=";
-+          cp311 = "sha256-9Z47LRoUZqwHePLG+snMtfMBB9d+Pd3R1gFnJI0mhHQ=";
-+          cp312 = "sha256-aDFZL+3woSIBb12rS2fYX6PU2zsh9YjRiDS1wDE5bRw=";
-+          cp313 = "sha256-tbwpVIq7Cgp66eb/OwzMooJO2vARpDNuFaMnk9V0+/0=";
-         };
-       };
-     in
+- Beta (25.11)
+
+### Describe the bug
+
+Service fails to start`Failed to start TiddlyWiki nodejs server.`.
+
+
+### Steps to reproduce
+
+Somewhere in `configuration.nix`:
+
+```nix
+{ ... }:
+{
+  services.tiddlywiki = {
+    enable = true;
+    listenOptions = {
+      host = "0.0.0.0";
+    };
+  };
+}
+```
+
+### Expected behaviour
+
+Normal start
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+From `/etc/systemd/system/tiddlywiki.service`
+
+```ini
+ExecStart=/nix/store/xqqmzkcv4wibkwf7mkknjdj1q1sccb63-tiddlywiki-5.3.8/lib/node_modules/.bin/tiddlywiki /var/lib/tiddlywiki --listen  'host=0.0.0.0' 
+```
+
+But location of wrapper apparently moved.
+
+```bash
+find /nix/store/xqqmzkcv4wibkwf7mkknjdj1q1sccb63-tiddlywiki-5.3.8 -name tiddlywiki
+```
+```plain
+/nix/store/xqqmzkcv4wibkwf7mkknjdj1q1sccb63-tiddlywiki-5.3.8/bin/tiddlywiki
+/nix/store/xqqmzkcv4wibkwf7mkknjdj1q1sccb63-tiddlywiki-5.3.8/lib/node_modules/tiddlywiki
+/nix/store/xqqmzkcv4wibkwf7mkknjdj1q1sccb63-tiddlywiki-5.3.8/lib/node_modules/tiddlywiki/plugins/tiddlywiki
+/nix/store/xqqmzkcv4wibkwf7mkknjdj1q1sccb63-tiddlywiki-5.3.8/lib/node_modules/tiddlywiki/plugins/tiddlywiki/codemirror-mode-x-tiddlywiki/files/mode/tiddlywiki
+/nix/store/xqqmzkcv4wibkwf7mkknjdj1q1sccb63-tiddlywiki-5.3.8/lib/node_modules/tiddlywiki/themes/tiddlywiki
+```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.9, NixOS, 25.11 (Xantusia), 25.11.20251124.a320ce8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(mykola): `"nixpkgs-unstable-21.11pre310022.14b0f20fa1f"`
+ - channels(root): `"nixos-21.11.334684.1158f346391"`
+ - nixpkgs: `/nix/store/mj8s60rh7ramcjvq2ipaks1wxsmzkxh6-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/466058
