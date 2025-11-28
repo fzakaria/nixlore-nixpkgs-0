@@ -1,32 +1,28 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/25] cosmic-wallpapers: 1.0.0-beta.7 -> 1.0.0-beta.8
-Date: Fri, 28 Nov 2025 13:38:47 +0000
-Message-ID: <465945.patch.5723ea338908@nixpkgs.nixlore.dev>
-In-Reply-To: <465945@nixpkgs.nixlore.dev>
-References: <465945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.1.11 -> 0.2.3
+Date: Fri, 28 Nov 2025 13:38:48 +0000
+Message-ID: <465939.c3589380705@nixpkgs.nixlore.dev>
+In-Reply-To: <465939@nixpkgs.nixlore.dev>
+References: <465939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465945/commits/5723ea3389083608a11152b8dce3bf49b32ece61
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465939#issuecomment-3589380705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-wallpapers/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
----
- pkgs/by-name/co/cosmic-wallpapers/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@Adda0 wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-index 2312df47ac71..e217cfd1ef95 100644
---- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
-+++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cosmic-wallpapers";
--  version = "1.0.0-beta.7";
-+  version = "1.0.0-beta.8";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Adda0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
