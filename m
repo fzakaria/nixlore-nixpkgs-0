@@ -1,52 +1,15 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] jsonschema-cli: 0.37.1 -> 0.37.2
-Date: Fri, 28 Nov 2025 11:55:45 +0000
-Message-ID: <465919.r3518678510@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 11:56:00 +0000
+Message-ID: <465919.c3589045273@nixpkgs.nixlore.dev>
 In-Reply-To: <465919@nixpkgs.nixlore.dev>
 References: <465919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465919#pullrequestreview-3518678510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465919#issuecomment-3589045273
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465919`
-Commit: `89bf4f923830bbf16eb6d4dc43328c2114b223be`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
