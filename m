@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvme-rs: 0.2.0 -> 0.2.1
-Date: Fri, 28 Nov 2025 20:40:37 +0000
-Message-ID: <465703.merged.1764362437@nixpkgs.nixlore.dev>
+Date: Fri, 28 Nov 2025 20:41:10 +0000
+Message-ID: <465703.c3590395540@nixpkgs.nixlore.dev>
 In-Reply-To: <465703@nixpkgs.nixlore.dev>
 References: <465703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465703
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465703#issuecomment-3590395540
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1da3f837c0ad6f8c75bb804fd4f6c5385572605b.
+Successfully created backport PR for `release-25.11`:
+- #466051
