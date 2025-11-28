@@ -1,16 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] imv: 5.0.0 -> 5.0.1 and modernize
-Date: Fri, 28 Nov 2025 08:19:51 +0000
-Message-ID: <465831.c3588339691@nixpkgs.nixlore.dev>
-In-Reply-To: <465831@nixpkgs.nixlore.dev>
-References: <465831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.70 -> 1.0.71
+Date: Fri, 28 Nov 2025 08:22:17 +0000
+Message-ID: <465763.merged.1764318137@nixpkgs.nixlore.dev>
+In-Reply-To: <465763@nixpkgs.nixlore.dev>
+References: <465763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465831#issuecomment-3588339691
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465763
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 694eb37b70b33ca15187ee91cb982b70a7fe6d1a.
