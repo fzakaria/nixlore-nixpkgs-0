@@ -1,17 +1,34 @@
-From: "42LoCo42" <42LoCo42@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neo4j_4: init at 4.4.46
-Date: Fri, 28 Nov 2025 18:50:10 +0000
-Message-ID: <465533.c3590133793@nixpkgs.nixlore.dev>
-In-Reply-To: <465533@nixpkgs.nixlore.dev>
-References: <465533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-runtime-inmem: 0.18.0 -> 0.19.0
+Date: Fri, 28 Nov 2025 18:50:42 +0000
+Message-ID: <465482.c3590134564@nixpkgs.nixlore.dev>
+In-Reply-To: <465482@nixpkgs.nixlore.dev>
+References: <465482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465533#issuecomment-3590133793
-X-GitHub-Login: 42LoCo42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465482#issuecomment-3590134564
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Besides the nitpicks and improvements neo4j fails to start for me:
+## `nixpkgs-review` result
 
-Yep, that's to be expected. To actually run Neo4j, one must at least set NEO4J_HOME to a writable directory. I might add a corresponding NixOS module or adapt the one we currently have to also support this edition.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465482`
+Commit: `a6a732d8987cd8ae0e3fdcc3becdc594a135a295`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
