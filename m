@@ -1,46 +1,77 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.graph-tool: enable GCC's link-time optimizer
-Date: Fri, 28 Nov 2025 14:00:51 +0000
-Message-ID: <465951.patch.04168995a12f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.graph-tool: fix dependency categories
+Date: Fri, 28 Nov 2025 14:00:52 +0000
+Message-ID: <465951.patch.a5a31d13fa7e@nixpkgs.nixlore.dev>
 In-Reply-To: <465951@nixpkgs.nixlore.dev>
 References: <465951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465951/commits/04168995a12fae329946545583db648ae59171e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465951/commits/a5a31d13fa7ef8738a7ccb62ef6ed5037c27c252
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/graph-tool/default.nix       | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../python-modules/graph-tool/default.nix     | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
-index 48b5682e6c96..948522337165 100644
+index 948522337165..d3342642ebdc 100644
 --- a/pkgs/development/python-modules/graph-tool/default.nix
 +++ b/pkgs/development/python-modules/graph-tool/default.nix
-@@ -59,11 +59,18 @@ buildPythonPackage rec {
-         --replace-fail 'tput sgr0' :
-     '';
+@@ -9,7 +9,6 @@
+   cairomm,
+   cgal,
+   expat,
+-  gmp,
+   gobject-introspection,
+   gtk3,
+   llvmPackages,
+@@ -22,6 +21,7 @@
+   python,
+   scipy,
+   sparsehash,
++  zstandard,
+   gitUpdater,
+ }:
  
--  configureFlags = lib.mapAttrsToList (lib.withFeatureAs true) {
--    boost-libdir = "${lib.getLib boost'}/lib";
--    cgal = lib.getDev cgal;
--    python-module-path = "$(out)/${python.sitePackages}";
--  };
-+  configureFlags =
-+    lib.mapAttrsToList (lib.withFeatureAs true) {
-+      boost-libdir = "${lib.getLib boost'}/lib";
-+      cgal = lib.getDev cgal;
-+      python-module-path = "$(out)/${python.sitePackages}";
-+    }
-+    ++
-+      lib.optionals stdenv.cc.isGNU
-+        # enable GCC's link-time optimizer in order to reduce compilation time and memory usage during compilation
-+        # https://graph-tool.skewed.de/installation.html#memory-requirements-for-compilation
-+        # https://git.skewed.de/count0/graph-tool/-/issues/798#note_5626
-+        [ "MOD_CXXFLAGS=-flto" ];
+@@ -74,26 +74,30 @@ buildPythonPackage rec {
  
    enableParallelBuilding = true;
+ 
+-  build-system = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+   # https://graph-tool.skewed.de/installation.html#manual-compilation
+-  dependencies = [
++  buildInputs = [
+     boost'
+     cairomm
+     cgal
+     expat
+-    gmp
+-    gobject-introspection
++    mpfr
++    sparsehash
++  ]
++  ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
++
++  dependencies = [
+     gtk3
+     matplotlib
+-    mpfr
+     numpy
+     pycairo
+     pygobject3
+     scipy
+-    sparsehash
+-  ]
+-  ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
++    zstandard
++  ];
++
++  propagatedNativeBuildInputs = [ gobject-introspection ];
+ 
+   pythonImportsCheck = [ "graph_tool" ];
  
