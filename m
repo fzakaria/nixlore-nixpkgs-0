@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] parabolic: 2025.11.0 -> 2025.11.1
-Date: Fri, 28 Nov 2025 22:24:11 +0000
-Message-ID: <466080.patch.0c75cb9c82d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] dokieli: 0-unstable-2025-11-20 -> 0-unstable-2025-11-27
+Date: Fri, 28 Nov 2025 22:24:12 +0000
+Message-ID: <466080.patch.08ddc18f4ecb@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/0c75cb9c82d438916853e31424316053a05a046e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/08ddc18f4ecbbe3f4829f93f1f22ae3004a18287
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/parabolic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/do/dokieli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pa/parabolic/package.nix b/pkgs/by-name/pa/parabolic/package.nix
-index 3850de1cb615..254c884f0d88 100644
---- a/pkgs/by-name/pa/parabolic/package.nix
-+++ b/pkgs/by-name/pa/parabolic/package.nix
-@@ -26,13 +26,13 @@
- 
+diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+index aaf31f02b2aa..286d37052b55 100644
+--- a/pkgs/by-name/do/dokieli/package.nix
++++ b/pkgs/by-name/do/dokieli/package.nix
+@@ -16,13 +16,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "parabolic";
--  version = "2025.11.0";
-+  version = "2025.11.1";
+   pname = "dokieli";
+-  version = "0-unstable-2025-11-20";
++  version = "0-unstable-2025-11-27";
  
    src = fetchFromGitHub {
-     owner = "NickvisionApps";
-     repo = "Parabolic";
-     tag = finalAttrs.version;
--    hash = "sha256-0lzyCFp5V6eDaOKwCIDNG9QPry9fvUdnQcL+Ky9z1wo=";
-+    hash = "sha256-PNV7hdaP5F/VuaNH3trtJ8oQqLEps/oE6p34LgJ/tEs=";
+     owner = "dokieli";
+     repo = "dokieli";
+-    rev = "dced39925955631fd320b763cfe2f0895e5ea5bd";
+-    hash = "sha256-A7T4cGoRB4L1PgK+BcpR+l2AraOrKLzc8Et6XN+0q1g=";
++    rev = "25c20daf88a7d7e8d816a7deed4e2fe134bdb97d";
++    hash = "sha256-GiMBCUT9wd/6bZ1hXt9431Ax1Z7BLHOXfWiiPxKZsCs=";
    };
  
-   # Patches desktop file/dbus service bypassing wrapped executable
+   missingHashes = ./missing-hashes.json;
