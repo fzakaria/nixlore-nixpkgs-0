@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] netron: 8.7.3 -> 8.7.5
-Date: Fri, 28 Nov 2025 16:26:15 +0000
-Message-ID: <465980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netron: 8.7.3 -> 8.7.5
+Date: Fri, 28 Nov 2025 16:26:16 +0000
+Message-ID: <465894.c3589862899@nixpkgs.nixlore.dev>
+In-Reply-To: <465894@nixpkgs.nixlore.dev>
+References: <465894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465894#issuecomment-3589862899
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #465894.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/465980
-base-commit: 9a7b80b6f82a71ea04270d7ba11b48855681c4b0
+Successfully created backport PR for `release-25.05`:
+- #465980
