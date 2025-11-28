@@ -1,50 +1,30 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "erooke" <erooke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats: replace remarshal with yj where possible
-Date: Thu, 27 Nov 2025 23:32:11 +0000
-Message-ID: <464514.c3587494978@nixpkgs.nixlore.dev>
-In-Reply-To: <464514@nixpkgs.nixlore.dev>
-References: <464514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-gen-files: 0.5.0 -> 0.6.0
+Date: Fri, 28 Nov 2025 00:11:19 +0000
+Message-ID: <464384.c3587551358@nixpkgs.nixlore.dev>
+In-Reply-To: <464384@nixpkgs.nixlore.dev>
+References: <464384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464514#issuecomment-3587494978
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464384#issuecomment-3587551358
+X-GitHub-Login: erooke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are a couple of my attempts to achieve the same with the current `remarshal`. The output is the same as what I get from the nix -> json -> yaml conversion that `virtualisation/incus.nix` is doing.
+## `nixpkgs-review` result
 
-```sh
-~
-at 12:25:16 bash  ➜ nix-shell -p remarshal_0_17
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-~ via ❄️  impure (shell)
-at 12:27:16 bash  ➜ remarshal -if json -of yaml
-[
-  {
-    "config": {
-      "raw.qemu.conf": "[memory]\nmaxmem = \"10240M\""
-    }
-  }
-]
-- config:
-    raw.qemu.conf: '[memory]
+Command: `nixpkgs-review pr 464384`
+Commit: `2b91ff5c5d75395ad60e2c5dc710c682448e0bfc`
 
-      maxmem = "10240M"'
+---
+### `x86_64-linux`
 
-~ via ❄️  impure (shell)
-at 12:27:44 bash  ➜ remarshal -if json -of yaml
-[
-  {
-    "config": {
-      "raw.qemu.conf": "|\n[memory]\nmaxmem = \"10240M\""
-    }
-  }
-]
-- config:
-    raw.qemu.conf: '|
+  :white_check_mark: 4 packages built:
 
-      [memory]
-
-      maxmem = "10240M"'
-```
+- python312Packages.mkdocs-gen-files
+- python312Packages.mkdocs-gen-files.dist
+- python313Packages.mkdocs-gen-files
+- python313Packages.mkdocs-gen-files.dist
