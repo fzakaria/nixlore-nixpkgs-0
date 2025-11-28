@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boringssl: 0.20251110.0 -> 0.20251124.0
-Date: Fri, 28 Nov 2025 11:55:36 +0000
-Message-ID: <465924.patch.45f4123f342c@nixpkgs.nixlore.dev>
-In-Reply-To: <465924@nixpkgs.nixlore.dev>
-References: <465924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jsonschema-cli: 0.37.1 -> 0.37.2
+Date: Fri, 28 Nov 2025 11:55:45 +0000
+Message-ID: <465919.r3518678510@nixpkgs.nixlore.dev>
+In-Reply-To: <465919@nixpkgs.nixlore.dev>
+References: <465919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465924/commits/45f4123f342c3cde04009052954eea98a4667840
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465919#pullrequestreview-3518678510
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e98da55bca53af099a312090225e83cb5287815)
----
- pkgs/by-name/bo/boringssl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bo/boringssl/package.nix b/pkgs/by-name/bo/boringssl/package.nix
-index 44c8bf7b5275..551727bb3aea 100644
---- a/pkgs/by-name/bo/boringssl/package.nix
-+++ b/pkgs/by-name/bo/boringssl/package.nix
-@@ -11,12 +11,12 @@
- # reference: https://boringssl.googlesource.com/boringssl/+/refs/tags/0.20250818.0/BUILDING.md
- stdenv.mkDerivation (finalAttrs: {
-   pname = "boringssl";
--  version = "0.20251110.0";
-+  version = "0.20251124.0";
- 
-   src = fetchgit {
-     url = "https://boringssl.googlesource.com/boringssl";
-     tag = finalAttrs.version;
--    hash = "sha256-ATrenftYVxaFnQwd+Ed4tnW8J5Pkfu9e+ORpaBU7ZIc=";
-+    hash = "sha256-xRuerQhS2uk9eFNaSkl8krcepVwUDmAxc9nhLCI1w98=";
-   };
- 
-   patches = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465919`
+Commit: `89bf4f923830bbf16eb6d4dc43328c2114b223be`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jsonschema-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jsonschema-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jsonschema-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jsonschema-cli
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
