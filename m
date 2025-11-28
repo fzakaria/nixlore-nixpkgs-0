@@ -1,59 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytorch-lightning: 2.5.6 -> 2.6.0
-Date: Fri, 28 Nov 2025 19:58:46 +0000
-Message-ID: <466039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytorch-lightning: 2.5.6 -> 2.6.0
+Date: Fri, 28 Nov 2025 19:58:47 +0000
+Message-ID: <466039.patch.2a586d564f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <466039@nixpkgs.nixlore.dev>
+References: <466039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466039/commits/2a586d564f7dd78dfe782e3740693907fdece945
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/Lightning-AI/pytorch-lightning/compare/2.5.6...2.6.0
+
 Changelog: https://github.com/Lightning-AI/pytorch-lightning/releases/tag/2.6.0
-
-cc @tbenst
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pytorch-lightning/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466039
-base-commit: 78303525f21eaa985a866a31eb974f3c91fd4859
+diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
+index 979f6c4b0fa8..fd46a69c14ef 100644
+--- a/pkgs/development/python-modules/pytorch-lightning/default.nix
++++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytorch-lightning";
+-  version = "2.5.6";
++  version = "2.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Lightning-AI";
+     repo = "pytorch-lightning";
+     tag = version;
+-    hash = "sha256-ojmE0d6Wy4UqQu4kBBE2qtQ4AYqplHOB7wJ7hEte664=";
++    hash = "sha256-zmFA9/tz0C06LmQ37wHeoR1kBHKdoz/D1cKWMoeWHzs=";
+   };
+ 
+   preConfigure = ''
