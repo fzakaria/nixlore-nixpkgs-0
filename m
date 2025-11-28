@@ -1,63 +1,85 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/installer: move some settings from cd-base to installation-device profile
-Date: Fri, 28 Nov 2025 00:50:05 +0000
-Message-ID: <465786.patch.753a4b0230c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/profiles: remove 'with lib' from installation-device.nix
+Date: Fri, 28 Nov 2025 00:50:06 +0000
+Message-ID: <465786.patch.0d83b029e599@nixpkgs.nixlore.dev>
 In-Reply-To: <465786@nixpkgs.nixlore.dev>
 References: <465786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465786/commits/753a4b0230c43e0dd1678425f619ee3163fda8a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465786/commits/0d83b029e5999b5dbdafb268954bfc8fc759a6d1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a better place for the packages
-(cf. https://github.com/NixOS/nixpkgs/pull/426916#pullrequestreview-3036087813),
-and this prevents warnings about unset stateVersion for sd card installers.
 ---
- .../installer/cd-dvd/installation-cd-base.nix       |  8 --------
- nixos/modules/profiles/installation-device.nix      | 13 ++++++++++++-
- 2 files changed, 12 insertions(+), 9 deletions(-)
+ .../modules/profiles/installation-device.nix  | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-index 48aabadb16a8..8290f0740cf2 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-@@ -46,12 +46,4 @@
-       esac
-     done
-   '';
--
--  environment.defaultPackages = with pkgs; [
--    rsync
--  ];
--
--  programs.git.enable = lib.mkDefault true;
--
--  system.stateVersion = lib.mkDefault lib.trivial.release;
- }
 diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-index 3865613da23c..658b1cc41a82 100644
+index 658b1cc41a82..7eafcd429c28 100644
 --- a/nixos/modules/profiles/installation-device.nix
 +++ b/nixos/modules/profiles/installation-device.nix
-@@ -133,7 +133,18 @@ with lib;
-     # allow nix-copy to live system
-     nix.settings.trusted-users = [ "nixos" ];
+@@ -5,9 +5,6 @@
+   lib,
+   ...
+ }:
+-
+-with lib;
+-
+ {
+   imports = [
+     # Enable devices which are usually scanned, because we don't know the
+@@ -28,10 +25,10 @@ with lib;
+     system.nixos.variant_id = lib.mkDefault "installer";
  
--    # Install less voices for speechd to save some space
-+    # Provide rsync by default
-+    environment.defaultPackages = with pkgs; [
-+      rsync
-+    ];
-+
-+    # Provide git by default
-+    programs.git.enable = lib.mkDefault true;
-+
-+    # Set a default stateVersion to prevent evaluation warnings
-+    system.stateVersion = lib.mkDefault lib.trivial.release;
-+
-+    # Install fewer voices for speechd to save some space
-     nixpkgs.overlays = [
-       (_: prev: {
-         mbrola-voices = prev.mbrola-voices.override {
+     # Enable in installer, even if the minimal profile disables it.
+-    documentation.enable = mkImageMediaOverride true;
++    documentation.enable = lib.mkImageMediaOverride true;
+ 
+     # Show the manual.
+-    documentation.nixos.enable = mkImageMediaOverride true;
++    documentation.nixos.enable = lib.mkImageMediaOverride true;
+ 
+     # Use less privileged nixos user
+     users.users.nixos = {
+@@ -53,8 +50,8 @@ with lib;
+ 
+     # Allow passwordless sudo from nixos user
+     security.sudo = {
+-      enable = mkDefault true;
+-      wheelNeedsPassword = mkImageMediaOverride false;
++      enable = lib.mkDefault true;
++      wheelNeedsPassword = lib.mkImageMediaOverride false;
+     };
+ 
+     # Automatically log in at the virtual consoles.
+@@ -70,7 +67,7 @@ with lib;
+ 
+       To set up a wireless connection, run `nmtui`.
+     ''
+-    + optionalString config.services.xserver.enable ''
++    + lib.optionalString config.services.xserver.enable ''
+ 
+       Type `sudo systemctl start display-manager' to
+       start the graphical user interface.
+@@ -82,8 +79,8 @@ with lib;
+     # installation device for head-less systems i.e. arm boards by manually
+     # mounting the storage in a different system.
+     services.openssh = {
+-      enable = mkDefault true;
+-      settings.PermitRootLogin = mkDefault "yes";
++      enable = lib.mkDefault true;
++      settings.PermitRootLogin = lib.mkDefault "yes";
+     };
+ 
+     # Provide networkmanager for easy network configuration.
+@@ -120,7 +117,7 @@ with lib;
+     # Show all debug messages from the kernel but don't log refused packets
+     # because we have the firewall enabled. This makes installs from the
+     # console less cumbersome if the machine has a public IP.
+-    networking.firewall.logRefusedConnections = mkDefault false;
++    networking.firewall.logRefusedConnections = lib.mkDefault false;
+ 
+     # Prevent installation media from evacuating persistent storage, as their
+     # var directory is not persistent and it would thus result in deletion of
