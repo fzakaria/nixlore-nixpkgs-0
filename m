@@ -1,138 +1,42 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python313Packages.typical: drop
-Date: Fri, 28 Nov 2025 22:25:19 +0000
-Message-ID: <466080.patch.bbf69abd11dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] netron: 8.7.3 -> 8.7.5
+Date: Fri, 28 Nov 2025 22:25:20 +0000
+Message-ID: <466080.patch.495f2ee98d02@nixpkgs.nixlore.dev>
 In-Reply-To: <466080@nixpkgs.nixlore.dev>
 References: <466080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/bbf69abd11dca1cb51789ef159acbe68b6201534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466080/commits/495f2ee98d027686ff698f7ec229a3765dc6c04d
 X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is broken [1] and has been archived upstream [2].
-
-[1] https://hydra.nixos.org/build/314267018
-[2] https://github.com/seandstewart/typical
 ---
- .../python-modules/typical/default.nix        | 82 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 84 deletions(-)
- delete mode 100644 pkgs/development/python-modules/typical/default.nix
+ pkgs/by-name/ne/netron/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typical/default.nix b/pkgs/development/python-modules/typical/default.nix
-deleted file mode 100644
-index 6c59fb927ef5..000000000000
---- a/pkgs/development/python-modules/typical/default.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fastjsonschema,
--  fetchFromGitHub,
--  future-typing,
--  inflection,
--  orjson,
--  pandas,
--  pendulum,
--  poetry-core,
--  pydantic,
--  pytestCheckHook,
--  pythonOlder,
--  sqlalchemy,
--  ujson,
--}:
--
--buildPythonPackage rec {
--  pname = "typical";
--  version = "2.9.0";
--  pyproject = true;
--
--  disabled = pythonOlder "3.10";
--
--  src = fetchFromGitHub {
--    owner = "seandstewart";
--    repo = "typical";
--    tag = "v${version}";
--    hash = "sha256-RS4hJ7NufClroRPRO3EyHwDaMgg0s0F7D/mqcBr8O18=";
--  };
--
--  pythonRelaxDeps = [ "pendulum" ];
--
--  build-system = [ poetry-core ];
--
--  dependencies = [
--    fastjsonschema
--    future-typing
--    inflection
--    orjson
--    pendulum
--    ujson
--  ];
--
--  nativeCheckInputs = [
--    pandas
--    pydantic
--    pytestCheckHook
--    sqlalchemy
--  ];
--
--  disabledTests = [
--    # ConstraintValueError: Given value <{'key...
--    "test_tagged_union_validate"
--    # TypeError: 'NoneType' object cannot be interpreted as an integer
--    "test_ujson"
--    # Failed: DID NOT RAISE <class 'ValueError'>
--    "test_invalid_path"
--    # AssertionError
--    "test_primitive"
--    "test_tojson"
--    "test_transmute_simple"
--  ];
--
--  disabledTestPaths = [
--    # We don't care about benchmarks
--    "benchmark/"
--    # Tests are failing on Hydra
--    "tests/mypy/test_mypy.py"
--  ];
--
--  pythonImportsCheck = [ "typic" ];
--
--  meta = with lib; {
--    description = "Python library for runtime analysis, inference and validation of Python types";
--    homepage = "https://python-typical.org/";
--    changelog = "https://github.com/seandstewart/typical/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ kfollesdal ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 4dd70ee3e221..67a885b5bded 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -480,6 +480,7 @@ mapAliases {
-   typed-ast = throw "typed-ast was removed because it went end of life in July 2023"; # added 2025-05-24
-   types-typed-ast = throw "types-typed-ast was removed because so was typed-ast"; # added 2025-05-24
-   typesystem = throw "'typesystem' has been removed as it was broken, unmaintained, and archived upstream"; # Added 2025-11-27
-+  typical = throw "'typical' has been removed as it was broken and archived upstream"; # Added 2025-11-27
-   uamqp = throw "'uamqp' has been removed because it is broken and unmaintained."; # added 2025-06-11
-   ufoLib2 = throw "'ufoLib2' has been renamed to/replaced by 'ufolib2'"; # Converted to throw 2025-10-29
-   unicode-slugify = throw "'unicode-slugify' has been removed becaues it was broken and unmaintained. Consider using 'python-slugify' instead."; # added 2025-10-05
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e032634101cd..46364e09c018 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19715,8 +19715,6 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
+index 33f06a2867a2..b76c74b0d894 100644
+--- a/pkgs/by-name/ne/netron/package.nix
++++ b/pkgs/by-name/ne/netron/package.nix
+@@ -16,16 +16,16 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "netron";
+-  version = "8.7.3";
++  version = "8.7.5";
  
-   typeshed-client = callPackage ../development/python-modules/typeshed-client { };
+   src = fetchFromGitHub {
+     owner = "lutzroeder";
+     repo = "netron";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4ATVEPOOju2nz7vsl+qCwG4A6F1HRx3/1MkFSUKPD2Q=";
++    hash = "sha256-wK6aKoTnERW1qkCv1zy4Pea00VP0mOPZGFxLbGQ6IFg=";
+   };
  
--  typical = callPackage ../development/python-modules/typical { };
--
-   typing = null;
+-  npmDepsHash = "sha256-TTAemrFZoXKlkPSHjQWZh0zree+s5ZWYXT0cy8xUBA0=";
++  npmDepsHash = "sha256-+beWln/XjFyRc1g4ERvWACt7XRSimDX7G1x9R3YP3Eg=";
  
-   typing-extensions = callPackage ../development/python-modules/typing-extensions { };
+   nativeBuildInputs = [ jq ];
+ 
