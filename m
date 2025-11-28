@@ -1,24 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] opencode: 0.3.112 -> 1.0.119
-Date: Fri, 28 Nov 2025 16:50:20 +0000
-Message-ID: <465987.r3519540711@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] podman-desktop: Remove usage of finalAttrs.pname
+Date: Fri, 28 Nov 2025 16:50:21 +0000
+Message-ID: <465987.patch.e010accc7906@nixpkgs.nixlore.dev>
 In-Reply-To: <465987@nixpkgs.nixlore.dev>
 References: <465987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465987#pullrequestreview-3519540711
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465987/commits/e010accc7906db24007ecb6f4ec03d290371ccfe
+X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(cherry picked from commit 90c03df84e12b15c82293be13be3a6e6d5a737e4)
+---
+ pkgs/by-name/po/podman-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The PR's base branch is set to `master`, but at least 10000 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
-  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 1c8ba8d3f7634acac4a2094eef7c32ad9106532c
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
+index 92a673f11ed8..2f08d75b5d30 100644
+--- a/pkgs/by-name/po/podman-desktop/package.nix
++++ b/pkgs/by-name/po/podman-desktop/package.nix
+@@ -27,14 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = _experimental-update-script-combinators.sequence [
+     (nix-update-script { })
+     (lib.getExe (writeShellApplication {
+-      name = "${finalAttrs.pname}-dependencies-updater";
++      name = "podman-desktop-dependencies-updater";
+       runtimeInputs = [
+         nix
+         jq
+         gnugrep
+       ];
+       runtimeEnv = {
+-        PNAME = finalAttrs.pname;
++        PNAME = "podman-desktop";
+         PKG_FILE = builtins.toString ./package.nix;
+       };
+       text = ''
