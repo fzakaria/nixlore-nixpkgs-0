@@ -1,83 +1,56 @@
-From: "Lukas Wurzinger" <lukas@wrz.one>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/undervolt: fix argument conversion
-Date: Fri, 28 Nov 2025 17:34:47 +0000
-Message-ID: <466003.patch.6433d954da84@nixpkgs.nixlore.dev>
-In-Reply-To: <466003@nixpkgs.nixlore.dev>
-References: <466003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/ollama: remove `acceleration` option in favor of setting `package`
+Date: Fri, 28 Nov 2025 17:36:02 +0000
+Message-ID: <466004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466003/commits/6433d954da84df9fa1de1ae728b82d0a29801cea
-X-GitHub-Login: lukaswrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466004
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/undervolt.nix | 54 +++++++++++--------
- 1 file changed, 31 insertions(+), 23 deletions(-)
+This removes the `acceleration` option. Setting `services.ollama.package` should have always been how the hardware acceleration was selected; it's more flexible, and more consistent with other modules. The `acceleration` option's implementation makes it impossible to use an unstable acceleration option in a stable `services.ollama` module; the module itself must be overridden with the unstable module, which is quite inconvenient, not user friendly, and not a widely known process.
 
-diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
-index dd020181a6fe..a2c16f9bd8de 100644
---- a/nixos/modules/services/hardware/undervolt.nix
-+++ b/nixos/modules/services/hardware/undervolt.nix
-@@ -16,29 +16,37 @@ let
-         limit != null && window != null
-       ) "Both power limit and window must be set";
-       "${toString limit} ${toString window}";
--  cliArgs = lib.cli.toCommandLineGNU { } {
--    inherit (cfg)
--      verbose
--      temp
--      turbo
--      ;
--    # `core` and `cache` are both intentionally set to `cfg.coreOffset` as according to the undervolt docs:
--    #
--    #     Core or Cache offsets have no effect. It is not possible to set different offsets for
--    #     CPU Core and Cache. The CPU will take the smaller of the two offsets, and apply that to
--    #     both CPU and Cache. A warning message will be displayed if you attempt to set different offsets.
--    core = cfg.coreOffset;
--    cache = cfg.coreOffset;
--    gpu = cfg.gpuOffset;
--    uncore = cfg.uncoreOffset;
--    analogio = cfg.analogioOffset;
--
--    temp-bat = cfg.tempBat;
--    temp-ac = cfg.tempAc;
--
--    power-limit-long = mkPLimit cfg.p1.limit cfg.p1.window;
--    power-limit-short = mkPLimit cfg.p2.limit cfg.p2.window;
--  };
-+  cliArgs =
-+    let
-+      optionFormat = optionName: {
-+        option = "--${optionName}";
-+        sep = null;
-+        explicitBool = false;
-+      };
-+    in
-+    lib.cli.toCommandLine optionFormat {
-+      inherit (cfg)
-+        verbose
-+        temp
-+        turbo
-+        ;
-+      # `core` and `cache` are both intentionally set to `cfg.coreOffset` as according to the undervolt docs:
-+      #
-+      #     Core or Cache offsets have no effect. It is not possible to set different offsets for
-+      #     CPU Core and Cache. The CPU will take the smaller of the two offsets, and apply that to
-+      #     both CPU and Cache. A warning message will be displayed if you attempt to set different offsets.
-+      core = cfg.coreOffset;
-+      cache = cfg.coreOffset;
-+      gpu = cfg.gpuOffset;
-+      uncore = cfg.uncoreOffset;
-+      analogio = cfg.analogioOffset;
-+
-+      temp-bat = cfg.tempBat;
-+      temp-ac = cfg.tempAc;
-+
-+      power-limit-long = mkPLimit cfg.p1.limit cfg.p1.window;
-+      power-limit-short = mkPLimit cfg.p2.limit cfg.p2.window;
-+    };
- in
- {
-   options.services.undervolt = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+    - `nix build -f default.nix ollama.tests`
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466004
+base-commit: 3635c3da55f74817efb43d4af48083d3aaade903
