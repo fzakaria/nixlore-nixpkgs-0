@@ -1,17 +1,21 @@
-From: "m4r1vs" <m4r1vs@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: eb-garamond
-Date: Fri, 28 Nov 2025 14:50:38 +0000
-Message-ID: <465954.c3589608838@nixpkgs.nixlore.dev>
-In-Reply-To: <465954@nixpkgs.nixlore.dev>
-References: <465954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woeusb-ng: migrate to pyproject and modernize packaging
+Date: Fri, 28 Nov 2025 14:52:02 +0000
+Message-ID: <465788.r3519268797@nixpkgs.nixlore.dev>
+In-Reply-To: <465788@nixpkgs.nixlore.dev>
+References: <465788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465954#issuecomment-3589608838
-X-GitHub-Login: m4r1vs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465788#pullrequestreview-3519268797
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed on darwin by directly adding fontforge to buildInputs and removing python3packages.fontforge
+## Pull request overview
 
-I'll test this on linux and open a PR if it works there too
+Copilot reviewed 1 out of 1 changed files in this pull request and generated 1 comment.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
