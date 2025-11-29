@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2c: 1.17.2 -> 1.18.0
-Date: Sat, 29 Nov 2025 11:18:55 +0000
-Message-ID: <466031.c3591586925@nixpkgs.nixlore.dev>
-In-Reply-To: <466031@nixpkgs.nixlore.dev>
-References: <466031@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cuda_compat-12.8
+Date: Sat, 29 Nov 2025 11:27:13 +0000
+Message-ID: <465920.c3591591320@nixpkgs.nixlore.dev>
+In-Reply-To: <465920@nixpkgs.nixlore.dev>
+References: <465920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466031#issuecomment-3591586925
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465920#issuecomment-3591591320
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466232
+You probably hitting same issue as I did in https://github.com/NixOS/nixpkgs/issues/458799
+Is short: Set `allowUnsupportedSystem = true;` to false in your config.
