@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruffle: 0.2.0-nightly-2025-11-22 -> 0.2.0-nightly-2025-11-29
-Date: Sat, 29 Nov 2025 16:32:35 +0000
-Message-ID: <466307.patch.084c030f300b@nixpkgs.nixlore.dev>
-In-Reply-To: <466307@nixpkgs.nixlore.dev>
-References: <466307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-gui: migrate to by-name
+Date: Sat, 29 Nov 2025 16:33:52 +0000
+Message-ID: <466306.c3591790139@nixpkgs.nixlore.dev>
+In-Reply-To: <466306@nixpkgs.nixlore.dev>
+References: <466306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466307/commits/084c030f300b6d62fa4b18651876bc2f93777115
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466306#issuecomment-3591790139
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruffle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index 40b1d3709c1e..6c86e78d6450 100644
---- a/pkgs/by-name/ru/ruffle/package.nix
-+++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -27,13 +27,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
--  version = "0.2.0-nightly-2025-11-22";
-+  version = "0.2.0-nightly-2025-11-29";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = "ruffle";
-     tag = lib.strings.removePrefix "0.2.0-" finalAttrs.version;
--    hash = "sha256-uKl4gw6HMP+PowuavfGjPTov7cFwnxarMqWsiNK8euY=";
-+    hash = "sha256-CGeLCbmACKDKfnqbrqfOSc1MNVL14rHjFMl3ZbS7/Co=";
-   };
- 
-   postPatch =
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-                        "OpenH264Version(${major}, ${minor}, ${patch})"
-     '';
- 
--  cargoHash = "sha256-8OEiM6Gp9Zqi3ul6Y1x17WRzNDgIKqKn7QrHeFRRqDc=";
-+  cargoHash = "sha256-B4q2OhzAc5zy0BUPlK+ABBCbW1nea4azu057h3F1KZo=";
-   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
- 
-   env =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466306`
+Commit: [`9e61043253b3e414e30f541d177fdcba8f59caa0`](https://github.com/NixOS/nixpkgs/commit/9e61043253b3e414e30f541d177fdcba8f59caa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e61043253b3e414e30f541d177fdcba8f59caa0..pull/466306/head))
+Merge: [`fa6a17ac285413396b14216b81e121ef09fdde9e`](https://github.com/NixOS/nixpkgs/commit/fa6a17ac285413396b14216b81e121ef09fdde9e)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19786410762
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
