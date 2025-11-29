@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.stylelint.vscode-stylelint: 1.5.3 -> 1.6.0
-Date: Sat, 29 Nov 2025 22:01:00 +0000
-Message-ID: <466053.merged.1764453660@nixpkgs.nixlore.dev>
-In-Reply-To: <466053@nixpkgs.nixlore.dev>
-References: <466053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
+Date: Sat, 29 Nov 2025 22:06:25 +0000
+Message-ID: <465906.c3591978734@nixpkgs.nixlore.dev>
+In-Reply-To: <465906@nixpkgs.nixlore.dev>
+References: <465906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466053
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#issuecomment-3591978734
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4680e0e44fb1cb319438f990e589845faf4b7184.
+Yes, by "embedded appliance-style applications" I mean systems that don't use NixOS generations **at all**. We're currently doing this for application VMs that are built with raw `nix build` and are *entirely* stateless.
+
+What would be a good assertion for "generations / typical nixos management aren't used"?
+
+Yeah, I thought about `static` being an alternative name, will rename.
