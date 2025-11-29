@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.53.2 -> 1.54.0
-Date: Sat, 29 Nov 2025 12:28:52 +0000
-Message-ID: <466241.c3591637935@nixpkgs.nixlore.dev>
-In-Reply-To: <466241@nixpkgs.nixlore.dev>
-References: <466241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2025-11-20 -> 0-unstable-2025-11-27
+Date: Sat, 29 Nov 2025 12:30:08 +0000
+Message-ID: <466212.r3520685636@nixpkgs.nixlore.dev>
+In-Reply-To: <466212@nixpkgs.nixlore.dev>
+References: <466212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466241#issuecomment-3591637935
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466212#pullrequestreview-3520685636
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liyangau wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: liyangau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: liyangau is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
