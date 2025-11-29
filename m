@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-runtime-inmem: 0.18.0 -> 0.19.0
-Date: Sat, 29 Nov 2025 22:19:48 +0000
-Message-ID: <465482.merged.1764454788@nixpkgs.nixlore.dev>
-In-Reply-To: <465482@nixpkgs.nixlore.dev>
-References: <465482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: skip failing test till upstream fix
+Date: Sat, 29 Nov 2025 22:53:21 +0000
+Message-ID: <465116.c3592003510@nixpkgs.nixlore.dev>
+In-Reply-To: <465116@nixpkgs.nixlore.dev>
+References: <465116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465482
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465116#issuecomment-3592003510
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b250623213904994474969820e1cd34df4403b09.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-465116-to-release-25.11 origin/release-25.11
+cd .worktree/backport-465116-to-release-25.11
+git switch --create backport-465116-to-release-25.11
+git cherry-pick -x c03cb83e9da22018e2cdcb52e4dfb25dc06abf8d
+```
