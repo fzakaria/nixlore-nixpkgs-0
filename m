@@ -1,29 +1,17 @@
-From: "aMOPel" <aMOPel@users.noreply.github.com>
+From: "antono" <antono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] fetchDenoDeps: init
-Date: Fri, 28 Nov 2025 21:25:48 +0000
-Message-ID: <453904.rc2572540662@nixpkgs.nixlore.dev>
-In-Reply-To: <453904.rc2535637490@nixpkgs.nixlore.dev>
-References: <453904@nixpkgs.nixlore.dev> <453904.rc2535637490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.dslogic: init
+Date: Sat, 29 Nov 2025 01:26:02 +0000
+Message-ID: <453877.c3590780106@nixpkgs.nixlore.dev>
+In-Reply-To: <453877@nixpkgs.nixlore.dev>
+References: <453877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904#discussion_r2572540662
-X-GitHub-Login: aMOPel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453877#issuecomment-3590780106
+X-GitHub-Login: antono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -909,6 +909,84 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    { stdenvNoCC, my-deps }:
-> +    {
-> +      my-deno-package = stdenvNoCC.mkDerivation {
-> +        name = "<name>";
-> +        src = ./path/to/project/src;
-> +        buildPhase = ''
-> +          # copy the deps to the required location
-> +          cp -r --no-preserve=mode ${my-deps.denoDeps}/* ./
+> @antono, I see you are maintaining a few packages in Nixpkgs, but are not part of the @NixOS/nixpkgs-maintainers team. You likely missed the invite when the team was created. Without membership in this team, you can't be requested for review for your packages properly. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers on how to request another invite to join the team.
 
-Yes. Thank you.
-
-I think I only tested that script for the tutorial with jsr and https depedencies, which didn't create a .deno folder, so this slipped by me
+Thanks. Applied and joined the team.
