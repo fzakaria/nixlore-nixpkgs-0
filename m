@@ -1,28 +1,27 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yb: init at 0.1.0
-Date: Sat, 29 Nov 2025 18:11:29 +0000
-Message-ID: <464310.c3591844792@nixpkgs.nixlore.dev>
-In-Reply-To: <464310@nixpkgs.nixlore.dev>
-References: <464310@nixpkgs.nixlore.dev>
+Date: Sat, 29 Nov 2025 18:22:52 +0000
+Message-ID: <464310.rc2573128967@nixpkgs.nixlore.dev>
+In-Reply-To: <464310.rc2573122394@nixpkgs.nixlore.dev>
+References: <464310@nixpkgs.nixlore.dev> <464310.rc2573122394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464310#issuecomment-3591844792
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464310#discussion_r2573128967
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    # git tag -d v0.1.0
+> +    # git tag -a v0.1.0 -m "Release v0.1.0 - Initial nixpkgs submission"
+> +    # git push origin --delete v0.1.0
+> +    # git push origin v0.1.0
+> +    # https://github.com/douzebis/yb/releases/new
+> +    # To be calculated with:
+> +    # nix-prefetch-url --unpack https://github.com/douzebis/yb/archive/v0.1.0.tar.gz
+> +    # Then: nix hash to-sri --type sha256 ...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464310`
-Commit: `3425b6704c07f4a9cd7910e1d296a1676de4f1a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yb
-- yb.dist
+Thank you for the review @pinpox, I'll remove it.
