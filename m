@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.101.1 -> 1.102.2
-Date: Sat, 29 Nov 2025 01:26:29 +0000
-Message-ID: <465876.c3590780339@nixpkgs.nixlore.dev>
-In-Reply-To: <465876@nixpkgs.nixlore.dev>
-References: <465876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chit: drop
+Date: Sat, 29 Nov 2025 01:27:50 +0000
+Message-ID: <465849.merged.1764379670@nixpkgs.nixlore.dev>
+In-Reply-To: <465849@nixpkgs.nixlore.dev>
+References: <465849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465876#issuecomment-3590780339
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465849
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b048a9e2d8369c2817e70c2168e27b422cb9d837.
