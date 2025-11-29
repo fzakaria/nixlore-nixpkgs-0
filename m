@@ -1,15 +1,17 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchShebangs: fails with "chmod: [script]: new permissions are [...], not [...]"
-Date: Sat, 29 Nov 2025 16:26:42 +0000
-Message-ID: <462298.c3591786343@nixpkgs.nixlore.dev>
-In-Reply-To: <462298@nixpkgs.nixlore.dev>
-References: <462298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
+Date: Sat, 29 Nov 2025 16:29:02 +0000
+Message-ID: <462319.c3591787557@nixpkgs.nixlore.dev>
+In-Reply-To: <462319@nixpkgs.nixlore.dev>
+References: <462319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462298#issuecomment-3591786343
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#issuecomment-3591787557
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the original issue to include a repro case that doesn't involve a mode 575 script.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6107
