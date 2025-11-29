@@ -1,17 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 2.14.2 -> 2.15.0
-Date: Sat, 29 Nov 2025 21:59:46 +0000
-Message-ID: <466289.r3520846357@nixpkgs.nixlore.dev>
-In-Reply-To: <466289@nixpkgs.nixlore.dev>
-References: <466289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tutanota-desktop: 314.251111.0 -> 315.251125.0
+Date: Sat, 29 Nov 2025 22:03:26 +0000
+Message-ID: <466382.c3591976694@nixpkgs.nixlore.dev>
+In-Reply-To: <466382@nixpkgs.nixlore.dev>
+References: <466382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466289#pullrequestreview-3520846357
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466382#issuecomment-3591976694
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
