@@ -1,27 +1,17 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "pengwius" <pengwius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pingvin-share: drop
-Date: Sat, 29 Nov 2025 19:54:11 +0000
-Message-ID: <459713.c3591900486@nixpkgs.nixlore.dev>
-In-Reply-To: <459713@nixpkgs.nixlore.dev>
-References: <459713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-delete-all-messages: init at 0.0.2
+Date: Sat, 29 Nov 2025 20:12:40 +0000
+Message-ID: <459764.c3591911543@nixpkgs.nixlore.dev>
+In-Reply-To: <459764@nixpkgs.nixlore.dev>
+References: <459764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459713#issuecomment-3591900486
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459764#issuecomment-3591911543
+X-GitHub-Login: pengwius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried the fork of pingvin-share, and it fails to build with the same error:
-```
-> Error:
-> Cannot find module '/nix/var/nix/b/4522wmi2b7r0i18wiim9s4sxya/backend/node_modules/@prisma/client/runtime/query_engine_bg.sqlite.wasm-base64.js'
-> Require stack:
-> - /nix/store/ljpdf9l7bpi967v8bgn0s83ic37krgk6-prisma-6.18.0/lib/prisma/packages/cli/build/index.js
-```
+> I don't think it's reasonable to use your branch instead of upstream, because your branch is not as popular as upstream, which means your new features will not get enough feedback, including various features you may add later. This doesn't work, otherwise we could fork anything and add all kinds of features to these forks, and immediately ask Nixpkgs to include it. We have a rough judgment on the popularity of newly added packages, but your branch cannot be said to be the same as the original branch, while if you think the original branch is inactive, you should not try to add it.
 
-A ton of upstream issues on this: https://github.com/search?q=repo%3Aprisma%2Fprisma+%22wasm-base64%22&type=issues
-
-The amount of complexity in this nodejs-based database client blows my mind.
-
-Edit: I wouldn't be surprised if this was another case of `@prisma/client` and `pkgs.prisma-engines` incompatibility.
+I’ll try to contact the upstream owner directly and ask them to merge my PR. If that doesn’t work what then? I can switch it to the upstream, but then this package will miss a key feature for me and other people using this tool.
