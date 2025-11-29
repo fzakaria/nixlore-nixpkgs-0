@@ -1,15 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapp-symbolic-icons: 1.0.4 -> 1.0.5
-Date: Sat, 29 Nov 2025 08:53:25 +0000
-Message-ID: <466140.merged.1764406405@nixpkgs.nixlore.dev>
-In-Reply-To: <466140@nixpkgs.nixlore.dev>
-References: <466140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.80.0 -> 7.80.1
+Date: Sat, 29 Nov 2025 08:55:28 +0000
+Message-ID: <466191.c3591485719@nixpkgs.nixlore.dev>
+In-Reply-To: <466191@nixpkgs.nixlore.dev>
+References: <466191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466140
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466191#issuecomment-3591485719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d93c72e2f9aa07e5235a480bbf56ded33270a7ae.
+@marcin-serwin wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
