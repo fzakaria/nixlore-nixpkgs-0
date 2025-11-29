@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanactl: 0.1.7 -> 0.1.8
-Date: Sat, 29 Nov 2025 08:39:14 +0000
-Message-ID: <466189.patch.1cf7cd7e88d4@nixpkgs.nixlore.dev>
-In-Reply-To: <466189@nixpkgs.nixlore.dev>
-References: <466189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.80.0 -> 7.80.1
+Date: Sat, 29 Nov 2025 08:39:55 +0000
+Message-ID: <466190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466189/commits/1cf7cd7e88d40bcee996877b8b16cdd309329891
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafanactl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #466172.
 
-diff --git a/pkgs/by-name/gr/grafanactl/package.nix b/pkgs/by-name/gr/grafanactl/package.nix
-index 81f057479a2e..cdcbaa1599a0 100644
---- a/pkgs/by-name/gr/grafanactl/package.nix
-+++ b/pkgs/by-name/gr/grafanactl/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafanactl";
--  version = "0.1.7";
-+  version = "0.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafanactl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6fyjawZsqP2+F3ZhIVf9KVus37/Ezi4GcE9Ywi5yzhk=";
-+    hash = "sha256-UaltfA3O9IkcWXCnxe0pOhYm3//5YZEvhVi3emCy1mM=";
-   };
- 
-   vendorHash = "sha256-wIp05nwc4MICkNFoEAjOd4kjs1RE7RpINcdYzIdq4YY=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466190
+base-commit: c5eb8fd9929fc4ca77040d76f03f92b1a1131a8d
