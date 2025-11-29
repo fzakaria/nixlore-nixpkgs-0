@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] dotenvx: 1.51.1 -> 1.51.2
-Date: Sat, 29 Nov 2025 13:02:21 +0000
-Message-ID: <466258.patch.8198298755ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] warp-terminal: 0.2025.12.03.08.12.stable_03 -> 0.2025.12.17.17.17.stable_02
+Date: Sat, 29 Nov 2025 13:02:22 +0000
+Message-ID: <466258.patch.58dcd052cdfa@nixpkgs.nixlore.dev>
 In-Reply-To: <466258@nixpkgs.nixlore.dev>
 References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/8198298755cad59b220641b8a76e372e27dc6471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/58dcd052cdfa92e3c08554419e7d6b3ab1585bf7
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dotenvx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/do/dotenvx/package.nix b/pkgs/by-name/do/dotenvx/package.nix
-index 5e77de59c0b9..34a723678d3d 100644
---- a/pkgs/by-name/do/dotenvx/package.nix
-+++ b/pkgs/by-name/do/dotenvx/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "dotenvx";
--  version = "1.51.1";
-+  version = "1.51.2";
- 
-   src = fetchFromGitHub {
-     owner = "dotenvx";
-     repo = "dotenvx";
-     tag = "v${version}";
--    hash = "sha256-oXq3OfMPmfbBr5wfumiql8uX+tkCtJJ5W0CT6M3cBp8=";
-+    hash = "sha256-WafhFmph85r377VOFJBjXU8T/GbIrgXQ2RzcVb7GETw=";
-   };
- 
--  npmDepsHash = "sha256-scRpNiBwZBtaYTpepNw+OsMS6Dy1uUq/hkH++cr2qRQ=";
-+  npmDepsHash = "sha256-YVODU+0e9T/x9RkAEiHdQ1JxFlgwsrdyzx0ZIgmy9Fw=";
- 
-   dontNpmBuild = true;
- 
+diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
+index 81e79816f356..c8960f2d2887 100644
+--- a/pkgs/by-name/wa/warp-terminal/versions.json
++++ b/pkgs/by-name/wa/warp-terminal/versions.json
+@@ -1,14 +1,14 @@
+ {
+   "darwin": {
+-    "hash": "sha256-WAxXd+KHcDPHuKGj0aNmzetUYzydeRCTJIpW5VlaKYw=",
+-    "version": "0.2025.12.03.08.12.stable_03"
++    "hash": "sha256-C4NvlFEVIN3Qi//o7vPkpBGtkOBRCPOA8CUGc/3Rz0E=",
++    "version": "0.2025.12.17.17.17.stable_02"
+   },
+   "linux_x86_64": {
+-    "hash": "sha256-wfelfSLCfJyoP8F8R1qjlFmmLBvcPQyopKBfdvcVbI0=",
+-    "version": "0.2025.12.03.08.12.stable_03"
++    "hash": "sha256-VGNIXVhrVu9Kqtg09E9MPPjvX87tNT6E7Ls6/+JkhO0=",
++    "version": "0.2025.12.17.17.17.stable_02"
+   },
+   "linux_aarch64": {
+-    "hash": "sha256-/baDz+NFH6rCYF5r9iSXL6k3Aa+Cew8/FQPIoY5lwOU=",
+-    "version": "0.2025.12.03.08.12.stable_03"
++    "hash": "sha256-mTon/ue6QYTIGhG8jgA/jtTbAu5aA1xCE2yE3bdc5Pw=",
++    "version": "0.2025.12.17.17.17.stable_02"
+   }
+ }
