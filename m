@@ -1,42 +1,104 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-backup: 0.51.3 -> 0.52.0
-Date: Sat, 29 Nov 2025 22:53:53 +0000
-Message-ID: <466408.patch.8d0726258c39@nixpkgs.nixlore.dev>
-In-Reply-To: <466408@nixpkgs.nixlore.dev>
-References: <466408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: 1.14.2 -> 1.16.1
+Date: Sat, 29 Nov 2025 22:56:11 +0000
+Message-ID: <466399.c3592005084@nixpkgs.nixlore.dev>
+In-Reply-To: <466399@nixpkgs.nixlore.dev>
+References: <466399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466408/commits/8d0726258c39e32bab8a32001b07451ce1743167
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466399#issuecomment-3592005084
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/josegonzalez/python-github-backup/compare/0.51.3...0.52.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/josegonzalez/python-github-backup/blob/0.52.0/CHANGES.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466399`
+Commit: `4d8e1ac56ede4cb651017afb871854a555e8f210`
+
 ---
- pkgs/by-name/gi/github-backup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gi/github-backup/package.nix b/pkgs/by-name/gi/github-backup/package.nix
-index 18898ccb21c6..b5c5feb7a03c 100644
---- a/pkgs/by-name/gi/github-backup/package.nix
-+++ b/pkgs/by-name/gi/github-backup/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "github-backup";
--  version = "0.51.3";
-+  version = "0.52.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "josegonzalez";
-     repo = "python-github-backup";
-     tag = version;
--    hash = "sha256-iaonBBOHu/12vzVhFnGznTKhMUy9JJc/+dTJhsSjvMo=";
-+    hash = "sha256-rWHCmrLaPuIgvudygmjOgA+vuW5IBa47jVsPj5Cps0Y=";
-   };
- 
-   build-system = with python3Packages; [
+  :white_check_mark: 2 packages built:
+
+- hatch
+- hatch.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hatch
+- hatch.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- hatch
+- hatch.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- hatch
+- hatch.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+hatch
+<pre>FAILED tests/cli/run/test_run.py::test_no_compatibility_check_if_exists - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_inclusion_multiple_variables - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_enter_project_directory - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_context_formatting_recursion - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_scripts - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_plugin_dependencies_unmet - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_scripts_specific_environment - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_python_version_constraint_from_tool_config - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_error - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_ignore_error - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_command_expansion_error - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_verbosity - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_matrix - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_incompatible_matrix_partial - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_incompatible_missing_python - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_env_detection - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_env_detection_override - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/dep/test_sync.py::test_no_dependencies - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/dep/test_sync.py::test_marker_met - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+================ 54 failed, 1437 passed, 113 skipped in 51.70s =================</pre>
+
+---
+
+Error logs: `aarch64-darwin`
+
+hatch
+<pre>FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_exclusion - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_inclusion_multiple_variables - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_context_formatting_recursion - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_plugin_dependencies_unmet - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_python_version_constraint_from_tool_config - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_automatic_creation - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_no_compatibility_check_if_exists - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_enter_project_directory - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_scripts - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_scripts_specific_environment - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_error - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_ignore_error - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_command_expansion_error - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_verbosity - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_matrix - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_incompatible_matrix_partial - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/cli/run/test_run.py::test_incompatible_missing_python - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/dep/test_sync.py::test_no_dependencies - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+FAILED tests/dep/test_sync.py::test_marker_met - OSError: Unable to locate executables directory within: /nix/var/nix/builds...
+================ 54 failed, 1425 passed, 107 skipped in 28.14s =================</pre>
