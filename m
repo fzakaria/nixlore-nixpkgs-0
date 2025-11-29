@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.80.0 -> 7.80.1
-Date: Sat, 29 Nov 2025 08:55:28 +0000
-Message-ID: <466191.c3591485719@nixpkgs.nixlore.dev>
-In-Reply-To: <466191@nixpkgs.nixlore.dev>
-References: <466191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.80.0 -> 7.80.1
+Date: Sat, 29 Nov 2025 08:55:30 +0000
+Message-ID: <466190.c3591485741@nixpkgs.nixlore.dev>
+In-Reply-To: <466190@nixpkgs.nixlore.dev>
+References: <466190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466191#issuecomment-3591485719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466190#issuecomment-3591485741
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: marcin-serwin is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
