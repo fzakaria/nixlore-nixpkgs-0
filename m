@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.django-filer: 3.3.3 -> 3.4.1
-Date: Sat, 29 Nov 2025 16:17:33 +0000
-Message-ID: <466305.patch.f7992c4ba22c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.django-filer: remove disabled
+Date: Sat, 29 Nov 2025 16:17:34 +0000
+Message-ID: <466305.patch.b38ec51ba5df@nixpkgs.nixlore.dev>
 In-Reply-To: <466305@nixpkgs.nixlore.dev>
 References: <466305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466305/commits/f7992c4ba22cbcb58e00d9c2d7d05a5122af89b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466305/commits/b38ec51ba5df20692c924847b004cff80689c590
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-filer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django-filer/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-filer/default.nix b/pkgs/development/python-modules/django-filer/default.nix
-index 84ce11b3b5f1..3fd211048560 100644
+index 3fd211048560..3981823ce144 100644
 --- a/pkgs/development/python-modules/django-filer/default.nix
 +++ b/pkgs/development/python-modules/django-filer/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-filer";
--  version = "3.3.3";
-+  version = "3.4.1";
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   django,
+-  pythonOlder,
+   pytestCheckHook,
+   django-polymorphic,
+   setuptools,
+@@ -19,8 +18,6 @@ buildPythonPackage rec {
+   version = "3.4.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
      owner = "django-cms";
      repo = "django-filer";
-     tag = version;
--    hash = "sha256-EAiqGRdmUii86QwHkZ2BT5vBRaiXpNWbr9INmuYW444=";
-+    hash = "sha256-lbt7Tk+BJX9sesIPjZ0bIpE0RzO4nH/TAdimowfYtkA=";
-   };
- 
-   build-system = [ setuptools ];
