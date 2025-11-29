@@ -1,17 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odc-stac: 0.4.0 -> 0.4.1
-Date: Sat, 29 Nov 2025 09:21:06 +0000
-Message-ID: <466078.r3520610254@nixpkgs.nixlore.dev>
-In-Reply-To: <466078@nixpkgs.nixlore.dev>
-References: <466078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.6 -> 0.11.7
+Date: Sat, 29 Nov 2025 09:22:34 +0000
+Message-ID: <466156.c3591502488@nixpkgs.nixlore.dev>
+In-Reply-To: <466156@nixpkgs.nixlore.dev>
+References: <466156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466078#pullrequestreview-3520610254
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466156#issuecomment-3591502488
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
