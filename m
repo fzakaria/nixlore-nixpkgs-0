@@ -1,30 +1,43 @@
 From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pspy: init at 1.2.1
-Date: Sat, 29 Nov 2025 07:31:20 +0000
-Message-ID: <465624.r3520541373@nixpkgs.nixlore.dev>
-In-Reply-To: <465624@nixpkgs.nixlore.dev>
-References: <465624@nixpkgs.nixlore.dev>
+Date: Sat, 29 Nov 2025 07:45:37 +0000
+Message-ID: <465624.rc2572867973@nixpkgs.nixlore.dev>
+In-Reply-To: <465624.patch.073fdaefcad8@nixpkgs.nixlore.dev>
+References: <465624@nixpkgs.nixlore.dev> <465624.patch.073fdaefcad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624#pullrequestreview-3520541373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624#discussion_r2572867973
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ps/pspy/package.nix b/pkgs/by-name/ps/pspy/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  };
+> +
+> +  env.CGO_ENABLED = "0";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=${finalAttrs.version}"
 
-LGTM so far (will approve after the `commit.hash` small issue is fixed)
+I'm thinking, there should be a way to add this :
+`-X main.commit=${BUILD_SHA}` (from : https://github.com/DominicBreuker/pspy/blob/f9e6a1590a4312b9faa093d8dc84e19567977a6d/Makefile#L54)
 
-An improvement, would be to add all architectures supported (32 bits) and all variants (smallest binaries).
+The `BUILD_SHA` variable is a SHA1 hash of the HEAD commit that was used to build the binary, it is defined here : https://github.com/DominicBreuker/pspy/blob/f9e6a1590a4312b9faa093d8dc84e19567977a6d/Makefile#L13
 
-There is AFAIK (pspy32s, pspy32, pspy64, pspy64s) :
-https://github.com/user-attachments/assets/10074281-e9ad-4817-93f8-217b2c60efa9
+`BUILD_SHA` is the output of :
+```bash 
+git rev-parse HEAD || echo "unknown"
+```
+Seems to be from the output of a `git` command during upstream's build process.
 
-This could be done in a follow-up PR or using a default flag set maybe something like `With32BitSupport ? false` `WithSmall64BitVersion ? false` inside the top imports statement of the derivation so that someone who needs 32 bit version could override the `pspy` package.
+We could maybe reuse the pin hash (but there may be a better way I'm not thinking of right now), but there is definitely some conversion to be done (from the `SRI hash` of type sha256 to `SHA1`).
 
-Something like : `override.pspy {withSmall64BitVersion = true; with32BitSupport = true; };` ⇒ this would provide 2 binaries in the bin folder of `pspy`.
+In order to propagate the Commit SHA in the version string when starting `pspy`.
 
-EDIT : Sorry for the approval and then further reviewing, I will proceed with caution next time, to fully review before approving the PR, I would just like to see that the `commit.hash` is carried out, before I can approve this PR.
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+Looking into other packages, I've seen, I believe a fitting solution would be :
+https://github.com/user-attachments/assets/f1cae482-15b8-4813-95da-81178538a441
