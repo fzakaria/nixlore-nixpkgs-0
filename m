@@ -1,57 +1,58 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc, cargo-llvm-cov: enable profiler runtime on Darwin
-Date: Sat, 29 Nov 2025 14:22:33 +0000
-Message-ID: <466280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc, cargo-llvm-cov: enable profiler runtime on Darwin
+Date: Sat, 29 Nov 2025 14:22:34 +0000
+Message-ID: <466280.patch.65037cffdb98@nixpkgs.nixlore.dev>
+In-Reply-To: <466280@nixpkgs.nixlore.dev>
+References: <466280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466280/commits/65037cffdb986acb08035988674765b6cf0f34e7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable the LLVM profiler runtime on macOS by passing `--enable-profiler` to rustc's configure. This allows cargo-llvm-cov and other coverage tools to work on Darwin platforms.
+Enable the LLVM profiler runtime on macOS by passing `--enable-profiler`
+to rustc's configure. This allows cargo-llvm-cov and other coverage tools
+to work on Darwin platforms.
 
-The profiler is explicitly disabled for wasm and bpf targets which don't support it.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The profiler is explicitly disabled for wasm and bpf targets which don't
+support it.
 ---
+ pkgs/by-name/ca/cargo-llvm-cov/package.nix | 3 +--
+ pkgs/development/compilers/rust/rustc.nix  | 9 +++++++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466280
-base-commit: edf7d6a0762ffebee9e77a8073715ae2f33aea17
+diff --git a/pkgs/by-name/ca/cargo-llvm-cov/package.nix b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
+index 52db65a97405..4de52a2360c3 100644
+--- a/pkgs/by-name/ca/cargo-llvm-cov/package.nix
++++ b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
+@@ -93,7 +93,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       CobaltCause
+     ];
+ 
+-    # The profiler runtime is (currently) disabled on non-Linux platforms
+-    broken = !(stdenv.hostPlatform.isLinux && !stdenv.targetPlatform.isRedox);
++    broken = stdenv.targetPlatform.isRedox;
+   };
+ })
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index d2364f7aa533..b483594f7979 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -240,6 +240,15 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ optionals (stdenv.targetPlatform.isLinux && !(stdenv.targetPlatform.useLLVM or false)) [
+       "--enable-profiler" # build libprofiler_builtins
+     ]
++    ++ optionals stdenv.targetPlatform.isDarwin [
++      # potentially other llvm targets work with the same fix?
++      "--enable-profiler" # build libprofiler_builtins
++      # Disable profiler for targets that don't support it
++      "--set=target.wasm32-unknown-unknown.profiler=false"
++      "--set=target.wasm32v1-none.profiler=false"
++      "--set=target.bpfel-unknown-none.profiler=false"
++      "--set=target.bpfeb-unknown-none.profiler=false"
++    ]
+     ++ optionals stdenv.buildPlatform.isMusl [
+       "${setBuild}.musl-root=${pkgsBuildBuild.targetPackages.stdenv.cc.libc}"
+     ]
