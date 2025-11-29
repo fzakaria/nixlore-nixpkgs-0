@@ -1,92 +1,64 @@
 From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] sqlit-tui: init at 1.0.1
-Date: Sat, 29 Nov 2025 13:02:05 +0000
-Message-ID: <466258.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] dtui: init at 3.0.1
+Date: Sat, 29 Nov 2025 13:02:06 +0000
+Message-ID: <466258.patch.faf321dcba7c@nixpkgs.nixlore.dev>
 In-Reply-To: <466258@nixpkgs.nixlore.dev>
 References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/c6b1a63a10c2b691ff282f3901aaf413838f097a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/faf321dcba7cff02cd82057b1eadf3de7014ba8c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/sqlit-tui/package.nix | 67 +++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/sq/sqlit-tui/package.nix
+ pkgs/by-name/dt/dtui/package.nix | 39 ++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/dt/dtui/package.nix
 
-diff --git a/pkgs/by-name/sq/sqlit-tui/package.nix b/pkgs/by-name/sq/sqlit-tui/package.nix
+diff --git a/pkgs/by-name/dt/dtui/package.nix b/pkgs/by-name/dt/dtui/package.nix
 new file mode 100644
-index 000000000000..eee59fbfce9e
+index 000000000000..fb4e4deea29d
 --- /dev/null
-+++ b/pkgs/by-name/sq/sqlit-tui/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/dt/dtui/package.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  fetchFromGitHub,
-+  python3Packages,
-+  writableTmpDirAsHomeHook,
++  rustPlatform,
++  pkg-config,
++  nix-update-script,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "sqlit-tui";
-+  version = "1.0.1";
-+  pyproject = true;
++rustPlatform.buildRustPackage rec {
++  pname = "dtui";
++  version = "3.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "Maxteabag";
-+    repo = "sqlit";
++    owner = "Troels51";
++    repo = "dtui";
 +    tag = "v${version}";
-+    hash = "sha256-O2/kbKXSjsdSrTFnnNwif2IfV0HG4IPYLrD1eznuhuo=";
++    hash = "sha256-bAg9FFoKXb6YClNQRhR7Z/MhnPkJ8r7/xM6SghaH2hU=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    hatchling
-+    uv-build
++  cargoHash = "sha256-qiFxN0bG3pUWOKKM0gHMmxjZZvqZXYYDeUuRI/V9YbM=";
++
++  nativeBuildInputs = [
++    pkg-config
 +  ];
 +
-+  dependencies = with python3Packages; [
-+    duckdb
-+    keyring
-+    mariadb
-+    mysql-connector
-+    oracledb
-+    paramiko
-+    psycopg2
-+    pyodbc
-+    pyperclip
-+    sshtunnel
-+    textual
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "paramiko"
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    pytest-asyncio
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sqlit"
-+  ];
-+
-+  disabledTests = [
-+    # UI tests fail in the sandbox
-+    "tests/ui/"
-+    "test_installer_cancel_terminates_process" # timeout error
-+  ];
++  passthru = {
++    updateScript = nix-update-script { };
++  };
 +
 +  meta = {
-+    description = "Lightweight TUI for SQL Server, PostgreSQL, MySQL, SQLite, and more";
-+    homepage = "https://github.com/Maxteabag/sqlit";
-+    changelog = "https://github.com/Maxteabag/sqlit/releases/tag/${src.tag}";
++    description = "dBus TUI for introspecting your current dbus session/system";
++    mainProgram = "dtui";
++    homepage = "https://github.com/Troels51/dtui";
++    changelog = "https://github.com/Troels51/dtui/releases/tag/${src.tag}";
 +    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ gaelj ];
-+    mainProgram = "sqlit";
 +  };
 +}
