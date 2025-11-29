@@ -1,34 +1,42 @@
-From: "bas" <github.plated100@passmail.net>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] cambia: fix build error
-Date: Sat, 29 Nov 2025 13:02:42 +0000
-Message-ID: <466258.patch.c7905d8ffbc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python313Packages.iamdata: 0.1.202512181 -> 0.1.202512191
+Date: Sat, 29 Nov 2025 13:02:43 +0000
+Message-ID: <466258.patch.3fc4399071d2@nixpkgs.nixlore.dev>
 In-Reply-To: <466258@nixpkgs.nixlore.dev>
 References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/c7905d8ffbc68de3bb4c3621b93344ae4dff038e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/3fc4399071d25d1327889fc07e3bc7fef2b15d12
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cambia/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512181...v0.1.202512191
 
-diff --git a/pkgs/by-name/ca/cambia/package.nix b/pkgs/by-name/ca/cambia/package.nix
-index 6134050d9e90..3ce48cbbb013 100644
---- a/pkgs/by-name/ca/cambia/package.nix
-+++ b/pkgs/by-name/ca/cambia/package.nix
-@@ -32,6 +32,11 @@ let
-     inherit version;
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512191
+---
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 7c7684cd07d1..fc0f452219d5 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
-     src = "${src}/web";
-+    postPatch = ''
-+      substituteInPlace tailwind.config.ts \
-+        --replace-fail "import { cambiaTheme } from './cambia-theme'" \
-+        "import { cambiaTheme } from './cambia-theme.ts'"
-+    '';
-     npmDepsHash = "sha256-U+2YfsC4u6rJdeMo2zxWiXGM3061MKCcFl0oZt0ug6o=";
+ buildPythonPackage rec {
+   pname = "iamdata";
+-  version = "0.1.202512181";
++  version = "0.1.202512191";
+   pyproject = true;
  
-     installPhase = ''
+   src = fetchFromGitHub {
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${version}";
+-    hash = "sha256-DcDoFNfPZoZnBilBhfdoV0SnmLDyL0gmF+3joWLoZFI=";
++    hash = "sha256-HW6xdGLAVuziYwR5NWkjfc4S0LPJ5wjIhnnUtvrrtwk=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
