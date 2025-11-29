@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/roundcube: fix wrong error log location
-Date: Sat, 29 Nov 2025 11:16:14 +0000
-Message-ID: <465979.c3591585362@nixpkgs.nixlore.dev>
-In-Reply-To: <465979@nixpkgs.nixlore.dev>
-References: <465979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] netron: 8.7.3 -> 8.7.5
+Date: Sat, 29 Nov 2025 11:16:20 +0000
+Message-ID: <465980.merged.1764414980@nixpkgs.nixlore.dev>
+In-Reply-To: <465980@nixpkgs.nixlore.dev>
+References: <465980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465979#issuecomment-3591585362
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465980
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466229
+Merged into release-25.05 as 149fad1e9d77519d710200b40990e1853bca842c.
