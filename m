@@ -1,24 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/frp: guard server-only systemd options
-Date: Sat, 29 Nov 2025 11:00:02 +0000
-Message-ID: <465661.rc2572953614@nixpkgs.nixlore.dev>
-In-Reply-To: <465661.patch.0ced15beb8f6@nixpkgs.nixlore.dev>
-References: <465661@nixpkgs.nixlore.dev> <465661.patch.0ced15beb8f6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-25.11]_vte:_0.82.1_=E2=86=92_?= =?utf-8?q?0.82.2,_backport_fix_for_backspace_in_QEMU?=
+Date: Sat, 29 Nov 2025 11:16:40 +0000
+Message-ID: <465635.merged.1764415000@nixpkgs.nixlore.dev>
+In-Reply-To: <465635@nixpkgs.nixlore.dev>
+References: <465635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465661#discussion_r2572953614
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465635
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/frp.nix b/nixos/modules/services/networking/frp.nix
-> @@ -89,6 +87,11 @@ in
->              PrivateMounts = true;
->              SystemCallArchitectures = "native";
->              SystemCallFilter = [ "@system-service" ];
-> +          }
-> +          // lib.optionalAttrs isServer {
-> +            StateDirectory = "frp";
-
-Could this cause backward incompatibility? For example, can it be configured and stored somewhere else?
+Merged into release-25.11 as 37bcf17e61ebe4f3ed6f4cdf9f455507a9d7f9df.
