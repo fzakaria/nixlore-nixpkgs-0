@@ -1,28 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimir: 3.0.0 -> 3.0.1
-Date: Sat, 29 Nov 2025 18:21:43 +0000
-Message-ID: <466319.c3591850387@nixpkgs.nixlore.dev>
-In-Reply-To: <466319@nixpkgs.nixlore.dev>
-References: <466319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: pycharm/idea unified builds; deprecate writerside & aqua
+Date: Sat, 29 Nov 2025 18:21:55 +0000
+Message-ID: <466331.c3591850475@nixpkgs.nixlore.dev>
+In-Reply-To: <466331@nixpkgs.nixlore.dev>
+References: <466331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466319#issuecomment-3591850387
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466331#issuecomment-3591850475
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Added back all reviewers that nixpkgs-ci added, the GitHub UI somehow removed them when I added the maintainers from ide.json by hand.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm not entirely sure how nixpkgs-ci has determined this many reviewers :man_shrugging: 
 
-Command: `nixpkgs-review pr 466319 --additional-package mimir.tests`
-Commit: `e95261d831c7ebd2d171e764ef244e576b92ebf8`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mimir
-- mimir.tests.mimir
+If any of you are listed as maintainers but aren't active anymore, please let me know, we should clean that up as well.
