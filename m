@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeekscript: 1.3.2-unstable-2025-11-10 -> 1.3.2-unstable-2025-12-08
-Date: Sat, 29 Nov 2025 07:19:57 +0000
-Message-ID: <466179.patch.8042f12447fa@nixpkgs.nixlore.dev>
-In-Reply-To: <466179@nixpkgs.nixlore.dev>
-References: <466179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2025-11-28
+Date: Sat, 29 Nov 2025 07:27:12 +0000
+Message-ID: <466163.c3591133773@nixpkgs.nixlore.dev>
+In-Reply-To: <466163@nixpkgs.nixlore.dev>
+References: <466163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466179/commits/8042f12447fade0fdb416cea0fddbc1a6eb48bb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466163#issuecomment-3591133773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zeekscript/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@eljamm wants to merge this PR.
 
-diff --git a/pkgs/by-name/ze/zeekscript/package.nix b/pkgs/by-name/ze/zeekscript/package.nix
-index 26bc495ece64..ae1b62e85285 100644
---- a/pkgs/by-name/ze/zeekscript/package.nix
-+++ b/pkgs/by-name/ze/zeekscript/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "zeekscript";
--  version = "1.3.2-unstable-2025-11-10";
-+  version = "1.3.2-unstable-2025-12-08";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zeek";
-     repo = "zeekscript";
--    rev = "7f3d41b495cc87ee0db5cc90ccd0f5c9a23487df";
--    hash = "sha256-IpoDSLPDF2p/Yuijb3xtvs1zivtYrKny/pY5dRL56QA=";
-+    rev = "3c29e0cd6f948faa4fd398ad4ae31a25b6905748";
-+    hash = "sha256-Vjmg+u6oJFhFuaSZ/5Dhj4oy1t0MNA2VuYOxQY0oENw=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
