@@ -1,55 +1,33 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "Jappie3" <jappie3+git@jappie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libirc: fix build for cmake4
-Date: Sat, 29 Nov 2025 18:55:04 +0000
-Message-ID: <466344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libirc: fix build for cmake4
+Date: Sat, 29 Nov 2025 18:55:05 +0000
+Message-ID: <466344.patch.385979548c9b@nixpkgs.nixlore.dev>
+In-Reply-To: <466344@nixpkgs.nixlore.dev>
+References: <466344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466344/commits/385979548c9b9c351137f8915ed5178676840f12
 X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cmake build failure: https://github.com/NixOS/nixpkgs/issues/445447
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/libirc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466344
-base-commit: e750de24ba824f6490719e3caf15a16cd00d29d1
+diff --git a/pkgs/development/libraries/libirc/default.nix b/pkgs/development/libraries/libirc/default.nix
+index d14179fd571a..69f934e9604a 100644
+--- a/pkgs/development/libraries/libirc/default.nix
++++ b/pkgs/development/libraries/libirc/default.nix
+@@ -19,6 +19,10 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail 'cmake_minimum_required(VERSION 3.0)' 'cmake_minimum_required(VERSION 3.10)'
++  '';
++
+   cmakeFlags = [
+     "-DQT5_BUILD=1"
+     "-DQt5Core_DIR=${qtbase.dev}/lib/cmake/Qt5Core"
