@@ -1,34 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn-berry: 4.11.0 -> 4.12.0
-Date: Sat, 29 Nov 2025 18:00:48 +0000
-Message-ID: <466328.patch.51dcf3f79813@nixpkgs.nixlore.dev>
-In-Reply-To: <466328@nixpkgs.nixlore.dev>
-References: <466328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/autobrr: use AUTOBRR__SESSION_SECRET_FILE
+Date: Sat, 29 Nov 2025 18:03:11 +0000
+Message-ID: <466312.rc2573121427@nixpkgs.nixlore.dev>
+In-Reply-To: <466312.rc2573101760@nixpkgs.nixlore.dev>
+References: <466312@nixpkgs.nixlore.dev> <466312.rc2573101760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466328/commits/51dcf3f7981312cbc49580fcbb70de1698e93472
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466312#discussion_r2573121427
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarn-berry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/autobrr.nix b/nixos/modules/services/misc/autobrr.nix
+> @@ -74,8 +73,11 @@ in
+> [...]
+>          LoadCredential = "sessionSecret:${cfg.secretFile}";
+> +        Environment = [ "AUTOBRR__SESSION_SECRET_FILE=%d/sessionSecret" ];
+>          StateDirectory = "autobrr";
+> -        ExecStartPre = "${lib.getExe pkgs.bash} -c '${templaterCmd}'";
+> +        preStart = ''
+> +          install -D -m 600 -o %u -g %g '${configFile}' '%S/autobrr/config.toml'
+> +        '';
+>          ExecStart = "${lib.getExe cfg.package} --config %S/autobrr";
 
-diff --git a/pkgs/by-name/ya/yarn-berry/package.nix b/pkgs/by-name/ya/yarn-berry/package.nix
-index 5c79ce512407..e5a490f770c6 100644
---- a/pkgs/by-name/ya/yarn-berry/package.nix
-+++ b/pkgs/by-name/ya/yarn-berry/package.nix
-@@ -10,9 +10,9 @@
- }:
- 
- let
--  version_4 = "4.11.0";
-+  version_4 = "4.12.0";
-   version_3 = "3.8.7";
--  hash_4 = "sha256-6TfmeUdLkZi5SMtcrgvJWUS66HvENKOIvbavbO0+L2I=";
-+  hash_4 = "sha256-HuUqk4g+MaDI7r1cKAwAtQeNrJ6G9T9IdPgybv2W2pU=";
-   hash_3 = "sha256-vRrk+Fs/7dZha3h7yI5NpMfd1xezesnigpFgTRCACZo=";
- in
- 
+Thanks for the quick review. I tried, but apparently it needs to be a directory: https://github.com/autobrr/autobrr/blob/develop/docs/man/autobrr.1#L26
+
+Although `autobrr --help` says `--config string   path to configuration file` when I run e.g. `autobrr --config /tmp/test.toml` it will return `config read error: "open /tmp/test.toml/config.toml: not a directory"`
