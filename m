@@ -1,33 +1,15 @@
-From: "Jappie3" <jappie3+git@jappie.dev>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libirc: fix build for cmake4
-Date: Sat, 29 Nov 2025 18:55:05 +0000
-Message-ID: <466344.patch.385979548c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <466344@nixpkgs.nixlore.dev>
-References: <466344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] [25.11] haskellPackages: stackage LTS 24.16 -> LTS 24.19
+Date: Sat, 29 Nov 2025 18:56:33 +0000
+Message-ID: <466256.c3591869030@nixpkgs.nixlore.dev>
+In-Reply-To: <466256@nixpkgs.nixlore.dev>
+References: <466256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466344/commits/385979548c9b9c351137f8915ed5178676840f12
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466256#issuecomment-3591869030
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libirc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/libirc/default.nix b/pkgs/development/libraries/libirc/default.nix
-index d14179fd571a..69f934e9604a 100644
---- a/pkgs/development/libraries/libirc/default.nix
-+++ b/pkgs/development/libraries/libirc/default.nix
-@@ -19,6 +19,10 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail 'cmake_minimum_required(VERSION 3.0)' 'cmake_minimum_required(VERSION 3.10)'
-+  '';
-+
-   cmakeFlags = [
-     "-DQT5_BUILD=1"
-     "-DQt5Core_DIR=${qtbase.dev}/lib/cmake/Qt5Core"
+Right. I think the order of commits was different, so that's why there is a diff now. This commit is already in staging-25.11, I believe. So I can't apply it again, so all good.
