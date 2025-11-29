@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-11-06 -> 0-unstable-2025-11-25
-Date: Sat, 29 Nov 2025 06:13:41 +0000
-Message-ID: <466037.merged.1764396821@nixpkgs.nixlore.dev>
-In-Reply-To: <466037@nixpkgs.nixlore.dev>
-References: <466037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winboat: 0.8.7 -> 0.9.0
+Date: Sat, 29 Nov 2025 06:24:45 +0000
+Message-ID: <465805.rc2572834489@nixpkgs.nixlore.dev>
+In-Reply-To: <465805.rc2572725793@nixpkgs.nixlore.dev>
+References: <465805@nixpkgs.nixlore.dev> <465805.rc2572725793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465805#discussion_r2572834489
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d9ef0bb99797cb9a1626a6f34eccc8a52063b49.
+> diff --git a/pkgs/by-name/wi/winboat/package.nix b/pkgs/by-name/wi/winboat/package.nix
+> @@ -61,7 +61,6 @@ buildNpmPackage (final: {
+>        --dir \
+>        -c.electronDist=${electron.dist} \
+>        -c.electronVersion=${electron.version} \
+> -      -c.npmRebuild=false
+
+Excellent, it works!
