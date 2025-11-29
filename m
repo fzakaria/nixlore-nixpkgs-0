@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] percona-server_8_0: 8.0.43-34 -> 8.0.44-35
-Date: Sat, 29 Nov 2025 08:44:21 +0000
-Message-ID: <466146.r3520600872@nixpkgs.nixlore.dev>
-In-Reply-To: <466146@nixpkgs.nixlore.dev>
-References: <466146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.80.0 -> 7.80.1
+Date: Sat, 29 Nov 2025 08:45:50 +0000
+Message-ID: <466190.c3591479234@nixpkgs.nixlore.dev>
+In-Reply-To: <466190@nixpkgs.nixlore.dev>
+References: <466190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466146#pullrequestreview-3520600872
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466190#issuecomment-3591479234
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
