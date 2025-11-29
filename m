@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.27.11 -> 1.28.0
-Date: Sat, 29 Nov 2025 12:59:30 +0000
-Message-ID: <466162.merged.1764421170@nixpkgs.nixlore.dev>
-In-Reply-To: <466162@nixpkgs.nixlore.dev>
-References: <466162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] [25.11] haskellPackages: stackage LTS 24.16 -> LTS 24.19
+Date: Sat, 29 Nov 2025 13:00:14 +0000
+Message-ID: <466256.c3591658372@nixpkgs.nixlore.dev>
+In-Reply-To: <466256@nixpkgs.nixlore.dev>
+References: <466256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466256#issuecomment-3591658372
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d659f8531b873668dd20a0717249c7bfcfdb9784.
+not sure why there is a diff here, I can't remember resolving conflicts there. We might need to backport another commit about cabal2nix-unstable somewhere? not sure.
