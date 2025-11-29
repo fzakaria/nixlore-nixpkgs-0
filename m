@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-reader: 0-unstable-2025-10-12 -> 0-unstable-2025-11-25
-Date: Sat, 29 Nov 2025 10:09:27 +0000
-Message-ID: <466209.patch.bb11fb7003fb@nixpkgs.nixlore.dev>
-In-Reply-To: <466209@nixpkgs.nixlore.dev>
-References: <466209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal16: 3.8.11 -> 3.8.12
+Date: Sat, 29 Nov 2025 10:12:24 +0000
+Message-ID: <466207.c3591533387@nixpkgs.nixlore.dev>
+In-Reply-To: <466207@nixpkgs.nixlore.dev>
+References: <466207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466209/commits/bb11fb7003fb7ee2eccd04a19d809d2fff4716e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466207#issuecomment-3591533387
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-reader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
-index f865177284e3..926ad3856095 100644
---- a/pkgs/by-name/co/cosmic-reader/package.nix
-+++ b/pkgs/by-name/co/cosmic-reader/package.nix
-@@ -19,13 +19,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-reader";
--  version = "0-unstable-2025-10-12";
-+  version = "0-unstable-2025-11-25";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-reader";
--    rev = "35bf8c556bbff415e1149d7cbf267d2b6ff6f300";
--    hash = "sha256-721Y1VbBPWMXcH8rt5AyO2GFV1Q70kHnG4TAPmeX414=";
-+    rev = "8459e02be5bd778d6e06e2f0c4f561f03dd14a85";
-+    hash = "sha256-R0t+JkSUkDJkvnj3mjDFN3pcpqI0VkuRpgteXqcEH6Y=";
-   };
- 
-   cargoHash = "sha256-4ofAtZN3FpYwNahinldALbdEJA5lDwa+CUsVIISnSTc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466207`
+Commit: [`14d5f64412f1f51d240f5b81238d045ef6102aee`](https://github.com/NixOS/nixpkgs/commit/14d5f64412f1f51d240f5b81238d045ef6102aee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14d5f64412f1f51d240f5b81238d045ef6102aee..pull/466207/head))
+Merge: [`ee7a5363764d4a010c04fb62b367258671213703`](https://github.com/NixOS/nixpkgs/commit/ee7a5363764d4a010c04fb62b367258671213703)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/19782387620
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
