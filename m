@@ -1,73 +1,57 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 16.3.6 -> 16.4.1
+Subject: [PATCH 0/2] home-assistant-custom-components.volkswagencarnet: 5.1.4 -> 5.1.7
 Date: Sat, 29 Nov 2025 20:46:47 +0000
-Message-ID: <466180.c3591928692@nixpkgs.nixlore.dev>
-In-Reply-To: <466180@nixpkgs.nixlore.dev>
-References: <466180@nixpkgs.nixlore.dev>
+Message-ID: <466369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466180#issuecomment-3591928692
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466369
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/robinostlund/homeassistant-volkswagencarnet/compare/v5.1.4...v5.1.7
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/v5.1.7
 
-Command: `nixpkgs-review pr 466180`
-Commit: [`eecf769052b2f979f04845d362188b63dd65edf1`](https://github.com/NixOS/nixpkgs/commit/eecf769052b2f979f04845d362188b63dd65edf1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eecf769052b2f979f04845d362188b63dd65edf1..pull/466180/head))
-Merge: [`7aa0e36d6bd7256e3d3529efd55f574816cd7bdc`](https://github.com/NixOS/nixpkgs/commit/7aa0e36d6bd7256e3d3529efd55f574816cd7bdc)
+## Things done
 
-Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/19788387531
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-466180-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:R9ZWo9iGw8E0X6G24R7XLPH0UeE3VZ/WFi2+D0Kmud4=
-  ' \
-  /nix/store/cxmgn1yi8yh875iygrij81j3z6ibab6d-super-productivity-16.4.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-466180-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:R9ZWo9iGw8E0X6G24R7XLPH0UeE3VZ/WFi2+D0Kmud4=
-  ' \
-  /nix/store/3xpj6nrnih50ck7kb3cb1fbd0sw483ic-super-productivity-16.4.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- super-productivity
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
+GitHub: https://github.com/NixOS/nixpkgs/pull/466369
+base-commit: 506200bfa2965a8e1c2fc9051189d142a7e53721
