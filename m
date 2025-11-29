@@ -1,17 +1,32 @@
-From: "TotalyEnglizLitrate" <TotalyEnglizLitrate@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dell-bios-fan-control: init package at 0-unstable-2022-01-19 and init module
-Date: Sat, 29 Nov 2025 20:23:08 +0000
-Message-ID: <465772.c3591916865@nixpkgs.nixlore.dev>
-In-Reply-To: <465772@nixpkgs.nixlore.dev>
-References: <465772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autoslot: 2024.12.1 -> 2025.11.1
+Date: Sat, 29 Nov 2025 20:35:07 +0000
+Message-ID: <465989.c3591922693@nixpkgs.nixlore.dev>
+In-Reply-To: <465989@nixpkgs.nixlore.dev>
+References: <465989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465772#issuecomment-3591916865
-X-GitHub-Login: TotalyEnglizLitrate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465989#issuecomment-3591922693
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I- should not have been working on this half asleep :sob:
+## `nixpkgs-review` result
 
-edit: welp looks like I messed it up beyond the point of fix-ability :facepalm:, should I just create a new PR?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465989`
+Commit: `b4b0bf575d938034aed82ff07561eb9b253fcb48`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ghunt
+- ghunt.dist
+- python312Packages.autoslot
+- python312Packages.autoslot.dist
+- python313Packages.autoslot
+- python313Packages.autoslot.dist
