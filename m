@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octodns-providers.transip: 1.0.0 -> 1.0.1
-Date: Sat, 29 Nov 2025 13:58:59 +0000
-Message-ID: <464389.c3591696118@nixpkgs.nixlore.dev>
-In-Reply-To: <464389@nixpkgs.nixlore.dev>
-References: <464389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migrate-to-uv: 0.7.3 -> 0.8.0
+Date: Sat, 29 Nov 2025 14:09:26 +0000
+Message-ID: <464199.merged.1764425366@nixpkgs.nixlore.dev>
+In-Reply-To: <464199@nixpkgs.nixlore.dev>
+References: <464199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464389#issuecomment-3591696118
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464199
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has this been tested by you? I’m not sure if I’ll find time to test this beyond confirming the changes and build still work.
+Merged into master as 38638fc9762573f21c8fca0a63c02ade4ea99e2e.
