@@ -1,76 +1,177 @@
 From: "Ananth Bhaskararaman" <antsub@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bumper: init at 0.2.2
-Date: Sat, 29 Nov 2025 06:53:34 +0000
-Message-ID: <466174.patch.29605b506248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/bumper: init
+Date: Sat, 29 Nov 2025 06:53:35 +0000
+Message-ID: <466174.patch.4b5c56769db6@nixpkgs.nixlore.dev>
 In-Reply-To: <466174@nixpkgs.nixlore.dev>
 References: <466174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466174/commits/29605b506248f8ce8c5cf7fc397152fbf7f5c6e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466174/commits/4b5c56769db6aed0b74e37442dba87b44c31eb65
 X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumper is a self-hosted ecovacs server for local Ecovacs Vacuum Cleaner
-control.
-
 Signed-off-by: Ananth Bhaskararaman <antsub@gmail.com>
 ---
- pkgs/by-name/bu/bumper/package.nix | 47 ++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/bu/bumper/package.nix
+ .../services/home-automation/bumper.nix       | 151 ++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+ create mode 100644 nixos/modules/services/home-automation/bumper.nix
 
-diff --git a/pkgs/by-name/bu/bumper/package.nix b/pkgs/by-name/bu/bumper/package.nix
+diff --git a/nixos/modules/services/home-automation/bumper.nix b/nixos/modules/services/home-automation/bumper.nix
 new file mode 100644
-index 000000000000..5faeb6132e6d
+index 000000000000..0938431b56e8
 --- /dev/null
-+++ b/pkgs/by-name/bu/bumper/package.nix
-@@ -0,0 +1,47 @@
++++ b/nixos/modules/services/home-automation/bumper.nix
+@@ -0,0 +1,151 @@
 +{
-+  fetchFromGitHub,
++  config,
 +  lib,
-+  python3,
-+  python3Packages,
++  pkgs,
++  ...
 +}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "bumper";
-+  version = "0.2.2";
-+  format = "pyproject";
 +
-+  src = fetchFromGitHub {
-+    owner = "mvladislav";
-+    repo = pname;
-+    tag = "v${version}";
-+    hash = "sha256-gLTK1ZYMSZsq7iSCo1cz/bfKI8s6qcW+4JjwANomNxI=";
++let
++  inherit (lib)
++    maintainers
++    mkEnableOption
++    mkIf
++    mkOption
++    types
++    ;
++
++  cfg = config.services.bumper;
++
++  stateDir = "/var/lib/bumper";
++in
++{
++  meta.maintainers = with maintainers; [ ananthb ];
++
++  options.services.bumper = {
++    enable = mkEnableOption "bumper, a server for Ecovacs vacuum robots";
++
++    package = lib.mkPackageOption pkgs "bumper" { };
++
++    logLevel = mkOption {
++      type = types.enum [ "DEBUG" "INFO" "WARNING" "ERROR" "CRITICAL" ];
++      default = "INFO";
++      description = "Set logging level for bumper.";
++    };
++
++    verboseLogging = mkOption {
++      type = types.nullOr (types.ints.between 1 2);
++      default = null;
++      description = "Enable verbose logging for bumper application. Value indicates verbosity level.";
++    };
++
++    address = mkOption {
++      type = types.str;
++      default = "[::]";
++      description = "Bumper listens on this address. It listens on all interfaces by default.";
++    };
++
++    announceIP = mkOption {
++      type = types.str;
++      default = "auto";
++      description = "IP address to announce to robots (default: auto-detect)";
++    };
++
++    mqttTLSPort = mkOption {
++      type = types.port;
++      default = 6052;
++      description = "MQTT TLS server port";
++    };
++
++    mqttport = mkOption {
++      type = types.port;
++      default = 6052;
++      description = "MQTT plaintext server port";
++    };
++
++    httpTLSPort = mkOption {
++      type = types.port;
++      default = 6053;
++      description = "HTTP TLS server port";
++    };
++
++    httpPort = mkOption {
++      type = types.port;
++      default = 6053;
++      description = "HTTP plaintext server port";
++    };
++
++    xmppTLSPort = mkOption {
++      type = types.port;
++      default = 6054;
++      description = "XMPP TLS server port";
++    };
++
++    openFirewall = mkOption {
++      default = false;
++      type = types.bool;
++      description = "Whether to open the firewall for bumper application ports.";
++    };
 +  };
 +
-+  build-systemd = with python3Packages; [ uv-build ];
++  config = mkIf cfg.enable {
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [
++      cfg.mqttport
++      cfg.mqttTLSPort
++      cfg.httpPort
++      cfg.httpTLSPort
++      cfg.xmppTLSPort
++    ];
 +
-+  dependencies = with python3Packages; [
-+    aiodns
-+    aiofiles
-+    aiohttp-jinja2
-+    aiohttp
-+    aiomqtt
-+    amqtt
-+    cachetools
-+    coloredlogs
-+    cryptography
-+    defusedxml
-+    jinja2
-+    passlib
-+    pyjwt
-+    tinydb
-+    validators
-+    websockets
-+  ];
++    systemd.services.bumper = {
++      description = "Bumper Robot Server";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      path = [ cfg.package ];
 +
-+  meta = {
-+    description = "A standalone and self-hosted implementation of the central server used by Ecovacs vacuum robots.";
-+    homepage = "https://mvladislav.github.io/bumper";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ananthb ];
-+    mainProgram = "bumper";
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/bumper";
++        DynamicUser = true;
++        User = "bumper";
++        Group = "bumper";
++        WorkingDirectory = stateDir;
++        StateDirectory = "bumper";
++        StateDirectoryMode = "0750";
++        Restart = "on-failure";
++
++        # Hardening
++        CapabilityBoundingSet = "";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        DevicePolicy = "closed";
++        #NoNewPrivileges = true; # Implied by DynamicUser
++        PrivateUsers = true;
++        #PrivateTmp = true; # Implied by DynamicUser
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid cgroup net";
++        ProtectSystem = "strict";
++        #RemoveIPC = true; # Implied by DynamicUser
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_NETLINK"
++          "AF_UNIX"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        #RestrictSUIDSGID = true; # Implied by DynamicUser
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++        ];
++        UMask = "0077";
++      };
++    };
 +  };
 +}
