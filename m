@@ -1,66 +1,67 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iqtree: 2.3.6 -> 3.0.1
-Date: Sat, 29 Nov 2025 21:13:49 +0000
-Message-ID: <466377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iqtree: 2.3.6 -> 3.0.1
+Date: Sat, 29 Nov 2025 21:13:50 +0000
+Message-ID: <466377.patch.96b7f9953c87@nixpkgs.nixlore.dev>
+In-Reply-To: <466377@nixpkgs.nixlore.dev>
+References: <466377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466377/commits/96b7f9953c877ef92d956b9a878e6d3136dc7ff2
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix #466276
-- part of https://github.com/NixOS/nixpkgs/issues/445447
-
-The package changed from repo `iqtree/iqtree2` to `iqtree/iqtree3`
-
-- https://github.com/iqtree/iqtree3/releases/tag/v3.0.1
-
-This is a major version change, so might require a mention in the release notes, but they don't mention any breaking changes in their update
-
-Also took the liberty to modernize the package with
-- https://github.com/NixOS/nixpkgs/issues/315337
-- https://github.com/NixOS/nixpkgs/issues/371862
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/iq/iqtree/package.nix | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466377
-base-commit: 85d1ff830d824ffccb54c60eecb27672b26c8b63
+diff --git a/pkgs/by-name/iq/iqtree/package.nix b/pkgs/by-name/iq/iqtree/package.nix
+index 1ab38a4cd85c..9caab953b28b 100644
+--- a/pkgs/by-name/iq/iqtree/package.nix
++++ b/pkgs/by-name/iq/iqtree/package.nix
+@@ -9,15 +9,15 @@
+   llvmPackages,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "iqtree";
+-  version = "2.3.6";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "iqtree";
+-    repo = "iqtree2";
+-    tag = "v${version}";
+-    hash = "sha256-8d5zqZIevv3bnq7z7Iyo/x8i445y1RAFtRMeK8s/ieQ=";
++    repo = "iqtree3";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6Zy/u7YSCoqkLwq6xOoFMFDInGYREea1gS+PzSP4F8Q=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -32,15 +32,16 @@ stdenv.mkDerivation rec {
+     llvmPackages.openmp
+   ];
+ 
++  cmakeFlags = [
++    (lib.cmakeBool "USE_CMAPLE" false) # tries to download googletest
++  ];
++
+   meta = {
+-    homepage = "http://www.iqtree.org/";
++    homepage = "https://iqtree.github.io/";
+     description = "Efficient and versatile phylogenomic software by maximum likelihood";
+-    mainProgram = "iqtree2";
++    mainProgram = "iqtree3";
+     license = lib.licenses.lgpl2;
+     maintainers = with lib.maintainers; [ bzizou ];
+-    platforms = [
+-      "x86_64-linux"
+-      "x86_64-darwin"
+-    ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})
