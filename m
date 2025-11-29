@@ -1,17 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimpPlugins.resynthesizer: 2.0.3 -> 3.0
-Date: Sat, 29 Nov 2025 21:31:07 +0000
-Message-ID: <466327.r3520830817@nixpkgs.nixlore.dev>
-In-Reply-To: <466327@nixpkgs.nixlore.dev>
-References: <466327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpr: 1.13.0 -> 1.14.1
+Date: Sat, 29 Nov 2025 21:31:48 +0000
+Message-ID: <466363.c3591951649@nixpkgs.nixlore.dev>
+In-Reply-To: <466363@nixpkgs.nixlore.dev>
+References: <466363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466327#pullrequestreview-3520830817
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466363#issuecomment-3591951649
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@rycee wants to merge this PR.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: rycee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rycee is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
