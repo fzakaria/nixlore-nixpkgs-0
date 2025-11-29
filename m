@@ -1,59 +1,31 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.langchain: disable flaky, load-sensitive tests
-Date: Sat, 29 Nov 2025 22:27:13 +0000
-Message-ID: <466406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.langchain: disable flaky, load-sensitive tests
+Date: Sat, 29 Nov 2025 22:27:14 +0000
+Message-ID: <466406.patch.0f46641f4f3d@nixpkgs.nixlore.dev>
+In-Reply-To: <466406@nixpkgs.nixlore.dev>
+References: <466406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466406/commits/0f46641f4f3d628987fba7c629f146c9c6592e54
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/315172909
-
-The retry tests compare their execution times to magic values and fail unpredictably on Hydra. Disabled.
-
-ZHF: #457852
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/langchain/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466406
-base-commit: d07d06b0c778f63c70b2e3685dee30603926f2d2
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index 47e9dbbf61d7..4994b47aa043 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -129,6 +129,8 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Their configuration tests don't place nicely with nixpkgs
+     "tests/unit_tests/test_pytest_config.py"
++    # comparison to magic time values, fails under load such as on Hydra
++    "tests/unit_tests/agents/middleware/test_tool_retry.py"
+   ];
+ 
+   pythonImportsCheck = [ "langchain" ];
