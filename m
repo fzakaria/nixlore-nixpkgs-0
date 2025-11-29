@@ -1,113 +1,55 @@
-From: "luchiniatwork" <tiago@luchini.nyc>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-gtr: init at 2.0.0
-Date: Sat, 29 Nov 2025 18:54:11 +0000
-Message-ID: <466343.patch.1db9db732696@nixpkgs.nixlore.dev>
-In-Reply-To: <466343@nixpkgs.nixlore.dev>
-References: <466343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libirc: fix build for cmake4
+Date: Sat, 29 Nov 2025 18:55:04 +0000
+Message-ID: <466344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466343/commits/1db9db7326962bff0882cf82cfb53d74e25ba9df
-X-GitHub-Login: luchiniatwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466344
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-gtr/package.nix | 88 +++++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
- create mode 100644 pkgs/by-name/gi/git-gtr/package.nix
+cmake build failure: https://github.com/NixOS/nixpkgs/issues/445447
 
-diff --git a/pkgs/by-name/gi/git-gtr/package.nix b/pkgs/by-name/gi/git-gtr/package.nix
-new file mode 100644
-index 000000000000..8d6ffcd45523
---- /dev/null
-+++ b/pkgs/by-name/gi/git-gtr/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  git,
-+  makeWrapper,
-+  installShellFiles,
-+  testers,
-+  git-gtr,
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "git-gtr";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "coderabbitai";
-+    repo = "git-worktree-runner";
-+    rev = "v${version}";
-+    hash = "sha256-TPd+5WtEZsR6x4/OPVkrIpW7SSDJpbZbvjYR8rzdZAs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Install library and adapter files preserving directory structure
-+    # GTR_DIR expects lib/ and adapters/ subdirectories
-+    mkdir -p $out/lib/git-gtr
-+    cp -r lib $out/lib/git-gtr/
-+    cp -r adapters $out/lib/git-gtr/
-+
-+    # Install gtr script with patched GTR_DIR
-+    mkdir -p $out/bin
-+    substitute bin/gtr $out/bin/gtr \
-+      --replace-fail ': "''${GTR_DIR:=$(resolve_script_dir)}"' ": \"\''${GTR_DIR:=$out/lib/git-gtr}\""
-+    chmod +x $out/bin/gtr
-+
-+    # Install git-gtr wrapper with patched path
-+    substitute bin/git-gtr $out/bin/git-gtr \
-+      --replace-fail 'exec "$SCRIPT_DIR/gtr"' "exec $out/bin/gtr"
-+    chmod +x $out/bin/git-gtr
-+
-+    # Patch shebangs
-+    patchShebangs $out/bin
-+    patchShebangs $out/lib/git-gtr
-+
-+    # Wrap scripts to ensure git is in PATH
-+    wrapProgram $out/bin/gtr \
-+      --prefix PATH : ${lib.makeBinPath [ git ]}
-+    wrapProgram $out/bin/git-gtr \
-+      --prefix PATH : ${lib.makeBinPath [ git ]}
-+
-+    # Install shell completions
-+    installShellCompletion --bash completions/gtr.bash
-+    installShellCompletion --zsh completions/_git-gtr
-+    installShellCompletion --fish completions/gtr.fish
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = git-gtr;
-+    command = "git-gtr --version";
-+    version = "git gtr version ${version}";
-+  };
-+
-+  meta = {
-+    description = "Git worktree manager with editor and AI tool integration";
-+    longDescription = ''
-+      A portable, cross-platform CLI for managing git worktrees with ease.
-+      Automates per-branch worktree creation, configuration copying,
-+      dependency installation, and workspace setup for efficient parallel
-+      development with AI tools like Claude, Aider, and Codex.
-+    '';
-+    homepage = "https://github.com/coderabbitai/git-worktree-runner";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ luchiniatwork ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "git-gtr";
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466344
+base-commit: e750de24ba824f6490719e3caf15a16cd00d29d1
