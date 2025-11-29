@@ -1,27 +1,44 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimpPlugins.resynthesizer: 2.0.3 -> 3.0
-Date: Sat, 29 Nov 2025 19:28:13 +0000
-Message-ID: <466327.rc2573153531@nixpkgs.nixlore.dev>
-In-Reply-To: <466327.rc2573118401@nixpkgs.nixlore.dev>
-References: <466327@nixpkgs.nixlore.dev> <466327.rc2573118401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemstash: regenerate lockfile
+Date: Sat, 29 Nov 2025 19:29:28 +0000
+Message-ID: <466341.c3591887421@nixpkgs.nixlore.dev>
+In-Reply-To: <466341@nixpkgs.nixlore.dev>
+References: <466341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466327#discussion_r2573153531
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466341#issuecomment-3591887421
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-> @@ -227,19 +227,22 @@ lib.makeScope pkgs.newScope (
-> [...]
-> -        sha256 = "1jwc8bhhm21xhrgw56nzbma6fwg59gc8anlmyns7jdiw83y0zx3j";
-> +        tag = "v${version}";
-> +        hash = "sha256-/Py5R1RxiftTR0z++mQzgTn/J9v4p8efuGZSfhe6FfA=";
->        };
->  
->        meta = {
-> -        broken = gimp.majorVersion != "2.0";
-> +        broken = !lib.versionAtLeast gimp.majorVersion "3";
+## `nixpkgs-review` result
 
-thanks @dotlambda i applied it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466341 --additional-package nixosTests.gemstash`
+Commit: `c723294021b5860e118892476b7ad9227439b49b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.gemstash.gemstash_custom_port
+- nixosTests.gemstash.gemstash_works
+
+  :white_check_mark: 1 package built:
+
+- gemstash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.gemstash.gemstash_custom_port
+- nixosTests.gemstash.gemstash_works
+
+  :white_check_mark: 1 package built:
+
+- gemstash
