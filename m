@@ -1,32 +1,21 @@
-From: "George Huebner" <george@feyor.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] giac: disable libc++ hardening
-Date: Sat, 29 Nov 2025 21:11:53 +0000
-Message-ID: <466375.patch.aa528432f4f5@nixpkgs.nixlore.dev>
-In-Reply-To: <466375@nixpkgs.nixlore.dev>
-References: <466375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] chipsec: 1.10.6 -> 1.13.17
+Date: Sat, 29 Nov 2025 21:13:44 +0000
+Message-ID: <466376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466375/commits/aa528432f4f5bf41ecf3225045ffeb09cb1d447a
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/giac/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #454660.
 
-diff --git a/pkgs/by-name/gi/giac/package.nix b/pkgs/by-name/gi/giac/package.nix
-index 410cae74a7e2..b6683c2d8622 100644
---- a/pkgs/by-name/gi/giac/package.nix
-+++ b/pkgs/by-name/gi/giac/package.nix
-@@ -192,6 +192,9 @@ stdenv.mkDerivation rec {
-     "--disable-micropy"
-   ];
- 
-+  # https://github.com/NixOS/nixpkgs/pull/463804
-+  hardeningDisable = [ "libcxxhardeningfast" ];
-+
-   postInstall = ''
-     # example Makefiles contain the full path to some commands
-     # notably texlive, and we don't want texlive to become a runtime
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466376
+base-commit: 953e37fdeda2436431f00f5b7d65144455244b61
