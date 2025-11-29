@@ -1,48 +1,57 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mecab: build ipadic from source
-Date: Sat, 29 Nov 2025 01:38:02 +0000
-Message-ID: <466130.patch.d8bcbb190b50@nixpkgs.nixlore.dev>
-In-Reply-To: <466130@nixpkgs.nixlore.dev>
-References: <466130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant-custom-components.volkswagencarnet: 5.1.3 -> 5.1.4
+Date: Sat, 29 Nov 2025 01:43:41 +0000
+Message-ID: <466131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466130/commits/d8bcbb190b500922879f51e38622550ab96c9cc0
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466131
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mecab/ipadic.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Diff: https://github.com/robinostlund/homeassistant-volkswagencarnet/compare/v5.1.3...v5.1.4
 
-diff --git a/pkgs/by-name/me/mecab/ipadic.nix b/pkgs/by-name/me/mecab/ipadic.nix
-index f32518fecb03..b3ecb078de31 100644
---- a/pkgs/by-name/me/mecab/ipadic.nix
-+++ b/pkgs/by-name/me/mecab/ipadic.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   buildPackages,
-   callPackage,
- }:
-@@ -13,10 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "mecab-ipadic";
-   version = "2.7.0-20070801";
- 
--  src = fetchurl {
--    url = "https://drive.google.com/uc?export=download&id=0B4y35FiV1wh7MWVlSDBCSXZMTXM";
--    name = "mecab-ipadic-${finalAttrs.version}.tar.gz";
--    hash = "sha256-ti9SfYgcUEV2uu2cbvZWFVRlixdc5q4AlqYDB+SeNSM=";
-+  src = fetchFromGitHub {
-+    owner = "taku910";
-+    repo = "mecab";
-+    rev = "2fd29256c6d5e1b10211cac838069ee9ede8c77a";
-+    hash = "sha256-FKRm4bIBhmE4gafg9JeMnpjXbAu4c7l7XIJVbnsRVi8=";
-+    rootDir = "mecab-ipadic";
-   };
- 
-   buildInputs = [ mecab-nodic ];
+Changelog: https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/v5.1.4
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466131
+base-commit: 8b628e90852e728c36601d14ecaf51437fcd4257
