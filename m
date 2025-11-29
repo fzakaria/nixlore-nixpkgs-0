@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: skip failing test till upstream fix
-Date: Sat, 29 Nov 2025 23:18:56 +0000
-Message-ID: <465116.c3592017465@nixpkgs.nixlore.dev>
-In-Reply-To: <465116@nixpkgs.nixlore.dev>
-References: <465116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchdata: disable test that times out on Darwin
+Date: Sat, 29 Nov 2025 23:34:06 +0000
+Message-ID: <465432.c3592024119@nixpkgs.nixlore.dev>
+In-Reply-To: <465432@nixpkgs.nixlore.dev>
+References: <465432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465116#issuecomment-3592017465
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465432#issuecomment-3592024119
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466419
+re: `torchtune` not building, it's handled in #466354
