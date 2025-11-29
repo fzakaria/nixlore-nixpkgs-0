@@ -1,15 +1,15 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gat: 0.25.6 -> 0.25.7
-Date: Sat, 29 Nov 2025 18:19:18 +0000
-Message-ID: <466288.c3591849055@nixpkgs.nixlore.dev>
-In-Reply-To: <466288@nixpkgs.nixlore.dev>
-References: <466288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: pycharm/idea unified builds; deprecate writerside & aqua
+Date: Sat, 29 Nov 2025 18:20:25 +0000
+Message-ID: <466331.c3591849663@nixpkgs.nixlore.dev>
+In-Reply-To: <466331@nixpkgs.nixlore.dev>
+References: <466331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466288#issuecomment-3591849055
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466331#issuecomment-3591849663
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@steinybot can't request a review from you since you are not in the org, but you are also listed as a maintainer.
