@@ -1,57 +1,27 @@
-From: "comonad" <hjsdbb1@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autocorrect: 2.14.1 -> 2.16.2
-Date: Sat, 29 Nov 2025 08:19:15 +0000
-Message-ID: <466187.patch.821cf9d7f24d@nixpkgs.nixlore.dev>
-In-Reply-To: <466187@nixpkgs.nixlore.dev>
-References: <466187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.80.0 -> 7.80.1
+Date: Sat, 29 Nov 2025 08:23:58 +0000
+Message-ID: <466172.c3591465635@nixpkgs.nixlore.dev>
+In-Reply-To: <466172@nixpkgs.nixlore.dev>
+References: <466172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466187/commits/821cf9d7f24d8ceb10bc07327b32b9b73fc8f840
-X-GitHub-Login: definfo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466172#issuecomment-3591465635
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autocorrect/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/autocorrect/package.nix b/pkgs/by-name/au/autocorrect/package.nix
-index d407e6c99c29..53c0edf5ffb9 100644
---- a/pkgs/by-name/au/autocorrect/package.nix
-+++ b/pkgs/by-name/au/autocorrect/package.nix
-@@ -2,20 +2,21 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "autocorrect";
--  version = "2.14.1";
-+  version = "2.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "huacnlee";
-     repo = "autocorrect";
--    rev = "5af1bc295d48b0fd04f7dbc35ea99d479f682e78";
--    hash = "sha256-tbN+48a8NnwirJqUci0LgxsvJI0KzuG/aDvV/Yr8Xu8=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-IpBEmgZ40CFHMISP4tRzt2c2bE2Di9tn8e+/YJPg9RA=";
-   };
- 
--  cargoHash = "sha256-cEiIs7wvfjP5/tkRtYb2XEZfssw09zkbOrqZsOX9ajQ=";
-+  cargoHash = "sha256-sn+72+Qq7qppaiiiMS46RXVhFcm27lCPgXmAIYORKU8=";
- 
-   cargoBuildFlags = [
-     "-p"
-@@ -26,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "autocorrect-cli"
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Linter and formatter for help you improve copywriting, to correct spaces, punctuations between CJK (Chinese, Japanese, Korean)";
-     mainProgram = "autocorrect";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466172`
+Commit: `56bdac672a551ba24befdd359f05142b6059f560`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
