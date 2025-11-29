@@ -1,34 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/commits: clarify commit hash not found message
-Date: Sat, 29 Nov 2025 10:46:56 +0000
-Message-ID: <466219.patch.4efc38287317@nixpkgs.nixlore.dev>
-In-Reply-To: <466219@nixpkgs.nixlore.dev>
-References: <466219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.7.3851.54 -> 7.7.3851.56
+Date: Sat, 29 Nov 2025 10:47:09 +0000
+Message-ID: <466151.merged.1764413229@nixpkgs.nixlore.dev>
+In-Reply-To: <466151@nixpkgs.nixlore.dev>
+References: <466151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466219/commits/4efc3828731790908345d1203eb96a38b12e859d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466151
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per matrix.
-
-(cherry picked from commit 3b4575c8c969a2c81783b6ba1bb6c0aa27926d9e)
----
- ci/github-script/commits.js | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
-index 241bc95ee1b5..91cfe00fa58c 100644
---- a/ci/github-script/commits.js
-+++ b/ci/github-script/commits.js
-@@ -46,7 +46,7 @@ module.exports = async ({ github, context, core, dry, cherryPicks }) => {
-           sha,
-           commit,
-           severity: 'warning',
--          message: `Couldn't locate original commit hash in message of ${sha}.`,
-+          message: `Couldn't locate the cherry-picked commit's hash in the commit message of ${sha}.`,
-           type: 'no-commit-hash',
-         }
- 
+Merged into master as 2f0ea81f1097767e90cc3de3a482a211f937e389.
