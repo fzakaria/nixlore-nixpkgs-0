@@ -1,160 +1,124 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresqlPackages.postgis: cannot upgrade from older versions
-Date: Sat, 29 Nov 2025 18:26:17 +0000
-Message-ID: <466292.c3591852742@nixpkgs.nixlore.dev>
-In-Reply-To: <466292@nixpkgs.nixlore.dev>
-References: <466292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 6.6.0 -> 6.7.0
+Date: Sat, 29 Nov 2025 18:27:51 +0000
+Message-ID: <466311.c3591853521@nixpkgs.nixlore.dev>
+In-Reply-To: <466311@nixpkgs.nixlore.dev>
+References: <466311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466292#issuecomment-3591852742
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466311#issuecomment-3591853521
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diogotcorreia , thank you very much for reporting.
+## `nixpkgs-review` result
 
-In postgis package, we set [extension-upgrades-install to false](https://github.com/NixOS/nixpkgs/blob/e1a33b0febcaddba0425952cb99998cccdd8dcca/pkgs/servers/sql/postgresql/ext/postgis.nix#L102) which is preventing those upgrade scripts to be installed. I am not sure why this is disabled.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-With this change
-```diff
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index 2ca28f659af8..16e54ce634b2 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -99,7 +99,7 @@ postgresqlBuildExtension (finalAttrs: {
-       isCross = stdenv.hostPlatform.config != stdenv.buildPlatform.config;
-     in
-     [
--      (lib.enableFeature false "extension-upgrades-install")
-+      (lib.enableFeature true "extension-upgrades-install")
-       (lib.withFeatureAs true "pgconfig" "${postgresql.pg_config}/bin/pg_config")
-       (lib.withFeatureAs true "gdalconfig" "${gdal}/bin/gdal-config")
-       (lib.withFeatureAs true "jsondir" (lib.getDev json_c))
-```
+Command: `nixpkgs-review pr 466311`
+Commit: `2fa54cab6e6f21474162727707f156fafa388bcb`
 
-I get following files installed in package:
+---
+### `x86_64-linux`
 
-```
-ls -lahF ./result/share/postgresql/extension/ | grep "postgis--"
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.0.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.1.9--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.2.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.10--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.11--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.3.9--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.10--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.4.9--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--2.5.9--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.10--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.11--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.0.9--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.10--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.11--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.12--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.1.9--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.2.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.5--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.6--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.7--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.3.8--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.4.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.4.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.4.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.4.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.4.4--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.5.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.5.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.5.2--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.5.3--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.6.0--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.6.1--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
-lrwxrwxrwx 119 root root   31 Jan  1  1970 postgis--3.6.1dev--ANY.sql -> postgis--TEMPLATED--TO--ANY.sql
--r--r--r--   3 root root 7.2M Jan  1  1970 postgis--3.6.1.sql
--r--r--r--   3 root root 7.5M Jan  1  1970 postgis--ANY--3.6.1.sql
--r--r--r--   3 root root  109 Jan  1  1970 postgis--TEMPLATED--TO--ANY.sql
--r--r--r--   3 root root 7.6M Jan  1  1970 postgis--unpackaged--3.6.1.sql
--r--r--r--  10 root root   22 Jan  1  1970 postgis--unpackaged.sql
-```
+  :white_check_mark: 98 packages built:
+
+- bagels
+- bagels.dist
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- jiratui
+- jiratui.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- nb-cli
+- nb-cli.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tt-flash
+- python312Packages.tt-flash.dist
+- python312Packages.tt-tools-common
+- python312Packages.tt-tools-common.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tt-flash
+- python313Packages.tt-flash.dist
+- python313Packages.tt-tools-common
+- python313Packages.tt-tools-common.dist
+- rexi
+- rexi.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- tt-burnin
+- tt-burnin.dist
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+- tt-topology
+- tt-topology.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
