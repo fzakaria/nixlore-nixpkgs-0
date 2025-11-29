@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.80.0 -> 7.80.1
-Date: Sat, 29 Nov 2025 08:46:03 +0000
-Message-ID: <466191.c3591479349@nixpkgs.nixlore.dev>
-In-Reply-To: <466191@nixpkgs.nixlore.dev>
-References: <466191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-server_8_0: 8.0.43-34 -> 8.0.44-35
+Date: Sat, 29 Nov 2025 08:50:56 +0000
+Message-ID: <466146.merged.1764406256@nixpkgs.nixlore.dev>
+In-Reply-To: <466146@nixpkgs.nixlore.dev>
+References: <466146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466191#issuecomment-3591479349
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466146
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 18080d15c75e4c19ff89b2f66ef183c4ebce1b9e.
