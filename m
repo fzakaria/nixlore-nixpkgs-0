@@ -1,110 +1,148 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/preload: drop
-Date: Sat, 29 Nov 2025 12:02:46 +0000
-Message-ID: <466242.patch.9482ff9cb0c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] preload: drop
+Date: Sat, 29 Nov 2025 12:02:47 +0000
+Message-ID: <466242.patch.184a093b0be8@nixpkgs.nixlore.dev>
 In-Reply-To: <466242@nixpkgs.nixlore.dev>
 References: <466242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466242/commits/9482ff9cb0c23671559ab06e6c83744f6b708450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466242/commits/184a093b0be84fc64d2566e62c8c39ee3f96e6dd
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes #465407
 ---
- .../manual/release-notes/rl-2311.section.md   |  2 +-
- nixos/modules/module-list.nix                 |  1 -
- nixos/modules/rename.nix                      | 10 ++++++
- nixos/modules/services/misc/preload.nix       | 36 -------------------
- 4 files changed, 11 insertions(+), 38 deletions(-)
- delete mode 100644 nixos/modules/services/misc/preload.nix
+ ...-prevent-building-to-var-directories.patch | 54 -------------------
+ pkgs/by-name/pr/preload/package.nix           | 46 ----------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 3 files changed, 1 insertion(+), 100 deletions(-)
+ delete mode 100644 pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
+ delete mode 100644 pkgs/by-name/pr/preload/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index b88399ba8da4..2ff367f20ebd 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -1110,7 +1110,7 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
- 
- - [preload](http://sourceforge.net/projects/preload), a service that makes
-   applications run faster by prefetching binaries and shared objects.
--  Available as [services.preload](#opt-services.preload.enable).
-+  Available as `services.preload`.
- 
- ### Other Notable Changes {#sec-release-23.11-nixos-notable-changes}
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0e27de7945bf..cc94d98c4120 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -913,7 +913,6 @@
-   ./services/misc/podgrab.nix
-   ./services/misc/polaris.nix
-   ./services/misc/portunus.nix
--  ./services/misc/preload.nix
-   ./services/misc/pufferpanel.nix
-   ./services/misc/pykms.nix
-   ./services/misc/radicle.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 16e1410f72e8..f0733111a995 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -71,6 +71,16 @@ in
-       "programs"
-       "gnome-documents"
-     ] "The corresponding package was removed from nixpkgs.")
-+    (mkRemovedOptionModule
-+      [
-+        "services"
-+        "preload"
-+      ]
-+      ''
-+        The corresponding package was removed from nixpkgs,
-+        due to lack of usage and being broken since its introduction.
-+      ''
-+    ) # added 2025-11-29
-     (mkRemovedOptionModule [
-       "programs"
-       "goldwarden"
-diff --git a/nixos/modules/services/misc/preload.nix b/nixos/modules/services/misc/preload.nix
+diff --git a/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch b/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
 deleted file mode 100644
-index 9a9de0f65d37..000000000000
---- a/nixos/modules/services/misc/preload.nix
+index 7538a387c944..000000000000
+--- a/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,54 +0,0 @@
+-diff --git a/Makefile.in b/Makefile.in
+-index e4072e4..4a6b069 100644
+---- a/Makefile.in
+-+++ b/Makefile.in
+-@@ -327,23 +327,9 @@ installcheck-initdSCRIPTS: $(initd_SCRIPTS)
+- 	    else echo "$$f does not support $$opt" 1>&2; bad=1; fi; \
+- 	  done; \
+- 	done; rm -f c$${pid}_.???; exit $$bad
+--install-logDATA: $(log_DATA)
+--	@$(NORMAL_INSTALL)
+--	test -z "$(logdir)" || $(MKDIR_P) "$(DESTDIR)$(logdir)"
+--	@list='$(log_DATA)'; for p in $$list; do \
+--	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+--	  f=$(am__strip_dir) \
+--	  echo " $(logDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(logdir)/$$f'"; \
+--	  $(logDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(logdir)/$$f"; \
+--	done
+-+install-logDATA: 
+- 
+- uninstall-logDATA:
+--	@$(NORMAL_UNINSTALL)
+--	@list='$(log_DATA)'; for p in $$list; do \
+--	  f=$(am__strip_dir) \
+--	  echo " rm -f '$(DESTDIR)$(logdir)/$$f'"; \
+--	  rm -f "$(DESTDIR)$(logdir)/$$f"; \
+--	done
+- install-logrotateDATA: $(logrotate_DATA)
+- 	@$(NORMAL_INSTALL)
+- 	test -z "$(logrotatedir)" || $(MKDIR_P) "$(DESTDIR)$(logrotatedir)"
+-@@ -361,23 +347,9 @@ uninstall-logrotateDATA:
+- 	  echo " rm -f '$(DESTDIR)$(logrotatedir)/$$f'"; \
+- 	  rm -f "$(DESTDIR)$(logrotatedir)/$$f"; \
+- 	done
+--install-pkglocalstateDATA: $(pkglocalstate_DATA)
+--	@$(NORMAL_INSTALL)
+--	test -z "$(pkglocalstatedir)" || $(MKDIR_P) "$(DESTDIR)$(pkglocalstatedir)"
+--	@list='$(pkglocalstate_DATA)'; for p in $$list; do \
+--	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+--	  f=$(am__strip_dir) \
+--	  echo " $(pkglocalstateDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(pkglocalstatedir)/$$f'"; \
+--	  $(pkglocalstateDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(pkglocalstatedir)/$$f"; \
+--	done
+-+install-pkglocalstateDATA: 
+- 
+- uninstall-pkglocalstateDATA:
+--	@$(NORMAL_UNINSTALL)
+--	@list='$(pkglocalstate_DATA)'; for p in $$list; do \
+--	  f=$(am__strip_dir) \
+--	  echo " rm -f '$(DESTDIR)$(pkglocalstatedir)/$$f'"; \
+--	  rm -f "$(DESTDIR)$(pkglocalstatedir)/$$f"; \
+--	done
+- install-sysconfigDATA: $(sysconfig_DATA)
+- 	@$(NORMAL_INSTALL)
+- 	test -z "$(sysconfigdir)" || $(MKDIR_P) "$(DESTDIR)$(sysconfigdir)"
+\ No newline at end of file
+diff --git a/pkgs/by-name/pr/preload/package.nix b/pkgs/by-name/pr/preload/package.nix
+deleted file mode 100644
+index 252d925cff66..000000000000
+--- a/pkgs/by-name/pr/preload/package.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
 -{
--  config,
 -  lib,
--  pkgs,
--  ...
+-  stdenv,
+-  fetchzip,
+-  autoconf,
+-  automake,
+-  pkg-config,
+-  glib,
 -}:
--let
--  cfg = config.services.preload;
--in
--{
--  meta = {
--    maintainers = pkgs.preload.meta.maintainers;
+-
+-stdenv.mkDerivation rec {
+-  pname = "preload";
+-  version = "0.6.4";
+-
+-  src = fetchzip {
+-    url = "mirror://sourceforge/preload/preload-${version}.tar.gz";
+-    hash = "sha256-vAIaSwvbUFyTl6DflFhuSaMuX9jPVBah+Nl6c/fUbAM=";
 -  };
 -
--  options.services.preload = {
--    enable = lib.mkEnableOption "preload";
--    package = lib.mkPackageOption pkgs "preload" { };
--  };
+-  patches = [
+-    # Prevents creation of /var directories on build
+-    ./0001-prevent-building-to-var-directories.patch
+-  ];
 -
--  config = lib.mkIf cfg.enable {
--    systemd.services.preload = {
--      description = "Loads data into ram during idle time of CPU.";
--      wantedBy = [ "multi-user.target" ];
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    pkg-config
+-  ];
+-  buildInputs = [ glib ];
 -
--      serviceConfig = {
--        EnvironmentFile = "${cfg.package}/etc/conf.d/preload";
--        ExecStart = "${lib.getExe cfg.package} -l '' --foreground $PRELOAD_OPTS";
--        Type = "simple";
--        # Only preload data during CPU idle time
--        IOSchedulingClass = 3;
--        DynamicUser = true;
--        StateDirectory = "preload";
--      };
--    };
+-  configureFlags = [ "--localstatedir=/var" ];
+-
+-  postInstall = ''
+-    make sysconfigdir=$out/etc/conf.d install
+-  '';
+-
+-  meta = with lib; {
+-    description = "Makes applications run faster by prefetching binaries and shared objects";
+-    homepage = "https://sourceforge.net/projects/preload";
+-    license = licenses.gpl2Only;
+-    platforms = lib.platforms.linux;
+-    mainProgram = "preload";
+-    maintainers = with maintainers; [ ldprg ];
 -  };
 -}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8ca7471de162..0735e9777071 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1298,6 +1298,7 @@ mapAliases {
+   pot = throw "'pot' has been removed as it requires libsoup 2.4 which is EOL"; # Added 2025-10-09
+   powerdns = throw "'powerdns' has been renamed to/replaced by 'pdns'"; # Converted to throw 2025-10-27
+   prboom-plus = throw "'prboom-plus' has been removed since it is unmaintained upstream."; # Added 2025-09-14
++  preload = throw "'preload' has been removed due to lack of usage and being broken since its introduction into nixpkgs"; # Added 2025-11-29
+   presage = throw "presage has been removed, as it has been unmaintained since 2018"; # Added 2025-06-19
+   preserves-nim = throw "'preserves-nim' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+   private-gpt = throw "'private-gpt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2025-07-28
