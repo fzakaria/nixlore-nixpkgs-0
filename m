@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: 0.17.1 -> 0.18.4
-Date: Sat, 29 Nov 2025 03:57:09 +0000
-Message-ID: <466152.patch.2f9a06030f2a@nixpkgs.nixlore.dev>
-In-Reply-To: <466152@nixpkgs.nixlore.dev>
-References: <466152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] elixir_1_19: 1.19.3 -> 1.19.4
+Date: Sat, 29 Nov 2025 03:58:23 +0000
+Message-ID: <466153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466152/commits/2f9a06030f2a2529db8c6a954185e85e3c543362
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #465974.
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 882412fc204c..74e6dda39b29 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "gemini-cli";
--  version = "0.17.1";
-+  version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "google-gemini";
-     repo = "gemini-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zfORrAMVozHiUawWiy3TMT+pjEaRJ/DrHeDFPJiCp38=";
-+    hash = "sha256-TSHL3X+p74yFGTNFk9r4r+nnul2etgVdXxy8x9BjsRg=";
-   };
- 
--  npmDepsHash = "sha256-dKaKRuHzvNJgi8LP4kKsb68O5k2MTqblQ+7cjYqLqs0=";
-+  npmDepsHash = "sha256-2Z6YrmUHlYKRU3pR0ZGwQbBgzNFqakBB6LYZqf66nSs=";
- 
-   nativeBuildInputs = [
-     jq
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466153
+base-commit: 2d56b0f7958e483d0584a388f8f084af6af85646
