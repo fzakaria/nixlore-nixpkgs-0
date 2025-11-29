@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nak: 0.16.2 -> 0.17.1
-Date: Sat, 29 Nov 2025 15:45:14 +0000
-Message-ID: <466296.patch.ca193731b135@nixpkgs.nixlore.dev>
-In-Reply-To: <466296@nixpkgs.nixlore.dev>
-References: <466296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.meta.release-packagePlatforms: regenerate
+Date: Sat, 29 Nov 2025 15:46:51 +0000
+Message-ID: <466297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466296/commits/ca193731b135b7742017b240bdfc1936890e2d23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466297
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This will make hydra build the ROCm-flavored kdenlive package and
+others.
 
-diff --git a/pkgs/by-name/na/nak/package.nix b/pkgs/by-name/na/nak/package.nix
-index c7b7cd357616..fa7b5e07b2ba 100644
---- a/pkgs/by-name/na/nak/package.nix
-+++ b/pkgs/by-name/na/nak/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nak";
--  version = "0.16.2";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "fiatjaf";
-     repo = "nak";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h/L2yIMfVR1Erk9nlDyNrepKL89ttOjdpsR6G1Ztu2g=";
-+    hash = "sha256-HDhzjVUJbwDAPz/eR42by837eZrKQtiAGfBkSK9NjnY=";
-   };
- 
--  vendorHash = "sha256-w6j4Pd9t8a+xxhi9eYPrMTkg5YRGPaD1IDDSPDgBoaI=";
-+  vendorHash = "sha256-D3IkQZO/CP9gNc4HlDBPmDWyHIb4nm8bGyCdfBGbXMk=";
- 
-   ldflags = [
-     "-s"
+I regenerated the file using:
+```sh
+cd pkgs/development/rocm-modules/6
+./release-attrPaths-gen.sh
+```
+This needs *a lot* of memory -- I have 32GiB of RAM and needed to exit all GUI applications for it to complete without OOM.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466297
+base-commit: 2a6c26188bdfb6235cb4c515988df91059b9910e
