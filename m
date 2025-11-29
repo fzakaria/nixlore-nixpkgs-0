@@ -1,34 +1,15 @@
-From: "provokateurin" <kate@provokateurin.de>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: Fix services.nextcloud.settings.mail_smtpstreamoptions option type
-Date: Sat, 29 Nov 2025 15:57:18 +0000
-Message-ID: <466299.patch.178b07716d29@nixpkgs.nixlore.dev>
-In-Reply-To: <466299@nixpkgs.nixlore.dev>
-References: <466299@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: wrong type for mail_smtpstreamoptions
+Date: Sat, 29 Nov 2025 15:57:28 +0000
+Message-ID: <466290.c3591769338@nixpkgs.nixlore.dev>
+In-Reply-To: <466290@nixpkgs.nixlore.dev>
+References: <466290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466299/commits/178b07716d2928df24c575966e0d81ad7aab53ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466290#issuecomment-3591769338
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option is not a list, but an associative array: https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/email_configuration.html#how-can-i-send-mail-using-self-signed-certificates-or-use-starttls-with-self-signed-certificates
----
- nixos/modules/services/web-apps/nextcloud.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index c866f1b7c062..f5ffd2c46a81 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1100,8 +1100,8 @@ in
-             '';
-           };
-           mail_smtpstreamoptions = lib.mkOption {
--            type = lib.types.listOf lib.types.str;
--            default = [ ];
-+            type = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
-+            default = { };
-             description = ''
-               This depends on `mail_smtpmode`. Array of additional streams options that will be passed to underlying Swift mailer implementation.
-             '';
+https://github.com/NixOS/nixpkgs/pull/466299
