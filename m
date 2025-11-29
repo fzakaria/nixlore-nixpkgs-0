@@ -1,19 +1,42 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresqlPackages.postgis: cannot upgrade from older versions
-Date: Sat, 29 Nov 2025 20:10:39 +0000
-Message-ID: <466292.c3591910337@nixpkgs.nixlore.dev>
-In-Reply-To: <466292@nixpkgs.nixlore.dev>
-References: <466292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gguf: modernize, adopt, disable optional `sentencepiece` on Darwin
+Date: Sat, 29 Nov 2025 20:10:41 +0000
+Message-ID: <466349.c3591910372@nixpkgs.nixlore.dev>
+In-Reply-To: <466349@nixpkgs.nixlore.dev>
+References: <466349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466292#issuecomment-3591910337
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466349#issuecomment-3591910372
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's even more suprising, because [this is enable by default in postgis](https://github.com/postgis/postgis/blob/master/configure.ac).
+## `nixpkgs-review` result
 
-If I'm not mistaken, this has been introduced in dfde9c83bce9e6c2bc903dfc1bca3bf93b3f52de. @marsam, do you remember why this was added at the time?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'd vote to remove that flag from the build, without more info.
+Command: `nixpkgs-review pr 466349`
+Commit: `c9b93b4fd4dea2b4a5c7925c4b3a4dd7bb6bae78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.gguf
+- python312Packages.gguf.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.gguf
+- python313Packages.gguf.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
