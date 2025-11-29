@@ -1,63 +1,21 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odc-stac: 0.4.0 -> 0.4.1
-Date: Sat, 29 Nov 2025 09:18:50 +0000
-Message-ID: <466078.c3591500385@nixpkgs.nixlore.dev>
-In-Reply-To: <466078@nixpkgs.nixlore.dev>
-References: <466078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qovery-cli: 1.54.2 -> 1.55.1
+Date: Sat, 29 Nov 2025 09:19:37 +0000
+Message-ID: <466198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466078#issuecomment-3591500385
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466198
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #465414.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 466078`
-Commit: [`8bd00d81eac846c95d3b1cfe0734631ed53cda51`](https://github.com/NixOS/nixpkgs/commit/8bd00d81eac846c95d3b1cfe0734631ed53cda51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8bd00d81eac846c95d3b1cfe0734631ed53cda51..pull/466078/head))
-Merge: [`33472bbca0d5798239707b023c7bde9ce8c28867`](https://github.com/NixOS/nixpkgs/commit/33472bbca0d5798239707b023c7bde9ce8c28867)
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/19781839981
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.odc-stac
-- python312Packages.odc-stac.dist
-- python313Packages.odc-stac
-- python313Packages.odc-stac.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.odc-stac
-- python312Packages.odc-stac.dist
-- python313Packages.odc-stac
-- python313Packages.odc-stac.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.odc-stac
-- python312Packages.odc-stac.dist
-- python313Packages.odc-stac
-- python313Packages.odc-stac.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.odc-stac
-- python312Packages.odc-stac.dist
-- python313Packages.odc-stac
-- python313Packages.odc-stac.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/466198
+base-commit: 6d1d59e0fa81a9960c0288ca281ca2fcf336478d
