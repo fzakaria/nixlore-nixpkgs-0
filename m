@@ -1,27 +1,20 @@
 From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pspy: init at 1.2.1
-Date: Sat, 29 Nov 2025 07:18:10 +0000
-Message-ID: <465624.c3591093198@nixpkgs.nixlore.dev>
+Date: Sat, 29 Nov 2025 07:29:28 +0000
+Message-ID: <465624.c3591144390@nixpkgs.nixlore.dev>
 In-Reply-To: <465624@nixpkgs.nixlore.dev>
 References: <465624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624#issuecomment-3591093198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624#issuecomment-3591144390
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Gave this a quick try, I see that the commit hash is not showing up for the tool, not sure if it works on other distro the same way : 
+`pspy - version: 1.2.1 - Commit SHA:`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I saw that the build upstream adds this `-X main.commit=${BUILD_SHA}` in order for it to work.
 
-Command: `nixpkgs-review pr 465624`
-Commit: `f42829a8f34e8d6cf3f101c11cb8c01ed5665f1e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pspy
+Testing on the same NixOS machine but having moved the binary to `/run/user/$UID`, this does execute all well and works as intended.
