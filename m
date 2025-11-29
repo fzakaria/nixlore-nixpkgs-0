@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-11-29
-Date: Sat, 29 Nov 2025 20:28:02 +0000
-Message-ID: <466164.r3520816815@nixpkgs.nixlore.dev>
-In-Reply-To: <466164@nixpkgs.nixlore.dev>
-References: <466164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/rl-2511: cleanup
+Date: Sat, 29 Nov 2025 20:28:23 +0000
+Message-ID: <466359.c3591919251@nixpkgs.nixlore.dev>
+In-Reply-To: <466359@nixpkgs.nixlore.dev>
+References: <466359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466164#pullrequestreview-3520816815
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466359#issuecomment-3591919251
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Good to merge after those two changes.
