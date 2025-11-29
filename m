@@ -1,17 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ifstate: fix initrd tests
-Date: Sat, 29 Nov 2025 14:12:08 +0000
-Message-ID: <466240.r3520715829@nixpkgs.nixlore.dev>
-In-Reply-To: <466240@nixpkgs.nixlore.dev>
-References: <466240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 19.2 -> 19.4
+Date: Sat, 29 Nov 2025 14:12:20 +0000
+Message-ID: <466273.r3520716340@nixpkgs.nixlore.dev>
+In-Reply-To: <466273@nixpkgs.nixlore.dev>
+References: <466273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466240#pullrequestreview-3520715829
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466273#pullrequestreview-3520716340
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>
