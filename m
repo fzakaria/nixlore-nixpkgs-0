@@ -1,42 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicale: 3.5.8 -> 3.5.9
-Date: Sat, 29 Nov 2025 19:05:11 +0000
-Message-ID: <466346.patch.3ce8bd1c7beb@nixpkgs.nixlore.dev>
-In-Reply-To: <466346@nixpkgs.nixlore.dev>
-References: <466346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mslicer: 0.3.0 -> 0.4.0
+Date: Sat, 29 Nov 2025 19:08:47 +0000
+Message-ID: <466286.merged.1764443327@nixpkgs.nixlore.dev>
+In-Reply-To: <466286@nixpkgs.nixlore.dev>
+References: <466286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466346/commits/3ce8bd1c7bebba257b6c4ee38b30841f5a7d66b5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466286
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kozea/Radicale/compare/v3.5.8...v3.5.9
-
-Changelog: https://github.com/Kozea/Radicale/blob/v3.5.9/CHANGELOG.md
----
- pkgs/by-name/ra/radicale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
-index f95d46d1f528..f7d9ee5a0ae7 100644
---- a/pkgs/by-name/ra/radicale/package.nix
-+++ b/pkgs/by-name/ra/radicale/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.5.8";
-+  version = "3.5.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     tag = "v${version}";
--    hash = "sha256-kgtNk+MXanYB0RyNncfM3K/HJZlScat7RDuoclu5/i0=";
-+    hash = "sha256-7LH0Y36JI3S3HpxX+fhKf58rOoewbCR3bwO38yN2dg4=";
-   };
- 
-   build-system = with python3.pkgs; [
+Merged into master as d7aec0906d3a42611e28495c61c2826d4ced43f0.
