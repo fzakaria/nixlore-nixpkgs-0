@@ -1,33 +1,26 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ollama: remove `acceleration` option in favor of setting `package`
-Date: Sat, 29 Nov 2025 04:53:10 +0000
-Message-ID: <466004.rc2572802213@nixpkgs.nixlore.dev>
-In-Reply-To: <466004.rc2572293433@nixpkgs.nixlore.dev>
-References: <466004@nixpkgs.nixlore.dev> <466004.rc2572293433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualbox-guest: Allow using in-tree kernel modules
+Date: Sat, 29 Nov 2025 05:00:29 +0000
+Message-ID: <466002.rc2572804657@nixpkgs.nixlore.dev>
+In-Reply-To: <466002.patch.1ae175fe995a@nixpkgs.nixlore.dev>
+References: <466002@nixpkgs.nixlore.dev> <466002.patch.1ae175fe995a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466004#discussion_r2572802213
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466002#discussion_r2572804657
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -8,7 +8,7 @@ let
->    inherit (lib) literalExpression types;
+> diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
+> @@ -111,7 +117,8 @@ in
 >  
->    cfg = config.services.ollama;
-> -  ollamaPackage = cfg.package.override { inherit (cfg) acceleration; };
-> +  ollama = lib.getExe cfg.package;
+>          environment.systemPackages = [ kernel.virtualboxGuestAdditions ];
+>  
+> -        boot.extraModulePackages = [ kernel.virtualboxGuestAdditions ];
+> +        boot.extraModulePackages =
+> +          [ ] ++ lib.optional cfg.use3rdPartyModules kernel.virtualboxGuestAdditions;
 
-> Is this really needed?
-
-No.
-
-> Used more than once?
-
-Yes; it's used in both the ollama service and the model loader service script. If there are any new services, it could plausibly be used even more.
-
-> I guess this can be merged in the line down there?
-
-I'm not sure I understand. If you mean inlining the definition at the places it's used, that's how it was before. If you would prefer this change to be removed/reverted, I'll do so. It was a passing refactor; I'm not attached.
+```suggestion
+        boot.extraModulePackages = lib.optional cfg.use3rdPartyModules kernel.virtualboxGuestAdditions;
+```
