@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] warp-terminal: 0.2025.12.03.08.12.stable_03 -> 0.2025.12.17.17.17.stable_02
-Date: Sat, 29 Nov 2025 13:02:22 +0000
-Message-ID: <466258.patch.58dcd052cdfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] chirp: 0.4.0-unstable-2025-12-11 -> 0.4.0-unstable-2025-12-18
+Date: Sat, 29 Nov 2025 13:02:23 +0000
+Message-ID: <466258.patch.32ea6c4dc2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <466258@nixpkgs.nixlore.dev>
 References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/58dcd052cdfa92e3c08554419e7d6b3ab1585bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/32ea6c4dc2bb0bcdaef775b85e701bbd0fa0b231
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ch/chirp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 81e79816f356..c8960f2d2887 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-WAxXd+KHcDPHuKGj0aNmzetUYzydeRCTJIpW5VlaKYw=",
--    "version": "0.2025.12.03.08.12.stable_03"
-+    "hash": "sha256-C4NvlFEVIN3Qi//o7vPkpBGtkOBRCPOA8CUGc/3Rz0E=",
-+    "version": "0.2025.12.17.17.17.stable_02"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-wfelfSLCfJyoP8F8R1qjlFmmLBvcPQyopKBfdvcVbI0=",
--    "version": "0.2025.12.03.08.12.stable_03"
-+    "hash": "sha256-VGNIXVhrVu9Kqtg09E9MPPjvX87tNT6E7Ls6/+JkhO0=",
-+    "version": "0.2025.12.17.17.17.stable_02"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-/baDz+NFH6rCYF5r9iSXL6k3Aa+Cew8/FQPIoY5lwOU=",
--    "version": "0.2025.12.03.08.12.stable_03"
-+    "hash": "sha256-mTon/ue6QYTIGhG8jgA/jtTbAu5aA1xCE2yE3bdc5Pw=",
-+    "version": "0.2025.12.17.17.17.stable_02"
-   }
- }
+diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
+index 13331594cfec..855184dcb27a 100644
+--- a/pkgs/by-name/ch/chirp/package.nix
++++ b/pkgs/by-name/ch/chirp/package.nix
+@@ -11,14 +11,14 @@
+ 
+ python3Packages.buildPythonApplication {
+   pname = "chirp";
+-  version = "0.4.0-unstable-2025-12-11";
++  version = "0.4.0-unstable-2025-12-18";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kk7ds";
+     repo = "chirp";
+-    rev = "02e4fd371333129f3496431f400c63442a427806";
+-    hash = "sha256-1D50VYW8YGHlwfKyIMx/mrCsbqKqPSK+VZitLfZlozs=";
++    rev = "2d4950134e89df7d9b2bde975dfe90edf02220cc";
++    hash = "sha256-3d2tH+3ecQeF6OkXElwBe18iHp3Nvxwt3vufTVotAK4=";
+   };
+ 
+   nativeBuildInputs = [
