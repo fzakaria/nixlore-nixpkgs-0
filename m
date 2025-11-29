@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pingvin-share: drop
-Date: Sat, 29 Nov 2025 21:24:15 +0000
-Message-ID: <459713.c3591948080@nixpkgs.nixlore.dev>
-In-Reply-To: <459713@nixpkgs.nixlore.dev>
-References: <459713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: fix trying to create backup dir when server is not enabled
+Date: Sat, 29 Nov 2025 21:47:45 +0000
+Message-ID: <459685.merged.1764452865@nixpkgs.nixlore.dev>
+In-Reply-To: <459685@nixpkgs.nixlore.dev>
+References: <459685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459713#issuecomment-3591948080
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459685
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and moved the NixOS release notes entry to 26.05.
+Merged into master as 6a06159488e4e72a2b9b09489d81267df12a84b9.
