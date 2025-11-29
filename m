@@ -1,21 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gitlogue: 0.3.0 -> 0.4.1
-Date: Sat, 29 Nov 2025 13:02:36 +0000
-Message-ID: <466259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_033/100]_warp-terminal:_0.2025.12.03.08.12.stable=5F03_-?= =?utf-8?q?>_0.2025.12.17.17.17.sta=E2=80=A6?=
+Date: Sat, 29 Nov 2025 13:02:37 +0000
+Message-ID: <466258.patch.7956a05a87fa@nixpkgs.nixlore.dev>
+In-Reply-To: <466258@nixpkgs.nixlore.dev>
+References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466259
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/7956a05a87fa704a76208e2ca80af7845ca3e410
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466225.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466259
-base-commit: 45f36d652f71f412be7caba63cb1b1ccbb1bbc11
+[nixlore: commit 7956a05a87fa704a76208e2ca80af7845ca3e410 is a merge and has no patch of its own.]
