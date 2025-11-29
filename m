@@ -1,27 +1,31 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neo4j_4: init at 4.4.46
-Date: Sat, 29 Nov 2025 12:16:30 +0000
-Message-ID: <465533.rc2572988242@nixpkgs.nixlore.dev>
-In-Reply-To: <465533.rc2572280222@nixpkgs.nixlore.dev>
-References: <465533@nixpkgs.nixlore.dev> <465533.rc2572280222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] marksman: 2024-12-18 -> 2025-11-30
+Date: Sat, 29 Nov 2025 12:22:25 +0000
+Message-ID: <465158.rc2572990636@nixpkgs.nixlore.dev>
+In-Reply-To: <465158.patch.d0028abcb760@nixpkgs.nixlore.dev>
+References: <465158@nixpkgs.nixlore.dev> <465158.patch.d0028abcb760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465533#discussion_r2572988242
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465158#discussion_r2572990636
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neo4j_4/package.nix b/pkgs/by-name/ne/neo4j_4/package.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/ma/marksman/package.nix b/pkgs/by-name/ma/marksman/package.nix
+> @@ -3,23 +3,22 @@
 > [...]
-> +            which
-> +          ]
-> +        } \
-> +        --set JAVA_HOME ${openjdk11}
-> +    done
-> +  '';
-> +
-> +  meta = with lib; {
+>    dotnetCorePackages,
+> -  marksman,
+> -  testers,
+> +  versionCheckHook,
+>  }:
+>  
+> -buildDotnetModule rec {
+> +buildDotnetModule (finalAttrs: rec {
 
-It is not recommended to use with lib, and it is tracked, I'm not sure if it's documented in the manual on why it is discouraged to use : https://github.com/NixOS/nixpkgs/issues/208242 @42LoCo42
+```suggestion
+buildDotnetModule (finalAttrs: {
+```
+
+I believe the `rec` isn't suppose to be there with `finalAttrs`.
