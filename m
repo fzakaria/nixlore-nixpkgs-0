@@ -1,21 +1,16 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "kwinz" <kwinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: migrate to by-name
-Date: Sat, 29 Nov 2025 13:59:12 +0000
-Message-ID: <465982.r3520710715@nixpkgs.nixlore.dev>
-In-Reply-To: <465982@nixpkgs.nixlore.dev>
-References: <465982@nixpkgs.nixlore.dev>
+Subject: Re: gnupg: agent broken regression from 25.05 to 25.11
+Date: Sat, 29 Nov 2025 14:02:45 +0000
+Message-ID: <465993.c3591698477@nixpkgs.nixlore.dev>
+In-Reply-To: <465993@nixpkgs.nixlore.dev>
+References: <465993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465982#pullrequestreview-3520710715
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465993#issuecomment-3591698477
+X-GitHub-Login: kwinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
-
-Copilot reviewed 2 out of 6 changed files in this pull request and generated no new comments.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Okay, it works again if I manually `export SSH_AUTH_SOCK=/run/user/<MYUID>/gnupg/S.gpg-agent.ssh`.
+This wasn't necessary in `25.05`.
