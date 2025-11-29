@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] btanks: drop
-Date: Sat, 29 Nov 2025 14:00:08 +0000
-Message-ID: <466275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btanks: drop
+Date: Sat, 29 Nov 2025 14:00:09 +0000
+Message-ID: <466268.c3591696754@nixpkgs.nixlore.dev>
+In-Reply-To: <466268@nixpkgs.nixlore.dev>
+References: <466268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466268#issuecomment-3591696754
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466268.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466275
-base-commit: 036adbcbe508938cca73bf5bbdc10169dedeec80
+Successfully created backport PR for `release-25.11`:
+- #466275
