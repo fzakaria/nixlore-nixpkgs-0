@@ -1,15 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_033/100]_warp-terminal:_0.2025.12.03.08.12.stable=5F03_-?= =?utf-8?q?>_0.2025.12.17.17.17.sta=E2=80=A6?=
+Subject: [PATCH 1/1] gitlogue: 0.3.0 -> 0.4.1
 Date: Sat, 29 Nov 2025 13:02:37 +0000
-Message-ID: <466258.patch.7956a05a87fa@nixpkgs.nixlore.dev>
-In-Reply-To: <466258@nixpkgs.nixlore.dev>
-References: <466258@nixpkgs.nixlore.dev>
+Message-ID: <466259.patch.6efa0cd6f5a0@nixpkgs.nixlore.dev>
+In-Reply-To: <466259@nixpkgs.nixlore.dev>
+References: <466259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/7956a05a87fa704a76208e2ca80af7845ca3e410
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466259/commits/6efa0cd6f5a0bbf0be7aafb7a076bfc0f5aa6c7e
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7956a05a87fa704a76208e2ca80af7845ca3e410 is a merge and has no patch of its own.]
+(cherry picked from commit 46e76d70c65b262845f69b804d629d4689dd134b)
+---
+ pkgs/by-name/gi/gitlogue/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlogue/package.nix b/pkgs/by-name/gi/gitlogue/package.nix
+index fef1bced93c1..68b69309e227 100644
+--- a/pkgs/by-name/gi/gitlogue/package.nix
++++ b/pkgs/by-name/gi/gitlogue/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gitlogue";
+-  version = "0.3.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "unhappychoice";
+     repo = "gitlogue";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IKCjv33I6bM5PSp1IBXEArHgNF1hV9J+Zko0uV2OPZA=";
++    hash = "sha256-SkdyOEMN4neW/KHf5nuBh3e5CJ2Vrul/1ydOhpK1Rdg=";
+   };
+ 
+-  cargoHash = "sha256-j8h+EI+vOf8nN69ROFiwuUBRi84T/QdhbdMpAMupkoM=";
++  cargoHash = "sha256-RIs7pf+S01nupYzOIferlh+c/NuNHgBTspx+9MGl33g=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
