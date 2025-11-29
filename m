@@ -1,64 +1,110 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] preload: drop package/module
-Date: Sat, 29 Nov 2025 12:02:45 +0000
-Message-ID: <466242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/preload: drop
+Date: Sat, 29 Nov 2025 12:02:46 +0000
+Message-ID: <466242.patch.9482ff9cb0c2@nixpkgs.nixlore.dev>
+In-Reply-To: <466242@nixpkgs.nixlore.dev>
+References: <466242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466242/commits/9482ff9cb0c23671559ab06e6c83744f6b708450
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-As preload was in nixpkgs for a couple of years without any reported issues, yet preload has been broken since its introduction (refers to paths that don't exist on NixOS),
-it appears that it had no users other than the one user who tried using it in the issue below.
-Hence dropping it seems to make more sense than deprecating it.
-
-fixes #465407
-
-- **nixos/preload: drop**
-- **preload: drop**
-
-CC @httpdev @LDprg as I'm unable to add you as reviewers
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../manual/release-notes/rl-2311.section.md   |  2 +-
+ nixos/modules/module-list.nix                 |  1 -
+ nixos/modules/rename.nix                      | 10 ++++++
+ nixos/modules/services/misc/preload.nix       | 36 -------------------
+ 4 files changed, 11 insertions(+), 38 deletions(-)
+ delete mode 100644 nixos/modules/services/misc/preload.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466242
-base-commit: e6e7c06cbf1cbfbed63f3d4d312df331c2a639cc
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index b88399ba8da4..2ff367f20ebd 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -1110,7 +1110,7 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+ 
+ - [preload](http://sourceforge.net/projects/preload), a service that makes
+   applications run faster by prefetching binaries and shared objects.
+-  Available as [services.preload](#opt-services.preload.enable).
++  Available as `services.preload`.
+ 
+ ### Other Notable Changes {#sec-release-23.11-nixos-notable-changes}
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0e27de7945bf..cc94d98c4120 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -913,7 +913,6 @@
+   ./services/misc/podgrab.nix
+   ./services/misc/polaris.nix
+   ./services/misc/portunus.nix
+-  ./services/misc/preload.nix
+   ./services/misc/pufferpanel.nix
+   ./services/misc/pykms.nix
+   ./services/misc/radicle.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 16e1410f72e8..f0733111a995 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -71,6 +71,16 @@ in
+       "programs"
+       "gnome-documents"
+     ] "The corresponding package was removed from nixpkgs.")
++    (mkRemovedOptionModule
++      [
++        "services"
++        "preload"
++      ]
++      ''
++        The corresponding package was removed from nixpkgs,
++        due to lack of usage and being broken since its introduction.
++      ''
++    ) # added 2025-11-29
+     (mkRemovedOptionModule [
+       "programs"
+       "goldwarden"
+diff --git a/nixos/modules/services/misc/preload.nix b/nixos/modules/services/misc/preload.nix
+deleted file mode 100644
+index 9a9de0f65d37..000000000000
+--- a/nixos/modules/services/misc/preload.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  config,
+-  lib,
+-  pkgs,
+-  ...
+-}:
+-let
+-  cfg = config.services.preload;
+-in
+-{
+-  meta = {
+-    maintainers = pkgs.preload.meta.maintainers;
+-  };
+-
+-  options.services.preload = {
+-    enable = lib.mkEnableOption "preload";
+-    package = lib.mkPackageOption pkgs "preload" { };
+-  };
+-
+-  config = lib.mkIf cfg.enable {
+-    systemd.services.preload = {
+-      description = "Loads data into ram during idle time of CPU.";
+-      wantedBy = [ "multi-user.target" ];
+-
+-      serviceConfig = {
+-        EnvironmentFile = "${cfg.package}/etc/conf.d/preload";
+-        ExecStart = "${lib.getExe cfg.package} -l '' --foreground $PRELOAD_OPTS";
+-        Type = "simple";
+-        # Only preload data during CPU idle time
+-        IOSchedulingClass = 3;
+-        DynamicUser = true;
+-        StateDirectory = "preload";
+-      };
+-    };
+-  };
+-}
