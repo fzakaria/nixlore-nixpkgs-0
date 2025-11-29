@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: 1.14.2 -> 1.15.1
-Date: Thu, 27 Nov 2025 14:26:24 +0000
-Message-ID: <453411.c3586150595@nixpkgs.nixlore.dev>
-In-Reply-To: <453411@nixpkgs.nixlore.dev>
-References: <453411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove "with lib" from all Prometheus exporters
+Date: Sat, 29 Nov 2025 01:47:05 +0000
+Message-ID: <453188.merged.1764380825@nixpkgs.nixlore.dev>
+In-Reply-To: <453188@nixpkgs.nixlore.dev>
+References: <453188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453411#issuecomment-3586150595
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453188
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.16.0 [has been released](https://github.com/pypa/hatch/releases/tag/hatch-v1.16.0).
+Merged into master as 4e2bbcf755951ed60aadf6f76ba8b8276dd16230.
