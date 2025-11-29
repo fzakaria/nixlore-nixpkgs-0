@@ -1,21 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "terrorbyte" <terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify our stance on `nixpkgs-review`
-Date: Tue, 25 Nov 2025 19:43:57 +0000
-Message-ID: <426408.c3577306662@nixpkgs.nixlore.dev>
-In-Reply-To: <426408@nixpkgs.nixlore.dev>
-References: <426408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foks-server: init at 0.1.5
+Date: Sat, 29 Nov 2025 23:26:33 +0000
+Message-ID: <426432.rc2573247099@nixpkgs.nixlore.dev>
+In-Reply-To: <426432.rc2312508773@nixpkgs.nixlore.dev>
+References: <426432@nixpkgs.nixlore.dev> <426432.rc2312508773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426408#issuecomment-3577306662
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426432#discussion_r2573247099
+X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps it would be more reasonable to abort at this point and only use local evaluation when explicitly requested with some new `--allow-local-eval` switch?
+> diff --git a/pkgs/by-name/fo/foks-server/package.nix b/pkgs/by-name/fo/foks-server/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    cd -
+> +    # Copy htmx dependency from node modules
+> +    cd ./server/web/static
+> +    mkdir -p ./js
+> +    cp ${foksNodeModules}/node_modules/htmx.org/dist/htmx.js ./js/htmx.js
+> +    cp ${foksNodeModules}/node_modules/htmx.org/dist/htmx.min.js ./js/htmx.min.js
+> +    cd -
+> +  '';
 
-That would be better to raise [upstream](https://github.com/Mic92/nixpkgs-review), not here.
-
-> Fwiw https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ni/nixpkgs-reviewFull/package.nix exists and may be preferable to point newcomers to.
-
-Maybe it makes sense to use this in nixpkgs' dev shell instead of the default, too? Ping me on a PR, if you'd like to do that.
+Good nits. Ty
