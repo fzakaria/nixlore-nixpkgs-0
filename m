@@ -1,27 +1,21 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slimevr-server: init
-Date: Sat, 29 Nov 2025 22:48:15 +0000
-Message-ID: <466042.rc2573234577@nixpkgs.nixlore.dev>
-In-Reply-To: <466042.rc2573139830@nixpkgs.nixlore.dev>
-References: <466042@nixpkgs.nixlore.dev> <466042.rc2573139830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dell-bios-fan-control: init package at 0-unstable-2022-01-19 and init module
+Date: Sat, 29 Nov 2025 22:49:21 +0000
+Message-ID: <465772.c3592001223@nixpkgs.nixlore.dev>
+In-Reply-To: <465772@nixpkgs.nixlore.dev>
+References: <465772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466042#discussion_r2573234577
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465772#issuecomment-3592001223
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/slimevr-server.nix b/nixos/modules/services/hardware/slimevr-server.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    networking.firewall = lib.mkIf cfg.openFirewall { allowedUDPPorts = [ 6969 ]; };
-> +    systemd.services.slimevr-server = {
-> +      description = "SlimeVR Server";
-> +
-> +      after = [ "network-online.target" ];
-> +      wants = [ "network-online.target" ];
+> I- should not have been working on this half asleep 😭
+> 
+> edit: welp looks like I messed it up beyond the point of fix-ability 🤦, should I just create a new PR?
 
-I would have to test this when my friend's hardware is here tomorrow
+Yes, go ahead. 
+
+It's all learning.
