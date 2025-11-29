@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xenia-canary: 0-unstable-2025-11-22 -> 0-unstable-2025-11-29
-Date: Sat, 29 Nov 2025 20:23:36 +0000
-Message-ID: <466360.patch.18bcb6c30e98@nixpkgs.nixlore.dev>
-In-Reply-To: <466360@nixpkgs.nixlore.dev>
-References: <466360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: remove unused dependency from httpcore
+Date: Sat, 29 Nov 2025 20:24:23 +0000
+Message-ID: <466339.c3591917439@nixpkgs.nixlore.dev>
+In-Reply-To: <466339@nixpkgs.nixlore.dev>
+References: <466339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466360/commits/18bcb6c30e981b520e99a35af8013219c868c12d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466339#issuecomment-3591917439
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xenia-canary/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> should a PR be made to staging and staging-25.11 that reverts these changes? Will you take care of that?
 
-diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
-index 9658664b0740..41db2c1fdde7 100644
---- a/pkgs/by-name/xe/xenia-canary/package.nix
-+++ b/pkgs/by-name/xe/xenia-canary/package.nix
-@@ -19,14 +19,14 @@
- }:
- llvmPackages_20.stdenv.mkDerivation {
-   pname = "xenia-canary";
--  version = "0-unstable-2025-11-22";
-+  version = "0-unstable-2025-11-29";
- 
-   src = fetchFromGitHub {
-     owner = "xenia-canary";
-     repo = "xenia-canary";
-     fetchSubmodules = true;
--    rev = "07501cfcb9f592c3f99eeb7a8d8f10294755a980";
--    hash = "sha256-dacGpGAK4At0KXdANY6ibEAjxWcY4bUbyFraXO+kK/0=";
-+    rev = "ce5100cbf384d441f7ccfd0269938616a345722f";
-+    hash = "sha256-v2RFsOFbsM14lGo//7Qf25neRfM9mSbC8cJZP1xCsms=";
-   };
- 
-   dontConfigure = true;
+Yes and yes. But I'll wait for master to be merged into staging first.
