@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
-Date: Sat, 29 Nov 2025 11:15:05 +0000
-Message-ID: <464965.c3591584712@nixpkgs.nixlore.dev>
-In-Reply-To: <464965@nixpkgs.nixlore.dev>
-References: <464965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nice-dcv-client: update to 2025.0.8846-1
+Date: Sat, 29 Nov 2025 11:18:43 +0000
+Message-ID: <465012.rc2572965802@nixpkgs.nixlore.dev>
+In-Reply-To: <465012.patch.bc4d73b809d6@nixpkgs.nixlore.dev>
+References: <465012@nixpkgs.nixlore.dev> <465012.patch.bc4d73b809d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3591584712
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465012#discussion_r2572965802
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, I just tested `bin/wfica`, that's the only binary I have used, so far. I see the same error for `bin/selfservice`.
+> diff --git a/pkgs/by-name/ni/nice-dcv-client/package.nix b/pkgs/by-name/ni/nice-dcv-client/package.nix
+> @@ -2,89 +2,119 @@
+> [...]
+> +
+> +      mv usr/share $out/
+> +      rm -rf $out/usr/share/doc
+> +
+> +      ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
+> +
+> +      # Fix the wrapper script paths.
+> +      sed -i \
 
-It seems like only `selfservice` needs webkitgtk to begin with. Not sure what this is doing, I always just use `wfica` to connect directly. Maybe we can avoid a lot of problems by just getting rid of `selfservice`, and thus all the insecure dependencies?
+This is too brittle. Can you use `replaceVars` on a patch instead, to make this more robust? Example: https://github.com/NixOS/nixpkgs/blob/a7b62f2fdb7d06fcf01be5dc6e39510e4853b876/pkgs/by-name/pl/plymouth/package.nix#L47-L49
