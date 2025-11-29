@@ -1,10 +1,12 @@
-From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
+From: "Jacob Abel" <jacobabel@nullpo.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/strings.nix: Fix cmakeOptionType argument order in docs
-Date: Sat, 29 Nov 2025 01:21:01 +0000
-Message-ID: <466123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/strings.nix: Fix cmakeOptionType argument order in docs
+Date: Sat, 29 Nov 2025 01:21:02 +0000
+Message-ID: <466123.patch.c137fe9433a2@nixpkgs.nixlore.dev>
+In-Reply-To: <466123@nixpkgs.nixlore.dev>
+References: <466123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466123/commits/c137fe9433a23d8b1f2a6ffa65e94e12a2e614dd
 X-GitHub-Login: OneDeuxTriSeiGo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Arguments were listed out of order in the documentation. Fixes that.
 
-No code changes. Just a minor edit in the docs.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Jacob Abel <jacobabel@nullpo.dev>
 ---
+ lib/strings.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466123
-base-commit: 7ee04ce9dd31295b1548707e2e8d12491d14b670
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 5d3183bcef06..ee78db2beafa 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -2088,15 +2088,15 @@ rec {
+ 
+     # Inputs
+ 
+-    `feature`
+-    : The feature to be set
+-
+     `type`
+     : The type of the feature to be set, as described in
+       https://cmake.org/cmake/help/latest/command/set.html
+       the possible values (case insensitive) are:
+       BOOL FILEPATH PATH STRING INTERNAL LIST
+ 
++    `feature`
++    : The feature to be set
++
+     `value`
+     : The desired value
+ 
