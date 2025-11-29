@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprutils: 0.10.3 -> 0.10.4
-Date: Sat, 29 Nov 2025 05:02:49 +0000
-Message-ID: <466038.merged.1764392569@nixpkgs.nixlore.dev>
-In-Reply-To: <466038@nixpkgs.nixlore.dev>
-References: <466038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winboat: 0.8.7 -> 0.9.0
+Date: Sat, 29 Nov 2025 05:59:58 +0000
+Message-ID: <465805.c3591026816@nixpkgs.nixlore.dev>
+In-Reply-To: <465805@nixpkgs.nixlore.dev>
+References: <465805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466038
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465805#issuecomment-3591026816
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b87a43e303d4c2623d15614c5f5faff4cafa022.
+Will this update fix #461457 ?
