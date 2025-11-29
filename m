@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-openstackclient: add octaviaclient in openstack-full
-Date: Sat, 29 Nov 2025 17:51:16 +0000
-Message-ID: <465965.r3520774496@nixpkgs.nixlore.dev>
-In-Reply-To: <465965@nixpkgs.nixlore.dev>
-References: <465965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf: disable tests that fail on Darwin, adopt
+Date: Sat, 29 Nov 2025 17:54:24 +0000
+Message-ID: <466035.merged.1764438864@nixpkgs.nixlore.dev>
+In-Reply-To: <466035@nixpkgs.nixlore.dev>
+References: <466035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465965#pullrequestreview-3520774496
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466035
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Merged into master as e1a33b0febcaddba0425952cb99998cccdd8dcca.
