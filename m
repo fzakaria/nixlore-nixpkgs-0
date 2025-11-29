@@ -1,33 +1,29 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-classic: disable bulk update
-Date: Sat, 29 Nov 2025 18:14:07 +0000
-Message-ID: <466330.patch.5649ce33cb41@nixpkgs.nixlore.dev>
-In-Reply-To: <466330@nixpkgs.nixlore.dev>
-References: <466330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: pycharm/idea unified builds; deprecate writerside & aqua
+Date: Sat, 29 Nov 2025 18:14:43 +0000
+Message-ID: <466331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466330/commits/5649ce33cb41056062cde1e03ff53b0dbb07ca1b
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466331
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't have a tagged release yet and bulk update keeps assigning a tag.
----
- pkgs/development/python-modules/langchain-classic/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This replaces #412971. It also relates to #426427 and fixes #412715. 
 
-diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
-index 18bf037bebc9..568329772527 100644
---- a/pkgs/development/python-modules/langchain-classic/default.nix
-+++ b/pkgs/development/python-modules/langchain-classic/default.nix
-@@ -103,6 +103,9 @@ buildPythonPackage rec {
-     "test_socket_disabled"
-   ];
- 
-+  # Bulk updater selects wrong tag (there is no tag for this yet)
-+  passthru.skipBulkUpdate = true;
-+
-   pythonImportsCheck = [ "langchain_classic" ];
- 
-   meta = {
+- `pycharm-community-src` and `idea-community-src` are renamed to `pycharm-oss` and `idea-oss` with a warning for the old aliases also informing users of the changes Jetbrains made. I checked with how the Open Source versions are supposed to be built, they are built just like Community was.
+- `pycharm-community-bin` and `idea-community-bin` are not updated anymore and now raise a warning
+- `pycharm-professional` and `idea-ultimate` are renamed to `pycharm` and `idea` with a warning
+- `writerside` and `aqua` now throw a warning when used, to be removed in 26.05
+- No packages are updated yet, I have prepared that for a later PR.
+
+To be done for 26.05 (should do this shortly before next release):
+- Remove `pycharm-community-src`, `idea-community-src`, `pycharm-professional`, `idea-ultimate`
+- Remove `pycharm-community-bin`, `idea-community-bin`, remove the `community` entries from the `ides.json` and remove the `pycharm-community` and `idea-community` aliases
+- Remove `writerside`, `aqua` and their entries from the `ides.json`
+- Clean up other TODOs I added
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466331
+base-commit: 1306659b587dc277866c7b69eb97e5f07864d8c4
