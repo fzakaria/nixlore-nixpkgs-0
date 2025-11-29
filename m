@@ -1,17 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "leon-erd" <leon-erd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.splinter: fix build with lxml 6
-Date: Sat, 29 Nov 2025 22:17:02 +0000
-Message-ID: <465719.c3591984780@nixpkgs.nixlore.dev>
-In-Reply-To: <465719@nixpkgs.nixlore.dev>
-References: <465719@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: spotify
+Date: Sat, 29 Nov 2025 22:30:57 +0000
+Message-ID: <465676.c3591991243@nixpkgs.nixlore.dev>
+In-Reply-To: <465676@nixpkgs.nixlore.dev>
+References: <465676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465719#issuecomment-3591984780
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465676#issuecomment-3591991243
+X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-Upstream patch for future reference: https://github.com/cobrateam/splinter/pull/1334
+As quick fix you can add as this as overlay (or override package directly):
+```nix
+  spotify = prev.spotify.overrideAttrs (oldAttrs: {
+    src =
+      if (prev.stdenv.isDarwin && prev.stdenv.isAarch64) then
+        prev.fetchurl {
+          url = "https://web.archive.org/web/20251029235406/https://download.scdn.co/SpotifyARM64.dmg";
+          hash = "sha256-0gwoptqLBJBM0qJQ+dGAZdCD6WXzDJEs0BfOxz7f2nQ=";
+        }
+      else
+        oldAttrs.src;
+  });
+```
