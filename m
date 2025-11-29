@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmat-oss: fix build on darwin
-Date: Sat, 29 Nov 2025 10:11:51 +0000
-Message-ID: <462294.closed.1764411111@nixpkgs.nixlore.dev>
-In-Reply-To: <462294@nixpkgs.nixlore.dev>
-References: <462294@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: winboat
+Date: Sat, 29 Nov 2025 11:58:34 +0000
+Message-ID: <462513.closed.1764417514@nixpkgs.nixlore.dev>
+In-Reply-To: <462513@nixpkgs.nixlore.dev>
+References: <462513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462294
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462513
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
