@@ -1,21 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.speechbrain: disable on Darwin due to broken sentencepiece
-Date: Sat, 29 Nov 2025 23:03:59 +0000
-Message-ID: <466401.rc2573240262@nixpkgs.nixlore.dev>
-In-Reply-To: <466401.rc2573234145@nixpkgs.nixlore.dev>
-References: <466401@nixpkgs.nixlore.dev> <466401.rc2573234145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-11-20 -> 0.4.0-unstable-2025-11-27
+Date: Sat, 29 Nov 2025 23:04:01 +0000
+Message-ID: <466332.r3520864759@nixpkgs.nixlore.dev>
+In-Reply-To: <466332@nixpkgs.nixlore.dev>
+References: <466332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466401#discussion_r2573240262
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466332#pullrequestreview-3520864759
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/speechbrain/default.nix b/pkgs/development/python-modules/speechbrain/default.nix
-> @@ -1,5 +1,6 @@
->  {
->    lib,
-> +  stdenv,
+Approved.
 
-Done.
+Tested startup. Looks good to me.
+
+Reviewed-by: hax404 <hax404@users.noreply.github.com>
