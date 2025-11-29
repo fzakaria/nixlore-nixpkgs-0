@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.trio: 0.31.0 -> 0.32.0
-Date: Sat, 29 Nov 2025 17:01:28 +0000
-Message-ID: <466315.patch.fe6bcf7ddbb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.anyio: 4.11.0 -> 4.12.0
+Date: Sat, 29 Nov 2025 17:01:29 +0000
+Message-ID: <466315.patch.c0174baa2697@nixpkgs.nixlore.dev>
 In-Reply-To: <466315@nixpkgs.nixlore.dev>
 References: <466315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466315/commits/fe6bcf7ddbb2bc0d61fa573f67e71a8d512a8e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466315/commits/c0174baa2697188064a5c1ba8c18a93d81bb4166
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-trio/trio/blob/v0.32.0/docs/source/history.rst
+https://github.com/agronholm/anyio/blob/4.12.0/docs/versionhistory.rst
 ---
- pkgs/development/python-modules/trio/default.nix | 4 ++--
+ pkgs/development/python-modules/anyio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index c6a6fd857fb0..3e2452945f62 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -36,7 +36,7 @@ let
- in
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index 1e971d6d42cf..f43287e3578d 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -33,7 +33,7 @@
+ 
  buildPythonPackage rec {
-   pname = "trio";
--  version = "0.31.0";
-+  version = "0.32.0";
+   pname = "anyio";
+-  version = "4.11.0";
++  version = "4.12.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-     owner = "python-trio";
-     repo = "trio";
-     tag = "v${version}";
--    hash = "sha256-cl1GstWVHDD3nWx835k2hnswt/+AnoTLXjxVIfLP6Es=";
-+    hash = "sha256-kZKP5TFg9M+NCx9V9B0qNbGiwZtBPtgVKgZYjX5w1ok=";
+   disabled = pythonOlder "3.9";
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = "anyio";
+     tag = version;
+-    hash = "sha256-TOXg9J/Z2S5/X7OBgU+J0HZNB3BDluaWTqDiqp3O4ek=";
++    hash = "sha256-zFVvAK06HG40numRihLHBMKCI3d1wQvmEKk+EaBFVVU=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ setuptools-scm ];
