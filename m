@@ -1,71 +1,106 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iqtree: 2.3.6 -> 3.0.1
-Date: Sat, 29 Nov 2025 21:26:24 +0000
-Message-ID: <466377.c3591949100@nixpkgs.nixlore.dev>
-In-Reply-To: <466377@nixpkgs.nixlore.dev>
-References: <466377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sandbox-runtime: init at unstable-2026-01-11
+Date: Sat, 29 Nov 2025 21:26:43 +0000
+Message-ID: <466385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466377#issuecomment-3591949100
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466385
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This library is interesting to me, because it gives a common syntax to build sandboxes on linux and darwin. Linux is not hard, but darwin sandboxes can be surprisingly tricky, especially from he command line.
 
-Command: `nixpkgs-review pr 466377`
-Commit: [`f209490ff9b50070dd258fb5165516ab5097fc37`](https://github.com/NixOS/nixpkgs/commit/f209490ff9b50070dd258fb5165516ab5097fc37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f209490ff9b50070dd258fb5165516ab5097fc37..pull/466377/head))
-Merge: [`6cd030d6edd992651521719c5ef88e0fd2d0586c`](https://github.com/NixOS/nixpkgs/commit/6cd030d6edd992651521719c5ef88e0fd2d0586c)
+This library is already used in production in claude-code, but does not have official release yet. [I did ask for that](https://github.com/anthropic-experimental/sandbox-runtime/issues/56), but no answer yet.
 
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/19789407430
+I would like feedback on the test-suite. I was not able to execute the unit- and integration-tests as part of the build. On darwin, because sandbox-exe is not part of the sandbox, but even if I manually configure that, still lots of tests break, for reasons I don't get. On linux, similar picture, but I think mostly because the sandbox prevents requests to example.com. 
+
+This patch enables tests:
+```diff
+diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
+index 0ee13744afd1..d3a4bed6b01c 100644
+--- a/pkgs/by-name/sa/sandbox-runtime/package.nix
++++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
+@@ -4,8 +4,11 @@
+   fetchFromGitHub,
+   buildNpmPackage,
+   ripgrep,
++  bun,
+   bubblewrap,
+   socat,
++  which,
++  curl,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+@@ -28,6 +31,25 @@ buildNpmPackage (finalAttrs: {
+     socat
+   ];
+ 
++  doCheck = true;
++  # Tests create a local servers to check blocking of network access
++  __darwinAllowLocalNetworking = true;
++  __impureHostDeps = lib.optionals stdenv.hostPlatform.isDarwin [
++    "/usr/bin/sandbox-exec"
++  ];
++  nativeCheckInputs = [
++    which
++    bun
++    curl
++  ]
++  ++ finalAttrs.buildInputs;
++  checkPhase = ''
++    # contains sandbox-exec
++    export PATH=$PATH:/usr/bin/
++    npm test
++    npm run test:integration
++  '';
++
+   meta = {
+     description = ''
+       A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.
+```
+On Darwin, executing the tests requires  `nix-build --attr sandbox-runtime --option extra-allowed-impure-host-deps "/usr/bin/"`
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- iqtree
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- iqtree
-
----
-
-Error logs: `x86_64-darwin`
-
-iqtree
-<pre>Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 49%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scanner.cpp.o
-[ 49%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scanscalar.cpp.o
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 49%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scantag.cpp.o
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 50%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scantoken.cpp.o
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 50%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/simplekey.cpp.o
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 50%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/singledocparser.cpp.o
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 51%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/stream.cpp.o
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 51%] Building CXX object yaml-cpp/CMakeFiles/yaml-cpp.dir/src/tag.cpp.o
-Warning: supplying the --target x86_64-apple-macos10.12 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[ 52%] Linking CXX static library libyaml-cpp.a
-[ 52%] Built target yaml-cpp
-make: *** [Makefile:156: all] Error 2</pre>
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/466385
+base-commit: b9a77ef61bddef8f12cc415e190663ab20cef2f0
