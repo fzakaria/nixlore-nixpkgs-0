@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] cudaPackages.tensorrt: 10.9.0 -> 10.14.1 (for non-Jetson and Thor)
-Date: Sat, 29 Nov 2025 19:24:35 +0000
-Message-ID: <465955.merged.1764444275@nixpkgs.nixlore.dev>
-In-Reply-To: <465955@nixpkgs.nixlore.dev>
-References: <465955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mathjax: migrate from nodePackages
+Date: Sat, 29 Nov 2025 19:38:07 +0000
+Message-ID: <465872.rc2573156780@nixpkgs.nixlore.dev>
+In-Reply-To: <465872.rc2572932959@nixpkgs.nixlore.dev>
+References: <465872@nixpkgs.nixlore.dev> <465872.rc2572932959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465955
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465872#discussion_r2573156780
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 953e37fdeda2436431f00f5b7d65144455244b61.
+> diff --git a/pkgs/by-name/ma/mathjax/package.nix b/pkgs/by-name/ma/mathjax/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/lib/node_modules/mathjax
+> +
+> +    mv * $out/lib/node_modules/mathjax
+> +    # This is a MathJax v3 compat shim, notably still needed for sagemath
+> +    ln -s $out/lib/node_modules/mathjax $out/lib/node_modules/mathjax/es5
+> +  '';
+
+D'oh!
