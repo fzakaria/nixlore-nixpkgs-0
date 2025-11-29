@@ -1,17 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/commits: clarify commit hash not found message
-Date: Sat, 29 Nov 2025 01:10:47 +0000
-Message-ID: <466088.r3520261420@nixpkgs.nixlore.dev>
-In-Reply-To: <466088@nixpkgs.nixlore.dev>
-References: <466088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yay: 12.5.2 -> 12.5.3
+Date: Sat, 29 Nov 2025 01:15:20 +0000
+Message-ID: <466114.c3590774746@nixpkgs.nixlore.dev>
+In-Reply-To: <466114@nixpkgs.nixlore.dev>
+References: <466114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466088#pullrequestreview-3520261420
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466114#issuecomment-3590774746
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466114`
+Commit: `dd8d3122755ca76b649862baf14c5c49432842b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yay
