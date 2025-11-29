@@ -1,141 +1,25 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.0.181 -> 0.0.185
-Date: Sat, 29 Nov 2025 23:30:56 +0000
-Message-ID: <466389.r3520870188@nixpkgs.nixlore.dev>
-In-Reply-To: <466389@nixpkgs.nixlore.dev>
-References: <466389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/miniflux: don't require DATABASE_URL if not createDatabaseLocally
+Date: Sat, 29 Nov 2025 23:31:10 +0000
+Message-ID: <466325.rc2573248427@nixpkgs.nixlore.dev>
+In-Reply-To: <466325.rc2573151948@nixpkgs.nixlore.dev>
+References: <466325@nixpkgs.nixlore.dev> <466325.rc2573151948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466389#pullrequestreview-3520870188
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466325#discussion_r2573248427
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -64,12 +64,13 @@ in
+>                example = "127.0.0.1:8080, 127.0.0.1:8081";
+>              };
+>              DATABASE_URL = mkOption {
+> -              type = types.str;
+> -              defaultText = "user=miniflux host=/run/postgresql dbname=miniflux";
+> +              type = types.nullOr types.str;
+> +              defaultText = "if createDatabaseLocally then \"user=miniflux host=/run/postgresql dbname=miniflux\" else null";
 
-`checkPhase` on `aarch64-darwin` is still flaky
-
-See also https://github.com/NixOS/nixpkgs/pull/464300#pullrequestreview-3497893366
-
----
-
-sandbox - true
-
-https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/19790229064
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466389`
-Commit: `cc5d9567155fbbdda0287db7ebd5cd4d4ece7aef`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- rumdl
-
----
-
-Error logs: `aarch64-darwin`
-
-rumdl
-<pre>
-
-    test test_explicit_config_precedence ... ok
-
-    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.07s
-
-        FAIL [   0.065s] rumdl::perf_regression_issue_148 test_md020_linear_complexity
-warning: 149/4511 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
-  Cancelling [ 00:00:38] =======&gt; 4362/4511: 1 running, 0 passed, 0 skipped
-             [ 00:00:00] rumdl::pyproject_config_tests xplicit_config_precedence
-
-error: test run failed</pre>
-
----
-
-https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/19790518580
-
-sandbox - false
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466389`
-Commit: `cc5d9567155fbbdda0287db7ebd5cd4d4ece7aef`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- rumdl
-
----
-
-Error logs: `aarch64-darwin`
-
-rumdl
-<pre>    running 1 test
-    MD027 with 50 entries: 3.256833ms (50 warnings, 8092 bytes)
-    MD027 with 100 entries: 3.544ms (100 warnings, 16192 bytes)
-    MD027 with 200 entries: 13.070208ms (200 warnings, 32592 bytes)
-    Growth ratios: 50→100: 1.09x, 100→200: 3.69x
-    test test_md027_linear_complexity ... ok
-
-    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.04s
-
-        FAIL [   0.061s] rumdl::perf_regression_issue_148 test_md020_linear_complexity
-warning: 151/4511 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
-  Cancelling [ 00:00:34] =======&gt; 4360/4511: 1 running, 0 passed, 0 skipped
-             [ 00:00:00] rumdl::perf_regression_issue_148 d027_linear_complexity
-
-error: test run failed</pre>
-
----
-
-sandbox - true
-
-https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/19790515709
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466389`
-Commit: `cc5d9567155fbbdda0287db7ebd5cd4d4ece7aef`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Right, and if it were set to `"user=miniflux host=/run/postgresql dbname=miniflux"` by default, you could still overwrite it. But as I said, I'm also fine with using `null` as the default if you prefer.
