@@ -1,48 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chit: regenerate lockfile, mark vulnerable
-Date: Sat, 29 Nov 2025 04:07:14 +0000
-Message-ID: <466127.c3590969062@nixpkgs.nixlore.dev>
-In-Reply-To: <466127@nixpkgs.nixlore.dev>
-References: <466127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] buildMix, mixRelease: Default to `__darwinAllowLocalNetworking = true`
+Date: Sat, 29 Nov 2025 04:10:51 +0000
+Message-ID: <466154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466127#issuecomment-3590969062
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #466015.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 466127 --extra-nixpkgs-config '{ permittedInsecurePackages = [ "chit-0.1.15" ]; }'`
-Commit: `c000439b8d70f9e12a2e6334d6f82e73485dc3e1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chit
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chit
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- chit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- chit
+GitHub: https://github.com/NixOS/nixpkgs/pull/466154
+base-commit: 2d56b0f7958e483d0584a388f8f084af6af85646
