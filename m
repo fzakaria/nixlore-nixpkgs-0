@@ -1,22 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchtune: disable on Darwin due to sentencepiece bug
-Date: Sat, 29 Nov 2025 23:36:00 +0000
-Message-ID: <466354.r3520871294@nixpkgs.nixlore.dev>
-In-Reply-To: <466354@nixpkgs.nixlore.dev>
-References: <466354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ceph: remove unused dependency from httpcore
+Date: Sat, 29 Nov 2025 23:36:48 +0000
+Message-ID: <466357.c3592025365@nixpkgs.nixlore.dev>
+In-Reply-To: <466357@nixpkgs.nixlore.dev>
+References: <466357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466354#pullrequestreview-3520871294
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466357#issuecomment-3592025365
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Ideally, add a sentence (or error message) before the link to the issue.
-Not too important though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks for taking the time to handle those!
+Command: `nixpkgs-review pr 466357 --additional-package ceph.passthru.tests`
+Commit: `71a31902735211f53e939799c348f9f3991daf51`
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- ceph (ceph-dev)
+- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph-dev.client, ceph.client)
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
+- ceph.man (ceph-dev.man)
+- ceph.passthru.tests.ceph-multi-node
+- ceph.passthru.tests.ceph-single-node
+- ceph.passthru.tests.ceph-single-node-bluestore
+- ceph.passthru.tests.ceph-single-node-bluestore-dmcrypt
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
