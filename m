@@ -1,33 +1,23 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchtune: disable on Darwin due to sentencepiece bug
-Date: Sat, 29 Nov 2025 20:01:20 +0000
-Message-ID: <466354.patch.4a21c155c99f@nixpkgs.nixlore.dev>
-In-Reply-To: <466354@nixpkgs.nixlore.dev>
-References: <466354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arandr: spring cleaning
+Date: Sat, 29 Nov 2025 20:02:21 +0000
+Message-ID: <466324.rc2573165994@nixpkgs.nixlore.dev>
+In-Reply-To: <466324.rc2573160518@nixpkgs.nixlore.dev>
+References: <466324@nixpkgs.nixlore.dev> <466324.rc2573160518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466354/commits/4a21c155c99fd131b13a8f72acd94b61fa49930e
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466324#discussion_r2573165994
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchtune/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
+> @@ -62,7 +75,7 @@ buildPythonApplication rec {
+>      changelog = "https://gitlab.com/arandr/arandr/-/blob/${src.tag}/ChangeLog";
+>      description = "Simple visual front end for XRandR";
+>      homepage = "https://christian.amsuess.com/tools/arandr/";
+> -    license = lib.licenses.gpl3;
+> +    license = lib.licenses.gpl3Plus;
 
-diff --git a/pkgs/development/python-modules/torchtune/default.nix b/pkgs/development/python-modules/torchtune/default.nix
-index d205aa25f51d..b086be9d1f53 100644
---- a/pkgs/development/python-modules/torchtune/default.nix
-+++ b/pkgs/development/python-modules/torchtune/default.nix
-@@ -119,5 +119,10 @@ buildPythonPackage rec {
-     changelog = "https://github.com/meta-pytorch/torchtune/releases/tag/${src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-+    badPlatforms = [
-+      # sentencepiece 0.21.0 segfaults when initialized on Darwin
-+      # See https://github.com/NixOS/nixpkgs/issues/466092
-+      lib.systems.inspect.patterns.isDarwin
-+    ];
-   };
- }
+Gitlab (and other forges) only recognizes the LICENSE/COPYING contents, which are identical for `GPL-*-only` and `GPL-*-or-later`, the actual difference comes from headers in code files and/or clarifications from the author
