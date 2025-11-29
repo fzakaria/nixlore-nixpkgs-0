@@ -1,27 +1,22 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
-Date: Sat, 29 Nov 2025 19:37:00 +0000
-Message-ID: <455889.c3591891393@nixpkgs.nixlore.dev>
+Date: Sat, 29 Nov 2025 21:05:01 +0000
+Message-ID: <455889.c3591938509@nixpkgs.nixlore.dev>
 In-Reply-To: <455889@nixpkgs.nixlore.dev>
 References: <455889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#issuecomment-3591891393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#issuecomment-3591938509
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which means we're back here:
+Got patches applying cleanly on https://github.com/numinit/nixpkgs/commit/4d74cd27eecdf00ee0df38fbc700e41ee2a183c5; still debugging a `ModuleNotFoundError: No module named 'ceph.cryptotools'` error from `ceph.tests` but this is at least progress.
 
-https://github.com/pyca/cryptography/issues/12080#issuecomment-2510243984
+Edit: Still some errors that cause tests to time out, but it got further with [these](https://github.com/numinit/nixpkgs/commit/76a43f82c31f7f218ed667ddd7e1b1681ec59f13):
 
-https://github.com/NixOS/nixpkgs/issues/380823#issuecomment-3451023125
+- `ERROR:root:Module 'xmltodict' is not installed.`
+- `ceph/mgr/cephadm/ssl_cert_utils.py`: `from cryptography import x509` throws `ImportError: PyO3 modules do not yet support subinterpreters, see https://github.com/PyO3/pyo3/issues/576` which breaks cephadm
 
-https://github.com/ceph/ceph/pull/62951
-
-@benaryorg
-
-> Ideally we could just apply [ceph#62951](https://redirect.github.com/ceph/ceph/pull/62951) onto the latest squid release (i.e. adding it as a fetchpatch or such in https://github.com/NixOS/nixpkgs/pull/455889), although I think we also need [ceph#65959](https://redirect.github.com/ceph/ceph/pull/65959) for this to work properly.
-
-Giving this a shot now.
+Wondering if we should use [aur-ceph](https://github.com/bazaah/aur-ceph/) patches or [proxmox](https://github.com/proxmox/ceph/blob/master/patches/) but proxmox also has a lot of them.
