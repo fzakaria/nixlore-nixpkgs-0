@@ -1,64 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.8.3 -> 2.8.5
-Date: Sat, 29 Nov 2025 10:37:59 +0000
-Message-ID: <466177.c3591550819@nixpkgs.nixlore.dev>
-In-Reply-To: <466177@nixpkgs.nixlore.dev>
-References: <466177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dooit: 3.3.3 -> 3.3.4
+Date: Sat, 29 Nov 2025 10:38:06 +0000
+Message-ID: <466214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466177#issuecomment-3591550819
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #466157.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 466177`
-Commit: `5de532a4ab5d42cf3cf15b40309f211f137f94dd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.plpgsql_check
-- postgresql15Packages.plpgsql_check
-- postgresql16Packages.plpgsql_check
-- postgresqlPackages.plpgsql_check (postgresql17Packages.plpgsql_check)
-- postgresql18Packages.plpgsql_check
+GitHub: https://github.com/NixOS/nixpkgs/pull/466214
+base-commit: 384f05fd5d8b22683c44c025612bedcc0216643a
