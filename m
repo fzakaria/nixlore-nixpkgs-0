@@ -1,15 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "xavwe" <xavwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beancount-periodic: init at 0.2.1
-Date: Sat, 29 Nov 2025 19:12:58 +0000
-Message-ID: <435313.merged.1764443578@nixpkgs.nixlore.dev>
-In-Reply-To: <435313@nixpkgs.nixlore.dev>
-References: <435313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibrePlugins.epubmerge: init at 3.2.0
+Date: Sat, 29 Nov 2025 21:12:23 +0000
+Message-ID: <435104.c3591942404@nixpkgs.nixlore.dev>
+In-Reply-To: <435104@nixpkgs.nixlore.dev>
+References: <435104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435313
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435104#issuecomment-3591942404
+X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca3f12036f64a5bba9a9794e72e1ef1646b04a9d.
+Thanks for your message! I just researched  but never used `symlinkJoin` ([docs](https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-symlinkJoin)).
+It depends on the home manager implementation in which way we package it… 
+Unfortunately the [issue](https://github.com/nix-community/home-manager/issues/6171) is currently stale…
+
+@aguirre-matteo It seems like you were trying to implement it. Do you plan to use symlinkJoin. If you do I will update the pr…
