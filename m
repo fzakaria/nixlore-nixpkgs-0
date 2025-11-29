@@ -1,39 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.mitogen: 0.3.35 -> 0.3.36
-Date: Sat, 29 Nov 2025 13:02:24 +0000
-Message-ID: <466258.patch.db1135fe7034@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] cargo-nextest: 0.9.114 -> 0.9.115
+Date: Sat, 29 Nov 2025 13:02:25 +0000
+Message-ID: <466258.patch.b0620b457c11@nixpkgs.nixlore.dev>
 In-Reply-To: <466258@nixpkgs.nixlore.dev>
 References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/db1135fe7034b87bc8e394c54df8ae0647eaee32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/b0620b457c115408ba8c9a48117bc55c2904b842
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mitogen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-nextest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index e07e07a28587..16458648a37e 100644
---- a/pkgs/development/python-modules/mitogen/default.nix
-+++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/ca/cargo-nextest/package.nix b/pkgs/by-name/ca/cargo-nextest/package.nix
+index 06f03bf68fc8..b2f5b3e8e615 100644
+--- a/pkgs/by-name/ca/cargo-nextest/package.nix
++++ b/pkgs/by-name/ca/cargo-nextest/package.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "mitogen";
--  version = "0.3.35";
-+  version = "0.3.36";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-nextest";
+-  version = "0.9.114";
++  version = "0.9.115";
  
    src = fetchFromGitHub {
-     owner = "mitogen-hq";
-     repo = "mitogen";
-     tag = "v${version}";
--    hash = "sha256-1GJRomtIrm9Dudc8mTATc7CM7VFTHjF5X2IfW4AV/ms=";
-+    hash = "sha256-bs00ibMHAhH9oIEoRndX3AMOHwayY5atS5Hi6mJGGJ4=";
+     owner = "nextest-rs";
+     repo = "nextest";
+     rev = "cargo-nextest-${version}";
+-    hash = "sha256-0l8+YKIdKhvwdEbvSgYcX1deq+aRZkxXUCw2zMSO4cU=";
++    hash = "sha256-Xsej4/GalmC6LIhR3xy+9phPsK5z8tPP8ALFpug4QAA=";
    };
  
-   build-system = [ setuptools ];
+   # FIXME: we don't support dtrace probe generation on macOS until we have a dtrace build: https://github.com/NixOS/nixpkgs/pull/392918
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+     ./no-dtrace-macos.patch
+   ];
+ 
+-  cargoHash = "sha256-3KiPuDck8THwrOPRpIKhaRZIFO4EoppMDfsm1H4SBoI=";
++  cargoHash = "sha256-7pvHeyS9gBBq9TtsmiHxTd+wbIm96jPIYuHlNgUH4aM=";
+ 
+   cargoBuildFlags = [
+     "-p"
