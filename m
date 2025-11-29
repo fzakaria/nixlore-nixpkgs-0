@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nice-dcv-client: update to 2025.0.8846-1
-Date: Sat, 29 Nov 2025 19:18:25 +0000
-Message-ID: <465012.rc2573149819@nixpkgs.nixlore.dev>
-In-Reply-To: <465012.rc2572965802@nixpkgs.nixlore.dev>
-References: <465012@nixpkgs.nixlore.dev> <465012.rc2572965802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nix-daemon-firewall: Add a module to firewall FODs
+Date: Sat, 29 Nov 2025 20:32:42 +0000
+Message-ID: <464613.rc2573177640@nixpkgs.nixlore.dev>
+In-Reply-To: <464613.rc2557616566@nixpkgs.nixlore.dev>
+References: <464613@nixpkgs.nixlore.dev> <464613.rc2557616566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465012#discussion_r2573149819
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464613#discussion_r2573177640
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nice-dcv-client/package.nix b/pkgs/by-name/ni/nice-dcv-client/package.nix
-> @@ -2,89 +2,119 @@
+> diff --git a/nixos/modules/services/system/nix-daemon-firewall.nix b/nixos/modules/services/system/nix-daemon-firewall.nix
+> @@ -0,0 +1,142 @@
 > [...]
+> +    systemd.services.nix-daemon = {
+> +      after = [ "nftables.service" ];
+> +      # Add the cgroup ID to a nft set on daemon start
+> +      serviceConfig.NFTSet = "cgroup:inet:nix_daemon_firewall:nix_daemon";
+> +    };
 > +
-> +      mv usr/share $out/
-> +      rm -rf $out/usr/share/doc
-> +
-> +      ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
-> +
-> +      # Fix the wrapper script paths.
-> +      sed -i \
+> +    # Generate nftables rules
+> +    networking.nftables.checkRuleset = false; # XXX: Does not work for now, not sure why
 
-You can't use `git diff` in a source repo, but you can edit `dcviewer` locally, diff against the unmodified version and invoke `patch` manually here ;-)
+I found an option: [671b0b7](https://github.com/NixOS/nixpkgs/pull/464613/commits/671b0b7ea6569ecc3e188d35c3061d1298b0a06c)
