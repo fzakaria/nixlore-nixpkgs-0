@@ -1,53 +1,55 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: adapt update script to move to by-name
-Date: Sat, 29 Nov 2025 14:16:53 +0000
-Message-ID: <466278.patch.6379f32bd64a@nixpkgs.nixlore.dev>
-In-Reply-To: <466278@nixpkgs.nixlore.dev>
-References: <466278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tgeraser: init at 1.4.2
+Date: Sat, 29 Nov 2025 14:17:47 +0000
+Message-ID: <466279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466278/commits/6379f32bd64a020e46d5cf0b11fb6f612b71918c
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466279
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-follow-up on #454102
----
- pkgs/by-name/an/anki/update.sh | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+TgEraser is a Python tool that allows you to delete all your messages from a chat, channel, or conversation on Telegram without requiring admin privileges. Official Telegram clients do not provide a one-click solution to delete all your messages; instead, you have to manually select and delete messages, with a limit of 100 messages per batch. TgEraser solves this problem and offers a convenient way to mass-delete your messages on Telegram.
+https://github.com/en9inerd/tgeraser
+## Things done
 
-diff --git a/pkgs/by-name/an/anki/update.sh b/pkgs/by-name/an/anki/update.sh
-index 715e6dfa0036..f325cde4c8a6 100755
---- a/pkgs/by-name/an/anki/update.sh
-+++ b/pkgs/by-name/an/anki/update.sh
-@@ -30,7 +30,7 @@ tag_sha="$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s "https://api.github
- rev="$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s "https://api.github.com/repos/ankitects/anki/git/tags/$tag_sha" | jq -r '.object.sha')"
- 
- nixpkgs="$(git rev-parse --show-toplevel)"
--scriptDir="$nixpkgs/pkgs/games/anki"
-+scriptDir="$nixpkgs/pkgs/by-name/an/anki"
- 
- ver=$(nix-instantiate --eval -E "(import \"$nixpkgs\" { config = {}; overlays = []; }).anki.version" | tr -d '"')
- 
-@@ -51,7 +51,7 @@ yarnHash=$(yarn-berry-fetcher prefetch $TMPDIR/yarn.lock $TMPDIR/missing-hashes.
- echo "Copying missing-hashes.json back into nixpkgs"
- cp $TMPDIR/missing-hashes.json "$scriptDir/missing-hashes.json"
- 
--sed -i -E "s|yarnHash = \".*\"|yarnHash = \"$yarnHash\"|" "$scriptDir/default.nix"
-+sed -i -E "s|yarnHash = \".*\"|yarnHash = \"$yarnHash\"|" "$scriptDir/package.nix"
- 
- echo "yarnHash updated"
- echo "Regenerating uv-deps.json"
-@@ -82,8 +82,8 @@ echo "Wrote uv-deps.json"
- 
- srcHash="$(nix-prefetch-github ankitects anki --fetch-submodules --rev "$tag" --json | jq -r '.hash')"
- 
--sed -i "s|version = \".*\";|version = \"$tag\";|" "$scriptDir/default.nix"
--sed -i "s|rev = \".*\";|rev = \"$rev\";|" "$scriptDir/default.nix"
--sed -i "s|srcHash = \".*\";|srcHash = \"$srcHash\";|" "$scriptDir/default.nix"
-+sed -i "s|version = \".*\";|version = \"$tag\";|" "$scriptDir/package.nix"
-+sed -i "s|rev = \".*\";|rev = \"$rev\";|" "$scriptDir/package.nix"
-+sed -i "s|srcHash = \".*\";|srcHash = \"$srcHash\";|" "$scriptDir/package.nix"
- 
- touch $TMPDIR/.done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466279
+base-commit: e9d6cb44e4de07f11d1d51250a6b066ef7744a72
