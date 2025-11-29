@@ -1,20 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser: 3.6.1 -> 3.6.2
-Date: Sat, 29 Nov 2025 01:54:29 +0000
-Message-ID: <465859.c3590838162@nixpkgs.nixlore.dev>
-In-Reply-To: <465859@nixpkgs.nixlore.dev>
-References: <465859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.101.1 -> 1.102.2
+Date: Sat, 29 Nov 2025 02:00:00 +0000
+Message-ID: <465876.c3590847736@nixpkgs.nixlore.dev>
+In-Reply-To: <465876@nixpkgs.nixlore.dev>
+References: <465876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465859#issuecomment-3590838162
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465876#issuecomment-3590847736
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, running `qutebrowser --version` I can see `Qt Platform: wayland (Error: wayland-client library not found)`
+@FlameFlag wants to merge this PR.
 
-https://github.com/qutebrowser/qutebrowser/blob/f408f20ad9026695c61d25c8d852c04eed9109f7/qutebrowser/utils/version.py#L1207
-https://github.com/qutebrowser/qutebrowser/blob/f408f20ad9026695c61d25c8d852c04eed9109f7/qutebrowser/misc/wmname.py#L113
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: FlameFlag is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: FlameFlag is a maintainer of all touched packages.
 
-Seems only this function is used, other wayland functions are not, and this is only to generate better environment traces for reporting bugs.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
