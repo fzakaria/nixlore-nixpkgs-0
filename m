@@ -1,10 +1,12 @@
-From: "ananthb" <ananthb@users.noreply.github.com>
+From: "Ananth Bhaskararaman" <antsub@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bumper: init at 0.2.2
-Date: Sat, 29 Nov 2025 06:53:33 +0000
-Message-ID: <466174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bumper: init at 0.2.2
+Date: Sat, 29 Nov 2025 06:53:34 +0000
+Message-ID: <466174.patch.29605b506248@nixpkgs.nixlore.dev>
+In-Reply-To: <466174@nixpkgs.nixlore.dev>
+References: <466174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466174/commits/29605b506248f8ce8c5cf7fc397152fbf7f5c6e3
 X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,62 @@ Content-Transfer-Encoding: 8bit
 Bumper is a self-hosted ecovacs server for local Ecovacs Vacuum Cleaner
 control.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Ananth Bhaskararaman <antsub@gmail.com>
 ---
+ pkgs/by-name/bu/bumper/package.nix | 47 ++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/bu/bumper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466174
-base-commit: f8ce89e3edbc488a5b17c559ad55f083282420e9
+diff --git a/pkgs/by-name/bu/bumper/package.nix b/pkgs/by-name/bu/bumper/package.nix
+new file mode 100644
+index 000000000000..5faeb6132e6d
+--- /dev/null
++++ b/pkgs/by-name/bu/bumper/package.nix
+@@ -0,0 +1,47 @@
++{
++  fetchFromGitHub,
++  lib,
++  python3,
++  python3Packages,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "bumper";
++  version = "0.2.2";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "mvladislav";
++    repo = pname;
++    tag = "v${version}";
++    hash = "sha256-gLTK1ZYMSZsq7iSCo1cz/bfKI8s6qcW+4JjwANomNxI=";
++  };
++
++  build-systemd = with python3Packages; [ uv-build ];
++
++  dependencies = with python3Packages; [
++    aiodns
++    aiofiles
++    aiohttp-jinja2
++    aiohttp
++    aiomqtt
++    amqtt
++    cachetools
++    coloredlogs
++    cryptography
++    defusedxml
++    jinja2
++    passlib
++    pyjwt
++    tinydb
++    validators
++    websockets
++  ];
++
++  meta = {
++    description = "A standalone and self-hosted implementation of the central server used by Ecovacs vacuum robots.";
++    homepage = "https://mvladislav.github.io/bumper";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ananthb ];
++    mainProgram = "bumper";
++  };
++}
