@@ -1,61 +1,127 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uzdoom: init at 4.14.3
-Date: Sat, 29 Nov 2025 22:21:35 +0000
-Message-ID: <466404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uzdoom: init at 4.14.3
+Date: Sat, 29 Nov 2025 22:21:36 +0000
+Message-ID: <466404.patch.109b32fd3757@nixpkgs.nixlore.dev>
+In-Reply-To: <466404@nixpkgs.nixlore.dev>
+References: <466404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404/commits/109b32fd375724e9df85e372a1e1e4b0e294d6a9
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `uzdoom`, a fork of `gzdoom`.
-
-Diff between the latest `gzdoom` and `uzdoom` tags: https://github.com/UZDoom/UZDoom/compare/g4.14.2...4.14.3
-
-Many of the people who were contributing to `gzdoom` have migrated to `uzdoom` and it is now much more active than `gzdoom`. `uzdoom` is also now considered the "main" zdoom successor on the zdoom website: https://zdoom.org/downloads.
-
-Some additional context on why this forked happened can be found at https://forum.zdoom.org/viewtopic.php?t=80996.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/uz/uzdoom/package.nix | 102 +++++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/uz/uzdoom/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466404
-base-commit: 53d7dd8730b3fcaad4b44d002fed14d523e30e7c
+diff --git a/pkgs/by-name/uz/uzdoom/package.nix b/pkgs/by-name/uz/uzdoom/package.nix
+new file mode 100644
+index 000000000000..2cb41b26981c
+--- /dev/null
++++ b/pkgs/by-name/uz/uzdoom/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bzip2,
++  cmake,
++  gtk3,
++  libGL,
++  libvpx,
++  libwebp,
++  makeWrapper,
++  ninja,
++  openal,
++  pkg-config,
++  SDL2,
++  vulkan-loader,
++  zlib,
++  zmusic,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "uzdoom";
++  version = "4.14.3";
++
++  src = fetchFromGitHub {
++    owner = "UZDoom";
++    repo = "UZDoom";
++    tag = finalAttrs.version;
++    hash = "sha256-vMynousxc2k7jSa6ScYNeZ9/ozRnDXTyKwgcYQcf87M=";
++  };
++
++  outputs = [ "out" ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "doc" ];
++
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    bzip2
++    gtk3
++    libGL
++    libvpx
++    libwebp
++    openal
++    SDL2
++    vulkan-loader
++    zlib
++    zmusic
++  ];
++
++  postPatch = ''
++    substituteInPlace tools/updaterevision/UpdateRevision.cmake \
++      --replace-fail "unknown" "${finalAttrs.src.tag}"
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "DYN_GTK" false)
++    (lib.cmakeBool "DYN_OPENAL" false)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "OPENAL_INCLUDE_DIR" "${openal}/include/AL")
++    (lib.cmakeFeature "OPENAL_LIBRARY" "${openal}/lib/libopenal.dylib")
++    (lib.cmakeBool "HAVE_VULKAN" true)
++    (lib.cmakeBool "HAVE_GLES2" false)
++  ];
++
++  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    runHook preInstall
++
++    mkdir -p "$out"/{Applications,bin}
++    mv uzdoom.app "$out/Applications/"
++    makeWrapper $out/Applications/uzdoom.app/Contents/MacOS/uzdoom $out/bin/uzdoom \
++      --chdir $out/Applications/uzdoom.app/Contents/MacOS/
++
++    runHook postInstall
++  '';
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    mv $out/bin/uzdoom $out/share/games/uzdoom/uzdoom
++    makeWrapper $out/share/games/uzdoom/uzdoom $out/bin/uzdoom \
++      --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ vulkan-loader ]}
++  '';
++
++  meta = {
++    homepage = "https://github.com/UZDoom/UZDoom";
++    description = "Modder-friendly OpenGL and Vulkan source port based on the DOOM engine";
++    mainProgram = "uzdoom";
++    longDescription = ''
++      UZDoom is a feature centric port for all Doom engine games, based on
++      GZDoom, adding an advanced renderer and powerful scripting capabilities
++    '';
++    license = lib.licenses.gpl3Plus;
++    platforms = with lib.platforms; linux ++ darwin;
++    maintainers = with lib.maintainers; [
++      Gliczy
++      keenanweaver
++    ];
++  };
++})
