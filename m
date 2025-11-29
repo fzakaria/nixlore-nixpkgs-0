@@ -1,15 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.218.0 -> 2.219.0
-Date: Sat, 29 Nov 2025 09:55:18 +0000
-Message-ID: <466186.c3591520318@nixpkgs.nixlore.dev>
-In-Reply-To: <466186@nixpkgs.nixlore.dev>
-References: <466186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] webcamize: init at 2.0.1
+Date: Sat, 29 Nov 2025 09:56:01 +0000
+Message-ID: <466081.rc2572926767@nixpkgs.nixlore.dev>
+In-Reply-To: <466081.patch.dbee94c36d52@nixpkgs.nixlore.dev>
+References: <466081@nixpkgs.nixlore.dev> <466081.patch.dbee94c36d52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466186#issuecomment-3591520318
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466081#discussion_r2572926767
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/we/webcamize/package.nix b/pkgs/by-name/we/webcamize/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  pkg-config,
+> +  makeWrapper,
+> +  ffmpeg,
+> +  libgphoto2,
+> +  kmod,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+You can look for the `finalAttrs` version, which is prefered inside nixpkgs for performance reasons
