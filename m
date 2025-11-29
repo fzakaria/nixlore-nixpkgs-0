@@ -1,23 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cosmic-initial-setup (cross compilation)
-Date: Sat, 29 Nov 2025 19:01:59 +0000
-Message-ID: <465948.c3591871842@nixpkgs.nixlore.dev>
-In-Reply-To: <465948@nixpkgs.nixlore.dev>
-References: <465948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pnpm_10: 10.23.0 -> 10.24.0
+Date: Sat, 29 Nov 2025 19:07:46 +0000
+Message-ID: <465959.merged.1764443266@nixpkgs.nixlore.dev>
+In-Reply-To: <465959@nixpkgs.nixlore.dev>
+References: <465959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465948#issuecomment-3591871842
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465959
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Aleksanaa, thank you again for the pointers. I can confirm:
-
-on nixos-unstable (2fad6eac6077f03fe109c4d4eb171cf96791faa4)
-revert https://github.com/NixOS/nixpkgs/pull/464981
-cherry-pick https://github.com/NixOS/nixpkgs/pull/464707
-
-The cosmic DE (cosmic beta 7) builds on aarch64 (native), aarch64 (cross), and x86-64.
-
-Is there any possibility to time the merging of the revert and the other fix into staging?
+Merged into release-25.11 as 0c8ca2a41d2b14b7b8f4f92ef4f89596f971c983.
