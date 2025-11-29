@@ -1,108 +1,94 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upterm: 0.15.3 -> 0.20.0
-Date: Sat, 29 Nov 2025 13:06:33 +0000
-Message-ID: <466260.patch.8c572fcacf98@nixpkgs.nixlore.dev>
-In-Reply-To: <466260@nixpkgs.nixlore.dev>
-References: <466260@nixpkgs.nixlore.dev>
+Subject: Build failure: victorialogs
+Date: Sat, 29 Nov 2025 13:08:35 +0000
+Message-ID: <466261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466260/commits/8c572fcacf9868eeb97860c1a3b780e1d949fa02
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466261
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/uptermd.nix            |  5 ++---
- pkgs/by-name/up/upterm/package.nix | 29 ++++++++++++++++++++---------
- 2 files changed, 22 insertions(+), 12 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/tests/uptermd.nix b/nixos/tests/uptermd.nix
-index c5020d5ef683..a034fd60d8e4 100644
---- a/nixos/tests/uptermd.nix
-+++ b/nixos/tests/uptermd.nix
-@@ -51,15 +51,14 @@ in
-     client1.wait_until_succeeds("pgrep -u root bash")
- 
-     client1.execute("ssh-keygen -t ed25519 -N \"\" -f /root/.ssh/id_ed25519")
--    client1.send_chars("TERM=xterm upterm host --server ssh://server:1337 --force-command hostname -- bash > /tmp/session-details\n")
-+    client1.send_chars("TERM=xterm upterm host --server ssh://server:1337 --accept --force-command hostname -- bash > /tmp/session-details\n")
-     client1.wait_for_file("/tmp/session-details")
--    client1.send_key("q")
- 
-     # uptermd can't connect if we don't have a keypair
-     client2.execute("ssh-keygen -t ed25519 -N \"\" -f /root/.ssh/id_ed25519")
- 
-     # Grep the ssh connect command from the output of 'upterm host'
--    ssh_command = client1.succeed("grep 'SSH Session' /tmp/session-details | cut -d':' -f2-").strip()
-+    ssh_command = client1.succeed("grep 'SSH Command' /tmp/session-details | awk -F'│' '{print $3}'").strip()
- 
-     # Connect with client2. Because we used '--force-command hostname' we should get "client1" as the output
-     output = client2.succeed(ssh_command)
-diff --git a/pkgs/by-name/up/upterm/package.nix b/pkgs/by-name/up/upterm/package.nix
-index 2159a45c160a..9a54e06cb026 100644
---- a/pkgs/by-name/up/upterm/package.nix
-+++ b/pkgs/by-name/up/upterm/package.nix
-@@ -1,37 +1,48 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-+  writableTmpDirAsHomeHook,
-   installShellFiles,
-   nixosTests,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "upterm";
--  version = "0.15.3";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "owenthereal";
-     repo = "upterm";
--    rev = "v${version}";
--    hash = "sha256-9h4Poz0hUg5/7CrF0ZzT4KrVaFlhvcorIgZbleMpV6w=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-4UxPeWiNxvKi/Nw0kZU6paI3QChqNRY8bLOdZKhPgr0=";
-   };
- 
--  vendorHash = "sha256-i92RshW5dsRE88X8bXyrj13va66cc0Yu/btpR0pvoSM=";
-+  vendorHash = "sha256-mqwuCadUjKrQZA7DI5Bm3GBrnnvHxFqwl2FsgY2ZhgQ=";
- 
-   subPackages = [
-     "cmd/upterm"
-     "cmd/uptermd"
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+    installShellFiles
-+  ];
- 
-   postInstall = ''
-     # force go to build for build arch rather than host arch during cross-compiling
-     CGO_ENABLED=0 GOOS= GOARCH= go run cmd/gendoc/main.go
-     installManPage etc/man/man*/*
--    installShellCompletion --bash --name upterm.bash etc/completion/upterm.bash_completion.sh
--    installShellCompletion --zsh --name _upterm etc/completion/upterm.zsh_completion
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    for cmd in upterm uptermd; do
-+      installShellCompletion --cmd $cmd \
-+        --bash <($out/bin/$cmd completion bash) \
-+        --fish <($out/bin/$cmd completion fish) \
-+        --zsh <($out/bin/$cmd completion zsh)
-+    done
-   '';
- 
-   doCheck = true;
-@@ -46,4 +57,4 @@ buildGoModule rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ hax404 ];
-   };
--}
-+})
+- Stable (25.05)
+
+### Steps to reproduce
+
+`nix build nixpkgs/nixos-25.05#victorialogs`
+or
+`nix build nixpkgs/9a7b80b6f82a71ea04270d7ba11b48855681c4b0#victorialogs`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/315184687 https://hydra.nixos.org/build/315184686 https://hydra.nixos.org/build/315184679 https://hydra.nixos.org/build/315184678
+
+### Relevant log output
+
+```console
+Running phase: unpackPhase
+@nix {"action":"setPhase","phase":"unpackPhase"}
+unpacking source archive /nix/store/sd7mgis146pr7ss30f1k1jyj0dfl0kak-source
+source root is source
+Running phase: patchPhase
+@nix {"action":"setPhase","phase":"patchPhase"}
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix {"action":"setPhase","phase":"updateAutotoolsGnuConfigScriptsPhase"}
+Running phase: configurePhase
+@nix {"action":"setPhase","phase":"configurePhase"}
+Running phase: buildPhase
+@nix {"action":"setPhase","phase":"buildPhase"}
+Building subPackage ./app/victoria-logs
+go: go.mod requires go >= 1.25 (running go 1.24.9; GOTOOLCHAIN=local)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.58, NixOS, 25.05 (Warbler), 25.05.20251124.1c8ba8d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.2
+System type: x86_64-linux
+Additional system types: aarch64-linux, i686-linux, riscv64-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/tilcreator/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/tilcreator/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/tilcreator/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/tilcreator/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/0b9dx2q1ampwspxaks8f94jlcir3x39c-lix-2.93.2/share`
+ - nixpkgs: `/nix/store/79nihxkkd2gix5y4ijf0zmyznx04lghn-source`
+
+### Notify maintainers
+
+@NyCodeGHG @Shawn8901 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/466261
