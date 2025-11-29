@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: fix build, 0.10.3 -> 0.10.5
-Date: Sat, 29 Nov 2025 00:48:57 +0000
-Message-ID: <463705.r3520254501@nixpkgs.nixlore.dev>
+Date: Sat, 29 Nov 2025 01:01:31 +0000
+Message-ID: <463705.c3590766004@nixpkgs.nixlore.dev>
 In-Reply-To: <463705@nixpkgs.nixlore.dev>
 References: <463705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463705#pullrequestreview-3520254501
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463705#issuecomment-3590766004
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: v0.10.21 is now out (https://github.com/modrinth/code/releases).
-
-I see that you mentioned that you had only updated as little as possible in order to fix the build. May I ask why? Normally I try to update as much as possible in this situation (where the stable branch has never had a working build, so breaking changes are not an issue).
+Feel free to update it to the latest. I did not hane the capacity to read through all those changes, possibly encounter and fix other issues. Plus a smaller change could be easier and faster to review.
