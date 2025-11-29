@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gat: 0.25.6 -> 0.25.7
-Date: Sat, 29 Nov 2025 18:33:55 +0000
-Message-ID: <466288.c3591856701@nixpkgs.nixlore.dev>
-In-Reply-To: <466288@nixpkgs.nixlore.dev>
-References: <466288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwin2rack: 2.13.0-unstable-2025-09-14 -> 2.13.0-unstable-2025-12-07
+Date: Sat, 29 Nov 2025 18:33:57 +0000
+Message-ID: <466323.c3591856720@nixpkgs.nixlore.dev>
+In-Reply-To: <466323@nixpkgs.nixlore.dev>
+References: <466323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466288#issuecomment-3591856701
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466323#issuecomment-3591856720
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheMaxMur wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: TheMaxMur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: TheMaxMur is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 466323`
+Commit: [`b480f20278b4f7a3895425a82289da4423fc4325`](https://github.com/NixOS/nixpkgs/commit/b480f20278b4f7a3895425a82289da4423fc4325) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b480f20278b4f7a3895425a82289da4423fc4325..pull/466323/head))
+Merge: [`b1b4bc75469e3bf7b8c31996563d8e7c4567fb1e`](https://github.com/NixOS/nixpkgs/commit/b1b4bc75469e3bf7b8c31996563d8e7c4567fb1e)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/19787575040
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airwin2rack
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
