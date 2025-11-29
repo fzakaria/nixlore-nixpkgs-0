@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc15: fix build on aarch64-darwin
-Date: Fri, 28 Nov 2025 09:31:12 +0000
-Message-ID: <461497.c3588546012@nixpkgs.nixlore.dev>
-In-Reply-To: <461497@nixpkgs.nixlore.dev>
-References: <461497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-language-pack: 0.10.0 -> 0.13.0
+Date: Sat, 29 Nov 2025 14:08:35 +0000
+Message-ID: <461298.merged.1764425315@nixpkgs.nixlore.dev>
+In-Reply-To: <461298@nixpkgs.nixlore.dev>
+References: <461298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461497#issuecomment-3588546012
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461298
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rebuild amount really does look quite high, as it's now.  (shows darwin: 11k, probably *2)
+Merged into master as 48a40ff26b7aa91b602906e83d6e49fff4d452c5.
