@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-sql: 1.6.0 -> 1.7.0
-Date: Sat, 29 Nov 2025 19:31:10 +0000
-Message-ID: <466350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-sql: 1.6.0 -> 1.7.0
+Date: Sat, 29 Nov 2025 19:31:11 +0000
+Message-ID: <466350.patch.955f96b09d10@nixpkgs.nixlore.dev>
+In-Reply-To: <466350@nixpkgs.nixlore.dev>
+References: <466350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466350/commits/955f96b09d10c926f5d8cfa4396a2700b0b7bbad
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,61 @@ Content-Transfer-Encoding: 8bit
 Diff: https://foss.heptapod.net/tryton/python-sql/-/compare/1.6.0...1.7.0
 
 Changelog: https://foss.heptapod.net/tryton/python-sql/-/blob/1.7.0/CHANGELOG
-
-closes https://github.com/NixOS/nixpkgs/pull/466316
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/python-sql/default.nix     | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466350
-base-commit: fbe583b89c011669ace791b829866bcb53ac7de4
+diff --git a/pkgs/development/python-modules/python-sql/default.nix b/pkgs/development/python-modules/python-sql/default.nix
+index f42a3cf0d79c..837310349afb 100644
+--- a/pkgs/development/python-modules/python-sql/default.nix
++++ b/pkgs/development/python-modules/python-sql/default.nix
+@@ -1,33 +1,35 @@
+ {
+   lib,
+-  fetchPypi,
++  fetchFromGitLab,
+   buildPythonPackage,
+   pytestCheckHook,
+-  pythonOlder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-sql";
+-  version = "1.6.0";
+-  format = "setuptools";
++  version = "1.7.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "python_sql";
+-    inherit version;
+-    hash = "sha256-WzShJOitdMU6zZckhoS1v7tFODiPZnZmKYGjJxg+w2w=";
++  src = fetchFromGitLab {
++    domain = "foss.heptapod.net";
++    owner = "tryton";
++    repo = "python-sql";
++    tag = version;
++    hash = "sha256-JhMJEng6QftWBmJIC2pYlf9fkHHmSd3k0tSwr35MmVQ=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "sql" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library to write SQL queries in a pythonic way";
+     homepage = "https://foss.heptapod.net/tryton/python-sql";
+-    changelog = "https://foss.heptapod.net/tryton/python-sql/-/blob/${version}/CHANGELOG";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ johbo ];
++    changelog = "https://foss.heptapod.net/tryton/python-sql/-/blob/${src.tag}/CHANGELOG";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ johbo ];
+   };
+ }
