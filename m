@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 25.08 -> 25.11
-Date: Sat, 29 Nov 2025 10:36:42 +0000
-Message-ID: <466213.c3591550028@nixpkgs.nixlore.dev>
-In-Reply-To: <466213@nixpkgs.nixlore.dev>
-References: <466213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.7.3851.54 -> 7.7.3851.56
+Date: Sat, 29 Nov 2025 10:37:02 +0000
+Message-ID: <466151.r3520638306@nixpkgs.nixlore.dev>
+In-Reply-To: <466151@nixpkgs.nixlore.dev>
+References: <466151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466213#issuecomment-3591550028
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466151#pullrequestreview-3520638306
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think backporting to beta is fine, as usual this release changes quite a bit, but it should not break an existing configuration (within reason).
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: max06 <max06@users.noreply.github.com>
