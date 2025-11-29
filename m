@@ -1,73 +1,30 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mecab: build from GitHub
-Date: Sat, 29 Nov 2025 19:22:12 +0000
-Message-ID: <466130.c3591883635@nixpkgs.nixlore.dev>
-In-Reply-To: <466130@nixpkgs.nixlore.dev>
-References: <466130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/miniflux: don't require DATABASE_URL if not createDatabaseLocally
+Date: Sat, 29 Nov 2025 19:24:01 +0000
+Message-ID: <466325.rc2573151948@nixpkgs.nixlore.dev>
+In-Reply-To: <466325.patch.fd3a8eddcb44@nixpkgs.nixlore.dev>
+References: <466325@nixpkgs.nixlore.dev> <466325.patch.fd3a8eddcb44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466130#issuecomment-3591883635
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466325#discussion_r2573151948
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -64,12 +64,13 @@ in
+>                example = "127.0.0.1:8080, 127.0.0.1:8081";
+>              };
+>              DATABASE_URL = mkOption {
+> -              type = types.str;
+> -              defaultText = "user=miniflux host=/run/postgresql dbname=miniflux";
+> +              type = types.nullOr types.str;
+> +              defaultText = "if createDatabaseLocally then \"user=miniflux host=/run/postgresql dbname=miniflux\" else null";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466130`
-Commit: `523c82c51898857f289883edf6e52ba9eae55de7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 47 packages built:
-
-- groonga
-- mecab
-- memento
-- mokuro
-- mokuro.dist
-- owocr
-- owocr.dist
-- postgresql14Packages.pgroonga
-- postgresql14Packages.tsja
-- postgresql15Packages.pgroonga
-- postgresql15Packages.tsja
-- postgresql16Packages.pgroonga
-- postgresql16Packages.tsja
-- postgresqlPackages.pgroonga (postgresql17Packages.pgroonga)
-- postgresqlPackages.tsja (postgresql17Packages.tsja)
-- postgresql18Packages.pgroonga
-- postgresql18Packages.tsja
-- python312Packages.binsync
-- python312Packages.binsync.dist
-- python312Packages.fugashi
-- python312Packages.fugashi.dist
-- python312Packages.ipadic
-- python312Packages.ipadic.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.mecab-python3
-- python312Packages.mecab-python3.dist
-- python312Packages.unidic
-- python312Packages.unidic.dist
-- python312Packages.wordfreq
-- python312Packages.wordfreq.dist
-- python313Packages.binsync
-- python313Packages.binsync.dist
-- python313Packages.fugashi
-- python313Packages.fugashi.dist
-- python313Packages.ipadic
-- python313Packages.ipadic.dist
-- python313Packages.manga-ocr
-- python313Packages.manga-ocr.dist
-- python313Packages.mecab-python3
-- python313Packages.mecab-python3.dist
-- python313Packages.unidic
-- python313Packages.unidic.dist
-- python313Packages.wordfreq
-- python313Packages.wordfreq.dist
-- tts
-- tts.dist
+I still think
+```suggestion
+              type = types.str;
+              default = "user=miniflux host=/run/postgresql dbname=miniflux";
+```
+would be cleaner. See https://github.com/NixOS/nixpkgs/pull/443744#pullrequestreview-3234950192.
