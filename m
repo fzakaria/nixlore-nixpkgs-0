@@ -1,17 +1,23 @@
-From: "KunyaKud" <KunyaKud@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrus: update dependecies, set mainProgram
-Date: Sat, 29 Nov 2025 20:59:38 +0000
-Message-ID: <462517.r3520823968@nixpkgs.nixlore.dev>
-In-Reply-To: <462517@nixpkgs.nixlore.dev>
-References: <462517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
+Date: Sat, 29 Nov 2025 21:46:05 +0000
+Message-ID: <462319.rc2573202601@nixpkgs.nixlore.dev>
+In-Reply-To: <462319.patch.560f431c7369@nixpkgs.nixlore.dev>
+References: <462319@nixpkgs.nixlore.dev> <462319.patch.560f431c7369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462517#pullrequestreview-3520823968
-X-GitHub-Login: KunyaKud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#discussion_r2573202601
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -133,9 +133,9 @@ patchShebangs() {
+>                  sed -e "1 s|.*|#\!$escapedInterpreterLine|" "$f" > "$tmpFile"
+>  
+>                  # Make original file writable if it is read-only
+> -                local restoreReadOnly
+> +                local restoreReadOnly=
 
-Reviewed-by: KunyaKud <KunyaKud@users.noreply.github.com>
+Why not set to false and make the check be `if $restoreReadOnly; then`, it reads nicer with less to grok.
