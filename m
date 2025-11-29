@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlist: 4.1.7 -> 4.1.8
-Date: Sat, 29 Nov 2025 09:59:45 +0000
-Message-ID: <466166.c3591522837@nixpkgs.nixlore.dev>
-In-Reply-To: <466166@nixpkgs.nixlore.dev>
-References: <466166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.218.0 -> 2.219.0
+Date: Sat, 29 Nov 2025 09:59:46 +0000
+Message-ID: <466186.c3591522849@nixpkgs.nixlore.dev>
+In-Reply-To: <466186@nixpkgs.nixlore.dev>
+References: <466186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466166#issuecomment-3591522837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466186#issuecomment-3591522849
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
