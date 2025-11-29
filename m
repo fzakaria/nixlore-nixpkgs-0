@@ -1,38 +1,17 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/rl-2511: fix missed line
-Date: Sat, 29 Nov 2025 01:46:22 +0000
-Message-ID: <466133.patch.09d827b1d8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <466133@nixpkgs.nixlore.dev>
-References: <466133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings.nix: Fix cmakeOptionType argument order in docs
+Date: Sat, 29 Nov 2025 01:55:27 +0000
+Message-ID: <466123.r3520315808@nixpkgs.nixlore.dev>
+In-Reply-To: <466123@nixpkgs.nixlore.dev>
+References: <466123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466133/commits/09d827b1d8c3855fe45d856f8414a6ad3d0e3249
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466123#pullrequestreview-3520315808
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 53673ca1805d..2cc1752586de 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -195,6 +195,7 @@
- 
- - `python3Packages.duckduckgo-search` has been updated to v9+ and therefore has been renamed to ddgs.
-   Use `python3Packages.ddgs` instead.
-+  See [release note for v9.0.0](https://github.com/deedy5/ddgs/releases/tag/v9.0.0)
- 
- - `python3Packages.heif-image-plugin` has been dropped due to lack of upstream maintenance and breakage. Use `python3Packages.pillow-heif` instead.
- 
-@@ -205,7 +206,6 @@
- - `python3Packages.pyocr` no longer supports `cuneiform` on Linux by default. It is still possible to enable it using `withCuneiformSupport` override.
- 
- - `qt5.full` and `qt6.full` aliases have been removed. Their use has always been discouraged, and downstream projects should use `qtN.env` with the right set of packages.
--  See [release note for v9.0.0](https://github.com/deedy5/ddgs/releases/tag/v9.0.0)
- 
- - `rabbitmq-server` has been updated from 4.0.9 to 4.1.4. The 4.1.0 release includes breaking changes. For more information read the [changelog of 4.1.0](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.1.0)
- 
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
