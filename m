@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] eslint: 9.20.0 -> 9.39.1
-Date: Sat, 29 Nov 2025 15:27:29 +0000
-Message-ID: <465969.c3591751323@nixpkgs.nixlore.dev>
-In-Reply-To: <465969@nixpkgs.nixlore.dev>
-References: <465969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymupdf: disable tests that fail on Darwin, adopt
+Date: Sat, 29 Nov 2025 15:58:50 +0000
+Message-ID: <466035.c3591770130@nixpkgs.nixlore.dev>
+In-Reply-To: <466035@nixpkgs.nixlore.dev>
+References: <466035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465969#issuecomment-3591751323
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466035#issuecomment-3591770130
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,94 +16,150 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 465969`
-Commit: [`f545a46376854bee269f09501661c0f925970be6`](https://github.com/NixOS/nixpkgs/commit/f545a46376854bee269f09501661c0f925970be6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f545a46376854bee269f09501661c0f925970be6..pull/465969/head))
-Merge: [`b1ac8be62eca8240256b5f241f9d7e87fb427f94`](https://github.com/NixOS/nixpkgs/commit/b1ac8be62eca8240256b5f241f9d7e87fb427f94)
+Command: `nixpkgs-review pr 466035`
+Commit: [`6b588c20457a6e5729be124ec2dd62ee97620fcb`](https://github.com/NixOS/nixpkgs/commit/6b588c20457a6e5729be124ec2dd62ee97620fcb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b588c20457a6e5729be124ec2dd62ee97620fcb..pull/466035/head))
+Merge: [`1e5ff62a620e8a87fc365a775d448b58f7c3d591`](https://github.com/NixOS/nixpkgs/commit/1e5ff62a620e8a87fc365a775d448b58f7c3d591)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19785733649
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/xvv16grw5zcmrrr3809n3blmvxx55kzv-eslint-9.39.1 \
-  /nix/store/9s6j0b475v0z7kwn6cmy293pvkqjl910-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/5bvlybs0qxz78i69vhgcfp08h661hcm7-vscode-langservers-extracted-4.10.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/5iyrrypxl54m95wzqg2dyy7blfpwmvhw-eslint-9.39.1 \
-  /nix/store/8mv8iajm2fv440l0qz842qmp4hnr2gwy-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/ljncp6c4svzg90gd40n8jx856m72jrmy-vscode-langservers-extracted-4.10.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/caslgmdar0s18byqa8svn0r5vvmg7xfq-eslint-9.39.1 \
-  /nix/store/5nb35higpjdy0aalsm63yvngjh648a7l-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/3lgnizhyqq4x586g4wfajl5q4b0x1k3n-vscode-langservers-extracted-4.10.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-465969-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/lm4zazsvz8xic7bfish6ahhqhqni8rdx-eslint-9.39.1 \
-  /nix/store/hr2fd5ypl1yq13azs3s5hi2r1qvj1ixj-vscode-extension-dbaeumer-vscode-eslint-3.0.13 \
-  /nix/store/r52wyx1bwwrgnhm89i4jsc0s9jjp9q0v-vscode-langservers-extracted-4.10.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19785749694
 
 ---
-### `aarch64-linux`
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :x: 8 packages failed to build:
 
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+
+  :white_check_mark: 54 packages built:
+
+- browsr
+- browsr.dist
+- cardimpose (python313Packages.cardimpose)
+- cardimpose.dist (python313Packages.cardimpose.dist)
+- lue
+- lue.dist
+- mcomix
+- mcomix.dist
+- plakativ
+- plakativ.dist
+- python312Packages.cardimpose
+- python312Packages.cardimpose.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index.dist
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-pdf-to-images.dist
+- python312Packages.paddleocr
+- python312Packages.paddleocr.dist
+- python312Packages.pdf2docx
+- python312Packages.pdf2docx.dist
+- python312Packages.pymupdf
+- python312Packages.pymupdf.dist
+- python312Packages.pymupdf4llm
+- python312Packages.pymupdf4llm.dist
+- python312Packages.pytikz-allefeld
+- python312Packages.pytikz-allefeld.dist
+- python312Packages.svgdigitizer
+- python312Packages.svgdigitizer.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.pdf2docx
+- python313Packages.pdf2docx.dist
+- python313Packages.pymupdf
+- python313Packages.pymupdf.dist
+- python313Packages.pymupdf4llm
+- python313Packages.pymupdf4llm.dist
+- python313Packages.pytikz-allefeld
+- python313Packages.pytikz-allefeld.dist
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- termpdfpy
+- termpdfpy.dist
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :x: 8 packages failed to build:
 
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
 
----
-### `aarch64-darwin` (sandbox = true)
+  :white_check_mark: 54 packages built:
 
-  :white_check_mark: 3 packages built:
-
-- eslint
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-langservers-extracted
+- browsr
+- browsr.dist
+- cardimpose (python313Packages.cardimpose)
+- cardimpose.dist (python313Packages.cardimpose.dist)
+- lue
+- lue.dist
+- mcomix
+- mcomix.dist
+- plakativ
+- plakativ.dist
+- python312Packages.cardimpose
+- python312Packages.cardimpose.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index.dist
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-pdf-to-images.dist
+- python312Packages.paddleocr
+- python312Packages.paddleocr.dist
+- python312Packages.pdf2docx
+- python312Packages.pdf2docx.dist
+- python312Packages.pymupdf
+- python312Packages.pymupdf.dist
+- python312Packages.pymupdf4llm
+- python312Packages.pymupdf4llm.dist
+- python312Packages.pytikz-allefeld
+- python312Packages.pytikz-allefeld.dist
+- python312Packages.svgdigitizer
+- python312Packages.svgdigitizer.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.pdf2docx
+- python313Packages.pdf2docx.dist
+- python313Packages.pymupdf
+- python313Packages.pymupdf.dist
+- python313Packages.pymupdf4llm
+- python313Packages.pymupdf4llm.dist
+- python313Packages.pytikz-allefeld
+- python313Packages.pytikz-allefeld.dist
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- termpdfpy
+- termpdfpy.dist
