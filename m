@@ -1,16 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-ibm-models: 3.9.1 -> 3.10.2
-Date: Fri, 28 Nov 2025 21:09:32 +0000
-Message-ID: <453689.c3590479759@nixpkgs.nixlore.dev>
-In-Reply-To: <453689@nixpkgs.nixlore.dev>
-References: <453689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elixir: simplifiy generic builder and overriding
+Date: Sat, 29 Nov 2025 06:12:07 +0000
+Message-ID: <453635.c3591034464@nixpkgs.nixlore.dev>
+In-Reply-To: <453635@nixpkgs.nixlore.dev>
+References: <453635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453689#issuecomment-3590479759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453635#issuecomment-3591034464
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466060
+It took me some time to figure out `overrideAttrs` so I thought I'd post here in case anyone is looking for it. Suppose you want to use an out of date Erlang version and an out of date Elixir version (please don't actually do this). First you need to override Erlang. Then you make packages using the overridden Erlang version. And finally you override the Elixir version within those packages
+
+```nix
+inherit (pkgs) beam;
+
+erlang_24 = beam.interpreters.erlang_26.overrideAttrs rec {
+  version = "24.3.4.17";
+
+  src = pkgs.fetchFromGitHub {
+    owner = "erlang";
+    repo = "otp";
+    tag = "OTP-${version}";
+    hash = "sha256-V26pZEyFo+c+ztDDkjDNFK6LTw5xzF8gQYepWGNlGKg=";
+  };
+};
+
+packages = beam.packagesWith erlang_24;
+
+elixir_1_14 = packages.elixir_1_15.overrideAttrs rec {
+  version = "1.14.5";
+
+  src = pkgs.fetchFromGitHub {
+    owner = "elixir-lang";
+    repo = "elixir";
+    rev = "v${version}";
+    hash = "sha256-bCCTjFT+FG1hz+0H6k/izbCmi0JgO3Kkqc3LWWCs5Po=";
+  };
+
+  preBuild = ''
+    patchShebangs lib/elixir/generate_app.escript
+  '';
+};
+```
