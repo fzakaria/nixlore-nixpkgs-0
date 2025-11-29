@@ -1,27 +1,51 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/rl-2511: alphabetize
-Date: Sat, 29 Nov 2025 01:46:44 +0000
-Message-ID: <466043.rc2572714527@nixpkgs.nixlore.dev>
-In-Reply-To: <466043.rc2572699057@nixpkgs.nixlore.dev>
-References: <466043@nixpkgs.nixlore.dev> <466043.rc2572699057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.13.10 -> 0.13.12
+Date: Sat, 29 Nov 2025 01:51:30 +0000
+Message-ID: <465883.c3590831894@nixpkgs.nixlore.dev>
+In-Reply-To: <465883@nixpkgs.nixlore.dev>
+References: <465883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466043#discussion_r2572714527
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465883#issuecomment-3590831894
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -166,179 +123,214 @@
-> [...]
-> +
-> +- `python3Packages.pyheif` has been dropped due to lack of upstream maintenance and breakage. Use `python3Packages.pillow-heif` instead.
->  
->  - `python3Packages.pyocr` no longer supports `cuneiform` on Linux by default. It is still possible to enable it using `withCuneiformSupport` override.
->  
-> -- `telegram-desktop` packages now uses `Telegram` for its binary. The previous name was `telegram-desktop`. This is due to [an upstream decision](https://github.com/telegramdesktop/tdesktop/commit/56ff5808a3d766f892bc3c3305afb106b629ef6f) to make the name consistent with other platforms.
-> +- `qt5.full` and `qt6.full` aliases have been removed. Their use has always been discouraged, and downstream projects should use `qtN.env` with the right set of packages.
-> +  See [release note for v9.0.0](https://github.com/deedy5/ddgs/releases/tag/v9.0.0)
+## `nixpkgs-review` result
 
-#466133
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465883`
+Commit: [`a9ee47fbc136a72b264eb64856427ef97ba4d6e4`](https://github.com/NixOS/nixpkgs/commit/a9ee47fbc136a72b264eb64856427ef97ba4d6e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9ee47fbc136a72b264eb64856427ef97ba4d6e4..pull/465883/head))
+Merge: [`0a8e646b8c1b1b7157b0474aaf600e73d667500c`](https://github.com/NixOS/nixpkgs/commit/0a8e646b8c1b1b7157b0474aaf600e73d667500c)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19777134946
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- television
