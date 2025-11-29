@@ -1,41 +1,21 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victorialogs: build with go 1.25
-Date: Sat, 29 Nov 2025 16:16:04 +0000
-Message-ID: <466303.patch.02eb687a74b5@nixpkgs.nixlore.dev>
-In-Reply-To: <466303@nixpkgs.nixlore.dev>
-References: <466303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] octodns-providers.transip: 1.0.0 -> 1.0.1
+Date: Sat, 29 Nov 2025 16:16:31 +0000
+Message-ID: <466304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466303/commits/02eb687a74b58ab607e083c50ac7c1c97f325838
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: go 1.25 is default on newer branches and does not need an explicit buildGo125Module
-Fixes: https://github.com/NixOS/nixpkgs/issues/466261
----
- pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #464389.
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 3a0d63f22213..f6f9d2934276 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo125Module,
-   fetchFromGitHub,
-   nix-update-script,
-   nixosTests,
-@@ -8,7 +8,7 @@
-   withVlAgent ? false,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo125Module (finalAttrs: {
-   pname = "VictoriaLogs";
-   version = "1.38.0";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466304
+base-commit: 7ff3d770e1ae7fa67aaed24443c8437da2254c8b
