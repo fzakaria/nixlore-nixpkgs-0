@@ -1,67 +1,55 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: remove unused dependency from httpcore
-Date: Sat, 29 Nov 2025 22:08:57 +0000
-Message-ID: <466339.c3591980246@nixpkgs.nixlore.dev>
-In-Reply-To: <466339@nixpkgs.nixlore.dev>
-References: <466339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tomat: enable completion and install man pages
+Date: Sat, 29 Nov 2025 22:09:48 +0000
+Message-ID: <466400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466339#issuecomment-3591980246
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466400
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR adds shell completion for fish, bash, and zsh, as well as man pages for tomat. I have only the shell completion interactively with fish.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 466339`
-Commit: [`ea34eac61bf8d9463b03d74bd9559f9f3d759972`](https://github.com/NixOS/nixpkgs/commit/ea34eac61bf8d9463b03d74bd9559f9f3d759972) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea34eac61bf8d9463b03d74bd9559f9f3d759972..pull/466339/head))
-Merge: [`7dabe7f314104f220ceef563c6ac6cc242a10f0b`](https://github.com/NixOS/nixpkgs/commit/7dabe7f314104f220ceef563c6ac6cc242a10f0b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/limwa/nixpkgs-review-gha/actions/runs/19787851750
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- ceph (ceph-dev)
-- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph-dev.client, ceph.client)
-- ceph-csi
-- ceph.dev (ceph-dev.dev)
-- ceph.doc (ceph-dev.doc)
-- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
-- ceph.man (ceph-dev.man)
-- qemu_full
-- qemu_full.debug
-- qemu_full.doc
-- qemu_full.ga
-- sambaFull (samba4Full)
-- sambaFull.dev (samba4Full.dev)
-- sambaFull.man (samba4Full.man)
-
----
-### `aarch64-linux`
-
-  :x: 10 packages failed to build:
-
-- ceph (ceph-dev)
-- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph-dev.client, ceph.client)
-- ceph-csi
-- ceph.dev (ceph-dev.dev)
-- ceph.doc (ceph-dev.doc)
-- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
-- ceph.man (ceph-dev.man)
-- qemu_full
-- qemu_full.doc
-- qemu_full.ga
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/466400
+base-commit: ad70f6b3e7fe9b4945071617787feb4251657e66
