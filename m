@@ -1,21 +1,35 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Sewer56" <Sewer56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.80.0 -> 7.80.1
-Date: Sat, 29 Nov 2025 08:27:19 +0000
-Message-ID: <466172.r3520596793@nixpkgs.nixlore.dev>
-In-Reply-To: <466172@nixpkgs.nixlore.dev>
-References: <466172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: 0.8.1 -> 0.8.2
+Date: Sat, 29 Nov 2025 08:29:47 +0000
+Message-ID: <466188.c3591469664@nixpkgs.nixlore.dev>
+In-Reply-To: <466188@nixpkgs.nixlore.dev>
+References: <466188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466172#pullrequestreview-3520596793
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466188#issuecomment-3591469664
+X-GitHub-Login: Sewer56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested on x86_64-linux, just a minor update.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@NixOS/nixpkgs-merge-bot merge
+Command: `nixpkgs-review pr 466188`
+Commit: `539f0615f658e42ba7e965c2cceaa9c6e5c2025b`
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- bottles
+- bottles-unwrapped
+- goverlay
+- goverlay.man
+- mangohud
+- mangohud.doc
+- mangohud.man
+- mangojuice
+- nero-umu
