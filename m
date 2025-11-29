@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] processing: 4.3.2 -> 4.4.10
-Date: Sat, 29 Nov 2025 22:31:59 +0000
-Message-ID: <464235.merged.1764455519@nixpkgs.nixlore.dev>
-In-Reply-To: <464235@nixpkgs.nixlore.dev>
-References: <464235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.2.63.394.g126b0d89 -> 1.2.74.477.g3be53afe
+Date: Sat, 29 Nov 2025 22:51:02 +0000
+Message-ID: <464493.r3520861605@nixpkgs.nixlore.dev>
+In-Reply-To: <464493@nixpkgs.nixlore.dev>
+References: <464493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464235
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464493#pullrequestreview-3520861605
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 416fa7ce867f8399944ca3ec3fd5599bb345fc71.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
