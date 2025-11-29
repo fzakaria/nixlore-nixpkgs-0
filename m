@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatask: 2.1.15 -> 2.1.16
-Date: Sat, 29 Nov 2025 23:05:51 +0000
-Message-ID: <466414.patch.d45c5476abd9@nixpkgs.nixlore.dev>
-In-Reply-To: <466414@nixpkgs.nixlore.dev>
-References: <466414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iqtree: 2.3.6 -> 3.0.1
+Date: Sat, 29 Nov 2025 23:06:57 +0000
+Message-ID: <466377.c3592011404@nixpkgs.nixlore.dev>
+In-Reply-To: <466377@nixpkgs.nixlore.dev>
+References: <466377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466414/commits/d45c5476abd982cc60884a8ab1c9b8a103cf2cf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466377#issuecomment-3592011404
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunatask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#466377](https://github.com/NixOS/nixpkgs/pull/466377)
 
-diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
-index 49c8a52c8c30..f0ecdca17f7a 100644
---- a/pkgs/by-name/lu/lunatask/package.nix
-+++ b/pkgs/by-name/lu/lunatask/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- let
--  version = "2.1.15";
-+  version = "2.1.16";
-   pname = "lunatask";
- 
-   src = fetchurl {
-     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
--    hash = "sha256-kb3t8fQmJogzyJ/LkqOGWhdWMFgPbfzjD6m5jDWk4Rg=";
-+    hash = "sha256-+CjnVJGFR+UXnW6Cc+S8vVli9hECDrogOdraMRkHgqM=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466377`
+Commit: [`038fdf3daf9617b492257897dd15176f1b70b72c`](https://github.com/NixOS/nixpkgs/commit/038fdf3daf9617b492257897dd15176f1b70b72c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/038fdf3daf9617b492257897dd15176f1b70b72c..pull/466377/head))
+Merge: [`340166844667fa3d2f76ad37131018d298684f8b`](https://github.com/NixOS/nixpkgs/commit/340166844667fa3d2f76ad37131018d298684f8b)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/19790444055
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iqtree
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
