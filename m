@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.7.3851.54 -> 7.7.3851.56
-Date: Sat, 29 Nov 2025 10:42:31 +0000
-Message-ID: <466151.c3591553844@nixpkgs.nixlore.dev>
-In-Reply-To: <466151@nixpkgs.nixlore.dev>
-References: <466151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 13.0.0 -> 13.1.0
+Date: Sat, 29 Nov 2025 10:42:32 +0000
+Message-ID: <466170.c3591553858@nixpkgs.nixlore.dev>
+In-Reply-To: <466170@nixpkgs.nixlore.dev>
+References: <466170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466151#issuecomment-3591553844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466170#issuecomment-3591553858
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@max06 wants to merge this PR.
+@ereslibre wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: max06 is a maintainer of all touched packages.
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ereslibre is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
