@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] treewide: fix wrong github releases/tag page url
-Date: Sat, 29 Nov 2025 11:16:56 +0000
-Message-ID: <466224.merged.1764415016@nixpkgs.nixlore.dev>
-In-Reply-To: <466224@nixpkgs.nixlore.dev>
-References: <466224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] oauth2c: 1.17.2 -> 1.18.0
+Date: Sat, 29 Nov 2025 11:18:39 +0000
+Message-ID: <466231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466224
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 26f38d620847fe6639e88137f3d778dac28551dd.
+Bot-based backport to `release-25.05`, triggered by a label in #466031.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466231
+base-commit: 149fad1e9d77519d710200b40990e1853bca842c
