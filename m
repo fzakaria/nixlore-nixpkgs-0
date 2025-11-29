@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 6.6.0 -> 6.7.0
-Date: Sat, 29 Nov 2025 20:43:28 +0000
-Message-ID: <466311.merged.1764449008@nixpkgs.nixlore.dev>
-In-Reply-To: <466311@nixpkgs.nixlore.dev>
-References: <466311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 2.4.1 -> 2.4.2
+Date: Sat, 29 Nov 2025 20:44:18 +0000
+Message-ID: <466125.merged.1764449058@nixpkgs.nixlore.dev>
+In-Reply-To: <466125@nixpkgs.nixlore.dev>
+References: <466125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466311
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466125
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f347168577708322122e34923d49a1d1340ac1f4.
+Merged into master as 41ef0d704ad826b36d2f7f653c1c9625f3714557.
