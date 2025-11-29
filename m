@@ -1,15 +1,15 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "AndrewBastin" <AndrewBastin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winboat: 0.8.7 -> 0.9.0
-Date: Sat, 29 Nov 2025 05:59:58 +0000
-Message-ID: <465805.c3591026816@nixpkgs.nixlore.dev>
-In-Reply-To: <465805@nixpkgs.nixlore.dev>
-References: <465805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-11-06 -> 0-unstable-2025-11-25
+Date: Sat, 29 Nov 2025 06:04:29 +0000
+Message-ID: <466037.r3520497478@nixpkgs.nixlore.dev>
+In-Reply-To: <466037@nixpkgs.nixlore.dev>
+References: <466037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465805#issuecomment-3591026816
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466037#pullrequestreview-3520497478
+X-GitHub-Login: AndrewBastin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this update fix #461457 ?
+Tested on `aarch64-linux`, `aarch64-darwin` and  `x86_64-linux`
