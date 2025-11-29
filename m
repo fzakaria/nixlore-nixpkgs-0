@@ -1,15 +1,28 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: pycharm/idea unified builds; deprecate writerside & aqua
-Date: Sat, 29 Nov 2025 18:20:25 +0000
-Message-ID: <466331.c3591849663@nixpkgs.nixlore.dev>
-In-Reply-To: <466331@nixpkgs.nixlore.dev>
-References: <466331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimir: 3.0.0 -> 3.0.1
+Date: Sat, 29 Nov 2025 18:21:43 +0000
+Message-ID: <466319.c3591850387@nixpkgs.nixlore.dev>
+In-Reply-To: <466319@nixpkgs.nixlore.dev>
+References: <466319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466331#issuecomment-3591849663
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466319#issuecomment-3591850387
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@steinybot can't request a review from you since you are not in the org, but you are also listed as a maintainer.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466319 --additional-package mimir.tests`
+Commit: `e95261d831c7ebd2d171e764ef244e576b92ebf8`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mimir
+- mimir.tests.mimir
