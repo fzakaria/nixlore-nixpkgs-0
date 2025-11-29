@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.garminconnect: 0.2.36 -> 0.2.38
-Date: Sat, 29 Nov 2025 10:01:23 +0000
-Message-ID: <466206.patch.8915073f808f@nixpkgs.nixlore.dev>
-In-Reply-To: <466206@nixpkgs.nixlore.dev>
-References: <466206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: 3.7.6 -> 3.8.1
+Date: Sat, 29 Nov 2025 10:02:45 +0000
+Message-ID: <466205.c3591524736@nixpkgs.nixlore.dev>
+In-Reply-To: <466205@nixpkgs.nixlore.dev>
+References: <466205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466206/commits/8915073f808f7ee55677abd4beca80bee150f3ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466205#issuecomment-3591524736
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/garminconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/garminconnect/default.nix b/pkgs/development/python-modules/garminconnect/default.nix
-index 3ed99ab97c4f..dc6fbd48cc90 100644
---- a/pkgs/development/python-modules/garminconnect/default.nix
-+++ b/pkgs/development/python-modules/garminconnect/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "garminconnect";
--  version = "0.2.36";
-+  version = "0.2.38";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cyberjunky";
-     repo = "python-garminconnect";
-     tag = version;
--    hash = "sha256-jbCp4R3Pg9idtIw5blEprf1wdewceA8YB62yht58jLI=";
-+    hash = "sha256-d2R/ir/dxFnC4ZjLBHP+mm9JMtfPZ9VMxSRv35rE+CU=";
-   };
- 
-   pythonRelaxDeps = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
