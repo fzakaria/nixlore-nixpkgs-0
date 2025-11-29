@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contour: fix build on darwin
-Date: Sat, 29 Nov 2025 10:18:10 +0000
-Message-ID: <465417.c3591540200@nixpkgs.nixlore.dev>
-In-Reply-To: <465417@nixpkgs.nixlore.dev>
-References: <465417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amoebax: init at 0.2.1
+Date: Sat, 29 Nov 2025 10:22:19 +0000
+Message-ID: <465087.c3591542370@nixpkgs.nixlore.dev>
+In-Reply-To: <465087@nixpkgs.nixlore.dev>
+References: <465087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465417#issuecomment-3591540200
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465087#issuecomment-3591542370
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466210
+https://github.com/user-attachments/assets/cc05090d-7bb5-409e-aace-80b0dd77e8b2
+
+Why do I have to compete with a piece of shit
