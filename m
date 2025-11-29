@@ -1,27 +1,21 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] webcamize: init at 2.0.1
-Date: Sat, 29 Nov 2025 09:56:41 +0000
-Message-ID: <466081.rc2572926987@nixpkgs.nixlore.dev>
-In-Reply-To: <466081.patch.dbee94c36d52@nixpkgs.nixlore.dev>
-References: <466081@nixpkgs.nixlore.dev> <466081.patch.dbee94c36d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hmcl: 3.7.6 -> 3.8.1
+Date: Sat, 29 Nov 2025 09:57:51 +0000
+Message-ID: <466205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466081#discussion_r2572926987
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webcamize/package.nix b/pkgs/by-name/we/webcamize/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    repo = "webcamize";
-> +    rev = "v${version}";
-> +    hash = "sha256-rmATEcAcngCHidMFXNocrhP06LKNLEb+9jfFMGL4AKU=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    makeWrapper
+Bot-based backport to `release-25.11`, triggered by a label in #466019.
 
-I don't see why you would need that wrapper
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466205
+base-commit: 61160fa4f5006aad4ecf1717509d9179b7dc554a
