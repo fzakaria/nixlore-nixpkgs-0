@@ -1,17 +1,24 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winboat: 0.8.7 -> 0.9.0
-Date: Sat, 29 Nov 2025 09:42:09 +0000
-Message-ID: <465805.r3520615837@nixpkgs.nixlore.dev>
-In-Reply-To: <465805@nixpkgs.nixlore.dev>
-References: <465805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.7.6 -> 3.8.1
+Date: Sat, 29 Nov 2025 09:44:52 +0000
+Message-ID: <466019.c3591514309@nixpkgs.nixlore.dev>
+In-Reply-To: <466019@nixpkgs.nixlore.dev>
+References: <466019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465805#pullrequestreview-3520615837
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466019#issuecomment-3591514309
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rexcrazy804 <Rexcrazy804@users.noreply.github.com>
+> Terracotta files have update too
+```
+diff -s \
+    $(nix build .#hmcl.macOSProviderJava --no-link --print-out-paths) \
+    <(curl -sL $(nix eval --raw .#hmcl.macOSProviderJava.url))
+diff -s \
+    $(nix build .#hmcl.terracottaNativeJava --no-link --print-out-paths) \
+    <(curl -sL $(nix eval --raw .#hmcl.terracottaNativeJava.url))
+```
+They are seem to be the same?
