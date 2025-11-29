@@ -1,21 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pyrefly: add versionProgramArg
-Date: Sat, 29 Nov 2025 23:08:23 +0000
-Message-ID: <466416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyrefly: add versionProgramArg
+Date: Sat, 29 Nov 2025 23:08:24 +0000
+Message-ID: <466416.patch.54581206e95d@nixpkgs.nixlore.dev>
+In-Reply-To: <466416@nixpkgs.nixlore.dev>
+References: <466416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466416/commits/54581206e95dcedda4a7f84687b85e32b7b254c1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465090.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f050ec84be987bae6e492704a6adda5b4f183c36)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466416
-base-commit: e0e385b4f9b264e0630f056d901ae7a5903102ac
+ pkgs/by-name/py/pyrefly/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+index f4e731a685f0..19c7ac8c9a73 100644
+--- a/pkgs/by-name/py/pyrefly/package.nix
++++ b/pkgs/by-name/py/pyrefly/package.nix
+@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [ rust-jemalloc-sys ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+   # requires unstable rust features
