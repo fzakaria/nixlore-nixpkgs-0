@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: 2.8.3 -> 2.8.5
-Date: Sat, 29 Nov 2025 07:10:55 +0000
-Message-ID: <466177.patch.5de532a4ab5d@nixpkgs.nixlore.dev>
-In-Reply-To: <466177@nixpkgs.nixlore.dev>
-References: <466177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.17.1 -> 0.18.4
+Date: Sat, 29 Nov 2025 07:13:37 +0000
+Message-ID: <466152.c3591074764@nixpkgs.nixlore.dev>
+In-Reply-To: <466152@nixpkgs.nixlore.dev>
+References: <466152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466177/commits/5de532a4ab5d42cf3cf15b40309f211f137f94dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466152#issuecomment-3591074764
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@taranarmo wants to merge this PR.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index d43385cc5e8d..c997fa131ebb 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "plpgsql-check";
--  version = "2.8.3";
-+  version = "2.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "plpgsql_check";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eGD6DwXx6hUd0hngjbaSZOb2gDYEk820R8YuZDs6UUw=";
-+    hash = "sha256-1EMK6WTJ/LBB0oD4i+Lni8wMh80HZtop8uRqwm3XwKw=";
-   };
- 
-   passthru.tests.extension = postgresqlTestExtension {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: taranarmo is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
