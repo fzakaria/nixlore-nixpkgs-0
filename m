@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] migrate-to-uv: 0.7.3 -> 0.8.0
-Date: Sat, 29 Nov 2025 14:09:26 +0000
-Message-ID: <464199.merged.1764425366@nixpkgs.nixlore.dev>
-In-Reply-To: <464199@nixpkgs.nixlore.dev>
-References: <464199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cassandra-driver: 3.29.2 -> 3.29.3
+Date: Sat, 29 Nov 2025 14:14:15 +0000
+Message-ID: <464382.c3591707919@nixpkgs.nixlore.dev>
+In-Reply-To: <464382@nixpkgs.nixlore.dev>
+References: <464382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464199
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464382#issuecomment-3591707919
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38638fc9762573f21c8fca0a63c02ade4ea99e2e.
+> The six dependency was removed in 3.29.0.
+> 
+> https://github.com/apache/cassandra-python-driver/blob/02e8270628398121bd53496ae1e029ad46b7f8a1/CHANGELOG.rst#3290
+
+Addressed
