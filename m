@@ -1,47 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] ruffle: 0.2.0-nightly-2025-12-12 -> 0.2.0-nightly-2025-12-19
-Date: Sat, 29 Nov 2025 13:02:12 +0000
-Message-ID: <466258.patch.f3a87a689616@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] cargo-sync-readme: drop
+Date: Sat, 29 Nov 2025 13:02:13 +0000
+Message-ID: <466258.patch.90c1310f04fd@nixpkgs.nixlore.dev>
 In-Reply-To: <466258@nixpkgs.nixlore.dev>
 References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/f3a87a6896165195facba691566ddfd4f6068b50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258/commits/90c1310f04fd7156f5fda2cfbcaf9baa31315fd5
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/ruffle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-sync-readme/package.nix | 31 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/ca/cargo-sync-readme/package.nix
 
-diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index 37acb74f176a..662d0223535b 100644
---- a/pkgs/by-name/ru/ruffle/package.nix
-+++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -27,13 +27,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
--  version = "0.2.0-nightly-2025-12-12";
-+  version = "0.2.0-nightly-2025-12-19";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = "ruffle";
-     tag = lib.strings.removePrefix "0.2.0-" finalAttrs.version;
--    hash = "sha256-RLT0ba9FlqxE12RiIcOPIxbyUYJ3g/CH19SIR+bkLbE=";
-+    hash = "sha256-aqjtpmw7i6A9r/V4lWtlODT/0pZAV8EIrrCploMNlgU=";
-   };
- 
-   postPatch =
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-                        "OpenH264Version(${major}, ${minor}, ${patch})"
-     '';
- 
--  cargoHash = "sha256-WhkEmAJwf+jITSf0k5oszqGPOGekP0ExCpsN1vxCF6w=";
-+  cargoHash = "sha256-roiEEgc/eHoRZQQwp8LUo5iBmYcpz4SlD9Y1pcnksis=";
-   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
- 
-   env =
+diff --git a/pkgs/by-name/ca/cargo-sync-readme/package.nix b/pkgs/by-name/ca/cargo-sync-readme/package.nix
+deleted file mode 100644
+index 659e9844f56f..000000000000
+--- a/pkgs/by-name/ca/cargo-sync-readme/package.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-sync-readme";
+-  version = "1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "phaazon";
+-    repo = "cargo-sync-readme";
+-    tag = version;
+-    sha256 = "sha256-n9oIWblTTuXFFQFN6mpQiCH5N7yg5fAp8v9vpB5/DAo=";
+-  };
+-
+-  cargoHash = "sha256-A1LZKENNOcgUz6eacUo9WCKIZWA7dJa0zuZrgzRr/Js=";
+-
+-  meta = {
+-    description = "Cargo plugin that generates a Markdown section in your README based on your Rust documentation";
+-    mainProgram = "cargo-sync-readme";
+-    homepage = "https://github.com/phaazon/cargo-sync-readme";
+-    changelog = "https://github.com/phaazon/cargo-sync-readme/blob/${version}/CHANGELOG.md";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [
+-      b4dm4n
+-      matthiasbeyer
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6a29a1e02b88..c091833b3c3e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -385,6 +385,7 @@ mapAliases {
+   canonicalize-jars-hook = throw "'canonicalize-jars-hook' has been renamed to/replaced by 'stripJavaArchivesHook'"; # Converted to throw 2025-10-27
+   cardboard = throw "cardboard has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
+   cargo-espflash = throw "'cargo-espflash' has been renamed to/replaced by 'espflash'"; # Converted to throw 2025-10-27
++  cargo-sync-readme = throw "'cargo-sync-readme' has been removed because upstream 404s"; # Converted to throw 2025-12-18
+   cargonode = throw "'cargonode' has been removed due to lack of upstream maintenance"; # Added 2025-06-18
+   cask = throw "'cask' has been renamed to/replaced by 'emacs.pkgs.cask'"; # Converted to throw 2025-10-27
+   catalyst-browser = throw "'catalyst-browser' has been removed due to a lack of maintenance and not satisfying our security criteria for browsers."; # Added 2025-06-25
