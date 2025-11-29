@@ -1,19 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.22.11 -> 1.22.23
-Date: Sat, 29 Nov 2025 08:33:25 +0000
-Message-ID: <466107.r3520598159@nixpkgs.nixlore.dev>
-In-Reply-To: <466107@nixpkgs.nixlore.dev>
-References: <466107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.34.7 -> 2.35.3
+Date: Sat, 29 Nov 2025 08:36:49 +0000
+Message-ID: <466169.merged.1764405409@nixpkgs.nixlore.dev>
+In-Reply-To: <466169@nixpkgs.nixlore.dev>
+References: <466169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466107#pullrequestreview-3520598159
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+Merged into master as 9f63ad6e5c453beb3fcd0754875a9c4aeb3afefa.
