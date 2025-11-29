@@ -1,38 +1,28 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gnome-control-center:_49.2.1_=E2=86=92_49.2.2?=
-Date: Sat, 29 Nov 2025 12:26:04 +0000
-Message-ID: <466246.patch.59e12f615942@nixpkgs.nixlore.dev>
-In-Reply-To: <466246@nixpkgs.nixlore.dev>
-References: <466246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.34.2 -> 1.35.0
+Date: Sat, 29 Nov 2025 12:28:51 +0000
+Message-ID: <466181.c3591637925@nixpkgs.nixlore.dev>
+In-Reply-To: <466181@nixpkgs.nixlore.dev>
+References: <466181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466246/commits/59e12f6159427cada9b41ea3fb22f9c7384386d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466181#issuecomment-3591637925
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/49.2.1...49.2.2
-(cherry picked from commit 547ba391710e1eb129e1c6dd96c4128e07518105)
----
- pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nevivurn wants to merge this PR.
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 416794aef328..2c1419517a7b 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -76,11 +76,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "49.2.1";
-+  version = "49.2.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-T6tOmdR+Q8CoJ9/SRA2QjKX/JrwDxpcqy42cAWTOB2Q=";
-+    hash = "sha256-wjriINbBI30oWSXeeAHg42M4ucwai7UcLjfnFea1A60=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nevivurn is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
