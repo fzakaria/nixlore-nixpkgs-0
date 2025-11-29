@@ -1,27 +1,24 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noriskclient-launcher: init at 0.6.14
-Date: Sat, 29 Nov 2025 01:00:10 +0000
-Message-ID: <464650.rc2572698648@nixpkgs.nixlore.dev>
-In-Reply-To: <464650.patch.8784eec75174@nixpkgs.nixlore.dev>
-References: <464650@nixpkgs.nixlore.dev> <464650.patch.8784eec75174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: add setting openFirewall
+Date: Sat, 29 Nov 2025 01:02:31 +0000
+Message-ID: <464984.c3590766643@nixpkgs.nixlore.dev>
+In-Reply-To: <464984@nixpkgs.nixlore.dev>
+References: <464984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650#discussion_r2572698648
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464984#issuecomment-3590766643
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    desktop-file-edit \
-> +    --set-name "NoRiskClient Launcher" \
-> +    --set-comment "Launcher for NoRiskClient" \
-> +    --set-key="Categories" --set-value="Game" \
-> +    --set-key="Keywords" --set-value="nrc;minecraft;mc;" \
-> +    $out/share/applications/NoRisk\ Launcher.desktop
-> +  '';
+I would try to make this more universal. Because you can bind different components to different ports. As an example, my config looks like this:
 
-Can't we use `desktopItem` instead?
+```
+[web]
+bind to=127.0.0.1:19999=badges|dashboard|management|netdata.conf|registry 100.123.123.92:19996=streaming
+```
+
+A possible solution would be to read which ports are used, in my case `19999` and `19996`. 
+
+More info [here](https://learn.netdata.cloud/docs/netdata-agent/configuration/securing-agents/web-server-reference#examples).
