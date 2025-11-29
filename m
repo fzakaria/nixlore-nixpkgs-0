@@ -1,15 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i2pd: add tunnel type options
-Date: Thu, 27 Nov 2025 21:47:15 +0000
-Message-ID: <440542.closed.1764280035@nixpkgs.nixlore.dev>
-In-Reply-To: <440542@nixpkgs.nixlore.dev>
-References: <440542@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
+Date: Sat, 29 Nov 2025 08:46:05 +0000
+Message-ID: <440456.c3591479369@nixpkgs.nixlore.dev>
+In-Reply-To: <440456@nixpkgs.nixlore.dev>
+References: <440456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440542
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3591479369
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Jobset: https://hydra.nixos.org/jobset/nixpkgs/pr-440456-gcc15
