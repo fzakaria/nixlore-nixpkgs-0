@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 33.3.4 -> 33.3.5
-Date: Sat, 29 Nov 2025 22:30:23 +0000
-Message-ID: <466237.merged.1764455423@nixpkgs.nixlore.dev>
-In-Reply-To: <466237@nixpkgs.nixlore.dev>
-References: <466237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: 0.9.1 -> 0.9.3
+Date: Sat, 29 Nov 2025 22:37:27 +0000
+Message-ID: <466402.r3520858951@nixpkgs.nixlore.dev>
+In-Reply-To: <466402@nixpkgs.nixlore.dev>
+References: <466402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466237
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466402#pullrequestreview-3520858951
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f2fbd75f4cc7800e381ee0acfdd60d2f26a12ab.
+Approved.
+
+Reviewed-by: mourogurt <mourogurt@users.noreply.github.com>
