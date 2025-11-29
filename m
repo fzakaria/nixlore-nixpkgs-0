@@ -1,47 +1,50 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ranger: preConfigure -> postPatch, rearrange a little
-Date: Sat, 29 Nov 2025 11:31:03 +0000
-Message-ID: <466236.patch.3be9ae543320@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] ranger: 1.9.{3 - > 4}-unstable-2025-11-14, fix updateScript
+Date: Sat, 29 Nov 2025 11:31:04 +0000
+Message-ID: <466236.patch.11e3087acf7b@nixpkgs.nixlore.dev>
 In-Reply-To: <466236@nixpkgs.nixlore.dev>
 References: <466236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466236/commits/3be9ae5433207dc22d82ceb4225d50890b2c245a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466236/commits/11e3087acf7b33ae0d1086ebafcc6b85f4b2fa30
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+unstableGitUpdater incorrectly kept 1.9.3 tag, while 1.9.4 has existed
+for a year now
 ---
- pkgs/by-name/ra/ranger/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/ra/ranger/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
-index c78eed9d0e3c..f6b6b89f7bdd 100644
+index f6b6b89f7bdd..8beaf1154d5c 100644
 --- a/pkgs/by-name/ra/ranger/package.nix
 +++ b/pkgs/by-name/ra/ranger/package.nix
-@@ -60,12 +60,7 @@ python3Packages.buildPythonApplication {
-     ))
-   ];
+@@ -14,12 +14,12 @@
+   neoVimSupport ? true,
+   improvedEncodingDetection ? true,
+   rightToLeftTextSupport ? false,
+-  unstableGitUpdater,
++  nix-update-script,
+ }:
  
--  preConfigure = ''
--    ${lib.optionalString (highlight != null) ''
--      sed -i -e 's|^\s*highlight\b|${highlight}/bin/highlight|' \
--        ranger/data/scope.sh
--    ''}
--
-+  postPatch = ''
-     substituteInPlace ranger/__init__.py \
-       --replace "DEFAULT_PAGER = 'less'" "DEFAULT_PAGER = '${lib.getBin less}/bin/less'"
+ python3Packages.buildPythonApplication {
+   pname = "ranger";
+-  version = "1.9.3-unstable-2025-11-14";
++  version = "1.9.4-unstable-2025-11-14";
+   pyproject = true;
  
-@@ -74,6 +69,10 @@ python3Packages.buildPythonApplication {
-       --replace /usr/share $out/share \
-       --replace "#set preview_script ~/.config/ranger/scope.sh" "set preview_script $out/share/doc/ranger/config/scope.sh"
-   ''
-+  + lib.optionalString (highlight != null) ''
-+    sed -i -e 's|^\s*highlight\b|${highlight}/bin/highlight|' \
-+      ranger/data/scope.sh
-+  ''
-   + lib.optionalString imagePreviewSupport ''
-     substituteInPlace ranger/ext/img_display.py \
-       --replace /usr/lib/w3m ${w3m}/libexec/w3m
+   src = fetchFromGitHub {
+@@ -82,7 +82,9 @@ python3Packages.buildPythonApplication {
+       --replace "set preview_images false" "set preview_images true"
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
+ 
+   meta = {
+     description = "File manager with minimalistic curses interface";
