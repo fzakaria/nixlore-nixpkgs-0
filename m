@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcp_wrappers: 7.6.q-33 -> 7.6.q-36 and fetch patches from salsa
-Date: Sat, 29 Nov 2025 05:43:07 +0000
-Message-ID: <465685.rc2572821228@nixpkgs.nixlore.dev>
-In-Reply-To: <465685.rc2572457457@nixpkgs.nixlore.dev>
-References: <465685@nixpkgs.nixlore.dev> <465685.rc2572457457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pspy: init at 1.2.1
+Date: Sat, 29 Nov 2025 07:18:10 +0000
+Message-ID: <465624.c3591093198@nixpkgs.nixlore.dev>
+In-Reply-To: <465624@nixpkgs.nixlore.dev>
+References: <465624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465685#discussion_r2572821228
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624#issuecomment-3591093198
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tc/tcp_wrappers/package.nix b/pkgs/by-name/tc/tcp_wrappers/package.nix
-> @@ -1,34 +1,38 @@
-> [...]
->    pname = "tcp-wrappers";
->    version = "${vanillaVersion}-${patchLevel}";
->  
->    src = fetchurl {
-> -    url = "mirror://debian/pool/main/t/tcp-wrappers/tcp-wrappers_${vanillaVersion}.orig.tar.gz";
-> -    sha256 = "0p9ilj4v96q32klavx0phw9va21fjp8vpk11nbh6v2ppxnnxfhwm";
-> +    url = "http://ftp.porcupine.org/pub/security/tcp_wrappers_7.6.tar.gz";
-> +    sha256 = "sha256-lUPXre33im3gsiHMu9GVLgi1E4cX9K3oFAObtImkMV0=";
+## `nixpkgs-review` result
 
-@conatsera Mind making this change? Then I'll merge.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465624`
+Commit: `f42829a8f34e8d6cf3f101c11cb8c01ed5665f1e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pspy
