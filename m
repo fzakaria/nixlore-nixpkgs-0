@@ -1,21 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Luke Bailey" <baileylu@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] buildMix, mixRelease: Default to `__darwinAllowLocalNetworking = true`
-Date: Sat, 29 Nov 2025 04:10:51 +0000
-Message-ID: <466154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildMix: Default to allowing local networking on darwin
+Date: Sat, 29 Nov 2025 04:10:52 +0000
+Message-ID: <466154.patch.91588380c580@nixpkgs.nixlore.dev>
+In-Reply-To: <466154@nixpkgs.nixlore.dev>
+References: <466154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466154/commits/91588380c58073455ba3bc7b4b23b64f416d0d48
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466015.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 185c1b5de96cc60149a6e89b9ecd50e19a7ae886)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466154
-base-commit: 2d56b0f7958e483d0584a388f8f084af6af85646
+ pkgs/development/beam-modules/build-mix.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+index b8b365cdf01d..d9ff7d120588 100644
+--- a/pkgs/development/beam-modules/build-mix.nix
++++ b/pkgs/development/beam-modules/build-mix.nix
+@@ -57,6 +57,8 @@ let
+         MIX_DEBUG = if enableDebugInfo then 1 else 0;
+         HEX_OFFLINE = 1;
+ 
++        __darwinAllowLocalNetworking = true;
++
+         ERL_COMPILER_OPTIONS =
+           let
+             options = erlangCompilerOptions ++ lib.optionals erlangDeterministicBuilds [ "deterministic" ];
