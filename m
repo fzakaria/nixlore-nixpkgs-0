@@ -1,50 +1,104 @@
-From: "Jaco Malan" <jacomalan.12@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: 1.2.63.394.g126b0d89 -> 1.2.74.477.g3be53afe
-Date: Sat, 29 Nov 2025 22:56:44 +0000
-Message-ID: <466409.patch.5dc4457c801e@nixpkgs.nixlore.dev>
-In-Reply-To: <466409@nixpkgs.nixlore.dev>
-References: <466409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain: disable flaky, load-sensitive tests
+Date: Sat, 29 Nov 2025 22:56:46 +0000
+Message-ID: <466406.c3592005397@nixpkgs.nixlore.dev>
+In-Reply-To: <466406@nixpkgs.nixlore.dev>
+References: <466406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466409/commits/5dc4457c801e8c2fe74524cb390cab1639795a68
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466406#issuecomment-3592005397
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b681aee6a962eae3d56629f0601b90ba1d7f0bf5)
----
- pkgs/by-name/sp/spotify/linux.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
-index d9d0e807f3fc..5059ce54c8f2 100644
---- a/pkgs/by-name/sp/spotify/linux.nix
-+++ b/pkgs/by-name/sp/spotify/linux.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.2.63.394.g126b0d89";
-+  version = "1.2.74.477.g3be53afe";
- 
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "88";
-+  rev = "89";
- 
-   # fetch from snapcraft instead of the debian repository most repos fetch from.
-   # That is a bit more cumbersome. But the debian repository only keeps the last
-@@ -126,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchurl {
-     name = "spotify-${finalAttrs.version}-${finalAttrs.rev}.snap";
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${finalAttrs.rev}.snap";
--    hash = "sha512-3Jk2YDXSKGJ8hGATGMt8KbOQul1VK/YApmq5j/BWBPjzRVn/j9etzIsYMWCFjpWf4KSvlrZnKuq3gL6SRyDsUA==";
-+    hash = "sha512-mn1w/Ylt9weFgV67tB435CoF2/4V+F6gu1LUXY07J6m5nxi1PCewHNFm8/11qBRO/i7mpMwhcRXaiv0HkFAjYA==";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466406`
+Commit: `8f8f44da82eaaad0fb3d05ddc8ff473eb4f7e3ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 78 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.langchain
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-classic
+- python312Packages.langchain-classic.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph-checkpoint-mongodb
+- python312Packages.langgraph-checkpoint-mongodb.dist
+- python312Packages.langgraph-store-mongodb
+- python312Packages.langgraph-store-mongodb.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.torchtune
+- python312Packages.torchtune.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
