@@ -1,19 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: victorialogs
-Date: Sat, 29 Nov 2025 15:48:33 +0000
-Message-ID: <466261.c3591764372@nixpkgs.nixlore.dev>
-In-Reply-To: <466261@nixpkgs.nixlore.dev>
-References: <466261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.meta.release-packagePlatforms: regenerate
+Date: Sat, 29 Nov 2025 15:48:48 +0000
+Message-ID: <466297.c3591764516@nixpkgs.nixlore.dev>
+In-Reply-To: <466297@nixpkgs.nixlore.dev>
+References: <466297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466261#issuecomment-3591764372
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466297#issuecomment-3591764516
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to switch explicitly to 1.25 go version (124 is default on 25.05), like done in Victoriametrics already.
-
-Likely i broke that with the last PR that removed the to greedy go.mod patch with just patching the go patch version. 
-
-I'll provide a pr later (if no one else is faster)
+I did the same as https://github.com/NixOS/nixpkgs/commit/684545ccdafdcd88c11e3f7c3d0d1b5379f31688, so that Hydra would provide a cached / binary package for `kdenlive`.
