@@ -1,59 +1,58 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.weasel: fix dependency conflict caused by typer-slim
-Date: Sat, 29 Nov 2025 13:00:24 +0000
-Message-ID: <466257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.weasel: fix dependency conflict caused by typer-slim
+Date: Sat, 29 Nov 2025 13:00:25 +0000
+Message-ID: <466257.patch.6090e0cca462@nixpkgs.nixlore.dev>
+In-Reply-To: <466257@nixpkgs.nixlore.dev>
+References: <466257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466257/commits/6090e0cca4623c361395025077190266e791a5b7
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package python3Packages.spacy could not be build due to a conflict between `typer` and `typer-slim`.
+The package python3Packages.spacy could not be build due to a conflict
+between `typer` and `typer-slim`.
 
-This originates from `weasel` requiring `typer-slim`, whole other dependencies depend on `typer` - and both using the same namespace, with the later providing more functionnalities.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/464762
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This originates from `weasel` requiring `typer-slim`, whole other
+dependencies depend on `typer` - and both using the same namespace,
+with the later providing more functionnalities.
 ---
+ pkgs/development/python-modules/weasel/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466257
-base-commit: 86e6a31f23fc388900f61b00fa5a7e40a2d8525e
+diff --git a/pkgs/development/python-modules/weasel/default.nix b/pkgs/development/python-modules/weasel/default.nix
+index aedf6e86ea44..9b6a43ea243c 100644
+--- a/pkgs/development/python-modules/weasel/default.nix
++++ b/pkgs/development/python-modules/weasel/default.nix
+@@ -14,7 +14,7 @@
+   requests,
+   smart-open,
+   srsly,
+-  typer-slim,
++  typer,
+   wasabi,
+ 
+   # tests
+@@ -35,6 +35,11 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
++  postPatch = ''
++    substituteInPlace setup.cfg requirements.txt \
++      --replace "typer-slim" "typer"
++  '';
++
+   dependencies = [
+     cloudpathlib
+     confection
+@@ -43,7 +48,7 @@ buildPythonPackage rec {
+     requests
+     smart-open
+     srsly
+-    typer-slim
++    typer
+     wasabi
+   ];
+ 
