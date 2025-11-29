@@ -1,34 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: remove unused dependency from httpcore
-Date: Sat, 29 Nov 2025 18:36:31 +0000
-Message-ID: <466339.patch.ea34eac61bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <466339@nixpkgs.nixlore.dev>
-References: <466339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.25.6 -> 0.25.7
+Date: Sat, 29 Nov 2025 18:38:46 +0000
+Message-ID: <466288.merged.1764441526@nixpkgs.nixlore.dev>
+In-Reply-To: <466288@nixpkgs.nixlore.dev>
+References: <466288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466339/commits/ea34eac61bf8d9463b03d74bd9559f9f3d759972
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466288
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build of ceph and can be reverted once
-https://github.com/NixOS/nixpkgs/pull/462435 reaches master.
----
- pkgs/by-name/ce/ceph/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ce/ceph/package.nix b/pkgs/by-name/ce/ceph/package.nix
-index e2b1d67d4759..64ee3416ed82 100644
---- a/pkgs/by-name/ce/ceph/package.nix
-+++ b/pkgs/by-name/ce/ceph/package.nix
-@@ -321,6 +321,9 @@ let
-           };
-         });
- 
-+        httpcore = super.httpcore.overridePythonAttrs (old: {
-+          nativeCheckInputs = lib.remove self.pproxy old.nativeCheckInputs;
-+        });
-       };
-   };
- 
+Merged into master as 7ef35a9f3abb638647d68b10cccae549094b8054.
