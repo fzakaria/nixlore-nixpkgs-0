@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: remove unused dependency from httpcore
-Date: Sat, 29 Nov 2025 20:16:09 +0000
-Message-ID: <466339.merged.1764447369@nixpkgs.nixlore.dev>
-In-Reply-To: <466339@nixpkgs.nixlore.dev>
-References: <466339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ceph: remove unused dependency from httpcore
+Date: Sat, 29 Nov 2025 20:16:41 +0000
+Message-ID: <466357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466339
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d838d6315aa9b0839b97f856503d6d2c7100d4b0.
+Bot-based backport to `release-25.11`, triggered by a label in #466339.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466357
+base-commit: 953e37fdeda2436431f00f5b7d65144455244b61
