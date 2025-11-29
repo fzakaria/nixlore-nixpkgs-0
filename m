@@ -1,17 +1,15 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winboat: 0.8.7 -> 0.9.0
-Date: Sat, 29 Nov 2025 08:32:52 +0000
-Message-ID: <465805.r3520598037@nixpkgs.nixlore.dev>
-In-Reply-To: <465805@nixpkgs.nixlore.dev>
-References: <465805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mesa: 25.3.0 -> 25.2.6
+Date: Sat, 29 Nov 2025 08:53:19 +0000
+Message-ID: <466009.merged.1764406399@nixpkgs.nixlore.dev>
+In-Reply-To: <466009@nixpkgs.nixlore.dev>
+References: <466009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465805#pullrequestreview-3520598037
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466009
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rexcrazy804 <Rexcrazy804@users.noreply.github.com>
+Merged into release-25.11 as 9561691c9f450fad7c3526916e1c4f44be0d1192.
