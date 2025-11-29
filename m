@@ -1,27 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] webcamize: init at 2.0.1
-Date: Sat, 29 Nov 2025 10:00:19 +0000
-Message-ID: <466081.rc2572928539@nixpkgs.nixlore.dev>
-In-Reply-To: <466081.patch.dbee94c36d52@nixpkgs.nixlore.dev>
-References: <466081@nixpkgs.nixlore.dev> <466081.patch.dbee94c36d52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.odc-stac: 0.4.0 -> 0.4.1
+Date: Sat, 29 Nov 2025 10:00:30 +0000
+Message-ID: <466078.merged.1764410430@nixpkgs.nixlore.dev>
+In-Reply-To: <466078@nixpkgs.nixlore.dev>
+References: <466078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466081#discussion_r2572928539
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466078
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webcamize/package.nix b/pkgs/by-name/we/webcamize/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    ffmpeg
-> +    libgphoto2
-> +    kmod
-> +  ];
-> +
-> +  enableParallelBuilding = true;
-
-I don't see what can be parallel here, this project is a single .c file
+Merged into master as 5b2971ed725b6dfbcae6cf1f2412c9eb473212ce.
