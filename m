@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymupdf: disable tests that fail on Darwin, adopt
-Date: Sat, 29 Nov 2025 12:59:05 +0000
-Message-ID: <466035.c3591657478@nixpkgs.nixlore.dev>
-In-Reply-To: <466035@nixpkgs.nixlore.dev>
-References: <466035@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: olive-editor
+Date: Sat, 29 Nov 2025 13:05:31 +0000
+Message-ID: <465896.c3591661630@nixpkgs.nixlore.dev>
+In-Reply-To: <465896@nixpkgs.nixlore.dev>
+References: <465896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466035#issuecomment-3591657478
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465896#issuecomment-3591661630
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, does the UI work outside of the build environment on darwin?
+Well, it's supposed to return at some point https://www.patreon.com/posts/olive-march-2025-123511787 but I'm not sure when😅
+
+(This banner about "olive will return" has been for a few months btw)
