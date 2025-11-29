@@ -1,34 +1,21 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/commits: clarify commit hash not found message
-Date: Sat, 29 Nov 2025 10:46:43 +0000
-Message-ID: <466218.patch.7352220d2175@nixpkgs.nixlore.dev>
-In-Reply-To: <466218@nixpkgs.nixlore.dev>
-References: <466218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/commits: clarify commit hash not found message
+Date: Sat, 29 Nov 2025 10:46:55 +0000
+Message-ID: <466219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466218/commits/7352220d217567f5e6a7b58e681eaaf15b8b1f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466219
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per matrix.
+Bot-based backport to `release-25.11`, triggered by a label in #466088.
 
-(cherry picked from commit 3b4575c8c969a2c81783b6ba1bb6c0aa27926d9e)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- ci/github-script/commits.js | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
-index 241bc95ee1b5..91cfe00fa58c 100644
---- a/ci/github-script/commits.js
-+++ b/ci/github-script/commits.js
-@@ -46,7 +46,7 @@ module.exports = async ({ github, context, core, dry, cherryPicks }) => {
-           sha,
-           commit,
-           severity: 'warning',
--          message: `Couldn't locate original commit hash in message of ${sha}.`,
-+          message: `Couldn't locate the cherry-picked commit's hash in the commit message of ${sha}.`,
-           type: 'no-commit-hash',
-         }
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/466219
+base-commit: 384f05fd5d8b22683c44c025612bedcc0216643a
