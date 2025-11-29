@@ -1,30 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.django-filer: add meta.changelog
-Date: Sat, 29 Nov 2025 16:17:35 +0000
-Message-ID: <466305.patch.ec479bf5ec4c@nixpkgs.nixlore.dev>
-In-Reply-To: <466305@nixpkgs.nixlore.dev>
-References: <466305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comet-gog: add comet-gog_heroic variant
+Date: Sat, 29 Nov 2025 16:18:55 +0000
+Message-ID: <466302.c3591782156@nixpkgs.nixlore.dev>
+In-Reply-To: <466302@nixpkgs.nixlore.dev>
+References: <466302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466305/commits/ec479bf5ec4cb7859d85a1184d025dc61e597ee6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466302#issuecomment-3591782156
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-filer/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-filer/default.nix b/pkgs/development/python-modules/django-filer/default.nix
-index 3981823ce144..4642e9302cbd 100644
---- a/pkgs/development/python-modules/django-filer/default.nix
-+++ b/pkgs/development/python-modules/django-filer/default.nix
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = {
-+    changelog = "https://github.com/django-cms/django-filer/blob/${src.tag}/CHANGELOG.rst";
-     description = "File management application for Django";
-     homepage = "https://github.com/django-cms/django-filer";
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466302`
+Commit: [`3451b2ce4a00cbee40930a7e0c86894a64187c20`](https://github.com/NixOS/nixpkgs/commit/3451b2ce4a00cbee40930a7e0c86894a64187c20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3451b2ce4a00cbee40930a7e0c86894a64187c20..pull/466302/head))
+Merge: [`ae76962380e415fc43061bb9d702f6dfff01d0fe`](https://github.com/NixOS/nixpkgs/commit/ae76962380e415fc43061bb9d702f6dfff01d0fe)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19786250130
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
