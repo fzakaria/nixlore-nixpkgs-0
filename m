@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2025-11-14 -> 0-unstable-2025-11-28
-Date: Sat, 29 Nov 2025 22:21:55 +0000
-Message-ID: <466347.merged.1764454915@nixpkgs.nixlore.dev>
-In-Reply-To: <466347@nixpkgs.nixlore.dev>
-References: <466347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iqtree: 2.3.6 -> 3.0.1
+Date: Sat, 29 Nov 2025 22:24:35 +0000
+Message-ID: <466377.closed.1764455075@nixpkgs.nixlore.dev>
+In-Reply-To: <466377@nixpkgs.nixlore.dev>
+References: <466377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466347
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466377
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78303525f21eaa985a866a31eb974f3c91fd4859.
+Closed without merging.
