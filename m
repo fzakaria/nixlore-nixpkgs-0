@@ -1,27 +1,51 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: init at 0.1.0
-Date: Sat, 29 Nov 2025 18:05:43 +0000
-Message-ID: <464310.rc2573122394@nixpkgs.nixlore.dev>
-In-Reply-To: <464310.patch.b5a14a5c660a@nixpkgs.nixlore.dev>
-References: <464310@nixpkgs.nixlore.dev> <464310.patch.b5a14a5c660a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.74.0 -> 1.80.4
+Date: Sat, 29 Nov 2025 18:07:53 +0000
+Message-ID: <464267.c3591842586@nixpkgs.nixlore.dev>
+In-Reply-To: <464267@nixpkgs.nixlore.dev>
+References: <464267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464310#discussion_r2573122394
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464267#issuecomment-3591842586
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    # git tag -d v0.1.0
-> +    # git tag -a v0.1.0 -m "Release v0.1.0 - Initial nixpkgs submission"
-> +    # git push origin --delete v0.1.0
-> +    # git push origin v0.1.0
-> +    # https://github.com/douzebis/yb/releases/new
-> +    # To be calculated with:
-> +    # nix-prefetch-url --unpack https://github.com/douzebis/yb/archive/v0.1.0.tar.gz
-> +    # Then: nix hash to-sri --type sha256 ...
+## `nixpkgs-review` result
 
-I don't think this is needed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 464267`
+Commit: [`9aaa1e4cc078ab899ed4d172a498631c29ba32ca`](https://github.com/NixOS/nixpkgs/commit/9aaa1e4cc078ab899ed4d172a498631c29ba32ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9aaa1e4cc078ab899ed4d172a498631c29ba32ca..pull/464267/head))
+Merge: [`2e4180665f560caa9d80dfea5a9d8857b4aea0f0`](https://github.com/NixOS/nixpkgs/commit/2e4180665f560caa9d80dfea5a9d8857b4aea0f0)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/19787294488
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- glab
