@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.85.9 -> 2.86.5
-Date: Sat, 29 Nov 2025 17:27:29 +0000
-Message-ID: <466321.patch.e053936e710c@nixpkgs.nixlore.dev>
-In-Reply-To: <466321@nixpkgs.nixlore.dev>
-References: <466321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.trio: 0.31.0 -> 0.32.0; python3Packages.anyio: 4.11.0 -> 4.12.0
+Date: Sat, 29 Nov 2025 17:31:40 +0000
+Message-ID: <466315.merged.1764437500@nixpkgs.nixlore.dev>
+In-Reply-To: <466315@nixpkgs.nixlore.dev>
+References: <466315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466321/commits/e053936e710c7a42600fb5b03c2818845ba5d872
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466315
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index 0d6ec42ad0ec..b290d4bccc5b 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.85.9";
-+  version = "2.86.5";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-RBHak1YAUUV0Kb3CejEXh49WDDAaBpxavOUqELRVdrs=";
-+    hash = "sha256-0r73id/Yy9CrLM56x66iJtzrC7WCC/VSA+rRKiz9cDk=";
-   };
- 
-   postPatch = ''
+Merged into staging as 4882932c783b489e900aab30c069348798eeeb48.
