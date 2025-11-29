@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[25.11]_python313Packages.vxi11:_disable_for_py?= =?utf-8?q?thon_=E2=89=A53.13?=
-Date: Sat, 29 Nov 2025 01:14:55 +0000
-Message-ID: <465971.merged.1764378895@nixpkgs.nixlore.dev>
-In-Reply-To: <465971@nixpkgs.nixlore.dev>
-References: <465971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.101.1 -> 1.102.2
+Date: Sat, 29 Nov 2025 01:26:29 +0000
+Message-ID: <465876.c3590780339@nixpkgs.nixlore.dev>
+In-Reply-To: <465876@nixpkgs.nixlore.dev>
+References: <465876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465971
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465876#issuecomment-3590780339
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ed7e12ae967632a56433554bd20e424fca13db07.
+@NixOS/nixpkgs-merge-bot merge
