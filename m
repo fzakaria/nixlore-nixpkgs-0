@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] eslint: 9.20.0 -> 9.39.1
-Date: Sat, 29 Nov 2025 14:10:22 +0000
-Message-ID: <465969.c3591703450@nixpkgs.nixlore.dev>
-In-Reply-To: <465969@nixpkgs.nixlore.dev>
-References: <465969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spacetimedb: 1.5.0 -> 1.10.0, add nix-update-script
+Date: Sat, 29 Nov 2025 14:26:14 +0000
+Message-ID: <465769.merged.1764426374@nixpkgs.nixlore.dev>
+In-Reply-To: <465769@nixpkgs.nixlore.dev>
+References: <465769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465969#issuecomment-3591703450
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465769
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there seems to be a merge conflict now?
+Merged into master as 2f3951a7f05ac5fbc81708a2ce8ad84f225a003a.
