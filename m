@@ -1,27 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uzdoom: init at 4.14.3
-Date: Sun, 30 Nov 2025 01:52:53 +0000
-Message-ID: <466404.rc2573293480@nixpkgs.nixlore.dev>
-In-Reply-To: <466404.patch.109b32fd3757@nixpkgs.nixlore.dev>
-References: <466404@nixpkgs.nixlore.dev> <466404.patch.109b32fd3757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] calligraplan: fix build for CMake 4
+Date: Sun, 30 Nov 2025 01:52:55 +0000
+Message-ID: <466453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404#discussion_r2573293480
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uz/uzdoom/package.nix b/pkgs/by-name/uz/uzdoom/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    (lib.cmakeBool "DYN_OPENAL" false)
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    (lib.cmakeBool "HAVE_VULKAN" true)
-> +    (lib.cmakeBool "HAVE_GLES2" false)
-> +  ];
-> +
-> +  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Bot-based backport to `release-25.11`, triggered by a label in #466300.
 
-`runHook`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466453
+base-commit: 42c41ebb7e3dab1794355558b4fc732d0dd494ad
