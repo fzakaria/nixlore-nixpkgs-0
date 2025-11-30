@@ -1,13 +1,13 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
-Date: Sun, 30 Nov 2025 14:03:22 +0000
-Message-ID: <464965.rc2573674812@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 14:05:33 +0000
+Message-ID: <464965.rc2573676826@nixpkgs.nixlore.dev>
 In-Reply-To: <464965.rc2572960044@nixpkgs.nixlore.dev>
 References: <464965@nixpkgs.nixlore.dev> <464965.rc2572960044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#discussion_r2573674812
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#discussion_r2573676826
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      patchelf --replace-needed libjpeg.so.8 libjpeg.so $fname
 > +    done
 
-:(
-https://github.com/user-attachments/assets/ae2fbccb-d1b2-4db9-add8-14f74a609bea
+I got passed that part by providing libjpeg8
