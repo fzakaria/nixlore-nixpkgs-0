@@ -1,29 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gbinder-python: 1.1.2 -> 1.3.0, waydroid: 1.5.4 -> 1.6.0, nixos/waydroid: fix systemd service
-Date: Sun, 30 Nov 2025 08:35:32 +0000
-Message-ID: <466506.rc2573512507@nixpkgs.nixlore.dev>
-In-Reply-To: <466506.patch.593bd0d9bbee@nixpkgs.nixlore.dev>
-References: <466506@nixpkgs.nixlore.dev> <466506.patch.593bd0d9bbee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vacuum-tube: 1.4.0 -> 1.4.1
+Date: Sun, 30 Nov 2025 08:36:05 +0000
+Message-ID: <466501.merged.1764491765@nixpkgs.nixlore.dev>
+In-Reply-To: <466501@nixpkgs.nixlore.dev>
+References: <466501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466506#discussion_r2573512507
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466501
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gbinder-python/default.nix b/pkgs/development/python-modules/gbinder-python/default.nix
-> @@ -10,14 +10,14 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "gbinder-python";
-> -  version = "1.1.2";
-> +  version = "1.3.0";
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "erfanoabdi";
-
-```suggestion
-    owner = "waydroid";
-```
+Merged into release-25.11 as 54f09efd2ca0dd5bb9c5fafc89573ab3ac44701d.
