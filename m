@@ -1,32 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babeldoc: init at 0.5.22
-Date: Sun, 30 Nov 2025 05:23:05 +0000
-Message-ID: <466475.rc2573365757@nixpkgs.nixlore.dev>
-In-Reply-To: <466475.r3520953737@nixpkgs.nixlore.dev>
-References: <466475@nixpkgs.nixlore.dev> <466475.r3520953737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages: discourage in documentation
+Date: Sun, 30 Nov 2025 05:23:12 +0000
+Message-ID: <466477.merged.1764480192@nixpkgs.nixlore.dev>
+In-Reply-To: <466477@nixpkgs.nixlore.dev>
+References: <466477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466475#discussion_r2573365757
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466477
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/babeldoc/default.nix b/pkgs/development/python-modules/babeldoc/default.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +  rtree,
-> +  chardet,
-> +  scipy,
-> +  uharfbuzz,
-> +  scikit-learn,
-> +}:
-> +
-> +buildPythonPackage rec {
-
-```suggestion
-buildPythonApplication rec {
-```
-and move to `pkgs/by-name`:
-
-> All APIs of BabelDOC should be considered as internal APIs, and any direct use of BabelDOC is not supported.
+Merged into master as a8b4c5ba87636b2f70d163e64f9b4dbf10012b4f.
