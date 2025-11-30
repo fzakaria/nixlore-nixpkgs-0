@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] bottles-unwrapped: 52.1 -> 60.1
-Date: Sun, 30 Nov 2025 02:58:00 +0000
-Message-ID: <466447.c3592137179@nixpkgs.nixlore.dev>
-In-Reply-To: <466447@nixpkgs.nixlore.dev>
-References: <466447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-11-22 -> 0-unstable-2025-11-29
+Date: Sun, 30 Nov 2025 03:03:02 +0000
+Message-ID: <466360.merged.1764471782@nixpkgs.nixlore.dev>
+In-Reply-To: <466360@nixpkgs.nixlore.dev>
+References: <466360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466447#issuecomment-3592137179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466360
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gliczy is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into master as 80a73db165ab60040cb5789a7cc8fe58cee2606b.
