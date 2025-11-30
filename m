@@ -1,58 +1,34 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.postgis: build with upgrade scripts
-Date: Sun, 30 Nov 2025 19:05:25 +0000
-Message-ID: <466634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.postgis: build with upgrade scripts
+Date: Sun, 30 Nov 2025 19:05:26 +0000
+Message-ID: <466634.patch.ade59e6aa395@nixpkgs.nixlore.dev>
+In-Reply-To: <466634@nixpkgs.nixlore.dev>
+References: <466634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466634/commits/ade59e6aa395cd2dc95a49f7e02d0d2cb910e219
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Build PostGIS with upgrade scripts such as postgis--3.5.3--ANY.sql which
 are mandatory for upgrades between versions.
 
 Closes #466292
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/sql/postgresql/ext/postgis.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466634
-base-commit: 1d04e25433f7a0b82c33ad2548b0bd94eee844c2
+diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+index 2ca28f659af8..00020e77f0b5 100644
+--- a/pkgs/servers/sql/postgresql/ext/postgis.nix
++++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
+@@ -99,7 +99,6 @@ postgresqlBuildExtension (finalAttrs: {
+       isCross = stdenv.hostPlatform.config != stdenv.buildPlatform.config;
+     in
+     [
+-      (lib.enableFeature false "extension-upgrades-install")
+       (lib.withFeatureAs true "pgconfig" "${postgresql.pg_config}/bin/pg_config")
+       (lib.withFeatureAs true "gdalconfig" "${gdal}/bin/gdal-config")
+       (lib.withFeatureAs true "jsondir" (lib.getDev json_c))
