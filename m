@@ -1,17 +1,19 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: olive-editor
-Date: Sun, 30 Nov 2025 10:56:09 +0000
-Message-ID: <465896.c3592448942@nixpkgs.nixlore.dev>
-In-Reply-To: <465896@nixpkgs.nixlore.dev>
-References: <465896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.3 -> 3.1.4
+Date: Sun, 30 Nov 2025 11:23:52 +0000
+Message-ID: <466021.r3521244461@nixpkgs.nixlore.dev>
+In-Reply-To: <466021@nixpkgs.nixlore.dev>
+References: <466021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465896#issuecomment-3592448942
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466021#pullrequestreview-3521244461
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hahahahaha you kinda got a point there indeed
+Approved.
 
-Well I guess I could use flowblade in the meantime (or would be cool if the developers joined efforts) or something
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
