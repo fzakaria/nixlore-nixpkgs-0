@@ -1,55 +1,64 @@
-From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
+From: "Alexandru Tocar" <alexandru.tocar@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-black-simplicity: init at 0-unstable-2021-11-23
-Date: Sun, 30 Nov 2025 20:42:30 +0000
-Message-ID: <466654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-black-simplicity: init at 0-unstable-2021-11-23
+Date: Sun, 30 Nov 2025 20:42:31 +0000
+Message-ID: <466654.patch.f1c7af744de1@nixpkgs.nixlore.dev>
+In-Reply-To: <466654@nixpkgs.nixlore.dev>
+References: <466654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466654/commits/f1c7af744de101879fffa86074d69596ee7998e2
 X-GitHub-Login: alexandrutocar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Black-Simplicity](https://github.com/fuzakebito/fcitx5-Black-Simplicity).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../fc/fcitx5-black-simplicity/package.nix    | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/fc/fcitx5-black-simplicity/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466654
-base-commit: 607238847a45ae85f72466beb9d027f3c5a4aa1f
+diff --git a/pkgs/by-name/fc/fcitx5-black-simplicity/package.nix b/pkgs/by-name/fc/fcitx5-black-simplicity/package.nix
+new file mode 100644
+index 000000000000..7aaf641ee0dc
+--- /dev/null
++++ b/pkgs/by-name/fc/fcitx5-black-simplicity/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  unstableGitUpdater,
++}:
++stdenvNoCC.mkDerivation {
++  pname = "fcitx5-black-simplicity";
++  version = "0-unstable-2021-11-23";
++
++  src = fetchFromGitHub {
++    owner = "fuzakebito";
++    repo = "fcitx5-Black-Simplicity";
++    rev = "27e279c4e4f1c2318b19360367a0b9a5ef83efbb";
++    hash = "sha256-XWnYaUBwXDJwy4n37WKW3DEKkUdUEOFvR/8v5ibF96k=";
++  };
++
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -pv $out/share/fcitx5/themes/
++    cp -rv ./Black-Simplicity/ $out/share/fcitx5/themes/
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = with lib; {
++    description = "Monochrome skin that gives a simpler look to fcitx5";
++    homepage = "https://github.com/fuzakebito/fcitx5-Black-Simplicity";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ alexandrutocar ];
++    platforms = platforms.all;
++  };
++}
