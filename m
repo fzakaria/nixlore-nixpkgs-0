@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Granddave" <Granddave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop matthewbauer
-Date: Sun, 30 Nov 2025 06:33:15 +0000
-Message-ID: <462219.c3592276444@nixpkgs.nixlore.dev>
-In-Reply-To: <462219@nixpkgs.nixlore.dev>
-References: <462219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aegis-rs: init at 0.5.0
+Date: Sun, 30 Nov 2025 10:45:57 +0000
+Message-ID: <462318.c3592442960@nixpkgs.nixlore.dev>
+In-Reply-To: <462318@nixpkgs.nixlore.dev>
+References: <462318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462219#issuecomment-3592276444
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462318#issuecomment-3592442960
+X-GitHub-Login: Granddave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following this PR, I just removed matthewbauer from `emacs` team https://github.com/orgs/NixOS/teams/emacs.
+@chillcicada 
+Thanks for the guidance, fixes are pushed :+1:
+Anything other improvements you would suggest?
