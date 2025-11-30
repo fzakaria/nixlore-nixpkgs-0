@@ -1,15 +1,28 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openshot-qt: depends on (insecure) "qtwebengine-5.15.19", inhibits upgrade to 25.11
-Date: Sun, 30 Nov 2025 22:57:51 +0000
-Message-ID: <466670.closed.1764543471@nixpkgs.nixlore.dev>
-In-Reply-To: <466670@nixpkgs.nixlore.dev>
-References: <466670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lubelogger: 1.5.4 -> 1.5.5
+Date: Sun, 30 Nov 2025 23:00:16 +0000
+Message-ID: <466671.c3593758085@nixpkgs.nixlore.dev>
+In-Reply-To: <466671@nixpkgs.nixlore.dev>
+References: <466671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466670
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466671#issuecomment-3593758085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@Lyndeno wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Lyndeno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Lyndeno is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
