@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: 0.9.1 -> 0.9.3
-Date: Sun, 30 Nov 2025 22:16:02 +0000
-Message-ID: <466402.merged.1764540962@nixpkgs.nixlore.dev>
-In-Reply-To: <466402@nixpkgs.nixlore.dev>
-References: <466402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typer: use mkPythonMetaPackage
+Date: Sun, 30 Nov 2025 22:42:35 +0000
+Message-ID: <466482.r3522574754@nixpkgs.nixlore.dev>
+In-Reply-To: <466482@nixpkgs.nixlore.dev>
+References: <466482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466402
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466482#pullrequestreview-3522574754
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d40588681d6d52260d81d80ea3f1e96315aefd68.
+Approved.
+
+First time I hear about `mkPythonMetaPackage`. LGTM!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
