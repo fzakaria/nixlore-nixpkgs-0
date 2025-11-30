@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecspresso: 2.6.4 -> 2.6.5
-Date: Sat, 29 Nov 2025 23:56:07 +0000
-Message-ID: <465958.merged.1764460567@nixpkgs.nixlore.dev>
-In-Reply-To: <465958@nixpkgs.nixlore.dev>
-References: <465958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.93.10 -> 0.93.11
+Date: Sun, 30 Nov 2025 00:08:17 +0000
+Message-ID: <465992.c3592042793@nixpkgs.nixlore.dev>
+In-Reply-To: <465992@nixpkgs.nixlore.dev>
+References: <465992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465958
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465992#issuecomment-3592042793
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71f1d68b32bdfba3cc93203521dd7cfb48df09ee.
+@NixOS/nixpkgs-merge-bot merge
