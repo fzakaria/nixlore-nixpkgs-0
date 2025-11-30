@@ -1,27 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noriskclient-launcher: init at 0.6.14
-Date: Sun, 30 Nov 2025 10:42:47 +0000
-Message-ID: <464650.rc2573576771@nixpkgs.nixlore.dev>
-In-Reply-To: <464650.rc2572698648@nixpkgs.nixlore.dev>
-References: <464650@nixpkgs.nixlore.dev> <464650.rc2572698648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {ebtks,n3,inormalize}: update and fix build with CMake >= 4
+Date: Sun, 30 Nov 2025 10:44:10 +0000
+Message-ID: <464751.rc2573577398@nixpkgs.nixlore.dev>
+In-Reply-To: <464751.patch.b0939cee74b3@nixpkgs.nixlore.dev>
+References: <464751@nixpkgs.nixlore.dev> <464751.patch.b0939cee74b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650#discussion_r2573576771
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464751#discussion_r2573577398
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/by-name/ar/arguments/package.nix b/pkgs/by-name/ar/arguments/package.nix
+> @@ -5,36 +5,31 @@
 > [...]
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    desktop-file-edit \
-> +    --set-name "NoRiskClient Launcher" \
-> +    --set-comment "Launcher for NoRiskClient" \
-> +    --set-key="Categories" --set-value="Game" \
-> +    --set-key="Keywords" --set-value="nrc;minecraft;mc;" \
-> +    $out/share/applications/NoRisk\ Launcher.desktop
-> +  '';
+>    src = fetchFromGitHub {
+> -    inherit owner;
+> +    owner = "BIC-MNI";
+>      repo = "arguments";
+> -    rev = "b3aad97f6b6892cb8733455d0d448649a48fa108";
+> -    sha256 = "1ar8lm1w1jflz3vdmjr5c4x6y7rscvrj78b8gmrv79y95qrgzv6s";
+> +    rev = "ed7c4c126b800d4312469e3cd3999a31e96fed0e";
+> +    hash = "sha256-1QxVZ17zSqx5P9nGAXHf7Fj86fuGn17PllGXFqyYJUo=";
 
-I did some testing and `desktop-file-utils` seems to be better in this case as the desktop files are already getting copied to the `$out` so `makeDesktopItem` would produce 2 desktop files 👍
+Diff: https://github.com/BIC-MNI/arguments/compare/b3aad97f6b6892cb8733455d0d448649a48fa108...ed7c4c126b800d4312469e3cd3999a31e96fed0e
