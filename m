@@ -1,15 +1,17 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ducker: init at 0.5.4
-Date: Sat, 29 Nov 2025 20:21:09 +0000
-Message-ID: <455513.c3591915873@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 07:50:37 +0000
+Message-ID: <455513.r3382127964@nixpkgs.nixlore.dev>
 In-Reply-To: <455513@nixpkgs.nixlore.dev>
 References: <455513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455513#issuecomment-3591915873
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455513#pullrequestreview-3382127964
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-really only a commiter that presses the green button (or nitpicks more)
+Changes requested.
+
+please add yourself as a maintainer in the package meta, or add me if you are not willing to maintain it
