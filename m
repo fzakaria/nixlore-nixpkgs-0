@@ -1,19 +1,27 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/waydroid: waydroid fails to start on latest nixpkgs unstable
-Date: Sun, 30 Nov 2025 15:39:19 +0000
-Message-ID: <459520.c3592709411@nixpkgs.nixlore.dev>
-In-Reply-To: <459520@nixpkgs.nixlore.dev>
-References: <459520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
+Date: Sun, 30 Nov 2025 17:37:24 +0000
+Message-ID: <459254.rc2574324312@nixpkgs.nixlore.dev>
+In-Reply-To: <459254.r3521874685@nixpkgs.nixlore.dev>
+References: <459254@nixpkgs.nixlore.dev> <459254.r3521874685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459520#issuecomment-3592709411
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2574324312
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waydroid-nftables doesn't work for me if nftables is not enabled. I thought an assert is needed. And it doesn't work for me even if nftables is enabled. I get this error:
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+> @@ -11,12 +11,11 @@ let
+> [...]
+> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
+> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
+> -      composerStrictValidation ? finalAttrs.composerStrictValidation or true,
+> +      composerLock ? null,
+> +      composerNoDev ? true,
+> +      composerNoPlugins ? true,
+> +      composerNoScripts ? true,
+> +      composerStrictValidation ? true,
 
-```
-dnsmasq: failed to create listening socket for 192.168.240.1: Address already in use
-```
+I'm not sure I understand the intention behind the diff here. Can you elaborate, please?
