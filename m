@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ToRRent1812" <ToRRent1812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.1 -> 4.0.2
-Date: Sun, 30 Nov 2025 14:57:04 +0000
-Message-ID: <465313.c3592637095@nixpkgs.nixlore.dev>
-In-Reply-To: <465313@nixpkgs.nixlore.dev>
-References: <465313@nixpkgs.nixlore.dev>
+Subject: Re: lutris: doesn't work with umu-launcher
+Date: Sun, 30 Nov 2025 15:00:30 +0000
+Message-ID: <465252.c3592643058@nixpkgs.nixlore.dev>
+In-Reply-To: <465252@nixpkgs.nixlore.dev>
+References: <465252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465313#issuecomment-3592637095
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465252#issuecomment-3592643058
+X-GitHub-Login: ToRRent1812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source repo is https://github.com/nextcloud/desktop and the release repo gets pushed when they push the version to the updater. Sometimes new versions are not in the updater and we don't update then early.
+> [@ToRRent1812](https://github.com/ToRRent1812) If you have something to contribute to the discussion, please do
+
+I just installed a random free game using lutris and it works fine. Doesn't look like packaging issue.
