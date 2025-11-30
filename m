@@ -1,19 +1,21 @@
-From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-content-share: 35 -> 36
-Date: Sun, 30 Nov 2025 10:29:39 +0000
-Message-ID: <466497.r3521223866@nixpkgs.nixlore.dev>
-In-Reply-To: <466497@nixpkgs.nixlore.dev>
-References: <466497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gpio-utils: fix makeFlags
+Date: Sun, 30 Nov 2025 10:29:40 +0000
+Message-ID: <466523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466497#pullrequestreview-3521223866
-X-GitHub-Login: e-v-o-l-v-e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #466484.
 
-good
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: e-v-o-l-v-e <e-v-o-l-v-e@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466523
+base-commit: d542db745310b6929708d9abea513f3ff19b1341
