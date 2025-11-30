@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: option to allow silencing per-derivation trace
-Date: Sun, 30 Nov 2025 12:58:11 +0000
-Message-ID: <446836.merged.1764507491@nixpkgs.nixlore.dev>
-In-Reply-To: <446836@nixpkgs.nixlore.dev>
-References: <446836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: build with JIT support
+Date: Sun, 30 Nov 2025 14:56:30 +0000
+Message-ID: <446749.c3592636172@nixpkgs.nixlore.dev>
+In-Reply-To: <446749@nixpkgs.nixlore.dev>
+References: <446749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446836
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446749#issuecomment-3592636172
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 861d2b7ca7c612c72544a917a2f7d3e6d2dc8a8b.
+To my knowledge, the logic looks fine. As long the JIT feature isn't enabled, it will keep building python as it used to. It would be nice to have a python314withJit packages maybe, so its more transparent that such a package exists and can be used (somehow flag it as experimental if possible).
