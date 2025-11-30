@@ -1,21 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
-Date: Sun, 30 Nov 2025 13:55:34 +0000
-Message-ID: <464965.c3592569865@nixpkgs.nixlore.dev>
-In-Reply-To: <464965@nixpkgs.nixlore.dev>
-References: <464965@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 14:03:22 +0000
+Message-ID: <464965.rc2573674812@nixpkgs.nixlore.dev>
+In-Reply-To: <464965.rc2572960044@nixpkgs.nixlore.dev>
+References: <464965@nixpkgs.nixlore.dev> <464965.rc2572960044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3592569865
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#discussion_r2573674812
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Actually, I just tested `bin/wfica`, that's the only binary I have used, so far. I see the same error for `bin/selfservice`.
-> 
-> 
-> 
-> It seems like only `selfservice` needs webkitgtk to begin with. Not sure what this is doing, I always just use `wfica` to connect directly. Maybe we can avoid a lot of problems by just getting rid of `selfservice`, and thus all the insecure dependencies?
+> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+> @@ -306,19 +331,26 @@ stdenv.mkDerivation rec {
+> [...]
+>        patchelf --replace-needed libjpeg.so.8 libjpeg.so $fname
+>      done
+> +
+> +    # 25.08.0+ bundles webkit2gtk 4.0
+> +    find $out/opt/citrix-icaclient/usr/lib -name "libwebkit2gtk-4.0.so.*" | while read -r fname; do
+> +      # lib needs libjpeg.so.8, but nixpkgs provides libjpeg.so.9
+> +      patchelf --replace-needed libjpeg.so.8 libjpeg.so $fname
+> +    done
 
-It's the main entry point for the application for logging in and then selecting machines to connect into
+:(
+https://github.com/user-attachments/assets/ae2fbccb-d1b2-4db9-add8-14f74a609bea
