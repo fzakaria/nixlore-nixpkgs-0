@@ -1,35 +1,38 @@
-From: "LowYieldFire" <LowYieldFire@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] unison-ucm: add automatic update script for r-ryantm
-Date: Sun, 30 Nov 2025 13:21:32 +0000
-Message-ID: <466566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenn-cli: 0.2.1 -> 0.2.10
+Date: Sun, 30 Nov 2025 13:21:34 +0000
+Message-ID: <466567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466566
-X-GitHub-Login: LowYieldFire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466567
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/zenn-dev/zenn-editor/compare/0.2.1...0.2.10
+
+Changelog: https://github.com/zenn-dev/zenn-editor/releases/tag/0.2.10
+
 ## Things done
 
-- Added an update.sh script for r-ryantm so we don't have to manually update the hashes anymore.
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -50,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466566
-base-commit: 68f887de0b91a218d60d52f5414666c21f9f9e96
+GitHub: https://github.com/NixOS/nixpkgs/pull/466567
+base-commit: 4ba0b0f0fef8e97da14b4014c189ca455df5e1e2
