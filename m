@@ -1,58 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.3d-graphics-example: fix the eval
-Date: Sun, 30 Nov 2025 10:29:26 +0000
-Message-ID: <466522.patch.a677747fff3c@nixpkgs.nixlore.dev>
-In-Reply-To: <466522@nixpkgs.nixlore.dev>
-References: <466522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-content-share: 35 -> 36
+Date: Sun, 30 Nov 2025 10:29:39 +0000
+Message-ID: <466497.r3521223866@nixpkgs.nixlore.dev>
+In-Reply-To: <466497@nixpkgs.nixlore.dev>
+References: <466497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466522/commits/a677747fff3c929db7366b2950717884a6752032
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466497#pullrequestreview-3521223866
+X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
+Approved.
 
-    $ nix build --no-link -f. haskellPackages.3d-graphics-example
-    error:
-       … while evaluating the attribute 'value'
-         at pkgs/development/haskell-modul
-         2162|         name = old;
-         2163|         value =
-             |         ^
-         2164|           lib.warnOnInstantiate "haskell.packages.*.${old} has b
+good
 
-       … in the right operand of the update (//) operator
-         at lib/derivations.nix:253:12:
-          252|     in
-          253|     drv // mapAttrs (_: lib.warn msg) drvToWrap;
-             |            ^
-          254| }
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed tr
-
-       error: attribute '_3d-graphics-example' missing
-       at pkgs/development/haskell-modules/configuration-nix.nix:2165:13:
-         2164|           lib.warnOnInstantiate "haskell.packages.*.${old} has been renamed to haskell.packages.*.${new}"
-         2165|             self.${new};
-             |             ^
-         2166|       }
-       Did you mean one of 3d-graphics-example or _3d-graphics-examples?
----
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 92df739b084b..b07f2b4a770e 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -2147,7 +2147,7 @@ builtins.intersectAttrs super {
-   lib.genAttrs
-     [
-       "2captcha"
--      "3d-graphics-example"
-+      "3d-graphics-examples"
-       "3dmodels"
-       "4Blocks"
-       "assert"
+Reviewed-by: e-v-o-l-v-e <e-v-o-l-v-e@users.noreply.github.com>
