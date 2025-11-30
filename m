@@ -1,19 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typer: use mkPythonMetaPackage
-Date: Sun, 30 Nov 2025 20:37:52 +0000
-Message-ID: <466482.r3522307815@nixpkgs.nixlore.dev>
-In-Reply-To: <466482@nixpkgs.nixlore.dev>
-References: <466482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mistral-common: exclude optional sentencepiece dependency on Darwin
+Date: Sun, 30 Nov 2025 20:43:30 +0000
+Message-ID: <466361.rc2574808975@nixpkgs.nixlore.dev>
+In-Reply-To: <466361.patch.fd48e3904253@nixpkgs.nixlore.dev>
+References: <466361@nixpkgs.nixlore.dev> <466361.patch.fd48e3904253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466482#pullrequestreview-3522307815
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466361#discussion_r2574808975
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mistral-common/default.nix b/pkgs/development/python-modules/mistral-common/default.nix
+> @@ -97,7 +98,8 @@ buildPythonPackage rec {
+>      soundfile
+>      soxr
+>      uvicorn
+> -  ];
+> +  ]
+> +  ++ lib.flatten (lib.attrValues optional-dependencies);
 
-Builds and runs on aarch64-darwin. Dependent packages such as `spacy` build and run on same. LGTM.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+```suggestion
+  ++ lib.concatAttrValues optional-dependencies;
+```
+https://github.com/NixOS/nixpkgs/pull/465847
