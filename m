@@ -1,55 +1,62 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dtop: init at 0.6.3
-Date: Sun, 30 Nov 2025 20:48:57 +0000
-Message-ID: <466657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dtop: init at 0.6.3
+Date: Sun, 30 Nov 2025 20:48:58 +0000
+Message-ID: <466657.patch.616bc057cc28@nixpkgs.nixlore.dev>
+In-Reply-To: <466657@nixpkgs.nixlore.dev>
+References: <466657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466657/commits/616bc057cc280822c6d43c05a19dfb18c6156e56
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init package [dtop](https://dtop.dev) at `0.6.3`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dt/dtop/package.nix | 37 ++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/dt/dtop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466657
-base-commit: 948115994ae1cfa32b3b9a734024dd2ef0ade5f3
+diff --git a/pkgs/by-name/dt/dtop/package.nix b/pkgs/by-name/dt/dtop/package.nix
+new file mode 100644
+index 000000000000..434f1b61e2cc
+--- /dev/null
++++ b/pkgs/by-name/dt/dtop/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "dtop";
++  version = "0.6.3";
++
++  src = fetchFromGitHub {
++    owner = "amir20";
++    repo = "dtop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IAaAJFwZivN6Eq6/h1cX4zeiLBJSmfS6VqKZY9ySD8Y=";
++  };
++
++  cargoHash = "sha256-23EK6pTLiBl0Vhh+GqfzeHagj7ah1YqaSJdalonlAnA=";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Terminal dashboard for Docker monitoring across multiple hosts with Dozzle integration";
++    homepage = "https://dtop.dev/";
++    downloadPage = "https://github.com/amir20/dtop";
++    changelog = "https://github.com/amir20/dtop/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "dtop";
++  };
++})
