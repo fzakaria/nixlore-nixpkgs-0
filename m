@@ -1,27 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin-aliases: cleanups and keep-sorted
-Date: Sun, 30 Nov 2025 00:35:18 +0000
-Message-ID: <455798.rc2573270259@nixpkgs.nixlore.dev>
-In-Reply-To: <455798.rc2561176626@nixpkgs.nixlore.dev>
-References: <455798@nixpkgs.nixlore.dev> <455798.rc2561176626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: Build with Python 3.12
+Date: Sun, 30 Nov 2025 21:51:27 +0000
+Message-ID: <455889.c3593560742@nixpkgs.nixlore.dev>
+In-Reply-To: <455889@nixpkgs.nixlore.dev>
+References: <455889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455798#discussion_r2573270259
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455889#issuecomment-3593560742
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-> @@ -96,30 +96,18 @@ stubs
-> [...]
->    cctools-apple = pkgs.cctools; # Added 2024-07-01
->    cctools-llvm = pkgs.cctools; # Added 2024-07-01
->    cctools-port = pkgs.cctools; # Added 2024-07-17
->    discrete-scroll = pkgs.discrete-scroll; # Added 2024-11-27
->    ditto = throw "'darwin.ditto' has been removed, because it was impure and unused"; # Added 2025-10-18
-> -  insert_dylib = throw "'darwin.insert_dylib' has been renamed to 'insert-dylib'"; # Added 2024-04-04
-> -  ios-deploy = throw "'darwin.ios-deploy' has been renamed to 'ios-deploy'"; # Added 2024-11-28
-> -  iproute2mac = lib.warnOnInstantiate "darwin.iproute2mac has been renamed to iproute2mac" pkgs.iproute2mac; # Added 2024-12-08
+I guess one thing I could try is applying most of the _55 entire patches_ that Proxmox does. It's for nearly the same version.
 
-I thougth we are dropping all aliases before 2025.6 based on discussions in other prs but ok
+My guess is we'll still need a few of our own, and leaving out the Debian-specific ones, but they seemed to address some of the cases that the Arch patch did not.
