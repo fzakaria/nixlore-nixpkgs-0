@@ -1,15 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.1.15 -> 2.1.16
-Date: Sun, 30 Nov 2025 14:37:58 +0000
-Message-ID: <466414.c3592612252@nixpkgs.nixlore.dev>
-In-Reply-To: <466414@nixpkgs.nixlore.dev>
-References: <466414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyexploitdb: 0.3.2 -> 0.3.3
+Date: Sun, 30 Nov 2025 14:40:43 +0000
+Message-ID: <466539.merged.1764513643@nixpkgs.nixlore.dev>
+In-Reply-To: <466539@nixpkgs.nixlore.dev>
+References: <466539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466414#issuecomment-3592612252
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as c7f3097df5b1de22493e172c6c5d1b3ca26d5440.
