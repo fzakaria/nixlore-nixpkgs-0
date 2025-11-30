@@ -1,53 +1,113 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/ISSUE_TEMPLATE: update for release 25.11
-Date: Sun, 30 Nov 2025 18:11:56 +0000
-Message-ID: <466627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/ISSUE_TEMPLATE: update for release 25.11
+Date: Sun, 30 Nov 2025 18:11:57 +0000
+Message-ID: <466627.patch.a25c55fed3ec@nixpkgs.nixlore.dev>
+In-Reply-To: <466627@nixpkgs.nixlore.dev>
+References: <466627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466627/commits/a25c55fed3ec195dbae76387997069b0cc6d41e8
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .github/ISSUE_TEMPLATE/01_bug_report.yml        | 4 ++--
+ .github/ISSUE_TEMPLATE/02_bug_report_darwin.yml | 4 ++--
+ .github/ISSUE_TEMPLATE/03_bug_report_nixos.yml  | 4 ++--
+ .github/ISSUE_TEMPLATE/04_build_failure.yml     | 4 ++--
+ .github/ISSUE_TEMPLATE/05_update_request.yml    | 4 ++--
+ .github/ISSUE_TEMPLATE/06_module_request.yml    | 4 ++--
+ 6 files changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466627
-base-commit: e7906539269a1d6504e0e832279fee2f2e618230
+diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+index 1e27276435ef..d2ed16e343e9 100644
+--- a/.github/ISSUE_TEMPLATE/01_bug_report.yml
++++ b/.github/ISSUE_TEMPLATE/01_bug_report.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (26.05)"
+-        - "- Beta (25.11)"
+-        - "- Stable (25.05)"
++        - "- Stable (25.11)"
++        - "- Old Stable (25.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml b/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
+index 0d8464766a31..7acda0e781c5 100644
+--- a/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
++++ b/.github/ISSUE_TEMPLATE/02_bug_report_darwin.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (26.05)"
+-        - "- Beta (25.11)"
+-        - "- Stable (25.05)"
++        - "- Stable (25.11)"
++        - "- Old Stable (25.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+index f92ee67d7848..532d7851e989 100644
+--- a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
++++ b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (26.05)"
+-        - "- Beta (25.11)"
+-        - "- Stable (25.05)"
++        - "- Stable (25.11)"
++        - "- Old Stable (25.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/04_build_failure.yml b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+index c89e6c3dc977..3d5354adca71 100644
+--- a/.github/ISSUE_TEMPLATE/04_build_failure.yml
++++ b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+@@ -38,8 +38,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (26.05)"
+-        - "- Beta (25.11)"
+-        - "- Stable (25.05)"
++        - "- Stable (25.11)"
++        - "- Old Stable (25.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/05_update_request.yml b/.github/ISSUE_TEMPLATE/05_update_request.yml
+index 6ea00d41e9b5..a575550eaee5 100644
+--- a/.github/ISSUE_TEMPLATE/05_update_request.yml
++++ b/.github/ISSUE_TEMPLATE/05_update_request.yml
+@@ -38,8 +38,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (26.05)"
+-        - "- Beta (25.11)"
+-        - "- Stable (25.05)"
++        - "- Stable (25.11)"
++        - "- Old Stable (25.05)"
+       default: 0
+     validations:
+       required: true
+diff --git a/.github/ISSUE_TEMPLATE/06_module_request.yml b/.github/ISSUE_TEMPLATE/06_module_request.yml
+index 435cc9821272..fbe5a2a62a44 100644
+--- a/.github/ISSUE_TEMPLATE/06_module_request.yml
++++ b/.github/ISSUE_TEMPLATE/06_module_request.yml
+@@ -36,8 +36,8 @@ body:
+       options:
+         - "Please select a version."
+         - "- Unstable (26.05)"
+-        - "- Beta (25.11)"
+-        - "- Stable (25.05)"
++        - "- Stable (25.11)"
++        - "- Old Stable (25.05)"
+       default: 0
+     validations:
+       required: true
