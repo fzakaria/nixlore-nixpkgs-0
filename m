@@ -1,17 +1,28 @@
-From: "BlitDev" <BlitDev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_electrum-ltc_4.2.2.1_=E2=86=92_4.6.2-3?=
-Date: Sun, 30 Nov 2025 16:11:43 +0000
-Message-ID: <466516.c3592761933@nixpkgs.nixlore.dev>
-In-Reply-To: <466516@nixpkgs.nixlore.dev>
-References: <466516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-language-tools: 0.7.0 -> 0.7.1
+Date: Sun, 30 Nov 2025 16:14:03 +0000
+Message-ID: <466551.c3592765845@nixpkgs.nixlore.dev>
+In-Reply-To: <466551@nixpkgs.nixlore.dev>
+References: <466551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466516#issuecomment-3592761933
-X-GitHub-Login: BlitDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466551#issuecomment-3592765845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Appreciate the heads up, I will write an expression, then give the source code some extra scrutiny given that it's a fresh fork
+@ethancedwards8 wants to merge this PR.
 
-Yeah, it would be a good idea to perform a small audit, since it's a cryptocurrency wallet.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
