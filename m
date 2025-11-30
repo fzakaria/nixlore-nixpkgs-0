@@ -1,31 +1,15 @@
-From: "Gavin Rohrer" <gavin@rohrer.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boogie: update license to MIT
-Date: Sun, 30 Nov 2025 17:33:45 +0000
-Message-ID: <466623.patch.810b5523866e@nixpkgs.nixlore.dev>
-In-Reply-To: <466623@nixpkgs.nixlore.dev>
-References: <466623@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python313Packages.fints_4.2.4_=E2=86=92_5.0?= =?utf-8?q?.0?=
+Date: Sun, 30 Nov 2025 17:37:58 +0000
+Message-ID: <466577.c3592926218@nixpkgs.nixlore.dev>
+In-Reply-To: <466577@nixpkgs.nixlore.dev>
+References: <466577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466623/commits/810b5523866e74ff0f535db737489db432367c58
-X-GitHub-Login: gfaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466577#issuecomment-3592926218
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boogie/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/bo/boogie/package.nix b/pkgs/by-name/bo/boogie/package.nix
-index 1e200709409c..b9a8330680db 100644
---- a/pkgs/by-name/bo/boogie/package.nix
-+++ b/pkgs/by-name/bo/boogie/package.nix
-@@ -62,7 +62,7 @@ buildDotnetModule rec {
- 
-       This derivation may be used as a vim plugin to provide syntax highlighting.
-     '';
--    license = lib.licenses.mspl;
-+    license = lib.licenses.mit;
-     mainProgram = "boogie";
-     maintainers = with lib.maintainers; [ taktoa ];
-     platforms = with lib.platforms; linux ++ darwin;
+Feel free to open a PR.
