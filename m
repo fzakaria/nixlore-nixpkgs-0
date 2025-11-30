@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Pass `env.RUSTFLAGS` only when specified or needed to fix builds
-Date: Sun, 30 Nov 2025 14:48:51 +0000
-Message-ID: <464707.rc2573809286@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 14:51:38 +0000
+Message-ID: <464707.rc2573819581@nixpkgs.nixlore.dev>
 In-Reply-To: <464707.rc2571529393@nixpkgs.nixlore.dev>
 References: <464707@nixpkgs.nixlore.dev> <464707.rc2571529393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464707#discussion_r2573809286
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464707#discussion_r2573819581
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            # Workaround the existing RUSTFLAGS specified as a list.
 > +            + interpolateString (args.RUSTFLAGS or "");
 
-I'm leaning toward addressing the simplification in a subsequent PR, as such change could introduce new incompatibility. (The existing change is a partial revert )
-
-Would it be okay if we merge and backport this fix as-is?
+I think it's okay, at least it shouldn't be worse than the previous situation
