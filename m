@@ -1,15 +1,17 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] processing: Move to gradle-based build
-Date: Sun, 30 Nov 2025 17:27:47 +0000
-Message-ID: <466611.c3592900318@nixpkgs.nixlore.dev>
-In-Reply-To: <466611@nixpkgs.nixlore.dev>
-References: <466611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lean-nvim: remove `nvim-lspconfig` from dependencies
+Date: Sun, 30 Nov 2025 17:29:22 +0000
+Message-ID: <466612.c3592904020@nixpkgs.nixlore.dev>
+In-Reply-To: <466612@nixpkgs.nixlore.dev>
+References: <466612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466611#issuecomment-3592900318
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466612#issuecomment-3592904020
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream generates a binary called `Processing` instead of `processing` now, which breaks `nix run nixpkgs#processing` (since that case-sensitively looks for `bin/processing`). How does one typically resolve this? Is there an attribute I can override, or should we just rename the binary back to `processing` (overriding upstream)?
+(the proper commit message would be `vimPlugins.lean-nvim: remove nvim-lspconfig from the dependencies`)
+
+Also, please specify the reason for removing that dependency.
