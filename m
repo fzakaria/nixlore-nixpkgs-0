@@ -1,35 +1,22 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosOptionsDoc: remove documentType arg
-Date: Sun, 30 Nov 2025 19:04:32 +0000
-Message-ID: <460247.rc2574563616@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 19:10:34 +0000
+Message-ID: <460247.rc2574578018@nixpkgs.nixlore.dev>
 In-Reply-To: <460247.patch.296801341375@nixpkgs.nixlore.dev>
 References: <460247@nixpkgs.nixlore.dev> <460247.patch.296801341375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460247#discussion_r2574563616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460247#discussion_r2574578018
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -108,9 +107,10 @@
-> [...]
->    # by nix build unless -L is given), emit errors instead and fail the build
->    warningsAreErrors ? true,
-> -}:
-> +}@args:
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -219,6 +219,8 @@
 >  
-> -let
-> +lib.warnIf (args ? documentType)
-> +(let
+>  - `miniflux` no longer uses the hstore PostgreSQL extension. Having the extension would prevent Miniflux from starting. In case you are managing your `miniflux` PostgreSQL database externally, disable the extension with `DROP EXTENSION IF EXISTS hstore;`.
+>  
+> +- `nixosOptionsDoc` argument `documentType` has been deprecated. It was a no-op and added no additional behavior.
 
-This fails treefmt. Formatting will indent everything within the parentheses, so we should try and avoid adding them here.
-
-One way to do so would be to abuse an `assert` statement:
-
-```nix
-assert lib.warnIf (args ? documentType) "nixosOptionsDoc: the argument `documentType` is deprecated and will be removed in a future release. It was a no-op with no behavior and can be safely removed." true;
-```
-
-That assertion will never throw (as it's always `true`), but it prints a warning if the condition fails.
+This should move to the 26.05 release notes now.
