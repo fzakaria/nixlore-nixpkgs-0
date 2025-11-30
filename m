@@ -1,28 +1,74 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1763812881-gc5f191 -> 0.0.1764374502-g55c558
-Date: Sun, 30 Nov 2025 17:32:56 +0000
-Message-ID: <466138.c3592912803@nixpkgs.nixlore.dev>
-In-Reply-To: <466138@nixpkgs.nixlore.dev>
-References: <466138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.source: 0-unstable-2025-11-07 -> 0-unstable-2025-11-26
+Date: Sun, 30 Nov 2025 17:32:58 +0000
+Message-ID: <466534.c3592912937@nixpkgs.nixlore.dev>
+In-Reply-To: <466534@nixpkgs.nixlore.dev>
+References: <466534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466138#issuecomment-3592912803
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466534#issuecomment-3592912937
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keegancsmith wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: keegancsmith is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 466534`
+Commit: `0b814f91b97d9745b2a0f206b813eed6c0955dd8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.source
+- astal.tray
+- astal.wireplumber
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.source
+- astal.tray
+- astal.wireplumber
+- hyprpanel
