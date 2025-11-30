@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gurobi: 12.0.3 -> 13.0.0
-Date: Sun, 30 Nov 2025 23:51:46 +0000
-Message-ID: <463729.c3593909010@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 23:56:15 +0000
+Message-ID: <463729.c3593921081@nixpkgs.nixlore.dev>
 In-Reply-To: <463729@nixpkgs.nixlore.dev>
 References: <463729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463729#issuecomment-3593909010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463729#issuecomment-3593921081
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 463729`
 Commit: `a490812418412ef15949c441b65e2a7a90284ac9`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 5 packages built:
 
