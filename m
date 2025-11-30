@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python313Packages.fints_4.2.4_=E2=86=92_5.0?= =?utf-8?q?.0?=
-Date: Sun, 30 Nov 2025 17:37:58 +0000
-Message-ID: <466577.c3592926218@nixpkgs.nixlore.dev>
-In-Reply-To: <466577@nixpkgs.nixlore.dev>
-References: <466577@nixpkgs.nixlore.dev>
+Subject: Re: No cache for popular packages like firefox-devedition/thunderbird/krita
+Date: Sun, 30 Nov 2025 17:38:29 +0000
+Message-ID: <466610.c3592927666@nixpkgs.nixlore.dev>
+In-Reply-To: <466610@nixpkgs.nixlore.dev>
+References: <466610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466577#issuecomment-3592926218
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466610#issuecomment-3592927666
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to open a PR.
+I think `cudaSupport = true` is the issue, it changes krita's dependencies (not sure which) so it requires rebuild and that's expected. 2 options I know is to
+1. Install krita from a nixpkgs that don't have `cudaSupport = true` set
+2. Add additional binary cache (krita is recently added there in #458013 , you can find more details in the discourse link there)
