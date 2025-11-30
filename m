@@ -1,17 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noriskclient-launcher: init at 0.6.14
-Date: Sat, 29 Nov 2025 23:47:08 +0000
-Message-ID: <464650.r3520873957@nixpkgs.nixlore.dev>
-In-Reply-To: <464650@nixpkgs.nixlore.dev>
-References: <464650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles-unwrapped: 52.1 -> 60.1
+Date: Sun, 30 Nov 2025 00:24:46 +0000
+Message-ID: <464657.c3592054226@nixpkgs.nixlore.dev>
+In-Reply-To: <464657@nixpkgs.nixlore.dev>
+References: <464657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650#pullrequestreview-3520873957
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464657#issuecomment-3592054226
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+`wine-wayland` should now work as expected. I have tested a few programs and games, looks good!
