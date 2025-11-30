@@ -1,57 +1,31 @@
-From: "gfaster" <gfaster@users.noreply.github.com>
+From: "Gavin Rohrer" <gavin@rohrer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boogie: update license to MIT
-Date: Sun, 30 Nov 2025 17:33:44 +0000
-Message-ID: <466623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boogie: update license to MIT
+Date: Sun, 30 Nov 2025 17:33:45 +0000
+Message-ID: <466623.patch.810b5523866e@nixpkgs.nixlore.dev>
+In-Reply-To: <466623@nixpkgs.nixlore.dev>
+References: <466623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466623/commits/810b5523866e74ff0f535db737489db432367c58
 X-GitHub-Login: gfaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boogie had it's license update to MIT 6 years ago
-
- https://github.com/boogie-org/boogie/blob/e880c1c13c5c70e29b2145540ee648a5d37d127d/LICENSE.txt
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bo/boogie/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466623
-base-commit: 5b883940813bc5738c1cc519b11fdde145edce5a
+diff --git a/pkgs/by-name/bo/boogie/package.nix b/pkgs/by-name/bo/boogie/package.nix
+index 1e200709409c..b9a8330680db 100644
+--- a/pkgs/by-name/bo/boogie/package.nix
++++ b/pkgs/by-name/bo/boogie/package.nix
+@@ -62,7 +62,7 @@ buildDotnetModule rec {
+ 
+       This derivation may be used as a vim plugin to provide syntax highlighting.
+     '';
+-    license = lib.licenses.mspl;
++    license = lib.licenses.mit;
+     mainProgram = "boogie";
+     maintainers = with lib.maintainers; [ taktoa ];
+     platforms = with lib.platforms; linux ++ darwin;
