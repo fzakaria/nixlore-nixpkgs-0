@@ -1,58 +1,105 @@
-From: "mateusauler" <mateusauler@users.noreply.github.com>
+From: "Mateus Auler" <mateus@auler.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-worktree-switcher: 0.2.6 -> 0.2.8
-Date: Sun, 30 Nov 2025 17:50:28 +0000
-Message-ID: <466626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-worktree-switcher: 0.2.6 -> 0.2.8
+Date: Sun, 30 Nov 2025 17:50:29 +0000
+Message-ID: <466626.patch.c0a10081f41e@nixpkgs.nixlore.dev>
+In-Reply-To: <466626@nixpkgs.nixlore.dev>
+References: <466626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466626/commits/c0a10081f41e1b551d1ac9b45d518bfff2755563
 X-GitHub-Login: mateusauler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-- https://github.com/mateusauler/git-worktree-switcher/releases/tag/0.2.7-fork
-- https://github.com/mateusauler/git-worktree-switcher/releases/tag/0.2.8-fork
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../disable-update.patch                      | 22 +++++++++----------
+ .../gi/git-worktree-switcher/package.nix      |  9 +++++---
+ 2 files changed, 17 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466626
-base-commit: 6476b6121d10734fd73f1c60907367a0ed77ecd3
+diff --git a/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch b/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch
+index 2763ab3a3fe1..d3b0459f8037 100644
+--- a/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch
++++ b/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch
+@@ -1,18 +1,18 @@
+ diff --git a/wt b/wt
+-index 60999f2..5687822 100755
++index 7166bf2..cdbebab 100755
+ --- a/wt
+ +++ b/wt
+-@@ -27,7 +27,6 @@ help_message() {
+- 	echo -e "\twt: go to the main worktree"
+- 	echo -e "\twt <worktree-name>: search for worktree names and change to that directory."
++@@ -48,7 +48,6 @@ help_message() {
++ 	echo -e "\twt -i: interactively select a worktree using fzf."
++ 	echo -e "\twt list: list out all the git worktrees."
+  	echo -e "\twt names: list out only the git worktree names."
+ -	echo -e "\twt update: update to the latest release of worktree switcher."
+  	echo -e "\twt version: show the CLI version."
+  	echo -e "\twt init <shell>: print the init script for <shell>."
+  	echo -e "\twt help: shows this help message."
+-@@ -163,9 +162,6 @@ case "${args[0]}" in
+- names)
+- 	worktree_list_names
++@@ -189,9 +188,6 @@ names)
++ 	echo -e '\033[0;31mThe '\''names'\'' option is deprecated and will be removed in future versions.\033[0m' >&2
++ 	echo -e '\033[0;31mUse '\''list'\'' instead.\033[0m' >&2
+  	;;
+ -update)
+ -	update
+@@ -20,11 +20,11 @@ index 60999f2..5687822 100755
+  help)
+  	help_message
+  	;;
+-@@ -176,7 +172,6 @@ init)
++@@ -202,7 +198,6 @@ init)
+  	init
+  	;;
+  *)
+ -	auto_check_update
+- 	directory=$(git worktree list --porcelain 2> /dev/null | sed -n '/'"${arg:-.}"'/{s/^worktree\s*//p;q}')
+- 	;;
+- esac
++ 	if [[ "$is_interactive" == true ]]; then
++ 		directory=$(git worktree list --porcelain |
++ 		awk '/worktree/ {wt=$2} /branch/ {sub("refs/heads/", "", $2); print wt " [" $2 "]"}' |
+diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
+index eed927c03043..6bd44b5b0b81 100644
+--- a/pkgs/by-name/gi/git-worktree-switcher/package.nix
++++ b/pkgs/by-name/gi/git-worktree-switcher/package.nix
+@@ -6,22 +6,24 @@
+   installShellFiles,
+   git,
+   jq,
++  fzf,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "git-worktree-switcher";
+-  version = "0.2.6";
++  version = "0.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "mateusauler";
+     repo = "git-worktree-switcher";
+     tag = "${finalAttrs.version}-fork";
+-    hash = "sha256-vPnAXiizCU5nXce+aE2x2G5ei+7A+eBTUpxcGleSSa8=";
++    hash = "sha256-OXUVIL4bIqqxnLLwdO0+8gxCDMqA4TPvjIc2i8BeBmw=";
+   };
+ 
+   buildInputs = [
+-    jq
++    fzf
+     git
++    jq
+   ];
+ 
+   nativeBuildInputs = [
+@@ -39,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cp wt $out/bin
+     wrapProgram $out/bin/wt --prefix PATH : ${
+       lib.makeBinPath [
++        fzf
+         git
+         jq
+       ]
