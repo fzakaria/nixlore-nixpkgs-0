@@ -1,40 +1,60 @@
-From: "Elec3137" <elec3137@proton.me>
+From: "TotalyEnglizLitrate" <TotalyEnglizLitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/waydroid: use waydroid-nftables by default also if kernel version >= 6.17
-Date: Sun, 30 Nov 2025 04:03:39 +0000
-Message-ID: <466473.patch.b939e063bae5@nixpkgs.nixlore.dev>
-In-Reply-To: <466473@nixpkgs.nixlore.dev>
-References: <466473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dell-bios-fan-control: init package at 0-unstable-2022-01-19 and init module
+Date: Sun, 30 Nov 2025 04:11:36 +0000
+Message-ID: <466474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466473/commits/b939e063bae5e447ede077cbf457600ec4c303e7
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466474
+X-GitHub-Login: TotalyEnglizLitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/waydroid.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Adds a package for dell-bios-fan-control, a utility to disable BIOS control of fans on some Dell laptops, allowing userspace fan control tools like `fancontrol` to manage fan speeds.
 
-diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
-index 39a8139c085c..70cda270e89f 100644
---- a/nixos/modules/virtualisation/waydroid.nix
-+++ b/nixos/modules/virtualisation/waydroid.nix
-@@ -26,8 +26,15 @@ in
-   options.virtualisation.waydroid = {
-     enable = lib.mkEnableOption "Waydroid";
-     package = lib.mkPackageOption pkgs "waydroid" { } // {
--      default = if config.networking.nftables.enable then pkgs.waydroid-nftables else pkgs.waydroid;
--      defaultText = lib.literalExpression "if config.networking.nftables.enable then pkgs.waydroid-nftables else pkgs.waydroid";
-+      default =
-+        if
-+          config.networking.nftables.enable
-+          || lib.versionAtLeast (lib.getVersion config.boot.kernelPackages.kernel) "6.17"
-+        then
-+          pkgs.waydroid-nftables
-+        else
-+          pkgs.waydroid;
-+      defaultText = lib.literalExpression ''if config.networking.nftables.enable || lib.versionAtLeast (lib.getVersion config.boot.kernelPackages.kernel) "6.17" then pkgs.waydroid-nftables else pkgs.waydroid'';
-     };
-   };
- 
+Adds a NixOS module that enables two services created using https://aur.archlinux.org/packages/dell-bios-fan-control-git as reference:
+
+- `dell-bios-fan-control.service`: Disables BIOS fan control at boot
+- `dell-bios-fan-control-resume.service`: Re-applies the setting after system resume
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466474
+base-commit: 9bb748c6584f1489567f0e45a963438ff22da2b3
