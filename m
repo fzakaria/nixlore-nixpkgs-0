@@ -1,15 +1,19 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_svp_4.6.263_=E2=86=92_4.7.305?=
-Date: Sun, 30 Nov 2025 06:02:41 +0000
-Message-ID: <458310.closed.1764482561@nixpkgs.nixlore.dev>
-In-Reply-To: <458310@nixpkgs.nixlore.dev>
-References: <458310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.32.10 -> 1.33.0
+Date: Sun, 30 Nov 2025 10:17:18 +0000
+Message-ID: <458302.r3521219722@nixpkgs.nixlore.dev>
+In-Reply-To: <458302@nixpkgs.nixlore.dev>
+References: <458302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458310
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458302#pullrequestreview-3521219722
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Everything looks and works as expected!
+
+Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
