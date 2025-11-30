@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 1.4.0 -> 1.4.1
-Date: Sun, 30 Nov 2025 02:47:27 +0000
-Message-ID: <466463.patch.3da9c75c4991@nixpkgs.nixlore.dev>
-In-Reply-To: <466463@nixpkgs.nixlore.dev>
-References: <466463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-11-22 -> 0-unstable-2025-11-29
+Date: Sun, 30 Nov 2025 02:57:58 +0000
+Message-ID: <466360.c3592137164@nixpkgs.nixlore.dev>
+In-Reply-To: <466360@nixpkgs.nixlore.dev>
+References: <466360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466463/commits/3da9c75c4991a89786d90d72481d689d1db33d82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466360#issuecomment-3592137164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@tuxy wants to merge this PR.
 
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index 528fccf219e7..4f0e7d58f641 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-fWcEdxP14wRltPtKIZGyGLpk0PWIJgTcxj93HpWmf2k=";
-+    hash = "sha256-NZdrueEOzir1/1RncSWk/eDEXFqo3bIhKVspruP4k8s=";
-   };
- 
--  npmDepsHash = "sha256-5B5ADVxbfd6vzVGH4+ASQvxMMh1+/LsvelXgkVrPrEM=";
-+  npmDepsHash = "sha256-JfsZI2V2nsoa/boQ9jBrEK+CkGa8KdsJriqnAv+YpmY=";
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tuxy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tuxy is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
