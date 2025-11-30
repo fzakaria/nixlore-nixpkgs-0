@@ -1,49 +1,31 @@
-From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: add missing runtime geo deps
-Date: Sun, 30 Nov 2025 01:20:13 +0000
-Message-ID: <466439.patch.137e8e78e279@nixpkgs.nixlore.dev>
-In-Reply-To: <466439@nixpkgs.nixlore.dev>
-References: <466439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: make deno available to python dependents
+Date: Sun, 30 Nov 2025 01:20:15 +0000
+Message-ID: <466381.rc2573284332@nixpkgs.nixlore.dev>
+In-Reply-To: <466381.patch.89b0cab3ee8f@nixpkgs.nixlore.dev>
+References: <466381@nixpkgs.nixlore.dev> <466381.patch.89b0cab3ee8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466439/commits/137e8e78e2795863ff696bacacb0920d7369058c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466381#discussion_r2573284332
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This solves the following error when opening location picker:
+> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+> @@ -38,6 +38,13 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>        --replace-fail "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version < (0, 14)" \
+>        "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version"
+> +    ${lib.optionalString javascriptSupport ''
+> +      # deno is required for full YouTube support (since 2025.11.12).
+> +      # This makes yt-dlp find deno even if it is used as a python dependency, i.e. in kodiPackages.sendtokodi.
+> +      # Crafted so people can replace deno with one of the other JS runtimes.
+> +      substituteInPlace yt_dlp/utils/_jsruntime.py \
+> +        --replace-fail "path = _determine_runtime_path(self._path, '${deno.meta.mainProgram}')" "path = '${lib.getExe deno}'"
 
+```suggestion
+        --replace-fail "path = _determine_runtime_path(self._path, 'deno')" "path = '${lib.getExe deno}'"
 ```
-Could not load 'libgeoclue-2.so.0'! Error: libgeoclue-2.so.0: cannot open shared object file: No such file or directory
-```
 
-(cherry picked from commit b7e4c0b382f6ffdbb8a3f3795ebed956f3a7c8ea)
----
- .../telegram/telegram-desktop/default.nix                   | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 96b84b979a89..85597e015e99 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -14,6 +14,7 @@
-   libjxl,
-   wrapGAppsHook3,
-   wrapQtAppsHook,
-+  geoclue2,
-   glib-networking,
-   webkitgtk_4_1,
-   withWebkit ? true,
-@@ -53,7 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "--prefix"
-     "LD_LIBRARY_PATH"
-     ":"
--    (lib.makeLibraryPath [ webkitgtk_4_1 ])
-+    (lib.makeLibraryPath [
-+      geoclue2
-+      webkitgtk_4_1
-+    ])
-   ];
- 
-   dontUnpack = true;
+Should refer to upstream code, not ours
