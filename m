@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "kuznetsss" <kuznetsss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpgme2: init at 2.0.1; gpgmepp, gpgmepy: init at 2.0.0
-Date: Fri, 28 Nov 2025 20:33:35 +0000
-Message-ID: <434821.c3590374683@nixpkgs.nixlore.dev>
-In-Reply-To: <434821@nixpkgs.nixlore.dev>
-References: <434821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prosody: add muc_notifications module support
+Date: Sun, 30 Nov 2025 19:58:49 +0000
+Message-ID: <434574.c3593237321@nixpkgs.nixlore.dev>
+In-Reply-To: <434574@nixpkgs.nixlore.dev>
+References: <434574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434821#issuecomment-3590374683
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434574#issuecomment-3593237321
+X-GitHub-Login: kuznetsss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the activity on nixpkgs it's easy to overlook things, thanks for the acknowledgment, @dotlambda. I went ahead and created #466047 given that the addition of gpgmepy from this MR is (AFAIK) still missing on staging.
+@toastal, sorry for making noise, but maybe you could review/approve when you have time?
