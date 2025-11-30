@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
-Date: Sat, 29 Nov 2025 08:46:05 +0000
-Message-ID: <440456.c3591479369@nixpkgs.nixlore.dev>
-In-Reply-To: <440456@nixpkgs.nixlore.dev>
-References: <440456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] infisical: 0.41.90 -> 0.43.22
+Date: Sun, 30 Nov 2025 20:47:26 +0000
+Message-ID: <440298.c3593347483@nixpkgs.nixlore.dev>
+In-Reply-To: <440298@nixpkgs.nixlore.dev>
+References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3591479369
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298#issuecomment-3593347483
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset: https://hydra.nixos.org/jobset/nixpkgs/pr-440456-gcc15
+@MisileLab, I can't even find this release anymore [here](https://github.com/Infisical/infisical/) . I can check if I can update it to the latest version.
