@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unstructured: 0.18.20 -> 0.18.21
-Date: Sun, 30 Nov 2025 15:05:17 +0000
-Message-ID: <466585.patch.be8519f28df5@nixpkgs.nixlore.dev>
-In-Reply-To: <466585@nixpkgs.nixlore.dev>
-References: <466585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] rustPlatform.buildRustPackage: Pass `env.RUSTFLAGS` only when specified or needed to fix builds
+Date: Sun, 30 Nov 2025 15:05:29 +0000
+Message-ID: <466586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466585/commits/be8519f28df598b615c4dc1b4f682e0784c5b2d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unstructured/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #464707.
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index 71b24c7d4d87..beb47c87e7ca 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -116,7 +116,7 @@
-   grpcio,
- }:
- let
--  version = "0.18.20";
-+  version = "0.18.21";
- in
- buildPythonPackage rec {
-   pname = "unstructured";
-@@ -127,7 +127,7 @@ buildPythonPackage rec {
-     owner = "Unstructured-IO";
-     repo = "unstructured";
-     tag = version;
--    hash = "sha256-BeoIjFhLu/EM0iAErW3eST5/D+TBuAOZ4lDPTXEqpzc=";
-+    hash = "sha256-7AI23Sa2G1PJ6uvNbgMKuwbwyUvT4qDHoKDLvb2kbCE=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466586
+base-commit: cdd55b5c5d89bb89fdd2da49be83792061935d15
