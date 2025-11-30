@@ -1,27 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babeldoc: init at 0.5.22
-Date: Sun, 30 Nov 2025 05:23:18 +0000
-Message-ID: <466475.rc2573366544@nixpkgs.nixlore.dev>
-In-Reply-To: <466475.patch.f68c665bfbad@nixpkgs.nixlore.dev>
-References: <466475@nixpkgs.nixlore.dev> <466475.patch.f68c665bfbad@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nodePackages: discourage in documentation
+Date: Sun, 30 Nov 2025 05:23:49 +0000
+Message-ID: <466486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466475#discussion_r2573366544
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/babeldoc/package.nix b/pkgs/by-name/ba/babeldoc/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    scikit-learn
-> +  ]
-> +  ++ httpx.optional-dependencies.socks
-> +  ++ (with xsdata.optional-dependencies; cli ++ lxml ++ soap);
-> +
-> +  pythonImportsCheck = [ "babeldoc" ];
-> +
-> +  meta = {
+Bot-based backport to `release-25.11`, triggered by a label in #466477.
 
-changelog missing
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466486
+base-commit: da7e49844b6599931aeef873e62c8cee6a88873c
