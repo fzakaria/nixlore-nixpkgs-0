@@ -1,105 +1,31 @@
-From: "Mateus Auler" <mateus@auler.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-worktree-switcher: 0.2.6 -> 0.2.8
-Date: Sun, 30 Nov 2025 17:50:29 +0000
-Message-ID: <466626.patch.c0a10081f41e@nixpkgs.nixlore.dev>
-In-Reply-To: <466626@nixpkgs.nixlore.dev>
-References: <466626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixbit: 0.3.0 -> 0.4.0
+Date: Sun, 30 Nov 2025 17:53:21 +0000
+Message-ID: <466604.c3592960159@nixpkgs.nixlore.dev>
+In-Reply-To: <466604@nixpkgs.nixlore.dev>
+References: <466604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466626/commits/c0a10081f41e1b551d1ac9b45d518bfff2755563
-X-GitHub-Login: mateusauler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466604#issuecomment-3592960159
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../disable-update.patch                      | 22 +++++++++----------
- .../gi/git-worktree-switcher/package.nix      |  9 +++++---
- 2 files changed, 17 insertions(+), 14 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch b/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch
-index 2763ab3a3fe1..d3b0459f8037 100644
---- a/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch
-+++ b/pkgs/by-name/gi/git-worktree-switcher/disable-update.patch
-@@ -1,18 +1,18 @@
- diff --git a/wt b/wt
--index 60999f2..5687822 100755
-+index 7166bf2..cdbebab 100755
- --- a/wt
- +++ b/wt
--@@ -27,7 +27,6 @@ help_message() {
-- 	echo -e "\twt: go to the main worktree"
-- 	echo -e "\twt <worktree-name>: search for worktree names and change to that directory."
-+@@ -48,7 +48,6 @@ help_message() {
-+ 	echo -e "\twt -i: interactively select a worktree using fzf."
-+ 	echo -e "\twt list: list out all the git worktrees."
-  	echo -e "\twt names: list out only the git worktree names."
- -	echo -e "\twt update: update to the latest release of worktree switcher."
-  	echo -e "\twt version: show the CLI version."
-  	echo -e "\twt init <shell>: print the init script for <shell>."
-  	echo -e "\twt help: shows this help message."
--@@ -163,9 +162,6 @@ case "${args[0]}" in
-- names)
-- 	worktree_list_names
-+@@ -189,9 +188,6 @@ names)
-+ 	echo -e '\033[0;31mThe '\''names'\'' option is deprecated and will be removed in future versions.\033[0m' >&2
-+ 	echo -e '\033[0;31mUse '\''list'\'' instead.\033[0m' >&2
-  	;;
- -update)
- -	update
-@@ -20,11 +20,11 @@ index 60999f2..5687822 100755
-  help)
-  	help_message
-  	;;
--@@ -176,7 +172,6 @@ init)
-+@@ -202,7 +198,6 @@ init)
-  	init
-  	;;
-  *)
- -	auto_check_update
-- 	directory=$(git worktree list --porcelain 2> /dev/null | sed -n '/'"${arg:-.}"'/{s/^worktree\s*//p;q}')
-- 	;;
-- esac
-+ 	if [[ "$is_interactive" == true ]]; then
-+ 		directory=$(git worktree list --porcelain |
-+ 		awk '/worktree/ {wt=$2} /branch/ {sub("refs/heads/", "", $2); print wt " [" $2 "]"}' |
-diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
-index eed927c03043..6bd44b5b0b81 100644
---- a/pkgs/by-name/gi/git-worktree-switcher/package.nix
-+++ b/pkgs/by-name/gi/git-worktree-switcher/package.nix
-@@ -6,22 +6,24 @@
-   installShellFiles,
-   git,
-   jq,
-+  fzf,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "git-worktree-switcher";
--  version = "0.2.6";
-+  version = "0.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "mateusauler";
-     repo = "git-worktree-switcher";
-     tag = "${finalAttrs.version}-fork";
--    hash = "sha256-vPnAXiizCU5nXce+aE2x2G5ei+7A+eBTUpxcGleSSa8=";
-+    hash = "sha256-OXUVIL4bIqqxnLLwdO0+8gxCDMqA4TPvjIc2i8BeBmw=";
-   };
- 
-   buildInputs = [
--    jq
-+    fzf
-     git
-+    jq
-   ];
- 
-   nativeBuildInputs = [
-@@ -39,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp wt $out/bin
-     wrapProgram $out/bin/wt --prefix PATH : ${
-       lib.makeBinPath [
-+        fzf
-         git
-         jq
-       ]
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
