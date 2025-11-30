@@ -1,39 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.midea_ac: 2025.9.1 -> 2015.12.0
-Date: Sun, 30 Nov 2025 07:15:31 +0000
-Message-ID: <466493.patch.89c86a513258@nixpkgs.nixlore.dev>
-In-Reply-To: <466493@nixpkgs.nixlore.dev>
-References: <466493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.142.1 -> 1.143.0
+Date: Sun, 30 Nov 2025 07:15:39 +0000
+Message-ID: <466494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466493/commits/89c86a51325881741e5c2a40e075b9c7f1ee9a15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mill1000/midea-ac-py/releases/tag/2015.12.0
----
- .../home-assistant/custom-components/midea_ac/package.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #465027.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
-index 0830f8692fb4..010573f67498 100644
---- a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mill1000";
-   domain = "midea_ac";
--  version = "2025.9.1";
-+  version = "2015.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "mill1000";
-     repo = "midea-ac-py";
-     tag = version;
--    hash = "sha256-fmVX+b7x4+172+mcJ8+LFhljQEQrhLFXwXn6eI1f36Y=";
-+    hash = "sha256-PXCL3vaCdIOHuv2eUSLxVwVBZNzfynzcKRfQqm1PGvw=";
-   };
- 
-   dependencies = [ msmart-ng ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466494
+base-commit: bbec6ac56b3996d67603c3ab8c80bc680795558a
