@@ -1,15 +1,15 @@
 From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel_8: fix linux-sandbox
-Date: Sun, 30 Nov 2025 07:54:50 +0000
-Message-ID: <461754.c3592330675@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 07:57:30 +0000
+Message-ID: <461754.c3592331901@nixpkgs.nixlore.dev>
 In-Reply-To: <461754@nixpkgs.nixlore.dev>
 References: <461754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461754#issuecomment-3592330675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461754#issuecomment-3592331901
 X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-God dammit :smile:
+Now the correct commit :sweat_smile:
