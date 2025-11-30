@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davmail: Use `nix-update-script` for package updates
-Date: Sun, 30 Nov 2025 11:22:26 +0000
-Message-ID: <464261.merged.1764501746@nixpkgs.nixlore.dev>
-In-Reply-To: <464261@nixpkgs.nixlore.dev>
-References: <464261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metaflow: 2.19.8 -> 2.19.12
+Date: Sun, 30 Nov 2025 13:00:15 +0000
+Message-ID: <464191.merged.1764507615@nixpkgs.nixlore.dev>
+In-Reply-To: <464191@nixpkgs.nixlore.dev>
+References: <464191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464261
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464191
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30dd9de51cd572774ee52ed6a1d25f1b9baf23a4.
+Merged into master as 5a3fa60088938a10c10149310a7b3b16c4e74aab.
