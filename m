@@ -1,33 +1,37 @@
-From: "D3M1S22" <D3M1S22@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] affinity: init at 3.0.1
-Date: Sun, 30 Nov 2025 13:41:17 +0000
-Message-ID: <465881.rc2573663324@nixpkgs.nixlore.dev>
-In-Reply-To: <465881.rc2573041655@nixpkgs.nixlore.dev>
-References: <465881@nixpkgs.nixlore.dev> <465881.rc2573041655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
+Date: Sun, 30 Nov 2025 13:59:59 +0000
+Message-ID: <465963.c3592572747@nixpkgs.nixlore.dev>
+In-Reply-To: <465963@nixpkgs.nixlore.dev>
+References: <465963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465881#discussion_r2573663324
-X-GitHub-Login: D3M1S22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963#issuecomment-3592572747
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/af/affinity/package.nix b/pkgs/by-name/af/affinity/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      hash = "sha256-Ew3fukQWwKOrl/l7dPy6ZWj9sN592V1l+qep0zvQRIk=";
-> +    };
-> +
-> +    aarch64-darwin = fetchurl {
-> +      url  = "https://downloads.affinity.studio/Affinity.dmg";
-> +      hash = "sha256-Ew3fukQWwKOrl/l7dPy6ZWj9sN592V1l+qep0zvQRIk=";
-> +    };
-> +  };
+## `nixpkgs-review` result
 
-Yes the two link are the same but i just structured the code in a way of changes, since affinity just came out, but anyways if you think is better to change to this or even better just go 
-```suggestion
-  src =  fetchurl {
-    url  = "https://downloads.affinity.studio/Affinity.dmg";
-    hash = "sha256-Ew3fukQWwKOrl/l7dPy6ZWj9sN592V1l+qep0zvQRIk=";
-  };
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465963`
+Commit: [`4626127ad03f0896506a2b04ecf72f07d09f2551`](https://github.com/NixOS/nixpkgs/commit/4626127ad03f0896506a2b04ecf72f07d09f2551) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4626127ad03f0896506a2b04ecf72f07d09f2551..pull/465963/head))
+Merge: [`1d9090a54fcdd521692cbaf7f2ee07e1a130ab1b`](https://github.com/NixOS/nixpkgs/commit/1d9090a54fcdd521692cbaf7f2ee07e1a130ab1b)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/19799909518
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cockpit-zfs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cockpit-zfs
