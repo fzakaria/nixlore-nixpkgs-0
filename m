@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeysAudio: 11.87 -> 11.88
-Date: Sun, 30 Nov 2025 20:23:02 +0000
-Message-ID: <466652.patch.51be46b60f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <466652@nixpkgs.nixlore.dev>
-References: <466652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-compliance: 1.13.0 -> 1.14.1
+Date: Sun, 30 Nov 2025 20:25:59 +0000
+Message-ID: <466593.c3593299393@nixpkgs.nixlore.dev>
+In-Reply-To: <466593@nixpkgs.nixlore.dev>
+References: <466593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466652/commits/51be46b60f8db551c1b0f0cddbf312d644d8994a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466593#issuecomment-3593299393
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-index 2cbf5e467743..992fdd7cf2ae 100644
---- a/pkgs/by-name/mo/monkeysAudio/package.nix
-+++ b/pkgs/by-name/mo/monkeysAudio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.87";
-+  version = "11.88";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-m6CG0Ar6w2fF4h3CjVsdjWWHxau2Cl3iqxh4JLH+91k=";
-+    hash = "sha256-dnVcCdIGLWU7CwWdYGNxAF4f41sjFUDRG0L0dNS6yTU=";
-     stripRoot = false;
-   };
- 
+@NixOS/nixpkgs-merge-bot merge
