@@ -1,60 +1,53 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustPlatform.buildRustPackage: Pass env.RUSTFLAGS only when specified or needed
-Date: Sun, 30 Nov 2025 15:05:30 +0000
-Message-ID: <466586.patch.e15e55fef760@nixpkgs.nixlore.dev>
-In-Reply-To: <466586@nixpkgs.nixlore.dev>
-References: <466586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wcc: shallow clone and fix header version
+Date: Sun, 30 Nov 2025 15:08:18 +0000
+Message-ID: <466587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466586/commits/e15e55fef7604226b16af04fd1d88eb71af04925
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466587
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevent shadowing RUSTFLAGS-like variables with lower priorities,
-such as mint-mod-mamanager's
-CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS
+## Things done
 
-Co-authored-by: Gergő Gutyina <gutyina.gergo.2@gmail.com>
-(cherry picked from commit 978d298b4b94024b15bf2ab79c65495b03076346)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../rust/build-rust-package/default.nix       | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index 7ad39a58935c..06f96b75ce05 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -89,17 +89,20 @@ lib.extendMkDerivation {
-       "buildRustPackage: `useFetchCargoVendor` is non‐optional and enabled by default as of 25.05, remove it"
-       true;
-     {
--      env = {
--        PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
--        RUST_LOG = logLevel;
--        RUSTFLAGS =
--          lib.optionalString (
--            stdenv.hostPlatform.isDarwin && buildType == "debug"
--          ) "-C split-debuginfo=packed "
--          # Workaround the existing RUSTFLAGS specified as a list.
--          + interpolateString (args.RUSTFLAGS or "");
--      }
--      // args.env or { };
-+      env =
-+        let
-+          isDarwinDebug = stdenv.hostPlatform.isDarwin && buildType == "debug";
-+        in
-+        {
-+          PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
-+          RUST_LOG = logLevel;
-+          # Prevent shadowing *_RUSTFLAGS environment variables
-+          ${if args ? RUSTFLAGS || isDarwinDebug then "RUSTFLAGS" else null} =
-+            lib.optionalString isDarwinDebug "-C split-debuginfo=packed "
-+            # Workaround the existing RUSTFLAGS specified as a list.
-+            + interpolateString (args.RUSTFLAGS or "");
-+        }
-+        // args.env or { };
- 
-       cargoDeps =
-         if cargoVendorDir != null then
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466587
+base-commit: 13970f98f7afac8d94c50561b00ae8b8ce474ab9
