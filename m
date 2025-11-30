@@ -1,17 +1,15 @@
-From: "gesperon" <gesperon@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioice: 0.10.1 -> 0.10.2
-Date: Sun, 30 Nov 2025 15:10:51 +0000
-Message-ID: <466472.r3521493843@nixpkgs.nixlore.dev>
-In-Reply-To: <466472@nixpkgs.nixlore.dev>
-References: <466472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uzdoom: init at 4.14.3
+Date: Sun, 30 Nov 2025 15:12:35 +0000
+Message-ID: <466404.c3592665797@nixpkgs.nixlore.dev>
+In-Reply-To: <466404@nixpkgs.nixlore.dev>
+References: <466404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466472#pullrequestreview-3521493843
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404#issuecomment-3592665797
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gesperon <gesperon@users.noreply.github.com>
+Can I push to your branch directly?
