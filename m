@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.fetchtorrent: don't run these tests on Hydra
-Date: Sun, 30 Nov 2025 15:55:30 +0000
-Message-ID: <464999.c3592734446@nixpkgs.nixlore.dev>
-In-Reply-To: <464999@nixpkgs.nixlore.dev>
-References: <464999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] weechat-unwrapped: 4.7.1 -> 4.7.2
+Date: Sun, 30 Nov 2025 16:09:17 +0000
+Message-ID: <464891.c3592757650@nixpkgs.nixlore.dev>
+In-Reply-To: <464891@nixpkgs.nixlore.dev>
+References: <464891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464999#issuecomment-3592734446
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464891#issuecomment-3592757650
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466600
+Perhaps backport #466599 instead.
