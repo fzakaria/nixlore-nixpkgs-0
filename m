@@ -1,41 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy3Packages.fs: add missing required locale
-Date: Sun, 30 Nov 2025 20:46:52 +0000
-Message-ID: <466656.patch.db77461f8fac@nixpkgs.nixlore.dev>
-In-Reply-To: <466656@nixpkgs.nixlore.dev>
-References: <466656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-black-simplicity: init at 0-unstable-2021-11-23
+Date: Sun, 30 Nov 2025 20:47:05 +0000
+Message-ID: <466654.c3593346725@nixpkgs.nixlore.dev>
+In-Reply-To: <466654@nixpkgs.nixlore.dev>
+References: <466654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466656/commits/db77461f8face83caf6cc942fc53a3fb8c58c15c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466654#issuecomment-3593346725
+X-GitHub-Login: alexandrutocar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fs/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
-index 70284bcf8f6a..ee0f0127f35c 100644
---- a/pkgs/development/python-modules/fs/default.nix
-+++ b/pkgs/development/python-modules/fs/default.nix
-@@ -4,6 +4,8 @@
-   appdirs,
-   buildPythonPackage,
-   fetchPypi,
-+  glibcLocales,
-+  isPyPy,
-   mock,
-   psutil,
-   pyftpdlib,
-@@ -46,6 +48,9 @@ buildPythonPackage rec {
-     mock
-     psutil
-     pytestCheckHook
-+  ]
-+  ++ lib.optionals isPyPy [
-+    glibcLocales
-   ];
- 
-   LC_ALL = "en_US.utf-8";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466654`
+Commit: `f1c7af744de101879fffa86074d69596ee7998e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fcitx5-black-simplicity
