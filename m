@@ -1,166 +1,61 @@
-From: "kalmenn" <kalmenn@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pypy3Packages.fs
-Date: Sun, 30 Nov 2025 20:19:53 +0000
-Message-ID: <466651@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.flask-bcrypt:_backport_upstream?= =?utf-8?q?_test_fix_for_long_pas=E2=80=A6?=
+Date: Sun, 30 Nov 2025 20:20:00 +0000
+Message-ID: <466635.c3593286255@nixpkgs.nixlore.dev>
+In-Reply-To: <466635@nixpkgs.nixlore.dev>
+References: <466635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466651
-X-GitHub-Login: kalmenn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466635#issuecomment-3593286255
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 466635`
+Commit: `dc05a1be8b0aed10ce92eb794d4f32cb5665573f`
 
-Run `nix build nixpkgs#pypy3Packages.fs`
+---
+### `x86_64-linux`
 
-### Can Hydra reproduce this build failure?
+  :x: 2 packages failed to build:
 
-Hydra doesn’t try to build the package.
+- fittrackee
+- fittrackee.dist
 
-### Link to Hydra build job
+  :white_check_mark: 4 packages built:
 
-_No response_
+- python312Packages.flask-bcrypt
+- python312Packages.flask-bcrypt.dist
+- python313Packages.flask-bcrypt
+- python313Packages.flask-bcrypt.dist
 
-### Relevant log output
+---
 
-```console
-# nix build nixpkgs#pypy3Packages.fs
-this derivation will be built:
-  /nix/store/hmw63d7m0mhk310vw74zvkil71d7ii7k-pypy3.11-fs-2.4.16.drv
-building '/nix/store/hmw63d7m0mhk310vw74zvkil71d7ii7k-pypy3.11-fs-2.4.16.drv'...
-error: builder for '/nix/store/hmw63d7m0mhk310vw74zvkil71d7ii7k-pypy3.11-fs-2.4.16.drv' failed with exit code 1;
-       last 25 log lines:
-       > Using pypaInstallPhase
-       > Sourcing python-imports-check-hook.sh
-       > Using pythonImportsCheckPhase
-       > Sourcing python-namespaces-hook
-       > Sourcing python-catch-conflicts-hook.sh
-       > Sourcing pytest-check-hook
-       > Using pytestCheckPhase
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/5iw558bxdjzi0nkj3i3d355wzbyhyixy-fs-2.4.16.tar.gz
-       > /nix/store/l9k32vj2aczxw62134j1x0dsh569jz2l-bash-5.2p37/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.utf-8): No such file or directory
-       > source root is fs-2.4.16
-       > setting SOURCE_DATE_EPOCH to timestamp 1651483357 of file "fs-2.4.16/setup.cfg"
-       > Running phase: patchPhase
-       > substituteStream() in derivation pypy3.11-fs-2.4.16: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'tests/test_ftpfs.py')
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > Executing pypaBuildPhase
-       > Creating a wheel...
-       > pypa build flags: --no-isolation --outdir dist/ --wheel
-       > /nix/store/l9k32vj2aczxw62134j1x0dsh569jz2l-bash-5.2p37/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.utf-8): No such file or directory
-       > debug: OperationError:
-       > debug:  operror-type: Error
-       > debug:  operror-value: unsupported locale setting
-       For full logs, run:
-         nix log /nix/store/hmw63d7m0mhk310vw74zvkil71d7ii7k-pypy3.11-fs-2.4.16.drv
+Error logs: `x86_64-linux`
 
-# nix log /nix/store/hmw63d7m0mhk310vw74zvkil71d7ii7k-pypy3.11-fs-2.4.16.drv
-bash: warning: setlocale: LC_ALL: cannot change locale (en_US.utf-8): No such file or directory
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing pytest-check-hook
-Using pytestCheckPhase
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/5iw558bxdjzi0nkj3i3d355wzbyhyixy-fs-2.4.16.tar.gz
-/nix/store/l9k32vj2aczxw62134j1x0dsh569jz2l-bash-5.2p37/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.utf-8): No such file or directory
-source root is fs-2.4.16
-setting SOURCE_DATE_EPOCH to timestamp 1651483357 of file "fs-2.4.16/setup.cfg"
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-substituteStream() in derivation pypy3.11-fs-2.4.16: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'tests/test_ftpfs.py')
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
+fittrackee
+<pre>no configure script, doing nothing
 Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
 Executing pypaBuildPhase
 Creating a wheel...
 pypa build flags: --no-isolation --outdir dist/ --wheel
-/nix/store/l9k32vj2aczxw62134j1x0dsh569jz2l-bash-5.2p37/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.utf-8): No such file or directory
-debug: OperationError:
-debug:  operror-type: Error
-debug:  operror-value: unsupported locale setting
-```
-
-### Additional context
-
-This is preventing me from building `fonttools` with pypy as the interpreter since `fs` seems to be a dependency of `fonttools`.
-
-My machine uses nixos-25.05 but this issue is also present when I run `nix build github:nixos/nixpkgs/nixos-unstable#pypy3Packages.fs`
-
-Also, I don't think this has any effect since I'm not doing an impure build, but I am already using the `en_US.UTF-8` locale on my system anyways:
-```console
-# locale 
-LANG=en_US.UTF-8
-LC_CTYPE="en_US.UTF-8"
-LC_NUMERIC="en_US.UTF-8"
-LC_TIME="en_US.UTF-8"
-LC_COLLATE="en_US.UTF-8"
-LC_MONETARY="en_US.UTF-8"
-LC_MESSAGES="en_US.UTF-8"
-LC_PAPER="en_US.UTF-8"
-LC_NAME="en_US.UTF-8"
-LC_ADDRESS="en_US.UTF-8"
-LC_TELEPHONE="en_US.UTF-8"
-LC_MEASUREMENT="en_US.UTF-8"
-LC_IDENTIFICATION="en_US.UTF-8"
-LC_ALL=
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.57, NixOS, 25.05 (Warbler), 25.05.20251113.3acb677`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `""`
- - nixpkgs: `/nix/store/zb9wscd33psnx104xs09qf5y0pn6ijah-source`
-
-### Notify maintainers
-
-@lovek323 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/466651
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built fittrackee-0.11.2-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/fittrackee-0.11.2...OK
+Repacking wheel as ./fittrackee-0.11.2-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for fittrackee-0.11.2-py3-none-any.whl
+  - xmltodict&lt;0.15.0,&gt;=0.14.2 not satisfied by version 1.0.2</pre>
