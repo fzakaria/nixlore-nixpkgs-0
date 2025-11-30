@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud-spreed-signaling: init module
-Date: Sun, 30 Nov 2025 20:39:33 +0000
-Message-ID: <458884.rc2574799199@nixpkgs.nixlore.dev>
-In-Reply-To: <458884.patch.fd676936a36e@nixpkgs.nixlore.dev>
-References: <458884@nixpkgs.nixlore.dev> <458884.patch.fd676936a36e@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 21:53:52 +0000
+Message-ID: <458884.rc2574956389@nixpkgs.nixlore.dev>
+In-Reply-To: <458884.rc2574799199@nixpkgs.nixlore.dev>
+References: <458884@nixpkgs.nixlore.dev> <458884.rc2574799199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#discussion_r2574799199
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#discussion_r2574956389
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +              '';
 > +            };
 
-I wonder what internal services this refers to? ~~and does this have to be set when using an external NATS.~~ Has to be set always at least according to the module `The option 'services.nextcloud-spreed-signaling.settings.clients.internalsecretFile' was accessed but has no value defined. Try setting the option.`
-What is the format of the file? Is it a [dotenv file](https://www.dotenv.org/docs/security/env.html)?
+It's just a file with text in it, which then becomes the value of this option, similar to other "secret file" type of options, e.g. `services.gitea.mailerPasswordFile`. For local testing, you could use `pkgs.writeText` for this.
+
+The secret needs to be the same as in the Nextcloud instance(s), as configured at the Talk settings page:
+
+https://github.com/user-attachments/assets/84b61b3c-ec69-4d9d-bd48-f57c936fdce9
