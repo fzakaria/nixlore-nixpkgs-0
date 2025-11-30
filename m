@@ -1,23 +1,18 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "RemcoSchrijver" <RemcoSchrijver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-tokenizers: disable on Darwin due to broken sentencepiece
-Date: Sun, 30 Nov 2025 20:10:46 +0000
-Message-ID: <466398.rc2574724845@nixpkgs.nixlore.dev>
-In-Reply-To: <466398.rc2573635978@nixpkgs.nixlore.dev>
-References: <466398@nixpkgs.nixlore.dev> <466398.rc2573635978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: pycharm/idea unified builds; deprecate writerside & aqua
+Date: Sun, 30 Nov 2025 20:23:01 +0000
+Message-ID: <466331.c3593292925@nixpkgs.nixlore.dev>
+In-Reply-To: <466331@nixpkgs.nixlore.dev>
+References: <466331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466398#discussion_r2574724845
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466331#issuecomment-3593292925
+X-GitHub-Login: RemcoSchrijver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch-tokenizers/default.nix b/pkgs/development/python-modules/pytorch-tokenizers/default.nix
-> @@ -90,5 +90,9 @@ buildPythonPackage rec {
->      homepage = "https://github.com/meta-pytorch/tokenizers";
->      license = lib.licenses.bsd3;
->      maintainers = with lib.maintainers; [ GaetanLepage ];
-> +    badPlatforms = [
-> +      # See https://github.com/NixOS/nixpkgs/issues/466092
+Should we split some of this up? 
+For example depracting could be separate, that won't be a functional change so we can merge that in.
 
-Done. I'll go through and do the rest.
+Also I know that the update script is all or nothing but maybe it's easier to seperate out the oss change-over and the business as usual updates? Seeing as the new builds for IDEA/PyCharm are a bit problematic?
