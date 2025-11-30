@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcp_wrappers: 7.6.q-33 -> 7.6.q-36
-Date: Sat, 29 Nov 2025 20:52:58 +0000
-Message-ID: <456509.closed.1764449578@nixpkgs.nixlore.dev>
-In-Reply-To: <456509@nixpkgs.nixlore.dev>
-References: <456509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliases: remove old throwing lua and writers aliases
+Date: Sun, 30 Nov 2025 00:22:24 +0000
+Message-ID: <456468.rc2573266088@nixpkgs.nixlore.dev>
+In-Reply-To: <456468.rc2469834238@nixpkgs.nixlore.dev>
+References: <456468@nixpkgs.nixlore.dev> <456468.rc2469834238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456509
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456468#discussion_r2573266088
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/lua-modules/aliases.nix b/pkgs/development/lua-modules/aliases.nix
+
+Done that, also removed unused arguments
