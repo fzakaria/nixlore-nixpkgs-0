@@ -1,51 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootik: 0.20.1 -> 0.20.2
-Date: Sun, 30 Nov 2025 15:56:55 +0000
-Message-ID: <466594.c3592736745@nixpkgs.nixlore.dev>
-In-Reply-To: <466594@nixpkgs.nixlore.dev>
-References: <466594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lunatask: 2.1.15 -> 2.1.16
+Date: Sun, 30 Nov 2025 16:00:39 +0000
+Message-ID: <466602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466594#issuecomment-3592736745
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #466414.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 466594`
-Commit: [`c5b5eaf5bf33f6c35a9a717fd88038e4c3666d3e`](https://github.com/NixOS/nixpkgs/commit/c5b5eaf5bf33f6c35a9a717fd88038e4c3666d3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5b5eaf5bf33f6c35a9a717fd88038e4c3666d3e..pull/466594/head))
-Merge: [`b5ebff1ee2c6e3699a93f70a504661b4b0d44d51`](https://github.com/NixOS/nixpkgs/commit/b5ebff1ee2c6e3699a93f70a504661b4b0d44d51)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19801160399
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tootik
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tootik
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tootik
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tootik
+GitHub: https://github.com/NixOS/nixpkgs/pull/466602
+base-commit: e9f8538978f954bed00f6535b764e7932dbc3eea
