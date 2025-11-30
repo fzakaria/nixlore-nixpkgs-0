@@ -1,17 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uzdoom: init at 4.14.3
-Date: Sun, 30 Nov 2025 15:01:09 +0000
-Message-ID: <466404.c3592644222@nixpkgs.nixlore.dev>
-In-Reply-To: <466404@nixpkgs.nixlore.dev>
-References: <466404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-containerservice: 40.1.0 -> 40.2.0
+Date: Sun, 30 Nov 2025 15:01:47 +0000
+Message-ID: <466368.merged.1764514907@nixpkgs.nixlore.dev>
+In-Reply-To: <466368@nixpkgs.nixlore.dev>
+References: <466368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404#issuecomment-3592644222
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a darwin machine to test this. Darwin specific code comes from the current `gzdoom` package which I expect to be similar.
-
-@r4v3n6101, could you take a look?
+Merged into master as 6016847a17e5b5b5bffc44addfdf73c3acc42591.
