@@ -1,19 +1,37 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: crashes in libgallium on aarch64-linux
-Date: Sun, 30 Nov 2025 15:03:45 +0000
-Message-ID: <466417.c3592649495@nixpkgs.nixlore.dev>
-In-Reply-To: <466417@nixpkgs.nixlore.dev>
-References: <466417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-hass-agent: init at 11.1.2
+Date: Sun, 30 Nov 2025 15:07:47 +0000
+Message-ID: <466397.c3592656414@nixpkgs.nixlore.dev>
+In-Reply-To: <466397@nixpkgs.nixlore.dev>
+References: <466397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466417#issuecomment-3592649495
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466397#issuecomment-3592656414
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I downgraded mesa, and it indeed seems better.
+## `nixpkgs-review` result
 
-I still got a crash just now, but the stack trace is missing, maybe this is some other issue: https://crash-stats.mozilla.org/report/index/33250a03-f6b4-421c-9252-664600251130#tab-details
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-EDIT: yeah, my disk filled up, so I very much suspect that this crash is related to that. (Still not good though that firefox can crash due to full disk...)
+Command: `nixpkgs-review pr 466397`
+Commit: [`bc5955ed3f3e3576c61c5f8e906907772a47ef58`](https://github.com/NixOS/nixpkgs/commit/bc5955ed3f3e3576c61c5f8e906907772a47ef58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc5955ed3f3e3576c61c5f8e906907772a47ef58..pull/466397/head))
+Merge: [`28c93c092de097a0bd822d1c9e3fc84a3a531099`](https://github.com/NixOS/nixpkgs/commit/28c93c092de097a0bd822d1c9e3fc84a3a531099)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19800675051
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-hass-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-hass-agent
