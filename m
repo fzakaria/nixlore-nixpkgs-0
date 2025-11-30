@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TotalyEnglizLitrate" <TotalyEnglizLitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fflogs: 8.17.85 -> 8.17.101
-Date: Sun, 30 Nov 2025 13:11:22 +0000
-Message-ID: <466263.c3592539332@nixpkgs.nixlore.dev>
-In-Reply-To: <466263@nixpkgs.nixlore.dev>
-References: <466263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-bios-fan-control: init package at 0-unstable-2022-01-19 and init module
+Date: Sun, 30 Nov 2025 13:13:00 +0000
+Message-ID: <466474.rc2573648714@nixpkgs.nixlore.dev>
+In-Reply-To: <466474.patch.a61f914f8c9b@nixpkgs.nixlore.dev>
+References: <466474@nixpkgs.nixlore.dev> <466474.patch.a61f914f8c9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466263#issuecomment-3592539332
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466474#discussion_r2573648714
+X-GitHub-Login: TotalyEnglizLitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keysmashes wants to merge this PR.
+> diff --git a/pkgs/by-name/de/dell-bios-fan-control/package.nix b/pkgs/by-name/de/dell-bios-fan-control/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp dell-bios-fan-control $out/bin
+> +  '';
+> +
+> +  meta = {
+> +    description = "A user space utility to set control of fans by bios on some Dell Laptops";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: keysmashes is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+It does not support just the 9560, it supports a good chunk of the older lattitude/xps lineup (afaik, maybe other ones too), which is why I left it out, but this is a good point, I'll change it to `some older Dell laptops` instead.
