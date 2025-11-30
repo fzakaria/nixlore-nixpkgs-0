@@ -1,40 +1,21 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pywal16: 3.8.11 -> 3.8.12
-Date: Sun, 30 Nov 2025 10:46:49 +0000
-Message-ID: <466530.patch.ec5869b0ce2d@nixpkgs.nixlore.dev>
-In-Reply-To: <466530@nixpkgs.nixlore.dev>
-References: <466530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] {ebtks,n3,inormalize}: update and fix build with CMake >= 4
+Date: Sun, 30 Nov 2025 10:52:09 +0000
+Message-ID: <466531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466530/commits/ec5869b0ce2df048b9480bdfe6ca02d3006905ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466531
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 14d5f64412f1f51d240f5b81238d045ef6102aee)
----
- pkgs/by-name/py/pywal16/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #464751.
 
-diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
-index 34b5ce10dc67..69eae9a177d2 100644
---- a/pkgs/by-name/py/pywal16/package.nix
-+++ b/pkgs/by-name/py/pywal16/package.nix
-@@ -9,14 +9,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pywal16";
--  version = "3.8.11";
-+  version = "3.8.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "eylles";
-     repo = "pywal16";
-     tag = version;
--    hash = "sha256-BZd8ditvcLLJDCWaWtSEUkOBgLM2LvtX5UbKOMz7eno=";
-+    hash = "sha256-5m7VXpiKkdGCKv+UzBZ91sVRbpveRr7YlPPXwrIP3bM=";
-   };
- 
-   build-system = [ python3.pkgs.setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466531
+base-commit: d542db745310b6929708d9abea513f3ff19b1341
