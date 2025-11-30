@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] material-symbols: 4.0.0-unstable-2025-04-11 -> 4.0.0-unstable-2025-09-18
-Date: Sat, 29 Nov 2025 22:33:44 +0000
-Message-ID: <463910.merged.1764455624@nixpkgs.nixlore.dev>
-In-Reply-To: <463910@nixpkgs.nixlore.dev>
-References: <463910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: add missing runtime geo deps
+Date: Sun, 30 Nov 2025 01:19:39 +0000
+Message-ID: <464007.merged.1764465579@nixpkgs.nixlore.dev>
+In-Reply-To: <464007@nixpkgs.nixlore.dev>
+References: <464007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463910
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464007
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a10e54107e39d4023ffc1792eeec94848b8260b.
+Merged into master as 66bd81cd9f95013fe6c1aa30436d31b8933689f4.
