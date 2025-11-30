@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dvc: fix typo
-Date: Sun, 30 Nov 2025 10:27:54 +0000
-Message-ID: <466435.merged.1764498474@nixpkgs.nixlore.dev>
-In-Reply-To: <466435@nixpkgs.nixlore.dev>
-References: <466435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pythonPackages.dvc: fix typo
+Date: Sun, 30 Nov 2025 10:28:26 +0000
+Message-ID: <466521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466435
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466521
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b984e2cf377e54b50a13c5a175b6209b8217984.
+Bot-based backport to `release-25.11`, triggered by a label in #466435.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466521
+base-commit: d542db745310b6929708d9abea513f3ff19b1341
