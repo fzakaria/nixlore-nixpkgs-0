@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.66.2 -> 2.67.1
-Date: Sat, 29 Nov 2025 13:58:45 +0000
-Message-ID: <459944.merged.1764424725@nixpkgs.nixlore.dev>
-In-Reply-To: <459944@nixpkgs.nixlore.dev>
-References: <459944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] radian: 0.6.13 -> 0.6.15
+Date: Sun, 30 Nov 2025 03:18:34 +0000
+Message-ID: <459936.r3520920586@nixpkgs.nixlore.dev>
+In-Reply-To: <459936@nixpkgs.nixlore.dev>
+References: <459936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459944
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459936#pullrequestreview-3520920586
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 914062d0f96bde01c01096ac154863adcb082dcd.
+Approved.
+
+LGTM
+
+Reviewed-by: savyajha <savyajha@users.noreply.github.com>
