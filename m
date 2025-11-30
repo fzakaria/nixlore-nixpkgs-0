@@ -1,20 +1,28 @@
-From: "hideyosh1" <hideyosh1@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] gnomeExtensions.impatience: add gnome 49 support
-Date: Sun, 30 Nov 2025 03:03:59 +0000
-Message-ID: <466464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] masklint: 0.3.0 -> 0.4.1
+Date: Sun, 30 Nov 2025 03:08:48 +0000
+Message-ID: <466465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466464
-X-GitHub-Login: hideyosh1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466465
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update the gnome extension impatience to add gnome 49 support (included in the latest commit) as well as bumping up the version number
+The upgrade introduced some tests, the test check :
+
+* a shell script with `shellcheck`
+* a python script with `ruff`
+* a ruby script with `rubocop`
+
+[brumhard/masklint@`v0.3.0...v0.4.1?w=1`#diff-42cb6807ad](https://github.com/brumhard/masklint/compare/v0.3.0...v0.4.1?w=1#diff-42cb6807ad74b3e201c5a7ca98b911c5fa08380e942be6e4ac5807f8377f87fcR161)
+
+https://github.com/brumhard/masklint/blob/v0.4.1/test/maskfile.md
+
+Closes brumhard/masklint#6
 
 ## Things done
-
-just change the necessary commit
 
 - Built on platform:
   - [x] x86_64-linux
@@ -32,7 +40,7 @@ just change the necessary commit
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -53,5 +61,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466464
-base-commit: 4bb63da52aca2d83660fe6db06b551fadaac47ec
+GitHub: https://github.com/NixOS/nixpkgs/pull/466465
+base-commit: 80a73db165ab60040cb5789a7cc8fe58cee2606b
