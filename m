@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svg2tikz: 3.3.3 -> 3.3.4
-Date: Sun, 30 Nov 2025 02:23:59 +0000
-Message-ID: <466456.patch.57d0e1900d58@nixpkgs.nixlore.dev>
-In-Reply-To: <466456@nixpkgs.nixlore.dev>
-References: <466456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] bottles-unwrapped: 52.1 -> 60.1
+Date: Sun, 30 Nov 2025 02:25:41 +0000
+Message-ID: <466447.c3592121727@nixpkgs.nixlore.dev>
+In-Reply-To: <466447@nixpkgs.nixlore.dev>
+References: <466447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466456/commits/57d0e1900d5861ec26ddf7d9e0ae1bc05a371a84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466447#issuecomment-3592121727
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/svg2tikz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/svg2tikz/default.nix b/pkgs/development/python-modules/svg2tikz/default.nix
-index f6df893a41e2..e9caf8ad705e 100644
---- a/pkgs/development/python-modules/svg2tikz/default.nix
-+++ b/pkgs/development/python-modules/svg2tikz/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "svg2tikz";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   pyproject = true;
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "xyz2tex";
-     repo = "svg2tikz";
-     tag = "v${version}";
--    hash = "sha256-wc5yzfWWixzO73s+jADpoQli0f3bmu2tBrGgj6DYnUM=";
-+    hash = "sha256-hIVxrUqT9g3e8eKdz1xPqRBiN62BPLav+xPHm6WCAqw=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466447`
+Commit: `9031f0ac8b6f384a8c08b14f21c0fd9a961ffb45`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bottles
+- bottles-unwrapped
