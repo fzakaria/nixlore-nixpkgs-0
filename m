@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyprobables: 0.6.1 -> 0.6.2
-Date: Sun, 30 Nov 2025 08:27:12 +0000
-Message-ID: <466505.patch.24924dc6630e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyprobables: modernize
+Date: Sun, 30 Nov 2025 08:27:13 +0000
+Message-ID: <466505.patch.8d32e6c89b73@nixpkgs.nixlore.dev>
 In-Reply-To: <466505@nixpkgs.nixlore.dev>
 References: <466505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466505/commits/24924dc6630e3dc443cc8b725fa9c06f9131f443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466505/commits/8d32e6c89b73d77eb80daca765be988e4a61408c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyprobables/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyprobables/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyprobables/default.nix b/pkgs/development/python-modules/pyprobables/default.nix
-index accb2be4ea0a..d5d63f49ac58 100644
+index d5d63f49ac58..d5982a5825f5 100644
 --- a/pkgs/development/python-modules/pyprobables/default.nix
 +++ b/pkgs/development/python-modules/pyprobables/default.nix
-@@ -9,7 +9,7 @@
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "pyprobables";
--  version = "0.6.1";
-+  version = "0.6.2";
+@@ -12,8 +11,6 @@ buildPythonPackage rec {
+   version = "0.6.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
      owner = "barrust";
      repo = "pyprobables";
-     tag = "v${version}";
--    hash = "sha256-yJUYGfy+d+Xfk1DUDvBeWk0EcNPuW4DcUHx3G3jzEdc=";
-+    hash = "sha256-CxxpiYtqoAm81YjL6nTFIk4MnBG+1n3wbnW8u29lQlw=";
+@@ -30,7 +27,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Probabilistic data structures";
+     homepage = "https://github.com/barrust/pyprobables";
+-    changelog = "https://github.com/barrust/pyprobables/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/barrust/pyprobables/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools ];
