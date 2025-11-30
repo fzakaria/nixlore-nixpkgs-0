@@ -1,17 +1,28 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uzdoom: init at 4.14.3
-Date: Sun, 30 Nov 2025 18:47:52 +0000
-Message-ID: <466404.c3593088055@nixpkgs.nixlore.dev>
-In-Reply-To: <466404@nixpkgs.nixlore.dev>
-References: <466404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bikeshed: 5.4.1 -> 5.4.2
+Date: Sun, 30 Nov 2025 18:52:04 +0000
+Message-ID: <466488.c3593097314@nixpkgs.nixlore.dev>
+In-Reply-To: <466488@nixpkgs.nixlore.dev>
+References: <466488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404#issuecomment-3593088055
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466488#issuecomment-3593097314
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, it's working now. Here's final, I guess, patch:
+@TheNeikos wants to merge this PR.
 
-[openal.patch](https://github.com/user-attachments/files/23841385/openal.patch)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: TheNeikos is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TheNeikos is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
