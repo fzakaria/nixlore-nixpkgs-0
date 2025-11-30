@@ -1,15 +1,19 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] euphonica: 0.96.4-beta -> 0.98.0-beta
-Date: Sun, 30 Nov 2025 08:32:30 +0000
-Message-ID: <466498.closed.1764491550@nixpkgs.nixlore.dev>
-In-Reply-To: <466498@nixpkgs.nixlore.dev>
-References: <466498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gbinder-python: 1.1.2 -> 1.3.0, waydroid: 1.5.4 -> 1.6.0, nixos/waydroid: fix systemd service
+Date: Sun, 30 Nov 2025 08:35:15 +0000
+Message-ID: <466506.rc2573512366@nixpkgs.nixlore.dev>
+In-Reply-To: <466506.patch.593bd0d9bbee@nixpkgs.nixlore.dev>
+References: <466506@nixpkgs.nixlore.dev> <466506.patch.593bd0d9bbee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466498
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466506#discussion_r2573512366
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/gbinder-python/default.nix b/pkgs/development/python-modules/gbinder-python/default.nix
+
+```suggestion
+    homepage = "https://github.com/waydroid/gbinder-python";
+```
