@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-compliance: 1.13.0 -> 1.14.1
-Date: Sun, 30 Nov 2025 20:31:28 +0000
-Message-ID: <466593.merged.1764534688@nixpkgs.nixlore.dev>
-In-Reply-To: <466593@nixpkgs.nixlore.dev>
-References: <466593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.12.7 -> 2.13.0
+Date: Sun, 30 Nov 2025 20:32:19 +0000
+Message-ID: <466645.c3593313884@nixpkgs.nixlore.dev>
+In-Reply-To: <466645@nixpkgs.nixlore.dev>
+References: <466645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466645#issuecomment-3593313884
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 607238847a45ae85f72466beb9d027f3c5a4aa1f.
+@NixOS/nixpkgs-merge-bot merge
