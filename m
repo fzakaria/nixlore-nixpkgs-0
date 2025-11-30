@@ -1,19 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.taxi 6.3.1 -> 6.3.2
-Date: Sun, 30 Nov 2025 22:48:35 +0000
-Message-ID: <466679.r3522586740@nixpkgs.nixlore.dev>
-In-Reply-To: <466679@nixpkgs.nixlore.dev>
-References: <466679@nixpkgs.nixlore.dev>
+Subject: Re: openshot-qt: depends on (insecure) "qtwebengine-5.15.19", inhibits upgrade to 25.11
+Date: Sun, 30 Nov 2025 22:50:05 +0000
+Message-ID: <466670.c3593731110@nixpkgs.nixlore.dev>
+In-Reply-To: <466670@nixpkgs.nixlore.dev>
+References: <466670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466679#pullrequestreview-3522586740
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466670#issuecomment-3593731110
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Its not mentioned that openshot is the problem
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Yeah that's already covered in https://github.com/NixOS/nixpkgs/issues/209804. My current workaround is
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+```sh
+nixos-rebuild build --show-trace |& grep 'while evaluating derivation'
+```
