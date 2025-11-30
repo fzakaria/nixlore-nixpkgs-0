@@ -1,27 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workset: init at 0.2.1
-Date: Sun, 30 Nov 2025 11:28:39 +0000
-Message-ID: <465445.rc2573598428@nixpkgs.nixlore.dev>
-In-Reply-To: <465445.rc2573597494@nixpkgs.nixlore.dev>
-References: <465445@nixpkgs.nixlore.dev> <465445.rc2573597494@nixpkgs.nixlore.dev>
+Subject: Re: lutris: doesn't work with umu-launcher
+Date: Sun, 30 Nov 2025 12:20:17 +0000
+Message-ID: <465252.c3592505362@nixpkgs.nixlore.dev>
+In-Reply-To: <465252@nixpkgs.nixlore.dev>
+References: <465252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465445#discussion_r2573598428
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465252#issuecomment-3592505362
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/workset/package.nix b/pkgs/by-name/wo/workset/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fossable";
-> +    repo = "workset";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-QPptJEeeyylSyC6RA1yRSPF7M81AGop/NYHJsTHFwkw=";
-> +  };
-> +
 
-Oh, seems like it's using `gix`. But it is required for the test. Is this why you disabled the test?
+> The manpage says `Link with -lrt.`, so I am guessing that this isn't done in the package; as for how to do that, that should be easy now for someone less experienced to fix
+
+What manpage, I didnt find this in the manpages I checked so I 👎 mainly for that but I should've asked yeah
