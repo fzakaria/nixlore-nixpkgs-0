@@ -1,19 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fittrackee: fix build
-Date: Sun, 30 Nov 2025 21:07:59 +0000
-Message-ID: <466650.c3593395493@nixpkgs.nixlore.dev>
-In-Reply-To: <466650@nixpkgs.nixlore.dev>
-References: <466650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pretalx: 2025.1.0 -> 2025.2.0
+Date: Sun, 30 Nov 2025 21:09:39 +0000
+Message-ID: <466632.merged.1764536979@nixpkgs.nixlore.dev>
+In-Reply-To: <466632@nixpkgs.nixlore.dev>
+References: <466632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466650#issuecomment-3593395493
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466632
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > depends on #466635
-> 
-> There's no need to split in into two PRs
-
-thanks,  I might abandon this PR and do version update instead
+Merged into master as 2b0c58221144b4caa7be0e197472cf1f8b296934.
