@@ -1,53 +1,96 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update references for 25.11
-Date: Sun, 30 Nov 2025 16:20:45 +0000
-Message-ID: <466608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update references for 25.11
+Date: Sun, 30 Nov 2025 16:20:46 +0000
+Message-ID: <466608.patch.3badd7b68895@nixpkgs.nixlore.dev>
+In-Reply-To: <466608@nixpkgs.nixlore.dev>
+References: <466608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466608/commits/3badd7b68895dc30b37050e387482c9cdb10fa25
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2511.section.md               |  2 +-
+ nixos/doc/manual/installation/upgrading.chapter.md | 14 +++++++-------
+ nixos/doc/manual/release-notes/rl-2511.section.md  |  2 +-
+ 3 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466608
-base-commit: dae7d4ce4591ef059fd4031355a9345670ed08b6
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 5e5a649bf5a5..82ec0a2a4991 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -1,4 +1,4 @@
+-# Nixpkgs 25.11 ("Xantusia", 2025.11/??) {#sec-nixpkgs-release-25.11}
++# Nixpkgs 25.11 ("Xantusia", 2025.11/30) {#sec-nixpkgs-release-25.11}
+ 
+ ## Highlights {#sec-nixpkgs-release-25.11-highlights}
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
+index 06f3acabf14d..9bb391f0d26e 100644
+--- a/nixos/doc/manual/installation/upgrading.chapter.md
++++ b/nixos/doc/manual/installation/upgrading.chapter.md
+@@ -8,7 +8,7 @@ passed and a selection of packages has been built successfully
+ (see `nixos/release-combined.nix` and `nixos/release-small.nix`).
+ These channels are:
+ 
+--   *Stable channels*, such as [`nixos-25.05`](https://channels.nixos.org/nixos-25.05).
++-   *Stable channels*, such as [`nixos-25.11`](https://channels.nixos.org/nixos-25.11).
+     These only get conservative bug fixes and package upgrades. For
+     instance, a channel update may cause the Linux kernel on your system
+     to be upgraded from 4.19.34 to 4.19.38 (a minor bug fix), but not
+@@ -21,7 +21,7 @@ These channels are:
+     radical changes between channel updates. It's not recommended for
+     production systems.
+ 
+--   *Small channels*, such as [`nixos-25.05-small`](https://channels.nixos.org/nixos-25.05-small)
++-   *Small channels*, such as [`nixos-25.11-small`](https://channels.nixos.org/nixos-25.11-small)
+     or [`nixos-unstable-small`](https://channels.nixos.org/nixos-unstable-small).
+     These are identical to the stable and unstable channels described above,
+     except that they contain fewer binary packages. This means they get updated
+@@ -40,8 +40,8 @@ supported stable release.
+ 
+ When you first install NixOS, you're automatically subscribed to the
+ NixOS channel that corresponds to your installation source. For
+-instance, if you installed from a 25.05 ISO, you will be subscribed to
+-the `nixos-25.05` channel. To see which NixOS channel you're subscribed
++instance, if you installed from a 25.11 ISO, you will be subscribed to
++the `nixos-25.11` channel. To see which NixOS channel you're subscribed
+ to, run the following as root:
+ 
+ ```ShellSession
+@@ -59,13 +59,13 @@ To switch to a different NixOS channel, do
+ use the NixOS 25.05 stable channel:
+ 
+ ```ShellSession
+-# nix-channel --add https://channels.nixos.org/nixos-25.05 nixos
++# nix-channel --add https://channels.nixos.org/nixos-25.11 nixos
+ ```
+ 
+ If you have a server, you may want to use the "small" channel instead:
+ 
+ ```ShellSession
+-# nix-channel --add https://channels.nixos.org/nixos-25.05-small nixos
++# nix-channel --add https://channels.nixos.org/nixos-25.11-small nixos
+ ```
+ 
+ And if you want to live on the bleeding edge:
+@@ -118,5 +118,5 @@ the new generation contains a different kernel, initrd or kernel
+ modules. You can also specify a channel explicitly, e.g.
+ 
+ ```nix
+-{ system.autoUpgrade.channel = "https://channels.nixos.org/nixos-25.05"; }
++{ system.autoUpgrade.channel = "https://channels.nixos.org/nixos-25.11"; }
+ ```
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 62a06ed4e111..295b321f9cd8 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -1,4 +1,4 @@
+-# Release 25.11 ("Xantusia", 2025.11/??) {#sec-release-25.11}
++# Release 25.11 ("Xantusia", 2025.11/30) {#sec-release-25.11}
+ 
+ ## Highlights {#sec-release-25.11-highlights}
+ 
