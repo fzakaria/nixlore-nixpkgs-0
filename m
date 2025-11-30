@@ -1,27 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "matthew-levan" <matthew-levan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nim: huge refactor of versioning
-Date: Sun, 30 Nov 2025 21:18:12 +0000
-Message-ID: <461756.rc2574877711@nixpkgs.nixlore.dev>
-In-Reply-To: <461756@nixpkgs.nixlore.dev>
-References: <461756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: 3.5 -> 4.2
+Date: Sun, 30 Nov 2025 21:51:18 +0000
+Message-ID: <462029.r3522457464@nixpkgs.nixlore.dev>
+In-Reply-To: <462029@nixpkgs.nixlore.dev>
+References: <462029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461756#discussion_r2574877711
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462029#pullrequestreview-3522457464
+X-GitHub-Login: matthew-levan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-nim-package.nix b/pkgs/build-support/build-nim-package.nix
-> @@ -110,27 +108,31 @@ let
-> [...]
-> +            { }
->          )
->          // {
->            nimFlags = lockFileNimFlags ++ nimFlags;
->            passthru = passthru // {
-> +            depsBuildBuild = [ nim_builder ] ++ depsBuildBuild;
-> +            nativeBuildInputs = [ nim ] ++ nativeBuildInputs;
-> +
+Approved.
 
-These lines need to be moved out of `passthru`
+Reviewed-by: matthew-levan <matthew-levan@users.noreply.github.com>
