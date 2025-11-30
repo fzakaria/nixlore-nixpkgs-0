@@ -1,27 +1,34 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nh: meta rewrite
-Date: Sun, 30 Nov 2025 15:28:36 +0000
-Message-ID: <466437.rc2573938000@nixpkgs.nixlore.dev>
-In-Reply-To: <466437.rc2573351731@nixpkgs.nixlore.dev>
-References: <466437@nixpkgs.nixlore.dev> <466437.rc2573351731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uzdoom: init at 4.14.3
+Date: Sun, 30 Nov 2025 15:31:06 +0000
+Message-ID: <466404.c3592696397@nixpkgs.nixlore.dev>
+In-Reply-To: <466404@nixpkgs.nixlore.dev>
+References: <466404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466437#discussion_r2573938000
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404#issuecomment-3592696397
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
-> @@ -27,4 +27,20 @@ symlinkJoin {
-> [...]
-> +      homepage
-> +      license
-> +      mainProgram
-> +      maintainers
-> +      ;
-> +
-> +    # To prevent builds on hydra
-> +    hydraPlatforms = [ ];
+```patch
+diff --git a/pkgs/by-name/uz/uzdoom/package.nix b/pkgs/by-name/uz/uzdoom/package.nix
+index 9e7e44428a82..dc7fd70c9b94 100644
+--- a/pkgs/by-name/uz/uzdoom/package.nix
++++ b/pkgs/by-name/uz/uzdoom/package.nix
+@@ -68,9 +68,9 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     runHook preInstall
 
-@drupol I first spotted this in how neovim does their wrapper. And I think it's because they don't want duplicate hydra builds for wrapped and unwrapped.
+-    mkdir -p "$out/Applications"
++    mkdir -p "$out"/{Applications,bin}
+     mv uzdoom.app "$out/Applications/"
+-    ln -s "$out/Applications/uzdoom.app" "$out/bin/uzdoom"
++    ln -s "$out/Applications/uzdoom.app/Contents/MacOS/uzdoom" "$out/bin/uzdoom"
+
+     runHook postInstall
+   '';
+```
+
+This looks kinda correct, but I still don't know if it runs. The community builder is headless
