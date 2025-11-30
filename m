@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.certifi: 2025.07.14 -> 2025.11.12
-Date: Sun, 30 Nov 2025 02:39:02 +0000
-Message-ID: <466085.closed.1764470342@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 02:39:03 +0000
+Message-ID: <466085.reopened.1764470343@nixpkgs.nixlore.dev>
 In-Reply-To: <466085@nixpkgs.nixlore.dev>
 References: <466085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
