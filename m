@@ -1,32 +1,27 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "cilki" <cilki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmox-auto-install-assistant: 9.0.7 -> 9.1.6
-Date: Sun, 30 Nov 2025 01:59:40 +0000
-Message-ID: <465444.rc2573295596@nixpkgs.nixlore.dev>
-In-Reply-To: <465444.rc2573093731@nixpkgs.nixlore.dev>
-References: <465444@nixpkgs.nixlore.dev> <465444.rc2573093731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workset: init at 0.2.1
+Date: Sun, 30 Nov 2025 03:46:39 +0000
+Message-ID: <465445.c3592164425@nixpkgs.nixlore.dev>
+In-Reply-To: <465445@nixpkgs.nixlore.dev>
+References: <465445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465444#discussion_r2573295596
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465445#issuecomment-3592164425
+X-GitHub-Login: cilki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proxmox-auto-install-assistant/package.nix b/pkgs/by-name/pr/proxmox-auto-install-assistant/package.nix
-> @@ -4,46 +4,50 @@
-> [...]
->  
->    postFixup = ''
-> -    # these libraries are not actually necessary, only linked in by cargo
-> -    # through crate dependencies (unfortunately)
-> -    patchelf \
-> -      --remove-needed libcrypto.so.3 \
-> -      --remove-needed libssl.so.3 \
-> -      $out/bin/proxmox-auto-install-assistant
+## `nixpkgs-review` result
 
-I remember why I removed this. Build was wailing:
-```
-Inconsistency detected by ld.so: dl-version.c: 204: _dl_check_map_versions: Assertion `needed != NULL' failed!
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-libcrypto.so.3 is not needed, but libssl.so.3 seems to be needed now
+Command: `nixpkgs-review pr 465445`
+Commit: `1c8eaa762e2593e957f0e52a97af77c9631b791b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- workset
