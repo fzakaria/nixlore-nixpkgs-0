@@ -1,15 +1,27 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuban: 0.1.0 -> 0.2.3
-Date: Sat, 29 Nov 2025 23:49:41 +0000
-Message-ID: <455974.closed.1764460181@nixpkgs.nixlore.dev>
-In-Reply-To: <455974@nixpkgs.nixlore.dev>
-References: <455974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin-aliases: cleanups and keep-sorted
+Date: Sun, 30 Nov 2025 00:35:18 +0000
+Message-ID: <455798.rc2573270259@nixpkgs.nixlore.dev>
+In-Reply-To: <455798.rc2561176626@nixpkgs.nixlore.dev>
+References: <455798@nixpkgs.nixlore.dev> <455798.rc2561176626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455974
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455798#discussion_r2573270259
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
+> @@ -96,30 +96,18 @@ stubs
+> [...]
+>    cctools-apple = pkgs.cctools; # Added 2024-07-01
+>    cctools-llvm = pkgs.cctools; # Added 2024-07-01
+>    cctools-port = pkgs.cctools; # Added 2024-07-17
+>    discrete-scroll = pkgs.discrete-scroll; # Added 2024-11-27
+>    ditto = throw "'darwin.ditto' has been removed, because it was impure and unused"; # Added 2025-10-18
+> -  insert_dylib = throw "'darwin.insert_dylib' has been renamed to 'insert-dylib'"; # Added 2024-04-04
+> -  ios-deploy = throw "'darwin.ios-deploy' has been renamed to 'ios-deploy'"; # Added 2024-11-28
+> -  iproute2mac = lib.warnOnInstantiate "darwin.iproute2mac has been renamed to iproute2mac" pkgs.iproute2mac; # Added 2024-12-08
+
+I thougth we are dropping all aliases before 2025.6 based on discussions in other prs but ok
