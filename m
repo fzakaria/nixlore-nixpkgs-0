@@ -1,29 +1,15 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.214.6 -> 0.214.7
-Date: Sun, 30 Nov 2025 04:42:03 +0000
-Message-ID: <466449.c3592189244@nixpkgs.nixlore.dev>
-In-Reply-To: <466449@nixpkgs.nixlore.dev>
-References: <466449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-bios-fan-control: init package at 0-unstable-2022-01-19 and init module
+Date: Sun, 30 Nov 2025 04:42:16 +0000
+Message-ID: <466474.c3592189357@nixpkgs.nixlore.dev>
+In-Reply-To: <466474@nixpkgs.nixlore.dev>
+References: <466474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466449#issuecomment-3592189244
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466474#issuecomment-3592189357
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466449`
-Commit: `f0a64c3159ce0b921bdc3c4396077c3f6213db3d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+Replaces https://github.com/NixOS/nixpkgs/pull/465772
