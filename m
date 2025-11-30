@@ -1,31 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.python-dotenv: use lib.concatAttrValues
-Date: Sun, 30 Nov 2025 00:44:04 +0000
-Message-ID: <466428.patch.1cb4ce7f45c9@nixpkgs.nixlore.dev>
-In-Reply-To: <466428@nixpkgs.nixlore.dev>
-References: <466428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numr: init at 0.1.7
+Date: Sun, 30 Nov 2025 00:46:50 +0000
+Message-ID: <466282.c3592068124@nixpkgs.nixlore.dev>
+In-Reply-To: <466282@nixpkgs.nixlore.dev>
+References: <466282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466428/commits/1cb4ce7f45c9fa2cac2d96851411ecb2abad7fc9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466282#issuecomment-3592068124
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-dotenv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result for [#466282](https://github.com/NixOS/nixpkgs/pull/466282)
 
-diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
-index 88832f7b6f1a..4aea6e6f48ef 100644
---- a/pkgs/development/python-modules/python-dotenv/default.nix
-+++ b/pkgs/development/python-modules/python-dotenv/default.nix
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     sh
-   ]
--  ++ lib.flatten (lib.attrValues optional-dependencies);
-+  ++ lib.concatAttrValues optional-dependencies;
- 
-   preCheck = ''
-     export PATH="$out/bin:$PATH"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466282`
+Commit: [`e83265224b7d935a1da84575e7596adbf204f116`](https://github.com/NixOS/nixpkgs/commit/e83265224b7d935a1da84575e7596adbf204f116) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e83265224b7d935a1da84575e7596adbf204f116..pull/466282/head))
+Merge: [`117c0e797bc303c40bcfa03a4a422e1066a8d83b`](https://github.com/NixOS/nixpkgs/commit/117c0e797bc303c40bcfa03a4a422e1066a8d83b)
+
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/19791411251
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- numr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- numr
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- numr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- numr
