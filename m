@@ -1,58 +1,78 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "Hleb Shauchenka" <me@marleb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librepods: init at 0.1.0
-Date: Sun, 30 Nov 2025 14:29:16 +0000
-Message-ID: <466578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librepods: init at 0.1.0
+Date: Sun, 30 Nov 2025 14:29:17 +0000
+Message-ID: <466578.patch.2bec4c629bba@nixpkgs.nixlore.dev>
+In-Reply-To: <466578@nixpkgs.nixlore.dev>
+References: <466578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466578/commits/2bec4c629bba882bcde6fd6cb062176a7425a04c
 X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## What is LibrePods?
-LibrePods unlocks Apple's exclusive AirPods features on non-Apple devices. Get access to noise control modes, adaptive transparency, ear detection, hearing aid, customized transparency mode, battery status, and more - all the premium features you paid for but Apple locked to their ecosystem.
-
-https://github.com/kavishdevar/librepods
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/librepods/package.nix | 53 +++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/li/librepods/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466578
-base-commit: 55eb10905099e1131455c691d30358c24dbb1e30
+diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+new file mode 100644
+index 000000000000..d5e6927466c9
+--- /dev/null
++++ b/pkgs/by-name/li/librepods/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  qt6,
++  openssl,
++  libpulseaudio,
++  pkg-config,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "librepods";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "kavishdevar";
++    repo = "librepods";
++    rev = "linux-v${finalAttrs.version}";
++    hash = "sha256-HHF14I6mpCHsRcSzQmrZhGeCGr+1oNCK4esOjVu4M+E=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/linux";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtconnectivity
++    qt6.qtmultimedia
++    qt6.qtdeclarative
++    openssl
++    libpulseaudio
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=linux-v([\\d\\.]+)" ];
++  };
++
++  meta = {
++    description = "Open-source AirPods integration for Linux";
++    homepage = "https://github.com/kavishdevar/librepods";
++    changelog = "https://github.com/kavishdevar/librepods/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ shgew ];
++    platforms = lib.platforms.linux;
++    mainProgram = "librepods";
++  };
++})
