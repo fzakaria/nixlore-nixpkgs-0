@@ -1,35 +1,42 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lowdown: unset doInstallCheck instead of emptying installCheckPhase
+Subject: [PATCH 1/1] binsider: 0.2.1 -> 0.3.0
 Date: Sun, 30 Nov 2025 21:04:28 +0000
-Message-ID: <466660.patch.88eb4509f919@nixpkgs.nixlore.dev>
-In-Reply-To: <466660@nixpkgs.nixlore.dev>
-References: <466660@nixpkgs.nixlore.dev>
+Message-ID: <466661.patch.902d3e0d2caf@nixpkgs.nixlore.dev>
+In-Reply-To: <466661@nixpkgs.nixlore.dev>
+References: <466661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466660/commits/88eb4509f919f1af77fa5ad0a681cb19ba10b784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466661/commits/902d3e0d2caf382045cce5d0b167ac70784e6a55
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bb7b6d06e1d0350b2681252ec9e5b32cdd9af04)
 ---
- pkgs/by-name/lo/lowdown/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/binsider/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
-index 0ed05f596982..d9ba6692ae52 100644
---- a/pkgs/by-name/lo/lowdown/package.nix
-+++ b/pkgs/by-name/lo/lowdown/package.nix
-@@ -97,9 +97,8 @@ stdenv.mkDerivation rec {
-       rm "$lib/lib/liblowdown.so"
-     '';
+diff --git a/pkgs/by-name/bi/binsider/package.nix b/pkgs/by-name/bi/binsider/package.nix
+index f66bc4293d36..78295d09b77a 100644
+--- a/pkgs/by-name/bi/binsider/package.nix
++++ b/pkgs/by-name/bi/binsider/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "binsider";
+-  version = "0.2.1";
++  version = "0.3.0";
  
--  doInstallCheck = true;
--
--  installCheckPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin || !enableDarwinSandbox) ''
-+  doInstallCheck = !stdenv.hostPlatform.isDarwin || !enableDarwinSandbox;
-+  installCheckPhase = ''
-     runHook preInstallCheck
+   src = fetchFromGitHub {
+     owner = "orhun";
+     repo = "binsider";
+     rev = "v${version}";
+-    hash = "sha256-FNaYMp+vrFIziBzZ8//+ppq7kwRjBJypqsxg42XwdEs=";
++    hash = "sha256-k40mnDRbvwWJmcT02aVWdwwEiDCuL4hQnvnPitrW8qA=";
+   };
  
-     echo '# TEST' > test.md
+-  cargoHash = "sha256-ZoZbhmUeC63IZ5kNuACfRaCsOicZNUAGYABSpCkUCXA=";
++  cargoHash = "sha256-hysp7AeYJ153AC0ERcrRzf4ujmM+V9pgAxOvOlG/2aE=";
+ 
+   buildNoDefaultFeatures = !stdenv.hostPlatform.isLinux;
+ 
