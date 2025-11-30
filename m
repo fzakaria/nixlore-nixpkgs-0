@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Thu, 27 Nov 2025 11:11:49 +0000
-Message-ID: <432526.r3514680404@nixpkgs.nixlore.dev>
-In-Reply-To: <432526@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] television: 0.11.9 -> 0.13.2
+Date: Sun, 30 Nov 2025 16:48:10 +0000
+Message-ID: <432294.closed.1764521290@nixpkgs.nixlore.dev>
+In-Reply-To: <432294@nixpkgs.nixlore.dev>
+References: <432294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#pullrequestreview-3514680404
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432294
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Closed without merging.
