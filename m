@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zizmor: 1.16.3 -> 1.18.0
-Date: Sun, 30 Nov 2025 05:15:08 +0000
-Message-ID: <466485.patch.69d8d6e84226@nixpkgs.nixlore.dev>
-In-Reply-To: <466485@nixpkgs.nixlore.dev>
-References: <466485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nh: meta rewrite
+Date: Sun, 30 Nov 2025 05:17:43 +0000
+Message-ID: <466437.rc2573351731@nixpkgs.nixlore.dev>
+In-Reply-To: <466437.patch.24696305aa50@nixpkgs.nixlore.dev>
+References: <466437@nixpkgs.nixlore.dev> <466437.patch.24696305aa50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466485/commits/69d8d6e84226f2dcf49842be238af24b41f9098d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466437#discussion_r2573351731
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zizmor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+> @@ -27,4 +27,20 @@ symlinkJoin {
+> [...]
+> +      homepage
+> +      license
+> +      mainProgram
+> +      maintainers
+> +      ;
+> +
+> +    # To prevent builds on hydra
+> +    hydraPlatforms = [ ];
 
-diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
-index aa152f0f8909..4c365122a0ba 100644
---- a/pkgs/by-name/zi/zizmor/package.nix
-+++ b/pkgs/by-name/zi/zizmor/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zizmor";
--  version = "1.16.3";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "zizmorcore";
-     repo = "zizmor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WoTCG7C6dTYfh49vL2Mh7c4tkXIqV1gJum3qHHKkq4k=";
-+    hash = "sha256-d9DfDqtAI7UvADI8QnbjES0phBBfit6CQ0Osj9ckqlU=";
-   };
- 
--  cargoHash = "sha256-pq0NR6YHIn5ftQWXD3tIkWgm7DqhMR076394WouhCIw=";
-+  cargoHash = "sha256-lF8Z+fe8x+PbXvcJABn58VMU+4pBJOGUeW+PhZXxCTU=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Why this?
