@@ -1,109 +1,53 @@
-From: "Adriano Caloiaroooo" <adriano.caloiaro@greenhouse.io>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: fix MacOS app bundle to register qutebrowser as browser
-Date: Sun, 30 Nov 2025 04:55:08 +0000
-Message-ID: <466480.patch.223d49b584ee@nixpkgs.nixlore.dev>
-In-Reply-To: <466480@nixpkgs.nixlore.dev>
-References: <466480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.quaternion: 2.4.0 -> 2.4.1
+Date: Sun, 30 Nov 2025 04:57:16 +0000
+Message-ID: <466446.r3520937973@nixpkgs.nixlore.dev>
+In-Reply-To: <466446@nixpkgs.nixlore.dev>
+References: <466446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466480/commits/223d49b584ee0897e1728624d51ccc4a2781cfdb
-X-GitHub-Login: acaloiaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466446#pullrequestreview-3520937973
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package currently uses `desktopToDarwinBundle` to generate an app
-bundle (qutebrowser.app) from the qutebrowser XDG Desktop specification
-file (./misc/org.qutebrowser.qutebrowser.desktop).
+Approved.
 
-Since `desktopToDarwinBundle` doesn't use the MIME metadata from the
-.desktop file, it does not generate necessary keys in Info.plist for
-qutebrowser to be recognized by MacOS  as a valid browser.
+```
+Testing functions in package 'quaternion':
 
-This change updates the bundle's Info.plist to correctly register
-qutebrowser as a browser on MacOS
----
- pkgs/by-name/qu/qutebrowser/package.nix       | 14 ++++++--
- .../qu/qutebrowser/patch-bundle-info.py       | 34 +++++++++++++++++++
- 2 files changed, 46 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/qu/qutebrowser/patch-bundle-info.py
+Integrated test scripts:
 
-diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index 5dbda57817f2..fd45e2bbec25 100644
---- a/pkgs/by-name/qu/qutebrowser/package.nix
-+++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -22,7 +22,6 @@
-   enableVulkan ? false,
-   vulkan-loader,
- }:
--
- let
-   isQt6 = lib.versions.major qt6Packages.qtbase.version == "6";
-   pdfjs =
-@@ -37,7 +36,6 @@ let
- 
-   version = "3.6.2";
- in
--
- python3.pkgs.buildPythonApplication {
-   pname = "qutebrowser" + lib.optionalString (!isQt6) "-qt5";
-   inherit version;
-@@ -160,6 +158,18 @@ python3.pkgs.buildPythonApplication {
-       )
-     '';
- 
-+  # `fixupPhase` uses `desktopToDarwinBundle` to generate an app bundle
-+  # (qutebrowser.app) from the qutebrowser XDG Desktop specification
-+  # file (./misc/org.qutebrowser.qutebrowser.desktop). Because
-+  # `desktopToDarwinBundle` doesn't use the MIME metadata from the .desktop
-+  # file, it does not generate necessary keys in Info.plist for qutebrowser to
-+  # be recognized by MacOS  as a valid browser.
-+  #
-+  # This phase adds those keys.
-+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    python3 ${./patch-bundle-info.py} "$out/Applications/qutebrowser.app/Contents/Info.plist"
-+  '';
-+
-   meta = {
-     homepage = "https://github.com/qutebrowser/qutebrowser";
-     changelog = "https://github.com/qutebrowser/qutebrowser/blob/v${version}/doc/changelog.asciidoc";
-diff --git a/pkgs/by-name/qu/qutebrowser/patch-bundle-info.py b/pkgs/by-name/qu/qutebrowser/patch-bundle-info.py
-new file mode 100644
-index 000000000000..d3f051568c84
---- /dev/null
-+++ b/pkgs/by-name/qu/qutebrowser/patch-bundle-info.py
-@@ -0,0 +1,34 @@
-+import plistlib
-+import sys
-+
-+plist_path = sys.argv[1]
-+
-+# Load existing Info.plist
-+with open(plist_path, 'rb') as f:
-+    pl = plistlib.load(f)
-+
-+# These document types are required to be considered a browser by System Preferences
-+document_types = [
-+    {
-+        'CFBundleTypeName': 'HTML Document',
-+        'CFBundleTypeRole': 'Viewer',
-+        'LSItemContentTypes': ['public.html', 'public.xhtml']
-+    }
-+]
-+# These URL schemes are required to be considered a browser by System Preferences
-+url_types = [
-+    {
-+        'CFBundleURLName': 'http(s) URLs',
-+        'CFBundleURLSchemes': ['http', 'https']
-+    },
-+    {
-+        'CFBundleURLName': 'local file URLs',
-+        'CFBundleURLSchemes': ['file']
-+    }
-+]
-+
-+pl['CFBundleDocumentTypes'] = document_types
-+pl['CFBundleURLTypes'] = url_types
-+
-+with open(plist_path, 'wb') as f:
-+    plistlib.dump(pl, f)
+                                                                                  [ CPU    /  CLOCK ]
+  ..octave/octave_packages/quaternion-2.4.1/@quaternion/blkdiag.m  pass    1/1    [ 0.009s /  0.009s]
+  ..re/octave/octave_packages/quaternion-2.4.1/@quaternion/diag.m  pass    2/2    [ 0.003s /  0.003s]
+  ..re/octave/octave_packages/quaternion-2.4.1/@quaternion/diff.m  pass    2/2    [ 0.003s /  0.003s]
+  ..are/octave/octave_packages/quaternion-2.4.1/@quaternion/end.m  pass    1/1    [ 0.003s /  0.003s]
+  ..hare/octave/octave_packages/quaternion-2.4.1/@quaternion/eq.m  pass    1/1    [ 0.002s /  0.002s]
+  ..hare/octave/octave_packages/quaternion-2.4.1/@quaternion/ge.m  pass    1/1    [ 0.002s /  0.002s]
+  ..hare/octave/octave_packages/quaternion-2.4.1/@quaternion/gt.m  pass    1/1    [ 0.002s /  0.002s]
+  ..hare/octave/octave_packages/quaternion-2.4.1/@quaternion/le.m  pass    1/1    [ 0.002s /  0.002s]
+  ..are/octave/octave_packages/quaternion-2.4.1/@quaternion/log.m  pass    4/4    [ 0.005s /  0.015s]
+  ..hare/octave/octave_packages/quaternion-2.4.1/@quaternion/lt.m  pass    1/1    [ 0.002s /  0.002s]
+  ..e/octave/octave_packages/quaternion-2.4.1/@quaternion/ndims.m  pass    1/1    [ 0.002s /  0.002s]
+  ..hare/octave/octave_packages/quaternion-2.4.1/@quaternion/ne.m  pass    1/1    [ 0.002s /  0.002s]
+  ..e/octave/octave_packages/quaternion-2.4.1/@quaternion/numel.m  pass    1/1    [ 0.002s /  0.002s]
+  ..3.0-env/share/octave/octave_packages/quaternion-2.4.1/q2rot.m  pass    1/1    [ 0.004s /  0.004s]
+  ..3.0-env/share/octave/octave_packages/quaternion-2.4.1/rot2q.m  pass    2/2    [ 0.004s /  0.004s]
+  ...0-env/share/octave/octave_packages/quaternion-2.4.1/rotm2q.m  pass    2/2    [ 0.006s /  0.006s]
+
+Fixed test scripts:
+
+                                                        total time (CPU / CLOCK)  [   0.1s /    0.1s]
+Summary:
+
+  PASS                               23
+  FAIL                                0
+
+See the file /home/karljoad/Repos/nixpkgs/fntests.log for additional details.
+
+60 (of 76) .m files have no tests.
+```
+
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
