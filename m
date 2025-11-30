@@ -1,24 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mistral-common: exclude optional sentencepiece dependency on Darwin
-Date: Sun, 30 Nov 2025 21:40:03 +0000
-Message-ID: <466361.rc2574924954@nixpkgs.nixlore.dev>
-In-Reply-To: <466361.rc2574808975@nixpkgs.nixlore.dev>
-References: <466361@nixpkgs.nixlore.dev> <466361.rc2574808975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.locust-cloud: 1.29.0 -> 1.29.4
+Date: Sun, 30 Nov 2025 22:00:00 +0000
+Message-ID: <466443.merged.1764540000@nixpkgs.nixlore.dev>
+In-Reply-To: <466443@nixpkgs.nixlore.dev>
+References: <466443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466361#discussion_r2574924954
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466443
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mistral-common/default.nix b/pkgs/development/python-modules/mistral-common/default.nix
-> @@ -97,7 +98,8 @@ buildPythonPackage rec {
->      soundfile
->      soxr
->      uvicorn
-> -  ];
-> +  ]
-> +  ++ lib.flatten (lib.attrValues optional-dependencies);
-
-Ooooh, nice. Done and tested with `nix-build`.
+Merged into master as 173220220cd57a8c834acae5620a530b160ca72f.
