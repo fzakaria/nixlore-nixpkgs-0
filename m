@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.locust-cloud: 1.29.0 -> 1.29.4
-Date: Sun, 30 Nov 2025 01:32:46 +0000
-Message-ID: <466443.patch.bb1e372cdc5f@nixpkgs.nixlore.dev>
-In-Reply-To: <466443@nixpkgs.nixlore.dev>
-References: <466443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] binserve: mark vulnerable
+Date: Sun, 30 Nov 2025 01:33:22 +0000
+Message-ID: <466444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466443/commits/bb1e372cdc5fa9bd53815ebf914fdc7f400dc7ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466444
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/locust-cloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of #466356 (first commit).
 
-diff --git a/pkgs/development/python-modules/locust-cloud/default.nix b/pkgs/development/python-modules/locust-cloud/default.nix
-index b06851608411..42354d7b107a 100644
---- a/pkgs/development/python-modules/locust-cloud/default.nix
-+++ b/pkgs/development/python-modules/locust-cloud/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "locust-cloud";
--  version = "1.29.0";
-+  version = "1.29.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "locustcloud";
-     repo = "locust-cloud";
-     tag = version;
--    hash = "sha256-cWcP1haQQcdOgjxDLZcbsQX18x68l3LSD9NZ/jZJiqE=";
-+    hash = "sha256-3rlHtOSYMfHbNdWpo59OXS1Z1BWY99d7AKmZZuxAz9E=";
-   };
- 
-   build-system = [
+This is unmaintained upstream, see https://redirect.github.com/mufeedvh/binserve/issues/49. As web servers are quite security-sensitive, we should warn our users that this one is unmaintained.
+
+It has two known-vulnerable dependencies too.
+
+Should be 0 rebuilds.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466444
+base-commit: 7b4abb25206a7623b7b4002ad80ae1287534611f
