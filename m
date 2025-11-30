@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.85.9 -> 2.86.5
-Date: Sun, 30 Nov 2025 05:33:36 +0000
-Message-ID: <466321.merged.1764480816@nixpkgs.nixlore.dev>
-In-Reply-To: <466321@nixpkgs.nixlore.dev>
-References: <466321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdaq: 3.0.22 -> 3.0.23
+Date: Sun, 30 Nov 2025 05:40:13 +0000
+Message-ID: <466420.r3521074157@nixpkgs.nixlore.dev>
+In-Reply-To: <466420@nixpkgs.nixlore.dev>
+References: <466420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466321
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466420#pullrequestreview-3521074157
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa3f9aea969ec9e9904f2570659c60688a6be4c.
+Approved.
+
+Reviewed-by: brianmcgillion <brianmcgillion@users.noreply.github.com>
