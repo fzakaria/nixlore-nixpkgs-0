@@ -1,25 +1,19 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Fri, 28 Nov 2025 23:42:59 +0000
-Message-ID: <449939.c3590701786@nixpkgs.nixlore.dev>
-In-Reply-To: <449939@nixpkgs.nixlore.dev>
-References: <449939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeradius: 3.2.7 -> 3.2.8
+Date: Sun, 30 Nov 2025 00:07:19 +0000
+Message-ID: <449965.r3520878773@nixpkgs.nixlore.dev>
+In-Reply-To: <449965@nixpkgs.nixlore.dev>
+References: <449965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3590701786
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449965#pullrequestreview-3520878773
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My system stopped booting after updating from 050e09e091117c3d7328c7b2b7b577492c43c134 to 5ae3b07d8d6527c42f17c876e404993199144b6a. To be more specific, systemd gets stuck at "Create System Files and Directories...".
+Approved.
 
-In both commits, I'm using the same exact system configuration:
-- nixos-unstable
-- Linux Kernel 6.17.8
-- systemd-boot 258
-- systemd in initrd enabled
-- secure boot enabled (lanzaboote)
-- btrfs for /, /nix, /home; vFAT for /boot
+Updated to 25.11 today and it broke freeradius service. I can confirm that this PR fixed the issue for me.
 
-EDIT: my issue is most likely not related... This issue was opened on Oct 8th, and the commit I mentioned was made only a few days ago... My bad!
+Reviewed-by: nbdd0121 <nbdd0121@users.noreply.github.com>
