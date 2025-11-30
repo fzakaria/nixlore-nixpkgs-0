@@ -1,33 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitleaks: modernize
-Date: Sun, 30 Nov 2025 15:21:22 +0000
-Message-ID: <466590.patch.dade0607811d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitleaks: 8.28.0 -> 8.30.0
+Date: Sun, 30 Nov 2025 15:21:23 +0000
+Message-ID: <466590.patch.01876e515bec@nixpkgs.nixlore.dev>
 In-Reply-To: <466590@nixpkgs.nixlore.dev>
 References: <466590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466590/commits/dade0607811dade68ea2847b9f8e59bf5276a26d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466590/commits/01876e515becdfaf08422efb96f7b080af21ab35
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/gitleaks/gitleaks/releases/tag/v8.30.0
 ---
- pkgs/by-name/gi/gitleaks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/gitleaks/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
-index 5d4abc642e48..0bee5d7d80c7 100644
+index 0bee5d7d80c7..446ae128209c 100644
 --- a/pkgs/by-name/gi/gitleaks/package.nix
 +++ b/pkgs/by-name/gi/gitleaks/package.nix
-@@ -53,8 +53,8 @@ buildGoModule rec {
-       API keys and tokens in git repos.
-     '';
-     homepage = "https://github.com/gitleaks/gitleaks";
--    changelog = "https://github.com/gitleaks/gitleaks/releases/tag/v${version}";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/gitleaks/gitleaks/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       fab
-       friedow
+@@ -11,21 +11,21 @@
+ 
+ buildGoModule rec {
+   pname = "gitleaks";
+-  version = "8.28.0";
++  version = "8.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gitleaks";
+     repo = "gitleaks";
+     tag = "v${version}";
+-    hash = "sha256-smh3Ge278lYVEcs6r1F43daexgjgddy1HKhU5E4CBYM=";
++    hash = "sha256-nCalZlKvH3d75GKo3Qr5580kG77A2zTvsddLElYwZ8A=";
+   };
+ 
+-  vendorHash = "sha256-dd9sHt5t0s4Vff1rOwQY1OC+0FIw0SDt/cwJN+IL5D8=";
++  vendorHash = "sha256-whJtl34dNltH/dk9qWSThcCYXC0x9PzbAUOO97Int+k=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=github.com/zricethezav/gitleaks/v${lib.versions.major version}/cmd.Version=${version}"
++    "-X=github.com/zricethezav/gitleaks/v${lib.versions.major version}/version.Version=${version}"
+   ];
+ 
+   nativeBuildInputs = [
