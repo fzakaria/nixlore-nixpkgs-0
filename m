@@ -1,39 +1,57 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpvScripts.videoclip: 0-unstable-2025-03-10 -> 0-unstable-2025-11-20
-Date: Sun, 30 Nov 2025 15:38:07 +0000
-Message-ID: <466596.patch.0bc0e2226eff@nixpkgs.nixlore.dev>
-In-Reply-To: <466596@nixpkgs.nixlore.dev>
-References: <466596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui-beta 8.11.18-34.BETA -> 8.11.22-25.BETA
+Date: Sun, 30 Nov 2025 15:44:36 +0000
+Message-ID: <466597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466596/commits/0bc0e2226effc2c300e7e95c10d9211f93f738d1
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466597
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/videoclip.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelogs:
+Linux: https://releases.1password.com/linux/beta/#1password-for-linux-8.11.22-25
+Mac: https://releases.1password.com/mac/beta/#1password-for-mac-8.11.22-25
 
-diff --git a/pkgs/applications/video/mpv/scripts/videoclip.nix b/pkgs/applications/video/mpv/scripts/videoclip.nix
-index 6092dac5145e..cea7fc91adb2 100644
---- a/pkgs/applications/video/mpv/scripts/videoclip.nix
-+++ b/pkgs/applications/video/mpv/scripts/videoclip.nix
-@@ -10,13 +10,13 @@
- }:
- buildLua {
-   pname = "videoclip";
--  version = "0-unstable-2025-03-10";
-+  version = "0-unstable-2025-11-20";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "videoclip";
--    rev = "785eb86bc080c445e8feb947d7caa8f3a097bf2b";
--    hash = "sha256-oanc9MggMjVDrSW42XrQwwWw2YTrifiCVrg/r42oGx8=";
-+    rev = "1c6531b649d3ee526cc7aa360e726aeedf43beb9";
-+    hash = "sha256-lBXlvFrDC1Drz5JIiI6488UoFsXz18LAxqRpQmy1G0k=";
-   };
- 
-   patchPhase = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466597
+base-commit: 0a5ca4fc7f2d43cf6e2c8340a6880f633118b19c
