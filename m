@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.typer: use mkPythonMetaPackage
-Date: Sun, 30 Nov 2025 05:08:58 +0000
-Message-ID: <466482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.typer: use mkPythonMetaPackage
+Date: Sun, 30 Nov 2025 05:08:59 +0000
+Message-ID: <466482.patch.97ac39aaa41d@nixpkgs.nixlore.dev>
+In-Reply-To: <466482@nixpkgs.nixlore.dev>
+References: <466482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466482/commits/97ac39aaa41d5bd1142949fea0176897efaae874
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,48 +15,234 @@ Content-Transfer-Encoding: 8bit
 This fixes a collision between typer and typer-slim when building
 
     python3.withPackages (ps: [ ps.spacy ])
-
-fixes https://github.com/NixOS/nixpkgs/issues/464762
-closes https://github.com/NixOS/nixpkgs/pull/466257
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/typer-slim/default.nix     |  90 +++++++++++++++
+ .../python-modules/typer/default.nix          | 103 +++---------------
+ pkgs/top-level/python-packages.nix            |   2 +-
+ 3 files changed, 104 insertions(+), 91 deletions(-)
+ create mode 100644 pkgs/development/python-modules/typer-slim/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466482
-base-commit: 477540869dbca31c1b1244be2154452a76f7885c
+diff --git a/pkgs/development/python-modules/typer-slim/default.nix b/pkgs/development/python-modules/typer-slim/default.nix
+new file mode 100644
+index 000000000000..55c736320c78
+--- /dev/null
++++ b/pkgs/development/python-modules/typer-slim/default.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  pdm-backend,
++
++  # dependencies
++  click,
++  typing-extensions,
++
++  # optional-dependencies
++  rich,
++  shellingham,
++
++  # tests
++  pytest-xdist,
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
++  procps,
++}:
++
++buildPythonPackage rec {
++  pname = "typer-slim";
++  version = "0.19.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fastapi";
++    repo = "typer";
++    tag = version;
++    hash = "sha256-mMsOEI4FpLkLkpjxjnUdmKdWD65Zx3Z1+L+XsS79k44=";
++  };
++
++  postPatch = ''
++    for f in $(find tests -type f -print); do
++      # replace `sys.executable -m coverage run` with `sys.executable`
++      sed -z -i 's/"-m",\n\?\s*"coverage",\n\?\s*"run",//g' "$f"
++    done
++  '';
++
++  env.TIANGOLO_BUILD_PACKAGE = "typer-slim";
++
++  build-system = [ pdm-backend ];
++
++  dependencies = [
++    click
++    typing-extensions
++  ];
++
++  optional-dependencies = {
++    standard = [
++      rich
++      shellingham
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytest-xdist
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ]
++  ++ lib.concatAttrValues optional-dependencies
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    procps
++  ];
++
++  disabledTests = [
++    "test_scripts"
++    # Likely related to https://github.com/sarugaku/shellingham/issues/35
++    # fails also on Linux
++    "test_show_completion"
++    "test_install_completion"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    "test_install_completion"
++  ];
++
++  pythonImportsCheck = [ "typer" ];
++
++  meta = {
++    description = "Library for building CLI applications";
++    homepage = "https://typer.tiangolo.com/";
++    changelog = "https://github.com/tiangolo/typer/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ winpat ];
++  };
++}
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index e8f4a22ca4fd..6e1daa7b91e0 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -1,97 +1,20 @@
+ {
+   lib,
+-  stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-
+-  # build-system
+-  pdm-backend,
+-
+-  # dependencies
+-  click,
+-  typing-extensions,
+-
+-  # optional-dependencies
+-  rich,
+-  shellingham,
+-
+-  # tests
+-  pytest-xdist,
+-  pytestCheckHook,
+-  writableTmpDirAsHomeHook,
+-  procps,
+-
+-  # typer or typer-slim
+-  package ? "typer",
++  mkPythonMetaPackage,
++  typer-slim,
+ }:
+ 
+-buildPythonPackage rec {
+-  pname = package;
+-  version = "0.19.2";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "fastapi";
+-    repo = "typer";
+-    tag = version;
+-    hash = "sha256-mMsOEI4FpLkLkpjxjnUdmKdWD65Zx3Z1+L+XsS79k44=";
+-  };
+-
+-  postPatch = ''
+-    for f in $(find tests -type f -print); do
+-      # replace `sys.executable -m coverage run` with `sys.executable`
+-      sed -z -i 's/"-m",\n\?\s*"coverage",\n\?\s*"run",//g' "$f"
+-    done
+-  '';
+-
+-  env.TIANGOLO_BUILD_PACKAGE = package;
+-
+-  build-system = [ pdm-backend ];
+-
+-  dependencies = [
+-    click
+-    typing-extensions
+-  ]
+-  # typer includes the standard optional by default
+-  # https://github.com/tiangolo/typer/blob/0.12.3/pyproject.toml#L71-L72
+-  ++ lib.optionals (package == "typer") optional-dependencies.standard;
+-
+-  optional-dependencies = {
+-    standard = [
+-      rich
+-      shellingham
+-    ];
+-  };
+-
+-  doCheck = package == "typer"; # tests expect standard dependencies
+-
+-  nativeCheckInputs = [
+-    pytest-xdist
+-    pytestCheckHook
+-    writableTmpDirAsHomeHook
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    procps
+-  ];
+-
+-  disabledTests = [
+-    "test_scripts"
+-    # Likely related to https://github.com/sarugaku/shellingham/issues/35
+-    # fails also on Linux
+-    "test_show_completion"
+-    "test_install_completion"
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+-    "test_install_completion"
+-  ];
+-
+-  pythonImportsCheck = [ "typer" ];
+-
++mkPythonMetaPackage {
++  pname = "typer";
++  inherit (typer-slim) version optional-dependencies;
++  dependencies = [ typer-slim ] ++ typer-slim.optional-dependencies.standard;
+   meta = {
+-    description = "Library for building CLI applications";
+-    homepage = "https://typer.tiangolo.com/";
+-    changelog = "https://github.com/tiangolo/typer/releases/tag/${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ winpat ];
++    inherit (typer-slim.meta)
++      changelog
++      description
++      homepage
++      license
++      maintainers
++      ;
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e1bba01f0de6..ee857cfe810e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19255,7 +19255,7 @@ self: super: with self; {
+ 
+   typer-shell = callPackage ../development/python-modules/typer-shell { };
+ 
+-  typer-slim = self.typer.override { package = "typer-slim"; };
++  typer-slim = callPackage ../development/python-modules/typer-slim { };
+ 
+   types-aiobotocore = callPackage ../development/python-modules/types-aiobotocore { };
+ 
