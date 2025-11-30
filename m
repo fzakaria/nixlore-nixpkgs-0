@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyexploitdb: 0.3.2 -> 0.3.3
-Date: Sun, 30 Nov 2025 14:40:43 +0000
-Message-ID: <466539.merged.1764513643@nixpkgs.nixlore.dev>
-In-Reply-To: <466539@nixpkgs.nixlore.dev>
-References: <466539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunatask: 2.1.15 -> 2.1.16
+Date: Sun, 30 Nov 2025 14:41:39 +0000
+Message-ID: <466414.c3592615982@nixpkgs.nixlore.dev>
+In-Reply-To: <466414@nixpkgs.nixlore.dev>
+References: <466414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466539
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466414#issuecomment-3592615982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7f3097df5b1de22493e172c6c5d1b3ca26d5440.
+@zi3m5f wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: zi3m5f is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zi3m5f is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
