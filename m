@@ -1,70 +1,211 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] adwaita-qt: migrate to by-name, refactor
-Date: Sun, 30 Nov 2025 14:37:51 +0000
-Message-ID: <466580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adwaita-qt: migrate to by-name
+Date: Sun, 30 Nov 2025 14:37:52 +0000
+Message-ID: <466580.patch.4ce94103bd2b@nixpkgs.nixlore.dev>
+In-Reply-To: <466580@nixpkgs.nixlore.dev>
+References: <466580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466580/commits/4ce94103bd2b0a6ddf59620355622ad001d8a266
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of the `adwaita-qt` theme for Qt5 and Qt6 in Nixpkgs. The main changes include moving and updating the package definition, improving Qt5/Qt6 support, and simplifying the way the Qt6 variant is built.
-
-**Refactoring and package improvements:**
-
-* Moved and renamed the `adwaita-qt` package file from `pkgs/data/themes/adwaita-qt/default.nix` to `pkgs/by-name/ad/adwaita-qt/package.nix`, modernizing the file structure and updating the code to use the latest conventions.
-* Updated the package definition to use attribute sets (`finalAttrs`) and improved the use of the `lib` namespace for licenses and platforms.
-
-**Qt5/Qt6 support improvements:**
-
-* Refactored build inputs to explicitly use `qt5.qtbase` for Qt5 and `qt6.qtwayland` for Qt6, and added a `useQt6` flag to toggle between Qt versions [[1]](diffhunk://#diff-6160d1d3777c88511ac39c4c7f11da525d335f8bf217e79091f87b7495a9cb24L37-R36) [[2]](diffhunk://#diff-6160d1d3777c88511ac39c4c7f11da525d335f8bf217e79091f87b7495a9cb24L46-R45).
-* Updated the `src` attribute to use `tag` and `hash` instead of `rev` and `sha256` for fetching from GitHub, aligning with modern Nix best practices.
-
-**Simplification of Qt6 variant:**
-
-* Added a new `adwaita-qt6` package definition that simply overrides the main `adwaita-qt` package with `useQt6 = true`, reducing duplication and simplifying maintenance.
-* Removed the old `adwaita-qt` and `adwaita-qt6` package definitions from `pkgs/top-level/all-packages.nix`, as the new approach supersedes them.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ad/adwaita-qt/package.nix  | 72 ++++++++++++++++++++++++
+ pkgs/by-name/ad/adwaita-qt6/package.nix |  7 +++
+ pkgs/data/themes/adwaita-qt/default.nix | 73 -------------------------
+ pkgs/top-level/all-packages.nix         |  6 --
+ 4 files changed, 79 insertions(+), 79 deletions(-)
+ create mode 100644 pkgs/by-name/ad/adwaita-qt/package.nix
+ create mode 100644 pkgs/by-name/ad/adwaita-qt6/package.nix
+ delete mode 100644 pkgs/data/themes/adwaita-qt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466580
-base-commit: 5799d13c229925f3792fe5465438a01d57abbe1a
+diff --git a/pkgs/by-name/ad/adwaita-qt/package.nix b/pkgs/by-name/ad/adwaita-qt/package.nix
+new file mode 100644
+index 000000000000..bfa229339440
+--- /dev/null
++++ b/pkgs/by-name/ad/adwaita-qt/package.nix
+@@ -0,0 +1,72 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  ninja,
++  qt5,
++  qt6,
++  libxcb,
++  useQt6 ? false,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "adwaita-qt";
++  version = "1.4.2";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "FedoraQt";
++    repo = "adwaita-qt";
++    rev = version;
++    sha256 = "sha256-K/+SL52C+M2OC4NL+mhBnm/9BwH0KNNTGIDmPwuUwkM=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  buildInputs = [
++    qt5.qtbase
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libxcb
++  ]
++  ++ lib.optionals (!useQt6) [
++    qt5.qtx11extras
++  ]
++  ++ lib.optionals useQt6 [
++    qt6.qtwayland
++  ];
++
++  # Qt setup hook complains about missing `wrapQtAppsHook` otherwise.
++  dontWrapQtApps = true;
++
++  cmakeFlags = lib.optionals useQt6 [
++    "-DUSE_QT6=true"
++  ];
++
++  postPatch = ''
++    # Fix plugin dir
++    substituteInPlace src/style/CMakeLists.txt \
++       --replace "DESTINATION \"\''${QT_PLUGINS_DIR}/styles" "DESTINATION \"$qtPluginPrefix/styles"
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Style to bend Qt applications to look like they belong into GNOME Shell";
++    homepage = "https://github.com/FedoraQt/adwaita-qt";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/by-name/ad/adwaita-qt6/package.nix b/pkgs/by-name/ad/adwaita-qt6/package.nix
+new file mode 100644
+index 000000000000..8fd0d1c8725c
+--- /dev/null
++++ b/pkgs/by-name/ad/adwaita-qt6/package.nix
+@@ -0,0 +1,7 @@
++{
++  adwaita-qt,
++}:
++
++adwaita-qt.override {
++  useQt6 = true;
++}
+diff --git a/pkgs/data/themes/adwaita-qt/default.nix b/pkgs/data/themes/adwaita-qt/default.nix
+deleted file mode 100644
+index aa80c27297ad..000000000000
+--- a/pkgs/data/themes/adwaita-qt/default.nix
++++ /dev/null
+@@ -1,73 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  nix-update-script,
+-  cmake,
+-  ninja,
+-  qtbase,
+-  qtwayland,
+-  qt5,
+-  libxcb,
+-  useQt6 ? false,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "adwaita-qt";
+-  version = "1.4.2";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  src = fetchFromGitHub {
+-    owner = "FedoraQt";
+-    repo = "adwaita-qt";
+-    rev = version;
+-    sha256 = "sha256-K/+SL52C+M2OC4NL+mhBnm/9BwH0KNNTGIDmPwuUwkM=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    ninja
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    libxcb
+-  ]
+-  ++ lib.optionals (!useQt6) [
+-    qt5.qtx11extras
+-  ]
+-  ++ lib.optionals useQt6 [
+-    qtwayland
+-  ];
+-
+-  # Qt setup hook complains about missing `wrapQtAppsHook` otherwise.
+-  dontWrapQtApps = true;
+-
+-  cmakeFlags = lib.optionals useQt6 [
+-    "-DUSE_QT6=true"
+-  ];
+-
+-  postPatch = ''
+-    # Fix plugin dir
+-    substituteInPlace src/style/CMakeLists.txt \
+-       --replace "DESTINATION \"\''${QT_PLUGINS_DIR}/styles" "DESTINATION \"$qtPluginPrefix/styles"
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    description = "Style to bend Qt applications to look like they belong into GNOME Shell";
+-    homepage = "https://github.com/FedoraQt/adwaita-qt";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-    platforms = lib.platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a786b2e13f0..6516a9a8e7f5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9331,12 +9331,6 @@ with pkgs;
+ 
+   ### DATA
+ 
+-  adwaita-qt = libsForQt5.callPackage ../data/themes/adwaita-qt { };
+-
+-  adwaita-qt6 = qt6Packages.callPackage ../data/themes/adwaita-qt {
+-    useQt6 = true;
+-  };
+-
+   dejavu_fonts = lowPrio (callPackage ../data/fonts/dejavu-fonts { });
+ 
+   docbook_sgml_dtd_31 = callPackage ../data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix { };
