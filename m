@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos-needsreboot: init at 0.2.2
-Date: Sun, 30 Nov 2025 23:24:04 +0000
-Message-ID: <466639.r3522665578@nixpkgs.nixlore.dev>
-In-Reply-To: <466639@nixpkgs.nixlore.dev>
-References: <466639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/appliance-repart-image: fix
+Date: Sun, 30 Nov 2025 23:28:30 +0000
+Message-ID: <466659.merged.1764545310@nixpkgs.nixlore.dev>
+In-Reply-To: <466659@nixpkgs.nixlore.dev>
+References: <466659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466639#pullrequestreview-3522665578
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466659
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-one last change.
-
-very nice! 
-
-Also, you should rename your maintainer commit to follow this format:
-`maintainers: add fredclausen`
-
-and you should [squash](https://ethancedwards.com/blog/howto-git-rebase) all of the package commits into one that follows this format:
-`nixos-needsreboot: init at 0.2.2`
-
-then you should be good to go! Thanks again!
+Merged into master as 5a247ad1354b3d7e99b92edb711891d09963a2c9.
