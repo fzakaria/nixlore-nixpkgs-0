@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: disable preinstall when `declarativePlugins` is used
-Date: Sun, 30 Nov 2025 17:59:17 +0000
-Message-ID: <457671.merged.1764525557@nixpkgs.nixlore.dev>
-In-Reply-To: <457671@nixpkgs.nixlore.dev>
-References: <457671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Zero_Hydra_Failures?=
+Date: Sun, 30 Nov 2025 18:15:19 +0000
+Message-ID: <457852.c3593009040@nixpkgs.nixlore.dev>
+In-Reply-To: <457852@nixpkgs.nixlore.dev>
+References: <457852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457671
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457852#issuecomment-3593009040
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7906539269a1d6504e0e832279fee2f2e618230.
+Thanks for helping on ZHF 25.11. We just released 25.11 so closing this now.
