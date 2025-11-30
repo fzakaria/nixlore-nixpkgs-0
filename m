@@ -1,17 +1,27 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.27.0 -> 4.29.0
-Date: Sat, 29 Nov 2025 21:44:15 +0000
-Message-ID: <459026.c3591959099@nixpkgs.nixlore.dev>
-In-Reply-To: <459026@nixpkgs.nixlore.dev>
-References: <459026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud-spreed-signaling: init module
+Date: Sun, 30 Nov 2025 10:25:52 +0000
+Message-ID: <458884.rc2573569707@nixpkgs.nixlore.dev>
+In-Reply-To: <458884.rc2565802727@nixpkgs.nixlore.dev>
+References: <458884@nixpkgs.nixlore.dev> <458884.rc2565802727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459026#issuecomment-3591959099
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#discussion_r2573569707
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We probably want to update to 4.28.1 .
+> diff --git a/nixos/modules/services/networking/nextcloud-spreed-signaling.nix b/nixos/modules/services/networking/nextcloud-spreed-signaling.nix
+> @@ -0,0 +1,515 @@
+> [...]
+> +        inherit name path nullable;
+> +        description = value;
+> +      })
+> +    ) { } options;
+> +
+> +  # backends are declared alongside other config groups,
+> +  # so we need to make sure users don't accidentally override their configs
+> +  illegalBackendNames = [
 
-Or to 4.29, even – I'd appreciate since I was hit by an unannounced API change by my domain provider that was just fixed in that version. Currently using an overlay
+Backend names are user-defined / arbitrary. If you have multiple Nextcloud instances, you could have e.g. "nextcloud-personal", "nextcloud-work", "peters-nextcloud", or even one that doesn't have the word "nextcloud" in it at all.
