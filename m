@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywal16: 3.8.11 -> 3.8.12
-Date: Sun, 30 Nov 2025 10:41:11 +0000
-Message-ID: <466207.c3592440382@nixpkgs.nixlore.dev>
-In-Reply-To: <466207@nixpkgs.nixlore.dev>
-References: <466207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nh: meta rewrite
+Date: Sun, 30 Nov 2025 10:41:35 +0000
+Message-ID: <466437.rc2573576199@nixpkgs.nixlore.dev>
+In-Reply-To: <466437.patch.24696305aa50@nixpkgs.nixlore.dev>
+References: <466437@nixpkgs.nixlore.dev> <466437.patch.24696305aa50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466207#issuecomment-3592440382
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466437#discussion_r2573576199
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks fine: https://github.com/eylles/pywal16/compare/3.8.11...3.8.12
+> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+> @@ -27,4 +27,20 @@ symlinkJoin {
+>      wrapProgram $out/bin/nh \
+>        --prefix PATH : ${lib.makeBinPath runtimeDeps}
+>    '';
+> +
+> +  meta = {
+> +    inherit (nh-unwrapped.meta)
+
+```suggestion
+    inherit (unwrapped.meta)
+```
+to be consistent
