@@ -1,12 +1,12 @@
 From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud-spreed-signaling: init module
-Date: Sun, 30 Nov 2025 10:25:52 +0000
-Message-ID: <458884.rc2573569707@nixpkgs.nixlore.dev>
-In-Reply-To: <458884.rc2565802727@nixpkgs.nixlore.dev>
-References: <458884@nixpkgs.nixlore.dev> <458884.rc2565802727@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 11:01:48 +0000
+Message-ID: <458884.rc2573585262@nixpkgs.nixlore.dev>
+In-Reply-To: <458884.rc2565810272@nixpkgs.nixlore.dev>
+References: <458884@nixpkgs.nixlore.dev> <458884.rc2565810272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#discussion_r2573569707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#discussion_r2573585262
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/nextcloud-spreed-signaling.nix b/nixos/modules/services/networking/nextcloud-spreed-signaling.nix
 > @@ -0,0 +1,515 @@
 > [...]
-> +        inherit name path nullable;
-> +        description = value;
-> +      })
-> +    ) { } options;
-> +
-> +  # backends are declared alongside other config groups,
-> +  # so we need to make sure users don't accidentally override their configs
-> +  illegalBackendNames = [
+> +        assertion =
+> +          (cfg.settings.https.listen != null)
+> +          -> ((cfg.settings.https.certificate != null) && (cfg.settings.https.key != null));
+> +        message = ''
+> +          When enabling `services.nextcloud-spreed-signaling.settings.https.listen`, you must specify certificate &
+> +          private key files.
+> +        '';
+> +      }
 
-Backend names are user-defined / arbitrary. If you have multiple Nextcloud instances, you could have e.g. "nextcloud-personal", "nextcloud-work", "peters-nextcloud", or even one that doesn't have the word "nextcloud" in it at all.
+I think the idea of using https on the spreed server directly is more for (local) testing, with self-signed certs, given that upstream recommends using a web server like Apache or nginx to act as a frontend anyway.
+
+I did add a `configureNginx` option like you suggested, along with an example in the docs on how to provision certificates using nginx's `enableACME` option.
