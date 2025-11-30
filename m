@@ -1,103 +1,151 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.django-minify-html: init at 1.14.0
-Date: Sun, 30 Nov 2025 21:36:16 +0000
-Message-ID: <466668.patch.3a069974c83b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pretalx: 2025.1.0 -> 2025.2.0
+Date: Sun, 30 Nov 2025 21:36:17 +0000
+Message-ID: <466668.patch.152e37849854@nixpkgs.nixlore.dev>
 In-Reply-To: <466668@nixpkgs.nixlore.dev>
 References: <466668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466668/commits/3a069974c83bcef60fa6ca8bd600ad5b543c51a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466668/commits/152e37849854d886443632873eb35cc1446b58a7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency for pretalx.
-
-(cherry picked from commit 1ac82f17eacec0f53e711c684c38cf249d0b6ef4)
+https://pretalx.com/p/news/releasing-pretalx-2025-2-0/
+(cherry picked from commit 8206ad883bca78805853803ff45f5f424b24e467)
 ---
- .../django-minify-html/default.nix            | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-minify-html/default.nix
+ pkgs/by-name/pr/pretalx/package.nix | 57 +++++++++++++----------------
+ 1 file changed, 25 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-minify-html/default.nix b/pkgs/development/python-modules/django-minify-html/default.nix
-new file mode 100644
-index 000000000000..f8dff2911d45
---- /dev/null
-+++ b/pkgs/development/python-modules/django-minify-html/default.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  asgiref,
-+  django,
-+  minify-html,
-+
-+  # tests
-+  pytest-django,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-minify-html";
-+  version = "1.14.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "adamchainz";
-+    repo = "django-minify-html";
-+    tag = version;
-+    hash = "sha256-mTFHIZo1E9+d7bOfelFCUZRt5eEo6w+xKB5qf9jc8hY=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    asgiref
-+    django
-+    minify-html
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-django
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE=tests.settings
-+  '';
-+
-+  pythonImportsCheck = [
-+    "django_minify_html"
-+  ];
-+
-+  meta = {
-+    description = "Use minify-html, the extremely fast HTML + JS + CSS minifier, with Django";
-+    homepage = "https://github.com/adamchainz/django-minify-html";
-+    changelog = "https://github.com/adamchainz/django-minify-html/blob/${src.rev}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f36f3865e05..987076f59e07 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4105,6 +4105,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index 027b0bd60961..0bebce349b82 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -4,7 +4,6 @@
+   gettext,
+   python3,
+   fetchFromGitHub,
+-  fetchPypi,
+   plugins ? [ ],
+   nixosTests,
+ }:
+@@ -13,42 +12,38 @@ let
+   python = python3.override {
+     self = python;
+     packageOverrides = final: prev: {
+-      django = prev.django_5_1;
++      django = prev.django_5_2;
  
-   django-mfa3 = callPackage ../development/python-modules/django-mfa3 { };
+-      django-csp = prev.django-csp.overridePythonAttrs rec {
+-        version = "3.8";
+-        src = fetchPypi {
+-          inherit version;
+-          pname = "django_csp";
+-          hash = "sha256-7w8an32Nporm4WnALprGYcDs8E23Dg0dhWQFEqaEccA=";
++      django-countries = prev.django-countries.overridePythonAttrs (oldAttrs: rec {
++        version = "8.1.0";
++        src = fetchFromGitHub {
++          owner = "SmileyChris";
++          repo = "django-countries";
++          tag = "v${version}";
++          hash = "sha256-KtBFSkYNKwivCFlqlWm4idiMybqsqiV0SNZx3egLl6c=";
+         };
+-      };
+-
+-      django-extensions = prev.django-extensions.overridePythonAttrs {
+-        # Compat issues with Django 5.1
+-        # https://github.com/django-extensions/django-extensions/issues/1885
+-        doCheck = false;
+-      };
++        build-system = with final; [ uv-build ];
++      });
  
-+  django-minify-html = callPackage ../development/python-modules/django-minify-html { };
-+
-   django-model-utils = callPackage ../development/python-modules/django-model-utils { };
+-      django-hierarkey = prev.django-hierarkey.overridePythonAttrs rec {
+-        version = "1.2.1";
++      django-tables2 = prev.django-tables2.overridePythonAttrs (oldAttrs: rec {
++        version = "2.7.0";
+         src = fetchFromGitHub {
+-          owner = "raphaelm";
+-          repo = "django-hierarkey";
+-          tag = version;
+-          hash = "sha256-GkCNVovo2bDCp6m2GBvusXsaBhcmJkPNu97OdtsYROY=";
++          owner = "jieter";
++          repo = "django-tables2";
++          tag = "v${version}";
++          hash = "sha256-Cb8XhCLqhc2Dx/5uAHnN9zTVL6/1+WekC4qTloBurzM=";
+         };
+-      };
++      });
+     };
+   };
  
-   django-modelcluster = callPackage ../development/python-modules/django-modelcluster { };
+-  version = "2025.1.0";
++  version = "2025.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pretalx";
+     repo = "pretalx";
+-    rev = "v${version}";
+-    hash = "sha256-BlPmrfHbpsLI8DCldzoRudpf7T4SUpJXQA5h9o4Thek=";
++    tag = "v${version}";
++    hash = "sha256-em5bPKKlT3qUAv4zGGjOkjDPY7U8vbuqMZ8NQXwZg4k=";
+   };
+ 
+   meta = {
+@@ -68,7 +63,7 @@ let
+ 
+     sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
+ 
+-    npmDepsHash = "sha256-8difCdoG7j75wqwuWA/VBRk9oTjsM0QqLnR0iLkd/FY=";
++    npmDepsHash = "sha256-voHiml0nFWZIST39D5ErB0xTiWAOHN9OZinYutuQcdg=";
+ 
+     npmBuildScript = "build";
+ 
+@@ -101,15 +96,14 @@ python.pkgs.buildPythonApplication rec {
+   pythonRelaxDeps = [
+     "beautifulsoup4"
+     "bleach"
+-    "beautifulsoup4"
+     "celery"
+     "css_inline"
+     "cssutils"
+     "defusedcsv"
+     "defusedxml"
+-    "django-compressor"
+     "django-csp"
+     "django-filter"
++    "django-formset-js-improved"
+     "django-i18nfield"
+     "djangorestframework"
+     "markdown"
+@@ -128,13 +122,12 @@ python.pkgs.buildPythonApplication rec {
+       beautifulsoup4
+       bleach
+       celery
+-      csscompressor
+       css-inline
+       cssutils
+       defusedcsv
+       defusedxml
++      diff-match-patch
+       django
+-      django-compressor
+       django-context-decorator
+       django-countries
+       django-csp
+@@ -143,12 +136,12 @@ python.pkgs.buildPythonApplication rec {
+       django-formtools
+       django-hierarkey
+       django-i18nfield
+-      django-libsass
++      django-minify-html
+       django-scopes
++      django-tables2
+       djangorestframework
+       drf-flex-fields
+       drf-spectacular
+-      libsass
+       markdown
+       pillow
+       publicsuffixlist
