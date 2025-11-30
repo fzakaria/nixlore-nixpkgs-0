@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iana-etc: 20250505 -> 20251120
-Date: Sun, 30 Nov 2025 20:59:38 +0000
-Message-ID: <466658.closed.1764536378@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 20:59:40 +0000
+Message-ID: <466658.reopened.1764536380@nixpkgs.nixlore.dev>
 In-Reply-To: <466658@nixpkgs.nixlore.dev>
 References: <466658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
