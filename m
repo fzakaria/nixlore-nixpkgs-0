@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tray-tui: 0.3.0 -> 0.3.2
-Date: Sun, 30 Nov 2025 14:55:25 +0000
-Message-ID: <466105.merged.1764514525@nixpkgs.nixlore.dev>
-In-Reply-To: <466105@nixpkgs.nixlore.dev>
-References: <466105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitogen: 0.3.33 -> 0.3.34
+Date: Sun, 30 Nov 2025 14:56:29 +0000
+Message-ID: <466338.closed.1764514589@nixpkgs.nixlore.dev>
+In-Reply-To: <466338@nixpkgs.nixlore.dev>
+References: <466338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466105
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466338
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0df21b20fa2c09e588e667af3eca7730a14a22e0.
+Closed without merging.
