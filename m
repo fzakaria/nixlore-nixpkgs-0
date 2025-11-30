@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig-vim: source from codeberg; move to non-generated
-Date: Sun, 30 Nov 2025 09:44:04 +0000
-Message-ID: <466513.c3592401736@nixpkgs.nixlore.dev>
-In-Reply-To: <466513@nixpkgs.nixlore.dev>
-References: <466513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.214.6 -> 0.214.7
+Date: Sun, 30 Nov 2025 09:44:07 +0000
+Message-ID: <466449.merged.1764495847@nixpkgs.nixlore.dev>
+In-Reply-To: <466449@nixpkgs.nixlore.dev>
+References: <466449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466513#issuecomment-3592401736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466449
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ddogfoodd
+Merged into master as 32343ae78429e72d4aa3aba82b891308d126d6e5.
