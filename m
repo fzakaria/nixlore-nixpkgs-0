@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pspy: init at 1.2.1
-Date: Sun, 30 Nov 2025 08:04:11 +0000
-Message-ID: <465624.rc2573499286@nixpkgs.nixlore.dev>
-In-Reply-To: <465624.patch.073fdaefcad8@nixpkgs.nixlore.dev>
-References: <465624@nixpkgs.nixlore.dev> <465624.patch.073fdaefcad8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] GNOME 49.2
+Date: Sun, 30 Nov 2025 08:39:45 +0000
+Message-ID: <465616.c3592356202@nixpkgs.nixlore.dev>
+In-Reply-To: <465616@nixpkgs.nixlore.dev>
+References: <465616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465624#discussion_r2573499286
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465616#issuecomment-3592356202
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ps/pspy/package.nix b/pkgs/by-name/ps/pspy/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--help";
-> +  doInstallCheck = true;
-> +
-> +  meta = {
-> +    description = "Monitor linux processes without root permissions";
-> +    homepage = "https://github.com/DominicBreuker/pspy";
-> +    license = lib.licenses.gpl3;
+> Let's rebase on #465639 once that's merged.
 
-Only or Plus?
+Done.
