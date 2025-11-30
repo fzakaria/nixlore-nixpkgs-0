@@ -1,112 +1,63 @@
-From: "06kellyjac" <dev@j-k.io>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/llama-swap: support new tls flags and listenAddress
-Date: Sun, 30 Nov 2025 17:05:00 +0000
-Message-ID: <466620.patch.70ae8d875656@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llama-swap: 172 -> 176
+Date: Sun, 30 Nov 2025 17:05:01 +0000
+Message-ID: <466620.patch.ab961b854794@nixpkgs.nixlore.dev>
 In-Reply-To: <466620@nixpkgs.nixlore.dev>
 References: <466620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466620/commits/70ae8d875656b3100bf773f3bd24e0a58f014287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466620/commits/ab961b8547947a2850bc9a95a30e4977b486f4ef
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/llama-swap.nix        | 59 ++++++++++++++++++-
- 1 file changed, 57 insertions(+), 2 deletions(-)
+ pkgs/by-name/ll/llama-swap/package.nix | 6 +++---
+ pkgs/by-name/ll/llama-swap/ui.nix      | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-index 34303868bbd2..de4590aa4ada 100644
---- a/nixos/modules/services/networking/llama-swap.nix
-+++ b/nixos/modules/services/networking/llama-swap.nix
-@@ -11,10 +11,19 @@ let
+diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
+index 27feb8d88b3b..113cadfe5cca 100644
+--- a/pkgs/by-name/ll/llama-swap/package.nix
++++ b/pkgs/by-name/ll/llama-swap/package.nix
+@@ -17,7 +17,7 @@ let
  in
- {
-   options.services.llama-swap = {
--    enable = lib.mkEnableOption "enable the llama-swap service";
-+    enable = lib.mkEnableOption "the llama-swap service";
+ buildGoModule (finalAttrs: {
+   pname = "llama-swap";
+-  version = "172";
++  version = "176";
  
-     package = lib.mkPackageOption pkgs "llama-swap" { };
- 
-+    listenAddress = lib.mkOption {
-+      type = lib.types.str;
-+      default = "localhost";
-+      example = "0.0.0.0";
-+      description = ''
-+        Address that llama-swap listens on.
-+      '';
-+    };
-+
-     port = lib.mkOption {
-       default = 8080;
-       example = 11343;
-@@ -33,6 +42,30 @@ in
-       '';
-     };
- 
-+    tls = {
-+      enable = lib.mkEnableOption "TLS encryption";
-+
-+      certFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        example = "/path/to/cert.pem";
-+        description = ''
-+          Path to the TLS certificate file. This certificate will be offered to,
-+          and may be verified by, clients.
-+        '';
-+      };
-+
-+      keyFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        example = "/path/to/key.pem";
-+        description = ''
-+          Path to the TLS private key file. This key will be used to decrypt,
-+          data received from clients.
-+        '';
-+      };
-+    };
-+
-     settings = lib.mkOption {
-       type = lib.types.submodule { freeformType = settingsFormat.type; };
-       description = ''
-@@ -64,6 +97,17 @@ in
-     };
+   outputs = [
+     "out"
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     owner = "mostlygeek";
+     repo = "llama-swap";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4yTcYYwFA+fDw9spzZhvAXETkmrmD5kMoe4d/fvk8D0=";
++    hash = "sha256-nfkuaiEITOmpkiLft3iNW1VUexHwZ36c8gwcQKGANbQ=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -41,7 +41,7 @@ buildGoModule (finalAttrs: {
+     '';
    };
-   config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.tls.enable -> cfg.tls.certFile != null;
-+        message = "Please provide a certificate to use for TLS encryption.";
-+      }
-+      {
-+        assertion = cfg.tls.enable -> cfg.tls.keyFile != null;
-+        message = "Please provide a private key to use for TLS encryption.";
-+      }
-+    ];
-+
-     systemd.services.llama-swap = {
-       description = "Model swapping for LLaMA C++ Server (or any local OpenAPI compatible server)";
-       after = [ "network.target" ];
-@@ -71,7 +115,18 @@ in
  
-       serviceConfig = {
-         Type = "exec";
--        ExecStart = "${lib.getExe cfg.package} --listen :${toString cfg.port} --config ${configFile}";
-+        ExecStart = "${lib.getExe cfg.package} ${
-+          lib.escapeShellArgs (
-+            [
-+              "--listen=${cfg.listenAddress}:${toString cfg.port}"
-+              "--config=${configFile}"
-+            ]
-+            ++ lib.optionals cfg.tls.enable [
-+              "--tls-cert-file=${cfg.tls.certFile}"
-+              "--tls-key-file=${cfg.tls.keyFile}"
-+            ]
-+          )
-+        }";
-         Restart = "on-failure";
-         RestartSec = 3;
+-  vendorHash = "sha256-5mmciFAGe8ZEIQvXejhYN+ocJL3wOVwevIieDuokhGU=";
++  vendorHash = "sha256-/EbFyuCVFxHTTO0UwSV3B/6PYUpudxB2FD8nNx1Bb+M=";
  
+   passthru.ui = callPackage ./ui.nix { llama-swap = finalAttrs.finalPackage; };
+ 
+diff --git a/pkgs/by-name/ll/llama-swap/ui.nix b/pkgs/by-name/ll/llama-swap/ui.nix
+index 1065316d6007..8afe7088df0e 100644
+--- a/pkgs/by-name/ll/llama-swap/ui.nix
++++ b/pkgs/by-name/ll/llama-swap/ui.nix
+@@ -7,7 +7,7 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "${llama-swap.pname}-ui";
+   inherit (llama-swap) version src;
+-  npmDepsHash = "sha256-uxZn/VYrGHcDfNiudDPrV6dR7Z/ZDTj0MetpB/hoGWQ=";
++  npmDepsHash = "sha256-RKPcMwJ0qVOgbTxoGryrLn7AW0Bfmv9WasoY+gw4B30=";
+ 
+   postPatch = ''
+     substituteInPlace vite.config.ts \
