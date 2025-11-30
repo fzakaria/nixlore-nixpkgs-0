@@ -1,17 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uzdoom: init at 4.14.3
-Date: Sun, 30 Nov 2025 13:57:30 +0000
-Message-ID: <466404.c3592571111@nixpkgs.nixlore.dev>
-In-Reply-To: <466404@nixpkgs.nixlore.dev>
-References: <466404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luacov: fix HTML report generation
+Date: Sun, 30 Nov 2025 14:06:39 +0000
+Message-ID: <466150.c3592578491@nixpkgs.nixlore.dev>
+In-Reply-To: <466150@nixpkgs.nixlore.dev>
+References: <466150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466404#issuecomment-3592571111
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466150#issuecomment-3592578491
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks to be modified/corrupt. You'd have to redownload from GOG/Steam/elsewhere or try with [freedoom](https://freedoom.github.io/).
+> This is because datafile relies on the specific structure of the usual LuaRocks directory to scan for files, which nixpkgs messes with.
 
-Thanks, it works!
+could you explain ? maybe it's worth fixing datafile instead. 
+Also anyway we can test the package ?
