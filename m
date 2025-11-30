@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-talk-desktop: 2.0.3 -> 2.0.4
-Date: Sun, 30 Nov 2025 00:24:50 +0000
-Message-ID: <466426.patch.a25a1eb067fd@nixpkgs.nixlore.dev>
-In-Reply-To: <466426@nixpkgs.nixlore.dev>
-References: <466426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-terminal: add sixel support
+Date: Sun, 30 Nov 2025 00:28:29 +0000
+Message-ID: <466395.c3592057255@nixpkgs.nixlore.dev>
+In-Reply-To: <466395@nixpkgs.nixlore.dev>
+References: <466395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466426/commits/a25a1eb067fd9a7ae32af6f6c9d2707f7eca9d39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466395#issuecomment-3592057255
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm not sure if this fits nixpkgs, but I'll leave this PR open just in case.
 
-diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-index ae163564915b..4cbd26a18035 100644
---- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-@@ -27,7 +27,7 @@
- }:
- let
-   pname = "nextcloud-talk-desktop";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   # Only x86_64-linux is supported with Darwin support being universal
-   sources = {
-@@ -35,7 +35,7 @@ let
-     # See https://github.com/nextcloud/talk-desktop?tab=readme-ov-file#%EF%B8%8F-prerequisites
-     linux = fetchzip {
-       url = "https://github.com/nextcloud-releases/talk-desktop/releases/download/v${version}/Nextcloud.Talk-linux-x64.zip";
--      hash = "sha256-QKbg5vHLuxLpngrHom/odWw9RK43jhZsEg7Df5c7db0=";
-+      hash = "sha256-Nky3ws1UV0F4qjbBog53BjXkZ/ttTER/32NlB2ONJaE=";
-       stripRoot = false;
-     };
-     darwin = fetchurl {
+I'll be also maintaining it in my NUR: https://nur.nix-community.org/repos/gepbird/.
