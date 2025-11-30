@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bandcamp-dl: init at 0.0.17
-Date: Sun, 30 Nov 2025 18:21:17 +0000
-Message-ID: <466547.rc2574441528@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 18:21:53 +0000
+Message-ID: <466547.rc2574443355@nixpkgs.nixlore.dev>
 In-Reply-To: <466547.patch.69a3a34adef8@nixpkgs.nixlore.dev>
 References: <466547@nixpkgs.nixlore.dev> <466547.patch.69a3a34adef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466547#discussion_r2574441528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466547#discussion_r2574443355
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ba/bandcamp-dl/package.nix b/pkgs/by-name/ba/bandcamp-dl/package.nix
 > @@ -0,0 +1,63 @@
 > [...]
-> +      propagatedBuildInputs = with python313Packages; [
-> +        six
-> +        unidecode
-> +      ];
+> +python313Packages.buildPythonPackage {
+> +  pname = "bandcamp-dl";
+> +  version = "0.0.17";
 > +
-> +      doCheck = false;
-> +    };
-> +in
+> +  src = fetchFromGitHub {
+> +    owner = "Evolution0";
+> +    repo = "bandcamp-dl";
+> +    rev = "d7b4c4d6e7bfe365ee36514d6c608caf883e4476";
 
-this should probably be its own package in python-modules with tests+metadata.
-
-also, use the original (github, gitlab, etc) source instead of pypi when possible
+```suggestion
+    tag = "v${version}";
+```
+use release tags when possible
