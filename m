@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcc: 9.3.1 -> 9.3.3
-Date: Sun, 30 Nov 2025 10:30:50 +0000
-Message-ID: <466525.patch.b5983e7588fb@nixpkgs.nixlore.dev>
-In-Reply-To: <466525@nixpkgs.nixlore.dev>
-References: <466525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] nixos/frp: guard server-only systemd options
+Date: Sun, 30 Nov 2025 10:32:19 +0000
+Message-ID: <466526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466525/commits/b5983e7588fb7bc0eda51bd1837ec9a19ba6be05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466526
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kc/kcc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #465661.
 
-diff --git a/pkgs/by-name/kc/kcc/package.nix b/pkgs/by-name/kc/kcc/package.nix
-index 416726ea89e5..fab5c48308d5 100644
---- a/pkgs/by-name/kc/kcc/package.nix
-+++ b/pkgs/by-name/kc/kcc/package.nix
-@@ -15,14 +15,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "kcc";
--  version = "9.3.1";
-+  version = "9.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ciromattia";
-     repo = "kcc";
-     tag = "v${version}";
--    hash = "sha256-1qm8kKCYy3GE562EzDKepOaUJZr15o1ATQ9C+vwrDh0=";
-+    hash = "sha256-ftS5umfaj6EQV81CuR6xGDrijuBe6ZiFOvBrNtD1Nxk=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466526
+base-commit: 1bc52211d0784cd1353ad933e06f74a97e4aef31
