@@ -1,51 +1,32 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: 2.27.2 -> 2.28.1
-Date: Thu, 27 Nov 2025 18:40:34 +0000
-Message-ID: <452631.c3587013778@nixpkgs.nixlore.dev>
-In-Reply-To: <452631@nixpkgs.nixlore.dev>
-References: <452631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-meta: 0.5.3 -> 25.12
+Date: Sun, 30 Nov 2025 20:27:31 +0000
+Message-ID: <452614.r3522282871@nixpkgs.nixlore.dev>
+In-Reply-To: <452614@nixpkgs.nixlore.dev>
+References: <452614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452631#issuecomment-3587013778
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452614#pullrequestreview-3522282871
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 452631`
-Commit: [`86f2a1964148bbdceebf15eee4a6e74b57e47b0c`](https://github.com/NixOS/nixpkgs/commit/86f2a1964148bbdceebf15eee4a6e74b57e47b0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86f2a1964148bbdceebf15eee4a6e74b57e47b0c..pull/452631/head))
-Merge: [`cecb5f554225884c93bb588e3a0e562e1ab98d5f`](https://github.com/NixOS/nixpkgs/commit/cecb5f554225884c93bb588e3a0e562e1ab98d5f)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19745210047
+Command: `nixpkgs-review pr 452614 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+Commit: `b08c2cd4927b83257ea820f9b35f44f55eefa94e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- geoserver
+- mautrix-meta
+- nixpkgs-manual
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- geoserver
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- geoserver
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- geoserver
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
