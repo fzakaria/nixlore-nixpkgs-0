@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workset: init at 0.2.1
-Date: Sun, 30 Nov 2025 16:54:06 +0000
-Message-ID: <465445.rc2574187472@nixpkgs.nixlore.dev>
-In-Reply-To: <465445.rc2573597494@nixpkgs.nixlore.dev>
-References: <465445@nixpkgs.nixlore.dev> <465445.rc2573597494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {grafana,yarn-berry_{3,4}-fetcher}: Fix cross
+Date: Sun, 30 Nov 2025 17:20:40 +0000
+Message-ID: <465092.r3521831053@nixpkgs.nixlore.dev>
+In-Reply-To: <465092@nixpkgs.nixlore.dev>
+References: <465092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465445#discussion_r2574187472
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465092#pullrequestreview-3521831053
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/workset/package.nix b/pkgs/by-name/wo/workset/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fossable";
-> +    repo = "workset";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-QPptJEeeyylSyC6RA1yRSPF7M81AGop/NYHJsTHFwkw=";
-> +  };
-> +
+Looks good and successfully tested cross builds.
 
-Oh, I see. They made a new release.
+I think the only missing item is your own todo, right?
