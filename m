@@ -1,36 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
-Date: Sun, 30 Nov 2025 15:37:02 +0000
-Message-ID: <459416.c3592705843@nixpkgs.nixlore.dev>
-In-Reply-To: <459416@nixpkgs.nixlore.dev>
-References: <459416@nixpkgs.nixlore.dev>
+Subject: Re: nixos/waydroid: waydroid fails to start on latest nixpkgs unstable
+Date: Sun, 30 Nov 2025 15:39:19 +0000
+Message-ID: <459520.c3592709411@nixpkgs.nixlore.dev>
+In-Reply-To: <459520@nixpkgs.nixlore.dev>
+References: <459520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#issuecomment-3592705843
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459520#issuecomment-3592709411
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a dev output (just not the "dev" output)
+waydroid-nftables doesn't work for me if nftables is not enabled. I thought an assert is needed. And it doesn't work for me even if nftables is enabled. I get this error:
 
-On November 30, 2025 2:55:36 PM UTC, Sandro ***@***.***> wrote:
->@SuperSandro2000 commented on this pull request.
->
->
->
->> @@ -332,6 +341,16 @@ extendMkDerivation {
-> 
->       inherit doInstallCheck;
->       inherit allowFHSReferences;
->+      inherit includeRemoveStubsFromRunpathHook;
->+
->+      postFixup =
->+        postFixup
->+        + optionalString finalAttrs.includeRemoveStubsFromRunpathHook ''
->+          nixLog "installing stub removal runpath hook"
->+          mkdir -p "''${!outputStubs:?}/nix-support"
->+          printWords >>"''${!outputStubs:?}/nix-support/propagated-build-inputs" \
->
->Do we really need to propagate this to runtime? Why no dev output?
->
+```
+dnsmasq: failed to create listening socket for 192.168.240.1: Address already in use
+```
