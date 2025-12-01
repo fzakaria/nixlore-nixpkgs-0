@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nzbhydra2: 8.0.0 -> 8.1.0
-Date: Mon, 01 Dec 2025 02:01:15 +0000
-Message-ID: <466709.patch.67edba1d463d@nixpkgs.nixlore.dev>
-In-Reply-To: <466709@nixpkgs.nixlore.dev>
-References: <466709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gancioPlugins.telegram-bridge: regenerate lockfile
+Date: Mon, 01 Dec 2025 02:01:18 +0000
+Message-ID: <466702.c3594211606@nixpkgs.nixlore.dev>
+In-Reply-To: <466702@nixpkgs.nixlore.dev>
+References: <466702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466709/commits/67edba1d463db534f44db5e98f5d1ee90034c040
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466702#issuecomment-3594211606
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nz/nzbhydra2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nz/nzbhydra2/package.nix b/pkgs/by-name/nz/nzbhydra2/package.nix
-index 7963e3a3a314..f997f0661bff 100644
---- a/pkgs/by-name/nz/nzbhydra2/package.nix
-+++ b/pkgs/by-name/nz/nzbhydra2/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nzbhydra2";
--  version = "8.0.0";
-+  version = "8.1.0";
- 
-   src = fetchzip {
-     url = "https://github.com/theotherp/nzbhydra2/releases/download/v${version}/nzbhydra2-${version}-generic.zip";
--    hash = "sha256-I/85BhIF7ROktMWijlaVwL3CrHrWtrJr3ETt3gF8yE4=";
-+    hash = "sha256-00XlNTwn/7Ve6q0MrJyu/WzL1imbygHcWHb1Z4FiI6Y=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466702 --additional-package nixosTests.gancio`
+Commit: `93bbe7e1fe6406dac1235c07d24473ceca222b77`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gancio
+
+  :white_check_mark: 1 package built:
+
+- gancioPlugins.telegram-bridge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gancio
+
+  :white_check_mark: 1 package built:
+
+- gancioPlugins.telegram-bridge
