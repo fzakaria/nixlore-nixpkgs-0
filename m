@@ -1,56 +1,72 @@
-From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
+From: "JasperSurmont" <jasper@surmont.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bolt-launcher: 0.20.0 -> 0.20.6
-Date: Mon, 01 Dec 2025 20:56:55 +0000
-Message-ID: <466944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bolt-launcher: 0.20.0 -> 0.20.6
+Date: Mon, 01 Dec 2025 20:56:56 +0000
+Message-ID: <466944.patch.1ca4f521dd58@nixpkgs.nixlore.dev>
+In-Reply-To: <466944@nixpkgs.nixlore.dev>
+References: <466944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466944/commits/1ca4f521dd58d6125f59ccfa6cacc31bd6696fcd
 X-GitHub-Login: JasperSurmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest release: https://codeberg.org/Adamcake/Bolt/releases/tag/0.20.6
-No big changes were introduced, apart from some bugfixes that happened in the RS3 plugin loader.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bo/bolt-launcher/package.nix | 26 +++++++++++++----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466944
-base-commit: 7f085c1facb20de283285e31c122513529b21ddf
+diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
+index 81f60521132d..c7ec6d86a1dd 100644
+--- a/pkgs/by-name/bo/bolt-launcher/package.nix
++++ b/pkgs/by-name/bo/bolt-launcher/package.nix
+@@ -23,34 +23,38 @@
+   enableRS3 ? false,
+ }:
+ let
+-  cef = cef-binary.override {
+-    version = "126.2.18";
+-    gitRevision = "3647d39";
+-    chromiumVersion = "126.0.6478.183";
++  cef = cef-binary.overrideAttrs (oldAttrs: {
++    version = "141.0.7";
++    __intentionallyOverridingVersion = true; # `cef-binary` uses the overridden `srcHash` values in its source FOD
++    gitRevision = "a5714cc";
++    chromiumVersion = "141.0.7390.108";
+ 
+-    srcHashes = {
+-      aarch64-linux = "sha256-Ni5aEbI+WuMnbT8gPWMONN5NkTySw7xJvnM6U44Njao=";
+-      x86_64-linux = "sha256-YwND4zsndvmygJxwmrCvaFuxjJO704b6aDVSJqpEOKc=";
+-    };
+-  };
++    srcHash =
++      {
++        aarch64-linux = "sha256-2A0hVzUVMBemhjnFE/CrKs4CU96Qkxy8S/SieaEJjwE=";
++        x86_64-linux = "sha256-tZzUxeXxbYP8YfIQLbiSyihPcjZM9cd2Ad8gGCSvdGk=";
++      }
++      .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
++  });
+ in
+ let
+   bolt = stdenv.mkDerivation (finalAttrs: {
+     pname = "bolt-launcher";
+-    version = "0.20.0";
++    version = "0.20.6";
+ 
+     src = fetchFromGitHub {
+       owner = "AdamCake";
+       repo = "bolt";
+       tag = finalAttrs.version;
+       fetchSubmodules = true;
+-      hash = "sha256-Gh1xaYAysZshEGzljnEYJuK8Mv4cwSWH1W4rEu2F/0s=";
++      hash = "sha256-m0s+RNoHJ//HGTZ3zU+sW+MXM1/GcQbMbBmAJfy47W0=";
+     };
+ 
+     nativeBuildInputs = [
+       cmake
+       ninja
+       luajit
++      pkg-config
+       makeWrapper
+       copyDesktopItems
+       pkg-config
