@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] Kernel updates for 2025-12-01
-Date: Mon, 01 Dec 2025 12:24:59 +0000
-Message-ID: <466793.merged.1764591899@nixpkgs.nixlore.dev>
-In-Reply-To: <466793@nixpkgs.nixlore.dev>
-References: <466793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manim: 0.19.0 -> 0.19.1
+Date: Mon, 01 Dec 2025 12:29:25 +0000
+Message-ID: <466768.c3596305084@nixpkgs.nixlore.dev>
+In-Reply-To: <466768@nixpkgs.nixlore.dev>
+References: <466768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466793
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466768#issuecomment-3596305084
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8ea37b667c6a25acbb7d2dc54d5d521bb96c6010.
+> changelog link is broken
+
+Fixed thanks!
