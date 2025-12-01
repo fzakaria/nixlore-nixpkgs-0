@@ -1,63 +1,39 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] cargo-play: use finalAttrs
-Date: Mon, 01 Dec 2025 17:03:11 +0000
-Message-ID: <466878.patch.a20112b6a492@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] cargo-play: add nix-update-script
+Date: Mon, 01 Dec 2025 17:03:12 +0000
+Message-ID: <466878.patch.ba8600d82f75@nixpkgs.nixlore.dev>
 In-Reply-To: <466878@nixpkgs.nixlore.dev>
 References: <466878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466878/commits/a20112b6a492aa4d9bda2941227c2b8c4982fe44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466878/commits/ba8600d82f75505e8edf35000eb464a9c0d93f3e
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-play/package.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/by-name/ca/cargo-play/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ca/cargo-play/package.nix b/pkgs/by-name/ca/cargo-play/package.nix
-index c025dddd90f0..5e0160e51d0b 100644
+index 5e0160e51d0b..8cdf0a59b69c 100644
 --- a/pkgs/by-name/ca/cargo-play/package.nix
 +++ b/pkgs/by-name/ca/cargo-play/package.nix
-@@ -2,16 +2,17 @@
-   lib,
+@@ -3,6 +3,7 @@
    rustPlatform,
    fetchFromGitHub,
-+  versionCheckHook,
+   versionCheckHook,
++  nix-update-script,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-play";
-   version = "0.5.1";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -28,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
  
-   src = fetchFromGitHub {
-     owner = "fanzeyi";
-     repo = "cargo-play";
--    tag = version;
-+    tag = finalAttrs.version;
-     sha256 = "sha256-Z5zcLQYfQeGybsnt2U+4Z+peRHxNPbDriPMKWhJ+PeA=";
-   };
- 
-@@ -23,11 +24,16 @@ rustPlatform.buildRustPackage rec {
-     "--skip=infer_override"
-   ];
- 
--  meta = with lib; {
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
++  passthru.updateScript = nix-update-script { };
 +
-+  meta = {
+   meta = {
      description = "Run your rust code without setting up cargo";
      mainProgram = "cargo-play";
-     homepage = "https://github.com/fanzeyi/cargo-play";
--    license = licenses.mit;
--    maintainers = [ maintainers.progrm_jarvis ];
-+    changelog = "https://github.com/fanzeyi/cargo-play/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.progrm_jarvis ];
-   };
--}
-+})
