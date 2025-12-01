@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] handheld-daemon: 3.19.22 -> 4.1.1
-Date: Mon, 01 Dec 2025 18:56:06 +0000
-Message-ID: <462123.merged.1764615366@nixpkgs.nixlore.dev>
-In-Reply-To: <462123@nixpkgs.nixlore.dev>
-References: <462123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.11.0 -> 24.11.1
+Date: Mon, 01 Dec 2025 19:26:55 +0000
+Message-ID: <462069.c3598489970@nixpkgs.nixlore.dev>
+In-Reply-To: <462069@nixpkgs.nixlore.dev>
+References: <462069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462123
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462069#issuecomment-3598489970
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf95f0fd12278695f26ecc65b1ad1e541d57c59.
+@FliegendeWurst @drupol @dasJ could one of you help? I don't have permission to edit, should I close this PR and open a manual one? Sorry for the noise
