@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] prowlarr: 2.1.5.5216 -> 2.3.0.5236
-Date: Mon, 01 Dec 2025 09:01:07 +0000
-Message-ID: <466762.merged.1764579667@nixpkgs.nixlore.dev>
-In-Reply-To: <466762@nixpkgs.nixlore.dev>
-References: <466762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrPlugins.markad: 4.2.15 -> 4.2.16
+Date: Mon, 01 Dec 2025 09:03:24 +0000
+Message-ID: <466696.merged.1764579804@nixpkgs.nixlore.dev>
+In-Reply-To: <466696@nixpkgs.nixlore.dev>
+References: <466696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466762
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466696
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3fd1fb3c6f827d5d8b9f86c30b96bdd8cf950c68.
+Merged into master as 6d397bcb5b1f1b87d9e485075372ba9c37645a03.
