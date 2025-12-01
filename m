@@ -1,44 +1,91 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gst-python: fix installCheckPhase
-Date: Mon, 01 Dec 2025 20:18:18 +0000
-Message-ID: <466937.patch.f24ba4158853@nixpkgs.nixlore.dev>
-In-Reply-To: <466937@nixpkgs.nixlore.dev>
-References: <466937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild: remove
+Date: Mon, 01 Dec 2025 20:19:53 +0000
+Message-ID: <466809.c3598672329@nixpkgs.nixlore.dev>
+In-Reply-To: <466809@nixpkgs.nixlore.dev>
+References: <466809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466937/commits/f24ba4158853e56ccbe843616b8a54e888600903
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466809#issuecomment-3598672329
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests weren't calling `preCheck` as expected which is probably why the
-tests failed in Darwin on Hydra.
----
- pkgs/development/python-modules/gst-python/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 1ac7962800a6..52c3119e435f 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -89,14 +89,14 @@ buildPythonPackage rec {
-     (lib.mesonEnable "tests" gst-python.doInstallCheck)
-   ];
- 
--  # Tests are very flaky on Darwin.
--  # See: https://github.com/NixOS/nixpkgs/issues/454955
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
-   # `buildPythonPackage` uses `installCheckPhase` and leaves `checkPhase`
-   # empty. It renames `doCheck` from its arguments, but not `checkPhase`.
-   # See: https://github.com/NixOS/nixpkgs/issues/47390
--  installCheckPhase = "mesonCheckPhase";
-+  installCheckPhase = ''
-+    runHook preCheck
-+    mesonCheckPhase
-+    runHook postCheck
-+  '';
- 
-   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     export DYLD_LIBRARY_PATH="${gst_all_1.gst-plugins-base}/lib"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466809`
+Commit: [`ed6326ff041faa1ca35f05a52a717aada424ffd3`](https://github.com/NixOS/nixpkgs/commit/ed6326ff041faa1ca35f05a52a717aada424ffd3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed6326ff041faa1ca35f05a52a717aada424ffd3..pull/466809/head))
+Merge: [`ac52f4cbca8c8ab58a40929a762cfffa68f6615c`](https://github.com/NixOS/nixpkgs/commit/ac52f4cbca8c8ab58a40929a762cfffa68f6615c)
+
+Logs: https://github.com/thiagokokada/nixpkgs-review-gha/actions/runs/19835846695
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 7 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 6 packages failed to build:
+
+- nixosTests.simple
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+
+  :white_check_mark: 2 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- nixosTests.simple
+
+  :white_check_mark: 2 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- nixosTests.simple
+
+  :white_check_mark: 2 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist
