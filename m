@@ -1,54 +1,81 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_079/100]_xpdf:_4.05_=E2=86=92_4.06?=
-Date: Mon, 01 Dec 2025 13:44:08 +0000
-Message-ID: <466816.patch.dbd3959d99bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] Revert "ci/github-script/labels: close empty PRs"
+Date: Mon, 01 Dec 2025 13:44:09 +0000
+Message-ID: <466816.patch.acbf4cc3958d@nixpkgs.nixlore.dev>
 In-Reply-To: <466816@nixpkgs.nixlore.dev>
 References: <466816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/dbd3959d99bb1ec4f957f4f08d353e95ab991252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/acbf4cc3958dbe5ee80f7c755449de9b787a1e71
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc2f38e342f43307f8eaa6b5aad4ff60e185b4f2)
----
- pkgs/applications/misc/xpdf/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+This reverts commit 402b41c1257ffc7cb88f2876b5fa20ab3ffe4f95.
 
-diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
-index b089e0c39426..c8b01ecb2754 100644
---- a/pkgs/applications/misc/xpdf/default.nix
-+++ b/pkgs/applications/misc/xpdf/default.nix
-@@ -22,14 +22,14 @@ assert enablePrinting -> cups != null;
+GitHub' API repeatedly returns wrong data which causes closed PRs when
+the changes had not been merged, yet.
+
+We have closed a bit more than 100 PRs overall, most of them initially -
+the feature is not really that important overall.
+
+(cherry picked from commit 28a32416fbcf7e01209040cf548788c42c8bfb9f)
+---
+ ci/github-script/bot.js | 43 -----------------------------------------
+ 1 file changed, 43 deletions(-)
+
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index 20b717238996..d14096add651 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -167,49 +167,6 @@ module.exports = async ({ github, context, core, dry }) => {
+       getUser,
+     })
  
- stdenv.mkDerivation rec {
-   pname = "xpdf";
--  version = "4.05";
-+  version = "4.06";
- 
-   src = fetchzip {
-     urls = [
-       "https://dl.xpdfreader.com/xpdf-${version}.tar.gz"
-       "https://dl.xpdfreader.com/old/xpdf-${version}.tar.gz"
-     ];
--    hash = "sha256-LBxKSrXTdoulZDjPiyYMaJr63jFHHI+VCgVJx310i/w=";
-+    hash = "sha256-n8Qeb1OKELzkjK+wqWlKbjt2XVX/+6hfbbFvw3EzS1w=";
-   };
- 
-   # Fix "No known features for CXX compiler", see
-@@ -95,13 +95,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ sikmir ];
-     knownVulnerabilities = [
-       "CVE-2023-26930"
--      "CVE-2024-2971"
--      "CVE-2024-3247"
--      "CVE-2024-3248"
--      "CVE-2024-3900"
--      "CVE-2024-4141"
--      "CVE-2024-4568"
--      "CVE-2024-4976"
-     ];
-   };
- }
+-    // When the same change has already been merged to the target branch, a PR will still be
+-    // open and display the same changes - but will not actually have any effect. This causes
+-    // strange CI behavior, because the diff of the merge-commit is empty, no rebuilds will
+-    // be detected, no maintainers pinged.
+-    // We can just check the temporary merge commit, and if it's empty the PR can safely be
+-    // closed - there are no further changes.
+-    // We only do this for PRs, which are non-empty to start with. This avoids closing PRs
+-    // which have been created with an empty commit for notification purposes, for example
+-    // the yearly election notification for voters.
+-    if (pull_request.merge_commit_sha && pull_request.changed_files > 0) {
+-      const commit = (
+-        await github.rest.repos.getCommit({
+-          ...context.repo,
+-          ref: pull_request.merge_commit_sha,
+-        })
+-      ).data
+-
+-      if (commit.files.length === 0) {
+-        const body = [
+-          `The diff for the temporary merge commit ${pull_request.merge_commit_sha} is empty.`,
+-          'The changes in this PR have almost certainly already been merged to the target branch.',
+-        ].join('\n')
+-
+-        core.info(`PR #${item.number}: closed`)
+-
+-        if (!dry) {
+-          await github.rest.issues.createComment({
+-            ...context.repo,
+-            issue_number: pull_number,
+-            body,
+-          })
+-
+-          await github.rest.pulls.update({
+-            ...context.repo,
+-            pull_number,
+-            state: 'closed',
+-          })
+-        }
+-
+-        return {}
+-      }
+-    }
+-
+     // Check for any human reviews other than the PR author, GitHub actions and other GitHub apps.
+     // Accounts could be deleted as well, so don't count them.
+     const reviews = (
