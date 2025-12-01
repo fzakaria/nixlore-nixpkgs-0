@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxsqlite3: 4.11.0 -> 4.11.1
-Date: Mon, 01 Dec 2025 03:02:42 +0000
-Message-ID: <466717.patch.af1dfdebe965@nixpkgs.nixlore.dev>
-In-Reply-To: <466717@nixpkgs.nixlore.dev>
-References: <466717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos-needsreboot: init at 0.2.2
+Date: Mon, 01 Dec 2025 03:03:32 +0000
+Message-ID: <466639.rc2575486332@nixpkgs.nixlore.dev>
+In-Reply-To: <466639.rc2575481104@nixpkgs.nixlore.dev>
+References: <466639@nixpkgs.nixlore.dev> <466639.rc2575481104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466717/commits/af1dfdebe965f20b17c8d7a1eff11f4568f25543
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466639#discussion_r2575486332
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wx/wxsqlite3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-needsreboot/package.nix b/pkgs/by-name/ni/nixos-needsreboot/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-0KnDDF+K6C3Pj/b/o30lTRNUxDq4SwZU1K17zsrrOT4=";
+> +  };
+> +
+> +  cargoHash = "sha256-KiYDU9FRRy/xsnz8KI5eDsySifDJAEc7MieArCUC7FI=";
+> +
+> +  versionCheckHook = true;
+> +  nativeInstallCheckInputs = [ lib.versionCheckHook ];
 
-diff --git a/pkgs/by-name/wx/wxsqlite3/package.nix b/pkgs/by-name/wx/wxsqlite3/package.nix
-index eb68e3fadbbd..f61948d8291a 100644
---- a/pkgs/by-name/wx/wxsqlite3/package.nix
-+++ b/pkgs/by-name/wx/wxsqlite3/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wxsqlite3";
--  version = "4.11.0";
-+  version = "4.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "utelle";
-     repo = "wxsqlite3";
-     rev = "v${version}";
--    hash = "sha256-cTErixQhAruU/mpxnG4Nio4PPtxSeGeNZNHTjZlyn+M=";
-+    hash = "sha256-fhhE7nPYNnqvtSCL0Z8v8mcF4gxrmE3lpCd9ji01PQ4=";
-   };
- 
-   enableParallelBuilding = true;
+oops I missed them adding this. sorry!
