@@ -1,57 +1,40 @@
 From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/swap: resolve shellcheck warnings
-Date: Mon, 01 Dec 2025 16:17:29 +0000
-Message-ID: <466869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/swap: resolve shellcheck warnings
+Date: Mon, 01 Dec 2025 16:17:30 +0000
+Message-ID: <466869.patch.0fc9a4dc8028@nixpkgs.nixlore.dev>
+In-Reply-To: <466869@nixpkgs.nixlore.dev>
+References: <466869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466869/commits/0fc9a4dc8028561d245abedfee6ffd28293724c2
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 And enable `enableStrictShellChecks` to ensure it stays that way.
-
-I expect the existing NixOS tests to catch any regression.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/config/swap.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466869
-base-commit: 7975df2bbb6b2c4b9a3762dce2eab1f260383938
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index 496ccb21e7c6..fa09b61ddec0 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -297,7 +297,7 @@ in
+               ${lib.optionalString (sw.size != null) ''
+                 currentSize=$(( $(stat -c "%s" "$DEVICE" 2>/dev/null || echo 0) / 1024 / 1024 ))
+                 if [[ ! -b "$DEVICE" && "${toString sw.size}" != "$currentSize" ]]; then
+-                  if [[ $(stat -f -c %T "$(dirname "$DEVICE")") == "btrfs" ]]; then
++                  if [[ "$(stat -f -c %T "$(dirname "$DEVICE")")" == "btrfs" ]]; then
+                     # Use btrfs mkswapfile to speed up the creation of swapfile.
+                     rm -f "$DEVICE"
+                     btrfs filesystem mkswapfile --size "${toString sw.size}M" --uuid clear "$DEVICE"
+@@ -331,6 +331,7 @@ in
+                 mkswap ${sw.realDevice}
+               ''}
+             '';
++            enableStrictShellChecks = true;
+ 
+             unitConfig.RequiresMountsFor = [ "${dirOf sw.device}" ];
+             unitConfig.DefaultDependencies = false; # needed to prevent a cycle
