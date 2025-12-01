@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mqtt-exporter: ImportError: cannot import name 'main' from 'mqtt_exporter.main'
-Date: Mon, 01 Dec 2025 22:39:03 +0000
-Message-ID: <466532.closed.1764628743@nixpkgs.nixlore.dev>
-In-Reply-To: <466532@nixpkgs.nixlore.dev>
-References: <466532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.10.1 -> 0.11.1
+Date: Mon, 01 Dec 2025 23:17:18 +0000
+Message-ID: <466159.c3599390403@nixpkgs.nixlore.dev>
+In-Reply-To: <466159@nixpkgs.nixlore.dev>
+References: <466159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466532
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466159#issuecomment-3599390403
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+oh whoops, that's on me for forgetting to build after updating a second time. some things just slip your mind yknow, I'll get it fixed asap
