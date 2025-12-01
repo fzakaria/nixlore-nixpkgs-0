@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium: migrate ui build from mkYarnPackage
-Date: Sun, 30 Nov 2025 22:33:34 +0000
-Message-ID: <460831.merged.1764542014@nixpkgs.nixlore.dev>
-In-Reply-To: <460831@nixpkgs.nixlore.dev>
-References: <460831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pahole: 1.30 -> 1.31
+Date: Mon, 01 Dec 2025 02:18:04 +0000
+Message-ID: <460660.c3594244738@nixpkgs.nixlore.dev>
+In-Reply-To: <460660@nixpkgs.nixlore.dev>
+References: <460660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460831
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460660#issuecomment-3594244738
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1888d2e2c5f5dc0a454da40b1a7a2200f1a9b786.
+> staging is always a pain to test, and the default kernel config is way too big for me/I still haven't figured out how to override the config with a minimal one, so unless someone knows how to get tests to re-run I'd say we probably can merge this and hope for the best...?
+
+Now 25.11 branched out (probably have been the case for a while actually) I'm just going to go with this, let's try if I can... (or will that get refused because test failed?)
+@NixOS/nixpkgs-merge-bot merge
