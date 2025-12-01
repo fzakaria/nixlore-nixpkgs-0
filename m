@@ -1,34 +1,39 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fickling: 0.1.4 -> 0.1.5, adopt
+Subject: [PATCH 12/30] cargo-local-registry: add nix-update-script
 Date: Mon, 01 Dec 2025 17:03:06 +0000
-Message-ID: <466875.c3597764879@nixpkgs.nixlore.dev>
-In-Reply-To: <466875@nixpkgs.nixlore.dev>
-References: <466875@nixpkgs.nixlore.dev>
+Message-ID: <466878.patch.ed16ac66bdbe@nixpkgs.nixlore.dev>
+In-Reply-To: <466878@nixpkgs.nixlore.dev>
+References: <466878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466875#issuecomment-3597764879
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466878/commits/ed16ac66bdbeb3bd05bb98e863839ce76056e668
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466875`
-Commit: `25b7809f61574d54c4e505fc87416b785467942c`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ca/cargo-local-registry/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-  :white_check_mark: 8 packages built:
-
-- python312Packages.fickling
-- python312Packages.fickling.dist
-- python312Packages.graphtage
-- python312Packages.graphtage.dist
-- python313Packages.fickling
-- python313Packages.fickling.dist
-- python313Packages.graphtage
-- python313Packages.graphtage.dist
+diff --git a/pkgs/by-name/ca/cargo-local-registry/package.nix b/pkgs/by-name/ca/cargo-local-registry/package.nix
+index 7ad765899799..48b57c5399d2 100644
+--- a/pkgs/by-name/ca/cargo-local-registry/package.nix
++++ b/pkgs/by-name/ca/cargo-local-registry/package.nix
+@@ -8,6 +8,7 @@
+   openssl,
+   zlib,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -42,6 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Cargo subcommand to manage local registries";
+     mainProgram = "cargo-local-registry";
