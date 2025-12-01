@@ -1,31 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.thinqconnect: 1.0.8 -> 1.0.9
-Date: Mon, 01 Dec 2025 19:49:40 +0000
-Message-ID: <466923.c3598568401@nixpkgs.nixlore.dev>
-In-Reply-To: <466923@nixpkgs.nixlore.dev>
-References: <466923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfpm: 2.43.4 -> 2.44.0
+Date: Mon, 01 Dec 2025 19:49:56 +0000
+Message-ID: <466925.c3598569343@nixpkgs.nixlore.dev>
+In-Reply-To: <466925@nixpkgs.nixlore.dev>
+References: <466925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466923#issuecomment-3598568401
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466925#issuecomment-3598569343
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@techknowlogick wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: techknowlogick is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 466923`
-Commit: `19f9ead0614123822bc47749a935e88d1c3aee6e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.lg_thinq
-- python312Packages.thinqconnect
-- python312Packages.thinqconnect.dist
-- python313Packages.thinqconnect
-- python313Packages.thinqconnect.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
