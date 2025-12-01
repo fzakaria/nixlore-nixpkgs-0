@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfpm: 2.43.4 -> 2.44.0
-Date: Mon, 01 Dec 2025 19:44:48 +0000
-Message-ID: <466925.patch.72fc4e377d55@nixpkgs.nixlore.dev>
-In-Reply-To: <466925@nixpkgs.nixlore.dev>
-References: <466925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pyroute2: 0.9.4 -> 0.9.5
+Date: Mon, 01 Dec 2025 19:45:47 +0000
+Message-ID: <466921.c3598555063@nixpkgs.nixlore.dev>
+In-Reply-To: <466921@nixpkgs.nixlore.dev>
+References: <466921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466925/commits/72fc4e377d55d1a5978b8b2745ac8e3563660bc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466921#issuecomment-3598555063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nf/nfpm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nf/nfpm/package.nix b/pkgs/by-name/nf/nfpm/package.nix
-index dcb956666180..0eef2aaff645 100644
---- a/pkgs/by-name/nf/nfpm/package.nix
-+++ b/pkgs/by-name/nf/nfpm/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "nfpm";
--  version = "2.43.4";
-+  version = "2.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = "nfpm";
-     rev = "v${version}";
--    hash = "sha256-mLss9uh/yTU6aJDTBDGdfL0M6A3AIVOfuWR8r0KsyOk=";
-+    hash = "sha256-G/wXsRJCuWCGIqyHLTKtOz1WA+uJghC7khLG4ff8tZ0=";
-   };
- 
--  vendorHash = "sha256-7OhiaB0PpwvFj+yLyoN0+/qpF+p/c/Vw+7Tn2XVYYjg=";
-+  vendorHash = "sha256-HNukXrKkKvWDLKMgaihhVGZJTI8oZpjYnbT62gBwBn8=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466921`
+Commit: `c5e22569e124bb7d70d7d667019edca3bfe443f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- adjustor
+- adjustor.dist
+- handheld-daemon
+- handheld-daemon.dist
+- home-assistant-component-tests.default_config
+- home-assistant-component-tests.dhcp
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.thread
+- home-assistant-component-tests.unifiprotect
+- ifstate
+- ifstate.dist
+- pulseaudio-dlna
+- pulseaudio-dlna.dist
+- python312Packages.aiodiscover
+- python312Packages.aiodiscover.dist
+- python312Packages.pyroute2
+- python312Packages.pyroute2.dist
+- python312Packages.unifi-discovery
+- python312Packages.unifi-discovery.dist
+- python313Packages.aiodiscover
+- python313Packages.aiodiscover.dist
+- python313Packages.pyroute2
+- python313Packages.pyroute2.dist
+- python313Packages.unifi-discovery
+- python313Packages.unifi-discovery.dist
