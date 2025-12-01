@@ -1,17 +1,16 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "PartlyAwesome" <PartlyAwesome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-{agent,cli,server}: build from source
-Date: Mon, 01 Dec 2025 18:02:20 +0000
-Message-ID: <465460.c3598083507@nixpkgs.nixlore.dev>
-In-Reply-To: <465460@nixpkgs.nixlore.dev>
-References: <465460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin-media-player: 1.12.0 -> ???
+Date: Mon, 01 Dec 2025 18:06:11 +0000
+Message-ID: <465340.c3598098549@nixpkgs.nixlore.dev>
+In-Reply-To: <465340@nixpkgs.nixlore.dev>
+References: <465340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465460#issuecomment-3598083507
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465340#issuecomment-3598098549
+X-GitHub-Login: PartlyAwesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure do asap!
-
-what changed?
+To add on to @numkem 's post, I am experiencing the same under nixos unstable.
+[jmp-git-sigabrt.txt](https://github.com/user-attachments/files/23861457/jmp-git-sigabrt.txt)
