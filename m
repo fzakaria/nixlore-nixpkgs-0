@@ -1,22 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pulseaudio: add tcp.{port,openFirewall} options
-Date: Mon, 01 Dec 2025 16:42:44 +0000
-Message-ID: <466504.rc2577838478@nixpkgs.nixlore.dev>
-In-Reply-To: <466504.rc2577814550@nixpkgs.nixlore.dev>
-References: <466504@nixpkgs.nixlore.dev> <466504.rc2577814550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-lts: 25.8.11.66-lts -> 25.8.12.129-lts
+Date: Mon, 01 Dec 2025 16:51:02 +0000
+Message-ID: <466507.r3526031039@nixpkgs.nixlore.dev>
+In-Reply-To: <466507@nixpkgs.nixlore.dev>
+References: <466507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466504#discussion_r2577838478
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466507#pullrequestreview-3526031039
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/pulseaudio.nix b/nixos/modules/services/audio/pulseaudio.nix
-> @@ -280,6 +294,9 @@ in
->          services.avahi.publish.enable = true;
->          services.avahi.publish.userServices = true;
->        })
-> +      (lib.mkIf (cfg.tcp.openFirewall && !(isNull cfg.tcp.port)) {
+Approved.
 
-Yeah, to not make it silently fail
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
