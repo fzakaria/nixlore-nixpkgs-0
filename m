@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "EclStas" <EclStas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_python3Packages.flask-?= =?utf-8?q?bcrypt:_backport_upstream_test_fix_for_long_pas=E2=80=A6?=
-Date: Mon, 01 Dec 2025 22:25:32 +0000
-Message-ID: <466880.merged.1764627932@nixpkgs.nixlore.dev>
-In-Reply-To: <466880@nixpkgs.nixlore.dev>
-References: <466880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: disable autologs by default
+Date: Mon, 01 Dec 2025 22:26:26 +0000
+Message-ID: <466799.c3599227504@nixpkgs.nixlore.dev>
+In-Reply-To: <466799@nixpkgs.nixlore.dev>
+References: <466799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466880
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466799#issuecomment-3599227504
+X-GitHub-Login: EclStas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 74308042c81fd5f4b87d5cc47cd8b6d80df8e89b.
+I haven't personally used chipsec logs too frequently, so I think that's reasonable default behavior. However, it would be nice if we could make it possible to enable logs somehow...
