@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manim: 0.19.0 -> 0.19.1
-Date: Mon, 01 Dec 2025 14:13:15 +0000
-Message-ID: <466768.merged.1764598395@nixpkgs.nixlore.dev>
-In-Reply-To: <466768@nixpkgs.nixlore.dev>
-References: <466768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.36 -> 3.16.38
+Date: Mon, 01 Dec 2025 14:14:12 +0000
+Message-ID: <466571.merged.1764598452@nixpkgs.nixlore.dev>
+In-Reply-To: <466571@nixpkgs.nixlore.dev>
+References: <466571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466768
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5769461276f43fae59d695396b885c5811bb090e.
+Merged into master as c993981f6a9d06a08a4a78d90211885a42c5f801.
