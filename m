@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LowYieldFire" <LowYieldFire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] repomix: 1.8.0 -> 1.9.2
-Date: Mon, 01 Dec 2025 13:27:54 +0000
-Message-ID: <466811.patch.00e2669ef7fd@nixpkgs.nixlore.dev>
-In-Reply-To: <466811@nixpkgs.nixlore.dev>
-References: <466811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unison-ucm: add automatic update script for r-ryantm
+Date: Mon, 01 Dec 2025 13:29:20 +0000
+Message-ID: <466566.rc2577084006@nixpkgs.nixlore.dev>
+In-Reply-To: <466566.rc2577044764@nixpkgs.nixlore.dev>
+References: <466566@nixpkgs.nixlore.dev> <466566.rc2577044764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466811/commits/00e2669ef7fd69d46200541e7b0f6cf24a8c91f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466566#discussion_r2577084006
+X-GitHub-Login: LowYieldFire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/repomix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/un/unison-ucm/update.sh b/pkgs/by-name/un/unison-ucm/update.sh
+> @@ -0,0 +1,49 @@
+> [...]
+> +cd "$(dirname "${BASH_SOURCE[0]}")"
+> +
+> +owner="unisonweb"
+> +repo="unison"
+> +pname="unison-ucm"
+> +
+> +# Fetch latest version
+> +latest_tag=$(curl -s "https://api.github.com/repos/$owner/$repo/releases/latest" | jq -r .tag_name)
 
-diff --git a/pkgs/by-name/re/repomix/package.nix b/pkgs/by-name/re/repomix/package.nix
-index 4146d536b211..d2c962b63d45 100644
---- a/pkgs/by-name/re/repomix/package.nix
-+++ b/pkgs/by-name/re/repomix/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "repomix";
--  version = "1.8.0";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "yamadashy";
-     repo = "repomix";
-     tag = "v${version}";
--    hash = "sha256-o7C6Y9GDeodKViuo6gd5GbYH1isgLDoiyqmMvyo8rUM=";
-+    hash = "sha256-UZvVXSucx/OrCRFT/esOHjC/XOAxN8buoyGShh8HdYM=";
-   };
- 
--  npmDepsHash = "sha256-S9s1SeqW9vcpz9XTLRjYH9ChNngg9h3HkWz8Nmxaygs=";
-+  npmDepsHash = "sha256-cXD1rs5wLCJdBLPkZiNtDj/EaAc46gbdSmCo6FajcUo=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Oh, thats a good question. It seems that anything tagged as pre-release is excluded from showing up in `releases/latest`. https://github.com/cli/cli/discussions/5131
+https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
