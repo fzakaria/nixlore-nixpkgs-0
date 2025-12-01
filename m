@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kfilt: 0.0.8 -> 1.0.0
-Date: Mon, 01 Dec 2025 07:31:07 +0000
-Message-ID: <466757.patch.5520b0b50f75@nixpkgs.nixlore.dev>
-In-Reply-To: <466757@nixpkgs.nixlore.dev>
-References: <466757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.51.0 -> 0.53.0
+Date: Mon, 01 Dec 2025 07:31:25 +0000
+Message-ID: <466727.c3595022642@nixpkgs.nixlore.dev>
+In-Reply-To: <466727@nixpkgs.nixlore.dev>
+References: <466727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466757/commits/5520b0b50f75c5f6c29bf129fbfbc00e4e991574
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466727#issuecomment-3595022642
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kf/kfilt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@xiaoxiangmoe wants to merge this PR.
 
-diff --git a/pkgs/by-name/kf/kfilt/package.nix b/pkgs/by-name/kf/kfilt/package.nix
-index fe6f315e8fe2..03fbb935802f 100644
---- a/pkgs/by-name/kf/kfilt/package.nix
-+++ b/pkgs/by-name/kf/kfilt/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kfilt";
--  version = "0.0.8";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ryane";
-     repo = "kfilt";
-     rev = "v${version}";
--    hash = "sha256-TUhZKf4fJyJF/qDmvs4jqAMVTXN4MXE+YLc4FcOVlwo=";
-+    hash = "sha256-2lPYrztj2SFnfQ10Y6xKtWq2wekqYT5lF4VPLjS1pXs=";
-   };
- 
--  vendorHash = "sha256-c77CzpE9cPyobt87uO0QlkKD+xC/tM7wOy4orM62tnI=";
-+  vendorHash = "sha256-TR6DZ8jV2InNT0IkFurESWT+2F4NDy2lRYhAMy0/h5c=";
- 
-   subPackages = [ "." ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
