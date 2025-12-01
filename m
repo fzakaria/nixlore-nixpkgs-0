@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_6_6: 6.6.117 -> 6.6.118
-Date: Mon, 01 Dec 2025 11:14:47 +0000
-Message-ID: <466782.patch.d282795039f0@nixpkgs.nixlore.dev>
-In-Reply-To: <466782@nixpkgs.nixlore.dev>
-References: <466782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-web: bump to nodejs_22
+Date: Mon, 01 Dec 2025 11:15:07 +0000
+Message-ID: <466607.c3595968482@nixpkgs.nixlore.dev>
+In-Reply-To: <466607@nixpkgs.nixlore.dev>
+References: <466607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466782/commits/d282795039f0769ad0ebd8dca64bc0d41d9d2e18
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466607#issuecomment-3595968482
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index e6b384d67758..8546fa4b3354 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.117",
--        "hash": "sha256:1la3if0n4pv8lii4ggh4c69a61aga66bdl7x1jkvvz92j83k2fv4",
-+        "version": "6.6.118",
-+        "hash": "sha256:0zdifhri9flxa99hzrk9bz8yqi8h1v6zpsvldz9cibvlakixrpab",
-         "lts": true
-     },
-     "6.12": {
+https://github.com/NixOS/nixpkgs/issues/466605 is the issue and for me at least nodejs_22 was built by hydra, while nodejs_20 was not.  I guess a proper fix would be to fix build of nodejs_20 instead…
