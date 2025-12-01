@@ -1,39 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RJGhugo" <RJGhugo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ament-package: 0.18.1 -> 0.18.2
-Date: Mon, 01 Dec 2025 09:08:17 +0000
-Message-ID: <466766.patch.eea955f87b1f@nixpkgs.nixlore.dev>
-In-Reply-To: <466766@nixpkgs.nixlore.dev>
-References: <466766@nixpkgs.nixlore.dev>
+Subject: dillo
+Date: Mon, 01 Dec 2025 09:15:35 +0000
+Message-ID: <466767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466766/commits/eea955f87b1faedf5b99b43fd53611b317c7a66f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466767
+X-GitHub-Login: RJGhugo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ament-package/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/ament-package/default.nix b/pkgs/development/python-modules/ament-package/default.nix
-index c52535e62a70..4cd2b540770b 100644
---- a/pkgs/development/python-modules/ament-package/default.nix
-+++ b/pkgs/development/python-modules/ament-package/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "ament-package";
--  version = "0.18.1";
-+  version = "0.18.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ament";
-     repo = "ament_package";
-     tag = version;
--    hash = "sha256-M2SSGmzxlOITNzWTZ92/PtTVGtKMU/IwJG0VMhzDLR8=";
-+    hash = "sha256-m0tDgbjytBKhdqZrSmhKHRm69BZK54NHWmo+O5J8m6Q=";
-   };
- 
-   build-system = [
+- Stable (25.11)
+
+### Describe the bug
+
+dillo/dillo-plus are not working with IPv6 only.
+
+To avoid the autodetection and force it to be enabled or disabled use
+--enable-ipv6 or --disable-ipv6 respectively.
+
+https://git.dillo-browser.org/dillo/commit/?id=d8fbeee466e6ce08d950fd694d5e58065d2fee97
+
+### Steps to reproduce
+
+Try to connect to https://nixos.org/
+
+### Expected behaviour
+
+Connect via IPv6 only
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.59, NixOS, 25.11 (Xantusia), 25.11.20251130.8bb5646`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/dgp9wmspgm6zhl66f0c81rvg3v7wwbsb-source`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/466767
