@@ -1,53 +1,61 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "Fede Barcelona" <fede_rico_94@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.sysdig.sysdig-vscode-ext: init at 0.2.12
-Date: Mon, 01 Dec 2025 12:04:38 +0000
-Message-ID: <466788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.sysdig.sysdig-vscode-ext: init at 0.2.12
+Date: Mon, 01 Dec 2025 12:04:39 +0000
+Message-ID: <466788.patch.19447b70c6da@nixpkgs.nixlore.dev>
+In-Reply-To: <466788@nixpkgs.nixlore.dev>
+References: <466788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466788/commits/19447b70c6da07ce77ac27228c73531665524a78
 X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Release: https://github.com/sysdiglabs/vscode-extension/releases/tag/0.2.12
 ---
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../sysdig.sysdig-vscode-ext/default.nix      | 21 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/sysdig.sysdig-vscode-ext/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466788
-base-commit: 382d215678961619d69963acf97267d9f6340682
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index c06757a8bc8b..99c2917a87a0 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4534,6 +4534,8 @@ let
+         };
+       };
+ 
++      sysdig.sysdig-vscode-ext = callPackage ./sysdig.sysdig-vscode-ext { };
++
+       tabnine.tabnine-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "tabnine-vscode";
+diff --git a/pkgs/applications/editors/vscode/extensions/sysdig.sysdig-vscode-ext/default.nix b/pkgs/applications/editors/vscode/extensions/sysdig.sysdig-vscode-ext/default.nix
+new file mode 100644
+index 000000000000..be85f260a9b5
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/sysdig.sysdig-vscode-ext/default.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  vscode-utils,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "sysdig-vscode-ext";
++    publisher = "sysdig";
++    version = "0.2.12";
++    hash = "sha256-3sn1YQHOZW/SigV6eyubPJoQbTwqNNwlsXIEmevs2zc=";
++  };
++
++  meta = {
++    description = "Scan your VS Code projects with Sysdig to investigate misconfigurations in IaC files or track vulnerabilities";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=sysdig.sysdig-vscode-ext";
++    homepage = "https://github.com/sysdiglabs/vscode-extension";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tembleking ];
++  };
++}
