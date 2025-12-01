@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cachix: move to `by-name`, build without docs
-Date: Mon, 01 Dec 2025 10:38:37 +0000
-Message-ID: <466253.c3595822462@nixpkgs.nixlore.dev>
-In-Reply-To: <466253@nixpkgs.nixlore.dev>
-References: <466253@nixpkgs.nixlore.dev>
+Subject: Re: nautilus: 100% cpu usage after upgrading to 49.1 from 25.11-beta
+Date: Mon, 01 Dec 2025 10:58:31 +0000
+Message-ID: <466548.c3595902890@nixpkgs.nixlore.dev>
+In-Reply-To: <466548@nixpkgs.nixlore.dev>
+References: <466548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466253#issuecomment-3595822462
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466548#issuecomment-3595902890
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar wants to merge this PR.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: domenkozar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+https://discourse.nixos.org/t/github-labels-for-upgrade-dealbreaker-regressions/72800/1
