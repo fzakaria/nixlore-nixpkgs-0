@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pyroute2: 0.9.4 -> 0.9.5
-Date: Mon, 01 Dec 2025 19:36:26 +0000
-Message-ID: <466921.patch.d5efade5189f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyroute2: remove disabled
+Date: Mon, 01 Dec 2025 19:36:27 +0000
+Message-ID: <466921.patch.c5e22569e124@nixpkgs.nixlore.dev>
 In-Reply-To: <466921@nixpkgs.nixlore.dev>
 References: <466921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466921/commits/d5efade5189f24e48e2163b34a4090b07465aa8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466921/commits/c5e22569e124bb7d70d7d667019edca3bfe443f0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/svinota/pyroute2/compare/0.9.4...0.9.5
-
-Changelog: https://github.com/svinota/pyroute2/blob/0.9.5/CHANGELOG.rst
 ---
- pkgs/development/python-modules/pyroute2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyroute2/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index b501bddec5df..14d79a8d2bd0 100644
+index 14d79a8d2bd0..2de70282e0c7 100644
 --- a/pkgs/development/python-modules/pyroute2/default.nix
 +++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -8,7 +8,7 @@
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "pyroute2";
--  version = "0.9.4";
-+  version = "0.9.5";
+@@ -11,8 +10,6 @@ buildPythonPackage rec {
+   version = "0.9.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "svinota";
      repo = "pyroute2";
-     tag = version;
--    hash = "sha256-D603ZrLbc/6REx6X0bMvZzeyo0fgTsFL7J+iRTiQLgQ=";
-+    hash = "sha256-KPXDXRQWonuTyy1SsvgO7jXjawiRj1XJ3zte5ZHanRw=";
-   };
- 
-   build-system = [ setuptools ];
