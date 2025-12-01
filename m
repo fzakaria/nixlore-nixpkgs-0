@@ -1,21 +1,17 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] processing: Move to gradle-based build
-Date: Mon, 01 Dec 2025 13:33:08 +0000
-Message-ID: <466611.c3596573157@nixpkgs.nixlore.dev>
-In-Reply-To: <466611@nixpkgs.nixlore.dev>
-References: <466611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-web: bump to nodejs_22
+Date: Mon, 01 Dec 2025 13:33:20 +0000
+Message-ID: <466607.c3596574003@nixpkgs.nixlore.dev>
+In-Reply-To: <466607@nixpkgs.nixlore.dev>
+References: <466607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466611#issuecomment-3596573157
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466607#issuecomment-3596574003
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> set meta.mainProgram to Processing
+https://hydra.nixos.org/build/315302162
 
-Thanks, done!
-
-> Unfortunate, this is a script-breaking and confusing change. Could we ship a processing symlink?
-
-Presumably this would put both `processing` and `Processing` into my environment if I were to use `nix profile install nixpkgs#processing`, so not sure this is desirable either. I don't have a strong opinion on this either way, but for now I just went with the meta attribute.
+nodejs_20 seems to be built by hydra: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.nodejs_20.x86_64-linux
