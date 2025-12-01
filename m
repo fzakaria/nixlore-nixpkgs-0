@@ -1,28 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Petr Portnov" <mrjarviscraft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerberus: 0-unstable-2025-11-24 -> 0-unstable-2025-11-26
+Subject: [PATCH 3/3] cargo-bundle: add nix-update-script
 Date: Mon, 01 Dec 2025 14:57:05 +0000
-Message-ID: <466758.c3597009559@nixpkgs.nixlore.dev>
-In-Reply-To: <466758@nixpkgs.nixlore.dev>
-References: <466758@nixpkgs.nixlore.dev>
+Message-ID: <466845.patch.f958655ab854@nixpkgs.nixlore.dev>
+In-Reply-To: <466845@nixpkgs.nixlore.dev>
+References: <466845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466758#issuecomment-3597009559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466845/commits/f958655ab8542117cb7fc89755069d8dd3b780ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth wants to merge this PR.
+(cherry picked from commit fc1e10e42d4d5cdebd1282578109ba2b1a0d0b47)
+---
+ pkgs/by-name/ca/cargo-bundle/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: RossSmyth is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
+index bd4c9a5f2753..54eb345f941b 100644
+--- a/pkgs/by-name/ca/cargo-bundle/package.nix
++++ b/pkgs/by-name/ca/cargo-bundle/package.nix
+@@ -10,6 +10,7 @@
+   squashfsTools,
+   makeWrapper,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -45,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Wrap rust executables in OS-specific app bundles";
+     mainProgram = "cargo-bundle";
