@@ -1,27 +1,33 @@
-From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apidog: init at 2.7.51
-Date: Mon, 01 Dec 2025 20:27:34 +0000
-Message-ID: <466083.rc2578532131@nixpkgs.nixlore.dev>
-In-Reply-To: <466083.patch.96d0fdcf5710@nixpkgs.nixlore.dev>
-References: <466083@nixpkgs.nixlore.dev> <466083.patch.96d0fdcf5710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.16.3 -> 1.18.0
+Date: Mon, 01 Dec 2025 20:29:12 +0000
+Message-ID: <466485.r3526855733@nixpkgs.nixlore.dev>
+In-Reply-To: <466485@nixpkgs.nixlore.dev>
+References: <466485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466083#discussion_r2578532131
-X-GitHub-Login: DomagojAlaber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466485#pullrequestreview-3526855733
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +      xorg.libXext
-> +      libdbusmenu
-> +      alsa-lib
-> +      nodejs
-> +    ];
-> +
-> +  extraInstallCommands = ''
-> +
+Approved.
 
-Nice catch. Thank you. Will be fixed.
+Functional tests shows no issue.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466485`
+Commit: `69d8d6e84226f2dcf49842be238af24b41f9098d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zizmor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
