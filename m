@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lux-cli: 0.20.1 -> 0.20.2
-Date: Mon, 01 Dec 2025 08:05:20 +0000
-Message-ID: <466704.c3595154078@nixpkgs.nixlore.dev>
-In-Reply-To: <466704@nixpkgs.nixlore.dev>
-References: <466704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 8.0.0 -> 8.1.0
+Date: Mon, 01 Dec 2025 08:07:06 +0000
+Message-ID: <466709.c3595159943@nixpkgs.nixlore.dev>
+In-Reply-To: <466709@nixpkgs.nixlore.dev>
+References: <466709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466704#issuecomment-3595154078
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466709#issuecomment-3595159943
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrcjkb wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mrcjkb is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 466709 -p nzbhydra2 -p nixosTests.nzbhydra2`
+Commit: [`67edba1d463db534f44db5e98f5d1ee90034c040`](https://github.com/NixOS/nixpkgs/commit/67edba1d463db534f44db5e98f5d1ee90034c040) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67edba1d463db534f44db5e98f5d1ee90034c040..pull/466709/head))
+Merge: [`342f6bc85e110d9f88ea1cbcc59cdf738016c360`](https://github.com/NixOS/nixpkgs/commit/342f6bc85e110d9f88ea1cbcc59cdf738016c360)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19815508193
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nzbhydra2
+
+  :white_check_mark: 1 package built:
+
+- nzbhydra2
