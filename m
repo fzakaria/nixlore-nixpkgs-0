@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.markdown-it-py: 3.0.0 -> 4.0.0
-Date: Mon, 01 Dec 2025 20:42:47 +0000
-Message-ID: <466893.reopened.1764621767@nixpkgs.nixlore.dev>
-In-Reply-To: <466893@nixpkgs.nixlore.dev>
-References: <466893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedock: 0.18.3 -> 0.19.0
+Date: Mon, 01 Dec 2025 20:44:07 +0000
+Message-ID: <466820.merged.1764621847@nixpkgs.nixlore.dev>
+In-Reply-To: <466820@nixpkgs.nixlore.dev>
+References: <466820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466820
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as a38912c0e28d22e871f21c18b6ac458ff562106b.
