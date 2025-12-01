@@ -1,15 +1,15 @@
-From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [backport 25.05] local-content-share init and updates
-Date: Mon, 01 Dec 2025 07:47:47 +0000
-Message-ID: <443107.closed.1764575267@nixpkgs.nixlore.dev>
-In-Reply-To: <443107@nixpkgs.nixlore.dev>
-References: <443107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cross: Add 64-bit big-endian POWER
+Date: Mon, 01 Dec 2025 14:59:42 +0000
+Message-ID: <443234.c3597025543@nixpkgs.nixlore.dev>
+In-Reply-To: <443234@nixpkgs.nixlore.dev>
+References: <443234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443107
-X-GitHub-Login: e-v-o-l-v-e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443234#issuecomment-3597025543
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000, anything against merging this? You asked for opinions on this in the `#cross-compiling:nixos.org` Matrix channel awhile ago, but I don't think anything ever came out of that.
