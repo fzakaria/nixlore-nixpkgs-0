@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons: fix update scripts
-Date: Mon, 01 Dec 2025 04:01:29 +0000
-Message-ID: <450498.merged.1764561689@nixpkgs.nixlore.dev>
-In-Reply-To: <450498@nixpkgs.nixlore.dev>
-References: <450498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] external-editor-revived: init at 1.2.0
+Date: Mon, 01 Dec 2025 18:52:14 +0000
+Message-ID: <450497.rc2578255261@nixpkgs.nixlore.dev>
+In-Reply-To: <450497.patch.7db13770c99b@nixpkgs.nixlore.dev>
+References: <450497@nixpkgs.nixlore.dev> <450497.patch.7db13770c99b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450498
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450497#discussion_r2578255261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3028b47ed49dd29f36725b0f0735fd0820ed83c.
+> diff --git a/pkgs/by-name/ex/external-editor-revived/native-messaging.json b/pkgs/by-name/ex/external-editor-revived/native-messaging.json
+> @@ -0,0 +1,9 @@
+> +{
+> +  "name": "external_editor_revived",
+> +  "description": "Edit emails in external editors such as Vim, Neovim, Emacs, etc.",
+> +  "path": "@PREFIX@/bin/external-editor-revived",
+
+```suggestion
+  "path": "@OUT@/bin/external-editor-revived",
+```
