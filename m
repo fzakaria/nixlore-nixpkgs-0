@@ -1,37 +1,32 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pymupdf: disable tests that trigger Trace/BPT trap 5 on Darwin
-Date: Mon, 01 Dec 2025 21:06:31 +0000
-Message-ID: <466946.patch.939b29a06aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pymupdf: add sarahec as maintainer
+Date: Mon, 01 Dec 2025 21:06:32 +0000
+Message-ID: <466946.patch.8005aa03163f@nixpkgs.nixlore.dev>
 In-Reply-To: <466946@nixpkgs.nixlore.dev>
 References: <466946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466946/commits/939b29a06aca24252eec76bda4afa5a91abdad96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466946/commits/8005aa03163f8b08e8637916d8bf1b726774c2c7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These attempt to access the UI from within the build and fail.
-
-(cherry picked from commit edd2121adec96725952dca3fa47c354d6ff99ca0)
+(cherry picked from commit 6b588c20457a6e5729be124ec2dd62ee97620fcb)
 ---
- pkgs/development/python-modules/pymupdf/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/pymupdf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 6f3e15e40b1a..92c88fdf783f 100644
+index 92c88fdf783f..c7eb2afb2c1d 100644
 --- a/pkgs/development/python-modules/pymupdf/default.nix
 +++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -140,6 +140,11 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # mad about markdown table formatting
-     "tests/test_tables.py::test_markdown"
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin [
-+    # Trace/BPT trap: 5 when getting widget options
-+    "tests/test_4505.py"
-+    "tests/test_widgets.py"
-   ];
- 
-   pythonImportsCheck = [
+@@ -166,7 +166,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pymupdf/PyMuPDF";
+     changelog = "https://github.com/pymupdf/PyMuPDF/releases/tag/${src.tag}";
+     license = lib.licenses.agpl3Only;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ sarahec ];
+     platforms = lib.platforms.unix;
+   };
+ }
