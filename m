@@ -1,56 +1,46 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <git@tilpner.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haproxy: drop USE_QUIC_OPENSSL_COMPAT for openssl >= 3.5.2
-Date: Mon, 01 Dec 2025 09:39:33 +0000
-Message-ID: <466771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haproxy: drop USE_QUIC_OPENSSL_COMPAT for openssl >= 3.5.2
+Date: Mon, 01 Dec 2025 09:39:34 +0000
+Message-ID: <466771.patch.a75d944cbbe1@nixpkgs.nixlore.dev>
+In-Reply-To: <466771@nixpkgs.nixlore.dev>
+References: <466771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466771/commits/a75d944cbbe13f9d1abc58379e17bf22996adf15
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrading to 25.11 with a HAProxy configuration that enables http/3 will currently cause haproxy to fail to start, as it is still built with `USE_QUIC_OPENSSL_COMPAT`, which requires `limited-quic` to be set, a setting that wasn't required prior to #464333.
-[According to HAProxy documentation](https://github.com/haproxy/haproxy/blob/c641ea4f9b4f09af34fa7357e130651f39710871/doc/configuration.txt#L2848-L2851), the quic compatibility layer is no longer required since openssl 3.5.2.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/haproxy.nix             | 3 ---
+ pkgs/by-name/ha/haproxy/package.nix | 2 +-
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466771
-base-commit: 168246505ee53eb051b86660bdb67283ae811904
+diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
+index 4b7f26765752..24c355788a38 100644
+--- a/nixos/tests/haproxy.nix
++++ b/nixos/tests/haproxy.nix
+@@ -8,9 +8,6 @@
+         services.haproxy = {
+           enable = true;
+           config = ''
+-            global
+-              limited-quic
+-
+             defaults
+               mode http
+               timeout connect 10s
+diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
+index 67a6bbe0ffc9..ad0e4f3f9728 100644
+--- a/pkgs/by-name/ha/haproxy/package.nix
++++ b/pkgs/by-name/ha/haproxy/package.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (sslLibrary == "aws-lc") [
+     "USE_OPENSSL_AWSLC=true"
+   ]
+-  ++ lib.optionals (sslLibrary == "openssl") [
++  ++ lib.optionals (sslLibrary == "openssl" && lib.versionOlder openssl.version "3.5.2") [
+     "USE_QUIC_OPENSSL_COMPAT=yes"
+   ]
+   ++ lib.optionals (sslLibrary == "wolfssl") [
