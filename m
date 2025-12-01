@@ -1,69 +1,44 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/facter: fix collectDrivers returning nested lists
-Date: Mon, 01 Dec 2025 13:08:05 +0000
-Message-ID: <466808.patch.f1498c9c56f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/facter: fix ipu6 kernel version warning condition
+Date: Mon, 01 Dec 2025 13:08:06 +0000
+Message-ID: <466808.patch.a7af30e32e2a@nixpkgs.nixlore.dev>
 In-Reply-To: <466808@nixpkgs.nixlore.dev>
 References: <466808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466808/commits/f1498c9c56f02c697a962180e9a5ad0249962ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466808/commits/a7af30e32e2a258558fd679e14a1aa38023b5fcf
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The collectDrivers function was using lib.catAttrs which extracts
-attribute values into a list. Since driver_modules is already a list,
-this resulted in nested lists like [["i915"]] instead of ["i915"],
-causing boot.initrd.kernelModules to fail with:
+The suspension/shutdown regression affects kernel 6.16 and later, not
+just 6.16 specifically. Use versionAtLeast instead of equality check.
 
-  error: expected a string but found a list: [ "i915" ]
-
-Restore the original foldl' implementation from nixos-facter-modules
-that properly concatenates driver_modules lists into a flat result.
-
-Add graphics_card and monitor entries to test data to catch this
-regression.
-
-Fixes: https://github.com/NixOS/nixpkgs/pull/466808#issuecomment-2749380083
+Also fix issue reference (372 was a separate issue) and typo.
 ---
- nixos/modules/hardware/facter/lib.nix |  2 +-
- nixos/tests/facter/facter.json        | 12 ++++++++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ nixos/modules/hardware/facter/camera/ipu6.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/hardware/facter/lib.nix b/nixos/modules/hardware/facter/lib.nix
-index 099254cbce8d..db9f70b71b76 100644
---- a/nixos/modules/hardware/facter/lib.nix
-+++ b/nixos/modules/hardware/facter/lib.nix
-@@ -28,7 +28,7 @@ let
-     ) cpus;
+diff --git a/nixos/modules/hardware/facter/camera/ipu6.nix b/nixos/modules/hardware/facter/camera/ipu6.nix
+index 6acb5d597051..5319d8bf3d49 100644
+--- a/nixos/modules/hardware/facter/camera/ipu6.nix
++++ b/nixos/modules/hardware/facter/camera/ipu6.nix
+@@ -104,12 +104,12 @@ in
  
-   # Extract all driver_modules from a list of hardware entries
--  collectDrivers = list: lib.catAttrs "driver_modules" list;
-+  collectDrivers = list: lib.foldl' (lst: value: lst ++ value.driver_modules or [ ]) [ ] list;
- 
-   # Convert number to zero-padded 4-digit hex string (for USB device IDs)
-   toZeroPaddedHex =
-diff --git a/nixos/tests/facter/facter.json b/nixos/tests/facter/facter.json
-index 37d6ba87c14d..5a6cf464dfec 100644
---- a/nixos/tests/facter/facter.json
-+++ b/nixos/tests/facter/facter.json
-@@ -14,6 +14,18 @@
-         "model": 33
-       }
-     ],
-+    "graphics_card": [
-+      {
-+        "driver_modules": [
-+          "i915"
-+        ]
-+      }
-+    ],
-+    "monitor": [
-+      {
-+        "model": "Test Monitor"
-+      }
-+    ],
-     "system": {
-       "form_factor": "desktop"
-     }
+   config.warnings =
+     let
+-      isKernel6_16 = config.boot.kernelPackages.kernel.version == "6.16";
++      isKernel6_16OrLater = lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.16";
+       inherit (detected.camera) ipu6;
+     in
+-    lib.optional (isKernel6_16 && ipu6.enable) ''
+-      A regression bug can occur when combining ipu6 with kernel version 6.16.
+-      This will most likely prevent your system from properely suspending or shutting down.
+-      For more information see: https://github.com/intel/ipu6-drivers/issues/372
++    lib.optional (isKernel6_16OrLater && ipu6.enable) ''
++      A regression bug can occur when combining ipu6 with kernel version 6.16 or later.
++      This will most likely prevent your system from properly suspending or shutting down.
++      For more information see: https://github.com/intel/ipu6-drivers/issues/381
+     '';
+ }
