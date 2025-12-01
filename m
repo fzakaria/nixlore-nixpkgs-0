@@ -1,35 +1,89 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] thunderbird: 144.0.1 -> 145.0
-Date: Mon, 01 Dec 2025 13:42:57 +0000
-Message-ID: <466816.patch.178017188a3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] shadps4: 0.11.0 -> 0.12.5
+Date: Mon, 01 Dec 2025 13:42:58 +0000
+Message-ID: <466816.patch.415a1ea28805@nixpkgs.nixlore.dev>
 In-Reply-To: <466816@nixpkgs.nixlore.dev>
 References: <466816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/178017188a3faa26d4c8a3fa76dba08f2e9fbee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/415a1ea28805ef9cc48151019993f28e2dc2548b
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/145.0/releasenotes/
-(cherry picked from commit 5253f892280272d395c42e2289914b8c231a7b3c)
+https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.12.5
+Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.11.0...v.0.12.5
+(cherry picked from commit 56e280500ad208c675b259e4785250657358db07)
 ---
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sh/shadps4/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index c889d5d2c0f8..0911e0a65e0d 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -94,8 +94,8 @@ rec {
-   thunderbird = thunderbird-latest;
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index 088499c81e66..dfbaee7d32e7 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -21,7 +21,6 @@
+   pipewire,
+   pkg-config,
+   pugixml,
+-  qt6,
+   rapidjson,
+   renderdoc,
+   robin-map,
+@@ -29,6 +28,7 @@
+   sndio,
+   stb,
+   toml11,
++  util-linux,
+   vulkan-headers,
+   vulkan-loader,
+   vulkan-memory-allocator,
+@@ -42,13 +42,13 @@
  
-   thunderbird-latest = common {
--    version = "144.0.1";
--    sha512 = "e1859ecd247260c9303a335d14f51d2b80bca7fe0125c41cf6f6bdf1331072dcef490d75fba588b37db5410ce2e7084bbe1c8f568d40c46303891ae2bfbe431c";
-+    version = "145.0";
-+    sha512 = "f33835e4d740b32d072ac915124d988ef9d4cbe55d7c972c817991d19b64e8bc95b75b503ad3cb9abf4fd1d220fc7cb61720ea84dc49482faa13da1690d7d80e";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shadps4";
+-  version = "0.11.0";
++  version = "0.12.5";
  
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-latest";
+   src = fetchFromGitHub {
+     owner = "shadps4-emu";
+     repo = "shadPS4";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-ZHgwFWSoEaWILTafet5iQvaLwLtXy3HuCxjkQMt4PBA=";
++    hash = "sha256-H/GOnArWxMe/90qgyLb9fXbeJabUOV8CjLtpGokoStQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -71,11 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libgbm
+     pipewire
+     pugixml
+-    qt6.qtbase
+-    qt6.qtdeclarative
+-    qt6.qtmultimedia
+-    qt6.qttools
+-    qt6.qtwayland
+     rapidjson
+     renderdoc
+     robin-map
+@@ -83,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sndio
+     stb
+     toml11
++    util-linux
+     vulkan-headers
+     vulkan-loader
+     vulkan-memory-allocator
+@@ -95,11 +91,9 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    qt6.wrapQtAppsHook
+   ];
+ 
+   cmakeFlags = [
+-    (lib.cmakeBool "ENABLE_QT_GUI" true)
+     (lib.cmakeBool "ENABLE_UPDATER" false)
+   ];
+ 
