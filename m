@@ -1,27 +1,85 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "positiveEV" <positiveEV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvoice: init at 0-unstable-2025-09-19
-Date: Mon, 01 Dec 2025 13:35:54 +0000
-Message-ID: <466777.rc2577105190@nixpkgs.nixlore.dev>
-In-Reply-To: <466777.rc2576677979@nixpkgs.nixlore.dev>
-References: <466777@nixpkgs.nixlore.dev> <466777.rc2576677979@nixpkgs.nixlore.dev>
+Subject: nixos/incus: networking.firewall.backend = nftables is not supported
+Date: Mon, 01 Dec 2025 13:36:44 +0000
+Message-ID: <466812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466777#discussion_r2577105190
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466812
+X-GitHub-Login: positiveEV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mv/mvoice/package.nix b/pkgs/by-name/mv/mvoice/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +      ];
-> +    })
-> +  ];
-> +
-> +  preInstall = ''
-> +    # fix hardcoded paths in Makefile
-> +    substituteInPlace Makefile --replace "/bin/cp" "cp"
-> +    substituteInPlace Makefile --replace "/bin/rm" "rm"
+### Nixpkgs version
 
-`--replace-fail` is what you want, but i didn't even spot that one... I was more commenting on the double invocation of `substituteInPlace` on the same file.
+- Stable (25.11)
+
+### Describe the bug
+
+The module only checks if the system is using nftables by checking the `networking.nftables.enable` setting.
+Since 25.11 the `networking.firewall.backend`setting supports `nftables` which is the same as setting `networking.nftables.enable` to true, but the module does not check the `networking.firewall.backend` setting. It results in an error when trying to build nixos with `networking.firewall.backend= "nftables";` without  `networking.nftables.enable = true;`
+
+### Steps to reproduce
+
+Add  `networking.firewall.backend= "nftables";` in configuration.nix and remove `networking.nftables.enable = true;`
+
+### Expected behaviour
+
+The module should not return an error when  `networking.firewall.backend= "nftables";`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+error:
+       Failed assertions:
+       - Incus on NixOS is unsupported using iptables. Set `networking.nftables.enable = true;`
+       - extraCommands is incompatible with the nftables based firewall: # Helper command to manipulate both the IPv4 and IPv6 tables.
+       ip46tables() {
+         iptables -w "$@"
+         ip6tables -w "$@"
+
+       }
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.59, NixOS, 25.11 (Xantusia), 25.11.650.8bb5646e0bed`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/z1dcmczhn4abgvm94nqmdm1lc4i2df4f-nixos-25.11/nixos`
+
+### Notify maintainers
+
+@adamcstephens @aanderse @jnsgruk @megheaiulian @mkg20001 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/466812
