@@ -1,23 +1,51 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresqlPackages.postgis: cannot upgrade from older versions
-Date: Mon, 01 Dec 2025 08:47:47 +0000
-Message-ID: <466292.c3595318826@nixpkgs.nixlore.dev>
-In-Reply-To: <466292@nixpkgs.nixlore.dev>
-References: <466292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.11.7 -> 2025.11.11
+Date: Mon, 01 Dec 2025 08:55:59 +0000
+Message-ID: <466489.c3595348369@nixpkgs.nixlore.dev>
+In-Reply-To: <466489@nixpkgs.nixlore.dev>
+References: <466489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466292#issuecomment-3595318826
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466489#issuecomment-3595348369
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd say that someone with a deep understanding of postgis should look at whether those upgrade scripts are likely to be reliable for years in the future and if they are, to remove the disabling.
+## `nixpkgs-review` result
 
-Yes they are. This is the standard upgrade mechanism for postgresql extension.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Anyway, the postgis installation is done is such a way that most of those files are just symlinks to a (nearly) empty template file. 
+Command: `nixpkgs-review pr 466489`
+Commit: [`54968bcd8e9b6bbad1205b6c5eb3a9c56c092160`](https://github.com/NixOS/nixpkgs/commit/54968bcd8e9b6bbad1205b6c5eb3a9c56c092160) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54968bcd8e9b6bbad1205b6c5eb3a9c56c092160..pull/466489/head))
+Merge: [`d485c110c1a5056401be5c562885f545c1c945f3`](https://github.com/NixOS/nixpkgs/commit/d485c110c1a5056401be5c562885f545c1c945f3)
 
-Actually, before the [refactoring of upgrade scripts](https://trac.osgeo.org/postgis/ticket/5092) (which decreases the number of upgrade scripts by using ANY placeholder, if I understand correctly), there was no such option. Now with this option, you can disable this automatic generation of upgrade script for all upgrade paths, but if you do, [you're supposed to use an extra make target to generate one for your use case](https://trac.osgeo.org/postgis/changeset/dfb471df8db21fd115a38bedabd2911f4dc4e324/git). Apparently, the fact there was a lot of sql upgrade files was a pain point for some packaging system which needs a static list of installed files (?). Overall, I don't think it applies to us, and it does not decrease the size of `share/postgresql/extension`, due to the symbolik links.
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/19815432681
 
-So I don't see which value *not* shipping those brings. I actually see only drawbacks and the needs for more manual action for system administrators.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
