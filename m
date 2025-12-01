@@ -1,31 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.optype: 0.14.0-unstable-2025-11-10 -> 0.14.0
-Date: Mon, 01 Dec 2025 07:11:29 +0000
-Message-ID: <466755.patch.72a9942abf88@nixpkgs.nixlore.dev>
-In-Reply-To: <466755@nixpkgs.nixlore.dev>
-References: <466755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdmr: 0.13.1 -> 0.13.2
+Date: Mon, 01 Dec 2025 07:12:33 +0000
+Message-ID: <466713.c3594931576@nixpkgs.nixlore.dev>
+In-Reply-To: <466713@nixpkgs.nixlore.dev>
+References: <466713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466755/commits/72a9942abf88cb62dac91278776a993cc86a03ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466713#issuecomment-3594931576
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/optype/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@NixOS/nixpkgs-merge-bot merge
 
-diff --git a/pkgs/development/python-modules/optype/default.nix b/pkgs/development/python-modules/optype/default.nix
-index 22eec60da22c..1477f354290b 100644
---- a/pkgs/development/python-modules/optype/default.nix
-+++ b/pkgs/development/python-modules/optype/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage {
-   pname = "optype";
--  version = "0.14.0-unstable-2025-11-10";
-+  version = "0.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+after reading the changes, testing the built binaries, checking the resulting files I think this change is OK.
+@0x4A6F if you want to co-review in the future, please let me know. I hope i didn't jump the gun here.
