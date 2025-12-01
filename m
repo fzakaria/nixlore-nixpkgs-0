@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-image-renderer: 5.0.10 -> 5.0.11
-Date: Mon, 01 Dec 2025 14:28:55 +0000
-Message-ID: <466834.patch.05b11a31d591@nixpkgs.nixlore.dev>
-In-Reply-To: <466834@nixpkgs.nixlore.dev>
-References: <466834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matio: 1.5.28 -> 1.5.29
+Date: Mon, 01 Dec 2025 14:30:31 +0000
+Message-ID: <466835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466834/commits/05b11a31d591427d46b989015e5f5a3bb91e19b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-image-renderer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #462024.
 
-diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-index e7ca2beb0840..b58622c7adc6 100644
---- a/pkgs/by-name/gr/grafana-image-renderer/package.nix
-+++ b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana-image-renderer";
--  version = "5.0.10";
-+  version = "5.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oWJlb1mV1sNgN7EQ8L4msfnKps5oV60JgwZYpAJQaq4=";
-+    hash = "sha256-fHIxtIRCxxJVHUA3r1ddCpOAsJ8QCJoCbUWagFcj4+I=";
-   };
- 
-   vendorHash = "sha256-wA1XeLO2bYwq7HZOQ5UNcdqqJdEWRUxFoAQucXAj48k=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466835
+base-commit: a6fbee77b92d8aad7828d6f573848a53bc050601
