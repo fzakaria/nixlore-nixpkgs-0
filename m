@@ -1,18 +1,28 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pahole: 1.30 -> 1.31
-Date: Mon, 01 Dec 2025 02:18:04 +0000
-Message-ID: <460660.c3594244738@nixpkgs.nixlore.dev>
+Date: Mon, 01 Dec 2025 02:26:25 +0000
+Message-ID: <460660.c3594262273@nixpkgs.nixlore.dev>
 In-Reply-To: <460660@nixpkgs.nixlore.dev>
 References: <460660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460660#issuecomment-3594244738
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460660#issuecomment-3594262273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> staging is always a pain to test, and the default kernel config is way too big for me/I still haven't figured out how to override the config with a minimal one, so unless someone knows how to get tests to re-run I'd say we probably can merge this and hope for the best...?
+@martinetd wants to merge this PR.
 
-Now 25.11 branched out (probably have been the case for a while actually) I'm just going to go with this, let's try if I can... (or will that get refused because test failed?)
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: martinetd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: martinetd is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
