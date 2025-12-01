@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.13-flask-bcrypt
-Date: Sun, 30 Nov 2025 20:21:05 +0000
-Message-ID: <464167.c3593288531@nixpkgs.nixlore.dev>
-In-Reply-To: <464167@nixpkgs.nixlore.dev>
-References: <464167@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: glib 2.86.1 -> 2.86.2
+Date: Mon, 01 Dec 2025 10:47:57 +0000
+Message-ID: <464240.c3595861855@nixpkgs.nixlore.dev>
+In-Reply-To: <464240@nixpkgs.nixlore.dev>
+References: <464240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464167#issuecomment-3593288531
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464240#issuecomment-3595861855
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/466635
+For the record, the commit that apparently fixes that in glib 2.86.2 is:
+
+https://gitlab.gnome.org/GNOME/glib/-/commit/61384f791daab44b76db64ffb8dc5b37d7e09263
