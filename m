@@ -1,27 +1,15 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvoice: init at 0-unstable-2025-09-19
-Date: Mon, 01 Dec 2025 14:01:57 +0000
-Message-ID: <466777.rc2577215224@nixpkgs.nixlore.dev>
-In-Reply-To: <466777.rc2577143915@nixpkgs.nixlore.dev>
-References: <466777@nixpkgs.nixlore.dev> <466777.rc2577143915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-external-monitor-brightness: 0.0.1-unstable-2025-09-17 -> 0.0.1-unstable-2025-11-27
+Date: Mon, 01 Dec 2025 14:02:39 +0000
+Message-ID: <466818.merged.1764597759@nixpkgs.nixlore.dev>
+In-Reply-To: <466818@nixpkgs.nixlore.dev>
+References: <466818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466777#discussion_r2577215224
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466818
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mv/mvoice/package.nix b/pkgs/by-name/mv/mvoice/package.nix
-> @@ -13,29 +12,36 @@
-> [...]
-> +    gettext
-> +  ];
-> +
-> +  buildInputs = [
->      alsa-lib
-> -    opendht
-> -    msgpack-cxx
-> +    copyDesktopItems
-
-Fixed. I was unsure when and where this runs, thanks for pointing that out
+Merged into master as 252e7e0804d8a81514a133e0ce3ae8e1d7a6fdc9.
