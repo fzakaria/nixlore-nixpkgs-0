@@ -1,34 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gb-solis" <gb-solis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.qtile: 0.33.0 -> 0.34.0
-Date: Mon, 01 Dec 2025 18:40:03 +0000
-Message-ID: <464330.rc2578223068@nixpkgs.nixlore.dev>
-In-Reply-To: <464330.patch.1da6cbd149a1@nixpkgs.nixlore.dev>
-References: <464330@nixpkgs.nixlore.dev> <464330.patch.1da6cbd149a1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can't_type_accented_characters_(=C3=A1=C3=A9=C3=AD=C3=A3?= =?utf-8?q?=C3=B5=C3=B1...)_on_some_GTK_apps?=
+Date: Mon, 01 Dec 2025 20:48:11 +0000
+Message-ID: <464473.c3598764448@nixpkgs.nixlore.dev>
+In-Reply-To: <464473@nixpkgs.nixlore.dev>
+References: <464473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464330#discussion_r2578223068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464473#issuecomment-3598764448
+X-GitHub-Login: gb-solis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-> @@ -85,13 +89,22 @@ buildPythonPackage rec {
-> [...]
->      wayland
->      wlroots
->      xcbutilwm
->    ];
->  
-> +  propagatedBuildInputs = [
-> +    wayland-scanner
-> +    wayland-protocols
+I also had this problem after upgrading to NixOS 25.11, when using the "US international with dead keys layout", and I can confirm that configuring either `ibus` or `fcitx5` as input methods make the combining diacritics work again.
 
-```suggestion
-  propagatedNativeBuildInputs = [
-    wayland-scanner
-  ];
-
-  propagatedBuildInputs = [
-    wayland-protocols
-```
+Unfortunately, pressing a dead key + `space` no longer inputs the standalone symbol (e.g., `'`, `"`, `` ` ``) as it used to do (and does on e.g., windows, as well), which is quite an annoyance. Having to press `shift` + `Alt Gr`+`'` to type quotes is a deal breaker.
