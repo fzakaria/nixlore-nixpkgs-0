@@ -1,15 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 01 Dec 2025 20:34:40 +0000
-Message-ID: <466929.merged.1764621280@nixpkgs.nixlore.dev>
-In-Reply-To: <466929@nixpkgs.nixlore.dev>
-References: <466929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] zizmor: 1.16.3 -> 1.18.0
+Date: Mon, 01 Dec 2025 20:35:17 +0000
+Message-ID: <466942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466929
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b8ea68c9176213462ea5ad6782bf5ed3ba41fd77.
+Bot-based backport to `release-25.11`, triggered by a label in #466485.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466942
+base-commit: 3f8c36497e65dbf663cd8a25a8bc81d1c196062e
