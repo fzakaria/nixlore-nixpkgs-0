@@ -1,39 +1,22 @@
-From: "schromp" <schromp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.10.1 -> 0.11.1
-Date: Mon, 01 Dec 2025 15:54:13 +0000
-Message-ID: <466159.r3525754587@nixpkgs.nixlore.dev>
-In-Reply-To: <466159@nixpkgs.nixlore.dev>
-References: <466159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pulseaudio: add tcp.{port,openFirewall} options
+Date: Mon, 01 Dec 2025 16:36:04 +0000
+Message-ID: <466504.rc2577814550@nixpkgs.nixlore.dev>
+In-Reply-To: <466504.patch.1c77ea5916d4@nixpkgs.nixlore.dev>
+References: <466504@nixpkgs.nixlore.dev> <466504.patch.1c77ea5916d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466159#pullrequestreview-3525754587
-X-GitHub-Login: schromp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466504#discussion_r2577814550
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/audio/pulseaudio.nix b/nixos/modules/services/audio/pulseaudio.nix
+> @@ -280,6 +294,9 @@ in
+>          services.avahi.publish.enable = true;
+>          services.avahi.publish.userServices = true;
+>        })
+> +      (lib.mkIf (cfg.tcp.openFirewall && !(isNull cfg.tcp.port)) {
 
-When i build the patch is broken. The following should be the updated one:
-```
-diff --git a/apps/desktop/src/app.tsx b/apps/desktop/src/app.tsx
-index 4e8a7e9..6858bc4 100644
---- a/apps/desktop/src/app.tsx
-+++ b/apps/desktop/src/app.tsx
-@@ -66,14 +66,6 @@ const App = () => {
-                       <Outlet />
-                     </Layout>
-                     <GlobalPluginRenderer />
--                    <UpdateDialog
--                      downloadProgress={downloadProgress}
--                      isDownloading={isDownloading}
--                      onOpenChange={handleDismiss}
--                      onUpdate={handleUpdate}
--                      open={showUpdateDialog}
--                      update={update}
--                    />
-                     <OnboardingWizard />
-                   </TauriAppWindowProvider>
-                 </AlertDialogProvider>
-```
-Ill look into making an upstream change so this patch isnt necesarry anymore
+Some people may argue `assert` is better though
