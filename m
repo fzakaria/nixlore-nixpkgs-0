@@ -1,24 +1,79 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kernel updates for 2025-12-01
+Subject: [PATCH 16/58] nixos/activation: avoid generating empty activation scripts
 Date: Mon, 01 Dec 2025 12:09:09 +0000
-Message-ID: <466782.c3596188736@nixpkgs.nixlore.dev>
-In-Reply-To: <466782@nixpkgs.nixlore.dev>
-References: <466782@nixpkgs.nixlore.dev>
+Message-ID: <466791.patch.e16bd36ed682@nixpkgs.nixlore.dev>
+In-Reply-To: <466791@nixpkgs.nixlore.dev>
+References: <466791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466782#issuecomment-3596188736
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/e16bd36ed6821f00c1f443efd76d99414b14afdf
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+---
+ lib/strings-with-deps.nix                            |  4 ++--
+ .../modules/system/activation/activation-script.nix  | 12 +++++++-----
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-466782-to-release-25.05 origin/release-25.05
-cd .worktree/backport-466782-to-release-25.05
-git switch --create backport-466782-to-release-25.05
-git cherry-pick -x 4cdf75d2d0c3b3b7c877ad182a0214f8dda34917 9947990ab5196292333f3d52ef14eee970c9c3ba 3cd8a33e6ab860589bbd3e7a0248508aa6b4252d d282795039f0769ad0ebd8dca64bc0d41d9d2e18
-```
+diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
+index 6322cad11995..8fd879df1790 100644
+--- a/lib/strings-with-deps.nix
++++ b/lib/strings-with-deps.nix
+@@ -43,7 +43,7 @@
+ 
+ let
+   inherit (lib)
+-    concatStringsSep
++    concatMapStringsSep
+     head
+     isAttrs
+     listToAttrs
+@@ -166,7 +166,7 @@ rec {
+ 
+   textClosureMap =
+     f: predefined: names:
+-    concatStringsSep "\n" (map f (textClosureList predefined names));
++    concatMapStringsSep "\n" f (textClosureList predefined names);
+ 
+   noDepEntry = text: {
+     inherit text;
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index bd83dd72b436..08ab396e1de2 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -13,17 +13,16 @@ let
+   addAttributeName = mapAttrs (
+     a: v:
+     v
+-    // {
++    // (lib.optionalAttrs (v.text != "") {
+       text = ''
+         #### Activation script snippet ${a}:
+         _localstatus=0
+         ${v.text}
+-
+         if (( _localstatus > 0 )); then
+           printf "Activation script snippet '%s' failed (%s)\n" "${a}" "$_localstatus"
+         fi
+       '';
+-    }
++    })
+   );
+ 
+   systemActivationScript =
+@@ -68,8 +67,11 @@ let
+       # Ensure a consistent umask.
+       umask 0022
+ 
+-      ${textClosureMap id withDrySnippets (attrNames withDrySnippets)}
+-
++      ${lib.concatStringsSep "\n" (
++        lib.filter (v: v != "") (
++          textClosureList withDrySnippets (attrNames (lib.filterAttrs (_: v: v.text != "") withDrySnippets))
++        )
++      )}
+     ''
+     + optionalString (!onlyDry) ''
+       # Make this configuration the current configuration.
