@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wxpython: 4.2.3 -> 4.2.4
-Date: Mon, 01 Dec 2025 14:15:15 +0000
-Message-ID: <465935.merged.1764598515@nixpkgs.nixlore.dev>
-In-Reply-To: <465935@nixpkgs.nixlore.dev>
-References: <465935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemminx: Add Java crypto module for ECC HTTPS
+Date: Mon, 01 Dec 2025 16:09:38 +0000
+Message-ID: <465985.c3597414593@nixpkgs.nixlore.dev>
+In-Reply-To: <465985@nixpkgs.nixlore.dev>
+References: <465985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465935
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465985#issuecomment-3597414593
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa53091f89566ac264419be8731fefefae76f6a8.
+Sorry, I still don't understand, why is a language server having relationship with your global proxy? Shouldn't it just connect to your local editor?
