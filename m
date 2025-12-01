@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 2.0.27 -> 2.0.30
-Date: Mon, 01 Dec 2025 18:07:59 +0000
-Message-ID: <465218.c3598106045@nixpkgs.nixlore.dev>
-In-Reply-To: <465218@nixpkgs.nixlore.dev>
-References: <465218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-{agent,cli,server}: build from source
+Date: Mon, 01 Dec 2025 18:19:11 +0000
+Message-ID: <465460.c3598158284@nixpkgs.nixlore.dev>
+In-Reply-To: <465460@nixpkgs.nixlore.dev>
+References: <465460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465218#issuecomment-3598106045
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465460#issuecomment-3598158284
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+looks like my store had the wrong hash cached :/
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2672
+a fresh nixos did come to the same hash as yours
