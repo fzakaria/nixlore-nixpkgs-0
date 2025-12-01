@@ -1,39 +1,26 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.doctest: 0.8.0 -> 0.8.1
-Date: Sun, 30 Nov 2025 05:06:15 +0000
-Message-ID: <444357.r3520940404@nixpkgs.nixlore.dev>
-In-Reply-To: <444357@nixpkgs.nixlore.dev>
-References: <444357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: expand subuid/subgid ranges to fix UID allocation errors
+Date: Mon, 01 Dec 2025 22:16:46 +0000
+Message-ID: <444073.rc2578915442@nixpkgs.nixlore.dev>
+In-Reply-To: <444073.patch.8411cc5e1680@nixpkgs.nixlore.dev>
+References: <444073@nixpkgs.nixlore.dev> <444073.patch.8411cc5e1680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444357#pullrequestreview-3520940404
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444073#discussion_r2578915442
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+> @@ -334,8 +334,11 @@ sub parseUser {
+>  sub allocSubUid {
+>      my ($name, @rest) = @_;
+>  
+> -    # TODO: No upper bounds?
+> -    my ($min, $max, $delta) = (100000, 100000 + 100 * 65536, 65536);
+> +    # The upper bound of 29000 users is derived from limits in
+> +    # nixos/modules/programs/shadow.nix which allocates the UID ranges
+> +    # 1000-29999 for regular users. System users are not allocated
 
-I have no way of really testing this update, so I'm just going to approve it, and someone can open an issue about it later with a reproduction case.
-
-```
-Testing functions in package 'doctest':
-
-Integrated test scripts:
-
-                                                                                  [ CPU    /  CLOCK ]
-
-Fixed test scripts:
-
-                                                        total time (CPU / CLOCK)  [   0.0s /    0.0s]
-Summary:
-
-  PASS                                0
-  FAIL                                0
-
-See the file /home/karljoad/Repos/nixpkgs/fntests.log for additional details.
-
-1 (of 1) .m files have no tests.
-```
-
-Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
+I'm confused by 29999 in the comment versus 29000 in the code. Is it just because we're rounding down to a multiple of 65536? If so, let's make that part of the comment too.
