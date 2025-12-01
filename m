@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.11] python3Packages.typer: use mkPythonMetaPackage
-Date: Mon, 01 Dec 2025 18:01:13 +0000
-Message-ID: <466684.merged.1764612073@nixpkgs.nixlore.dev>
-In-Reply-To: <466684@nixpkgs.nixlore.dev>
-References: <466684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] clickhouse-lts: 25.8.11.66-lts -> 25.8.12.129-lts
+Date: Mon, 01 Dec 2025 18:01:24 +0000
+Message-ID: <466890.merged.1764612084@nixpkgs.nixlore.dev>
+In-Reply-To: <466890@nixpkgs.nixlore.dev>
+References: <466890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466684
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466890
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 964ee7438caffced60644af594b42daf31121971.
+Merged into release-25.11 as 26de80517ebe11c49684688f93287d9708fc639d.
