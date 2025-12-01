@@ -1,15 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] elm-github-install: finish dropping
-Date: Mon, 01 Dec 2025 03:14:47 +0000
-Message-ID: <466718.merged.1764558887@nixpkgs.nixlore.dev>
-In-Reply-To: <466718@nixpkgs.nixlore.dev>
-References: <466718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minijinja: 2.12.0 -> 2.13.0
+Date: Mon, 01 Dec 2025 03:18:51 +0000
+Message-ID: <466637.c3594356310@nixpkgs.nixlore.dev>
+In-Reply-To: <466637@nixpkgs.nixlore.dev>
+References: <466637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466718
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466637#issuecomment-3594356310
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as dc97dab65161ae8ba5ddb5aae5ec8885e6134eb8.
+@psibi wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: psibi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
