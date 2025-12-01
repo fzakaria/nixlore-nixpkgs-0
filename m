@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: replace `ffmpeg` with `ffmpeg-full`
-Date: Mon, 01 Dec 2025 08:15:58 +0000
-Message-ID: <463165.c3595199621@nixpkgs.nixlore.dev>
-In-Reply-To: <463165@nixpkgs.nixlore.dev>
-References: <463165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/facter: add input peripheral detection
+Date: Mon, 01 Dec 2025 12:20:57 +0000
+Message-ID: <463457.rc2576861827@nixpkgs.nixlore.dev>
+In-Reply-To: <463457.patch.8b9171eed79a@nixpkgs.nixlore.dev>
+References: <463457@nixpkgs.nixlore.dev> <463457.patch.8b9171eed79a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463165#issuecomment-3595199621
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463457#discussion_r2576861827
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm it works, thanks again !!!
+> diff --git a/nixos/modules/hardware/facter/fingerprint/default.nix b/nixos/modules/hardware/facter/fingerprint/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, config, ... }:
+> +let
+> +  facterLib = import ../lib.nix lib;
+> +
+> +  devices = builtins.fromJSON (builtins.readFile ./devices.json);
+
+Where did this come from?
