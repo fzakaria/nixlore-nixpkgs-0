@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] jellyfin{-web}: 10.11.3 -> 10.11.4
-Date: Mon, 01 Dec 2025 12:08:25 +0000
-Message-ID: <466790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{-web}: 10.11.3 -> 10.11.4
+Date: Mon, 01 Dec 2025 12:08:26 +0000
+Message-ID: <466770.c3596183879@nixpkgs.nixlore.dev>
+In-Reply-To: <466770@nixpkgs.nixlore.dev>
+References: <466770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466770#issuecomment-3596183879
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466770.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466790
-base-commit: 70e19dfa2809fe8a752737f8ec96867263aec10e
+Successfully created backport PR for `release-25.11`:
+- #466790
