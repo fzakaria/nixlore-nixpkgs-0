@@ -1,27 +1,28 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.telega: add missing dependencies zlib for new tdlib.
-Date: Mon, 01 Dec 2025 13:21:58 +0000
-Message-ID: <466789.rc2577058684@nixpkgs.nixlore.dev>
-In-Reply-To: <466789.rc2576979926@nixpkgs.nixlore.dev>
-References: <466789@nixpkgs.nixlore.dev> <466789.rc2576979926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: 2.0.06 -> 2.0.07
+Date: Mon, 01 Dec 2025 13:22:40 +0000
+Message-ID: <466784.c3596532719@nixpkgs.nixlore.dev>
+In-Reply-To: <466784@nixpkgs.nixlore.dev>
+References: <466784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466789#discussion_r2577058684
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466784#issuecomment-3596532719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-> @@ -549,7 +549,10 @@ let
->            # Telega has a server portion for it's network protocol
->            # elisp error
->            telega = (ignoreCompilationError super.telega).overrideAttrs (old: {
-> -            buildInputs = old.buildInputs ++ [ pkgs.tdlib ];
-> +            buildInputs = old.buildInputs ++ [
-> +              pkgs.tdlib
-> +              pkgs.zlib
+@dyegoaurelio wants to merge this PR.
 
-emacs-overlay is necessary. It is only worked in the newest telega and the newest tdlib.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dyegoaurelio is a maintainer of all touched packages.
 
-Without this, telega-server will fail to build due to tdlib_zlib_loop.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
