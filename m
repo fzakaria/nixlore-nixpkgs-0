@@ -1,61 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 01 Dec 2025 19:47:00 +0000
-Message-ID: <466927.patch.769a050e9e0e@nixpkgs.nixlore.dev>
-In-Reply-To: <466927@nixpkgs.nixlore.dev>
-References: <466927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretspec: 0.4.0 -> 0.4.1
+Date: Mon, 01 Dec 2025 19:47:36 +0000
+Message-ID: <466909.merged.1764618456@nixpkgs.nixlore.dev>
+In-Reply-To: <466909@nixpkgs.nixlore.dev>
+References: <466909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466927/commits/769a050e9e0ee777908f3d7d45076dde5aba97fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466909
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 31b3c0ee88ca..77f68a37f2ff 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -309,8 +309,7 @@
-     "description": "",
-     "id": 2516946,
-     "maintainers": {
--      "jian-lin": 75130626,
--      "matthewbauer": 19036
-+      "jian-lin": 75130626
-     },
-     "members": {
-       "AndersonTorres": 5954806,
-@@ -347,6 +346,18 @@
-     },
-     "name": "exotic-platform-maintainers"
-   },
-+  "feel-co": {
-+    "description": "Managing packages related to https://github.com/feel-co",
-+    "id": 15169000,
-+    "maintainers": {
-+      "NotAShelf": 62766066,
-+      "eclairevoyant": 848000
-+    },
-+    "members": {
-+      "Gerg-L": 88247690
-+    },
-+    "name": "feel-co"
-+  },
-   "flutter": {
-     "description": "Maintain Flutter and Dart-related packages and build tools",
-     "id": 7718198,
-@@ -686,7 +697,8 @@
-       "0x4A6F": 9675338,
-       "MattSturgeon": 5046562,
-       "Sereja313": 112060595,
--      "dasJ": 4971975
-+      "dasJ": 4971975,
-+      "dyegoaurelio": 42411160
-     },
-     "name": "nix-formatting"
-   },
+Merged into master as 662d28f597f1096b71d314c56a5d6984c41546a8.
