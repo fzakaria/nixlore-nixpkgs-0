@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cargo-bundle: unstable-2023-08-18 -> 0.9.0
-Date: Mon, 01 Dec 2025 14:56:48 +0000
-Message-ID: <465636.c3597008044@nixpkgs.nixlore.dev>
+Date: Mon, 01 Dec 2025 14:56:51 +0000
+Message-ID: <465636.c3597008194@nixpkgs.nixlore.dev>
 In-Reply-To: <465636@nixpkgs.nixlore.dev>
 References: <465636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#issuecomment-3597008044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465636#issuecomment-3597008194
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
