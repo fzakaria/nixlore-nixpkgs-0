@@ -1,19 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Elec3137" <Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
-Date: Sun, 30 Nov 2025 17:51:13 +0000
-Message-ID: <459254.c3592956298@nixpkgs.nixlore.dev>
-In-Reply-To: <459254@nixpkgs.nixlore.dev>
-References: <459254@nixpkgs.nixlore.dev>
+Subject: Re: nixos/waydroid: waydroid fails to start on latest nixpkgs unstable
+Date: Mon, 01 Dec 2025 18:27:23 +0000
+Message-ID: <459520.c3598200462@nixpkgs.nixlore.dev>
+In-Reply-To: <459520@nixpkgs.nixlore.dev>
+References: <459520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#issuecomment-3592956298
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459520#issuecomment-3598200462
+X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The change itself looks pretty good.
+> waydroid-nftables doesn't work for me if nftables is not enabled.
 
-Have you checked out the discourse thread where the Composer author made a comment at https://discourse.nixos.org/t/reinforcements-for-php-maintenance-needed/71794/13
+What sort of error do you get if nftables is not enabled? I have tested my pull request on nixos-unstable, and do not have the option set, and it does work for me.
 
-Perhaps it would be nice to assess them and decide which direction it is better to take.
+> And it doesn't work for me even if nftables is enabled. I get this error:
+> ```
+> dnsmasq: failed to create listening socket for 192.168.240.1: Address already in use
+> ```
+
+This seems like an unrelated issue. Have you tried rebooting after any changes?
