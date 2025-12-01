@@ -1,28 +1,23 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] wcc: shallow clone and fix header version
-Date: Mon, 01 Dec 2025 16:22:16 +0000
-Message-ID: <466865.c3597486535@nixpkgs.nixlore.dev>
-In-Reply-To: <466865@nixpkgs.nixlore.dev>
-References: <466865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slipshow: 0.6.0 -> 0.7.0
+Date: Mon, 01 Dec 2025 16:22:23 +0000
+Message-ID: <466844.rc2577764578@nixpkgs.nixlore.dev>
+In-Reply-To: <466844.patch.f4fe3e50807b@nixpkgs.nixlore.dev>
+References: <466844@nixpkgs.nixlore.dev> <466844.patch.f4fe3e50807b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466865#issuecomment-3597486535
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466844#discussion_r2577764578
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/slipshow.nix b/nixos/tests/slipshow.nix
+> @@ -25,11 +25,9 @@
+>        start_all()
+>  
+>        # it may take around a minute to compile the file and serve it
+> -      machine.succeed("slipshow serve /etc/slipshow/bbslides.md &>/dev/null &")
+> +      machine.succeed("slipshow serve -p 6000 /etc/slipshow/bbslides.md &>/dev/null &")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466865`
-Commit: `88d70f500b8fc195644a5dca731e3870e6488e9c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- wcc
+I think we should avoid hard-coding the port, but aside from that this looks good.
