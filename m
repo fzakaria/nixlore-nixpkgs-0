@@ -1,15 +1,27 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "shgew" <shgew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwin2rack: 2.13.0-unstable-2025-09-14 -> 2.13.0-unstable-2025-12-07
-Date: Mon, 01 Dec 2025 07:02:15 +0000
-Message-ID: <466323.c3594887681@nixpkgs.nixlore.dev>
-In-Reply-To: <466323@nixpkgs.nixlore.dev>
-References: <466323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] battery-toolkit: init at 1.8
+Date: Mon, 01 Dec 2025 08:06:05 +0000
+Message-ID: <466274.rc2576037186@nixpkgs.nixlore.dev>
+In-Reply-To: <466274.rc2575487656@nixpkgs.nixlore.dev>
+References: <466274@nixpkgs.nixlore.dev> <466274.rc2575487656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466323#issuecomment-3594887681
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466274#discussion_r2576037186
+X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs on my machine (tho I forgot to get the nixpkgs-review output). LGTM!
+> diff --git a/pkgs/by-name/ba/battery-toolkit/package.nix b/pkgs/by-name/ba/battery-toolkit/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +      Features include setting upper and lower charge limits, disabling the power adapter,
+> +      and manual control over charging state.
+> +    '';
+> +    homepage = "https://github.com/mhaeuser/Battery-Toolkit";
+> +    changelog = "https://github.com/mhaeuser/Battery-Toolkit/releases/tag/${finalAttrs.version}";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ shgew ];
+> +    platforms = lib.platforms.darwin;
+
+Shoot, thank you!
