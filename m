@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bashless Activation - Tracking Issue
-Date: Mon, 01 Dec 2025 03:00:49 +0000
-Message-ID: <428908.c3594322811@nixpkgs.nixlore.dev>
-In-Reply-To: <428908@nixpkgs.nixlore.dev>
-References: <428908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: add rustc-1.88 suppressions
+Date: Mon, 01 Dec 2025 12:07:21 +0000
+Message-ID: <429035.r3524641017@nixpkgs.nixlore.dev>
+In-Reply-To: <429035@nixpkgs.nixlore.dev>
+References: <429035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428908#issuecomment-3594322811
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429035#pullrequestreview-3524641017
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Congrats again, @nikstur :)
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
