@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spotipy: 2.25.1 -> 2.25.2
-Date: Mon, 01 Dec 2025 03:31:28 +0000
-Message-ID: <466723.patch.cf7bccf61899@nixpkgs.nixlore.dev>
-In-Reply-To: <466723@nixpkgs.nixlore.dev>
-References: <466723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modrinth-app-unwrapped: 0.10.5 -> 0.10.23
+Date: Mon, 01 Dec 2025 03:33:52 +0000
+Message-ID: <466573.r3522962398@nixpkgs.nixlore.dev>
+In-Reply-To: <466573@nixpkgs.nixlore.dev>
+References: <466573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466723/commits/cf7bccf61899904f92e9ac9e6bbcadd940217d6b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466573#pullrequestreview-3522962398
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d2d3f34b1de482574cde81ab353538b929d8b5d)
----
- pkgs/development/python-modules/spotipy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/spotipy/default.nix b/pkgs/development/python-modules/spotipy/default.nix
-index fc3d849f1b6a..f67ad3da2327 100644
---- a/pkgs/development/python-modules/spotipy/default.nix
-+++ b/pkgs/development/python-modules/spotipy/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "spotipy";
--  version = "2.25.1";
-+  version = "2.25.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YH08Q3IrfiF6fmyC8XJYt5i5KlEgF9YMBjI9Yq6BTNc=";
-+    hash = "sha256-XtRcBEFWylUYmX4lArHyweczZAfLH7j+ES0US01Sgsg=";
-   };
- 
-   propagatedBuildInputs = [
+Please fix the issues.
