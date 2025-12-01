@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmctl: 2.3.0 -> 2.4.0
-Date: Mon, 01 Dec 2025 06:56:31 +0000
-Message-ID: <466754.patch.18fce73a4deb@nixpkgs.nixlore.dev>
-In-Reply-To: <466754@nixpkgs.nixlore.dev>
-References: <466754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] firefly-iii: 6.4.8 -> 6.4.9
+Date: Mon, 01 Dec 2025 06:57:16 +0000
+Message-ID: <466752.c3594862174@nixpkgs.nixlore.dev>
+In-Reply-To: <466752@nixpkgs.nixlore.dev>
+References: <466752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466754/commits/18fce73a4deb6a2798aa17df2f71b495e0d88996
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466752#issuecomment-3594862174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@savyajha wants to merge this PR.
 
-diff --git a/pkgs/by-name/cm/cmctl/package.nix b/pkgs/by-name/cm/cmctl/package.nix
-index e0c1b044eac8..b5d381626508 100644
---- a/pkgs/by-name/cm/cmctl/package.nix
-+++ b/pkgs/by-name/cm/cmctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cmctl";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "cert-manager";
-     repo = "cmctl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yX3A63MU1PaFQmAemp62F5sHlgWpkInhbIIZx7HfdEc=";
-+    hash = "sha256-T4qqqxOtnGQpFG5Md0sZcNP2mPO7duIKy9mbcy74lOM=";
-   };
- 
--  vendorHash = "sha256-LDmhlSWa6/Z4KyXnF9OFVkgTksV7TL+m1os0NW89ZpY=";
-+  vendorHash = "sha256-ocQDysrJUbCDnWZ2Ul3kDqPTpvmpgA3Wz+L5/fIkrh4=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: savyajha is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
