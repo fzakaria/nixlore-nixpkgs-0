@@ -1,49 +1,38 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jellyfin-web: 10.11.3 -> 10.11.4
-Date: Mon, 01 Dec 2025 09:22:45 +0000
-Message-ID: <466770.patch.8b014e5dd388@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jellyfin: 10.11.3 -> 10.11.4
+Date: Mon, 01 Dec 2025 09:22:46 +0000
+Message-ID: <466770.patch.f8428f74df55@nixpkgs.nixlore.dev>
 In-Reply-To: <466770@nixpkgs.nixlore.dev>
 References: <466770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466770/commits/8b014e5dd38860a214259dad424fc6cc0a65b028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466770/commits/f8428f74df557120635ee1d540219b0ceaa00162
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jellyfin-web/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/je/jellyfin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
-index c0dcafedf66b..e816bcd3aaba 100644
---- a/pkgs/by-name/je/jellyfin-web/package.nix
-+++ b/pkgs/by-name/je/jellyfin-web/package.nix
-@@ -13,7 +13,7 @@
- }:
- buildNpmPackage rec {
-   pname = "jellyfin-web";
--  version = "10.11.3";
-+  version = "10.11.4";
+diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
+index b72fbe56e5c9..f8c58e68bee6 100644
+--- a/pkgs/by-name/je/jellyfin/package.nix
++++ b/pkgs/by-name/je/jellyfin/package.nix
+@@ -13,13 +13,13 @@
  
-   src =
-     assert version == jellyfin.version;
-@@ -21,7 +21,7 @@ buildNpmPackage rec {
-       owner = "jellyfin";
-       repo = "jellyfin-web";
-       rev = "v${version}";
--      hash = "sha256-rsAxV3ABO1HYnVsvsIMMoWizPuFL0GyfKNUGYkqFxBc=";
-+      hash = "sha256-5MgU9Fw+uiDJLRE1pFHwwfVSnZ47WPeT0Sz4G01jaXs=";
-     };
+ buildDotnetModule rec {
+   pname = "jellyfin";
+-  version = "10.11.3"; # ensure that jellyfin-web has matching version
++  version = "10.11.4"; # ensure that jellyfin-web has matching version
  
-   nodejs = nodejs_20; # does not build with 22
-@@ -31,7 +31,7 @@ buildNpmPackage rec {
-       --replace-fail "git describe --always --dirty" "echo ${src.rev}" \
-   '';
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin";
+     rev = "v${version}";
+-    hash = "sha256-xNQe0hjY1BjC1D+hYTj1Gv2jCpwhWJv9dlvY6K9jkSk=";
++    hash = "sha256-Hs7G8igW7TJBTYuv83AhN/YhpLcO5pwuU5vYwDUEsUQ=";
+   };
  
--  npmDepsHash = "sha256-OLFjeCgq2c4d22L6yt7ihPuZiwsR1txZpjniuf/0L0I=";
-+  npmDepsHash = "sha256-52LteGNeSJ7tLxM5skMVeE7pZW4dwOe5p/ZEMSlcO2o=";
- 
-   preBuild = ''
-     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
+   propagatedBuildInputs = [ sqlite ];
