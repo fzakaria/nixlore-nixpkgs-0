@@ -1,17 +1,45 @@
-From: "djds" <djds@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/incus: support bzip2, lz4 and zstd compression formats
-Date: Mon, 01 Dec 2025 06:15:40 +0000
-Message-ID: <466666.c3594706908@nixpkgs.nixlore.dev>
-In-Reply-To: <466666@nixpkgs.nixlore.dev>
-References: <466666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wcc: shallow clone and fix header version
+Date: Mon, 01 Dec 2025 06:16:59 +0000
+Message-ID: <466587.c3594709773@nixpkgs.nixlore.dev>
+In-Reply-To: <466587@nixpkgs.nixlore.dev>
+References: <466587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466666#issuecomment-3594706908
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466587#issuecomment-3594709773
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can't run nixpkgs-review on a module change. In this case you should build incus-lts.tests and incus.tests
+## `nixpkgs-review` result
 
-Yeah lol I realized that as soon as I did: force of habit.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466587`
+Commit: [`efde4efae0b60571f3c53bda3755417e743419cc`](https://github.com/NixOS/nixpkgs/commit/efde4efae0b60571f3c53bda3755417e743419cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efde4efae0b60571f3c53bda3755417e743419cc..pull/466587/head))
+Merge: [`2b508227c366d914f777ac126705f5693cbc2138`](https://github.com/NixOS/nixpkgs/commit/2b508227c366d914f777ac126705f5693cbc2138)
+
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/19813086321
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wcc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wcc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
