@@ -1,137 +1,57 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cewl: regenerate lockfile
-Date: Mon, 01 Dec 2025 18:31:17 +0000
-Message-ID: <466900.patch.8cedd0acad0b@nixpkgs.nixlore.dev>
-In-Reply-To: <466900@nixpkgs.nixlore.dev>
-References: <466900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qui: 1.8.0 -> 1.8.1
+Date: Mon, 01 Dec 2025 18:31:34 +0000
+Message-ID: <466901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466900/commits/8cedd0acad0b84495ab442bbe3425c78a950656f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466901
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes GHSA-353f-x4gh-cqq8
+Diff: https://github.com/autobrr/qui/compare/v1.8.0...v1.8.1
 
-(cherry picked from commit 7968ed466d96899746cf4b2f45a43cace9a49b93)
+Changelog: https://github.com/autobrr/qui/releases/tag/v1.8.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ce/cewl/Gemfile.lock | 14 +++++++-------
- pkgs/by-name/ce/cewl/gemset.nix   | 24 ++++++++++++------------
- 2 files changed, 19 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/ce/cewl/Gemfile.lock b/pkgs/by-name/ce/cewl/Gemfile.lock
-index 42ff144bcd9a..6f9bd20b1e0f 100644
---- a/pkgs/by-name/ce/cewl/Gemfile.lock
-+++ b/pkgs/by-name/ce/cewl/Gemfile.lock
-@@ -6,20 +6,20 @@ GEM
-     mime-types (3.7.0)
-       logger
-       mime-types-data (~> 3.2025, >= 3.2025.0507)
--    mime-types-data (3.2025.0701)
-+    mime-types-data (3.2025.0924)
-     mini_exiftool (2.14.0)
-       ostruct (>= 0.6.0)
-       pstore (>= 0.1.3)
-     mini_portile2 (2.8.9)
--    nokogiri (1.18.8)
-+    nokogiri (1.18.10)
-       mini_portile2 (~> 2.8.2)
-       racc (~> 1.4)
--    ostruct (0.6.2)
-+    ostruct (0.6.3)
-     pstore (0.2.0)
-     racc (1.8.1)
--    rexml (3.4.1)
--    rubyzip (2.4.1)
--    spider (0.5.4)
-+    rexml (3.4.4)
-+    rubyzip (3.2.2)
-+    spider (0.7.0)
- 
- PLATFORMS
-   ruby
-@@ -34,4 +34,4 @@ DEPENDENCIES
-   spider
- 
- BUNDLED WITH
--   2.6.9
-+   2.7.2
-diff --git a/pkgs/by-name/ce/cewl/gemset.nix b/pkgs/by-name/ce/cewl/gemset.nix
-index b0daffb654de..1fc11621b17b 100644
---- a/pkgs/by-name/ce/cewl/gemset.nix
-+++ b/pkgs/by-name/ce/cewl/gemset.nix
-@@ -38,10 +38,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0qg107qpl8gwmqjxcqiz37a3xmsgp503h9n74y8vyq0jj63gcz8w";
-+      sha256 = "0a27k4jcrx7pvb0p59fn1frh14iy087c2aygrdkmgwsrbshvqxpj";
-       type = "gem";
-     };
--    version = "3.2025.0701";
-+    version = "3.2025.0924";
-   };
-   mini_exiftool = {
-     dependencies = [
-@@ -76,20 +76,20 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0rb306hbky6cxfyc8vrwpvl40fdapjvhsk62h08gg9wwbn3n8x4c";
-+      sha256 = "1hcwwr2h8jnqqxmf8mfb52b0dchr7pm064ingflb78wa00qhgk6m";
-       type = "gem";
-     };
--    version = "1.18.8";
-+    version = "1.18.10";
-   };
-   ostruct = {
-     groups = [ "default" ];
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1h6gazp5837xbz1aqvq9x0a5ffpw32nhvknn931a4074k6i04wvd";
-+      sha256 = "04nrir9wdpc4izqwqbysxyly8y7hsfr4fsv69rw91lfi9d5fv8lm";
-       type = "gem";
-     };
--    version = "0.6.2";
-+    version = "0.6.3";
-   };
-   pstore = {
-     groups = [ "default" ];
-@@ -116,29 +116,29 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1jmbf6lf7pcyacpb939xjjpn1f84c3nw83dy3p1lwjx0l2ljfif7";
-+      sha256 = "0hninnbvqd2pn40h863lbrn9p11gvdxp928izkag5ysx8b1s5q0r";
-       type = "gem";
-     };
--    version = "3.4.1";
-+    version = "3.4.4";
-   };
-   rubyzip = {
-     groups = [ "default" ];
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "05an0wz87vkmqwcwyh5rjiaavydfn5f4q1lixcsqkphzvj7chxw5";
-+      sha256 = "0g2vx9bwl9lgn3w5zacl52ax57k4zqrsxg05ixf42986bww9kvf0";
-       type = "gem";
-     };
--    version = "2.4.1";
-+    version = "3.2.2";
-   };
-   spider = {
-     groups = [ "default" ];
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0fix7zhnvlfqg66bxwdpbsffbynzdnaifnxpakn07bjh3rdj75cx";
-+      sha256 = "0v9pshmv9k19pld2a57c9zarab5gjdd239xa9b1qr0x8ndf2c3bb";
-       type = "gem";
-     };
--    version = "0.5.4";
-+    version = "0.7.0";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466901
+base-commit: ff0f5873ccc0cbba725840db6af8f2f8db5a1658
