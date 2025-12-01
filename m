@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: bwrap bind /etc/nixos/ and /etc/xdg/
-Date: Mon, 01 Dec 2025 04:03:37 +0000
-Message-ID: <457891.c3594435952@nixpkgs.nixlore.dev>
-In-Reply-To: <457891@nixpkgs.nixlore.dev>
-References: <457891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Restore tt-rss
+Date: Mon, 01 Dec 2025 15:57:30 +0000
+Message-ID: <457887.c3597354925@nixpkgs.nixlore.dev>
+In-Reply-To: <457887@nixpkgs.nixlore.dev>
+References: <457887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457891#issuecomment-3594435952
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457887#issuecomment-3597354925
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466728
+> What do you think ?
+
+Should not have approved removal of the original one. What are we supposed to do now? Switch to unstable? Skip NixOS release (so out of support for 6 months)?
