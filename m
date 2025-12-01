@@ -1,33 +1,70 @@
-From: "Oleksandr Usov" <a.s.usov@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/58] nixos/bash: don't explicitly set checkwinsize in bash profile
-Date: Mon, 01 Dec 2025 12:08:58 +0000
-Message-ID: <466791.patch.1bf26ed896e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/58] lowdown: 2.0.3 -> 2.0.4
+Date: Mon, 01 Dec 2025 12:08:59 +0000
+Message-ID: <466791.patch.5d1fa9f208ad@nixpkgs.nixlore.dev>
 In-Reply-To: <466791@nixpkgs.nixlore.dev>
 References: <466791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/1bf26ed896e4d995408bba53f1a9a6be6aed9d16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/5d1fa9f208adc656e05e03b1b72e3aaa84d3cefa
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since bash5 it's enabled by default.
+This version finally installs correctly named .dylibs on darwin!
 ---
- nixos/modules/programs/bash/bash.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/lo/lowdown/package.nix | 26 ++------------------------
+ 1 file changed, 2 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index b21822369a51..526f89a00c6a 100644
---- a/nixos/modules/programs/bash/bash.nix
-+++ b/nixos/modules/programs/bash/bash.nix
-@@ -141,9 +141,6 @@ in
-       loginShellInit = cfge.loginShellInit;
+diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
+index 22e9d4347433..7ea55e19f137 100644
+--- a/pkgs/by-name/lo/lowdown/package.nix
++++ b/pkgs/by-name/lo/lowdown/package.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   pname = "lowdown${
+     lib.optionalString (stdenv.hostPlatform.isDarwin && !enableDarwinSandbox) "-unsandboxed"
+   }";
+-  version = "2.0.3";
++  version = "2.0.4";
  
-       interactiveShellInit = ''
--        # Check the window size after every command.
--        shopt -s checkwinsize
+   outputs = [
+     "out"
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
+-    hash = "sha512-QJ+SOuL0BgvhUBscCuoAPeVcfUBGBmSZoSK5imQftwg8z8fQa7y4fjiq3FERx4dXVocchR8F4a43lL51KPWj/g==";
++    sha512 = "649a508b7727df6e7e1203abb3853e05f167b64832fd5e1271f142ccf782e600b1de73c72dc02673d7b175effdc54f2c0f60318208a968af9f9763d09cf4f9ef";
+   };
+ 
+   nativeBuildInputs = [
+@@ -81,28 +81,6 @@ stdenv.mkDerivation rec {
+     "install_static"
+   ];
+ 
+-  postInstall =
+-    let
+-      soVersion = "2";
+-    in
 -
-         # Disable hashing (i.e. caching) of command lookups.
-         set +h
- 
+-    # Check that soVersion is up to date even if we are not on darwin
+-    lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
+-      test -f $lib/lib/liblowdown.so.${soVersion} || \
+-        die "postInstall: expected $lib/lib/liblowdown.so.${soVersion} is missing"
+-    ''
+-    # Versioned lib doesn't end in .dylib which is required by fixDarwinDylibNames
+-    # <https://github.com/kristapsdz/lowdown/issues/168>.
+-    + lib.optionalString (enableShared && stdenv.hostPlatform.isDarwin) ''
+-      darwinDylib="$lib/lib/liblowdown.${soVersion}.dylib"
+-      mv "$lib/lib/liblowdown.dylib.${soVersion}" "$darwinDylib"
+-
+-      # Make sure we are re-creating a symbolic link here
+-      test -L "$lib/lib/liblowdown.dylib" || \
+-        die "postInstall: expected $lib/lib/liblowdown.dylib to be a symlink"
+-      ln -sf "$darwinDylib" "$lib/lib/liblowdown.dylib"
+-    '';
+-
+   doInstallCheck = !stdenv.hostPlatform.isDarwin || !enableDarwinSandbox;
+   installCheckPhase = ''
+     runHook preInstallCheck
