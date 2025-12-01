@@ -1,27 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-server: update nodeModuleHash to fix 3.12.0 build
-Date: Mon, 01 Dec 2025 19:12:55 +0000
-Message-ID: <466896.c3598439447@nixpkgs.nixlore.dev>
-In-Reply-To: <466896@nixpkgs.nixlore.dev>
-References: <466896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: disable autologs by default
+Date: Mon, 01 Dec 2025 19:12:57 +0000
+Message-ID: <466799.c3598439551@nixpkgs.nixlore.dev>
+In-Reply-To: <466799@nixpkgs.nixlore.dev>
+References: <466799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466896#issuecomment-3598439447
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466799#issuecomment-3598439551
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466896`
-Commit: `85e524de86263c8e5df24cc1de43c9366aa161e3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- woodpecker-server
+I'd just disable the logs by default.
