@@ -1,26 +1,17 @@
-From: "Tomate0613" <Tomate0613@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot-mono: Ships incorrect dotnet-sdk version
-Date: Mon, 01 Dec 2025 18:02:08 +0000
-Message-ID: <463831.c3598082770@nixpkgs.nixlore.dev>
-In-Reply-To: <463831@nixpkgs.nixlore.dev>
-References: <463831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cewl: regenerate lockfile
+Date: Mon, 01 Dec 2025 18:24:49 +0000
+Message-ID: <463920.r3526420790@nixpkgs.nixlore.dev>
+In-Reply-To: <463920@nixpkgs.nixlore.dev>
+References: <463920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463831#issuecomment-3598082770
-X-GitHub-Login: Tomate0613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463920#pullrequestreview-3526420790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That will error with `error: function 'anonymous lambda' called with unexpected argument 'dotnet-sdk'`
+Approved.
 
-I even tried 
-```nix
-        (godot-mono.override {
-          dotnetCorePackages = pkgs.dotnetCorePackages // {
-            sdk_8_0-source = pkgs.dotnet-sdk_9;
-            sdk_9_0-source = pkgs.dotnet-sdk_9;
-          };
-        })
-```
-but that failed to build last time I tried
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
