@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] bitmap: refactor & move to pkgs/by-name from xorg namespace
-Date: Mon, 01 Dec 2025 12:09:00 +0000
-Message-ID: <466791.patch.fbb37636a686@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] editres: 1.0.8 -> 1.0.9 and refactor; xorg.editres: alias to editres
+Date: Mon, 01 Dec 2025 12:09:01 +0000
+Message-ID: <466791.patch.cab259b53281@nixpkgs.nixlore.dev>
 In-Reply-To: <466791@nixpkgs.nixlore.dev>
 References: <466791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/fbb37636a68609950bf0b445cff28c4975a8a9d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/cab259b532811a33a26b4686beee4d4f644cf5bb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,50 +15,63 @@ Content-Transfer-Encoding: 8bit
 relevant changes:
 - switch to gitlab source
 ---
- pkgs/by-name/bi/bitmap/package.nix            | 59 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 50 +---------------
+ pkgs/by-name/ed/editres/package.nix           | 76 +++++++++++++------
+ pkgs/servers/x11/xorg/default.nix             | 50 +-----------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  2 -
+ pkgs/servers/x11/xorg/overrides.nix           |  7 --
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 63 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/bi/bitmap/package.nix
+ 5 files changed, 57 insertions(+), 79 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bitmap/package.nix b/pkgs/by-name/bi/bitmap/package.nix
-new file mode 100644
-index 000000000000..a5dbc42e9daf
---- /dev/null
-+++ b/pkgs/by-name/bi/bitmap/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenv,
+diff --git a/pkgs/by-name/ed/editres/package.nix b/pkgs/by-name/ed/editres/package.nix
+index 63ec3f9d74d7..e75421201235 100644
+--- a/pkgs/by-name/ed/editres/package.nix
++++ b/pkgs/by-name/ed/editres/package.nix
+@@ -1,40 +1,70 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
 +  fetchFromGitLab,
-+  pkg-config,
+   pkg-config,
+-  libXt,
+-  libXaw,
+-  libXres,
+-  utilmacros,
 +  util-macros,
 +  autoreconfHook,
 +  wrapWithXFileSearchPathHook,
 +  libx11,
 +  libxaw,
-+  xbitmaps,
++  libxkbfile,
 +  libxmu,
-+  xorgproto,
++  libxres,
 +  libxt,
++  xorgproto,
 +  nix-update-script,
-+}:
+ }:
+-
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "bitmap";
-+  version = "1.1.1";
-+
+   pname = "editres";
+-  version = "1.0.8";
++  version = "1.0.9";
+ 
+-  src = fetchurl {
+-    url = "mirror://xorg/individual/app/editres-${version}.tar.gz";
+-    sha256 = "sha256-LVbWB3vHZ6+n4DD+ssNy/mvok/7EApoj9FodVZ/YRq4=";
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    group = "xorg";
 +    owner = "app";
-+    repo = "bitmap";
-+    tag = "bitmap-${finalAttrs.version}";
-+    hash = "sha256-UZxPc19jAqvJPwZSMf4seqxJNHeLOXA8bXh4y6D4gRE=";
-+  };
-+
++    repo = "editres";
++    tag = "editres-${finalAttrs.version}";
++    hash = "sha256-fdp6j8zS8mtzHpG9js9c8iIt1vsKsqGG9MdkpLh8UB0=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
 +  strictDeps = true;
++
++  hardeningDisable = [ "format" ];
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -67,60 +80,79 @@ index 000000000000..a5dbc42e9daf
 +    wrapWithXFileSearchPathHook
 +  ];
 +
-+  buildInputs = [
+   buildInputs = [
+-    libXt
+-    libXaw
+-    libXres
+-    utilmacros
 +    libx11
 +    libxaw
-+    xbitmaps
++    libxkbfile
 +    libxmu
-+    xorgproto
++    libxres
 +    libxt
-+  ];
-+
++    xorgproto
+   ];
+ 
+-  configureFlags = [ "--with-appdefaultdir=$(out)/share/X11/app-defaults/editres" ];
 +  installFlags = [ "appdefaultdir=$(out)/share/X11/app-defaults" ];
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=bitmap-(.*)" ]; };
+ 
+-  hardeningDisable = [ "format" ];
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=editres-(.*)" ]; };
+ 
+-  meta = with lib; {
+-    homepage = "https://cgit.freedesktop.org/xorg/app/editres/";
 +  meta = {
-+    description = "X bitmap (XBM) editor and converter utilities";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/bitmap";
+     description = "Dynamic resource editor for X Toolkit applications";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
++    longDescription = ''
++      Editres is a tool that allows users and application developers to view the full widget
++      hierarchy of any Xt Toolkit application that speaks the Editres protocol. In addition, editres
++      will help the user construct resource specifications, allow the user to apply the resource
++      to the application and view the results dynamically. Once the user is happy with a resource
++      specification editres will append the resource string to the user's X Resources file.
++    '';
++    homepage = "https://gitlab.freedesktop.org/xorg/app/editres";
 +    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "bitmap";
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
-+  };
+     mainProgram = "editres";
++    platforms = lib.platforms.linux;
+   };
+-}
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 46a49e3f7d54..97e0a10c28b1 100644
+index 97e0a10c28b1..e9259ed1f794 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -3,6 +3,7 @@
-   lib,
+@@ -4,6 +4,7 @@
    appres,
    bdftopcf,
-+  bitmap,
+   bitmap,
++  editres,
    font-adobe-100dpi,
    font-adobe-75dpi,
    font-adobe-utopia-100dpi,
-@@ -155,6 +156,7 @@ self: with self; {
-   inherit
+@@ -157,6 +158,7 @@ self: with self; {
      appres
      bdftopcf
-+    bitmap
+     bitmap
++    editres
      gccmakedep
      ico
      imake
-@@ -302,54 +304,6 @@ self: with self; {
+@@ -304,54 +306,6 @@ self: with self; {
    xorgdocs = xorg-docs;
    xorgsgmldoctools = xorg-sgml-doctools;
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  bitmap = callPackage (
+-  editres = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
+-      libxkbfile,
 -      libX11,
 -      libXaw,
--      xbitmaps,
 -      libXmu,
 -      xorgproto,
 -      libXt,
@@ -128,12 +160,12 @@ index 46a49e3f7d54..97e0a10c28b1 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "bitmap";
--      version = "1.1.1";
+-      pname = "editres";
+-      version = "1.0.9";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/bitmap-1.1.1.tar.xz";
--        sha256 = "1ri66kxa9m6s3xw25mz85k34qhjyksa4kbs4jfrri0g47yv2xm33";
+-        url = "mirror://xorg/individual/app/editres-1.0.9.tar.xz";
+-        sha256 = "1imk7mgdc3q9lf058xisajij374x8r31ynvqmwbs9khfdxx3zz6d";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -145,9 +177,9 @@ index 46a49e3f7d54..97e0a10c28b1 100644
 -        wrapWithXFileSearchPathHook
 -      ];
 -      buildInputs = [
+-        libxkbfile
 -        libX11
 -        libXaw
--        xbitmaps
 -        libXmu
 -        xorgproto
 -        libXt
@@ -161,47 +193,52 @@ index 46a49e3f7d54..97e0a10c28b1 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   editres = callPackage (
+   fonttosfnt = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 5e7eb1243b5b..43ec0875cb32 100755
+index 43ec0875cb32..4989131c3bdb 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -334,6 +334,7 @@ print OUT <<EOF;
-   lib,
+@@ -335,6 +335,7 @@ print OUT <<EOF;
    appres,
    bdftopcf,
-+  bitmap,
+   bitmap,
++  editres,
    font-adobe-100dpi,
    font-adobe-75dpi,
    font-adobe-utopia-100dpi,
-@@ -486,6 +487,7 @@ self: with self; {
-   inherit
+@@ -488,6 +489,7 @@ self: with self; {
      appres
      bdftopcf
-+    bitmap
+     bitmap
++    editres
      gccmakedep
      ico
      imake
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index b408c9156370..417c574dc214 100644
+index 417c574dc214..951cadb061b9 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -113,8 +113,6 @@ self: super:
+@@ -113,13 +113,6 @@ self: super:
        )
    ) { };
  
--  bitmap = addMainProgram super.bitmap { };
+-  editres = super.editres.overrideAttrs (attrs: {
+-    hardeningDisable = [ "format" ];
+-    meta = attrs.meta // {
+-      mainProgram = "editres";
+-    };
+-  });
 -
-   editres = super.editres.overrideAttrs (attrs: {
-     hardeningDisable = [ "format" ];
+   fonttosfnt = super.fonttosfnt.overrideAttrs (attrs: {
      meta = attrs.meta // {
+       license = lib.licenses.mit;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 452663e103e4..0dd8c81d9b13 100644
+index 0dd8c81d9b13..3e9d7dc90aaa 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -1,4 +1,3 @@
--mirror://xorg/individual/app/bitmap-1.1.1.tar.xz
- mirror://xorg/individual/app/editres-1.0.9.tar.xz
+-mirror://xorg/individual/app/editres-1.0.9.tar.xz
  mirror://xorg/individual/app/fonttosfnt-1.2.4.tar.xz
  mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
+ mirror://xorg/individual/app/oclock-1.0.6.tar.xz
