@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.11.7 -> 2025.11.11
-Date: Mon, 01 Dec 2025 09:16:08 +0000
-Message-ID: <466489.c3595431691@nixpkgs.nixlore.dev>
-In-Reply-To: <466489@nixpkgs.nixlore.dev>
-References: <466489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: 1.14.2 -> 1.16.1
+Date: Mon, 01 Dec 2025 09:16:20 +0000
+Message-ID: <466399.c3595432388@nixpkgs.nixlore.dev>
+In-Reply-To: <466399@nixpkgs.nixlore.dev>
+References: <466399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466489#issuecomment-3595431691
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466399#issuecomment-3595432388
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+> > > > @sarahec would you have some time to look into those darwin failures?
+> > > 
+> > > 
+> > > @GaetanLepage it builds fine with `--option sandbox false` which is the Hydra default for Darwin. It adapts to having no network access by skipping those tests.
+> > > With the sandbox enabled, 54 tests fail with `OSError: Unable to locate executables directory within: /nix/var/nix/builds...`
+> > 
+> > 
+> > Ok, makes sense then. Would `__darwinAllowLocalNetworking` help to build it with the sandbox enabled?
+> 
+> I don't think so as it's not a network issue. You'll need somebody better versed in the sandbox to figure this out. (See https://github.com/search?q=repo%3Apypa%2Fhatch%20%22executables%20directory%22&type=code)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Ok thanks!
