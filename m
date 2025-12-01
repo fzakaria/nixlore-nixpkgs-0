@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hck: 0.11.4 -> 0.11.5
-Date: Mon, 01 Dec 2025 22:29:22 +0000
-Message-ID: <466941.c3599235458@nixpkgs.nixlore.dev>
-In-Reply-To: <466941@nixpkgs.nixlore.dev>
-References: <466941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koji: 3.2.0 -> 3.3.1
+Date: Mon, 01 Dec 2025 22:29:56 +0000
+Message-ID: <466640.r3527318132@nixpkgs.nixlore.dev>
+In-Reply-To: <466640@nixpkgs.nixlore.dev>
+References: <466640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466941#issuecomment-3599235458
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466640#pullrequestreview-3527318132
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: gepbird is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: gepbird is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>
