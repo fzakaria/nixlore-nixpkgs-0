@@ -1,15 +1,20 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools: buildLayeredImage fails due to missing $stdenv
-Date: Mon, 01 Dec 2025 15:50:17 +0000
-Message-ID: <455236.c3597316781@nixpkgs.nixlore.dev>
-In-Reply-To: <455236@nixpkgs.nixlore.dev>
-References: <455236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ducker: init at 0.5.4
+Date: Mon, 01 Dec 2025 16:12:54 +0000
+Message-ID: <455513.r3525838120@nixpkgs.nixlore.dev>
+In-Reply-To: <455513@nixpkgs.nixlore.dev>
+References: <455513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455236#issuecomment-3597316781
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455513#pullrequestreview-3525838120
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be an incompatibility in the combination of the current nix daemon version, nix client version, and nixpkgs. In my particular situation I worked around the issue by building as root (thus bypassing the daemon) based on a suggestion by @roberth .
+Approved.
+
+LGTM.
+thanks
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
