@@ -1,21 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipsec: disable autologs by default
-Date: Mon, 01 Dec 2025 16:20:11 +0000
-Message-ID: <466799.c3597474356@nixpkgs.nixlore.dev>
-In-Reply-To: <466799@nixpkgs.nixlore.dev>
-References: <466799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] wcc: shallow clone and fix header version
+Date: Mon, 01 Dec 2025 16:22:16 +0000
+Message-ID: <466865.c3597486535@nixpkgs.nixlore.dev>
+In-Reply-To: <466865@nixpkgs.nixlore.dev>
+References: <466865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466799#issuecomment-3597474356
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466865#issuecomment-3597486535
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't that a path used in runtime? And `/build` isn't guaranteed to be there, for example it isn't the case for darwin.
+## `nixpkgs-review` result
 
-I see. I wasn't aware of that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> I still don't understand what you want to achieve here.
+Command: `nixpkgs-review pr 466865`
+Commit: `88d70f500b8fc195644a5dca731e3870e6488e9c`
 
-To not use `/tmp` to store the logs, given they may contain sensitive data, as [this comment](https://github.com/NixOS/nixpkgs/pull/454660#discussion_r2573190952) argues. Perhaps a better solution is to not change the logdir at all.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- wcc
