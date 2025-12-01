@@ -1,15 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrPlugins.markad: 4.2.15 -> 4.2.16
-Date: Mon, 01 Dec 2025 09:03:24 +0000
-Message-ID: <466696.merged.1764579804@nixpkgs.nixlore.dev>
-In-Reply-To: <466696@nixpkgs.nixlore.dev>
-References: <466696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: build with upgrade scripts
+Date: Mon, 01 Dec 2025 09:03:27 +0000
+Message-ID: <466634.r3523916425@nixpkgs.nixlore.dev>
+In-Reply-To: <466634@nixpkgs.nixlore.dev>
+References: <466634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466696
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466634#pullrequestreview-3523916425
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d397bcb5b1f1b87d9e485075372ba9c37645a03.
+Approved.
+
+Yes, as [said here](https://github.com/NixOS/nixpkgs/issues/466292#issuecomment-3595318826), I think this is the way to go 👍🏻
+
+Reviewed-by: autra <autra@users.noreply.github.com>
