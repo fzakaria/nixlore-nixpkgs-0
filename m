@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-perplexity: 1.0.0 -> 1.1.0
-Date: Sun, 30 Nov 2025 23:58:56 +0000
-Message-ID: <466687.patch.c1f573e6a54e@nixpkgs.nixlore.dev>
-In-Reply-To: <466687@nixpkgs.nixlore.dev>
-References: <466687@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_20
+Date: Mon, 01 Dec 2025 00:07:42 +0000
+Message-ID: <466605.c3593953341@nixpkgs.nixlore.dev>
+In-Reply-To: <466605@nixpkgs.nixlore.dev>
+References: <466605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466687/commits/c1f573e6a54e4c14edb0326b3c787f1d5953a6b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466605#issuecomment-3593953341
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-perplexity/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langchain-perplexity/default.nix b/pkgs/development/python-modules/langchain-perplexity/default.nix
-index 55d0109f1ad5..00c410464b0a 100644
---- a/pkgs/development/python-modules/langchain-perplexity/default.nix
-+++ b/pkgs/development/python-modules/langchain-perplexity/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-perplexity";
--  version = "1.0.0";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-perplexity==${version}";
--    hash = "sha256-RUvzV1DQqg0nK/SABBekXlhuKmMT7vHTlyxb7RVpoiI=";
-+    hash = "sha256-bm7sIa62CIvsYNDdaN+XZKpRnCv5bg9kPZ1Ym8utFcM=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/perplexity";
+[Since 2.30, nix builds in `/nix/var/nix/builds` by default](https://nix.dev/manual/nix/2.30/release-notes/rl-2.30#backward-incompatible-changes-and-deprecations) (unless you've changed your state or build directories). You could try mounting a tmpfs here to see if it fixes the issue you're seeing.
