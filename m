@@ -1,17 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cachix: move to `by-name`, build without docs
-Date: Mon, 01 Dec 2025 06:27:48 +0000
-Message-ID: <466253.r3523319993@nixpkgs.nixlore.dev>
-In-Reply-To: <466253@nixpkgs.nixlore.dev>
-References: <466253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.50.0 -> 4.51.0
+Date: Mon, 01 Dec 2025 06:31:59 +0000
+Message-ID: <466512.c3594763576@nixpkgs.nixlore.dev>
+In-Reply-To: <466512@nixpkgs.nixlore.dev>
+References: <466512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466253#pullrequestreview-3523319993
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466512#issuecomment-3594763576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #466749
