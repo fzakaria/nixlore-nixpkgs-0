@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: fix build, 0.10.3 -> 0.10.5
-Date: Mon, 01 Dec 2025 18:31:15 +0000
-Message-ID: <463705.merged.1764613875@nixpkgs.nixlore.dev>
-In-Reply-To: <463705@nixpkgs.nixlore.dev>
-References: <463705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cewl: regenerate lockfile
+Date: Mon, 01 Dec 2025 18:31:18 +0000
+Message-ID: <463920.c3598222974@nixpkgs.nixlore.dev>
+In-Reply-To: <463920@nixpkgs.nixlore.dev>
+References: <463920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463920#issuecomment-3598222974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0f5873ccc0cbba725840db6af8f2f8db5a1658.
+Successfully created backport PR for `release-25.11`:
+- #466900
