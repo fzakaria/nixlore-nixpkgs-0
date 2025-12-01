@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] forge-mtg: 2.0.06 -> 2.0.07
-Date: Mon, 01 Dec 2025 14:00:56 +0000
-Message-ID: <466813.merged.1764597656@nixpkgs.nixlore.dev>
-In-Reply-To: <466813@nixpkgs.nixlore.dev>
-References: <466813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mvoice: init at 0-unstable-2025-09-19
+Date: Mon, 01 Dec 2025 14:01:57 +0000
+Message-ID: <466777.rc2577215224@nixpkgs.nixlore.dev>
+In-Reply-To: <466777.rc2577143915@nixpkgs.nixlore.dev>
+References: <466777@nixpkgs.nixlore.dev> <466777.rc2577143915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466813
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466777#discussion_r2577215224
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 612a2b87ae806282542935ac275f776d15edf769.
+> diff --git a/pkgs/by-name/mv/mvoice/package.nix b/pkgs/by-name/mv/mvoice/package.nix
+> @@ -13,29 +12,36 @@
+> [...]
+> +    gettext
+> +  ];
+> +
+> +  buildInputs = [
+>      alsa-lib
+> -    opendht
+> -    msgpack-cxx
+> +    copyDesktopItems
+
+Fixed. I was unsure when and where this runs, thanks for pointing that out
