@@ -1,17 +1,27 @@
-From: "heph2" <heph2@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: 1.0.5 -> 1.0.6
-Date: Mon, 01 Dec 2025 14:20:32 +0000
-Message-ID: <466712.r3525237436@nixpkgs.nixlore.dev>
-In-Reply-To: <466712@nixpkgs.nixlore.dev>
-References: <466712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mvoice: init at 0-unstable-2025-09-19
+Date: Mon, 01 Dec 2025 14:22:52 +0000
+Message-ID: <466777.rc2577290911@nixpkgs.nixlore.dev>
+In-Reply-To: <466777.rc2576697536@nixpkgs.nixlore.dev>
+References: <466777@nixpkgs.nixlore.dev> <466777.rc2576697536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466712#pullrequestreview-3525237436
-X-GitHub-Login: heph2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466777#discussion_r2577290911
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mv/mvoice/package.nix b/pkgs/by-name/mv/mvoice/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  src = pkgs.fetchFromGitHub {
+> +    owner = "n7tae";
+> +    repo = "mvoice";
+> +    rev = "aef3662ee6ef86ecb10a71dd686ca41a067162c0";
+> +    hash = "sha256-FosfD1949shlPXq594gdqodlXM3cGKpFi68tc+/YQ4g=";
+> +  };
+> +
+> +  buildInputs = [
 
-Reviewed-by: heph2 <heph2@users.noreply.github.com>
+armv7l is 32 bit, that sometimes causes issues e.g. in int bit length
