@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazyjournal: 0.8.1 -> 0.8.4
-Date: Mon, 01 Dec 2025 18:59:20 +0000
-Message-ID: <466913.patch.c0a583f8e07a@nixpkgs.nixlore.dev>
-In-Reply-To: <466913@nixpkgs.nixlore.dev>
-References: <466913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] db{48,53,60,62}: get gentoo patch for gcc15 and Wno-error=incompatible-pointer-types
+Date: Mon, 01 Dec 2025 19:01:06 +0000
+Message-ID: <466885.rc2578277276@nixpkgs.nixlore.dev>
+In-Reply-To: <466885.rc2578166406@nixpkgs.nixlore.dev>
+References: <466885@nixpkgs.nixlore.dev> <466885.rc2578166406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466913/commits/c0a583f8e07a528ab2077936e8f9c462dc1998df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466885#discussion_r2578277276
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazyjournal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/db/generic.nix b/pkgs/development/libraries/db/generic.nix
+> @@ -29,7 +30,14 @@ stdenv.mkDerivation (
+>      # configure checks to work incorrectly with clang 16.
+>      nativeBuildInputs = [ autoreconfHook ];
+>  
+> -    patches = extraPatches;
+> +    patches = [
+> +      (fetchpatch {
+> +        name = "gcc15.patch";
+> +        url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/db/files/db-4.8.30-tls-configure.patch?id=1ae36006c79ef705252f5f7009e79f6add7dc353";
 
-diff --git a/pkgs/by-name/la/lazyjournal/package.nix b/pkgs/by-name/la/lazyjournal/package.nix
-index 93389946a374..7a5b014e8ed7 100644
---- a/pkgs/by-name/la/lazyjournal/package.nix
-+++ b/pkgs/by-name/la/lazyjournal/package.nix
-@@ -5,7 +5,7 @@
-   nix-update-script,
- }:
- let
--  version = "0.8.1";
-+  version = "0.8.4";
- in
- buildGoModule {
-   pname = "lazyjournal";
-@@ -15,7 +15,7 @@ buildGoModule {
-     owner = "Lifailon";
-     repo = "lazyjournal";
-     tag = version;
--    hash = "sha256-QHVwEesJZiySwEPeDZaU56uY+PJEJXCybvAezhwa59g=";
-+    hash = "sha256-7/eQZUht8xs8JoivLR3UNxRQ4Gajyp4vhxF4wM0GpPg=";
-   };
- 
-   vendorHash = "sha256-Wl8DmEBt1YtTk9QEvWybSWRQm0Lnfd5q3C/wg+gP33g=";
+Still not sure why it does not error out in nixpkgs the same way (tried to override with `stdenv = clangStdenv`, `pkgsMusl.db` and `pkgsLLVM.db`, but none of them had this error).
+Seems to fix something, so it is probably fine.
+But `db48` (same version they have in patch name `4.8.30`) builds with gcc15 with no fixes at all and other versions build with `NIX_CFLAGS_COMPILE`.
