@@ -1,85 +1,16 @@
-From: "positiveEV" <positiveEV@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/incus: networking.firewall.backend = nftables is not supported
-Date: Mon, 01 Dec 2025 13:36:44 +0000
-Message-ID: <466812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild: remove
+Date: Mon, 01 Dec 2025 13:37:37 +0000
+Message-ID: <466809.c3596593164@nixpkgs.nixlore.dev>
+In-Reply-To: <466809@nixpkgs.nixlore.dev>
+References: <466809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466812
-X-GitHub-Login: positiveEV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466809#issuecomment-3596593164
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.11)
-
-### Describe the bug
-
-The module only checks if the system is using nftables by checking the `networking.nftables.enable` setting.
-Since 25.11 the `networking.firewall.backend`setting supports `nftables` which is the same as setting `networking.nftables.enable` to true, but the module does not check the `networking.firewall.backend` setting. It results in an error when trying to build nixos with `networking.firewall.backend= "nftables";` without  `networking.nftables.enable = true;`
-
-### Steps to reproduce
-
-Add  `networking.firewall.backend= "nftables";` in configuration.nix and remove `networking.nftables.enable = true;`
-
-### Expected behaviour
-
-The module should not return an error when  `networking.firewall.backend= "nftables";`
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-error:
-       Failed assertions:
-       - Incus on NixOS is unsupported using iptables. Set `networking.nftables.enable = true;`
-       - extraCommands is incompatible with the nftables based firewall: # Helper command to manipulate both the IPv4 and IPv6 tables.
-       ip46tables() {
-         iptables -w "$@"
-         ip6tables -w "$@"
-
-       }
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.59, NixOS, 25.11 (Xantusia), 25.11.650.8bb5646e0bed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos-25.11"`
- - nixpkgs: `/nix/store/z1dcmczhn4abgvm94nqmdm1lc4i2df4f-nixos-25.11/nixos`
-
-### Notify maintainers
-
-@adamcstephens @aanderse @jnsgruk @megheaiulian @mkg20001 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/466812
+@ofborg build nixos-rebuilg-ng
+@ofborg test nixos-rebuild-ng
