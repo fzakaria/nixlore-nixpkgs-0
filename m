@@ -1,24 +1,21 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii: 6.4.8 -> 6.4.9
-Date: Mon, 01 Dec 2025 06:47:05 +0000
-Message-ID: <466732.c3594827796@nixpkgs.nixlore.dev>
-In-Reply-To: <466732@nixpkgs.nixlore.dev>
-References: <466732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] firefly-iii: 6.4.8 -> 6.4.9
+Date: Mon, 01 Dec 2025 06:47:18 +0000
+Message-ID: <466752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466732#issuecomment-3594827796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466752
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.11`, triggered by a label in #466732.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-466732-to-release-25.05 origin/release-25.05
-cd .worktree/backport-466732-to-release-25.05
-git switch --create backport-466732-to-release-25.05
-git cherry-pick -x ba798dbb424ea36700acef0e73e9bf79329d507d
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466752
+base-commit: b4a7d01bcc66b5a264af8b7a3eae6d791a9ed8de
