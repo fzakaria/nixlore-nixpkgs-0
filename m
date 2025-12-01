@@ -1,40 +1,31 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matio: 1.5.28 -> 1.5.29
-Date: Mon, 01 Dec 2025 14:30:32 +0000
-Message-ID: <466835.patch.b57f2dce3320@nixpkgs.nixlore.dev>
-In-Reply-To: <466835@nixpkgs.nixlore.dev>
-References: <466835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lunatask: 2.1.15 -> 2.1.16
+Date: Mon, 01 Dec 2025 14:32:03 +0000
+Message-ID: <466602.r3525296445@nixpkgs.nixlore.dev>
+In-Reply-To: <466602@nixpkgs.nixlore.dev>
+References: <466602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466835/commits/b57f2dce3320a9866b56bd7fcc12a48e7b301a05
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466602#pullrequestreview-3525296445
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-2337 and CVE-2025-2338.
+Approved.
 
-https://github.com/tbeu/matio/releases/tag/v1.5.29
-(cherry picked from commit 5e4a17d7ef76252ce7299354c29a4fc57a7051d1)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466602`
+Commit: `a79e50ef1d8895529adaa8c117dcd8d0ad229048`
+
 ---
- pkgs/by-name/ma/matio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ma/matio/package.nix b/pkgs/by-name/ma/matio/package.nix
-index 77a71345ae13..9cc0c0cf155a 100644
---- a/pkgs/by-name/ma/matio/package.nix
-+++ b/pkgs/by-name/ma/matio/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "matio";
--  version = "1.5.28";
-+  version = "1.5.29";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/matio/matio-${finalAttrs.version}.tar.gz";
--    hash = "sha256-naaYk0ohVprwWOY0hWRmb0UCnmwrCHjKDY+WCb93uNg=";
-+    hash = "sha256-2eX3ovLFlO/xX1UONHKbAZkc3VoCilWL6M5ZWzIjOvs=";
-   };
- 
-   configureFlags = [ "ac_cv_va_copy=1" ];
+  :white_check_mark: 1 package built:
+
+- lunatask
+
+Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
