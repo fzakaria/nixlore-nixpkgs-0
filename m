@@ -1,55 +1,96 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "Philip Johansson" <philip@phlipphlop.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbit-manage: init at 4.6.5
-Date: Mon, 01 Dec 2025 06:27:37 +0000
-Message-ID: <466747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbit-manage: init at 4.6.5
+Date: Mon, 01 Dec 2025 06:27:38 +0000
+Message-ID: <466747.patch.4796de62dc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <466747@nixpkgs.nixlore.dev>
+References: <466747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466747/commits/4796de62dc3ed4a9a13c47a9d87f3a23ddd464a8
 X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added package qbit_manage. https://github.com/StuffAnThings/qbit_manage
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qb/qbit-manage/package.nix | 71 +++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/qb/qbit-manage/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466747
-base-commit: 73e605daed8697375950ef65d058cf6369161b67
+diff --git a/pkgs/by-name/qb/qbit-manage/package.nix b/pkgs/by-name/qb/qbit-manage/package.nix
+new file mode 100644
+index 000000000000..e3dc8f09d75f
+--- /dev/null
++++ b/pkgs/by-name/qb/qbit-manage/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  testers,
++  nix-update-script,
++  qbit-manage,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "qbit-manage";
++  version = "4.6.5";
++
++  src = fetchFromGitHub {
++    owner = "StuffAnThings";
++    repo = "qbit_manage";
++    tag = "v${version}";
++    hash = "sha256-JCsbf2mPRhs7Mbekl946G/y/CSNSSvQBLvlwVy/Avcg=";
++  };
++
++  pyproject = true;
++  build-system = [ python3Packages.setuptools ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "==" ">=" \
++      --replace "bencodepy" "bencode.py"
++  '';
++
++  dependencies = with python3Packages; [
++    argon2-cffi
++    bencode-py
++    croniter
++    fastapi
++    gitpython
++    humanize
++    pytimeparse2
++    qbittorrent-api
++    requests
++    retrying
++    ruamel-yaml
++    slowapi
++    uvicorn
++  ];
++
++  pythonRelaxDeps = [
++    "fastapi"
++    "gitpython"
++    "humanize"
++    "ruamel.yaml"
++    "uvicorn"
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      version = testers.testVersion {
++        package = qbit-manage;
++        command = "env HOME=$TMPDIR qbit-manage --version";
++      };
++    };
++  };
++
++  meta = {
++    description = "This tool will help manage tedious tasks in qBittorrent and automate them";
++    homepage = "https://github.com/StuffAnThings/qbit_manage";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ flyingpeakock ];
++    platforms = lib.platforms.all;
++    mainProgram = "qbit-manage";
++  };
++}
