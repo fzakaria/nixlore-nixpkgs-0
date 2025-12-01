@@ -1,27 +1,43 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild: remove
+Subject: [PATCH 1/2] python313Packages.pyroute2: 0.9.4 -> 0.9.5
 Date: Mon, 01 Dec 2025 19:36:26 +0000
-Message-ID: <466809.rc2578365182@nixpkgs.nixlore.dev>
-In-Reply-To: <466809.patch.283a928da113@nixpkgs.nixlore.dev>
-References: <466809@nixpkgs.nixlore.dev> <466809.patch.283a928da113@nixpkgs.nixlore.dev>
+Message-ID: <466921.patch.d5efade5189f@nixpkgs.nixlore.dev>
+In-Reply-To: <466921@nixpkgs.nixlore.dev>
+References: <466921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466809#discussion_r2578365182
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466921/commits/d5efade5189f24e48e2163b34a4090b07465aa8a
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
-> @@ -26,20 +21,15 @@
-> [...]
-> -        environment.systemPackages = [ pkgs.passh ];
-> -
->          system.includeBuildDependencies = true;
->  
->          virtualisation = {
->            cores = 2;
-> -          memorySize = 2048;
-> +          memorySize = 3072;
+Diff: https://github.com/svinota/pyroute2/compare/0.9.4...0.9.5
 
-Increasing the memory size here seems to increase the reliability of this test.
+Changelog: https://github.com/svinota/pyroute2/blob/0.9.5/CHANGELOG.rst
+---
+ pkgs/development/python-modules/pyroute2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
+index b501bddec5df..14d79a8d2bd0 100644
+--- a/pkgs/development/python-modules/pyroute2/default.nix
++++ b/pkgs/development/python-modules/pyroute2/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyroute2";
+-  version = "0.9.4";
++  version = "0.9.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "svinota";
+     repo = "pyroute2";
+     tag = version;
+-    hash = "sha256-D603ZrLbc/6REx6X0bMvZzeyo0fgTsFL7J+iRTiQLgQ=";
++    hash = "sha256-KPXDXRQWonuTyy1SsvgO7jXjawiRj1XJ3zte5ZHanRw=";
+   };
+ 
+   build-system = [ setuptools ];
