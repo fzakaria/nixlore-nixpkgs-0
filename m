@@ -1,31 +1,19 @@
-From: "Manuel Transfeld" <auipga@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vectorcode-nvim: Update homepage link
-Date: Mon, 01 Dec 2025 13:16:44 +0000
-Message-ID: <466810.patch.9cd8deba415c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcode-nvim: Update homepage link
+Date: Mon, 01 Dec 2025 13:16:58 +0000
+Message-ID: <466810.r3524948314@nixpkgs.nixlore.dev>
 In-Reply-To: <466810@nixpkgs.nixlore.dev>
 References: <466810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466810/commits/9cd8deba415cd5defc4c99aff4e3ab90b1d6c8c5
-X-GitHub-Login: auipga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466810#pullrequestreview-3524948314
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/vectorcode-nvim/default.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-index e928846098f7..d4d638c150e1 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/vectorcode-nvim/default.nix
-@@ -33,7 +33,7 @@ vimUtils.buildVimPlugin {
- 
-   meta = {
-     description = "Index and navigate your code repository using vectorcode";
--    homepage = "https://github.com/Davidyz/VectorCode/blob/main/docs/neovim.md";
-+    homepage = "https://github.com/Davidyz/VectorCode/blob/main/docs/neovim/README.md";
-     inherit (vectorcode.meta) changelog license;
-     maintainers = with lib.maintainers; [ sarahec ];
-   };
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `master` instead.
