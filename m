@@ -1,32 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-notes/rl-2511: fix link markdown for `#opt-services.pocket-id.enable`
-Date: Mon, 01 Dec 2025 23:06:51 +0000
-Message-ID: <466968.patch.60a38bb0a423@nixpkgs.nixlore.dev>
-In-Reply-To: <466968@nixpkgs.nixlore.dev>
-References: <466968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 351 -> 352
+Date: Mon, 01 Dec 2025 23:07:10 +0000
+Message-ID: <466564.r3527455824@nixpkgs.nixlore.dev>
+In-Reply-To: <466564@nixpkgs.nixlore.dev>
+References: <466564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466968/commits/60a38bb0a4238f0d9bd48bd3324b7cccb829540a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466564#pullrequestreview-3527455824
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The syntax is [](), not [][].
----
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 295b321f9cd8..3042ef3d89ba 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -287,7 +287,7 @@
- 
- - The Perl implementation of the `switch-to-configuration` program is removed. All switchable systems now use the Rust rewrite. Any prior usage of `system.switch.enableNg` must now be removed. If you have any outstanding issues with the new implementation, please open an issue on GitHub.
- 
--- The Pocket ID module ([`services.pocket-id`][#opt-services.pocket-id.enable]) and package (`pocket-id`) has been updated to 1.0.0. Some environment variables have been changed or removed, see the [migration guide](https://pocket-id.org/docs/setup/migrate-to-v1/).
-+- The Pocket ID module ([`services.pocket-id`](#opt-services.pocket-id.enable)) and package (`pocket-id`) has been updated to 1.0.0. Some environment variables have been changed or removed, see the [migration guide](https://pocket-id.org/docs/setup/migrate-to-v1/).
- 
- - The Postfix module has been updated and likely requires configuration changes:
-   - The `services.postfix.sslCert` and `sslKey` options were removed and you now need to configure
+Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
