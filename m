@@ -1,17 +1,21 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modrinth-app-unwrapped: 0.10.5 -> 0.10.23
-Date: Mon, 01 Dec 2025 18:40:11 +0000
-Message-ID: <466573.c3598281676@nixpkgs.nixlore.dev>
-In-Reply-To: <466573@nixpkgs.nixlore.dev>
-References: <466573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bun: 1.3.2 -> 1.3.3
+Date: Mon, 01 Dec 2025 18:41:32 +0000
+Message-ID: <466905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466573#issuecomment-3598281676
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #463705 did not fix the darwin build tho?
+Bot-based backport to `release-25.11`, triggered by a label in #463953.
 
-So please rebase to pull all the changes from the pr, wtth updating it and then add `xcbuild` to your buildInputs.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466905
+base-commit: 7fa8ac269aecc48aad41bf1415f2dc16e7f6cae2
