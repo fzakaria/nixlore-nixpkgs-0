@@ -1,58 +1,39 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/30] cargo-benchcmp: use finalAttrs
-Date: Mon, 01 Dec 2025 17:02:56 +0000
-Message-ID: <466878.patch.9f08b2b4c366@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/30] cargo-benchcmp: add nix-update-script
+Date: Mon, 01 Dec 2025 17:02:57 +0000
+Message-ID: <466878.patch.c38bd731f68c@nixpkgs.nixlore.dev>
 In-Reply-To: <466878@nixpkgs.nixlore.dev>
 References: <466878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466878/commits/9f08b2b4c366165453c46be0b7d3d059a31e4f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466878/commits/c38bd731f68c0ec73310fd624f0ce4b2ddfa9376
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-benchcmp/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ca/cargo-benchcmp/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ca/cargo-benchcmp/package.nix b/pkgs/by-name/ca/cargo-benchcmp/package.nix
-index 3981898f7630..12926d7b2cbb 100644
+index 12926d7b2cbb..e802bbf99f41 100644
 --- a/pkgs/by-name/ca/cargo-benchcmp/package.nix
 +++ b/pkgs/by-name/ca/cargo-benchcmp/package.nix
-@@ -6,14 +6,14 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   replaceVars,
    stdenv,
++  nix-update-script,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-benchcmp";
-   version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = "cargo-benchcmp";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-J8KFI0V/mOhUlYtVnFAQgPIpXL9/dLhOFxSly4bR00I=";
-   };
- 
-@@ -31,14 +31,14 @@ rustPlatform.buildRustPackage rec {
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -31,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
      "--skip=different_input_colored"
    ];
  
--  meta = with lib; {
-+  meta = {
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
      description = "Small utility to compare Rust micro-benchmarks";
      mainProgram = "cargo-benchcmp";
-     homepage = "https://github.com/BurntSushi/cargo-benchcmp";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       mit
-       unlicense
-     ];
--    maintainers = [ maintainers.progrm_jarvis ];
-+    maintainers = [ lib.maintainers.progrm_jarvis ];
-   };
--}
-+})
