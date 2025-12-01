@@ -1,15 +1,15 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 143.0.4-1 -> 144.0.2-1
-Date: Sun, 30 Nov 2025 19:34:36 +0000
-Message-ID: <457605.closed.1764531276@nixpkgs.nixlore.dev>
-In-Reply-To: <457605@nixpkgs.nixlore.dev>
-References: <457605@nixpkgs.nixlore.dev>
+Subject: Re: nixos/stage-1: failed to boot system with zfs root
+Date: Mon, 01 Dec 2025 02:37:35 +0000
+Message-ID: <457782.c3594284154@nixpkgs.nixlore.dev>
+In-Reply-To: <457782@nixpkgs.nixlore.dev>
+References: <457782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457605
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457782#issuecomment-3594284154
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes - the interesting piece that I was adding to this thread was that even though my root has a legacy mountpoint, I still had to add -o zfsutil in order to boot.
