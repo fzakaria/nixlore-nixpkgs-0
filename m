@@ -1,27 +1,27 @@
-From: "djds" <djds@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/incus: support bzip2, lz4 and zstd compression formats
-Date: Mon, 01 Dec 2025 19:11:48 +0000
-Message-ID: <466666.rc2578303855@nixpkgs.nixlore.dev>
-In-Reply-To: <466666.rc2577392117@nixpkgs.nixlore.dev>
-References: <466666@nixpkgs.nixlore.dev> <466666.rc2577392117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: update nodeModuleHash to fix 3.12.0 build
+Date: Mon, 01 Dec 2025 19:12:55 +0000
+Message-ID: <466896.c3598439447@nixpkgs.nixlore.dev>
+In-Reply-To: <466896@nixpkgs.nixlore.dev>
+References: <466896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466666#discussion_r2578303855
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466896#issuecomment-3598439447
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-> @@ -11,78 +11,78 @@ let
-> [...]
-> -        umoci
-> -      ]
-> -      ++ lib.optionals (lib.versionAtLeast cfg.package.version "6.11.0") [
-> -        lego
-> -      ]
-> -      ++ lib.optionals config.security.apparmor.enable [
-> -        apparmor-bin-utils
-> +  path =
+## `nixpkgs-review` result
 
-Why?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466896`
+Commit: `85e524de86263c8e5df24cc1de43c9366aa161e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- woodpecker-server
