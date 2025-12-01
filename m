@@ -1,18 +1,17 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "jakobkukla" <jakobkukla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mqtt-exporter: ImportError: cannot import name 'main' from 'mqtt_exporter.main'
-Date: Mon, 01 Dec 2025 09:37:40 +0000
-Message-ID: <466532.c3595526009@nixpkgs.nixlore.dev>
-In-Reply-To: <466532@nixpkgs.nixlore.dev>
-References: <466532@nixpkgs.nixlore.dev>
+Subject: Re: gnumake: doesn't install `gmake` symlink
+Date: Mon, 01 Dec 2025 10:04:40 +0000
+Message-ID: <466390.c3595669538@nixpkgs.nixlore.dev>
+In-Reply-To: <466390@nixpkgs.nixlore.dev>
+References: <466390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466532#issuecomment-3595526009
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466390#issuecomment-3595669538
+X-GitHub-Login: jakobkukla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR to upstream to fix the issue: https://github.com/NixOS/nixpkgs/issues/466532
+Thanks for the clarification, if I had seen they didn't even contribute here, I wouldn't have closed the issue yet. I think I will reopen it for now.
 
-In case someone needs it this is the patch to workaround the issue entirely on the nixpkgs side
-https://github.com/NixOS/nixpkgs/commit/ee8b15348e22dd2cf6b31413782b4fde0bcfb2d6.diff
+I ran into this issue on Ubuntu (not sure if any other major distro does this), which symlinks `make` to `/usr/bin/gmake`. In conjunction with CMake preferring `gmake` over `make` this can lead to quite unexpected behaviour. In my case I got a build error because of a `make` version mismatch. Not sure what the best way forward is here. But since a devshell (even if impure) with cmake is a very basic use-case, I think one would expect it to just work.
