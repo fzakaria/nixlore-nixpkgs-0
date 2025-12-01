@@ -1,97 +1,129 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "aster-void" <aster-void@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] electron-source.electron_39: 39.1.2 -> 39.2.0
+Subject: nixos/firewall: container with `privateNetwork = false;` overrides host's firewall config if firewall is enabled in container
 Date: Mon, 01 Dec 2025 13:44:24 +0000
-Message-ID: <466816.patch.e137ef16aaee@nixpkgs.nixlore.dev>
-In-Reply-To: <466816@nixpkgs.nixlore.dev>
-References: <466816@nixpkgs.nixlore.dev>
+Message-ID: <466817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/e137ef16aaee1c115dbad382a5d073b3a28a87a8
-X-GitHub-Login: shamil2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466817
+X-GitHub-Login: aster-void
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v39.2.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v39.1.2...v39.2.0
+### Nixpkgs version
 
-(cherry picked from commit 79036239454d4e50396890c201efd6c73e7cda86)
+- Unstable (26.05)
+
+### Describe the bug
+
+I have a NixOS container enabled, which has `privateNetwork = false` and firewall on (default).
+
+It seems to override host's iptable.
+
+### Steps to reproduce
+
+```nix
+{
+  containers.firewall-reproduction = {
+    autoStart = true;
+    privateNetwork = false;
+    config = {
+      networking.firewall.enable = true;
+      networking.firewall.allowedTCPPorts = [22]; # I recommend settings 22 so you can still SSH into it
+    };
+  };
+
+  networking.firewall.allowedTCPPorts = [22 23];
+}
+```
+
+When you rebuild it, you will only see TCP port 22 open in
+
+```sh
+sudo nixos-firewall-tool show
+```
+
+.
+my output became this:
+
+```
+❯ sudo nixos-firewall-tool show
+Chain nixos-fw (1 references)
+target     prot opt source               destination         
+nixos-fw-accept  all  --  0.0.0.0/0            0.0.0.0/0           
+nixos-fw-accept  all  --  0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+nixos-fw-accept  tcp  --  0.0.0.0/0            0.0.0.0/0            tcp dpt:22
+nixos-fw-accept  icmp --  0.0.0.0/0            0.0.0.0/0            icmptype 8
+nixos-fw-log-refuse  all  --  0.0.0.0/0            0.0.0.0/0           
+Chain nixos-fw (1 references)
+target     prot opt source               destination         
+nixos-fw-accept  all  --  ::/0                 ::/0                
+nixos-fw-accept  all  --  ::/0                 ::/0                 ctstate RELATED,ESTABLISHED
+nixos-fw-accept  tcp  --  ::/0                 ::/0                 tcp dpt:22
+DROP       ipv6-icmp --  ::/0                 ::/0                 ipv6-icmptype 137
+DROP       ipv6-icmp --  ::/0                 ::/0                 ipv6-icmptype 139
+nixos-fw-accept  ipv6-icmp --  ::/0                 ::/0                
+nixos-fw-accept  udp  --  ::/0                 fe80::/64            udp dpt:546
+nixos-fw-log-refuse  all  --  ::/0                 ::/0
+```
+
+whereas it previously was way more than that:
+```
+❯ sudo nixos-firewall-tool show | wc -l
+45
+```
+
+### Expected behaviour
+
+I expect it to fail on build, or at least emit a warning.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run 'nix-info -m'
+sync hooks: ✔️ (pre-commit)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.117, NixOS, 26.05 (Yarara), 26.05.20251130.2d293cb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/9c4xdyyrn0413jvj2vs8g2za0m3cqw48-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+Could not find the maintainer field in firewall.nix.
+
 ---
- pkgs/development/tools/electron/info.json | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 07092c598903..737dd3bc8999 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -3980,7 +3980,7 @@
-         "version": "38.7.0"
-     },
-     "39": {
--        "chrome": "142.0.7444.134",
-+        "chrome": "142.0.7444.162",
-         "chromium": {
-             "deps": {
-                 "gn": {
-@@ -3989,15 +3989,15 @@
-                     "version": "0-unstable-2025-09-18"
-                 }
-             },
--            "version": "142.0.7444.134"
-+            "version": "142.0.7444.162"
-         },
-         "chromium_npm_hash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE=",
-         "deps": {
-             "src": {
-                 "args": {
--                    "hash": "sha256-h0T8M4/UjMFCLTf0HH5M2uaFtmCDhYzjFsCzu1O1aEU=",
-+                    "hash": "sha256-CiOE22Kxdqovk+/vV2UJWo013DFRFGhEeUVsrKuOixE=",
-                     "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
--                    "tag": "142.0.7444.134",
-+                    "tag": "142.0.7444.162",
-                     "url": "https://chromium.googlesource.com/chromium/src.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -4036,10 +4036,10 @@
-             },
-             "src/electron": {
-                 "args": {
--                    "hash": "sha256-mAAUslBt5xfVpAJ0pFIt0lPpKDYu2Xc2aWsaTlqN+6k=",
-+                    "hash": "sha256-uQHUCB+BLguP7GjP+iws5gowFpwYKHa/lIqxCVFM76g=",
-                     "owner": "electron",
-                     "repo": "electron",
--                    "tag": "v39.1.2"
-+                    "tag": "v39.2.0"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -4069,8 +4069,8 @@
-             },
-             "src/third_party/angle": {
-                 "args": {
--                    "hash": "sha256-FWPyOxpsXvFtOD6OJ950NQUBcpVIeYvjuAKaqnER6A0=",
--                    "rev": "e5b338502c7c65bd38d4695bc557938ca4cc3aa7",
-+                    "hash": "sha256-PM7msE9678QFyr7qp47Bc0vTntsSCeB/cirg9ME6TZk=",
-+                    "rev": "7b27cb13556246035dfc7b308702b1b20710df47",
-                     "url": "https://chromium.googlesource.com/angle/angle.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -5315,8 +5315,8 @@
-             },
-             "src/v8": {
-                 "args": {
--                    "hash": "sha256-SL9YaplMFA1Ez11bIzAfl/F5qQob/PvCP1uknP1LiLs=",
--                    "rev": "4427aa4a9c14d3d542866c0ed2ae8a8554cfd68d",
-+                    "hash": "sha256-otYRT8scmJ9boG2PKXRacL0C5FFwOVctKK/Dh7WG0tU=",
-+                    "rev": "9210361d0a26fa4afefad8c5e60c85e59c5e2c8e",
-                     "url": "https://chromium.googlesource.com/v8/v8.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -5325,6 +5325,6 @@
-         "electron_yarn_hash": "19mpwfjb85d9kw1awiymj47h06rjk6vxqcgfajh612cgwkbz4m6f",
-         "modules": "140",
-         "node": "22.21.1",
--        "version": "39.1.2"
-+        "version": "39.2.0"
-     }
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/466817
