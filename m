@@ -1,51 +1,95 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] Revert "nixos/postfix-tlspol: make tlsrpt depend on tlsrpt service"
-Date: Mon, 01 Dec 2025 13:44:02 +0000
-Message-ID: <466816.patch.cd11583a8821@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] ci/github-script/bot: skip PR checks when stale
+Date: Mon, 01 Dec 2025 13:44:03 +0000
+Message-ID: <466816.patch.8ee0c7289e67@nixpkgs.nixlore.dev>
 In-Reply-To: <466816@nixpkgs.nixlore.dev>
 References: <466816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/cd11583a88214a89acbcd2239a02cd54a9e26501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/8ee0c7289e670297c2b4af0fc32c02f3c22e2c77
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9ccec77537e72c1f7e792e838e99c1f0d7692850.
+It makes not much sense to run all the checks for PRs when we can
+already tell they are stale beforehand. In particular this should avoid
+creating ~3.3k temporary merge commits every day, for PRs that surely
+won't have had any change.
 
-Per the author of postfix-tlspol in
-https://github.com/NixOS/nixpkgs/pull/456728#issuecomment-3536706358
+The number of merge commits *could* play a role in the growing size of
+the fork network. We'll have GitHub look into the metrics before and
+after this change to see whether that is any improvement.
 
-> QUERYwithTLSRPT should be used when the installed Postfix version is
-> 3.10 or newer, regardless of the state of the TLSRPT option in the
-> Postfix configuration. Especially Postfix 3.10.5 and later use the
-> additional data provided by postfix-tlspol to find the correct MX
-> domains to connect to MTA-STS-protected mail destinations.
->
-> If you use QUERY with Postfix 3.10.5+, Postfix will use the legacy
-> way of DNS MX lookup for the domain, which theoretically can differ
-> from the hosts provided by the MTA-STS policy (but usually should be
-> the same).
->
-> The user can still disable TLSRPT in the Postfix configuration without
-> side-effects.
-
-(cherry picked from commit a38229c0cb835f4286527ece99abd3a37b0bee05)
+(cherry picked from commit d767570291fff049e0230d5ee56d40a9e2877e2a)
 ---
- nixos/modules/services/mail/postfix-tlspol.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ci/github-script/bot.js | 42 +++++++++++++++++++++++------------------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/services/mail/postfix-tlspol.nix b/nixos/modules/services/mail/postfix-tlspol.nix
-index 7cd63b7cefdb..975475fdb2b4 100644
---- a/nixos/modules/services/mail/postfix-tlspol.nix
-+++ b/nixos/modules/services/mail/postfix-tlspol.nix
-@@ -142,7 +142,7 @@ in
-               else
-                 "inet:${cfg.settings.server.address}";
-           in
--          [ "socketmap:${address}:${if config.services.tlsrpt.enable then "QUERYwithTLSRPT" else "QUERY"}" ];
-+          [ "socketmap:${address}:QUERYwithTLSRPT" ];
-       };
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index 65db03ffaee5..20b717238996 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -481,22 +481,6 @@ module.exports = async ({ github, context, core, dry }) => {
+         },
+       )
  
-       systemd.services.postfix = {
+-      if (item.pull_request || context.payload.pull_request) {
+-        stats.prs++
+-        Object.assign(
+-          itemLabels,
+-          await handlePullRequest({ item, stats, events }),
+-        )
+-      } else {
+-        stats.issues++
+-        if (item.labels.some(({ name }) => name === '4.workflow: auto-close')) {
+-          // If this returns true, the issue was closed. In this case we return, to not
+-          // label the issue anymore. Most importantly this avoids unlabeling stale issues
+-          // which are closed via auto-close.
+-          if (await handleAutoClose(item)) return
+-        }
+-      }
+-
+       const latest_event_at = new Date(
+         events
+           .filter(({ event }) =>
+@@ -537,6 +521,29 @@ module.exports = async ({ github, context, core, dry }) => {
+       log('latest_event_at', latest_event_at.toISOString())
+ 
+       const stale_at = new Date(new Date().setDate(new Date().getDate() - 180))
++      const is_stale = latest_event_at < stale_at
++
++      if (item.pull_request || context.payload.pull_request) {
++        // No need to compute merge commits for stale PRs over and over again.
++        // This increases the repo size on GitHub's side unnecessarily and wastes
++        // a lot of API requests, too. Any relevant change will result in the
++        // stale status to change and thus pick up the PR again for labeling.
++        if (!is_stale) {
++          stats.prs++
++          Object.assign(
++            itemLabels,
++            await handlePullRequest({ item, stats, events }),
++          )
++        }
++      } else {
++        stats.issues++
++        if (item.labels.some(({ name }) => name === '4.workflow: auto-close')) {
++          // If this returns true, the issue was closed. In this case we return, to not
++          // label the issue anymore. Most importantly this avoids unlabeling stale issues
++          // which are closed via auto-close.
++          if (await handleAutoClose(item)) return
++        }
++      }
+ 
+       // Create a map (Label -> Boolean) of all currently set labels.
+       // Each label is set to True and can be disabled later.
+@@ -550,8 +557,7 @@ module.exports = async ({ github, context, core, dry }) => {
+       )
+ 
+       Object.assign(itemLabels, {
+-        '2.status: stale':
+-          !before['1.severity: security'] && latest_event_at < stale_at,
++        '2.status: stale': !before['1.severity: security'] && is_stale,
+       })
+ 
+       const after = Object.assign({}, before, itemLabels)
