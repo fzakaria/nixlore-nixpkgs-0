@@ -1,15 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cachix: move to `by-name`, build without docs
-Date: Mon, 01 Dec 2025 20:13:09 +0000
-Message-ID: <466253.c3598650434@nixpkgs.nixlore.dev>
-In-Reply-To: <466253@nixpkgs.nixlore.dev>
-References: <466253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apidog: init at 2.7.51
+Date: Mon, 01 Dec 2025 20:27:34 +0000
+Message-ID: <466083.rc2578532131@nixpkgs.nixlore.dev>
+In-Reply-To: <466083.patch.96d0fdcf5710@nixpkgs.nixlore.dev>
+References: <466083@nixpkgs.nixlore.dev> <466083.patch.96d0fdcf5710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466253#issuecomment-3598650434
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466083#discussion_r2578532131
+X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative proposal: what if I set `pkgs.cachix` a `symlinkJoin` with a single path (Cachix itself)? Maybe we could use it in Haskell internals instead of `justStaticExecutables`
+> diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +      xorg.libXext
+> +      libdbusmenu
+> +      alsa-lib
+> +      nodejs
+> +    ];
+> +
+> +  extraInstallCommands = ''
+> +
+
+Nice catch. Thank you. Will be fixed.
