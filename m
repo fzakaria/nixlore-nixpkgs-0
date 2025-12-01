@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/58] fonttosfnt: refactor & move to pkgs/by-name from xorg namespace
-Date: Mon, 01 Dec 2025 12:09:02 +0000
-Message-ID: <466791.patch.adc7003bc989@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/58] iceauth: refactor and move to pkgs/by-name from xorg namespace
+Date: Mon, 01 Dec 2025 12:09:03 +0000
+Message-ID: <466791.patch.4b94d66ce585@nixpkgs.nixlore.dev>
 In-Reply-To: <466791@nixpkgs.nixlore.dev>
 References: <466791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/adc7003bc9893e2d9b90233846685c944ea21914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/4b94d66ce5857661f5f5ab216cec33c1d6c60153
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,19 @@ Content-Transfer-Encoding: 8bit
 relevant changes:
 - switch to gitlab source
 ---
- pkgs/by-name/fo/fonttosfnt/package.nix        | 53 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +-------------
+ pkgs/by-name/ic/iceauth/package.nix           | 53 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  7 ---
+ pkgs/servers/x11/xorg/overrides.nix           |  2 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 57 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/by-name/fo/fonttosfnt/package.nix
+ 5 files changed, 57 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/ic/iceauth/package.nix
 
-diff --git a/pkgs/by-name/fo/fonttosfnt/package.nix b/pkgs/by-name/fo/fonttosfnt/package.nix
+diff --git a/pkgs/by-name/ic/iceauth/package.nix b/pkgs/by-name/ic/iceauth/package.nix
 new file mode 100644
-index 000000000000..f7228391f4f9
+index 000000000000..525de7f1e889
 --- /dev/null
-+++ b/pkgs/by-name/fo/fonttosfnt/package.nix
++++ b/pkgs/by-name/ic/iceauth/package.nix
 @@ -0,0 +1,53 @@
 +{
 +  lib,
@@ -36,22 +36,21 @@ index 000000000000..f7228391f4f9
 +  pkg-config,
 +  util-macros,
 +  autoreconfHook,
-+  libfontenc,
-+  freetype,
 +  xorgproto,
++  libice,
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "fonttosfnt";
-+  version = "1.2.4";
++  pname = "iceauth";
++  version = "1.0.10";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    group = "xorg";
 +    owner = "app";
-+    repo = "fonttosfnt";
-+    tag = "fonttosfnt-${finalAttrs.version}";
-+    hash = "sha256-DPPouSLsPurJ7fscxraF9HEYENbuCvZcxZ44bBY7ytU=";
++    repo = "iceauth";
++    tag = "iceauth-${finalAttrs.version}";
++    hash = "sha256-XAk+hffmX02/0wJlXZVSY325I1AyiJ6AozJizsv39Mg=";
 +  };
 +
 +  strictDeps = true;
@@ -63,67 +62,67 @@ index 000000000000..f7228391f4f9
 +  ];
 +
 +  buildInputs = [
-+    libfontenc
-+    freetype
 +    xorgproto
++    libice
 +  ];
 +
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=fonttosfnt-(.*)" ]; };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=iceauth-(.*)" ]; };
 +
 +  meta = {
-+    description = "Wraps a set of bdf or pcf bitmap fonts in a sfnt (TrueType or OpenType) wrapper";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/fonttosfnt";
-+    license = lib.licenses.mit;
-+    mainProgram = "fonttosfnt";
++    description = "libICE authority file utility";
++    longDescription = ''
++      The iceauth program is used to edit and display the authorization information used in
++      connecting with ICE (the X11 Inter-Client Exchange protocol). It operates very much like the
++      xauth program for X11 connection authentication records.
++    '';
++    homepage = "https://gitlab.freedesktop.org/xorg/app/iceauth";
++    license = lib.licenses.mitOpenGroup;
++    mainProgram = "iceauth";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
-+    # something about missing `gzgetc` `gzopen` and `gzclose`
-+    # works on pkgsMusl so definitely a static problem
-+    broken = stdenv.hostPlatform.isStatic;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index e9259ed1f794..9d128c48f9b8 100644
+index 9d128c48f9b8..fb6216a61720 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -39,6 +39,7 @@
-   font-screen-cyrillic,
-   font-sony-misc,
-   font-sun-misc,
-+  fonttosfnt,
-   font-util,
+@@ -44,6 +44,7 @@
    font-winitzki-cyrillic,
    font-xfree86-type1,
-@@ -159,6 +160,7 @@ self: with self; {
-     bdftopcf
-     bitmap
+   gccmakedep,
++  iceauth,
+   ico,
+   imake,
+   libapplewm,
+@@ -162,6 +163,7 @@ self: with self; {
      editres
-+    fonttosfnt
+     fonttosfnt
      gccmakedep
++    iceauth
      ico
      imake
-@@ -306,44 +308,6 @@ self: with self; {
+     libdmx
+@@ -308,42 +310,6 @@ self: with self; {
    xorgdocs = xorg-docs;
    xorgsgmldoctools = xorg-sgml-doctools;
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fonttosfnt = callPackage (
+-  iceauth = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libfontenc,
--      freetype,
+-      libICE,
 -      xorgproto,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "fonttosfnt";
--      version = "1.2.4";
+-      pname = "iceauth";
+-      version = "1.0.10";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/fonttosfnt-1.2.4.tar.xz";
--        sha256 = "0wk3fs038sh2sl1sqayzfjvygmcdp903qa1pd3aankxrgzv3b5i4";
+-        url = "mirror://xorg/individual/app/iceauth-1.0.10.tar.xz";
+-        sha256 = "0ad0kbr5bfdk9na3jmjpg26gd6hwv4lxja2nkdwxrybal9yzpvix";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -132,8 +131,7 @@ index e9259ed1f794..9d128c48f9b8 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libfontenc
--        freetype
+-        libICE
 -        xorgproto
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
@@ -145,52 +143,47 @@ index e9259ed1f794..9d128c48f9b8 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   iceauth = callPackage (
+   libXTrap = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 4989131c3bdb..0a09027cd14f 100755
+index 0a09027cd14f..cb183bc5ace1 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -370,6 +370,7 @@ print OUT <<EOF;
-   font-screen-cyrillic,
-   font-sony-misc,
-   font-sun-misc,
-+  fonttosfnt,
-   font-util,
+@@ -375,6 +375,7 @@ print OUT <<EOF;
    font-winitzki-cyrillic,
    font-xfree86-type1,
-@@ -490,6 +491,7 @@ self: with self; {
-     bdftopcf
-     bitmap
+   gccmakedep,
++  iceauth,
+   ico,
+   imake,
+   libapplewm,
+@@ -493,6 +494,7 @@ self: with self; {
      editres
-+    fonttosfnt
+     fonttosfnt
      gccmakedep
++    iceauth
      ico
      imake
+     libdmx
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 951cadb061b9..1e54c1425530 100644
+index 1e54c1425530..61e5255a51ae 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -113,13 +113,6 @@ self: super:
+@@ -113,8 +113,6 @@ self: super:
        )
    ) { };
  
--  fonttosfnt = super.fonttosfnt.overrideAttrs (attrs: {
--    meta = attrs.meta // {
--      license = lib.licenses.mit;
--      mainProgram = "fonttosfnt";
--    };
--  });
+-  iceauth = addMainProgram super.iceauth { };
 -
-   iceauth = addMainProgram super.iceauth { };
- 
    mkfontdir = xorg.mkfontscale;
+ 
+   xdpyinfo = super.xdpyinfo.overrideAttrs (attrs: {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 3e9d7dc90aaa..dd2a887a7504 100644
+index dd2a887a7504..297e7fa505cf 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -1,4 +1,3 @@
--mirror://xorg/individual/app/fonttosfnt-1.2.4.tar.xz
- mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
+-mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
  mirror://xorg/individual/app/oclock-1.0.6.tar.xz
  mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
+ mirror://xorg/individual/app/xclock-1.1.1.tar.xz
