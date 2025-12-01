@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
-Date: Mon, 01 Dec 2025 20:05:52 +0000
-Message-ID: <466930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 01 Dec 2025 20:05:53 +0000
+Message-ID: <466927.c3598624020@nixpkgs.nixlore.dev>
+In-Reply-To: <466927@nixpkgs.nixlore.dev>
+References: <466927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466927#issuecomment-3598624020
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466927.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466930
-base-commit: bd6451bfa131f2e5af16226bade270ce125fb985
+Successfully created backport PR for `release-25.11`:
+- #466930
