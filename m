@@ -1,17 +1,16 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tmuxp: 1.55.0 -> 1.56.0
-Date: Mon, 01 Dec 2025 12:06:05 +0000
-Message-ID: <460548.r3524633793@nixpkgs.nixlore.dev>
-In-Reply-To: <460548@nixpkgs.nixlore.dev>
-References: <460548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastmail-desktop: 1.0.4 -> 1.0.5
+Date: Mon, 01 Dec 2025 18:51:06 +0000
+Message-ID: <460256.c3598339628@nixpkgs.nixlore.dev>
+In-Reply-To: <460256@nixpkgs.nixlore.dev>
+References: <460256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460548#pullrequestreview-3524633793
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460256#issuecomment-3598339628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #466911
