@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melodeon: 0.5.0 -> 0.5.1
-Date: Mon, 01 Dec 2025 22:51:38 +0000
-Message-ID: <466965.patch.05037d468d62@nixpkgs.nixlore.dev>
-In-Reply-To: <466965@nixpkgs.nixlore.dev>
-References: <466965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/glance: refactor to use `genJqSecretsReplacementSnippet`
+Date: Mon, 01 Dec 2025 22:58:52 +0000
+Message-ID: <466966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466965/commits/05037d468d629f17b31b70189f27a68826ae7583
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466966
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melodeon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This simplifies how secrets are injected at runtime, and makes it slightly more correct by not adding extra new lines.
+Another difference is the config file is technically JSON and not YAML, but it is a superset of YAML (at least what is generated from Nix options, in fact [this](https://github.com/NixOS/nixpkgs/blob/831510c20940d7425bb3bde73ccba9457af0d928/lib/generators.nix#L907-L923) YAML implementation is just JSON)
 
-diff --git a/pkgs/by-name/me/melodeon/package.nix b/pkgs/by-name/me/melodeon/package.nix
-index f437255e72ca..b2107ac689b6 100644
---- a/pkgs/by-name/me/melodeon/package.nix
-+++ b/pkgs/by-name/me/melodeon/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "melodeon";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "CDrummond";
-     repo = "melodeon";
-     tag = finalAttrs.version;
--    hash = "sha256-WfDPmOysM3ya7PACROCxHjInF0q5AIJ3G4bdJsh8RxA=";
-+    hash = "sha256-jSzrz99TRcfVffnvr5PC2ipGl7g7mPc5NrxR15e9wOg=";
-     fetchSubmodules = true;
-   };
- 
+This module got recently orphaned and I previously made some changes to it, so might as well adopt it.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466966
+base-commit: c0ccbf9f1864a30eb7ba4fe22922efe1e28296b4
