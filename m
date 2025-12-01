@@ -1,15 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-server: update nodeModuleHash to fix 3.12.0 build
-Date: Mon, 01 Dec 2025 18:25:47 +0000
-Message-ID: <466896.c3598191207@nixpkgs.nixlore.dev>
-In-Reply-To: <466896@nixpkgs.nixlore.dev>
-References: <466896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modrinth-app-unwrapped: 0.10.5 -> 0.10.23
+Date: Mon, 01 Dec 2025 18:26:45 +0000
+Message-ID: <466573.c3598197684@nixpkgs.nixlore.dev>
+In-Reply-To: <466573@nixpkgs.nixlore.dev>
+References: <466573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466896#issuecomment-3598191207
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466573#issuecomment-3598197684
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build woodpecker-server woodpecker-server.webui
+Please rebase after #463705 got merged
