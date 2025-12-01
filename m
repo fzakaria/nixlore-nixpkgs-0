@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qpsolvers: 4.8.1 -> 4.8.2
-Date: Mon, 01 Dec 2025 18:17:01 +0000
-Message-ID: <465629.merged.1764613021@nixpkgs.nixlore.dev>
-In-Reply-To: <465629@nixpkgs.nixlore.dev>
-References: <465629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opam: 2.4.1 -> 2.5.0
+Date: Mon, 01 Dec 2025 20:14:44 +0000
+Message-ID: <465605.rc2578489579@nixpkgs.nixlore.dev>
+In-Reply-To: <465605.patch.ee68d7c6eeae@nixpkgs.nixlore.dev>
+References: <465605@nixpkgs.nixlore.dev> <465605.patch.ee68d7c6eeae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465629
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465605#discussion_r2578489579
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88b9eee49afee5fd84db0ae3240c5d563e9e4e91.
+> diff --git a/pkgs/development/ocaml-modules/oui/default.nix b/pkgs/development/ocaml-modules/oui/default.nix
+> @@ -15,23 +15,27 @@
+>  
+>  buildDunePackage (finalAttrs: {
+>    pname = "oui";
+> -  version = "0-unstable-2025-10-08";
+> -
+> -  minimalOCamlVersion = "4.10";
+
+What about keeping the attribute and updating its value to `"4.13"`?
