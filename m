@@ -1,33 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchFromGitProvider: init with `<pkg>.overrideAttrs` that dynamically switch fetchers
-Date: Mon, 01 Dec 2025 10:00:36 +0000
-Message-ID: <462034.c3595651141@nixpkgs.nixlore.dev>
-In-Reply-To: <462034@nixpkgs.nixlore.dev>
-References: <462034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harper: 0.71.0 -> 1.0.0
+Date: Mon, 01 Dec 2025 11:22:33 +0000
+Message-ID: <461668.rc2576680688@nixpkgs.nixlore.dev>
+In-Reply-To: <461668.rc2575543244@nixpkgs.nixlore.dev>
+References: <461668@nixpkgs.nixlore.dev> <461668.rc2575543244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462034#issuecomment-3595651141
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461668#discussion_r2576680688
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The 5% increase in memory usage seems pretty steep. Any idea where it is coming from? CPU time is not that big of a concern all things considered, but hiking memory usage is quite prohibitive.
+> diff --git a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
+> @@ -13,7 +13,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+>      name = "harper";
+>      publisher = "elijah-potter";
+>      version = harper.version;
+> -    hash = "sha256-ldXQKAJX8YQVjtGjKRom14fNuA6ZwDwpPusbjS+4G+I=";
+> +    hash = "sha256-XaJOjjAQb9byzKUyFElS3HMeLv7JuCmvy8WVFjrdcWA=";
 
-I suppose it comes from an increased layer of extension.
-
-The previous `fetchFromGitHub` adds only one extension on top of `fetchgit` and `fetchzip`. `fetchgit` is based directly on `stdenvNoCC.mkDerivaton`, and `fetchzip` is based on `fetchurl` and then `stdenvNoCC.mkDerivation`.
-
-With `fetchFromGitProvider`, there are now two extensions on top of `fetchgit` and `fetchzip` (one from `fetchFromGitHub` and another from `fetchFromGitProvider`).
-
-Given that attribute keys are strict in the Nix language, `attrsA // attrsB` will have to allocate twice the size of `attrsA` keys and twice the size of `attrsB` keys.
-The extend-with-exclusion operations used by `lib.extendMkDerivation` implies that we need to allocate another space for the filtered attributes. Considering a three-extension constructor, here is the space to be allocated:
-
-| | args | newArgsA | newArgsB | newArgsC |
-|-|-|-|-|-|
-| (before) | 1 |
-| extensionA | 2 (filtered) | 2 |
-| extensionB | 2 (filtered) | 2 (filtered) | 2 |
-| extensionC | 2 (filtered) | 2 (filtered) | 2 (filtered) | 2 |
-
-Pinging Nix Language experts @infinisil @roberth for feedback.
+The VS code extensions is dependant on the `harper` package itself, because it needs an executable. I think the hash simply needs to be updated to `sha256-Mu1l/3twbdpqIV8ePNfR7No23Ib/8hkB2CfE59BZP9M=` then everything should be fine.
