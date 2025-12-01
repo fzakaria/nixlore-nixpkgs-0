@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forge-mtg: 2.0.06 -> 2.0.07
-Date: Mon, 01 Dec 2025 13:22:40 +0000
-Message-ID: <466784.c3596532719@nixpkgs.nixlore.dev>
-In-Reply-To: <466784@nixpkgs.nixlore.dev>
-References: <466784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.7.2 -> 4.8.0
+Date: Mon, 01 Dec 2025 13:23:47 +0000
+Message-ID: <466618.r3524976308@nixpkgs.nixlore.dev>
+In-Reply-To: <466618@nixpkgs.nixlore.dev>
+References: <466618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466784#issuecomment-3596532719
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466618#pullrequestreview-3524976308
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dyegoaurelio wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dyegoaurelio is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
