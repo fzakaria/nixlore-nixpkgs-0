@@ -1,31 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oha: 1.11.0 -> 1.12.0
-Date: Mon, 01 Dec 2025 19:30:01 +0000
-Message-ID: <466252.c3598501172@nixpkgs.nixlore.dev>
-In-Reply-To: <466252@nixpkgs.nixlore.dev>
-References: <466252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.10.1 -> 0.11.1
+Date: Mon, 01 Dec 2025 19:48:28 +0000
+Message-ID: <466159.c3598564199@nixpkgs.nixlore.dev>
+In-Reply-To: <466159@nixpkgs.nixlore.dev>
+References: <466159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466252#issuecomment-3598501172
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466159#issuecomment-3598564199
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
+> Ill look into making an upstream change so this patch isnt necesarry anymore
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jpds is a maintainer of all touched packages.
+this change was [actually already made](https://github.com/deadlock-mod-manager/deadlock-mod-manager/pull/146), an issue was opened for it when this package was first being added.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+it uses a cli flag, the package just needs a wrapper to set it
