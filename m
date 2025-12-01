@@ -1,13 +1,13 @@
-From: "Masrepus" <Masrepus@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llef: Fix version parsing on Darwin
-Date: Mon, 01 Dec 2025 08:14:35 +0000
-Message-ID: <466761.c3595193154@nixpkgs.nixlore.dev>
-In-Reply-To: <466761@nixpkgs.nixlore.dev>
-References: <466761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: use `ffmpeg_7`
+Date: Mon, 01 Dec 2025 08:18:56 +0000
+Message-ID: <466760.c3595210769@nixpkgs.nixlore.dev>
+In-Reply-To: <466760@nixpkgs.nixlore.dev>
+References: <466760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466761#issuecomment-3595193154
-X-GitHub-Login: Masrepus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466760#issuecomment-3595210769
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
-Commit: `d80c5b20aacc593e01f75a837720de6f343a6ae8`
+Command: `nixpkgs-review pr 466760`
+Commit: `092baa336526253dbd4c86f6aebae6fa7ddc51d5`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- llvmPackages.lldbPlugins.llef
-- llvmPackages_18.lldbPlugins.llef
-- llvmPackages_19.lldbPlugins.llef
-- llvmPackages_20.lldbPlugins.llef
+- aws-workspaces
