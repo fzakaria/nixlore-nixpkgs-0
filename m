@@ -1,17 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] infisical: 0.41.90 -> 0.43.22
-Date: Sun, 30 Nov 2025 23:33:49 +0000
-Message-ID: <440298.c3593858664@nixpkgs.nixlore.dev>
-In-Reply-To: <440298@nixpkgs.nixlore.dev>
-References: <440298@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
+Date: Mon, 01 Dec 2025 01:41:46 +0000
+Message-ID: <440456.c3594181483@nixpkgs.nixlore.dev>
+In-Reply-To: <440456@nixpkgs.nixlore.dev>
+References: <440456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298#issuecomment-3593858664
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3594181483
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @MisileLab, I can't even find this release anymore [here](https://github.com/Infisical/infisical/?rgh-link-date=2025-11-30T20%3A47%3A26Z) . I can check if I can update it to the latest version.
-
-https://github.com/Infisical/cli
+Main issue was https://github.com/NixOS/nixpkgs/pull/446034 (merged and cherry-picked here)
