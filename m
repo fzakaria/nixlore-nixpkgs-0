@@ -1,34 +1,31 @@
-From: "Christian Friedow" <christian@friedow.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitleaks: add gitleaks.toml configuration to package outputs
-Date: Mon, 01 Dec 2025 08:39:48 +0000
-Message-ID: <466763.patch.2e6f5a78ea10@nixpkgs.nixlore.dev>
-In-Reply-To: <466763@nixpkgs.nixlore.dev>
-References: <466763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-i18n-helpers: 0.3.6 -> 0.4.0
+Date: Mon, 01 Dec 2025 08:41:05 +0000
+Message-ID: <466693.c3595290818@nixpkgs.nixlore.dev>
+In-Reply-To: <466693@nixpkgs.nixlore.dev>
+References: <466693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466763/commits/2e6f5a78ea101565003a41ff56103a22c7cc0e89
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466693#issuecomment-3595290818
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitleaks/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
-index 446ae128209c..d4bb56aa35f4 100644
---- a/pkgs/by-name/gi/gitleaks/package.nix
-+++ b/pkgs/by-name/gi/gitleaks/package.nix
-@@ -35,7 +35,10 @@ buildGoModule rec {
- 
-   nativeCheckInputs = [ git ];
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+  postInstall = ''
-+    install -Dm444 config/gitleaks.toml $out/etc/gitleaks.toml
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd ${pname} \
-       --bash <($out/bin/${pname} completion bash) \
-       --fish <($out/bin/${pname} completion fish) \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
