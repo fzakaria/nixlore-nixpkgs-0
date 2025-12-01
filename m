@@ -1,15 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slsk-batchdl: 2.5.0 -> 2.6.0
-Date: Mon, 01 Dec 2025 20:39:41 +0000
-Message-ID: <466582.c3598736002@nixpkgs.nixlore.dev>
-In-Reply-To: <466582@nixpkgs.nixlore.dev>
-References: <466582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modrinth-app-unwrapped: 0.10.5 -> 0.10.23
+Date: Mon, 01 Dec 2025 20:41:21 +0000
+Message-ID: <466573.r3526901553@nixpkgs.nixlore.dev>
+In-Reply-To: <466573@nixpkgs.nixlore.dev>
+References: <466573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466582#issuecomment-3598736002
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466573#pullrequestreview-3526901553
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: encode42 <encode42@users.noreply.github.com>
