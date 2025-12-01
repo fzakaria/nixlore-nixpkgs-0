@@ -1,27 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.willow: 1.11.0 -> 1.12.0, update dependencies
-Date: Mon, 01 Dec 2025 01:26:23 +0000
-Message-ID: <457359.rc2575389447@nixpkgs.nixlore.dev>
-In-Reply-To: <457359.rc2497032600@nixpkgs.nixlore.dev>
-References: <457359@nixpkgs.nixlore.dev> <457359.rc2497032600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/82] R: 4.5.1 -> 4.5.2; rPackages: CRAN and BioC update
+Date: Mon, 01 Dec 2025 05:52:18 +0000
+Message-ID: <457385.r3523229596@nixpkgs.nixlore.dev>
+In-Reply-To: <457385@nixpkgs.nixlore.dev>
+References: <457385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457359#discussion_r2575389447
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457385#pullrequestreview-3523229596
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
-> @@ -16,16 +15,16 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "willow";
-> -  version = "1.11.0";
-> +  version = "1.12.0";
->    pyproject = true;
->  
-> -  disabled = pythonOlder "3.9";
-> +  disabled = pythonOlder "3.10";
+Approved.
 
-fine i guess
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>
