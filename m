@@ -1,27 +1,25 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvoice: init at 0-unstable-2025-09-19
-Date: Mon, 01 Dec 2025 14:46:06 +0000
-Message-ID: <466777.rc2577383478@nixpkgs.nixlore.dev>
-In-Reply-To: <466777.rc2576697536@nixpkgs.nixlore.dev>
-References: <466777@nixpkgs.nixlore.dev> <466777.rc2576697536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/incus: support bzip2, lz4 and zstd compression formats
+Date: Mon, 01 Dec 2025 14:46:20 +0000
+Message-ID: <466666.rc2577384492@nixpkgs.nixlore.dev>
+In-Reply-To: <466666.patch.88feed68a57c@nixpkgs.nixlore.dev>
+References: <466666@nixpkgs.nixlore.dev> <466666.patch.88feed68a57c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466777#discussion_r2577383478
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466666#discussion_r2577384492
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mv/mvoice/package.nix b/pkgs/by-name/mv/mvoice/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  src = pkgs.fetchFromGitHub {
-> +    owner = "n7tae";
-> +    repo = "mvoice";
-> +    rev = "aef3662ee6ef86ecb10a71dd686ca41a067162c0";
-> +    hash = "sha256-FosfD1949shlPXq594gdqodlXM3cGKpFi68tc+/YQ4g=";
-> +  };
-> +
-> +  buildInputs = [
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -441,7 +446,10 @@ in
+>      systemd.services.incus-startup = lib.mkIf cfg.softDaemonRestart {
+>        description = "Incus Instances Startup/Shutdown";
+>  
+> -      inherit environment;
+> +      inherit
+> +        environment
+> +        path
 
-Should I count compiling `pkgsCross.aarch64-multiplatform.mvoice` as "Built on platform aarch64"? Because 'on' is not exactly 'for'...
+This service does not need the full path, please remove.
