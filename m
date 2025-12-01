@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Oleksandr Usov" <a.s.usov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/58] mdbook: 0.4.52 -> 0.5.0
-Date: Mon, 01 Dec 2025 12:08:57 +0000
-Message-ID: <466791.patch.6fa31e1e28ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/58] nixos/bash: don't explicitly set checkwinsize in bash profile
+Date: Mon, 01 Dec 2025 12:08:58 +0000
+Message-ID: <466791.patch.1bf26ed896e4@nixpkgs.nixlore.dev>
 In-Reply-To: <466791@nixpkgs.nixlore.dev>
 References: <466791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/6fa31e1e28eed8af11a7a19c49f6d071564d250b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466791/commits/1bf26ed896e4d995408bba53f1a9a6be6aed9d16
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since bash5 it's enabled by default.
 ---
- pkgs/by-name/md/mdbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/programs/bash/bash.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
-index 3c408a3815e9..7b2c7eb86ec1 100644
---- a/pkgs/by-name/md/mdbook/package.nix
-+++ b/pkgs/by-name/md/mdbook/package.nix
-@@ -7,7 +7,7 @@
-   installShellFiles,
- }:
- let
--  version = "0.4.52";
-+  version = "0.5.0";
- in
- rustPlatform.buildRustPackage rec {
-   inherit version;
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-lang";
-     repo = "mdBook";
-     tag = "v${version}";
--    hash = "sha256-a3GSMz1+8Ve5cp4x1NjBlsCU/wMC4Jl3/H9qx7+1XlI=";
-+    hash = "sha256-KJhCzvwRRK8luSwLN7xNzPanL6Nzlp9+xKGIrSSdyOA=";
-   };
+diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+index b21822369a51..526f89a00c6a 100644
+--- a/nixos/modules/programs/bash/bash.nix
++++ b/nixos/modules/programs/bash/bash.nix
+@@ -141,9 +141,6 @@ in
+       loginShellInit = cfge.loginShellInit;
  
--  cargoHash = "sha256-wvTixSVHXglJM+nBMulZNZKF8pZfNd2G8Z+1PlAWmpk=";
-+  cargoHash = "sha256-cE9oidTX2qb6gaXOfgw3clpAZtpAzhTOfx2EHQjvaLo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
+       interactiveShellInit = ''
+-        # Check the window size after every command.
+-        shopt -s checkwinsize
+-
+         # Disable hashing (i.e. caching) of command lookups.
+         set +h
  
