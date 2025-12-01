@@ -1,21 +1,17 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "aionescu" <aionescu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Restore tt-rss
-Date: Mon, 01 Dec 2025 17:39:02 +0000
-Message-ID: <457887.r3526230750@nixpkgs.nixlore.dev>
-In-Reply-To: <457887@nixpkgs.nixlore.dev>
-References: <457887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
+Date: Mon, 01 Dec 2025 20:13:45 +0000
+Message-ID: <457679.c3598652776@nixpkgs.nixlore.dev>
+In-Reply-To: <457679@nixpkgs.nixlore.dev>
+References: <457679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457887#pullrequestreview-3526230750
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457679#issuecomment-3598652776
+X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@SuperSandro2000 Could you please take another look at the changes and my replies?
 
-Changes seem reasonable, new official fork is used.
-
-As long as you can confirm that the tests from nixos/tests pass, LGTM
-
-Reviewed-by: lostmsu <lostmsu@users.noreply.github.com>
+Sorry for the insistence, but I'd love to have this PR merged as it's been open for a while. :)
