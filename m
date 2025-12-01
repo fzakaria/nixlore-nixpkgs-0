@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pulseaudio: add tcp.{port,openFirewall} options
-Date: Mon, 01 Dec 2025 16:41:29 +0000
-Message-ID: <466504.rc2577833363@nixpkgs.nixlore.dev>
+Date: Mon, 01 Dec 2025 16:42:44 +0000
+Message-ID: <466504.rc2577838478@nixpkgs.nixlore.dev>
 In-Reply-To: <466504.rc2577814550@nixpkgs.nixlore.dev>
 References: <466504@nixpkgs.nixlore.dev> <466504.rc2577814550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466504#discussion_r2577833363
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466504#discussion_r2577838478
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        })
 > +      (lib.mkIf (cfg.tcp.openFirewall && !(isNull cfg.tcp.port)) {
 
-> Some people may argue `assert` is better though
-
-You mean that if `openFirewall` is true and `cfg.tcp.port` is ~~not~~ null, then to raise an assertion error?
+Yeah, to not make it silently fail
