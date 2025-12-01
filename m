@@ -1,15 +1,51 @@
-From: "shamil2" <shamil2@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_[Backport_release-25.05]_servo:_0.0.1-unstable-?= =?utf-8?q?2025-11-12_->_0.0.2_(#=E2=80=A6?=
-Date: Mon, 01 Dec 2025 13:44:01 +0000
-Message-ID: <466816.patch.534ddab06d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] Revert "nixos/postfix-tlspol: make tlsrpt depend on tlsrpt service"
+Date: Mon, 01 Dec 2025 13:44:02 +0000
+Message-ID: <466816.patch.cd11583a8821@nixpkgs.nixlore.dev>
 In-Reply-To: <466816@nixpkgs.nixlore.dev>
 References: <466816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/534ddab06d0718fb27f4f0db4a6d7adb5bda2974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/cd11583a88214a89acbcd2239a02cd54a9e26501
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 534ddab06d0718fb27f4f0db4a6d7adb5bda2974 is a merge and has no patch of its own.]
+This reverts commit 9ccec77537e72c1f7e792e838e99c1f0d7692850.
+
+Per the author of postfix-tlspol in
+https://github.com/NixOS/nixpkgs/pull/456728#issuecomment-3536706358
+
+> QUERYwithTLSRPT should be used when the installed Postfix version is
+> 3.10 or newer, regardless of the state of the TLSRPT option in the
+> Postfix configuration. Especially Postfix 3.10.5 and later use the
+> additional data provided by postfix-tlspol to find the correct MX
+> domains to connect to MTA-STS-protected mail destinations.
+>
+> If you use QUERY with Postfix 3.10.5+, Postfix will use the legacy
+> way of DNS MX lookup for the domain, which theoretically can differ
+> from the hosts provided by the MTA-STS policy (but usually should be
+> the same).
+>
+> The user can still disable TLSRPT in the Postfix configuration without
+> side-effects.
+
+(cherry picked from commit a38229c0cb835f4286527ece99abd3a37b0bee05)
+---
+ nixos/modules/services/mail/postfix-tlspol.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/postfix-tlspol.nix b/nixos/modules/services/mail/postfix-tlspol.nix
+index 7cd63b7cefdb..975475fdb2b4 100644
+--- a/nixos/modules/services/mail/postfix-tlspol.nix
++++ b/nixos/modules/services/mail/postfix-tlspol.nix
+@@ -142,7 +142,7 @@ in
+               else
+                 "inet:${cfg.settings.server.address}";
+           in
+-          [ "socketmap:${address}:${if config.services.tlsrpt.enable then "QUERYwithTLSRPT" else "QUERY"}" ];
++          [ "socketmap:${address}:QUERYwithTLSRPT" ];
+       };
+ 
+       systemd.services.postfix = {
