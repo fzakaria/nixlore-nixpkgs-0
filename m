@@ -1,38 +1,77 @@
-From: "K900" <me@0upti.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencloud: 3.7.0 -> 4.0.0
-Date: Mon, 01 Dec 2025 10:59:50 +0000
-Message-ID: <466778.patch.d10debc42ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <466778@nixpkgs.nixlore.dev>
-References: <466778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flint: 3.3.1 -> 3.4.0
+Date: Mon, 01 Dec 2025 11:02:23 +0000
+Message-ID: <466680.c3595918027@nixpkgs.nixlore.dev>
+In-Reply-To: <466680@nixpkgs.nixlore.dev>
+References: <466680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466778/commits/d10debc42ca898704c687d514bf4411b9645969f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466680#issuecomment-3595918027
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencloud/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index efb29b0847ec..c47fef0788ad 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule rec {
-   pname = "opencloud";
--  version = "3.7.0";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "opencloud";
-     tag = "v${version}";
--    hash = "sha256-EseQbzQ/YRdv4b7cMl+563aQN5IcRMIZZtVqf9C4XCw=";
-+    hash = "sha256-7yl6jOJZYJjSc48ko973NWTRPjlaVkdM2u8TZ2NfR74=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466680`
+Commit: `7ed81d4d7bc9d36c543d676e0c2c0202d65bdd20`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- haskellPackages.Flint2
+- haskellPackages.Flint2-Examples
+- haskellPackages.Flint2-Examples.doc
+- haskellPackages.Flint2.doc
+- haskellPackages.camfort
+- haskellPackages.camfort.doc
+- haskellPackages.symengine
+- haskellPackages.symengine.doc
+
+  :x: 2 packages failed to build:
+
+- sage
+- sageWithDoc
+
+  :white_check_mark: 35 packages built:
+
+- flint
+- framac
+- haskellPackages.symengine-hs
+- haskellPackages.symengine-hs.doc
+- jasmin-compiler
+- jasmin-compiler.bin
+- jasmin-compiler.lib
+- mopsa (mopsa.bin, ocamlPackages.mopsa.bin)
+- msolve
+- nixpkgs-manual
+- normaliz
+- normaliz.dev
+- normaliz.lib
+- ocamlPackages.apron
+- ocamlPackages.apron.dev
+- ocamlPackages.elina
+- ocamlPackages.mopsa
+- polymake
+- pplite
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python312Packages.symengine
+- python312Packages.symengine.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
+- python313Packages.symengine
+- python313Packages.symengine.dist
+- s7
+- singular
+- symengine
+- symengine.dev
