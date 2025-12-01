@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jcdickinson" <jcdickinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 2.0.27 -> 2.0.30
-Date: Mon, 01 Dec 2025 17:31:29 +0000
-Message-ID: <465218.c3597905722@nixpkgs.nixlore.dev>
-In-Reply-To: <465218@nixpkgs.nixlore.dev>
-References: <465218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intune-portal: 1.2508.17-noble -> 1.2511.7-noble
+Date: Mon, 01 Dec 2025 17:37:17 +0000
+Message-ID: <465456.c3597938698@nixpkgs.nixlore.dev>
+In-Reply-To: <465456@nixpkgs.nixlore.dev>
+References: <465456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465218#issuecomment-3597905722
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465456#issuecomment-3597938698
+X-GitHub-Login: jcdickinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+`1.2511.17-noble` works for me, but I did unenroll prior to it (and then re-enroll with it) while trying to fix stuff. 2508 did not work and I was getting a HTTP 400 in the logs from the enrollment endpoint.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6117
+Otherwise LGTM.
