@@ -1,19 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.graphics:_5.1.2_=E2=86=92_5.2.0?=
-Date: Mon, 01 Dec 2025 16:01:29 +0000
-Message-ID: <464693.c3597373122@nixpkgs.nixlore.dev>
-In-Reply-To: <464693@nixpkgs.nixlore.dev>
-References: <464693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfp: propagate openmp
+Date: Mon, 01 Dec 2025 16:22:45 +0000
+Message-ID: <464852.merged.1764606165@nixpkgs.nixlore.dev>
+In-Reply-To: <464852@nixpkgs.nixlore.dev>
+References: <464852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464693#issuecomment-3597373122
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464852
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-advi seem to build just fine on my emulated setup (rositta) with sandbox enabled
-
-https://hydra.nixos.org/build/315112249
-
-hydra failure seem to be caused by advi deps not unrelated to this pr
+Merged into master as bfe81134a5a72a08107d1ad535d41b03f3ae52ae.
