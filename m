@@ -1,46 +1,71 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devenv: 1.11.1 -> 1.11.2
-Date: Mon, 01 Dec 2025 10:44:46 +0000
-Message-ID: <466775.patch.b2ee376c1ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <466775@nixpkgs.nixlore.dev>
-References: <466775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{-web}: 10.11.3 -> 10.11.4
+Date: Mon, 01 Dec 2025 10:52:31 +0000
+Message-ID: <466770.c3595879429@nixpkgs.nixlore.dev>
+In-Reply-To: <466770@nixpkgs.nixlore.dev>
+References: <466770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466775/commits/b2ee376c1ec1ba09954022d356b7180c577c92b4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466770#issuecomment-3595879429
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cachix/devenv/releases/tag/v1.11.2
-(cherry picked from commit 54091ad9447f642c85529caaabfdc3eb9cefa5d0)
----
- pkgs/by-name/de/devenv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index fa51d71fd330..5906c91653e4 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -16,7 +16,7 @@
- }:
- 
- let
--  version = "1.11.1";
-+  version = "1.11.2";
-   devenvNixVersion = "2.30.4";
- 
-   devenv_nix =
-@@ -43,10 +43,10 @@ rustPackages_1_89.rustPlatform.buildRustPackage {
-     owner = "cachix";
-     repo = "devenv";
-     tag = "v${version}";
--    hash = "sha256-xfvW7aF2bDXDXzUeaSOXE+bARfcDbf4YCMVfNp8DTv0=";
-+    hash = "sha256-8Ivbm9ltg0hUGQYMuRDOI8hbHUzqB9xKZ9ubKAzzwE8=";
-   };
- 
--  cargoHash = "sha256-jv/JwSdVMvL5ymO/1NxLNGbJ2Ly2QrVLGQHNTnSPpc0=";
-+  cargoHash = "sha256-mMmobDZeNqrByowwrDXojVnHeUyC/YbhERpF8iOCZ0s=";
- 
-   buildAndTestSubdir = "devenv";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466770`
+Commit: [`f8428f74df557120635ee1d540219b0ceaa00162`](https://github.com/NixOS/nixpkgs/commit/f8428f74df557120635ee1d540219b0ceaa00162) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8428f74df557120635ee1d540219b0ceaa00162..pull/466770/head))
+Merge: [`21294b02f1c2be6eef47f38c16ded0f67860f862`](https://github.com/NixOS/nixpkgs/commit/21294b02f1c2be6eef47f38c16ded0f67860f862)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/19819494448
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- jellyfin-media-player
+
+  :white_check_mark: 2 packages built:
+
+- jellyfin
+- jellyfin-web
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- jellyfin-media-player
+
+  :white_check_mark: 2 packages built:
+
+- jellyfin
+- jellyfin-web
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- jellyfin-media-player
+
+  :white_check_mark: 2 packages built:
+
+- jellyfin
+- jellyfin-web
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- jellyfin-media-player
+
+  :white_check_mark: 2 packages built:
+
+- jellyfin
+- jellyfin-web
