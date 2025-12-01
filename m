@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.markdown-it-py: 3.0.0 -> 4.0.0
-Date: Mon, 01 Dec 2025 18:05:59 +0000
-Message-ID: <466893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.markdown-it-py: 3.0.0 -> 4.0.0
+Date: Mon, 01 Dec 2025 18:06:00 +0000
+Message-ID: <466893.patch.8f4706a48c98@nixpkgs.nixlore.dev>
+In-Reply-To: <466893@nixpkgs.nixlore.dev>
+References: <466893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466893/commits/8f4706a48c984229a4ff81aeb6541ad25eb16d9f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,91 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/executablebooks/markdown-it-py/compare/v3.0.0...v4.0.0
 
 Changelog: https://github.com/executablebooks/markdown-it-py/blob/v4.0.0/CHANGELOG.md
-
-closes https://github.com/NixOS/nixpkgs/pull/433943
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/markdown-it-py/default.nix | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466893
-base-commit: 30e3a33abcbd5dd55ab3d724e255a035ef3bf590
+diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
+index e62866961867..4fbe2e0380ce 100644
+--- a/pkgs/development/python-modules/markdown-it-py/default.nix
++++ b/pkgs/development/python-modules/markdown-it-py/default.nix
+@@ -1,10 +1,11 @@
+ {
+   lib,
+-  attrs,
+   buildPythonPackage,
+   commonmark,
+   fetchFromGitHub,
+   flit-core,
++  ipykernel,
++  jupyter-sphinx,
+   linkify-it-py,
+   markdown,
+   mdit-py-plugins,
+@@ -21,31 +22,28 @@
+   stdenv,
+   pytest-regressions,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "markdown-it-py";
+-  version = "3.0.0";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.6";
++  version = "4.0.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "executablebooks";
+     repo = "markdown-it-py";
+     tag = "v${version}";
+-    hash = "sha256-cmjLElJA61EysTUFMVY++Kw0pI4wOIXOyCY3To9fpQc=";
++    hash = "sha256-92J9cMit2zwyjoE8G1YpwDxj+wiApQW2eUHxUOUt3as=";
+   };
+ 
+   # fix downstrem usage of markdown-it-py[linkify]
+   pythonRelaxDeps = [ "linkify-it-py" ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     flit-core
+   ];
+ 
+-  propagatedBuildInputs = [ mdurl ];
++  dependencies = [ mdurl ];
+ 
+   nativeCheckInputs = [
+     pytest-regressions
+@@ -68,24 +66,27 @@ buildPythonPackage rec {
+       mistletoe
+       mistune
+       panflute
++      # FIXME package markdown-it-pyrs
+     ];
+     linkify = [ linkify-it-py ];
+     plugins = [ mdit-py-plugins ];
+     rtd = [
+-      attrs
++      mdit-py-plugins
+       myst-parser
+       pyyaml
+       sphinx
+       sphinx-copybutton
+       sphinx-design
+       sphinx-book-theme
++      jupyter-sphinx
++      ipykernel
+     ];
+   };
+ 
+   meta = {
+     description = "Markdown parser in Python";
+     homepage = "https://markdown-it-py.readthedocs.io/";
+-    changelog = "https://github.com/executablebooks/markdown-it-py/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/executablebooks/markdown-it-py/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     mainProgram = "markdown-it";
+   };
