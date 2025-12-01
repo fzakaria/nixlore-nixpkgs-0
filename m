@@ -1,57 +1,88 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gollum: remove services.gollum.local-time option
-Date: Mon, 01 Dec 2025 13:03:50 +0000
-Message-ID: <466806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gollum: remove services.gollum.local-time option
+Date: Mon, 01 Dec 2025 13:03:51 +0000
+Message-ID: <466806.patch.a2ad9d8e6df3@nixpkgs.nixlore.dev>
+In-Reply-To: <466806@nixpkgs.nixlore.dev>
+References: <466806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466806/commits/a2ad9d8e6df3095073d839aa3bb5f4b644cd0fec
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #466724
-
-The option was long removed, so we backport it to 25.05
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/misc/gollum.nix | 19 ++++++++++++-------
+ nixos/tests/gollum.nix                 |  7 +++++++
+ 2 files changed, 19 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466806
-base-commit: db4ebe6cca2ecf477e5cf828881db8eff567cd24
+diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+index ccfa63d3823d..525333d80d11 100644
+--- a/nixos/modules/services/misc/gollum.nix
++++ b/nixos/modules/services/misc/gollum.nix
+@@ -18,6 +18,11 @@ in
+       ]
+       "MathJax rendering might be discontinued in the future, use services.gollum.math instead to enable KaTeX rendering or file a PR if you really need Mathjax"
+     )
++    (lib.mkRemovedOptionModule [
++      "services"
++      "gollum"
++      "local-time"
++    ] "Set the value in services.gollum.extraConfig")
+   ];
+ 
+   options.services.gollum = {
+@@ -38,6 +43,13 @@ in
+     extraConfig = lib.mkOption {
+       type = lib.types.lines;
+       default = "";
++      example = ''
++        wiki_options = {
++          show_local_time: true
++        }
++
++        Precious::App.set(:wiki_options, wiki_options)
++      '';
+       description = "Content of the configuration file";
+     };
+ 
+@@ -87,12 +99,6 @@ in
+       description = "Disable editing pages";
+     };
+ 
+-    local-time = lib.mkOption {
+-      type = lib.types.bool;
+-      default = false;
+-      description = "Use the browser's local timezone instead of the server's for displaying dates.";
+-    };
+-
+     branch = lib.mkOption {
+       type = lib.types.str;
+       default = "master";
+@@ -159,7 +165,6 @@ in
+             ${lib.optionalString cfg.emoji "--emoji"} \
+             ${lib.optionalString cfg.h1-title "--h1-title"} \
+             ${lib.optionalString cfg.no-edit "--no-edit"} \
+-            ${lib.optionalString cfg.local-time "--local-time"} \
+             ${lib.optionalString (cfg.allowUploads != null) "--allow-uploads ${cfg.allowUploads}"} \
+             ${lib.optionalString (cfg.user-icons != null) "--user-icons ${cfg.user-icons}"} \
+             ${cfg.stateDir}
+diff --git a/nixos/tests/gollum.nix b/nixos/tests/gollum.nix
+index bf42ccc35e30..289257de3803 100644
+--- a/nixos/tests/gollum.nix
++++ b/nixos/tests/gollum.nix
+@@ -7,6 +7,13 @@
+       { pkgs, lib, ... }:
+       {
+         services.gollum.enable = true;
++        services.gollum.extraConfig = ''
++          wiki_options = {
++            show_local_time: true
++          }
++
++          Precious::App.set(:wiki_options, wiki_options)
++        '';
+       };
+   };
+ 
