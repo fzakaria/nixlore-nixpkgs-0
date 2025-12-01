@@ -1,27 +1,25 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-server: update nodeModuleHash to fix 3.12.0 build
-Date: Mon, 01 Dec 2025 19:10:20 +0000
-Message-ID: <466896.c3598428941@nixpkgs.nixlore.dev>
-In-Reply-To: <466896@nixpkgs.nixlore.dev>
-References: <466896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/incus: support bzip2, lz4 and zstd compression formats
+Date: Mon, 01 Dec 2025 19:11:28 +0000
+Message-ID: <466666.rc2578302901@nixpkgs.nixlore.dev>
+In-Reply-To: <466666.rc2577384492@nixpkgs.nixlore.dev>
+References: <466666@nixpkgs.nixlore.dev> <466666.rc2577384492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466896#issuecomment-3598428941
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466666#discussion_r2578302901
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -441,7 +446,10 @@ in
+>      systemd.services.incus-startup = lib.mkIf cfg.softDaemonRestart {
+>        description = "Incus Instances Startup/Shutdown";
+>  
+> -      inherit environment;
+> +      inherit
+> +        environment
+> +        path
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466896`
-Commit: `85e524de86263c8e5df24cc1de43c9366aa161e3`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- woodpecker-server
+The original `inherit environment;` call would include `environment.PATH`, so this is minimal change unless I'm misunderstanding.
