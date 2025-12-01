@@ -1,48 +1,125 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] podman-desktop: 1.20.1 -> 1.20.2
-Date: Mon, 01 Dec 2025 13:43:18 +0000
-Message-ID: <466816.patch.7106752f0c2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] podman-desktop: add podman to PATH
+Date: Mon, 01 Dec 2025 13:43:19 +0000
+Message-ID: <466816.patch.1c3c16722110@nixpkgs.nixlore.dev>
 In-Reply-To: <466816@nixpkgs.nixlore.dev>
 References: <466816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/7106752f0c2d4c18a8896e186293a777334b0565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/1c3c16722110354d3c68cb458ce7f4e8ce049357
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84f31ccb8775858304523edac33b90e9df5f054c)
+Otherwise, the basic app functionality - managing containers - requires
+a manual configuration of the path to the podman binary.
+
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+(cherry picked from commit 2411f10a567f5c1a17b5b552804afab43c126010)
 ---
- pkgs/by-name/po/podman-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/podman-desktop/package.nix | 63 +++++++++++++---------
+ 1 file changed, 38 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 3c38e55c593c..18ce40156e8f 100644
+index 18ce40156e8f..edc6fcfa0321 100644
 --- a/pkgs/by-name/po/podman-desktop/package.nix
 +++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -22,7 +22,7 @@ let
+@@ -15,10 +15,12 @@
+   nix,
+   jq,
+   gnugrep,
++  podman,
+ }:
+ 
+ let
+   electron = electron_37;
++  appName = "Podman Desktop";
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "podman-desktop";
--  version = "1.20.1";
-+  version = "1.20.2";
+@@ -72,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
  
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -55,13 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "containers";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-diqlooa4SsFtmzl3A25PEaV0ALnghoj7htBGRgXn6As=";
-+    hash = "sha256-+UdVTTm528Q9TIZwznzseBn8JazvQJOxJyjdzBmVUaA=";
-   };
+   nativeBuildInputs = [
++    makeWrapper
+     nodejs
+     pnpm_10.configHook
+   ]
+@@ -103,29 +106,39 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
  
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-8lNmCLfuAkXK1Du4iYYasRTozZf0HoAttf8Dfc6Jglw=";
-+    hash = "sha256-GX33PE534jWX7v9jCwZALuCT6gQClBXlOTPZC09EuC8=";
-   };
+-  installPhase = ''
+-    runHook preInstall
+-
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/Applications
+-    mv dist/mac*/Podman\ Desktop.app $out/Applications
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    mkdir -p "$out/share/lib/podman-desktop"
+-    cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/podman-desktop"
+-
+-    install -Dm644 buildResources/icon.svg "$out/share/icons/hicolor/scalable/apps/podman-desktop.svg"
+-
+-    makeWrapper '${electron}/bin/electron' "$out/bin/podman-desktop" \
+-      --add-flags "$out/share/lib/podman-desktop/resources/app.asar" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+-      --inherit-argv0
+-  ''
+-  + ''
+-
+-    runHook postInstall
+-  '';
++  installPhase =
++    let
++      commonWrapperArgs = "--prefix PATH : ${lib.makeBinPath [ podman ]}";
++    in
++    (
++      ''
++        runHook preInstall
++
++      ''
++      + lib.optionalString stdenv.hostPlatform.isDarwin ''
++        mkdir -p "$out/Applications"
++        mv dist/mac*/"${appName}.app" "$out/Applications"
++
++        wrapProgram "$out/Applications/${appName}.app/Contents/MacOS/${appName}" \
++          ${commonWrapperArgs}
++      ''
++      + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++        mkdir -p "$out/share/lib/podman-desktop"
++        cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/podman-desktop"
++
++        install -Dm644 buildResources/icon.svg "$out/share/icons/hicolor/scalable/apps/podman-desktop.svg"
++
++        makeWrapper '${electron}/bin/electron' "$out/bin/podman-desktop" \
++          --add-flags "$out/share/lib/podman-desktop/resources/app.asar" \
++          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++          ${commonWrapperArgs} \
++          --inherit-argv0
++      ''
++      + ''
++
++        runHook postInstall
++      ''
++    );
  
-   patches = [
+   # see: https://github.com/containers/podman-desktop/blob/main/.flatpak.desktop
+   desktopItems = [
+@@ -133,11 +146,11 @@ stdenv.mkDerivation (finalAttrs: {
+       name = "podman-desktop";
+       exec = "podman-desktop %U";
+       icon = "podman-desktop";
+-      desktopName = "Podman Desktop";
++      desktopName = appName;
+       genericName = "Desktop client for podman";
+       comment = finalAttrs.meta.description;
+       categories = [ "Utility" ];
+-      startupWMClass = "Podman Desktop";
++      startupWMClass = appName;
+     })
+   ];
+ 
