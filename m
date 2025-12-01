@@ -1,56 +1,55 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] superlu_dist: fix build with mpich
-Date: Mon, 01 Dec 2025 21:57:55 +0000
-Message-ID: <466959.patch.0beb81535c16@nixpkgs.nixlore.dev>
-In-Reply-To: <466959@nixpkgs.nixlore.dev>
-References: <466959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.11.0 -> 24.11.1
+Date: Mon, 01 Dec 2025 22:06:21 +0000
+Message-ID: <466960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466959/commits/0beb81535c161726947e0f1801b682653d8a6519
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466960
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/superlu_dist/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Backport of https://github.com/NixOS/nixpkgs/pull/460791, as the bot's attempt in https://github.com/NixOS/nixpkgs/pull/462069 was not building.
 
-diff --git a/pkgs/by-name/su/superlu_dist/package.nix b/pkgs/by-name/su/superlu_dist/package.nix
-index 2cb3af3d2532..c300133a5157 100644
---- a/pkgs/by-name/su/superlu_dist/package.nix
-+++ b/pkgs/by-name/su/superlu_dist/package.nix
-@@ -18,6 +18,7 @@
-   isILP64 ? false,
- 
-   # passthru.tests
-+  mpich,
-   superlu_dist,
- }:
- 
-@@ -36,6 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-i/Gg+9oMNNRlviwXUSRkWNaLRZLPWZRtA1fGYqh2X0k=";
-   };
- 
-+  # --oversubscribe unrecognized by mpich
-+  # see https://github.com/xiaoyeli/superlu_dist/issues/208
-+  postPatch = ''
-+    substituteInPlace TEST/CMakeLists.txt \
-+      --replace-fail "-oversubscribe" ""
-+  '';
-+
-   patches = [
-     ./mc64ad_dist-stub.patch
-   ];
-@@ -89,6 +97,11 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit isILP64;
-     tests = {
-       ilp64 = superlu_dist.override { isILP64 = true; };
-+    }
-+    // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      mpich = superlu_dist.override {
-+        mpi = mpich;
-+      };
-     };
-   };
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466960
+base-commit: b8ea68c9176213462ea5ad6782bf5ed3ba41fd77
