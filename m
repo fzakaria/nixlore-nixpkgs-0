@@ -1,17 +1,19 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] furtherance: 1.8.3 -> 25.3.0
-Date: Sun, 30 Nov 2025 23:50:48 +0000
-Message-ID: <466097.r3522729740@nixpkgs.nixlore.dev>
-In-Reply-To: <466097@nixpkgs.nixlore.dev>
-References: <466097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: 1.14.2 -> 1.16.1
+Date: Mon, 01 Dec 2025 00:02:34 +0000
+Message-ID: <466399.c3593938183@nixpkgs.nixlore.dev>
+In-Reply-To: <466399@nixpkgs.nixlore.dev>
+References: <466399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466097#pullrequestreview-3522729740
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466399#issuecomment-3593938183
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @sarahec would you have some time to look into those darwin failures?
 
-overall it compiles and runs on x11, but I did tested it on wayland and it panicked due to a lack of wayland dependencies, maybe next weekend I can give you a hand figuring out how to get it to work under Wayland.
+@GaetanLepage it builds fine with `--option sandbox false` which is the Hydra default for Darwin. It adapts to having no network access by skipping those tests.
+
+With the sandbox enabled, 54 tests fail with `OSError: Unable to locate executables directory within: /nix/var/nix/builds...`
