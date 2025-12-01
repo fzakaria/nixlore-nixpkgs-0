@@ -1,27 +1,15 @@
-From: "Ev357" <Ev357@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: fix svg loading
-Date: Mon, 24 Nov 2025 23:59:42 +0000
-Message-ID: <428697.rc2558076001@nixpkgs.nixlore.dev>
-In-Reply-To: <428697.rc2252014451@nixpkgs.nixlore.dev>
-References: <428697@nixpkgs.nixlore.dev> <428697.rc2252014451@nixpkgs.nixlore.dev>
+Subject: Re: Bashless Activation - Tracking Issue
+Date: Mon, 01 Dec 2025 03:00:49 +0000
+Message-ID: <428908.c3594322811@nixpkgs.nixlore.dev>
+In-Reply-To: <428908@nixpkgs.nixlore.dev>
+References: <428908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428697#discussion_r2558076001
-X-GitHub-Login: Ev357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428908#issuecomment-3594322811
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-> @@ -25,10 +26,15 @@ symlinkJoin {
-> [...]
-> +    librsvg
-> +  ];
-> +
->    nativeBuildInputs = [ makeBinaryWrapper ];
->  
->    postBuild = ''
->      wrapProgram $out/bin/fcitx5 \
-> +      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-
-@Aleksanaa I don't think so, it doesn't add the `librsvg` dependency as for my understanding.
+Congrats again, @nikstur :)
