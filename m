@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] indi-3rdparty.indi-qsi: 2.1.6.2 -> 2.1.7.1
-Date: Mon, 01 Dec 2025 14:11:18 +0000
-Message-ID: <466831.patch.d078e3b9341f@nixpkgs.nixlore.dev>
-In-Reply-To: <466831@nixpkgs.nixlore.dev>
-References: <466831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: 1.19.3 -> 1.19.4
+Date: Mon, 01 Dec 2025 14:11:48 +0000
+Message-ID: <466764.merged.1764598308@nixpkgs.nixlore.dev>
+In-Reply-To: <466764@nixpkgs.nixlore.dev>
+References: <466764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466831/commits/d078e3b9341f4e7d75dc5e1217885c118b15c55f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466764
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/astronomy/indilib/indi-3rdparty.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-index 45ee14aec7ed..5ceee4fd785d 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-@@ -41,13 +41,13 @@
- }:
- 
- let
--  thirdparty_version = "2.1.6.2";
-+  thirdparty_version = "2.1.7.1";
-   fxload = libusb1.override { withExamples = true; };
-   src-3rdparty = fetchFromGitHub {
-     owner = "indilib";
-     repo = "indi-3rdparty";
-     rev = "v${thirdparty_version}";
--    hash = "sha256-FMvdm7dkOkRlmbPNeQjh0jd+2bOinzW13QPP2NnOr/M=";
-+    hash = "sha256-qndgO4g/SAXs7CrwILo6WajnoS6UQ5EhSpamBzdAqU8=";
-   };
- 
-   buildIndi3rdParty =
+Merged into master as 12b66e18f69c231d0fb0ab5cda42f98562ba8a0e.
