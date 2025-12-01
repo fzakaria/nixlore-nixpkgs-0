@@ -1,44 +1,77 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Joibel" <Joibel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openobserve
-Date: Mon, 01 Dec 2025 09:47:52 +0000
-Message-ID: <466672.c3595570225@nixpkgs.nixlore.dev>
-In-Reply-To: <466672@nixpkgs.nixlore.dev>
-References: <466672@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.forge: incompatible with gnome 49 in 25.11
+Date: Mon, 01 Dec 2025 09:58:28 +0000
+Message-ID: <466772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466672#issuecomment-3595570225
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466772
+X-GitHub-Login: Joibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that build works with `RUSTFLAGS="-C target-feature=+aes,+sse2"`.
+### Nixpkgs version
 
-```diff
-diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
-index 41eb24d797..0da357e2fb 100644
---- a/pkgs/by-name/op/openobserve/package.nix
-+++ b/pkgs/by-name/op/openobserve/package.nix
-@@ -89,6 +89,8 @@
-     GIT_VERSION = src.tag;
-     GIT_COMMIT_HASH = "builtByNix";
-     GIT_BUILD_DATE = "1970-01-01T00:00:00Z";
-+
-+    RUSTFLAGS = "-C target-feature=+aes,+sse2";
-   };
+- Stable (25.11)
 
-   # requires network access or filesystem mutations
+### Describe the bug
+
+The package gnomeExtensions.forge doesn't work with gnome 49 as packaged in 25.11.
+
+Forge is pretty unmaintained https://github.com/forge-ext/forge has two issues at the top of the readme to attempt to get it maintained).
+
+I'm led to believe that it does actually work https://github.com/forge-ext/forge/issues/491 but there isn't a release with support in it (yet)
+
+### Steps to reproduce
+
+Install gnomeExtensions.forge on 25.11 without forcing anything and it won't be an enableable extension.
+
+### Expected behaviour
+
+I would expect to be able to use the forge extension
+
+### Screenshots
+
+https://github.com/user-attachments/assets/0eb4c4ac-646f-4e76-8d28-050d2ba2d179
+
+### Relevant log output
+```console
+
 ```
+### Additional context
 
-There are a number of compiler warnings, trivial issues that probably are not important.
+_No response_
 
-Will look at creating a PR, first I want to verify it works; when I get time.
+### System metadata
 
-Also this appears to work as a work around in my nixos:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.9, NixOS, 25.11 (Xantusia), 25.11.650.8bb5646e0bed`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"home-manager-25.11.tar.gz, nixos-25.11, nixos-hardware, nixos-oldversion-25.05, nixos-unstable"`
+ - nixpkgs: `/nix/store/z1dcmczhn4abgvm94nqmdm1lc4i2df4f-nixos-25.11/nixos`
 
-```nix
-  openobserve = pkgs.openobserve.overrideAttrs (old: {
-    env = (old.env or { }) // {
-      RUSTFLAGS = (old.env.RUSTFLAGS or "") + " -C target-feature=+aes,+sse2";
-    };
-```
+### Notify maintainers
+
+@honnip
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/466772
