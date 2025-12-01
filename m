@@ -1,39 +1,55 @@
-From: "hakan-demirli" <ehdemirli@proton.me>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veridian: 0-unstable-2024-12-25 -> 0-unstable-2025-12-01
-Date: Mon, 01 Dec 2025 13:56:47 +0000
-Message-ID: <466822.patch.bd3a48e3b232@nixpkgs.nixlore.dev>
-In-Reply-To: <466822@nixpkgs.nixlore.dev>
-References: <466822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty-graphics: fix version check, move suffix to pname
+Date: Mon, 01 Dec 2025 13:58:01 +0000
+Message-ID: <466823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466822/commits/bd3a48e3b2321eeb46192318075f4bd9d6bf9eb4
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466823
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veridian/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #466821
 
-diff --git a/pkgs/by-name/ve/veridian/package.nix b/pkgs/by-name/ve/veridian/package.nix
-index 85cdc66221fa..4ec243a668ce 100644
---- a/pkgs/by-name/ve/veridian/package.nix
-+++ b/pkgs/by-name/ve/veridian/package.nix
-@@ -18,13 +18,13 @@
- }:
- rustPlatform.buildRustPackage {
-   pname = "veridian";
--  version = "0-unstable-2024-12-25";
-+  version = "0-unstable-2025-12-01";
- 
-   src = fetchFromGitHub {
-     owner = "vivekmalneedi";
-     repo = "veridian";
--    rev = "d094c9d2fa9745b2c4430eef052478c64d5dd3b6";
--    hash = "sha256-3KjUunXTqdesvgDSeQMoXL0LRGsGQXZJGDt+xLWGovM=";
-+    rev = "0c5776a4a4e08fd00b90d91ad3cd2ec10315d2bd";
-+    hash = "sha256-TQ1qyKQesk0eOArhvfGxOHtIwpyM7iUOgNI1VA1riPE=";
-   };
- 
-   cargoHash = "sha256-qJQD9HjSrrHdppbLNgLnXCycgzbmPePydZve3A8zGtU=";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466823
+base-commit: fffe579825d8821ff74dc78b382e79a965bbe3b8
