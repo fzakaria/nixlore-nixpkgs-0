@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livekit: 1.9.4 -> 1.9.6
-Date: Mon, 01 Dec 2025 07:41:53 +0000
-Message-ID: <466759.patch.bd24b9556d2b@nixpkgs.nixlore.dev>
-In-Reply-To: <466759@nixpkgs.nixlore.dev>
-References: <466759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daisydisk: 4.3.1 -> 4.3.2
+Date: Mon, 01 Dec 2025 07:42:27 +0000
+Message-ID: <466741.r3523578938@nixpkgs.nixlore.dev>
+In-Reply-To: <466741@nixpkgs.nixlore.dev>
+References: <466741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466759/commits/bd24b9556d2b15e9cab3a3c85d7bb9a4758603e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466741#pullrequestreview-3523578938
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/livekit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/livekit/package.nix b/pkgs/by-name/li/livekit/package.nix
-index a1a3ff89592e..0d4ef3b07c4c 100644
---- a/pkgs/by-name/li/livekit/package.nix
-+++ b/pkgs/by-name/li/livekit/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "livekit";
--  version = "1.9.4";
-+  version = "1.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "livekit";
-     repo = "livekit";
-     rev = "v${version}";
--    hash = "sha256-9di+WCu19cjJXBjtQN29JpGUEFygcIYTJXrdRwSg+TE=";
-+    hash = "sha256-hDBdxuAWFJr5iAFOjGdUwO7zNgsVmFXIRaII1T5m20Y=";
-   };
- 
--  vendorHash = "sha256-FM7ORm4loMi06T5eAs8KiKFErcXk4XV8yLQYFy3uBRM=";
-+  vendorHash = "sha256-hgziX88Ty3HYQKgpgu/LqdtzqcfjZktZstsve6jVKk4=";
- 
-   subPackages = [ "cmd/server" ];
- 
+> The auto-updater seems broken, something about hostPlatform.
+
+@blackxored on what system did you run it? I just ran this on M1 Pro Mac on Sequoia 15.7.1 and had no issues
+```bash
+nix-shell maintainers/scripts/update.nix --argstr package daisydisk
+```
+Anyways, works fine
+```
+/nix/store/53cwmirql5czq59a63rizpfx2xxyj139-daisydisk-4.32
+```
+https://github.com/user-attachments/assets/422b1763-5962-4507-b049-a8edee7e982a
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
