@@ -1,43 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] gogup: 0.28.0 -> 0.28.1
-Date: Mon, 01 Dec 2025 13:43:50 +0000
-Message-ID: <466816.patch.f25acbf139c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] microcode-intel: 20250812 -> 20251111
+Date: Mon, 01 Dec 2025 13:43:51 +0000
+Message-ID: <466816.patch.d5cb5bb3fa79@nixpkgs.nixlore.dev>
 In-Reply-To: <466816@nixpkgs.nixlore.dev>
 References: <466816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/f25acbf139c253562b545a8b252b66292d50340e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816/commits/d5cb5bb3fa791fdaa97d29a047c6bce59f3a90dc
 X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dec0eb9be50dbe78024bc86662690c57bb1725b6)
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit 321e42ca579b2a38baeed2770f66ff3be1be2d18)
 ---
- pkgs/by-name/go/gogup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/microcode-intel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
-index d656d45939b9..330351c36ae8 100644
---- a/pkgs/by-name/go/gogup/package.nix
-+++ b/pkgs/by-name/go/gogup/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/mi/microcode-intel/package.nix b/pkgs/by-name/mi/microcode-intel/package.nix
+index 815329857cfa..35eb33f77803 100644
+--- a/pkgs/by-name/mi/microcode-intel/package.nix
++++ b/pkgs/by-name/mi/microcode-intel/package.nix
+@@ -8,13 +8,13 @@
  
- buildGoModule rec {
-   pname = "gogup";
--  version = "0.28.0";
-+  version = "0.28.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "microcode-intel";
+-  version = "20250812";
++  version = "20251111";
  
    src = fetchFromGitHub {
-     owner = "nao1215";
-     repo = "gup";
-     rev = "v${version}";
--    hash = "sha256-VhkmBTU+Zov7w6t/StgQFM9iB36e114pR3Zo4QO3v7k=";
-+    hash = "sha256-n8bYmQcVtiuc55a+/LfS44PbVHCUZ7WUAWOmcodcy9Y=";
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${finalAttrs.version}";
+-    hash = "sha256-FfHSAMu4cvJKOjufr5ZwYHHn8dYa77jR5Br65vGP5Y8=";
++    hash = "sha256-Gn3VKagfMtYbtkh70TlDmy0OBUUbsRiRxHkJtTGEVrY=";
    };
  
--  vendorHash = "sha256-jFeP/0cwAWECuuqLwvMas4Nr7gjyB3BPPfD825yglwE=";
-+  vendorHash = "sha256-ldsGHIKiuVP48taK4kMqtF/xELl+JqAJUCGFKYZdJGU=";
-   doCheck = false;
- 
-   ldflags = [
+   nativeBuildInputs = [
