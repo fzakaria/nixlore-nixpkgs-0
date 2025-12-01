@@ -1,40 +1,21 @@
-From: "Petr Portnov" <mrjarviscraft@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cargo-bundle: add nix-update-script
-Date: Mon, 01 Dec 2025 14:57:05 +0000
-Message-ID: <466845.patch.f958655ab854@nixpkgs.nixlore.dev>
-In-Reply-To: <466845@nixpkgs.nixlore.dev>
-References: <466845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/incus: handle networking.firewall.backend in firewall assertion
+Date: Mon, 01 Dec 2025 14:57:25 +0000
+Message-ID: <466846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466845/commits/f958655ab8542117cb7fc89755069d8dd3b780ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466846
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc1e10e42d4d5cdebd1282578109ba2b1a0d0b47)
----
- pkgs/by-name/ca/cargo-bundle/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #466841.
 
-diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
-index bd4c9a5f2753..54eb345f941b 100644
---- a/pkgs/by-name/ca/cargo-bundle/package.nix
-+++ b/pkgs/by-name/ca/cargo-bundle/package.nix
-@@ -10,6 +10,7 @@
-   squashfsTools,
-   makeWrapper,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -45,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Wrap rust executables in OS-specific app bundles";
-     mainProgram = "cargo-bundle";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466846
+base-commit: a9cb5dd06b6ece73637ed816cfde0b034e2069c2
