@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slskd: 0.24.0 -> 0.24.1
-Date: Tue, 02 Dec 2025 11:48:49 +0000
-Message-ID: <467094.patch.6e611fba014a@nixpkgs.nixlore.dev>
-In-Reply-To: <467094@nixpkgs.nixlore.dev>
-References: <467094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] komari-agent: init at 1.1.40
+Date: Tue, 02 Dec 2025 11:52:43 +0000
+Message-ID: <467090.c3601654853@nixpkgs.nixlore.dev>
+In-Reply-To: <467090@nixpkgs.nixlore.dev>
+References: <467090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467094/commits/6e611fba014a5043b03b7ce69ca70e22a9e6bbdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467090#issuecomment-3601654853
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slskd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
-index f323e5260393..b8e15299c267 100644
---- a/pkgs/by-name/sl/slskd/package.nix
-+++ b/pkgs/by-name/sl/slskd/package.nix
-@@ -19,13 +19,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "slskd";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "slskd";
-     repo = "slskd";
-     tag = version;
--    hash = "sha256-rxiSWIhzbe6yGgdAdQgo7JnKf8HLF/vHFkQkzIW15OU=";
-+    hash = "sha256-rgD+akew2hs2nfz+X0pfVQbxeOdznFoWaUX3vX0G9uE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,7 +40,7 @@ buildDotnetModule rec {
-     name = "${pname}-${version}-npm-deps";
-     inherit src;
-     sourceRoot = "${src.name}/${npmRoot}";
--    hash = "sha256-BqEOoqLpFO2Usbi3GgOmZtRxRqFvplAqtHMsWhcDfHI=";
-+    hash = "sha256-VFWePzmE/mVd3wJuRSF+SeFR+0cgDfEScRbpZzDOKIw=";
-   };
- 
-   projectFile = "slskd.sln";
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6121
