@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ipython: 9.5.0 -> 9.7.0
-Date: Tue, 02 Dec 2025 02:43:21 +0000
-Message-ID: <466975.closed.1764643401@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 02:43:23 +0000
+Message-ID: <466975.reopened.1764643403@nixpkgs.nixlore.dev>
 In-Reply-To: <466975@nixpkgs.nixlore.dev>
 References: <466975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
