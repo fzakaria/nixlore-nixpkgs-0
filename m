@@ -1,55 +1,5975 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] prefetch-npm-deps: 2024 edition bump
-Date: Tue, 02 Dec 2025 15:30:07 +0000
-Message-ID: <467166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] prefetch-npm-deps: Rename directory to match name
+Date: Tue, 02 Dec 2025 15:30:08 +0000
+Message-ID: <467166.patch.ff1906466c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <467166@nixpkgs.nixlore.dev>
+References: <467166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467166/commits/ff1906466c2c6ed467d9735229c2f80db8213558
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cargo update` + `cargo clippy` + `rustfmt` bump.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ ci/OWNERS                                     |    2 +-
+ .../node/fetch-npm-deps/.gitignore            |    1 -
+ .../node/fetch-npm-deps/Cargo.lock            | 1181 -----------------
+ .../node/fetch-npm-deps/Cargo.toml            |   24 -
+ .../node/fetch-npm-deps/default.nix           |  294 ----
+ .../node/fetch-npm-deps/src/cacache.rs        |  128 --
+ .../node/fetch-npm-deps/src/main.rs           |  427 ------
+ .../node/fetch-npm-deps/src/parse/lock.rs     |  370 ------
+ .../node/fetch-npm-deps/src/parse/mod.rs      |  353 -----
+ .../node/fetch-npm-deps/src/util.rs           |  115 --
+ .../node/prefetch-npm-deps/.gitignore         |    1 +
+ .../node/prefetch-npm-deps/Cargo.lock         | 1181 +++++++++++++++++
+ .../node/prefetch-npm-deps/Cargo.toml         |   24 +
+ .../node/prefetch-npm-deps/default.nix        |  294 ++++
+ .../node/prefetch-npm-deps/src/cacache.rs     |  128 ++
+ .../node/prefetch-npm-deps/src/main.rs        |  427 ++++++
+ .../node/prefetch-npm-deps/src/parse/lock.rs  |  370 ++++++
+ .../node/prefetch-npm-deps/src/parse/mod.rs   |  353 +++++
+ .../node/prefetch-npm-deps/src/util.rs        |  115 ++
+ pkgs/top-level/all-packages.nix               |    2 +-
+ 20 files changed, 2895 insertions(+), 2895 deletions(-)
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/.gitignore
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/Cargo.lock
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/Cargo.toml
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/default.nix
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/src/cacache.rs
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/src/main.rs
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
+ delete mode 100644 pkgs/build-support/node/fetch-npm-deps/src/util.rs
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/.gitignore
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/Cargo.lock
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/Cargo.toml
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/default.nix
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/src/cacache.rs
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/src/main.rs
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/src/parse/lock.rs
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/src/parse/mod.rs
+ create mode 100644 pkgs/build-support/node/prefetch-npm-deps/src/util.rs
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467166
-base-commit: 21dcc48e143c4f1a13d5104a8259b11ae9107bc7
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 7e78d66a1855..5c98ed8f654b 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -436,7 +436,7 @@ pkgs/by-name/fo/forgejo/                @adamcstephens @bendlas @emilylange
+ 
+ # Node.js
+ /pkgs/build-support/node/build-npm-package      @winterqt
+-/pkgs/build-support/node/fetch-npm-deps         @winterqt
++/pkgs/build-support/node/prefetch-npm-deps      @winterqt
+ /doc/languages-frameworks/javascript.section.md @winterqt
+ /pkgs/development/tools/pnpm                    @Scrumplex @gepbird
+ 
+diff --git a/pkgs/build-support/node/fetch-npm-deps/.gitignore b/pkgs/build-support/node/fetch-npm-deps/.gitignore
+deleted file mode 100644
+index ea8c4bf7f35f..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/.gitignore
++++ /dev/null
+@@ -1 +0,0 @@
+-/target
+diff --git a/pkgs/build-support/node/fetch-npm-deps/Cargo.lock b/pkgs/build-support/node/fetch-npm-deps/Cargo.lock
+deleted file mode 100644
+index dcabca0aeafd..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/Cargo.lock
++++ /dev/null
+@@ -1,1181 +0,0 @@
+-# This file is automatically @generated by Cargo.
+-# It is not intended for manual editing.
+-version = 3
+-
+-[[package]]
+-name = "aho-corasick"
+-version = "1.1.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
+-dependencies = [
+- "memchr",
+-]
+-
+-[[package]]
+-name = "anstream"
+-version = "0.6.13"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d96bd03f33fe50a863e394ee9718a706f988b9079b20c3784fb726e7678b62fb"
+-dependencies = [
+- "anstyle",
+- "anstyle-parse",
+- "anstyle-query",
+- "anstyle-wincon",
+- "colorchoice",
+- "utf8parse",
+-]
+-
+-[[package]]
+-name = "anstyle"
+-version = "1.0.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8901269c6307e8d93993578286ac0edf7f195079ffff5ebdeea6a59ffb7e36bc"
+-
+-[[package]]
+-name = "anstyle-parse"
+-version = "0.2.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c75ac65da39e5fe5ab759307499ddad880d724eed2f6ce5b5e8a26f4f387928c"
+-dependencies = [
+- "utf8parse",
+-]
+-
+-[[package]]
+-name = "anstyle-query"
+-version = "1.0.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e28923312444cdd728e4738b3f9c9cac739500909bb3d3c94b43551b16517648"
+-dependencies = [
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "anstyle-wincon"
+-version = "3.0.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1cd54b81ec8d6180e24654d0b371ad22fc3dd083b6ff8ba325b72e00c87660a7"
+-dependencies = [
+- "anstyle",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "anyhow"
+-version = "1.0.82"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f538837af36e6f6a9be0faa67f9a314f8119e4e4b5867c6ab40ed60360142519"
+-
+-[[package]]
+-name = "async-channel"
+-version = "1.9.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "81953c529336010edd6d8e358f886d9581267795c61b19475b71314bffa46d35"
+-dependencies = [
+- "concurrent-queue",
+- "event-listener",
+- "futures-core",
+-]
+-
+-[[package]]
+-name = "autocfg"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1fdabc7756949593fe60f30ec81974b613357de856987752631dea1e3394c80"
+-
+-[[package]]
+-name = "backoff"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b62ddb9cb1ec0a098ad4bbf9344d0713fa193ae1a80af55febcff2627b6a00c1"
+-dependencies = [
+- "getrandom",
+- "instant",
+- "rand",
+-]
+-
+-[[package]]
+-name = "bitflags"
+-version = "1.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+-
+-[[package]]
+-name = "bitflags"
+-version = "2.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cf4b9d6a944f767f8e5e0db018570623c85f3d925ac718db4e06d0187adb21c1"
+-
+-[[package]]
+-name = "block-buffer"
+-version = "0.10.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+-dependencies = [
+- "generic-array",
+-]
+-
+-[[package]]
+-name = "bytes"
+-version = "1.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "514de17de45fdb8dc022b1a7975556c53c86f9f0aa5f534b98977b171857c2c9"
+-
+-[[package]]
+-name = "camino"
+-version = "1.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c59e92b5a388f549b863a7bea62612c09f24c8393560709a54558a9abdfb3b9c"
+-
+-[[package]]
+-name = "castaway"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a2698f953def977c68f935bb0dfa959375ad4638570e969e2f1e9f433cbf1af6"
+-
+-[[package]]
+-name = "cc"
+-version = "1.0.94"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "17f6e324229dc011159fcc089755d1e2e216a90d43a7dea6853ca740b84f35e7"
+-
+-[[package]]
+-name = "cfg-if"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+-
+-[[package]]
+-name = "colorchoice"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "acbf1af155f9b9ef647e42cdc158db4b64a1b61f743629225fde6f3e0be2a7c7"
+-
+-[[package]]
+-name = "concurrent-queue"
+-version = "2.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d16048cd947b08fa32c24458a22f5dc5e835264f689f4f5653210c69fd107363"
+-dependencies = [
+- "crossbeam-utils",
+-]
+-
+-[[package]]
+-name = "cpufeatures"
+-version = "0.2.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "53fe5e26ff1b7aef8bca9c6080520cfb8d9333c7568e1829cef191a9723e5504"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "crossbeam-deque"
+-version = "0.8.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "613f8cc01fe9cf1a3eb3d7f488fd2fa8388403e97039e2f73692932e291a770d"
+-dependencies = [
+- "crossbeam-epoch",
+- "crossbeam-utils",
+-]
+-
+-[[package]]
+-name = "crossbeam-epoch"
+-version = "0.9.18"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e"
+-dependencies = [
+- "crossbeam-utils",
+-]
+-
+-[[package]]
+-name = "crossbeam-utils"
+-version = "0.8.19"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "248e3bacc7dc6baa3b21e405ee045c3047101a49145e7e9eca583ab4c2ca5345"
+-
+-[[package]]
+-name = "crypto-common"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
+-dependencies = [
+- "generic-array",
+- "typenum",
+-]
+-
+-[[package]]
+-name = "curl"
+-version = "0.4.46"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1e2161dd6eba090ff1594084e95fd67aeccf04382ffea77999ea94ed42ec67b6"
+-dependencies = [
+- "curl-sys",
+- "libc",
+- "openssl-probe",
+- "openssl-sys",
+- "schannel",
+- "socket2",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "curl-sys"
+-version = "0.4.72+curl-8.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "29cbdc8314c447d11e8fd156dcdd031d9e02a7a976163e396b548c03153bc9ea"
+-dependencies = [
+- "cc",
+- "libc",
+- "libz-sys",
+- "openssl-sys",
+- "pkg-config",
+- "vcpkg",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "data-encoding"
+-version = "2.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7e962a19be5cfc3f3bf6dd8f61eb50107f356ad6270fbb3ed41476571db78be5"
+-
+-[[package]]
+-name = "digest"
+-version = "0.10.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+-dependencies = [
+- "block-buffer",
+- "crypto-common",
+-]
+-
+-[[package]]
+-name = "either"
+-version = "1.11.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a47c1c47d2f5964e29c61246e81db715514cd532db6b5116a25ea3c03d6780a2"
+-
+-[[package]]
+-name = "env_filter"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a009aa4810eb158359dda09d0c87378e4bbb89b5a801f016885a4707ba24f7ea"
+-dependencies = [
+- "log",
+- "regex",
+-]
+-
+-[[package]]
+-name = "env_logger"
+-version = "0.11.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "38b35839ba51819680ba087cd351788c9a3c476841207e0b8cee0b04722343b9"
+-dependencies = [
+- "anstream",
+- "anstyle",
+- "env_filter",
+- "humantime",
+- "log",
+-]
+-
+-[[package]]
+-name = "errno"
+-version = "0.3.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a258e46cdc063eb8519c00b9fc845fc47bcfca4130e2f08e88665ceda8474245"
+-dependencies = [
+- "libc",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "event-listener"
+-version = "2.5.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0206175f82b8d6bf6652ff7d71a1e27fd2e4efde587fd368662814d6ec1d9ce0"
+-
+-[[package]]
+-name = "fastrand"
+-version = "1.9.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e51093e27b0797c359783294ca4f0a911c270184cb10f85783b118614a1501be"
+-dependencies = [
+- "instant",
+-]
+-
+-[[package]]
+-name = "fastrand"
+-version = "2.0.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "658bd65b1cf4c852a3cc96f18a8ce7b5640f6b703f905c7d74532294c2a63984"
+-
+-[[package]]
+-name = "fnv"
+-version = "1.0.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
+-
+-[[package]]
+-name = "form_urlencoded"
+-version = "1.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e13624c2627564efccf4934284bdd98cbaa14e79b0b5a141218e507b3a823456"
+-dependencies = [
+- "percent-encoding",
+-]
+-
+-[[package]]
+-name = "futures-core"
+-version = "0.3.30"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dfc6580bb841c5a68e9ef15c77ccc837b40a7504914d52e47b8b0e9bbda25a1d"
+-
+-[[package]]
+-name = "futures-io"
+-version = "0.3.30"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a44623e20b9681a318efdd71c299b6b222ed6f231972bfe2f224ebad6311f0c1"
+-
+-[[package]]
+-name = "futures-lite"
+-version = "1.13.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "49a9d51ce47660b1e808d3c990b4709f2f415d928835a17dfd16991515c46bce"
+-dependencies = [
+- "fastrand 1.9.0",
+- "futures-core",
+- "futures-io",
+- "memchr",
+- "parking",
+- "pin-project-lite",
+- "waker-fn",
+-]
+-
+-[[package]]
+-name = "generic-array"
+-version = "0.14.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+-dependencies = [
+- "typenum",
+- "version_check",
+-]
+-
+-[[package]]
+-name = "getrandom"
+-version = "0.2.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "94b22e06ecb0110981051723910cbf0b5f5e09a2062dd7663334ee79a9d1286c"
+-dependencies = [
+- "cfg-if",
+- "libc",
+- "wasi",
+-]
+-
+-[[package]]
+-name = "http"
+-version = "0.2.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "601cbb57e577e2f5ef5be8e7b83f0f63994f25aa94d673e54a92d5c516d101f1"
+-dependencies = [
+- "bytes",
+- "fnv",
+- "itoa",
+-]
+-
+-[[package]]
+-name = "humantime"
+-version = "2.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+-
+-[[package]]
+-name = "idna"
+-version = "0.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "634d9b1461af396cad843f47fdba5597a4f9e6ddd4bfb6ff5d85028c25cb12f6"
+-dependencies = [
+- "unicode-bidi",
+- "unicode-normalization",
+-]
+-
+-[[package]]
+-name = "instant"
+-version = "0.1.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7a5bbe824c507c5da5956355e86a746d82e0e1464f65d862cc5e71da70e94b2c"
+-dependencies = [
+- "cfg-if",
+-]
+-
+-[[package]]
+-name = "is_executable"
+-version = "1.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fa9acdc6d67b75e626ad644734e8bc6df893d9cd2a834129065d3dd6158ea9c8"
+-dependencies = [
+- "winapi",
+-]
+-
+-[[package]]
+-name = "isahc"
+-version = "1.7.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "334e04b4d781f436dc315cb1e7515bd96826426345d498149e4bde36b67f8ee9"
+-dependencies = [
+- "async-channel",
+- "castaway",
+- "crossbeam-utils",
+- "curl",
+- "curl-sys",
+- "event-listener",
+- "futures-lite",
+- "http",
+- "log",
+- "once_cell",
+- "polling",
+- "slab",
+- "sluice",
+- "tracing",
+- "tracing-futures",
+- "url",
+- "waker-fn",
+-]
+-
+-[[package]]
+-name = "itoa"
+-version = "1.0.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
+-
+-[[package]]
+-name = "libc"
+-version = "0.2.153"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9c198f91728a82281a64e1f4f9eeb25d82cb32a5de251c6bd1b5154d63a8e7bd"
+-
+-[[package]]
+-name = "libz-sys"
+-version = "1.1.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5e143b5e666b2695d28f6bca6497720813f699c9602dd7f5cac91008b8ada7f9"
+-dependencies = [
+- "cc",
+- "libc",
+- "pkg-config",
+- "vcpkg",
+-]
+-
+-[[package]]
+-name = "linux-raw-sys"
+-version = "0.4.13"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "01cda141df6706de531b6c46c3a33ecca755538219bd484262fa09410c13539c"
+-
+-[[package]]
+-name = "log"
+-version = "0.4.21"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "90ed8c1e510134f979dbc4f070f87d4313098b704861a105fe34231c70a3901c"
+-
+-[[package]]
+-name = "memchr"
+-version = "2.7.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6c8640c5d730cb13ebd907d8d04b52f55ac9a2eec55b440c8892f40d56c76c1d"
+-
+-[[package]]
+-name = "nix-nar"
+-version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d5549158a8b179c4fcd06a19f4bcc557db60c9cbd6771add9563f46c8d0325b5"
+-dependencies = [
+- "camino",
+- "is_executable",
+- "symlink",
+- "thiserror",
+-]
+-
+-[[package]]
+-name = "once_cell"
+-version = "1.19.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3fdb12b2476b595f9358c5161aa467c2438859caa136dec86c26fdd2efe17b92"
+-
+-[[package]]
+-name = "openssl-probe"
+-version = "0.1.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ff011a302c396a5197692431fc1948019154afc178baf7d8e37367442a4601cf"
+-
+-[[package]]
+-name = "openssl-sys"
+-version = "0.9.102"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c597637d56fbc83893a35eb0dd04b2b8e7a50c91e64e9493e398b5df4fb45fa2"
+-dependencies = [
+- "cc",
+- "libc",
+- "pkg-config",
+- "vcpkg",
+-]
+-
+-[[package]]
+-name = "parking"
+-version = "2.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bb813b8af86854136c6922af0598d719255ecb2179515e6e7730d468f05c9cae"
+-
+-[[package]]
+-name = "percent-encoding"
+-version = "2.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e3148f5046208a5d56bcfc03053e3ca6334e51da8dfb19b6cdc8b306fae3283e"
+-
+-[[package]]
+-name = "pin-project"
+-version = "1.1.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b6bf43b791c5b9e34c3d182969b4abb522f9343702850a2e57f460d00d09b4b3"
+-dependencies = [
+- "pin-project-internal",
+-]
+-
+-[[package]]
+-name = "pin-project-internal"
+-version = "1.1.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2f38a4412a78282e09a2cf38d195ea5420d15ba0602cb375210efbc877243965"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "pin-project-lite"
+-version = "0.2.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bda66fc9667c18cb2758a2ac84d1167245054bcf85d5d1aaa6923f45801bdd02"
+-
+-[[package]]
+-name = "pkg-config"
+-version = "0.3.30"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d231b230927b5e4ad203db57bbcbee2802f6bce620b1e4a9024a07d94e2907ec"
+-
+-[[package]]
+-name = "polling"
+-version = "2.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4b2d323e8ca7996b3e23126511a523f7e62924d93ecd5ae73b333815b0eb3dce"
+-dependencies = [
+- "autocfg",
+- "bitflags 1.3.2",
+- "cfg-if",
+- "concurrent-queue",
+- "libc",
+- "log",
+- "pin-project-lite",
+- "windows-sys 0.48.0",
+-]
+-
+-[[package]]
+-name = "ppv-lite86"
+-version = "0.2.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
+-
+-[[package]]
+-name = "prefetch-npm-deps"
+-version = "0.1.0"
+-dependencies = [
+- "anyhow",
+- "backoff",
+- "data-encoding",
+- "digest",
+- "env_logger",
+- "isahc",
+- "log",
+- "nix-nar",
+- "rayon",
+- "serde",
+- "serde_json",
+- "sha1",
+- "sha2",
+- "tempfile",
+- "url",
+- "walkdir",
+-]
+-
+-[[package]]
+-name = "proc-macro2"
+-version = "1.0.81"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3d1597b0c024618f09a9c3b8655b7e430397a36d23fdafec26d6965e9eec3eba"
+-dependencies = [
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "quote"
+-version = "1.0.36"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0fa76aaf39101c457836aec0ce2316dbdc3ab723cdda1c6bd4e6ad4208acaca7"
+-dependencies = [
+- "proc-macro2",
+-]
+-
+-[[package]]
+-name = "rand"
+-version = "0.8.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
+-dependencies = [
+- "libc",
+- "rand_chacha",
+- "rand_core",
+-]
+-
+-[[package]]
+-name = "rand_chacha"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
+-dependencies = [
+- "ppv-lite86",
+- "rand_core",
+-]
+-
+-[[package]]
+-name = "rand_core"
+-version = "0.6.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+-dependencies = [
+- "getrandom",
+-]
+-
+-[[package]]
+-name = "rayon"
+-version = "1.10.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b418a60154510ca1a002a752ca9714984e21e4241e804d32555251faf8b78ffa"
+-dependencies = [
+- "either",
+- "rayon-core",
+-]
+-
+-[[package]]
+-name = "rayon-core"
+-version = "1.12.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1465873a3dfdaa8ae7cb14b4383657caab0b3e8a0aa9ae8e04b044854c8dfce2"
+-dependencies = [
+- "crossbeam-deque",
+- "crossbeam-utils",
+-]
+-
+-[[package]]
+-name = "regex"
+-version = "1.10.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c117dbdfde9c8308975b6a18d71f3f385c89461f7b3fb054288ecf2a2058ba4c"
+-dependencies = [
+- "aho-corasick",
+- "memchr",
+- "regex-automata",
+- "regex-syntax",
+-]
+-
+-[[package]]
+-name = "regex-automata"
+-version = "0.4.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "86b83b8b9847f9bf95ef68afb0b8e6cdb80f498442f5179a29fad448fcc1eaea"
+-dependencies = [
+- "aho-corasick",
+- "memchr",
+- "regex-syntax",
+-]
+-
+-[[package]]
+-name = "regex-syntax"
+-version = "0.8.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "adad44e29e4c806119491a7f06f03de4d1af22c3a680dd47f1e6e179439d1f56"
+-
+-[[package]]
+-name = "rustix"
+-version = "0.38.32"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65e04861e65f21776e67888bfbea442b3642beaa0138fdb1dd7a84a52dffdb89"
+-dependencies = [
+- "bitflags 2.5.0",
+- "errno",
+- "libc",
+- "linux-raw-sys",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "ryu"
+-version = "1.0.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e86697c916019a8588c99b5fac3cead74ec0b4b819707a682fd4d23fa0ce1ba1"
+-
+-[[package]]
+-name = "same-file"
+-version = "1.0.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
+-dependencies = [
+- "winapi-util",
+-]
+-
+-[[package]]
+-name = "schannel"
+-version = "0.1.23"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fbc91545643bcf3a0bbb6569265615222618bdf33ce4ffbbd13c4bbd4c093534"
+-dependencies = [
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "serde"
+-version = "1.0.198"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9846a40c979031340571da2545a4e5b7c4163bdae79b301d5f86d03979451fcc"
+-dependencies = [
+- "serde_derive",
+-]
+-
+-[[package]]
+-name = "serde_derive"
+-version = "1.0.198"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e88edab869b01783ba905e7d0153f9fc1a6505a96e4ad3018011eedb838566d9"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "serde_json"
+-version = "1.0.116"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3e17db7126d17feb94eb3fad46bf1a96b034e8aacbc2e775fe81505f8b0b2813"
+-dependencies = [
+- "itoa",
+- "ryu",
+- "serde",
+-]
+-
+-[[package]]
+-name = "sha1"
+-version = "0.10.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures",
+- "digest",
+-]
+-
+-[[package]]
+-name = "sha2"
+-version = "0.10.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "793db75ad2bcafc3ffa7c68b215fee268f537982cd901d132f89c6343f3a3dc8"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures",
+- "digest",
+-]
+-
+-[[package]]
+-name = "slab"
+-version = "0.4.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8f92a496fb766b417c996b9c5e57daf2f7ad3b0bebe1ccfca4856390e3d3bb67"
+-dependencies = [
+- "autocfg",
+-]
+-
+-[[package]]
+-name = "sluice"
+-version = "0.5.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6d7400c0eff44aa2fcb5e31a5f24ba9716ed90138769e4977a2ba6014ae63eb5"
+-dependencies = [
+- "async-channel",
+- "futures-core",
+- "futures-io",
+-]
+-
+-[[package]]
+-name = "socket2"
+-version = "0.5.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "05ffd9c0a93b7543e062e759284fcf5f5e3b098501104bfbdde4d404db792871"
+-dependencies = [
+- "libc",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "symlink"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a7973cce6668464ea31f176d85b13c7ab3bba2cb3b77a2ed26abd7801688010a"
+-
+-[[package]]
+-name = "syn"
+-version = "2.0.59"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4a6531ffc7b071655e4ce2e04bd464c4830bb585a61cabb96cf808f05172615a"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "tempfile"
+-version = "3.10.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "85b77fafb263dd9d05cbeac119526425676db3784113aa9295c88498cbf8bff1"
+-dependencies = [
+- "cfg-if",
+- "fastrand 2.0.2",
+- "rustix",
+- "windows-sys 0.52.0",
+-]
+-
+-[[package]]
+-name = "thiserror"
+-version = "1.0.58"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "03468839009160513471e86a034bb2c5c0e4baae3b43f79ffc55c4a5427b3297"
+-dependencies = [
+- "thiserror-impl",
+-]
+-
+-[[package]]
+-name = "thiserror-impl"
+-version = "1.0.58"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c61f3ba182994efc43764a46c018c347bc492c79f024e705f46567b418f6d4f7"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "tinyvec"
+-version = "1.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "87cc5ceb3875bb20c2890005a4e226a4651264a5c75edb2421b52861a0a0cb50"
+-dependencies = [
+- "tinyvec_macros",
+-]
+-
+-[[package]]
+-name = "tinyvec_macros"
+-version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
+-
+-[[package]]
+-name = "tracing"
+-version = "0.1.40"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c3523ab5a71916ccf420eebdf5521fcef02141234bbc0b8a49f2fdc4544364ef"
+-dependencies = [
+- "log",
+- "pin-project-lite",
+- "tracing-attributes",
+- "tracing-core",
+-]
+-
+-[[package]]
+-name = "tracing-attributes"
+-version = "0.1.27"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "34704c8d6ebcbc939824180af020566b01a7c01f80641264eba0999f6c2b6be7"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "tracing-core"
+-version = "0.1.32"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c06d3da6113f116aaee68e4d601191614c9053067f9ab7f6edbcb161237daa54"
+-dependencies = [
+- "once_cell",
+-]
+-
+-[[package]]
+-name = "tracing-futures"
+-version = "0.2.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "97d095ae15e245a057c8e8451bab9b3ee1e1f68e9ba2b4fbc18d0ac5237835f2"
+-dependencies = [
+- "pin-project",
+- "tracing",
+-]
+-
+-[[package]]
+-name = "typenum"
+-version = "1.17.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825"
+-
+-[[package]]
+-name = "unicode-bidi"
+-version = "0.3.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "08f95100a766bf4f8f28f90d77e0a5461bbdb219042e7679bebe79004fed8d75"
+-
+-[[package]]
+-name = "unicode-ident"
+-version = "1.0.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b"
+-
+-[[package]]
+-name = "unicode-normalization"
+-version = "0.1.23"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a56d1686db2308d901306f92a263857ef59ea39678a5458e7cb17f01415101f5"
+-dependencies = [
+- "tinyvec",
+-]
+-
+-[[package]]
+-name = "url"
+-version = "2.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "31e6302e3bb753d46e83516cae55ae196fc0c309407cf11ab35cc51a4c2a4633"
+-dependencies = [
+- "form_urlencoded",
+- "idna",
+- "percent-encoding",
+- "serde",
+-]
+-
+-[[package]]
+-name = "utf8parse"
+-version = "0.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "711b9620af191e0cdc7468a8d14e709c3dcdb115b36f838e601583af800a370a"
+-
+-[[package]]
+-name = "vcpkg"
+-version = "0.2.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+-
+-[[package]]
+-name = "version_check"
+-version = "0.9.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f"
+-
+-[[package]]
+-name = "waker-fn"
+-version = "1.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f3c4517f54858c779bbcbf228f4fca63d121bf85fbecb2dc578cdf4a39395690"
+-
+-[[package]]
+-name = "walkdir"
+-version = "2.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b"
+-dependencies = [
+- "same-file",
+- "winapi-util",
+-]
+-
+-[[package]]
+-name = "wasi"
+-version = "0.11.0+wasi-snapshot-preview1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423"
+-
+-[[package]]
+-name = "winapi"
+-version = "0.3.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+-dependencies = [
+- "winapi-i686-pc-windows-gnu",
+- "winapi-x86_64-pc-windows-gnu",
+-]
+-
+-[[package]]
+-name = "winapi-i686-pc-windows-gnu"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+-
+-[[package]]
+-name = "winapi-util"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f29e6f9198ba0d26b4c9f07dbe6f9ed633e1f3d5b8b414090084349e46a52596"
+-dependencies = [
+- "winapi",
+-]
+-
+-[[package]]
+-name = "winapi-x86_64-pc-windows-gnu"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+-
+-[[package]]
+-name = "windows-sys"
+-version = "0.48.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "677d2418bec65e3338edb076e806bc1ec15693c5d0104683f2efe857f61056a9"
+-dependencies = [
+- "windows-targets 0.48.5",
+-]
+-
+-[[package]]
+-name = "windows-sys"
+-version = "0.52.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
+-dependencies = [
+- "windows-targets 0.52.5",
+-]
+-
+-[[package]]
+-name = "windows-targets"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9a2fa6e2155d7247be68c096456083145c183cbbbc2764150dda45a87197940c"
+-dependencies = [
+- "windows_aarch64_gnullvm 0.48.5",
+- "windows_aarch64_msvc 0.48.5",
+- "windows_i686_gnu 0.48.5",
+- "windows_i686_msvc 0.48.5",
+- "windows_x86_64_gnu 0.48.5",
+- "windows_x86_64_gnullvm 0.48.5",
+- "windows_x86_64_msvc 0.48.5",
+-]
+-
+-[[package]]
+-name = "windows-targets"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6f0713a46559409d202e70e28227288446bf7841d3211583a4b53e3f6d96e7eb"
+-dependencies = [
+- "windows_aarch64_gnullvm 0.52.5",
+- "windows_aarch64_msvc 0.52.5",
+- "windows_i686_gnu 0.52.5",
+- "windows_i686_gnullvm",
+- "windows_i686_msvc 0.52.5",
+- "windows_x86_64_gnu 0.52.5",
+- "windows_x86_64_gnullvm 0.52.5",
+- "windows_x86_64_msvc 0.52.5",
+-]
+-
+-[[package]]
+-name = "windows_aarch64_gnullvm"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2b38e32f0abccf9987a4e3079dfb67dcd799fb61361e53e2882c3cbaf0d905d8"
+-
+-[[package]]
+-name = "windows_aarch64_gnullvm"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7088eed71e8b8dda258ecc8bac5fb1153c5cffaf2578fc8ff5d61e23578d3263"
+-
+-[[package]]
+-name = "windows_aarch64_msvc"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dc35310971f3b2dbbf3f0690a219f40e2d9afcf64f9ab7cc1be722937c26b4bc"
+-
+-[[package]]
+-name = "windows_aarch64_msvc"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9985fd1504e250c615ca5f281c3f7a6da76213ebd5ccc9561496568a2752afb6"
+-
+-[[package]]
+-name = "windows_i686_gnu"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a75915e7def60c94dcef72200b9a8e58e5091744960da64ec734a6c6e9b3743e"
+-
+-[[package]]
+-name = "windows_i686_gnu"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "88ba073cf16d5372720ec942a8ccbf61626074c6d4dd2e745299726ce8b89670"
+-
+-[[package]]
+-name = "windows_i686_gnullvm"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "87f4261229030a858f36b459e748ae97545d6f1ec60e5e0d6a3d32e0dc232ee9"
+-
+-[[package]]
+-name = "windows_i686_msvc"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8f55c233f70c4b27f66c523580f78f1004e8b5a8b659e05a4eb49d4166cca406"
+-
+-[[package]]
+-name = "windows_i686_msvc"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "db3c2bf3d13d5b658be73463284eaf12830ac9a26a90c717b7f771dfe97487bf"
+-
+-[[package]]
+-name = "windows_x86_64_gnu"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "53d40abd2583d23e4718fddf1ebec84dbff8381c07cae67ff7768bbf19c6718e"
+-
+-[[package]]
+-name = "windows_x86_64_gnu"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4e4246f76bdeff09eb48875a0fd3e2af6aada79d409d33011886d3e1581517d9"
+-
+-[[package]]
+-name = "windows_x86_64_gnullvm"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0b7b52767868a23d5bab768e390dc5f5c55825b6d30b86c844ff2dc7414044cc"
+-
+-[[package]]
+-name = "windows_x86_64_gnullvm"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "852298e482cd67c356ddd9570386e2862b5673c85bd5f88df9ab6802b334c596"
+-
+-[[package]]
+-name = "windows_x86_64_msvc"
+-version = "0.48.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ed94fce61571a4006852b7389a063ab983c02eb1bb37b47f8272ce92d06d9538"
+-
+-[[package]]
+-name = "windows_x86_64_msvc"
+-version = "0.52.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bec47e5bfd1bff0eeaf6d8b485cc1074891a197ab4225d504cb7a1ab88b02bf0"
+diff --git a/pkgs/build-support/node/fetch-npm-deps/Cargo.toml b/pkgs/build-support/node/fetch-npm-deps/Cargo.toml
+deleted file mode 100644
+index dcb7e28a49dd..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/Cargo.toml
++++ /dev/null
+@@ -1,24 +0,0 @@
+-[package]
+-name = "prefetch-npm-deps"
+-version = "0.1.0"
+-edition = "2021"
+-
+-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+-
+-[dependencies]
+-anyhow = "1.0.82"
+-backoff = "0.4.0"
+-data-encoding = "2.5.0"
+-digest = "0.10.7"
+-env_logger = "0.11.3"
+-isahc = { version = "1.7.2", default_features = false }
+-log = "0.4.21"
+-nix-nar = "0.3.0"
+-rayon = "1.10.0"
+-serde = { version = "1.0.198", features = ["derive"] }
+-serde_json = "1.0.116"
+-sha1 = "0.10.6"
+-sha2 = "0.10.8"
+-tempfile = "3.10.1"
+-url = { version = "2.5.0", features = ["serde"] }
+-walkdir = "2.5.0"
+diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
+deleted file mode 100644
+index d5c67dbca65e..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/default.nix
++++ /dev/null
+@@ -1,294 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  rustPlatform,
+-  makeWrapper,
+-  pkg-config,
+-  curl,
+-  gnutar,
+-  gzip,
+-  testers,
+-  fetchurl,
+-  cacert,
+-  prefetch-npm-deps,
+-  fetchNpmDeps,
+-  config,
+-}:
+-
+-{
+-  prefetch-npm-deps = rustPlatform.buildRustPackage {
+-    pname = "prefetch-npm-deps";
+-    version = (lib.importTOML ./Cargo.toml).package.version;
+-
+-    src = lib.cleanSourceWith {
+-      src = ./.;
+-      filter =
+-        name: type:
+-        let
+-          name' = baseNameOf name;
+-        in
+-        name' != "default.nix" && name' != "target";
+-    };
+-
+-    cargoLock.lockFile = ./Cargo.lock;
+-
+-    nativeBuildInputs = [
+-      makeWrapper
+-      pkg-config
+-    ];
+-    buildInputs = [ curl ];
+-
+-    postInstall = ''
+-      wrapProgram "$out/bin/prefetch-npm-deps" --prefix PATH : ${
+-        lib.makeBinPath [
+-          gnutar
+-          gzip
+-        ]
+-      }
+-    '';
+-
+-    passthru.tests =
+-      let
+-        makeTestSrc =
+-          { name, src }:
+-          stdenvNoCC.mkDerivation {
+-            name = "${name}-src";
+-
+-            inherit src;
+-
+-            buildCommand = ''
+-              mkdir -p $out
+-              cp $src $out/package-lock.json
+-            '';
+-          };
+-
+-        makeTest =
+-          {
+-            name,
+-            src,
+-            hash,
+-            forceGitDeps ? false,
+-            forceEmptyCache ? false,
+-            npmRegistryOverridesString ? "{}",
+-          }:
+-          testers.invalidateFetcherByDrvHash fetchNpmDeps {
+-            inherit
+-              name
+-              hash
+-              forceGitDeps
+-              forceEmptyCache
+-              npmRegistryOverridesString
+-              ;
+-
+-            src = makeTestSrc { inherit name src; };
+-          };
+-      in
+-      {
+-        lockfileV1 = makeTest {
+-          name = "lockfile-v1";
+-
+-          src = fetchurl {
+-            url = "https://raw.githubusercontent.com/jellyfin/jellyfin-web/v10.8.4/package-lock.json";
+-            hash = "sha256-uQmc+S+V1co1Rfc4d82PpeXjmd1UqdsG492ADQFcZGA=";
+-          };
+-
+-          hash = "sha256-wca1QvxUw3OrLStfYN9Co6oVBR1LbfcNUKlDqvObps4=";
+-        };
+-
+-        lockfileV2 = makeTest {
+-          name = "lockfile-v2";
+-
+-          src = fetchurl {
+-            url = "https://raw.githubusercontent.com/jesec/flood/v4.7.0/package-lock.json";
+-            hash = "sha256-qS29tq5QPnGxV+PU40VgMAtdwVLtLyyhG2z9GMeYtC4=";
+-          };
+-
+-          hash = "sha256-tuEfyePwlOy2/mOPdXbqJskO6IowvAP4DWg8xSZwbJw=";
+-        };
+-
+-        hashPrecedence = makeTest {
+-          name = "hash-precedence";
+-
+-          src = fetchurl {
+-            url = "https://raw.githubusercontent.com/matrix-org/matrix-appservice-irc/0.34.0/package-lock.json";
+-            hash = "sha256-1+0AQw9EmbHiMPA/H8OP8XenhrkhLRYBRhmd1cNPFjk=";
+-          };
+-
+-          hash = "sha256-oItUls7AXcCECuyA+crQO6B0kv4toIr8pBubNwB7kAM=";
+-        };
+-
+-        hostedGitDeps = makeTest {
+-          name = "hosted-git-deps";
+-
+-          src = fetchurl {
+-            url = "https://cyberchaos.dev/yuka/trainsearch/-/raw/e3cba6427e8ecfd843d0f697251ddaf5e53c2327/package-lock.json";
+-            hash = "sha256-X9mCwPqV5yP0S2GonNvpYnLSLJMd/SUIked+hMRxDpA=";
+-          };
+-
+-          hash = "sha256-tEdElWJ+KBTxBobzXBpPopQSwK2usGW/it1+yfbVzBw=";
+-        };
+-
+-        linkDependencies = makeTest {
+-          name = "link-dependencies";
+-
+-          src = fetchurl {
+-            url = "https://raw.githubusercontent.com/evcc-io/evcc/0.106.3/package-lock.json";
+-            hash = "sha256-6ZTBMyuyPP/63gpQugggHhKVup6OB4hZ2rmSvPJ0yEs=";
+-          };
+-
+-          hash = "sha256-VzQhArHoznYSXUT7l9HkJV4yoSOmoP8eYTLel1QwmB4=";
+-        };
+-
+-        # This package has no resolved deps whatsoever, which will not actually work but does test the forceEmptyCache option.
+-        emptyCache = makeTest {
+-          name = "empty-cache";
+-
+-          src = fetchurl {
+-            url = "https://raw.githubusercontent.com/bufbuild/protobuf-es/v1.2.1/package-lock.json";
+-            hash = "sha256-UdBUEb4YRHsbvyjymIyjemJEiaI9KQRirqt+SFSK0wA=";
+-          };
+-
+-          hash = "sha256-Cdv40lQjRszzJtJydZt25uYfcJVeJGwH54A+agdH9wI=";
+-
+-          forceEmptyCache = true;
+-        };
+-
+-        # This package contains both hosted Git shorthand, and a bundled dependency that happens to override an existing one.
+-        etherpadLite1818 = makeTest {
+-          name = "etherpad-lite-1.8.18";
+-
+-          src = fetchurl {
+-            url = "https://raw.githubusercontent.com/ether/etherpad-lite/1.8.18/src/package-lock.json";
+-            hash = "sha256-1fGNxYJi1I4cXK/jinNG+Y6tPEOhP3QAqWOBEQttS9E=";
+-          };
+-
+-          hash = "sha256-+KA8/orSBJ4EhuSyQO8IKSxsN/FAsYU3lOzq+awuxNQ=";
+-
+-          forceGitDeps = true;
+-        };
+-
+-        # This package has a lockfile v1 git dependency with no `dependencies` attribute, since it semantically has no dependencies.
+-        jitsiMeet9111 = makeTest {
+-          name = "jitsi-meet-9111";
+-
+-          src = fetchurl {
+-            url = "https://raw.githubusercontent.com/jitsi/jitsi-meet/stable/jitsi-meet_9111/package-lock.json";
+-            hash = "sha256-NU+eQD4WZ4BMur8uX79uk8wUPsZvIT02KhPWHTmaihk=";
+-          };
+-
+-          hash = "sha256-FhxlJ0HdJMPiWe7+n1HaGLWOr/2HJEPwiS65uqXZM8Y=";
+-        };
+-
+-        # Test that npmRegistryOverrides work
+-        npmRegistryOverrides = makeTest {
+-          name = "npm-registry-overrides";
+-
+-          src = fetchurl {
+-            url = "https://cyberchaos.dev/yuka/trainsearch/-/raw/e3cba6427e8ecfd843d0f697251ddaf5e53c2327/package-lock.json";
+-            postFetch = "sed -i 's/registry.npmjs.org/broken.link/' $out";
+-            hash = "sha256-Qo24ei1d9Ql4zCLjQJ04zVgS4qhBUpew9NZrhrsBds4=";
+-          };
+-
+-          npmRegistryOverridesString = builtins.toJSON {
+-            "broken.link" = "https://registry.npmjs.org";
+-          };
+-
+-          hash = "sha256-QGObVDd9qVtf/U78+ayP6RHVWsU+HXhg70BFblQ1PZs=";
+-        };
+-      };
+-
+-    meta = {
+-      description = "Prefetch dependencies from npm (for use with `fetchNpmDeps`)";
+-      mainProgram = "prefetch-npm-deps";
+-      maintainers = with lib.maintainers; [ winter ];
+-      license = lib.licenses.mit;
+-    };
+-  };
+-
+-  fetchNpmDeps =
+-    {
+-      name ? "npm-deps",
+-      hash ? "",
+-      forceGitDeps ? false,
+-      forceEmptyCache ? false,
+-      nativeBuildInputs ? [ ],
+-      # A string with a JSON attrset specifying registry mirrors, for example
+-      #   {"registry.example.org": "my-mirror.local/registry.example.org"}
+-      npmRegistryOverridesString ? config.npmRegistryOverridesString,
+-      ...
+-    }@args:
+-    let
+-      hash_ =
+-        if hash != "" then
+-          {
+-            outputHash = hash;
+-          }
+-        else
+-          {
+-            outputHash = "";
+-            outputHashAlgo = "sha256";
+-          };
+-
+-      forceGitDeps_ = lib.optionalAttrs forceGitDeps { FORCE_GIT_DEPS = true; };
+-      forceEmptyCache_ = lib.optionalAttrs forceEmptyCache { FORCE_EMPTY_CACHE = true; };
+-    in
+-    stdenvNoCC.mkDerivation (
+-      args
+-      // {
+-        inherit name;
+-
+-        nativeBuildInputs = nativeBuildInputs ++ [ prefetch-npm-deps ];
+-
+-        buildPhase = ''
+-          runHook preBuild
+-
+-          if [[ -f npm-shrinkwrap.json ]]; then
+-            local -r srcLockfile="npm-shrinkwrap.json"
+-          elif [[ -f package-lock.json ]]; then
+-            local -r srcLockfile="package-lock.json"
+-          else
+-            echo
+-            echo "ERROR: No lock file!"
+-            echo
+-            echo "package-lock.json or npm-shrinkwrap.json is required to make sure"
+-            echo "that npmDepsHash doesn't change when packages are updated on npm."
+-            echo
+-            echo "Hint: You can copy a vendored package-lock.json file via postPatch."
+-            echo
+-
+-            exit 1
+-          fi
+-
+-          prefetch-npm-deps $srcLockfile $out
+-
+-          runHook postBuild
+-        '';
+-
+-        dontInstall = true;
+-
+-        # NIX_NPM_TOKENS environment variable should be a JSON mapping in the shape of:
+-        # `{ "registry.example.com": "example-registry-bearer-token", ... }`
+-        impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_TOKENS" ];
+-
+-        NIX_NPM_REGISTRY_OVERRIDES = npmRegistryOverridesString;
+-
+-        SSL_CERT_FILE =
+-          if
+-            (
+-              hash_.outputHash == ""
+-              || hash_.outputHash == lib.fakeSha256
+-              || hash_.outputHash == lib.fakeSha512
+-              || hash_.outputHash == lib.fakeHash
+-            )
+-          then
+-            "${cacert}/etc/ssl/certs/ca-bundle.crt"
+-          else
+-            "/no-cert-file.crt";
+-
+-        outputHashMode = "recursive";
+-      }
+-      // hash_
+-      // forceGitDeps_
+-      // forceEmptyCache_
+-    );
+-}
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/cacache.rs b/pkgs/build-support/node/fetch-npm-deps/src/cacache.rs
+deleted file mode 100644
+index 403c909dee11..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/src/cacache.rs
++++ /dev/null
+@@ -1,128 +0,0 @@
+-use data_encoding::BASE64;
+-use digest::{Digest, Update};
+-use serde::{Deserialize, Serialize};
+-use sha1::Sha1;
+-use sha2::{Sha256, Sha512};
+-use std::{
+-    fmt::Write as FmtWrite,
+-    fs::{self, File},
+-    io::Write,
+-    path::PathBuf,
+-};
+-use url::Url;
+-
+-#[allow(clippy::struct_field_names)]
+-#[derive(Serialize, Deserialize)]
+-pub(super) struct Key {
+-    pub(super) key: String,
+-    pub(super) integrity: String,
+-    pub(super) time: u8,
+-    pub(super) size: usize,
+-    pub(super) metadata: Metadata,
+-}
+-
+-#[derive(Serialize, Deserialize)]
+-pub(super) struct Metadata {
+-    pub(super) url: Url,
+-    pub(super) options: Options,
+-}
+-
+-#[derive(Serialize, Deserialize)]
+-pub(super) struct Options {
+-    pub(super) compress: bool,
+-}
+-
+-pub struct Cache(PathBuf);
+-
+-fn push_hash_segments(path: &mut PathBuf, hash: &str) {
+-    path.push(&hash[0..2]);
+-    path.push(&hash[2..4]);
+-    path.push(&hash[4..]);
+-}
+-
+-impl Cache {
+-    pub fn new(path: PathBuf) -> Cache {
+-        Cache(path)
+-    }
+-
+-    pub fn init(&self) -> anyhow::Result<()> {
+-        fs::create_dir_all(self.0.join("content-v2"))?;
+-        fs::create_dir_all(self.0.join("index-v5"))?;
+-
+-        Ok(())
+-    }
+-
+-    pub fn put(
+-        &self,
+-        key: String,
+-        url: Url,
+-        data: &[u8],
+-        integrity: Option<String>,
+-    ) -> anyhow::Result<()> {
+-        let (algo, hash, integrity) = if let Some(integrity) = integrity {
+-            let (algo, hash) = integrity
+-                .split_once('-')
+-                .expect("hash should be SRI format");
+-
+-            (algo.to_string(), BASE64.decode(hash.as_bytes())?, integrity)
+-        } else {
+-            let hash = Sha512::new().chain(data).finalize();
+-
+-            (
+-                String::from("sha512"),
+-                hash.to_vec(),
+-                format!("sha512-{}", BASE64.encode(&hash)),
+-            )
+-        };
+-
+-        let content_path = {
+-            let mut p = self.0.join("content-v2");
+-
+-            p.push(algo);
+-
+-            push_hash_segments(
+-                &mut p,
+-                &hash.into_iter().fold(String::new(), |mut out, n| {
+-                    let _ = write!(out, "{n:02x}");
+-                    out
+-                }),
+-            );
+-
+-            p
+-        };
+-
+-        fs::create_dir_all(content_path.parent().unwrap())?;
+-
+-        fs::write(content_path, data)?;
+-
+-        let index_path = {
+-            let mut p = self.0.join("index-v5");
+-
+-            push_hash_segments(
+-                &mut p,
+-                &format!("{:x}", Sha256::new().chain(&key).finalize()),
+-            );
+-
+-            p
+-        };
+-
+-        fs::create_dir_all(index_path.parent().unwrap())?;
+-
+-        let data = serde_json::to_string(&Key {
+-            key,
+-            integrity,
+-            time: 0,
+-            size: data.len(),
+-            metadata: Metadata {
+-                url,
+-                options: Options { compress: true },
+-            },
+-        })?;
+-
+-        let mut file = File::options().append(true).create(true).open(index_path)?;
+-
+-        write!(file, "{:x}\t{data}", Sha1::new().chain(&data).finalize())?;
+-
+-        Ok(())
+-    }
+-}
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/main.rs b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
+deleted file mode 100644
+index 8cc8708211dc..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/src/main.rs
++++ /dev/null
+@@ -1,427 +0,0 @@
+-#![warn(clippy::pedantic)]
+-
+-use crate::cacache::{Cache, Key};
+-use anyhow::{anyhow, bail};
+-use rayon::prelude::*;
+-use serde_json::{Map, Value};
+-use std::{
+-    collections::HashMap,
+-    env, fs,
+-    path::{Path, PathBuf},
+-    process,
+-};
+-use tempfile::tempdir;
+-use url::Url;
+-use walkdir::WalkDir;
+-
+-mod cacache;
+-mod parse;
+-mod util;
+-
+-fn cache_map_path() -> Option<PathBuf> {
+-    env::var_os("CACHE_MAP_PATH").map(PathBuf::from)
+-}
+-
+-/// `fixup_lockfile` rewrites `integrity` hashes to match cache and removes the `integrity` field from Git dependencies.
+-///
+-/// Sometimes npm has multiple instances of a given `resolved` URL that have different types of `integrity` hashes (e.g. SHA-1
+-/// and SHA-512) in the lockfile. Given we only cache one version of these, the `integrity` field must be normalized to the hash
+-/// we cache as (which is the strongest available one).
+-///
+-/// Git dependencies from specific providers can be retrieved from those providers' automatic tarball features.
+-/// When these dependencies are specified with a commit identifier, npm generates a tarball, and inserts the integrity hash of that
+-/// tarball into the lockfile.
+-///
+-/// Thus, we remove this hash, to replace it with our own determinstic copies of dependencies from hosted Git providers.
+-///
+-/// If no fixups were performed, `None` is returned and the lockfile structure should be left as-is. If fixups were performed, the
+-/// `dependencies` key in v2 lockfiles designed for backwards compatibility with v1 parsers is removed because of inconsistent data.
+-fn fixup_lockfile(
+-    mut lock: Map<String, Value>,
+-    cache: &Option<HashMap<String, String>>,
+-) -> anyhow::Result<Option<Map<String, Value>>> {
+-    let mut fixed = false;
+-
+-    match lock
+-        .get("lockfileVersion")
+-        .ok_or_else(|| anyhow!("couldn't get lockfile version"))?
+-        .as_i64()
+-        .ok_or_else(|| anyhow!("lockfile version isn't an int"))?
+-    {
+-        1 => fixup_v1_deps(
+-            lock.get_mut("dependencies")
+-                .unwrap()
+-                .as_object_mut()
+-                .unwrap(),
+-            cache,
+-            &mut fixed,
+-        ),
+-        2 | 3 => {
+-            for package in lock
+-                .get_mut("packages")
+-                .ok_or_else(|| anyhow!("couldn't get packages"))?
+-                .as_object_mut()
+-                .ok_or_else(|| anyhow!("packages isn't a map"))?
+-                .values_mut()
+-            {
+-                if let Some(Value::String(resolved)) = package.get("resolved") {
+-                    if let Some(Value::String(integrity)) = package.get("integrity") {
+-                        if resolved.starts_with("git+") {
+-                            fixed = true;
+-
+-                            package
+-                                .as_object_mut()
+-                                .ok_or_else(|| anyhow!("package isn't a map"))?
+-                                .remove("integrity");
+-                        } else if let Some(cache_hashes) = cache {
+-                            let cache_hash = cache_hashes
+-                                .get(resolved)
+-                                .expect("dependency should have a hash");
+-
+-                            if integrity != cache_hash {
+-                                fixed = true;
+-
+-                                *package
+-                                    .as_object_mut()
+-                                    .ok_or_else(|| anyhow!("package isn't a map"))?
+-                                    .get_mut("integrity")
+-                                    .unwrap() = Value::String(cache_hash.clone());
+-                            }
+-                        }
+-                    }
+-                }
+-            }
+-
+-            if fixed {
+-                lock.remove("dependencies");
+-            }
+-        }
+-        v => bail!("unsupported lockfile version {v}"),
+-    }
+-
+-    if fixed {
+-        Ok(Some(lock))
+-    } else {
+-        Ok(None)
+-    }
+-}
+-
+-// Recursive helper to fixup v1 lockfile deps
+-fn fixup_v1_deps(
+-    dependencies: &mut Map<String, Value>,
+-    cache: &Option<HashMap<String, String>>,
+-    fixed: &mut bool,
+-) {
+-    for dep in dependencies.values_mut() {
+-        if let Some(Value::String(resolved)) = dep
+-            .as_object()
+-            .expect("v1 dep must be object")
+-            .get("resolved")
+-        {
+-            if let Some(Value::String(integrity)) = dep
+-                .as_object()
+-                .expect("v1 dep must be object")
+-                .get("integrity")
+-            {
+-                if resolved.starts_with("git+ssh://") {
+-                    *fixed = true;
+-
+-                    dep.as_object_mut()
+-                        .expect("v1 dep must be object")
+-                        .remove("integrity");
+-                } else if let Some(cache_hashes) = cache {
+-                    let cache_hash = cache_hashes
+-                        .get(resolved)
+-                        .expect("dependency should have a hash");
+-
+-                    if integrity != cache_hash {
+-                        *fixed = true;
+-
+-                        *dep.as_object_mut()
+-                            .expect("v1 dep must be object")
+-                            .get_mut("integrity")
+-                            .unwrap() = Value::String(cache_hash.clone());
+-                    }
+-                }
+-            }
+-        }
+-
+-        if let Some(Value::Object(more_deps)) = dep.as_object_mut().unwrap().get_mut("dependencies")
+-        {
+-            fixup_v1_deps(more_deps, cache, fixed);
+-        }
+-    }
+-}
+-
+-fn map_cache() -> anyhow::Result<HashMap<Url, String>> {
+-    let mut hashes = HashMap::new();
+-
+-    let content_path = Path::new(&env::var_os("npmDeps").unwrap()).join("_cacache/index-v5");
+-
+-    for entry in WalkDir::new(content_path) {
+-        let entry = entry?;
+-
+-        if entry.file_type().is_file() {
+-            let content = fs::read_to_string(entry.path())?;
+-            let key: Key = serde_json::from_str(content.split_ascii_whitespace().nth(1).unwrap())?;
+-
+-            hashes.insert(key.metadata.url, key.integrity);
+-        }
+-    }
+-
+-    Ok(hashes)
+-}
+-
+-fn main() -> anyhow::Result<()> {
+-    env_logger::init();
+-
+-    let args = env::args().collect::<Vec<_>>();
+-
+-    if args.len() < 2 {
+-        println!("usage: {} <path/to/package-lock.json>", args[0]);
+-        println!();
+-        println!("Prefetches npm dependencies for usage by fetchNpmDeps.");
+-
+-        process::exit(1);
+-    }
+-
+-    if let Ok(jobs) = env::var("NIX_BUILD_CORES") {
+-        if !jobs.is_empty() {
+-            rayon::ThreadPoolBuilder::new()
+-                .num_threads(
+-                    jobs.parse()
+-                        .expect("NIX_BUILD_CORES must be a whole number"),
+-                )
+-                .build_global()
+-                .unwrap();
+-        }
+-    }
+-
+-    if args[1] == "--fixup-lockfile" {
+-        let lock = serde_json::from_str(&fs::read_to_string(&args[2])?)?;
+-
+-        let cache = cache_map_path()
+-            .map(|map_path| Ok::<_, anyhow::Error>(serde_json::from_slice(&fs::read(map_path)?)?))
+-            .transpose()?;
+-
+-        if let Some(fixed) = fixup_lockfile(lock, &cache)? {
+-            println!("Fixing lockfile");
+-
+-            fs::write(&args[2], serde_json::to_string(&fixed)?)?;
+-        }
+-
+-        return Ok(());
+-    } else if args[1] == "--map-cache" {
+-        let map = map_cache()?;
+-
+-        fs::write(
+-            cache_map_path().expect("CACHE_MAP_PATH environment variable must be set"),
+-            serde_json::to_string(&map)?,
+-        )?;
+-
+-        return Ok(());
+-    }
+-
+-    let lock_content = fs::read_to_string(&args[1])?;
+-
+-    let out_tempdir;
+-
+-    let (out, print_hash) = if let Some(path) = args.get(2) {
+-        (Path::new(path), false)
+-    } else {
+-        out_tempdir = tempdir()?;
+-
+-        (out_tempdir.path(), true)
+-    };
+-
+-    let packages = parse::lockfile(
+-        &lock_content,
+-        env::var("FORCE_GIT_DEPS").is_ok(),
+-        env::var("FORCE_EMPTY_CACHE").is_ok(),
+-    )?;
+-
+-    let cache = Cache::new(out.join("_cacache"));
+-    cache.init()?;
+-
+-    packages.into_par_iter().try_for_each(|package| {
+-        let tarball = package
+-            .tarball()
+-            .map_err(|e| anyhow!("couldn't fetch {} at {}: {e:?}", package.name, package.url))?;
+-        let integrity = package.integrity().map(ToString::to_string);
+-
+-        cache
+-            .put(
+-                format!("make-fetch-happen:request-cache:{}", package.url),
+-                package.url,
+-                &tarball,
+-                integrity,
+-            )
+-            .map_err(|e| anyhow!("couldn't insert cache entry for {}: {e:?}", package.name))?;
+-
+-        Ok::<_, anyhow::Error>(())
+-    })?;
+-
+-    fs::write(out.join("package-lock.json"), lock_content)?;
+-
+-    if print_hash {
+-        println!("{}", util::make_sri_hash(out)?);
+-    }
+-
+-    Ok(())
+-}
+-
+-#[cfg(test)]
+-mod tests {
+-    use std::collections::HashMap;
+-
+-    use super::fixup_lockfile;
+-    use serde_json::json;
+-
+-    #[test]
+-    fn lockfile_fixup() -> anyhow::Result<()> {
+-        let input = json!({
+-            "lockfileVersion": 2,
+-            "name": "foo",
+-            "packages": {
+-                "": {
+-
+-                },
+-                "foo": {
+-                    "resolved": "https://github.com/NixOS/nixpkgs",
+-                    "integrity": "sha1-aaa"
+-                },
+-                "bar": {
+-                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
+-                    "integrity": "sha512-aaa"
+-                },
+-                "foo-bad": {
+-                    "resolved": "foo",
+-                    "integrity": "sha1-foo"
+-                },
+-                "foo-good": {
+-                    "resolved": "foo",
+-                    "integrity": "sha512-foo"
+-                },
+-            }
+-        });
+-
+-        let expected = json!({
+-            "lockfileVersion": 2,
+-            "name": "foo",
+-            "packages": {
+-                "": {
+-
+-                },
+-                "foo": {
+-                    "resolved": "https://github.com/NixOS/nixpkgs",
+-                    "integrity": ""
+-                },
+-                "bar": {
+-                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
+-                },
+-                "foo-bad": {
+-                    "resolved": "foo",
+-                    "integrity": "sha512-foo"
+-                },
+-                "foo-good": {
+-                    "resolved": "foo",
+-                    "integrity": "sha512-foo"
+-                },
+-            }
+-        });
+-
+-        let mut hashes = HashMap::new();
+-
+-        hashes.insert(
+-            String::from("https://github.com/NixOS/nixpkgs"),
+-            String::new(),
+-        );
+-
+-        hashes.insert(
+-            String::from("git+ssh://git@github.com/NixOS/nixpkgs.git"),
+-            String::new(),
+-        );
+-
+-        hashes.insert(String::from("foo"), String::from("sha512-foo"));
+-
+-        assert_eq!(
+-            fixup_lockfile(input.as_object().unwrap().clone(), &Some(hashes))?,
+-            Some(expected.as_object().unwrap().clone())
+-        );
+-
+-        Ok(())
+-    }
+-
+-    #[test]
+-    fn lockfile_v1_fixup() -> anyhow::Result<()> {
+-        let input = json!({
+-            "lockfileVersion": 1,
+-            "name": "foo",
+-            "dependencies": {
+-                "foo": {
+-                    "resolved": "https://github.com/NixOS/nixpkgs",
+-                    "integrity": "sha512-aaa"
+-                },
+-                "foo-good": {
+-                    "resolved": "foo",
+-                    "integrity": "sha512-foo"
+-                },
+-                "bar": {
+-                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
+-                    "integrity": "sha512-bbb",
+-                    "dependencies": {
+-                        "foo-bad": {
+-                            "resolved": "foo",
+-                            "integrity": "sha1-foo"
+-                        },
+-                    },
+-                },
+-            }
+-        });
+-
+-        let expected = json!({
+-            "lockfileVersion": 1,
+-            "name": "foo",
+-            "dependencies": {
+-                "foo": {
+-                    "resolved": "https://github.com/NixOS/nixpkgs",
+-                    "integrity": ""
+-                },
+-                "foo-good": {
+-                    "resolved": "foo",
+-                    "integrity": "sha512-foo"
+-                },
+-                "bar": {
+-                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
+-                    "dependencies": {
+-                        "foo-bad": {
+-                            "resolved": "foo",
+-                            "integrity": "sha512-foo"
+-                        },
+-                    },
+-                },
+-            }
+-        });
+-
+-        let mut hashes = HashMap::new();
+-
+-        hashes.insert(
+-            String::from("https://github.com/NixOS/nixpkgs"),
+-            String::new(),
+-        );
+-
+-        hashes.insert(
+-            String::from("git+ssh://git@github.com/NixOS/nixpkgs.git"),
+-            String::new(),
+-        );
+-
+-        hashes.insert(String::from("foo"), String::from("sha512-foo"));
+-
+-        assert_eq!(
+-            fixup_lockfile(input.as_object().unwrap().clone(), &Some(hashes))?,
+-            Some(expected.as_object().unwrap().clone())
+-        );
+-
+-        Ok(())
+-    }
+-}
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
+deleted file mode 100644
+index 49bba8780c97..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
++++ /dev/null
+@@ -1,370 +0,0 @@
+-use anyhow::{anyhow, bail, Context};
+-use rayon::slice::ParallelSliceMut;
+-use serde::{
+-    de::{self, Visitor},
+-    Deserialize, Deserializer,
+-};
+-use std::{
+-    cmp::Ordering,
+-    collections::{HashMap, HashSet},
+-    fmt,
+-};
+-use url::Url;
+-
+-pub(super) fn packages(content: &str) -> anyhow::Result<Vec<Package>> {
+-    let lockfile: Lockfile = serde_json::from_str(content)?;
+-
+-    let mut packages = match lockfile.version {
+-        1 => {
+-            let initial_url = get_initial_url()?;
+-
+-            to_new_packages(lockfile.dependencies.unwrap_or_default(), &initial_url)?
+-        }
+-        2 | 3 => lockfile
+-            .packages
+-            .unwrap_or_default()
+-            .into_iter()
+-            .filter(|(n, p)| !n.is_empty() && matches!(p.resolved, Some(UrlOrString::Url(_))))
+-            .map(|(n, p)| Package { name: Some(n), ..p })
+-            .collect(),
+-        _ => bail!(
+-            "We don't support lockfile version {}, please file an issue.",
+-            lockfile.version
+-        ),
+-    };
+-
+-    packages.par_sort_by(|x, y| {
+-        x.resolved
+-            .partial_cmp(&y.resolved)
+-            .expect("resolved should be comparable")
+-            .then(
+-                // v1 lockfiles can contain multiple references to the same version of a package, with
+-                // different integrity values (e.g. a SHA-1 and a SHA-512 in one, but just a SHA-512 in another)
+-                y.integrity
+-                    .partial_cmp(&x.integrity)
+-                    .expect("integrity should be comparable"),
+-            )
+-    });
+-
+-    packages.dedup_by(|x, y| x.resolved == y.resolved);
+-
+-    Ok(packages)
+-}
+-
+-#[derive(Deserialize)]
+-struct Lockfile {
+-    #[serde(rename = "lockfileVersion")]
+-    version: u8,
+-    dependencies: Option<HashMap<String, OldPackage>>,
+-    packages: Option<HashMap<String, Package>>,
+-}
+-
+-#[derive(Deserialize)]
+-struct OldPackage {
+-    version: UrlOrString,
+-    #[serde(default)]
+-    bundled: bool,
+-    resolved: Option<UrlOrString>,
+-    integrity: Option<HashCollection>,
+-    dependencies: Option<HashMap<String, OldPackage>>,
+-}
+-
+-#[derive(Debug, Deserialize, PartialEq, Eq)]
+-pub(super) struct Package {
+-    #[serde(default)]
+-    pub(super) name: Option<String>,
+-    pub(super) resolved: Option<UrlOrString>,
+-    pub(super) integrity: Option<HashCollection>,
+-}
+-
+-#[derive(Debug, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
+-#[serde(untagged)]
+-pub(super) enum UrlOrString {
+-    Url(Url),
+-    String(String),
+-}
+-
+-impl fmt::Display for UrlOrString {
+-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        match self {
+-            UrlOrString::Url(url) => url.fmt(f),
+-            UrlOrString::String(string) => string.fmt(f),
+-        }
+-    }
+-}
+-
+-#[derive(Debug, PartialEq, Eq)]
+-pub struct HashCollection(HashSet<Hash>);
+-
+-impl HashCollection {
+-    pub fn from_str(s: impl AsRef<str>) -> anyhow::Result<HashCollection> {
+-        let hashes = s
+-            .as_ref()
+-            .split_ascii_whitespace()
+-            .map(Hash::new)
+-            .collect::<anyhow::Result<_>>()?;
+-
+-        Ok(HashCollection(hashes))
+-    }
+-
+-    pub fn into_best(self) -> Option<Hash> {
+-        self.0.into_iter().max()
+-    }
+-}
+-
+-impl PartialOrd for HashCollection {
+-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+-        let lhs = self.0.iter().max()?;
+-        let rhs = other.0.iter().max()?;
+-
+-        lhs.partial_cmp(rhs)
+-    }
+-}
+-
+-impl<'de> Deserialize<'de> for HashCollection {
+-    fn deserialize<D>(deserializer: D) -> Result<HashCollection, D::Error>
+-    where
+-        D: Deserializer<'de>,
+-    {
+-        deserializer.deserialize_string(HashCollectionVisitor)
+-    }
+-}
+-
+-struct HashCollectionVisitor;
+-
+-impl<'de> Visitor<'de> for HashCollectionVisitor {
+-    type Value = HashCollection;
+-
+-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+-        formatter.write_str("a single SRI hash or a collection of them (separated by spaces)")
+-    }
+-
+-    fn visit_str<E>(self, value: &str) -> Result<HashCollection, E>
+-    where
+-        E: de::Error,
+-    {
+-        HashCollection::from_str(value).map_err(E::custom)
+-    }
+-}
+-
+-#[derive(Clone, Debug, Deserialize, PartialEq, Eq, Hash)]
+-pub struct Hash(String);
+-
+-// Hash algorithms, in ascending preference.
+-const ALGOS: &[&str] = &["sha1", "sha512"];
+-
+-impl Hash {
+-    fn new(s: impl AsRef<str>) -> anyhow::Result<Hash> {
+-        let algo = s
+-            .as_ref()
+-            .split_once('-')
+-            .ok_or_else(|| anyhow!("expected SRI hash, got {:?}", s.as_ref()))?
+-            .0;
+-
+-        if ALGOS.iter().any(|&a| algo == a) {
+-            Ok(Hash(s.as_ref().to_string()))
+-        } else {
+-            Err(anyhow!("unknown hash algorithm {algo:?}"))
+-        }
+-    }
+-
+-    pub fn as_str(&self) -> &str {
+-        &self.0
+-    }
+-}
+-
+-impl fmt::Display for Hash {
+-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        self.as_str().fmt(f)
+-    }
+-}
+-
+-#[allow(clippy::non_canonical_partial_ord_impl)]
+-impl PartialOrd for Hash {
+-    fn partial_cmp(&self, other: &Hash) -> Option<Ordering> {
+-        let lhs = self.0.split_once('-')?.0;
+-        let rhs = other.0.split_once('-')?.0;
+-
+-        ALGOS
+-            .iter()
+-            .position(|&s| lhs == s)?
+-            .partial_cmp(&ALGOS.iter().position(|&s| rhs == s)?)
+-    }
+-}
+-
+-impl Ord for Hash {
+-    fn cmp(&self, other: &Hash) -> Ordering {
+-        self.partial_cmp(other).unwrap()
+-    }
+-}
+-
+-#[allow(clippy::case_sensitive_file_extension_comparisons)]
+-fn to_new_packages(
+-    old_packages: HashMap<String, OldPackage>,
+-    initial_url: &Url,
+-) -> anyhow::Result<Vec<Package>> {
+-    let mut new = Vec::new();
+-
+-    for (name, mut package) in old_packages {
+-        // In some cases, a bundled dependency happens to have the same version as a non-bundled one, causing
+-        // the bundled one without a URL to override the entry for the non-bundled instance, which prevents the
+-        // dependency from being downloaded.
+-        if package.bundled {
+-            continue;
+-        }
+-
+-        if let UrlOrString::Url(v) = &package.version {
+-            if v.scheme() == "npm" {
+-                if let Some(UrlOrString::Url(ref url)) = &package.resolved {
+-                    package.version = UrlOrString::Url(url.clone());
+-                }
+-            } else {
+-                for (scheme, host) in [
+-                    ("github", "github.com"),
+-                    ("bitbucket", "bitbucket.org"),
+-                    ("gitlab", "gitlab.com"),
+-                ] {
+-                    if v.scheme() == scheme {
+-                        package.version = {
+-                            let mut new_url = initial_url.clone();
+-
+-                            new_url.set_host(Some(host))?;
+-
+-                            if v.path().ends_with(".git") {
+-                                new_url.set_path(v.path());
+-                            } else {
+-                                new_url.set_path(&format!("{}.git", v.path()));
+-                            }
+-
+-                            new_url.set_fragment(v.fragment());
+-
+-                            UrlOrString::Url(new_url)
+-                        };
+-
+-                        break;
+-                    }
+-                }
+-            }
+-        }
+-
+-        new.push(Package {
+-            name: Some(name),
+-            resolved: if matches!(package.version, UrlOrString::Url(_)) {
+-                Some(package.version)
+-            } else {
+-                package.resolved
+-            },
+-            integrity: package.integrity,
+-        });
+-
+-        if let Some(dependencies) = package.dependencies {
+-            new.append(&mut to_new_packages(dependencies, initial_url)?);
+-        }
+-    }
+-
+-    Ok(new)
+-}
+-
+-fn get_initial_url() -> anyhow::Result<Url> {
+-    Url::parse("git+ssh://git@a.b").context("initial url should be valid")
+-}
+-
+-#[cfg(test)]
+-mod tests {
+-    use super::{
+-        get_initial_url, packages, to_new_packages, Hash, HashCollection, OldPackage, Package,
+-        UrlOrString,
+-    };
+-    use std::{
+-        cmp::Ordering,
+-        collections::{HashMap, HashSet},
+-    };
+-    use url::Url;
+-
+-    #[test]
+-    fn git_shorthand_v1() -> anyhow::Result<()> {
+-        let old = {
+-            let mut o = HashMap::new();
+-            o.insert(
+-                String::from("sqlite3"),
+-                OldPackage {
+-                    version: UrlOrString::Url(
+-                        Url::parse(
+-                            "github:mapbox/node-sqlite3#593c9d498be2510d286349134537e3bf89401c4a",
+-                        )
+-                        .unwrap(),
+-                    ),
+-                    bundled: false,
+-                    resolved: None,
+-                    integrity: None,
+-                    dependencies: None,
+-                },
+-            );
+-            o
+-        };
+-
+-        let initial_url = get_initial_url()?;
+-
+-        let new = to_new_packages(old, &initial_url)?;
+-
+-        assert_eq!(new.len(), 1, "new packages map should contain 1 value");
+-        assert_eq!(new[0], Package {
+-            name: Some(String::from("sqlite3")),
+-            resolved: Some(UrlOrString::Url(Url::parse("git+ssh://git@github.com/mapbox/node-sqlite3.git#593c9d498be2510d286349134537e3bf89401c4a").unwrap())),
+-            integrity: None
+-        });
+-
+-        Ok(())
+-    }
+-
+-    #[test]
+-    fn hash_preference() {
+-        assert_eq!(
+-            Hash(String::from("sha1-foo")).partial_cmp(&Hash(String::from("sha512-foo"))),
+-            Some(Ordering::Less)
+-        );
+-
+-        assert_eq!(
+-            HashCollection({
+-                let mut set = HashSet::new();
+-                set.insert(Hash(String::from("sha512-foo")));
+-                set.insert(Hash(String::from("sha1-bar")));
+-                set
+-            })
+-            .into_best(),
+-            Some(Hash(String::from("sha512-foo")))
+-        );
+-    }
+-
+-    #[test]
+-    fn parse_lockfile_correctly() {
+-        let packages = packages(
+-            r#"{
+-                "name": "node-ddr",
+-                "version": "1.0.0",
+-                "lockfileVersion": 1,
+-                "requires": true,
+-                "dependencies": {
+-                    "string-width-cjs": {
+-                        "version": "npm:string-width@4.2.3",
+-                        "resolved": "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz",
+-                        "integrity": "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==",
+-                        "requires": {
+-                            "emoji-regex": "^8.0.0",
+-                            "is-fullwidth-code-point": "^3.0.0",
+-                            "strip-ansi": "^6.0.1"
+-                        }
+-                    }
+-                }
+-            }"#).unwrap();
+-
+-        assert_eq!(packages.len(), 1);
+-        assert_eq!(
+-            packages[0].resolved,
+-            Some(UrlOrString::Url(
+-                Url::parse("https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz")
+-                    .unwrap()
+-            ))
+-        );
+-    }
+-}
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
+deleted file mode 100644
+index 0bca33f03915..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
++++ /dev/null
+@@ -1,353 +0,0 @@
+-use anyhow::{anyhow, bail, Context};
+-use lock::UrlOrString;
+-use log::{debug, info};
+-use rayon::prelude::*;
+-use serde_json::{Map, Value};
+-use std::{
+-    fs,
+-    io::Write,
+-    process::{Command, Stdio},
+-};
+-use tempfile::{tempdir, TempDir};
+-use url::Url;
+-
+-use crate::util;
+-
+-pub mod lock;
+-
+-pub fn lockfile(
+-    content: &str,
+-    force_git_deps: bool,
+-    force_empty_cache: bool,
+-) -> anyhow::Result<Vec<Package>> {
+-    debug!("parsing lockfile with contents:\n{content}");
+-
+-    let mut packages = lock::packages(content)
+-        .context("failed to extract packages from lockfile")?
+-        .into_par_iter()
+-        .map(|p| {
+-            let n = p.name.clone().unwrap();
+-
+-            Package::from_lock(p).with_context(|| format!("failed to parse data for {n}"))
+-        })
+-        .collect::<anyhow::Result<Vec<_>>>()?;
+-
+-    if packages.is_empty() && !force_empty_cache {
+-        bail!("No cacheable dependencies were found. Please inspect the upstream `package-lock.json` file and ensure that remote dependencies have `resolved` URLs and `integrity` hashes. If the lockfile is missing this data, attempt to get upstream to fix it via a tool like <https://github.com/jeslie0/npm-lockfile-fix>. If generating an empty cache is intentional and you would like to do it anyways, set `forceEmptyCache = true`.");
+-    }
+-
+-    let mut new = Vec::new();
+-
+-    for pkg in packages
+-        .iter()
+-        .filter(|p| matches!(p.specifics, Specifics::Git { .. }))
+-    {
+-        let dir = match &pkg.specifics {
+-            Specifics::Git { workdir } => workdir,
+-            Specifics::Registry { .. } => unimplemented!(),
+-        };
+-
+-        let path = dir.path().join("package");
+-
+-        info!("recursively parsing lockfile for {} at {path:?}", pkg.name);
+-
+-        let lockfile_contents = fs::read_to_string(path.join("package-lock.json"));
+-
+-        let package_json_path = path.join("package.json");
+-        let mut package_json: Map<String, Value> =
+-            serde_json::from_str(&fs::read_to_string(package_json_path)?)?;
+-
+-        if let Some(scripts) = package_json
+-            .get_mut("scripts")
+-            .and_then(Value::as_object_mut)
+-        {
+-            // https://github.com/npm/pacote/blob/272edc1bac06991fc5f95d06342334bbacfbaa4b/lib/git.js#L166-L172
+-            for typ in [
+-                "postinstall",
+-                "build",
+-                "preinstall",
+-                "install",
+-                "prepack",
+-                "prepare",
+-            ] {
+-                if scripts.contains_key(typ) && lockfile_contents.is_err() && !force_git_deps {
+-                    bail!("Git dependency {} contains install scripts, but has no lockfile, which is something that will probably break. Open an issue if you can't feasibly patch this dependency out, and we'll come up with a workaround.\nIf you'd like to attempt to try to use this dependency anyways, set `forceGitDeps = true`.", pkg.name);
+-                }
+-            }
+-        }
+-
+-        if let Ok(lockfile_contents) = lockfile_contents {
+-            new.append(&mut lockfile(
+-                &lockfile_contents,
+-                force_git_deps,
+-                // force_empty_cache is turned on here since recursively parsed lockfiles should be
+-                // allowed to have an empty cache without erroring by default
+-                true,
+-            )?);
+-        }
+-    }
+-
+-    packages.append(&mut new);
+-
+-    packages.par_sort_by(|x, y| {
+-        x.url
+-            .partial_cmp(&y.url)
+-            .expect("resolved should be comparable")
+-    });
+-
+-    packages.dedup_by(|x, y| x.url == y.url);
+-
+-    Ok(packages)
+-}
+-
+-#[derive(Debug)]
+-pub struct Package {
+-    pub name: String,
+-    pub url: Url,
+-    specifics: Specifics,
+-}
+-
+-#[derive(Debug)]
+-enum Specifics {
+-    Registry { integrity: lock::Hash },
+-    Git { workdir: TempDir },
+-}
+-
+-impl Package {
+-    fn from_lock(pkg: lock::Package) -> anyhow::Result<Package> {
+-        let mut resolved = match pkg
+-            .resolved
+-            .expect("at this point, packages should have URLs")
+-        {
+-            UrlOrString::Url(u) => u,
+-            UrlOrString::String(_) => panic!("at this point, all packages should have URLs"),
+-        };
+-
+-        let specifics = match get_hosted_git_url(&resolved)? {
+-            Some(hosted) => {
+-                let body = util::get_url_body_with_retry(&hosted)?;
+-
+-                let workdir = tempdir()?;
+-
+-                let tar_path = workdir.path().join("package");
+-
+-                fs::create_dir(&tar_path)?;
+-
+-                let mut cmd = Command::new("tar")
+-                    .args(["--extract", "--gzip", "--strip-components=1", "-C"])
+-                    .arg(&tar_path)
+-                    .stdin(Stdio::piped())
+-                    .spawn()?;
+-
+-                cmd.stdin.take().unwrap().write_all(&body)?;
+-
+-                let exit = cmd.wait()?;
+-
+-                if !exit.success() {
+-                    bail!(
+-                        "failed to extract tarball for {}: tar exited with status code {}",
+-                        pkg.name.unwrap(),
+-                        exit.code().unwrap()
+-                    );
+-                }
+-
+-                resolved = hosted;
+-
+-                Specifics::Git { workdir }
+-            }
+-            None => Specifics::Registry {
+-                integrity: pkg
+-                    .integrity
+-                    .expect("non-git dependencies should have associated integrity")
+-                    .into_best()
+-                    .expect("non-git dependencies should have non-empty associated integrity"),
+-            },
+-        };
+-
+-        Ok(Package {
+-            name: pkg.name.unwrap(),
+-            url: resolved,
+-            specifics,
+-        })
+-    }
+-
+-    pub fn tarball(&self) -> anyhow::Result<Vec<u8>> {
+-        match &self.specifics {
+-            Specifics::Registry { .. } => Ok(util::get_url_body_with_retry(&self.url)?),
+-            Specifics::Git { workdir } => Ok(Command::new("tar")
+-                .args([
+-                    "--sort=name",
+-                    "--mtime=@0",
+-                    "--owner=0",
+-                    "--group=0",
+-                    "--numeric-owner",
+-                    "--format=gnu",
+-                    "-I",
+-                    "gzip -n -9",
+-                    "--create",
+-                    "-C",
+-                ])
+-                .arg(workdir.path())
+-                .arg("package")
+-                .output()?
+-                .stdout),
+-        }
+-    }
+-
+-    pub fn integrity(&self) -> Option<&lock::Hash> {
+-        match &self.specifics {
+-            Specifics::Registry { integrity } => Some(integrity),
+-            Specifics::Git { .. } => None,
+-        }
+-    }
+-}
+-
+-#[allow(clippy::case_sensitive_file_extension_comparisons)]
+-fn get_hosted_git_url(url: &Url) -> anyhow::Result<Option<Url>> {
+-    if ["git", "git+ssh", "git+https", "ssh"].contains(&url.scheme()) {
+-        let mut s = url
+-            .path_segments()
+-            .ok_or_else(|| anyhow!("bad URL: {url}"))?;
+-
+-        let mut get_url = || match url.host_str()? {
+-            "github.com" => {
+-                let user = s.next()?;
+-                let mut project = s.next()?;
+-                let typ = s.next();
+-                let mut commit = s.next();
+-
+-                if typ.is_none() {
+-                    commit = url.fragment();
+-                } else if typ.is_some() && typ != Some("tree") {
+-                    return None;
+-                }
+-
+-                if project.ends_with(".git") {
+-                    project = project.strip_suffix(".git")?;
+-                }
+-
+-                let commit = commit.unwrap();
+-
+-                Some(
+-                    Url::parse(&format!(
+-                        "https://codeload.github.com/{user}/{project}/tar.gz/{commit}"
+-                    ))
+-                    .ok()?,
+-                )
+-            }
+-            "bitbucket.org" => {
+-                let user = s.next()?;
+-                let mut project = s.next()?;
+-                let aux = s.next();
+-
+-                if aux == Some("get") {
+-                    return None;
+-                }
+-
+-                if project.ends_with(".git") {
+-                    project = project.strip_suffix(".git")?;
+-                }
+-
+-                let commit = url.fragment()?;
+-
+-                Some(
+-                    Url::parse(&format!(
+-                        "https://bitbucket.org/{user}/{project}/get/{commit}.tar.gz"
+-                    ))
+-                    .ok()?,
+-                )
+-            }
+-            "gitlab.com" => {
+-                /* let path = &url.path()[1..];
+-
+-                if path.contains("/~/") || path.contains("/archive.tar.gz") {
+-                    return None;
+-                }
+-
+-                let user = s.next()?;
+-                let mut project = s.next()?;
+-
+-                if project.ends_with(".git") {
+-                    project = project.strip_suffix(".git")?;
+-                }
+-
+-                let commit = url.fragment()?;
+-
+-                Some(
+-                    Url::parse(&format!(
+-                    "https://gitlab.com/{user}/{project}/repository/archive.tar.gz?ref={commit}"
+-                ))
+-                    .ok()?,
+-                ) */
+-
+-                // lmao: https://github.com/npm/hosted-git-info/pull/109
+-                None
+-            }
+-            "git.sr.ht" => {
+-                let user = s.next()?;
+-                let mut project = s.next()?;
+-                let aux = s.next();
+-
+-                if aux == Some("archive") {
+-                    return None;
+-                }
+-
+-                if project.ends_with(".git") {
+-                    project = project.strip_suffix(".git")?;
+-                }
+-
+-                let commit = url.fragment()?;
+-
+-                Some(
+-                    Url::parse(&format!(
+-                        "https://git.sr.ht/{user}/{project}/archive/{commit}.tar.gz"
+-                    ))
+-                    .ok()?,
+-                )
+-            }
+-            _ => None,
+-        };
+-
+-        match get_url() {
+-            Some(u) => Ok(Some(u)),
+-            None => Err(anyhow!("This lockfile either contains a Git dependency with an unsupported host, or a malformed URL in the lockfile: {url}"))
+-        }
+-    } else {
+-        Ok(None)
+-    }
+-}
+-
+-#[cfg(test)]
+-mod tests {
+-    use super::get_hosted_git_url;
+-    use url::Url;
+-
+-    #[test]
+-    fn hosted_git_urls() {
+-        for (input, expected) in [
+-            (
+-                "git+ssh://git@github.com/castlabs/electron-releases.git#fc5f78d046e8d7cdeb66345a2633c383ab41f525",
+-                Some("https://codeload.github.com/castlabs/electron-releases/tar.gz/fc5f78d046e8d7cdeb66345a2633c383ab41f525"),
+-            ),
+-            (
+-                "git+ssh://bitbucket.org/foo/bar#branch",
+-                Some("https://bitbucket.org/foo/bar/get/branch.tar.gz")
+-            ),
+-            (
+-                "git+ssh://git.sr.ht/~foo/bar#branch",
+-                Some("https://git.sr.ht/~foo/bar/archive/branch.tar.gz")
+-            ),
+-        ] {
+-            assert_eq!(
+-                get_hosted_git_url(&Url::parse(input).unwrap()).unwrap(),
+-                expected.map(|u| Url::parse(u).unwrap())
+-            );
+-        }
+-
+-        assert!(
+-            get_hosted_git_url(&Url::parse("ssh://git@gitlab.com/foo/bar.git#fix/bug").unwrap())
+-                .is_err(),
+-            "GitLab URLs should be marked as invalid (lol)"
+-        );
+-    }
+-}
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/util.rs b/pkgs/build-support/node/fetch-npm-deps/src/util.rs
+deleted file mode 100644
+index 835f77a2f52c..000000000000
+--- a/pkgs/build-support/node/fetch-npm-deps/src/util.rs
++++ /dev/null
+@@ -1,115 +0,0 @@
+-use anyhow::bail;
+-use backoff::{retry, ExponentialBackoff};
+-use data_encoding::BASE64;
+-use digest::Digest;
+-use isahc::{
+-    config::{CaCertificate, Configurable, RedirectPolicy, SslOption},
+-    Body, Request, RequestExt,
+-};
+-use log::info;
+-use nix_nar::{Encoder, NarError};
+-use serde_json::{Map, Value};
+-use sha2::Sha256;
+-use std::{
+-    env,
+-    io::{self, Read},
+-    path::Path,
+-};
+-use url::Url;
+-
+-pub fn get_url(url: &Url) -> Result<Body, anyhow::Error> {
+-    let url_ = url.clone();
+-    let mut url = url.clone();
+-    // Respect NIX_NPM_REGISTRY_OVERRIDES environment variable, which should be a JSON mapping in the shape of:
+-    // `{ "registry.example.com": "my-registry.local", ... }`
+-    if let Some(host) = url.host_str() {
+-        if let Ok(npm_mirrors) = env::var("NIX_NPM_REGISTRY_OVERRIDES") {
+-            if let Ok(mirrors) = serde_json::from_str::<Map<String, Value>>(&npm_mirrors) {
+-                if let Some(mirror) = mirrors.get(host).and_then(serde_json::Value::as_str) {
+-                    let mirror_url = Url::parse(mirror)?;
+-                    url.set_path(&(mirror_url.path().to_owned() + url.path()));
+-                    url.set_host(Some(mirror_url.host_str().expect(format!("Mirror URL without host part: {mirror_url}").as_str())))?;
+-                    eprintln!("Replaced URL {url_} with {url}");
+-                }
+-            }
+-        }
+-    }
+-    let mut request = Request::get(url.as_str()).redirect_policy(RedirectPolicy::Limit(10));
+-
+-    // Respect SSL_CERT_FILE if environment variable exists
+-    if let Ok(ssl_cert_file) = env::var("SSL_CERT_FILE") {
+-        if Path::new(&ssl_cert_file).exists() {
+-            // When file exists, use it. NIX_SSL_CERT_FILE will still override.
+-            request = request.ssl_ca_certificate(CaCertificate::file(ssl_cert_file));
+-        } else if env::var("outputHash").is_ok() {
+-            // When file does not exist, assume we are downloading in a FOD and
+-            // therefore do not need to check certificates, since the output is
+-            // already hashed.
+-            request = request.ssl_options(SslOption::DANGER_ACCEPT_INVALID_CERTS);
+-        }
+-    }
+-
+-    // Respect NIX_NPM_TOKENS environment variable, which should be a JSON mapping in the shape of:
+-    // `{ "registry.example.com": "example-registry-bearer-token", ... }`
+-    if let Some(host) = url.host_str() {
+-        if let Ok(npm_tokens) = env::var("NIX_NPM_TOKENS") {
+-            if let Ok(tokens) = serde_json::from_str::<Map<String, Value>>(&npm_tokens) {
+-                if let Some(token) = tokens.get(host).and_then(serde_json::Value::as_str) {
+-                    info!("Found NPM token for {}. Adding authorization header to request.", host);
+-                    request = request.header("Authorization", format!("Bearer {token}"));
+-                }
+-            }
+-        }
+-    }
+-
+-    let res = request.body(())?.send()?;
+-    if !res.status().is_success() {
+-        if res.status().is_client_error() {
+-            bail!("Client error: {}", res.status());
+-        }
+-        if res.status().is_server_error() {
+-            bail!("Server error: {}", res.status());
+-        }
+-        bail!("{}", res.status());
+-    }
+-    Ok(res.into_body())
+-}
+-
+-pub fn get_url_body_with_retry(url: &Url) -> Result<Vec<u8>, anyhow::Error> {
+-    retry(ExponentialBackoff::default(), || {
+-        get_url(url)
+-            .and_then(|mut body| {
+-                let mut buf = Vec::new();
+-
+-                body.read_to_end(&mut buf)?;
+-
+-                Ok(buf)
+-            })
+-            .map_err(|err| match err.downcast_ref::<isahc::Error>() {
+-                Some(isahc_err) => {
+-                    if isahc_err.is_network() || isahc_err.is_timeout() {
+-                        backoff::Error::transient(err)
+-                    } else {
+-                        backoff::Error::permanent(err)
+-                    }
+-                }
+-                None => backoff::Error::permanent(err),
+-            })
+-    })
+-    .map_err(|backoff_err| match backoff_err {
+-        backoff::Error::Permanent(err)
+-        | backoff::Error::Transient {
+-            err,
+-            retry_after: _,
+-        } => err,
+-    })
+-}
+-
+-pub fn make_sri_hash(path: &Path) -> Result<String, NarError> {
+-    let mut encoder = Encoder::new(path)?;
+-    let mut hasher = Sha256::new();
+-
+-    io::copy(&mut encoder, &mut hasher)?;
+-
+-    Ok(format!("sha256-{}", BASE64.encode(&hasher.finalize())))
+-}
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/.gitignore b/pkgs/build-support/node/prefetch-npm-deps/.gitignore
+new file mode 100644
+index 000000000000..ea8c4bf7f35f
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/.gitignore
+@@ -0,0 +1 @@
++/target
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/Cargo.lock b/pkgs/build-support/node/prefetch-npm-deps/Cargo.lock
+new file mode 100644
+index 000000000000..dcabca0aeafd
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/Cargo.lock
+@@ -0,0 +1,1181 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 3
++
++[[package]]
++name = "aho-corasick"
++version = "1.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
++dependencies = [
++ "memchr",
++]
++
++[[package]]
++name = "anstream"
++version = "0.6.13"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d96bd03f33fe50a863e394ee9718a706f988b9079b20c3784fb726e7678b62fb"
++dependencies = [
++ "anstyle",
++ "anstyle-parse",
++ "anstyle-query",
++ "anstyle-wincon",
++ "colorchoice",
++ "utf8parse",
++]
++
++[[package]]
++name = "anstyle"
++version = "1.0.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8901269c6307e8d93993578286ac0edf7f195079ffff5ebdeea6a59ffb7e36bc"
++
++[[package]]
++name = "anstyle-parse"
++version = "0.2.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c75ac65da39e5fe5ab759307499ddad880d724eed2f6ce5b5e8a26f4f387928c"
++dependencies = [
++ "utf8parse",
++]
++
++[[package]]
++name = "anstyle-query"
++version = "1.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e28923312444cdd728e4738b3f9c9cac739500909bb3d3c94b43551b16517648"
++dependencies = [
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "anstyle-wincon"
++version = "3.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1cd54b81ec8d6180e24654d0b371ad22fc3dd083b6ff8ba325b72e00c87660a7"
++dependencies = [
++ "anstyle",
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "anyhow"
++version = "1.0.82"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f538837af36e6f6a9be0faa67f9a314f8119e4e4b5867c6ab40ed60360142519"
++
++[[package]]
++name = "async-channel"
++version = "1.9.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "81953c529336010edd6d8e358f886d9581267795c61b19475b71314bffa46d35"
++dependencies = [
++ "concurrent-queue",
++ "event-listener",
++ "futures-core",
++]
++
++[[package]]
++name = "autocfg"
++version = "1.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f1fdabc7756949593fe60f30ec81974b613357de856987752631dea1e3394c80"
++
++[[package]]
++name = "backoff"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b62ddb9cb1ec0a098ad4bbf9344d0713fa193ae1a80af55febcff2627b6a00c1"
++dependencies = [
++ "getrandom",
++ "instant",
++ "rand",
++]
++
++[[package]]
++name = "bitflags"
++version = "1.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
++
++[[package]]
++name = "bitflags"
++version = "2.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cf4b9d6a944f767f8e5e0db018570623c85f3d925ac718db4e06d0187adb21c1"
++
++[[package]]
++name = "block-buffer"
++version = "0.10.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
++dependencies = [
++ "generic-array",
++]
++
++[[package]]
++name = "bytes"
++version = "1.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "514de17de45fdb8dc022b1a7975556c53c86f9f0aa5f534b98977b171857c2c9"
++
++[[package]]
++name = "camino"
++version = "1.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c59e92b5a388f549b863a7bea62612c09f24c8393560709a54558a9abdfb3b9c"
++
++[[package]]
++name = "castaway"
++version = "0.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a2698f953def977c68f935bb0dfa959375ad4638570e969e2f1e9f433cbf1af6"
++
++[[package]]
++name = "cc"
++version = "1.0.94"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "17f6e324229dc011159fcc089755d1e2e216a90d43a7dea6853ca740b84f35e7"
++
++[[package]]
++name = "cfg-if"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
++
++[[package]]
++name = "colorchoice"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "acbf1af155f9b9ef647e42cdc158db4b64a1b61f743629225fde6f3e0be2a7c7"
++
++[[package]]
++name = "concurrent-queue"
++version = "2.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d16048cd947b08fa32c24458a22f5dc5e835264f689f4f5653210c69fd107363"
++dependencies = [
++ "crossbeam-utils",
++]
++
++[[package]]
++name = "cpufeatures"
++version = "0.2.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "53fe5e26ff1b7aef8bca9c6080520cfb8d9333c7568e1829cef191a9723e5504"
++dependencies = [
++ "libc",
++]
++
++[[package]]
++name = "crossbeam-deque"
++version = "0.8.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "613f8cc01fe9cf1a3eb3d7f488fd2fa8388403e97039e2f73692932e291a770d"
++dependencies = [
++ "crossbeam-epoch",
++ "crossbeam-utils",
++]
++
++[[package]]
++name = "crossbeam-epoch"
++version = "0.9.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e"
++dependencies = [
++ "crossbeam-utils",
++]
++
++[[package]]
++name = "crossbeam-utils"
++version = "0.8.19"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "248e3bacc7dc6baa3b21e405ee045c3047101a49145e7e9eca583ab4c2ca5345"
++
++[[package]]
++name = "crypto-common"
++version = "0.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
++dependencies = [
++ "generic-array",
++ "typenum",
++]
++
++[[package]]
++name = "curl"
++version = "0.4.46"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1e2161dd6eba090ff1594084e95fd67aeccf04382ffea77999ea94ed42ec67b6"
++dependencies = [
++ "curl-sys",
++ "libc",
++ "openssl-probe",
++ "openssl-sys",
++ "schannel",
++ "socket2",
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "curl-sys"
++version = "0.4.72+curl-8.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "29cbdc8314c447d11e8fd156dcdd031d9e02a7a976163e396b548c03153bc9ea"
++dependencies = [
++ "cc",
++ "libc",
++ "libz-sys",
++ "openssl-sys",
++ "pkg-config",
++ "vcpkg",
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "data-encoding"
++version = "2.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7e962a19be5cfc3f3bf6dd8f61eb50107f356ad6270fbb3ed41476571db78be5"
++
++[[package]]
++name = "digest"
++version = "0.10.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
++dependencies = [
++ "block-buffer",
++ "crypto-common",
++]
++
++[[package]]
++name = "either"
++version = "1.11.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a47c1c47d2f5964e29c61246e81db715514cd532db6b5116a25ea3c03d6780a2"
++
++[[package]]
++name = "env_filter"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a009aa4810eb158359dda09d0c87378e4bbb89b5a801f016885a4707ba24f7ea"
++dependencies = [
++ "log",
++ "regex",
++]
++
++[[package]]
++name = "env_logger"
++version = "0.11.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "38b35839ba51819680ba087cd351788c9a3c476841207e0b8cee0b04722343b9"
++dependencies = [
++ "anstream",
++ "anstyle",
++ "env_filter",
++ "humantime",
++ "log",
++]
++
++[[package]]
++name = "errno"
++version = "0.3.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a258e46cdc063eb8519c00b9fc845fc47bcfca4130e2f08e88665ceda8474245"
++dependencies = [
++ "libc",
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "event-listener"
++version = "2.5.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0206175f82b8d6bf6652ff7d71a1e27fd2e4efde587fd368662814d6ec1d9ce0"
++
++[[package]]
++name = "fastrand"
++version = "1.9.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e51093e27b0797c359783294ca4f0a911c270184cb10f85783b118614a1501be"
++dependencies = [
++ "instant",
++]
++
++[[package]]
++name = "fastrand"
++version = "2.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "658bd65b1cf4c852a3cc96f18a8ce7b5640f6b703f905c7d74532294c2a63984"
++
++[[package]]
++name = "fnv"
++version = "1.0.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
++
++[[package]]
++name = "form_urlencoded"
++version = "1.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e13624c2627564efccf4934284bdd98cbaa14e79b0b5a141218e507b3a823456"
++dependencies = [
++ "percent-encoding",
++]
++
++[[package]]
++name = "futures-core"
++version = "0.3.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "dfc6580bb841c5a68e9ef15c77ccc837b40a7504914d52e47b8b0e9bbda25a1d"
++
++[[package]]
++name = "futures-io"
++version = "0.3.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a44623e20b9681a318efdd71c299b6b222ed6f231972bfe2f224ebad6311f0c1"
++
++[[package]]
++name = "futures-lite"
++version = "1.13.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "49a9d51ce47660b1e808d3c990b4709f2f415d928835a17dfd16991515c46bce"
++dependencies = [
++ "fastrand 1.9.0",
++ "futures-core",
++ "futures-io",
++ "memchr",
++ "parking",
++ "pin-project-lite",
++ "waker-fn",
++]
++
++[[package]]
++name = "generic-array"
++version = "0.14.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
++dependencies = [
++ "typenum",
++ "version_check",
++]
++
++[[package]]
++name = "getrandom"
++version = "0.2.14"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "94b22e06ecb0110981051723910cbf0b5f5e09a2062dd7663334ee79a9d1286c"
++dependencies = [
++ "cfg-if",
++ "libc",
++ "wasi",
++]
++
++[[package]]
++name = "http"
++version = "0.2.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "601cbb57e577e2f5ef5be8e7b83f0f63994f25aa94d673e54a92d5c516d101f1"
++dependencies = [
++ "bytes",
++ "fnv",
++ "itoa",
++]
++
++[[package]]
++name = "humantime"
++version = "2.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
++
++[[package]]
++name = "idna"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "634d9b1461af396cad843f47fdba5597a4f9e6ddd4bfb6ff5d85028c25cb12f6"
++dependencies = [
++ "unicode-bidi",
++ "unicode-normalization",
++]
++
++[[package]]
++name = "instant"
++version = "0.1.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7a5bbe824c507c5da5956355e86a746d82e0e1464f65d862cc5e71da70e94b2c"
++dependencies = [
++ "cfg-if",
++]
++
++[[package]]
++name = "is_executable"
++version = "1.0.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fa9acdc6d67b75e626ad644734e8bc6df893d9cd2a834129065d3dd6158ea9c8"
++dependencies = [
++ "winapi",
++]
++
++[[package]]
++name = "isahc"
++version = "1.7.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "334e04b4d781f436dc315cb1e7515bd96826426345d498149e4bde36b67f8ee9"
++dependencies = [
++ "async-channel",
++ "castaway",
++ "crossbeam-utils",
++ "curl",
++ "curl-sys",
++ "event-listener",
++ "futures-lite",
++ "http",
++ "log",
++ "once_cell",
++ "polling",
++ "slab",
++ "sluice",
++ "tracing",
++ "tracing-futures",
++ "url",
++ "waker-fn",
++]
++
++[[package]]
++name = "itoa"
++version = "1.0.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
++
++[[package]]
++name = "libc"
++version = "0.2.153"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9c198f91728a82281a64e1f4f9eeb25d82cb32a5de251c6bd1b5154d63a8e7bd"
++
++[[package]]
++name = "libz-sys"
++version = "1.1.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5e143b5e666b2695d28f6bca6497720813f699c9602dd7f5cac91008b8ada7f9"
++dependencies = [
++ "cc",
++ "libc",
++ "pkg-config",
++ "vcpkg",
++]
++
++[[package]]
++name = "linux-raw-sys"
++version = "0.4.13"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "01cda141df6706de531b6c46c3a33ecca755538219bd484262fa09410c13539c"
++
++[[package]]
++name = "log"
++version = "0.4.21"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "90ed8c1e510134f979dbc4f070f87d4313098b704861a105fe34231c70a3901c"
++
++[[package]]
++name = "memchr"
++version = "2.7.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6c8640c5d730cb13ebd907d8d04b52f55ac9a2eec55b440c8892f40d56c76c1d"
++
++[[package]]
++name = "nix-nar"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d5549158a8b179c4fcd06a19f4bcc557db60c9cbd6771add9563f46c8d0325b5"
++dependencies = [
++ "camino",
++ "is_executable",
++ "symlink",
++ "thiserror",
++]
++
++[[package]]
++name = "once_cell"
++version = "1.19.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3fdb12b2476b595f9358c5161aa467c2438859caa136dec86c26fdd2efe17b92"
++
++[[package]]
++name = "openssl-probe"
++version = "0.1.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ff011a302c396a5197692431fc1948019154afc178baf7d8e37367442a4601cf"
++
++[[package]]
++name = "openssl-sys"
++version = "0.9.102"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c597637d56fbc83893a35eb0dd04b2b8e7a50c91e64e9493e398b5df4fb45fa2"
++dependencies = [
++ "cc",
++ "libc",
++ "pkg-config",
++ "vcpkg",
++]
++
++[[package]]
++name = "parking"
++version = "2.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bb813b8af86854136c6922af0598d719255ecb2179515e6e7730d468f05c9cae"
++
++[[package]]
++name = "percent-encoding"
++version = "2.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e3148f5046208a5d56bcfc03053e3ca6334e51da8dfb19b6cdc8b306fae3283e"
++
++[[package]]
++name = "pin-project"
++version = "1.1.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b6bf43b791c5b9e34c3d182969b4abb522f9343702850a2e57f460d00d09b4b3"
++dependencies = [
++ "pin-project-internal",
++]
++
++[[package]]
++name = "pin-project-internal"
++version = "1.1.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2f38a4412a78282e09a2cf38d195ea5420d15ba0602cb375210efbc877243965"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "pin-project-lite"
++version = "0.2.14"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bda66fc9667c18cb2758a2ac84d1167245054bcf85d5d1aaa6923f45801bdd02"
++
++[[package]]
++name = "pkg-config"
++version = "0.3.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d231b230927b5e4ad203db57bbcbee2802f6bce620b1e4a9024a07d94e2907ec"
++
++[[package]]
++name = "polling"
++version = "2.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4b2d323e8ca7996b3e23126511a523f7e62924d93ecd5ae73b333815b0eb3dce"
++dependencies = [
++ "autocfg",
++ "bitflags 1.3.2",
++ "cfg-if",
++ "concurrent-queue",
++ "libc",
++ "log",
++ "pin-project-lite",
++ "windows-sys 0.48.0",
++]
++
++[[package]]
++name = "ppv-lite86"
++version = "0.2.17"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
++
++[[package]]
++name = "prefetch-npm-deps"
++version = "0.1.0"
++dependencies = [
++ "anyhow",
++ "backoff",
++ "data-encoding",
++ "digest",
++ "env_logger",
++ "isahc",
++ "log",
++ "nix-nar",
++ "rayon",
++ "serde",
++ "serde_json",
++ "sha1",
++ "sha2",
++ "tempfile",
++ "url",
++ "walkdir",
++]
++
++[[package]]
++name = "proc-macro2"
++version = "1.0.81"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3d1597b0c024618f09a9c3b8655b7e430397a36d23fdafec26d6965e9eec3eba"
++dependencies = [
++ "unicode-ident",
++]
++
++[[package]]
++name = "quote"
++version = "1.0.36"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0fa76aaf39101c457836aec0ce2316dbdc3ab723cdda1c6bd4e6ad4208acaca7"
++dependencies = [
++ "proc-macro2",
++]
++
++[[package]]
++name = "rand"
++version = "0.8.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
++dependencies = [
++ "libc",
++ "rand_chacha",
++ "rand_core",
++]
++
++[[package]]
++name = "rand_chacha"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
++dependencies = [
++ "ppv-lite86",
++ "rand_core",
++]
++
++[[package]]
++name = "rand_core"
++version = "0.6.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
++dependencies = [
++ "getrandom",
++]
++
++[[package]]
++name = "rayon"
++version = "1.10.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b418a60154510ca1a002a752ca9714984e21e4241e804d32555251faf8b78ffa"
++dependencies = [
++ "either",
++ "rayon-core",
++]
++
++[[package]]
++name = "rayon-core"
++version = "1.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1465873a3dfdaa8ae7cb14b4383657caab0b3e8a0aa9ae8e04b044854c8dfce2"
++dependencies = [
++ "crossbeam-deque",
++ "crossbeam-utils",
++]
++
++[[package]]
++name = "regex"
++version = "1.10.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c117dbdfde9c8308975b6a18d71f3f385c89461f7b3fb054288ecf2a2058ba4c"
++dependencies = [
++ "aho-corasick",
++ "memchr",
++ "regex-automata",
++ "regex-syntax",
++]
++
++[[package]]
++name = "regex-automata"
++version = "0.4.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "86b83b8b9847f9bf95ef68afb0b8e6cdb80f498442f5179a29fad448fcc1eaea"
++dependencies = [
++ "aho-corasick",
++ "memchr",
++ "regex-syntax",
++]
++
++[[package]]
++name = "regex-syntax"
++version = "0.8.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "adad44e29e4c806119491a7f06f03de4d1af22c3a680dd47f1e6e179439d1f56"
++
++[[package]]
++name = "rustix"
++version = "0.38.32"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65e04861e65f21776e67888bfbea442b3642beaa0138fdb1dd7a84a52dffdb89"
++dependencies = [
++ "bitflags 2.5.0",
++ "errno",
++ "libc",
++ "linux-raw-sys",
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "ryu"
++version = "1.0.17"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e86697c916019a8588c99b5fac3cead74ec0b4b819707a682fd4d23fa0ce1ba1"
++
++[[package]]
++name = "same-file"
++version = "1.0.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
++dependencies = [
++ "winapi-util",
++]
++
++[[package]]
++name = "schannel"
++version = "0.1.23"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fbc91545643bcf3a0bbb6569265615222618bdf33ce4ffbbd13c4bbd4c093534"
++dependencies = [
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "serde"
++version = "1.0.198"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9846a40c979031340571da2545a4e5b7c4163bdae79b301d5f86d03979451fcc"
++dependencies = [
++ "serde_derive",
++]
++
++[[package]]
++name = "serde_derive"
++version = "1.0.198"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e88edab869b01783ba905e7d0153f9fc1a6505a96e4ad3018011eedb838566d9"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "serde_json"
++version = "1.0.116"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3e17db7126d17feb94eb3fad46bf1a96b034e8aacbc2e775fe81505f8b0b2813"
++dependencies = [
++ "itoa",
++ "ryu",
++ "serde",
++]
++
++[[package]]
++name = "sha1"
++version = "0.10.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba"
++dependencies = [
++ "cfg-if",
++ "cpufeatures",
++ "digest",
++]
++
++[[package]]
++name = "sha2"
++version = "0.10.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "793db75ad2bcafc3ffa7c68b215fee268f537982cd901d132f89c6343f3a3dc8"
++dependencies = [
++ "cfg-if",
++ "cpufeatures",
++ "digest",
++]
++
++[[package]]
++name = "slab"
++version = "0.4.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8f92a496fb766b417c996b9c5e57daf2f7ad3b0bebe1ccfca4856390e3d3bb67"
++dependencies = [
++ "autocfg",
++]
++
++[[package]]
++name = "sluice"
++version = "0.5.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6d7400c0eff44aa2fcb5e31a5f24ba9716ed90138769e4977a2ba6014ae63eb5"
++dependencies = [
++ "async-channel",
++ "futures-core",
++ "futures-io",
++]
++
++[[package]]
++name = "socket2"
++version = "0.5.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "05ffd9c0a93b7543e062e759284fcf5f5e3b098501104bfbdde4d404db792871"
++dependencies = [
++ "libc",
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "symlink"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a7973cce6668464ea31f176d85b13c7ab3bba2cb3b77a2ed26abd7801688010a"
++
++[[package]]
++name = "syn"
++version = "2.0.59"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4a6531ffc7b071655e4ce2e04bd464c4830bb585a61cabb96cf808f05172615a"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
++]
++
++[[package]]
++name = "tempfile"
++version = "3.10.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "85b77fafb263dd9d05cbeac119526425676db3784113aa9295c88498cbf8bff1"
++dependencies = [
++ "cfg-if",
++ "fastrand 2.0.2",
++ "rustix",
++ "windows-sys 0.52.0",
++]
++
++[[package]]
++name = "thiserror"
++version = "1.0.58"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "03468839009160513471e86a034bb2c5c0e4baae3b43f79ffc55c4a5427b3297"
++dependencies = [
++ "thiserror-impl",
++]
++
++[[package]]
++name = "thiserror-impl"
++version = "1.0.58"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c61f3ba182994efc43764a46c018c347bc492c79f024e705f46567b418f6d4f7"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "tinyvec"
++version = "1.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "87cc5ceb3875bb20c2890005a4e226a4651264a5c75edb2421b52861a0a0cb50"
++dependencies = [
++ "tinyvec_macros",
++]
++
++[[package]]
++name = "tinyvec_macros"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
++
++[[package]]
++name = "tracing"
++version = "0.1.40"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c3523ab5a71916ccf420eebdf5521fcef02141234bbc0b8a49f2fdc4544364ef"
++dependencies = [
++ "log",
++ "pin-project-lite",
++ "tracing-attributes",
++ "tracing-core",
++]
++
++[[package]]
++name = "tracing-attributes"
++version = "0.1.27"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "34704c8d6ebcbc939824180af020566b01a7c01f80641264eba0999f6c2b6be7"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "tracing-core"
++version = "0.1.32"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c06d3da6113f116aaee68e4d601191614c9053067f9ab7f6edbcb161237daa54"
++dependencies = [
++ "once_cell",
++]
++
++[[package]]
++name = "tracing-futures"
++version = "0.2.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "97d095ae15e245a057c8e8451bab9b3ee1e1f68e9ba2b4fbc18d0ac5237835f2"
++dependencies = [
++ "pin-project",
++ "tracing",
++]
++
++[[package]]
++name = "typenum"
++version = "1.17.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825"
++
++[[package]]
++name = "unicode-bidi"
++version = "0.3.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "08f95100a766bf4f8f28f90d77e0a5461bbdb219042e7679bebe79004fed8d75"
++
++[[package]]
++name = "unicode-ident"
++version = "1.0.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b"
++
++[[package]]
++name = "unicode-normalization"
++version = "0.1.23"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a56d1686db2308d901306f92a263857ef59ea39678a5458e7cb17f01415101f5"
++dependencies = [
++ "tinyvec",
++]
++
++[[package]]
++name = "url"
++version = "2.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "31e6302e3bb753d46e83516cae55ae196fc0c309407cf11ab35cc51a4c2a4633"
++dependencies = [
++ "form_urlencoded",
++ "idna",
++ "percent-encoding",
++ "serde",
++]
++
++[[package]]
++name = "utf8parse"
++version = "0.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "711b9620af191e0cdc7468a8d14e709c3dcdb115b36f838e601583af800a370a"
++
++[[package]]
++name = "vcpkg"
++version = "0.2.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
++
++[[package]]
++name = "version_check"
++version = "0.9.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f"
++
++[[package]]
++name = "waker-fn"
++version = "1.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f3c4517f54858c779bbcbf228f4fca63d121bf85fbecb2dc578cdf4a39395690"
++
++[[package]]
++name = "walkdir"
++version = "2.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b"
++dependencies = [
++ "same-file",
++ "winapi-util",
++]
++
++[[package]]
++name = "wasi"
++version = "0.11.0+wasi-snapshot-preview1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423"
++
++[[package]]
++name = "winapi"
++version = "0.3.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
++dependencies = [
++ "winapi-i686-pc-windows-gnu",
++ "winapi-x86_64-pc-windows-gnu",
++]
++
++[[package]]
++name = "winapi-i686-pc-windows-gnu"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
++
++[[package]]
++name = "winapi-util"
++version = "0.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f29e6f9198ba0d26b4c9f07dbe6f9ed633e1f3d5b8b414090084349e46a52596"
++dependencies = [
++ "winapi",
++]
++
++[[package]]
++name = "winapi-x86_64-pc-windows-gnu"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
++
++[[package]]
++name = "windows-sys"
++version = "0.48.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "677d2418bec65e3338edb076e806bc1ec15693c5d0104683f2efe857f61056a9"
++dependencies = [
++ "windows-targets 0.48.5",
++]
++
++[[package]]
++name = "windows-sys"
++version = "0.52.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
++dependencies = [
++ "windows-targets 0.52.5",
++]
++
++[[package]]
++name = "windows-targets"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9a2fa6e2155d7247be68c096456083145c183cbbbc2764150dda45a87197940c"
++dependencies = [
++ "windows_aarch64_gnullvm 0.48.5",
++ "windows_aarch64_msvc 0.48.5",
++ "windows_i686_gnu 0.48.5",
++ "windows_i686_msvc 0.48.5",
++ "windows_x86_64_gnu 0.48.5",
++ "windows_x86_64_gnullvm 0.48.5",
++ "windows_x86_64_msvc 0.48.5",
++]
++
++[[package]]
++name = "windows-targets"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6f0713a46559409d202e70e28227288446bf7841d3211583a4b53e3f6d96e7eb"
++dependencies = [
++ "windows_aarch64_gnullvm 0.52.5",
++ "windows_aarch64_msvc 0.52.5",
++ "windows_i686_gnu 0.52.5",
++ "windows_i686_gnullvm",
++ "windows_i686_msvc 0.52.5",
++ "windows_x86_64_gnu 0.52.5",
++ "windows_x86_64_gnullvm 0.52.5",
++ "windows_x86_64_msvc 0.52.5",
++]
++
++[[package]]
++name = "windows_aarch64_gnullvm"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2b38e32f0abccf9987a4e3079dfb67dcd799fb61361e53e2882c3cbaf0d905d8"
++
++[[package]]
++name = "windows_aarch64_gnullvm"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7088eed71e8b8dda258ecc8bac5fb1153c5cffaf2578fc8ff5d61e23578d3263"
++
++[[package]]
++name = "windows_aarch64_msvc"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "dc35310971f3b2dbbf3f0690a219f40e2d9afcf64f9ab7cc1be722937c26b4bc"
++
++[[package]]
++name = "windows_aarch64_msvc"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9985fd1504e250c615ca5f281c3f7a6da76213ebd5ccc9561496568a2752afb6"
++
++[[package]]
++name = "windows_i686_gnu"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a75915e7def60c94dcef72200b9a8e58e5091744960da64ec734a6c6e9b3743e"
++
++[[package]]
++name = "windows_i686_gnu"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "88ba073cf16d5372720ec942a8ccbf61626074c6d4dd2e745299726ce8b89670"
++
++[[package]]
++name = "windows_i686_gnullvm"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "87f4261229030a858f36b459e748ae97545d6f1ec60e5e0d6a3d32e0dc232ee9"
++
++[[package]]
++name = "windows_i686_msvc"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8f55c233f70c4b27f66c523580f78f1004e8b5a8b659e05a4eb49d4166cca406"
++
++[[package]]
++name = "windows_i686_msvc"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "db3c2bf3d13d5b658be73463284eaf12830ac9a26a90c717b7f771dfe97487bf"
++
++[[package]]
++name = "windows_x86_64_gnu"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "53d40abd2583d23e4718fddf1ebec84dbff8381c07cae67ff7768bbf19c6718e"
++
++[[package]]
++name = "windows_x86_64_gnu"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4e4246f76bdeff09eb48875a0fd3e2af6aada79d409d33011886d3e1581517d9"
++
++[[package]]
++name = "windows_x86_64_gnullvm"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0b7b52767868a23d5bab768e390dc5f5c55825b6d30b86c844ff2dc7414044cc"
++
++[[package]]
++name = "windows_x86_64_gnullvm"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "852298e482cd67c356ddd9570386e2862b5673c85bd5f88df9ab6802b334c596"
++
++[[package]]
++name = "windows_x86_64_msvc"
++version = "0.48.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ed94fce61571a4006852b7389a063ab983c02eb1bb37b47f8272ce92d06d9538"
++
++[[package]]
++name = "windows_x86_64_msvc"
++version = "0.52.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bec47e5bfd1bff0eeaf6d8b485cc1074891a197ab4225d504cb7a1ab88b02bf0"
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/Cargo.toml b/pkgs/build-support/node/prefetch-npm-deps/Cargo.toml
+new file mode 100644
+index 000000000000..dcb7e28a49dd
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/Cargo.toml
+@@ -0,0 +1,24 @@
++[package]
++name = "prefetch-npm-deps"
++version = "0.1.0"
++edition = "2021"
++
++# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
++
++[dependencies]
++anyhow = "1.0.82"
++backoff = "0.4.0"
++data-encoding = "2.5.0"
++digest = "0.10.7"
++env_logger = "0.11.3"
++isahc = { version = "1.7.2", default_features = false }
++log = "0.4.21"
++nix-nar = "0.3.0"
++rayon = "1.10.0"
++serde = { version = "1.0.198", features = ["derive"] }
++serde_json = "1.0.116"
++sha1 = "0.10.6"
++sha2 = "0.10.8"
++tempfile = "3.10.1"
++url = { version = "2.5.0", features = ["serde"] }
++walkdir = "2.5.0"
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/default.nix b/pkgs/build-support/node/prefetch-npm-deps/default.nix
+new file mode 100644
+index 000000000000..d5c67dbca65e
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/default.nix
+@@ -0,0 +1,294 @@
++{
++  lib,
++  stdenvNoCC,
++  rustPlatform,
++  makeWrapper,
++  pkg-config,
++  curl,
++  gnutar,
++  gzip,
++  testers,
++  fetchurl,
++  cacert,
++  prefetch-npm-deps,
++  fetchNpmDeps,
++  config,
++}:
++
++{
++  prefetch-npm-deps = rustPlatform.buildRustPackage {
++    pname = "prefetch-npm-deps";
++    version = (lib.importTOML ./Cargo.toml).package.version;
++
++    src = lib.cleanSourceWith {
++      src = ./.;
++      filter =
++        name: type:
++        let
++          name' = baseNameOf name;
++        in
++        name' != "default.nix" && name' != "target";
++    };
++
++    cargoLock.lockFile = ./Cargo.lock;
++
++    nativeBuildInputs = [
++      makeWrapper
++      pkg-config
++    ];
++    buildInputs = [ curl ];
++
++    postInstall = ''
++      wrapProgram "$out/bin/prefetch-npm-deps" --prefix PATH : ${
++        lib.makeBinPath [
++          gnutar
++          gzip
++        ]
++      }
++    '';
++
++    passthru.tests =
++      let
++        makeTestSrc =
++          { name, src }:
++          stdenvNoCC.mkDerivation {
++            name = "${name}-src";
++
++            inherit src;
++
++            buildCommand = ''
++              mkdir -p $out
++              cp $src $out/package-lock.json
++            '';
++          };
++
++        makeTest =
++          {
++            name,
++            src,
++            hash,
++            forceGitDeps ? false,
++            forceEmptyCache ? false,
++            npmRegistryOverridesString ? "{}",
++          }:
++          testers.invalidateFetcherByDrvHash fetchNpmDeps {
++            inherit
++              name
++              hash
++              forceGitDeps
++              forceEmptyCache
++              npmRegistryOverridesString
++              ;
++
++            src = makeTestSrc { inherit name src; };
++          };
++      in
++      {
++        lockfileV1 = makeTest {
++          name = "lockfile-v1";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/jellyfin/jellyfin-web/v10.8.4/package-lock.json";
++            hash = "sha256-uQmc+S+V1co1Rfc4d82PpeXjmd1UqdsG492ADQFcZGA=";
++          };
++
++          hash = "sha256-wca1QvxUw3OrLStfYN9Co6oVBR1LbfcNUKlDqvObps4=";
++        };
++
++        lockfileV2 = makeTest {
++          name = "lockfile-v2";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/jesec/flood/v4.7.0/package-lock.json";
++            hash = "sha256-qS29tq5QPnGxV+PU40VgMAtdwVLtLyyhG2z9GMeYtC4=";
++          };
++
++          hash = "sha256-tuEfyePwlOy2/mOPdXbqJskO6IowvAP4DWg8xSZwbJw=";
++        };
++
++        hashPrecedence = makeTest {
++          name = "hash-precedence";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/matrix-org/matrix-appservice-irc/0.34.0/package-lock.json";
++            hash = "sha256-1+0AQw9EmbHiMPA/H8OP8XenhrkhLRYBRhmd1cNPFjk=";
++          };
++
++          hash = "sha256-oItUls7AXcCECuyA+crQO6B0kv4toIr8pBubNwB7kAM=";
++        };
++
++        hostedGitDeps = makeTest {
++          name = "hosted-git-deps";
++
++          src = fetchurl {
++            url = "https://cyberchaos.dev/yuka/trainsearch/-/raw/e3cba6427e8ecfd843d0f697251ddaf5e53c2327/package-lock.json";
++            hash = "sha256-X9mCwPqV5yP0S2GonNvpYnLSLJMd/SUIked+hMRxDpA=";
++          };
++
++          hash = "sha256-tEdElWJ+KBTxBobzXBpPopQSwK2usGW/it1+yfbVzBw=";
++        };
++
++        linkDependencies = makeTest {
++          name = "link-dependencies";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/evcc-io/evcc/0.106.3/package-lock.json";
++            hash = "sha256-6ZTBMyuyPP/63gpQugggHhKVup6OB4hZ2rmSvPJ0yEs=";
++          };
++
++          hash = "sha256-VzQhArHoznYSXUT7l9HkJV4yoSOmoP8eYTLel1QwmB4=";
++        };
++
++        # This package has no resolved deps whatsoever, which will not actually work but does test the forceEmptyCache option.
++        emptyCache = makeTest {
++          name = "empty-cache";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/bufbuild/protobuf-es/v1.2.1/package-lock.json";
++            hash = "sha256-UdBUEb4YRHsbvyjymIyjemJEiaI9KQRirqt+SFSK0wA=";
++          };
++
++          hash = "sha256-Cdv40lQjRszzJtJydZt25uYfcJVeJGwH54A+agdH9wI=";
++
++          forceEmptyCache = true;
++        };
++
++        # This package contains both hosted Git shorthand, and a bundled dependency that happens to override an existing one.
++        etherpadLite1818 = makeTest {
++          name = "etherpad-lite-1.8.18";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/ether/etherpad-lite/1.8.18/src/package-lock.json";
++            hash = "sha256-1fGNxYJi1I4cXK/jinNG+Y6tPEOhP3QAqWOBEQttS9E=";
++          };
++
++          hash = "sha256-+KA8/orSBJ4EhuSyQO8IKSxsN/FAsYU3lOzq+awuxNQ=";
++
++          forceGitDeps = true;
++        };
++
++        # This package has a lockfile v1 git dependency with no `dependencies` attribute, since it semantically has no dependencies.
++        jitsiMeet9111 = makeTest {
++          name = "jitsi-meet-9111";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/jitsi/jitsi-meet/stable/jitsi-meet_9111/package-lock.json";
++            hash = "sha256-NU+eQD4WZ4BMur8uX79uk8wUPsZvIT02KhPWHTmaihk=";
++          };
++
++          hash = "sha256-FhxlJ0HdJMPiWe7+n1HaGLWOr/2HJEPwiS65uqXZM8Y=";
++        };
++
++        # Test that npmRegistryOverrides work
++        npmRegistryOverrides = makeTest {
++          name = "npm-registry-overrides";
++
++          src = fetchurl {
++            url = "https://cyberchaos.dev/yuka/trainsearch/-/raw/e3cba6427e8ecfd843d0f697251ddaf5e53c2327/package-lock.json";
++            postFetch = "sed -i 's/registry.npmjs.org/broken.link/' $out";
++            hash = "sha256-Qo24ei1d9Ql4zCLjQJ04zVgS4qhBUpew9NZrhrsBds4=";
++          };
++
++          npmRegistryOverridesString = builtins.toJSON {
++            "broken.link" = "https://registry.npmjs.org";
++          };
++
++          hash = "sha256-QGObVDd9qVtf/U78+ayP6RHVWsU+HXhg70BFblQ1PZs=";
++        };
++      };
++
++    meta = {
++      description = "Prefetch dependencies from npm (for use with `fetchNpmDeps`)";
++      mainProgram = "prefetch-npm-deps";
++      maintainers = with lib.maintainers; [ winter ];
++      license = lib.licenses.mit;
++    };
++  };
++
++  fetchNpmDeps =
++    {
++      name ? "npm-deps",
++      hash ? "",
++      forceGitDeps ? false,
++      forceEmptyCache ? false,
++      nativeBuildInputs ? [ ],
++      # A string with a JSON attrset specifying registry mirrors, for example
++      #   {"registry.example.org": "my-mirror.local/registry.example.org"}
++      npmRegistryOverridesString ? config.npmRegistryOverridesString,
++      ...
++    }@args:
++    let
++      hash_ =
++        if hash != "" then
++          {
++            outputHash = hash;
++          }
++        else
++          {
++            outputHash = "";
++            outputHashAlgo = "sha256";
++          };
++
++      forceGitDeps_ = lib.optionalAttrs forceGitDeps { FORCE_GIT_DEPS = true; };
++      forceEmptyCache_ = lib.optionalAttrs forceEmptyCache { FORCE_EMPTY_CACHE = true; };
++    in
++    stdenvNoCC.mkDerivation (
++      args
++      // {
++        inherit name;
++
++        nativeBuildInputs = nativeBuildInputs ++ [ prefetch-npm-deps ];
++
++        buildPhase = ''
++          runHook preBuild
++
++          if [[ -f npm-shrinkwrap.json ]]; then
++            local -r srcLockfile="npm-shrinkwrap.json"
++          elif [[ -f package-lock.json ]]; then
++            local -r srcLockfile="package-lock.json"
++          else
++            echo
++            echo "ERROR: No lock file!"
++            echo
++            echo "package-lock.json or npm-shrinkwrap.json is required to make sure"
++            echo "that npmDepsHash doesn't change when packages are updated on npm."
++            echo
++            echo "Hint: You can copy a vendored package-lock.json file via postPatch."
++            echo
++
++            exit 1
++          fi
++
++          prefetch-npm-deps $srcLockfile $out
++
++          runHook postBuild
++        '';
++
++        dontInstall = true;
++
++        # NIX_NPM_TOKENS environment variable should be a JSON mapping in the shape of:
++        # `{ "registry.example.com": "example-registry-bearer-token", ... }`
++        impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_TOKENS" ];
++
++        NIX_NPM_REGISTRY_OVERRIDES = npmRegistryOverridesString;
++
++        SSL_CERT_FILE =
++          if
++            (
++              hash_.outputHash == ""
++              || hash_.outputHash == lib.fakeSha256
++              || hash_.outputHash == lib.fakeSha512
++              || hash_.outputHash == lib.fakeHash
++            )
++          then
++            "${cacert}/etc/ssl/certs/ca-bundle.crt"
++          else
++            "/no-cert-file.crt";
++
++        outputHashMode = "recursive";
++      }
++      // hash_
++      // forceGitDeps_
++      // forceEmptyCache_
++    );
++}
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/cacache.rs b/pkgs/build-support/node/prefetch-npm-deps/src/cacache.rs
+new file mode 100644
+index 000000000000..403c909dee11
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/src/cacache.rs
+@@ -0,0 +1,128 @@
++use data_encoding::BASE64;
++use digest::{Digest, Update};
++use serde::{Deserialize, Serialize};
++use sha1::Sha1;
++use sha2::{Sha256, Sha512};
++use std::{
++    fmt::Write as FmtWrite,
++    fs::{self, File},
++    io::Write,
++    path::PathBuf,
++};
++use url::Url;
++
++#[allow(clippy::struct_field_names)]
++#[derive(Serialize, Deserialize)]
++pub(super) struct Key {
++    pub(super) key: String,
++    pub(super) integrity: String,
++    pub(super) time: u8,
++    pub(super) size: usize,
++    pub(super) metadata: Metadata,
++}
++
++#[derive(Serialize, Deserialize)]
++pub(super) struct Metadata {
++    pub(super) url: Url,
++    pub(super) options: Options,
++}
++
++#[derive(Serialize, Deserialize)]
++pub(super) struct Options {
++    pub(super) compress: bool,
++}
++
++pub struct Cache(PathBuf);
++
++fn push_hash_segments(path: &mut PathBuf, hash: &str) {
++    path.push(&hash[0..2]);
++    path.push(&hash[2..4]);
++    path.push(&hash[4..]);
++}
++
++impl Cache {
++    pub fn new(path: PathBuf) -> Cache {
++        Cache(path)
++    }
++
++    pub fn init(&self) -> anyhow::Result<()> {
++        fs::create_dir_all(self.0.join("content-v2"))?;
++        fs::create_dir_all(self.0.join("index-v5"))?;
++
++        Ok(())
++    }
++
++    pub fn put(
++        &self,
++        key: String,
++        url: Url,
++        data: &[u8],
++        integrity: Option<String>,
++    ) -> anyhow::Result<()> {
++        let (algo, hash, integrity) = if let Some(integrity) = integrity {
++            let (algo, hash) = integrity
++                .split_once('-')
++                .expect("hash should be SRI format");
++
++            (algo.to_string(), BASE64.decode(hash.as_bytes())?, integrity)
++        } else {
++            let hash = Sha512::new().chain(data).finalize();
++
++            (
++                String::from("sha512"),
++                hash.to_vec(),
++                format!("sha512-{}", BASE64.encode(&hash)),
++            )
++        };
++
++        let content_path = {
++            let mut p = self.0.join("content-v2");
++
++            p.push(algo);
++
++            push_hash_segments(
++                &mut p,
++                &hash.into_iter().fold(String::new(), |mut out, n| {
++                    let _ = write!(out, "{n:02x}");
++                    out
++                }),
++            );
++
++            p
++        };
++
++        fs::create_dir_all(content_path.parent().unwrap())?;
++
++        fs::write(content_path, data)?;
++
++        let index_path = {
++            let mut p = self.0.join("index-v5");
++
++            push_hash_segments(
++                &mut p,
++                &format!("{:x}", Sha256::new().chain(&key).finalize()),
++            );
++
++            p
++        };
++
++        fs::create_dir_all(index_path.parent().unwrap())?;
++
++        let data = serde_json::to_string(&Key {
++            key,
++            integrity,
++            time: 0,
++            size: data.len(),
++            metadata: Metadata {
++                url,
++                options: Options { compress: true },
++            },
++        })?;
++
++        let mut file = File::options().append(true).create(true).open(index_path)?;
++
++        write!(file, "{:x}\t{data}", Sha1::new().chain(&data).finalize())?;
++
++        Ok(())
++    }
++}
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/main.rs b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
+new file mode 100644
+index 000000000000..8cc8708211dc
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
+@@ -0,0 +1,427 @@
++#![warn(clippy::pedantic)]
++
++use crate::cacache::{Cache, Key};
++use anyhow::{anyhow, bail};
++use rayon::prelude::*;
++use serde_json::{Map, Value};
++use std::{
++    collections::HashMap,
++    env, fs,
++    path::{Path, PathBuf},
++    process,
++};
++use tempfile::tempdir;
++use url::Url;
++use walkdir::WalkDir;
++
++mod cacache;
++mod parse;
++mod util;
++
++fn cache_map_path() -> Option<PathBuf> {
++    env::var_os("CACHE_MAP_PATH").map(PathBuf::from)
++}
++
++/// `fixup_lockfile` rewrites `integrity` hashes to match cache and removes the `integrity` field from Git dependencies.
++///
++/// Sometimes npm has multiple instances of a given `resolved` URL that have different types of `integrity` hashes (e.g. SHA-1
++/// and SHA-512) in the lockfile. Given we only cache one version of these, the `integrity` field must be normalized to the hash
++/// we cache as (which is the strongest available one).
++///
++/// Git dependencies from specific providers can be retrieved from those providers' automatic tarball features.
++/// When these dependencies are specified with a commit identifier, npm generates a tarball, and inserts the integrity hash of that
++/// tarball into the lockfile.
++///
++/// Thus, we remove this hash, to replace it with our own determinstic copies of dependencies from hosted Git providers.
++///
++/// If no fixups were performed, `None` is returned and the lockfile structure should be left as-is. If fixups were performed, the
++/// `dependencies` key in v2 lockfiles designed for backwards compatibility with v1 parsers is removed because of inconsistent data.
++fn fixup_lockfile(
++    mut lock: Map<String, Value>,
++    cache: &Option<HashMap<String, String>>,
++) -> anyhow::Result<Option<Map<String, Value>>> {
++    let mut fixed = false;
++
++    match lock
++        .get("lockfileVersion")
++        .ok_or_else(|| anyhow!("couldn't get lockfile version"))?
++        .as_i64()
++        .ok_or_else(|| anyhow!("lockfile version isn't an int"))?
++    {
++        1 => fixup_v1_deps(
++            lock.get_mut("dependencies")
++                .unwrap()
++                .as_object_mut()
++                .unwrap(),
++            cache,
++            &mut fixed,
++        ),
++        2 | 3 => {
++            for package in lock
++                .get_mut("packages")
++                .ok_or_else(|| anyhow!("couldn't get packages"))?
++                .as_object_mut()
++                .ok_or_else(|| anyhow!("packages isn't a map"))?
++                .values_mut()
++            {
++                if let Some(Value::String(resolved)) = package.get("resolved") {
++                    if let Some(Value::String(integrity)) = package.get("integrity") {
++                        if resolved.starts_with("git+") {
++                            fixed = true;
++
++                            package
++                                .as_object_mut()
++                                .ok_or_else(|| anyhow!("package isn't a map"))?
++                                .remove("integrity");
++                        } else if let Some(cache_hashes) = cache {
++                            let cache_hash = cache_hashes
++                                .get(resolved)
++                                .expect("dependency should have a hash");
++
++                            if integrity != cache_hash {
++                                fixed = true;
++
++                                *package
++                                    .as_object_mut()
++                                    .ok_or_else(|| anyhow!("package isn't a map"))?
++                                    .get_mut("integrity")
++                                    .unwrap() = Value::String(cache_hash.clone());
++                            }
++                        }
++                    }
++                }
++            }
++
++            if fixed {
++                lock.remove("dependencies");
++            }
++        }
++        v => bail!("unsupported lockfile version {v}"),
++    }
++
++    if fixed {
++        Ok(Some(lock))
++    } else {
++        Ok(None)
++    }
++}
++
++// Recursive helper to fixup v1 lockfile deps
++fn fixup_v1_deps(
++    dependencies: &mut Map<String, Value>,
++    cache: &Option<HashMap<String, String>>,
++    fixed: &mut bool,
++) {
++    for dep in dependencies.values_mut() {
++        if let Some(Value::String(resolved)) = dep
++            .as_object()
++            .expect("v1 dep must be object")
++            .get("resolved")
++        {
++            if let Some(Value::String(integrity)) = dep
++                .as_object()
++                .expect("v1 dep must be object")
++                .get("integrity")
++            {
++                if resolved.starts_with("git+ssh://") {
++                    *fixed = true;
++
++                    dep.as_object_mut()
++                        .expect("v1 dep must be object")
++                        .remove("integrity");
++                } else if let Some(cache_hashes) = cache {
++                    let cache_hash = cache_hashes
++                        .get(resolved)
++                        .expect("dependency should have a hash");
++
++                    if integrity != cache_hash {
++                        *fixed = true;
++
++                        *dep.as_object_mut()
++                            .expect("v1 dep must be object")
++                            .get_mut("integrity")
++                            .unwrap() = Value::String(cache_hash.clone());
++                    }
++                }
++            }
++        }
++
++        if let Some(Value::Object(more_deps)) = dep.as_object_mut().unwrap().get_mut("dependencies")
++        {
++            fixup_v1_deps(more_deps, cache, fixed);
++        }
++    }
++}
++
++fn map_cache() -> anyhow::Result<HashMap<Url, String>> {
++    let mut hashes = HashMap::new();
++
++    let content_path = Path::new(&env::var_os("npmDeps").unwrap()).join("_cacache/index-v5");
++
++    for entry in WalkDir::new(content_path) {
++        let entry = entry?;
++
++        if entry.file_type().is_file() {
++            let content = fs::read_to_string(entry.path())?;
++            let key: Key = serde_json::from_str(content.split_ascii_whitespace().nth(1).unwrap())?;
++
++            hashes.insert(key.metadata.url, key.integrity);
++        }
++    }
++
++    Ok(hashes)
++}
++
++fn main() -> anyhow::Result<()> {
++    env_logger::init();
++
++    let args = env::args().collect::<Vec<_>>();
++
++    if args.len() < 2 {
++        println!("usage: {} <path/to/package-lock.json>", args[0]);
++        println!();
++        println!("Prefetches npm dependencies for usage by fetchNpmDeps.");
++
++        process::exit(1);
++    }
++
++    if let Ok(jobs) = env::var("NIX_BUILD_CORES") {
++        if !jobs.is_empty() {
++            rayon::ThreadPoolBuilder::new()
++                .num_threads(
++                    jobs.parse()
++                        .expect("NIX_BUILD_CORES must be a whole number"),
++                )
++                .build_global()
++                .unwrap();
++        }
++    }
++
++    if args[1] == "--fixup-lockfile" {
++        let lock = serde_json::from_str(&fs::read_to_string(&args[2])?)?;
++
++        let cache = cache_map_path()
++            .map(|map_path| Ok::<_, anyhow::Error>(serde_json::from_slice(&fs::read(map_path)?)?))
++            .transpose()?;
++
++        if let Some(fixed) = fixup_lockfile(lock, &cache)? {
++            println!("Fixing lockfile");
++
++            fs::write(&args[2], serde_json::to_string(&fixed)?)?;
++        }
++
++        return Ok(());
++    } else if args[1] == "--map-cache" {
++        let map = map_cache()?;
++
++        fs::write(
++            cache_map_path().expect("CACHE_MAP_PATH environment variable must be set"),
++            serde_json::to_string(&map)?,
++        )?;
++
++        return Ok(());
++    }
++
++    let lock_content = fs::read_to_string(&args[1])?;
++
++    let out_tempdir;
++
++    let (out, print_hash) = if let Some(path) = args.get(2) {
++        (Path::new(path), false)
++    } else {
++        out_tempdir = tempdir()?;
++
++        (out_tempdir.path(), true)
++    };
++
++    let packages = parse::lockfile(
++        &lock_content,
++        env::var("FORCE_GIT_DEPS").is_ok(),
++        env::var("FORCE_EMPTY_CACHE").is_ok(),
++    )?;
++
++    let cache = Cache::new(out.join("_cacache"));
++    cache.init()?;
++
++    packages.into_par_iter().try_for_each(|package| {
++        let tarball = package
++            .tarball()
++            .map_err(|e| anyhow!("couldn't fetch {} at {}: {e:?}", package.name, package.url))?;
++        let integrity = package.integrity().map(ToString::to_string);
++
++        cache
++            .put(
++                format!("make-fetch-happen:request-cache:{}", package.url),
++                package.url,
++                &tarball,
++                integrity,
++            )
++            .map_err(|e| anyhow!("couldn't insert cache entry for {}: {e:?}", package.name))?;
++
++        Ok::<_, anyhow::Error>(())
++    })?;
++
++    fs::write(out.join("package-lock.json"), lock_content)?;
++
++    if print_hash {
++        println!("{}", util::make_sri_hash(out)?);
++    }
++
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use std::collections::HashMap;
++
++    use super::fixup_lockfile;
++    use serde_json::json;
++
++    #[test]
++    fn lockfile_fixup() -> anyhow::Result<()> {
++        let input = json!({
++            "lockfileVersion": 2,
++            "name": "foo",
++            "packages": {
++                "": {
++
++                },
++                "foo": {
++                    "resolved": "https://github.com/NixOS/nixpkgs",
++                    "integrity": "sha1-aaa"
++                },
++                "bar": {
++                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
++                    "integrity": "sha512-aaa"
++                },
++                "foo-bad": {
++                    "resolved": "foo",
++                    "integrity": "sha1-foo"
++                },
++                "foo-good": {
++                    "resolved": "foo",
++                    "integrity": "sha512-foo"
++                },
++            }
++        });
++
++        let expected = json!({
++            "lockfileVersion": 2,
++            "name": "foo",
++            "packages": {
++                "": {
++
++                },
++                "foo": {
++                    "resolved": "https://github.com/NixOS/nixpkgs",
++                    "integrity": ""
++                },
++                "bar": {
++                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
++                },
++                "foo-bad": {
++                    "resolved": "foo",
++                    "integrity": "sha512-foo"
++                },
++                "foo-good": {
++                    "resolved": "foo",
++                    "integrity": "sha512-foo"
++                },
++            }
++        });
++
++        let mut hashes = HashMap::new();
++
++        hashes.insert(
++            String::from("https://github.com/NixOS/nixpkgs"),
++            String::new(),
++        );
++
++        hashes.insert(
++            String::from("git+ssh://git@github.com/NixOS/nixpkgs.git"),
++            String::new(),
++        );
++
++        hashes.insert(String::from("foo"), String::from("sha512-foo"));
++
++        assert_eq!(
++            fixup_lockfile(input.as_object().unwrap().clone(), &Some(hashes))?,
++            Some(expected.as_object().unwrap().clone())
++        );
++
++        Ok(())
++    }
++
++    #[test]
++    fn lockfile_v1_fixup() -> anyhow::Result<()> {
++        let input = json!({
++            "lockfileVersion": 1,
++            "name": "foo",
++            "dependencies": {
++                "foo": {
++                    "resolved": "https://github.com/NixOS/nixpkgs",
++                    "integrity": "sha512-aaa"
++                },
++                "foo-good": {
++                    "resolved": "foo",
++                    "integrity": "sha512-foo"
++                },
++                "bar": {
++                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
++                    "integrity": "sha512-bbb",
++                    "dependencies": {
++                        "foo-bad": {
++                            "resolved": "foo",
++                            "integrity": "sha1-foo"
++                        },
++                    },
++                },
++            }
++        });
++
++        let expected = json!({
++            "lockfileVersion": 1,
++            "name": "foo",
++            "dependencies": {
++                "foo": {
++                    "resolved": "https://github.com/NixOS/nixpkgs",
++                    "integrity": ""
++                },
++                "foo-good": {
++                    "resolved": "foo",
++                    "integrity": "sha512-foo"
++                },
++                "bar": {
++                    "resolved": "git+ssh://git@github.com/NixOS/nixpkgs.git",
++                    "dependencies": {
++                        "foo-bad": {
++                            "resolved": "foo",
++                            "integrity": "sha512-foo"
++                        },
++                    },
++                },
++            }
++        });
++
++        let mut hashes = HashMap::new();
++
++        hashes.insert(
++            String::from("https://github.com/NixOS/nixpkgs"),
++            String::new(),
++        );
++
++        hashes.insert(
++            String::from("git+ssh://git@github.com/NixOS/nixpkgs.git"),
++            String::new(),
++        );
++
++        hashes.insert(String::from("foo"), String::from("sha512-foo"));
++
++        assert_eq!(
++            fixup_lockfile(input.as_object().unwrap().clone(), &Some(hashes))?,
++            Some(expected.as_object().unwrap().clone())
++        );
++
++        Ok(())
++    }
++}
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/parse/lock.rs b/pkgs/build-support/node/prefetch-npm-deps/src/parse/lock.rs
+new file mode 100644
+index 000000000000..49bba8780c97
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/src/parse/lock.rs
+@@ -0,0 +1,370 @@
++use anyhow::{anyhow, bail, Context};
++use rayon::slice::ParallelSliceMut;
++use serde::{
++    de::{self, Visitor},
++    Deserialize, Deserializer,
++};
++use std::{
++    cmp::Ordering,
++    collections::{HashMap, HashSet},
++    fmt,
++};
++use url::Url;
++
++pub(super) fn packages(content: &str) -> anyhow::Result<Vec<Package>> {
++    let lockfile: Lockfile = serde_json::from_str(content)?;
++
++    let mut packages = match lockfile.version {
++        1 => {
++            let initial_url = get_initial_url()?;
++
++            to_new_packages(lockfile.dependencies.unwrap_or_default(), &initial_url)?
++        }
++        2 | 3 => lockfile
++            .packages
++            .unwrap_or_default()
++            .into_iter()
++            .filter(|(n, p)| !n.is_empty() && matches!(p.resolved, Some(UrlOrString::Url(_))))
++            .map(|(n, p)| Package { name: Some(n), ..p })
++            .collect(),
++        _ => bail!(
++            "We don't support lockfile version {}, please file an issue.",
++            lockfile.version
++        ),
++    };
++
++    packages.par_sort_by(|x, y| {
++        x.resolved
++            .partial_cmp(&y.resolved)
++            .expect("resolved should be comparable")
++            .then(
++                // v1 lockfiles can contain multiple references to the same version of a package, with
++                // different integrity values (e.g. a SHA-1 and a SHA-512 in one, but just a SHA-512 in another)
++                y.integrity
++                    .partial_cmp(&x.integrity)
++                    .expect("integrity should be comparable"),
++            )
++    });
++
++    packages.dedup_by(|x, y| x.resolved == y.resolved);
++
++    Ok(packages)
++}
++
++#[derive(Deserialize)]
++struct Lockfile {
++    #[serde(rename = "lockfileVersion")]
++    version: u8,
++    dependencies: Option<HashMap<String, OldPackage>>,
++    packages: Option<HashMap<String, Package>>,
++}
++
++#[derive(Deserialize)]
++struct OldPackage {
++    version: UrlOrString,
++    #[serde(default)]
++    bundled: bool,
++    resolved: Option<UrlOrString>,
++    integrity: Option<HashCollection>,
++    dependencies: Option<HashMap<String, OldPackage>>,
++}
++
++#[derive(Debug, Deserialize, PartialEq, Eq)]
++pub(super) struct Package {
++    #[serde(default)]
++    pub(super) name: Option<String>,
++    pub(super) resolved: Option<UrlOrString>,
++    pub(super) integrity: Option<HashCollection>,
++}
++
++#[derive(Debug, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
++#[serde(untagged)]
++pub(super) enum UrlOrString {
++    Url(Url),
++    String(String),
++}
++
++impl fmt::Display for UrlOrString {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            UrlOrString::Url(url) => url.fmt(f),
++            UrlOrString::String(string) => string.fmt(f),
++        }
++    }
++}
++
++#[derive(Debug, PartialEq, Eq)]
++pub struct HashCollection(HashSet<Hash>);
++
++impl HashCollection {
++    pub fn from_str(s: impl AsRef<str>) -> anyhow::Result<HashCollection> {
++        let hashes = s
++            .as_ref()
++            .split_ascii_whitespace()
++            .map(Hash::new)
++            .collect::<anyhow::Result<_>>()?;
++
++        Ok(HashCollection(hashes))
++    }
++
++    pub fn into_best(self) -> Option<Hash> {
++        self.0.into_iter().max()
++    }
++}
++
++impl PartialOrd for HashCollection {
++    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
++        let lhs = self.0.iter().max()?;
++        let rhs = other.0.iter().max()?;
++
++        lhs.partial_cmp(rhs)
++    }
++}
++
++impl<'de> Deserialize<'de> for HashCollection {
++    fn deserialize<D>(deserializer: D) -> Result<HashCollection, D::Error>
++    where
++        D: Deserializer<'de>,
++    {
++        deserializer.deserialize_string(HashCollectionVisitor)
++    }
++}
++
++struct HashCollectionVisitor;
++
++impl<'de> Visitor<'de> for HashCollectionVisitor {
++    type Value = HashCollection;
++
++    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
++        formatter.write_str("a single SRI hash or a collection of them (separated by spaces)")
++    }
++
++    fn visit_str<E>(self, value: &str) -> Result<HashCollection, E>
++    where
++        E: de::Error,
++    {
++        HashCollection::from_str(value).map_err(E::custom)
++    }
++}
++
++#[derive(Clone, Debug, Deserialize, PartialEq, Eq, Hash)]
++pub struct Hash(String);
++
++// Hash algorithms, in ascending preference.
++const ALGOS: &[&str] = &["sha1", "sha512"];
++
++impl Hash {
++    fn new(s: impl AsRef<str>) -> anyhow::Result<Hash> {
++        let algo = s
++            .as_ref()
++            .split_once('-')
++            .ok_or_else(|| anyhow!("expected SRI hash, got {:?}", s.as_ref()))?
++            .0;
++
++        if ALGOS.iter().any(|&a| algo == a) {
++            Ok(Hash(s.as_ref().to_string()))
++        } else {
++            Err(anyhow!("unknown hash algorithm {algo:?}"))
++        }
++    }
++
++    pub fn as_str(&self) -> &str {
++        &self.0
++    }
++}
++
++impl fmt::Display for Hash {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        self.as_str().fmt(f)
++    }
++}
++
++#[allow(clippy::non_canonical_partial_ord_impl)]
++impl PartialOrd for Hash {
++    fn partial_cmp(&self, other: &Hash) -> Option<Ordering> {
++        let lhs = self.0.split_once('-')?.0;
++        let rhs = other.0.split_once('-')?.0;
++
++        ALGOS
++            .iter()
++            .position(|&s| lhs == s)?
++            .partial_cmp(&ALGOS.iter().position(|&s| rhs == s)?)
++    }
++}
++
++impl Ord for Hash {
++    fn cmp(&self, other: &Hash) -> Ordering {
++        self.partial_cmp(other).unwrap()
++    }
++}
++
++#[allow(clippy::case_sensitive_file_extension_comparisons)]
++fn to_new_packages(
++    old_packages: HashMap<String, OldPackage>,
++    initial_url: &Url,
++) -> anyhow::Result<Vec<Package>> {
++    let mut new = Vec::new();
++
++    for (name, mut package) in old_packages {
++        // In some cases, a bundled dependency happens to have the same version as a non-bundled one, causing
++        // the bundled one without a URL to override the entry for the non-bundled instance, which prevents the
++        // dependency from being downloaded.
++        if package.bundled {
++            continue;
++        }
++
++        if let UrlOrString::Url(v) = &package.version {
++            if v.scheme() == "npm" {
++                if let Some(UrlOrString::Url(ref url)) = &package.resolved {
++                    package.version = UrlOrString::Url(url.clone());
++                }
++            } else {
++                for (scheme, host) in [
++                    ("github", "github.com"),
++                    ("bitbucket", "bitbucket.org"),
++                    ("gitlab", "gitlab.com"),
++                ] {
++                    if v.scheme() == scheme {
++                        package.version = {
++                            let mut new_url = initial_url.clone();
++
++                            new_url.set_host(Some(host))?;
++
++                            if v.path().ends_with(".git") {
++                                new_url.set_path(v.path());
++                            } else {
++                                new_url.set_path(&format!("{}.git", v.path()));
++                            }
++
++                            new_url.set_fragment(v.fragment());
++
++                            UrlOrString::Url(new_url)
++                        };
++
++                        break;
++                    }
++                }
++            }
++        }
++
++        new.push(Package {
++            name: Some(name),
++            resolved: if matches!(package.version, UrlOrString::Url(_)) {
++                Some(package.version)
++            } else {
++                package.resolved
++            },
++            integrity: package.integrity,
++        });
++
++        if let Some(dependencies) = package.dependencies {
++            new.append(&mut to_new_packages(dependencies, initial_url)?);
++        }
++    }
++
++    Ok(new)
++}
++
++fn get_initial_url() -> anyhow::Result<Url> {
++    Url::parse("git+ssh://git@a.b").context("initial url should be valid")
++}
++
++#[cfg(test)]
++mod tests {
++    use super::{
++        get_initial_url, packages, to_new_packages, Hash, HashCollection, OldPackage, Package,
++        UrlOrString,
++    };
++    use std::{
++        cmp::Ordering,
++        collections::{HashMap, HashSet},
++    };
++    use url::Url;
++
++    #[test]
++    fn git_shorthand_v1() -> anyhow::Result<()> {
++        let old = {
++            let mut o = HashMap::new();
++            o.insert(
++                String::from("sqlite3"),
++                OldPackage {
++                    version: UrlOrString::Url(
++                        Url::parse(
++                            "github:mapbox/node-sqlite3#593c9d498be2510d286349134537e3bf89401c4a",
++                        )
++                        .unwrap(),
++                    ),
++                    bundled: false,
++                    resolved: None,
++                    integrity: None,
++                    dependencies: None,
++                },
++            );
++            o
++        };
++
++        let initial_url = get_initial_url()?;
++
++        let new = to_new_packages(old, &initial_url)?;
++
++        assert_eq!(new.len(), 1, "new packages map should contain 1 value");
++        assert_eq!(new[0], Package {
++            name: Some(String::from("sqlite3")),
++            resolved: Some(UrlOrString::Url(Url::parse("git+ssh://git@github.com/mapbox/node-sqlite3.git#593c9d498be2510d286349134537e3bf89401c4a").unwrap())),
++            integrity: None
++        });
++
++        Ok(())
++    }
++
++    #[test]
++    fn hash_preference() {
++        assert_eq!(
++            Hash(String::from("sha1-foo")).partial_cmp(&Hash(String::from("sha512-foo"))),
++            Some(Ordering::Less)
++        );
++
++        assert_eq!(
++            HashCollection({
++                let mut set = HashSet::new();
++                set.insert(Hash(String::from("sha512-foo")));
++                set.insert(Hash(String::from("sha1-bar")));
++                set
++            })
++            .into_best(),
++            Some(Hash(String::from("sha512-foo")))
++        );
++    }
++
++    #[test]
++    fn parse_lockfile_correctly() {
++        let packages = packages(
++            r#"{
++                "name": "node-ddr",
++                "version": "1.0.0",
++                "lockfileVersion": 1,
++                "requires": true,
++                "dependencies": {
++                    "string-width-cjs": {
++                        "version": "npm:string-width@4.2.3",
++                        "resolved": "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz",
++                        "integrity": "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==",
++                        "requires": {
++                            "emoji-regex": "^8.0.0",
++                            "is-fullwidth-code-point": "^3.0.0",
++                            "strip-ansi": "^6.0.1"
++                        }
++                    }
++                }
++            }"#).unwrap();
++
++        assert_eq!(packages.len(), 1);
++        assert_eq!(
++            packages[0].resolved,
++            Some(UrlOrString::Url(
++                Url::parse("https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz")
++                    .unwrap()
++            ))
++        );
++    }
++}
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/parse/mod.rs b/pkgs/build-support/node/prefetch-npm-deps/src/parse/mod.rs
+new file mode 100644
+index 000000000000..0bca33f03915
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/src/parse/mod.rs
+@@ -0,0 +1,353 @@
++use anyhow::{anyhow, bail, Context};
++use lock::UrlOrString;
++use log::{debug, info};
++use rayon::prelude::*;
++use serde_json::{Map, Value};
++use std::{
++    fs,
++    io::Write,
++    process::{Command, Stdio},
++};
++use tempfile::{tempdir, TempDir};
++use url::Url;
++
++use crate::util;
++
++pub mod lock;
++
++pub fn lockfile(
++    content: &str,
++    force_git_deps: bool,
++    force_empty_cache: bool,
++) -> anyhow::Result<Vec<Package>> {
++    debug!("parsing lockfile with contents:\n{content}");
++
++    let mut packages = lock::packages(content)
++        .context("failed to extract packages from lockfile")?
++        .into_par_iter()
++        .map(|p| {
++            let n = p.name.clone().unwrap();
++
++            Package::from_lock(p).with_context(|| format!("failed to parse data for {n}"))
++        })
++        .collect::<anyhow::Result<Vec<_>>>()?;
++
++    if packages.is_empty() && !force_empty_cache {
++        bail!("No cacheable dependencies were found. Please inspect the upstream `package-lock.json` file and ensure that remote dependencies have `resolved` URLs and `integrity` hashes. If the lockfile is missing this data, attempt to get upstream to fix it via a tool like <https://github.com/jeslie0/npm-lockfile-fix>. If generating an empty cache is intentional and you would like to do it anyways, set `forceEmptyCache = true`.");
++    }
++
++    let mut new = Vec::new();
++
++    for pkg in packages
++        .iter()
++        .filter(|p| matches!(p.specifics, Specifics::Git { .. }))
++    {
++        let dir = match &pkg.specifics {
++            Specifics::Git { workdir } => workdir,
++            Specifics::Registry { .. } => unimplemented!(),
++        };
++
++        let path = dir.path().join("package");
++
++        info!("recursively parsing lockfile for {} at {path:?}", pkg.name);
++
++        let lockfile_contents = fs::read_to_string(path.join("package-lock.json"));
++
++        let package_json_path = path.join("package.json");
++        let mut package_json: Map<String, Value> =
++            serde_json::from_str(&fs::read_to_string(package_json_path)?)?;
++
++        if let Some(scripts) = package_json
++            .get_mut("scripts")
++            .and_then(Value::as_object_mut)
++        {
++            // https://github.com/npm/pacote/blob/272edc1bac06991fc5f95d06342334bbacfbaa4b/lib/git.js#L166-L172
++            for typ in [
++                "postinstall",
++                "build",
++                "preinstall",
++                "install",
++                "prepack",
++                "prepare",
++            ] {
++                if scripts.contains_key(typ) && lockfile_contents.is_err() && !force_git_deps {
++                    bail!("Git dependency {} contains install scripts, but has no lockfile, which is something that will probably break. Open an issue if you can't feasibly patch this dependency out, and we'll come up with a workaround.\nIf you'd like to attempt to try to use this dependency anyways, set `forceGitDeps = true`.", pkg.name);
++                }
++            }
++        }
++
++        if let Ok(lockfile_contents) = lockfile_contents {
++            new.append(&mut lockfile(
++                &lockfile_contents,
++                force_git_deps,
++                // force_empty_cache is turned on here since recursively parsed lockfiles should be
++                // allowed to have an empty cache without erroring by default
++                true,
++            )?);
++        }
++    }
++
++    packages.append(&mut new);
++
++    packages.par_sort_by(|x, y| {
++        x.url
++            .partial_cmp(&y.url)
++            .expect("resolved should be comparable")
++    });
++
++    packages.dedup_by(|x, y| x.url == y.url);
++
++    Ok(packages)
++}
++
++#[derive(Debug)]
++pub struct Package {
++    pub name: String,
++    pub url: Url,
++    specifics: Specifics,
++}
++
++#[derive(Debug)]
++enum Specifics {
++    Registry { integrity: lock::Hash },
++    Git { workdir: TempDir },
++}
++
++impl Package {
++    fn from_lock(pkg: lock::Package) -> anyhow::Result<Package> {
++        let mut resolved = match pkg
++            .resolved
++            .expect("at this point, packages should have URLs")
++        {
++            UrlOrString::Url(u) => u,
++            UrlOrString::String(_) => panic!("at this point, all packages should have URLs"),
++        };
++
++        let specifics = match get_hosted_git_url(&resolved)? {
++            Some(hosted) => {
++                let body = util::get_url_body_with_retry(&hosted)?;
++
++                let workdir = tempdir()?;
++
++                let tar_path = workdir.path().join("package");
++
++                fs::create_dir(&tar_path)?;
++
++                let mut cmd = Command::new("tar")
++                    .args(["--extract", "--gzip", "--strip-components=1", "-C"])
++                    .arg(&tar_path)
++                    .stdin(Stdio::piped())
++                    .spawn()?;
++
++                cmd.stdin.take().unwrap().write_all(&body)?;
++
++                let exit = cmd.wait()?;
++
++                if !exit.success() {
++                    bail!(
++                        "failed to extract tarball for {}: tar exited with status code {}",
++                        pkg.name.unwrap(),
++                        exit.code().unwrap()
++                    );
++                }
++
++                resolved = hosted;
++
++                Specifics::Git { workdir }
++            }
++            None => Specifics::Registry {
++                integrity: pkg
++                    .integrity
++                    .expect("non-git dependencies should have associated integrity")
++                    .into_best()
++                    .expect("non-git dependencies should have non-empty associated integrity"),
++            },
++        };
++
++        Ok(Package {
++            name: pkg.name.unwrap(),
++            url: resolved,
++            specifics,
++        })
++    }
++
++    pub fn tarball(&self) -> anyhow::Result<Vec<u8>> {
++        match &self.specifics {
++            Specifics::Registry { .. } => Ok(util::get_url_body_with_retry(&self.url)?),
++            Specifics::Git { workdir } => Ok(Command::new("tar")
++                .args([
++                    "--sort=name",
++                    "--mtime=@0",
++                    "--owner=0",
++                    "--group=0",
++                    "--numeric-owner",
++                    "--format=gnu",
++                    "-I",
++                    "gzip -n -9",
++                    "--create",
++                    "-C",
++                ])
++                .arg(workdir.path())
++                .arg("package")
++                .output()?
++                .stdout),
++        }
++    }
++
++    pub fn integrity(&self) -> Option<&lock::Hash> {
++        match &self.specifics {
++            Specifics::Registry { integrity } => Some(integrity),
++            Specifics::Git { .. } => None,
++        }
++    }
++}
++
++#[allow(clippy::case_sensitive_file_extension_comparisons)]
++fn get_hosted_git_url(url: &Url) -> anyhow::Result<Option<Url>> {
++    if ["git", "git+ssh", "git+https", "ssh"].contains(&url.scheme()) {
++        let mut s = url
++            .path_segments()
++            .ok_or_else(|| anyhow!("bad URL: {url}"))?;
++
++        let mut get_url = || match url.host_str()? {
++            "github.com" => {
++                let user = s.next()?;
++                let mut project = s.next()?;
++                let typ = s.next();
++                let mut commit = s.next();
++
++                if typ.is_none() {
++                    commit = url.fragment();
++                } else if typ.is_some() && typ != Some("tree") {
++                    return None;
++                }
++
++                if project.ends_with(".git") {
++                    project = project.strip_suffix(".git")?;
++                }
++
++                let commit = commit.unwrap();
++
++                Some(
++                    Url::parse(&format!(
++                        "https://codeload.github.com/{user}/{project}/tar.gz/{commit}"
++                    ))
++                    .ok()?,
++                )
++            }
++            "bitbucket.org" => {
++                let user = s.next()?;
++                let mut project = s.next()?;
++                let aux = s.next();
++
++                if aux == Some("get") {
++                    return None;
++                }
++
++                if project.ends_with(".git") {
++                    project = project.strip_suffix(".git")?;
++                }
++
++                let commit = url.fragment()?;
++
++                Some(
++                    Url::parse(&format!(
++                        "https://bitbucket.org/{user}/{project}/get/{commit}.tar.gz"
++                    ))
++                    .ok()?,
++                )
++            }
++            "gitlab.com" => {
++                /* let path = &url.path()[1..];
++
++                if path.contains("/~/") || path.contains("/archive.tar.gz") {
++                    return None;
++                }
++
++                let user = s.next()?;
++                let mut project = s.next()?;
++
++                if project.ends_with(".git") {
++                    project = project.strip_suffix(".git")?;
++                }
++
++                let commit = url.fragment()?;
++
++                Some(
++                    Url::parse(&format!(
++                    "https://gitlab.com/{user}/{project}/repository/archive.tar.gz?ref={commit}"
++                ))
++                    .ok()?,
++                ) */
++
++                // lmao: https://github.com/npm/hosted-git-info/pull/109
++                None
++            }
++            "git.sr.ht" => {
++                let user = s.next()?;
++                let mut project = s.next()?;
++                let aux = s.next();
++
++                if aux == Some("archive") {
++                    return None;
++                }
++
++                if project.ends_with(".git") {
++                    project = project.strip_suffix(".git")?;
++                }
++
++                let commit = url.fragment()?;
++
++                Some(
++                    Url::parse(&format!(
++                        "https://git.sr.ht/{user}/{project}/archive/{commit}.tar.gz"
++                    ))
++                    .ok()?,
++                )
++            }
++            _ => None,
++        };
++
++        match get_url() {
++            Some(u) => Ok(Some(u)),
++            None => Err(anyhow!("This lockfile either contains a Git dependency with an unsupported host, or a malformed URL in the lockfile: {url}"))
++        }
++    } else {
++        Ok(None)
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::get_hosted_git_url;
++    use url::Url;
++
++    #[test]
++    fn hosted_git_urls() {
++        for (input, expected) in [
++            (
++                "git+ssh://git@github.com/castlabs/electron-releases.git#fc5f78d046e8d7cdeb66345a2633c383ab41f525",
++                Some("https://codeload.github.com/castlabs/electron-releases/tar.gz/fc5f78d046e8d7cdeb66345a2633c383ab41f525"),
++            ),
++            (
++                "git+ssh://bitbucket.org/foo/bar#branch",
++                Some("https://bitbucket.org/foo/bar/get/branch.tar.gz")
++            ),
++            (
++                "git+ssh://git.sr.ht/~foo/bar#branch",
++                Some("https://git.sr.ht/~foo/bar/archive/branch.tar.gz")
++            ),
++        ] {
++            assert_eq!(
++                get_hosted_git_url(&Url::parse(input).unwrap()).unwrap(),
++                expected.map(|u| Url::parse(u).unwrap())
++            );
++        }
++
++        assert!(
++            get_hosted_git_url(&Url::parse("ssh://git@gitlab.com/foo/bar.git#fix/bug").unwrap())
++                .is_err(),
++            "GitLab URLs should be marked as invalid (lol)"
++        );
++    }
++}
+diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/util.rs b/pkgs/build-support/node/prefetch-npm-deps/src/util.rs
+new file mode 100644
+index 000000000000..835f77a2f52c
+--- /dev/null
++++ b/pkgs/build-support/node/prefetch-npm-deps/src/util.rs
+@@ -0,0 +1,115 @@
++use anyhow::bail;
++use backoff::{retry, ExponentialBackoff};
++use data_encoding::BASE64;
++use digest::Digest;
++use isahc::{
++    config::{CaCertificate, Configurable, RedirectPolicy, SslOption},
++    Body, Request, RequestExt,
++};
++use log::info;
++use nix_nar::{Encoder, NarError};
++use serde_json::{Map, Value};
++use sha2::Sha256;
++use std::{
++    env,
++    io::{self, Read},
++    path::Path,
++};
++use url::Url;
++
++pub fn get_url(url: &Url) -> Result<Body, anyhow::Error> {
++    let url_ = url.clone();
++    let mut url = url.clone();
++    // Respect NIX_NPM_REGISTRY_OVERRIDES environment variable, which should be a JSON mapping in the shape of:
++    // `{ "registry.example.com": "my-registry.local", ... }`
++    if let Some(host) = url.host_str() {
++        if let Ok(npm_mirrors) = env::var("NIX_NPM_REGISTRY_OVERRIDES") {
++            if let Ok(mirrors) = serde_json::from_str::<Map<String, Value>>(&npm_mirrors) {
++                if let Some(mirror) = mirrors.get(host).and_then(serde_json::Value::as_str) {
++                    let mirror_url = Url::parse(mirror)?;
++                    url.set_path(&(mirror_url.path().to_owned() + url.path()));
++                    url.set_host(Some(mirror_url.host_str().expect(format!("Mirror URL without host part: {mirror_url}").as_str())))?;
++                    eprintln!("Replaced URL {url_} with {url}");
++                }
++            }
++        }
++    }
++    let mut request = Request::get(url.as_str()).redirect_policy(RedirectPolicy::Limit(10));
++
++    // Respect SSL_CERT_FILE if environment variable exists
++    if let Ok(ssl_cert_file) = env::var("SSL_CERT_FILE") {
++        if Path::new(&ssl_cert_file).exists() {
++            // When file exists, use it. NIX_SSL_CERT_FILE will still override.
++            request = request.ssl_ca_certificate(CaCertificate::file(ssl_cert_file));
++        } else if env::var("outputHash").is_ok() {
++            // When file does not exist, assume we are downloading in a FOD and
++            // therefore do not need to check certificates, since the output is
++            // already hashed.
++            request = request.ssl_options(SslOption::DANGER_ACCEPT_INVALID_CERTS);
++        }
++    }
++
++    // Respect NIX_NPM_TOKENS environment variable, which should be a JSON mapping in the shape of:
++    // `{ "registry.example.com": "example-registry-bearer-token", ... }`
++    if let Some(host) = url.host_str() {
++        if let Ok(npm_tokens) = env::var("NIX_NPM_TOKENS") {
++            if let Ok(tokens) = serde_json::from_str::<Map<String, Value>>(&npm_tokens) {
++                if let Some(token) = tokens.get(host).and_then(serde_json::Value::as_str) {
++                    info!("Found NPM token for {}. Adding authorization header to request.", host);
++                    request = request.header("Authorization", format!("Bearer {token}"));
++                }
++            }
++        }
++    }
++
++    let res = request.body(())?.send()?;
++    if !res.status().is_success() {
++        if res.status().is_client_error() {
++            bail!("Client error: {}", res.status());
++        }
++        if res.status().is_server_error() {
++            bail!("Server error: {}", res.status());
++        }
++        bail!("{}", res.status());
++    }
++    Ok(res.into_body())
++}
++
++pub fn get_url_body_with_retry(url: &Url) -> Result<Vec<u8>, anyhow::Error> {
++    retry(ExponentialBackoff::default(), || {
++        get_url(url)
++            .and_then(|mut body| {
++                let mut buf = Vec::new();
++
++                body.read_to_end(&mut buf)?;
++
++                Ok(buf)
++            })
++            .map_err(|err| match err.downcast_ref::<isahc::Error>() {
++                Some(isahc_err) => {
++                    if isahc_err.is_network() || isahc_err.is_timeout() {
++                        backoff::Error::transient(err)
++                    } else {
++                        backoff::Error::permanent(err)
++                    }
++                }
++                None => backoff::Error::permanent(err),
++            })
++    })
++    .map_err(|backoff_err| match backoff_err {
++        backoff::Error::Permanent(err)
++        | backoff::Error::Transient {
++            err,
++            retry_after: _,
++        } => err,
++    })
++}
++
++pub fn make_sri_hash(path: &Path) -> Result<String, NarError> {
++    let mut encoder = Encoder::new(path)?;
++    let mut hasher = Sha256::new();
++
++    io::copy(&mut encoder, &mut hasher)?;
++
++    Ok(format!("sha256-{}", BASE64.encode(&hasher.finalize())))
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19131e8c0e99..066facfaa3f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3124,7 +3124,7 @@ with pkgs;
+ 
+   npmHooks = recurseIntoAttrs (callPackage ../build-support/node/build-npm-package/hooks { });
+ 
+-  inherit (callPackages ../build-support/node/fetch-npm-deps { })
++  inherit (callPackages ../build-support/node/prefetch-npm-deps { })
+     fetchNpmDeps
+     prefetch-npm-deps
+     ;
