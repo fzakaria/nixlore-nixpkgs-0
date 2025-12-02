@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 9.10.1 -> 9.10.2
-Date: Tue, 02 Dec 2025 08:01:02 +0000
-Message-ID: <466995.merged.1764662462@nixpkgs.nixlore.dev>
-In-Reply-To: <466995@nixpkgs.nixlore.dev>
-References: <466995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Kernel updates for 2025-12-01
+Date: Tue, 02 Dec 2025 08:02:37 +0000
+Message-ID: <466782.c3600730983@nixpkgs.nixlore.dev>
+In-Reply-To: <466782@nixpkgs.nixlore.dev>
+References: <466782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466995
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466782#issuecomment-3600730983
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7531a8634a1d68a7c9b5b6d29db7083bb34786dd.
+I think this PR caused the following channel blocker:
+https://hydra.nixos.org/build/315369795/nixlog/121/tail
