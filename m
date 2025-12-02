@@ -1,17 +1,27 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "stapelberg" <stapelberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedv: 2.0.2 -> 2.1.0
-Date: Tue, 02 Dec 2025 16:46:34 +0000
-Message-ID: <466683.c3603000302@nixpkgs.nixlore.dev>
-In-Reply-To: <466683@nixpkgs.nixlore.dev>
-References: <466683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyjwkest: remove 'future' dependency to fix build
+Date: Tue, 02 Dec 2025 16:46:49 +0000
+Message-ID: <466877.rc2582025308@nixpkgs.nixlore.dev>
+In-Reply-To: <466877.rc2582021259@nixpkgs.nixlore.dev>
+References: <466877@nixpkgs.nixlore.dev> <466877.rc2582021259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466683#issuecomment-3603000302
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466877#discussion_r2582025308
+X-GitHub-Login: stapelberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The outputs look good on `aarch64-linux` and `x86_64-linux` and the binaries can be run on both platforms.
+> diff --git a/pkgs/development/python-modules/pyjwkest/default.nix b/pkgs/development/python-modules/pyjwkest/default.nix
+> @@ -1,35 +1,48 @@
+> [...]
+>  buildPythonPackage rec {
+>    pname = "pyjwkest";
+> -  version = "1.4.2";
+> -  format = "setuptools";
+> +  version = "1.4.4";
+> +  pyproject = true;
+>  
+>    meta = {
 
-I feel that FreeDV is getting more difficult to build with every new release and this is giving me a headache. Thank you for putting in the work.
+Also done.
