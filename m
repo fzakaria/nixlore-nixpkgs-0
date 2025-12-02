@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hyperfine: 1.19.0 -> 1.20.0
-Date: Tue, 02 Dec 2025 01:24:46 +0000
-Message-ID: <466998.merged.1764638686@nixpkgs.nixlore.dev>
-In-Reply-To: <466998@nixpkgs.nixlore.dev>
-References: <466998@nixpkgs.nixlore.dev>
+Subject: Re: Issue with users.mutableUsers = false
+Date: Tue, 02 Dec 2025 01:35:04 +0000
+Message-ID: <466978.c3599724126@nixpkgs.nixlore.dev>
+In-Reply-To: <466978@nixpkgs.nixlore.dev>
+References: <466978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466998
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466978#issuecomment-3599724126
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 82b75b674b7263dc71ff8c6f5d2ea70686d22b7e.
+> Do you have any logs or other supplementary addenda? It seems like other people were able to install NixOS with `users.mutableUsers = false`, although some encountered some other issues that would appear not related to yours.
+
+Sorry but no, I installed it from a live ISO with completely wiped disks. The only thing that can i say is that I used disko for declarative mounting, at config i use luks on disks and nixos-install itself was from flake
