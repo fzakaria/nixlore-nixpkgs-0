@@ -1,27 +1,51 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayabusa-sec: 3.3.0-unstable-2025-07-17 -> 3.7.0-unstable-2025-12-02
-Date: Tue, 02 Dec 2025 10:59:22 +0000
-Message-ID: <466855.rc2580678356@nixpkgs.nixlore.dev>
-In-Reply-To: <466855.rc2580453709@nixpkgs.nixlore.dev>
-References: <466855@nixpkgs.nixlore.dev> <466855.rc2580453709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xv: 6.0.4 -> 6.1.0
+Date: Tue, 02 Dec 2025 11:09:49 +0000
+Message-ID: <466720.c3601483118@nixpkgs.nixlore.dev>
+In-Reply-To: <466720@nixpkgs.nixlore.dev>
+References: <466720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466855#discussion_r2580678356
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466720#issuecomment-3601483118
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-> @@ -2,27 +2,30 @@
-> [...]
->    openssl,
->    rust-jemalloc-sys,
->  }:
->  
->  rustPlatform.buildRustPackage {
->    pname = "hayabusa-sec";
-> -  version = "3.3.0-unstable-2025-07-17";
-> +  version = "3.7.0-unstable-2025-11-22";
+## `nixpkgs-review` result
 
-There is no a particular reason. Today they pushed more recent commits, so I should update the package.nix to https://github.com/Yamato-Security/hayabusa/commit/1c4f332b446f20af154257b2e9b581f7bcb4b1a2 . Btw I added the git updater in the file.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 466720`
+Commit: [`852aac6fe2ea20ad4afff8afb216114ac2130c8f`](https://github.com/NixOS/nixpkgs/commit/852aac6fe2ea20ad4afff8afb216114ac2130c8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/852aac6fe2ea20ad4afff8afb216114ac2130c8f..pull/466720/head))
+Merge: [`3d63ac33a34799316209920cae949b1b21cfcfc1`](https://github.com/NixOS/nixpkgs/commit/3d63ac33a34799316209920cae949b1b21cfcfc1)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19856274752
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xv
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- xv
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- xv
