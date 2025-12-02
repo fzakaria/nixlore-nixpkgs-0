@@ -1,49 +1,98 @@
-From: "Defelo" <mail@defelo.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 6.5.1 -> 6.5.2
-Date: Tue, 02 Dec 2025 21:43:47 +0000
-Message-ID: <467278.patch.3e5c9f9204ff@nixpkgs.nixlore.dev>
-In-Reply-To: <467278@nixpkgs.nixlore.dev>
-References: <467278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_5: 5.2.8 -> 5.2.9
+Date: Tue, 02 Dec 2025 21:44:08 +0000
+Message-ID: <467187.c3604093515@nixpkgs.nixlore.dev>
+In-Reply-To: <467187@nixpkgs.nixlore.dev>
+References: <467187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467278/commits/3e5c9f9204ff4aa4a749ffe6aede9c32bbaed52f
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467187#issuecomment-3604093515
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SinTan1729/chhoto-url/releases/tag/6.5.2
-Diff: https://github.com/SinTan1729/chhoto-url/compare/6.5.1...6.5.2
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index 835331ebcd98..45a42f8f0d0d 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "6.5.1";
-+  version = "6.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-gDD/1NKqPH84nr+EjTFfMGZkZfskQujn+uRGrnGs/fg=";
-+    hash = "sha256-OO/foBlo6O4sXT6iP85L3liMHFZkCOTcP6Nx9UxyLJg=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/actix";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
-   '';
- 
--  cargoHash = "sha256-jSdUKkZBgpMN05FmZUXHqBszuDAByf6bzIaaRNfymGY=";
-+  cargoHash = "sha256-WVSS2041oaxvISmZ9YoLUipSXAcikfeHlvbuN6ZjMb8=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467187`
+Commit: `17c7cd3fff9bf6b9aec76cd261fa2dc0e0cda393`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netbox_4_2
+- netbox_4_3
+
+  :white_check_mark: 67 packages built:
+
+- authentik
+- froide (python313Packages.froide)
+- froide-govplan
+- froide-govplan.dist
+- froide.dist (python313Packages.froide.dist)
+- glitchtip
+- healthchecks
+- lasuite-docs
+- lasuite-docs.dist
+- lasuite-meet
+- lasuite-meet.dist
+- netbox (netbox_4_4)
+- paperless-ngx
+- paperless-ngx.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.django_5 (python312Packages.django_5_2)
+- python312Packages.django_5.dist (python312Packages.django_5_2.dist)
+- python312Packages.froide
+- python312Packages.froide.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-routing
+- python312Packages.netbox-routing.dist
+- python313Packages.django_5 (python313Packages.django_5_2)
+- python313Packages.django_5.dist (python313Packages.django_5_2.dist)
+- python313Packages.netbox-attachments
+- python313Packages.netbox-attachments.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-contract
+- python313Packages.netbox-contract.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-floorplan-plugin
+- python313Packages.netbox-floorplan-plugin.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-napalm-plugin
+- python313Packages.netbox-napalm-plugin.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.netbox-topology-views
+- python313Packages.netbox-topology-views.dist
+- tandoor-recipes
+- umap
+- umap.dist
+- weblate
+- weblate.dist
+- weblate.static
