@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.py-dactyl: 2.0.5 -> 2.0.7
-Date: Tue, 02 Dec 2025 20:55:17 +0000
-Message-ID: <467262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-dactyl: 2.0.5 -> 2.0.7
+Date: Tue, 02 Dec 2025 20:55:18 +0000
+Message-ID: <467262.patch.a61e63d777b0@nixpkgs.nixlore.dev>
+In-Reply-To: <467262@nixpkgs.nixlore.dev>
+References: <467262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467262/commits/a61e63d777b03ad3ba559dd9f16c7b5564c77843
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/iamkubi/pydactyl/compare/v2.0.5...v2.0.7
 
 Changelog: https://github.com/iamkubi/pydactyl/releases/tag/v2.0.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/py-dactyl/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467262
-base-commit: e74a0e97caada0c74e03d6c9ecfb07f7492af483
+diff --git a/pkgs/development/python-modules/py-dactyl/default.nix b/pkgs/development/python-modules/py-dactyl/default.nix
+index 7906828e1ba0..c5b669024b07 100644
+--- a/pkgs/development/python-modules/py-dactyl/default.nix
++++ b/pkgs/development/python-modules/py-dactyl/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "py-dactyl";
+-  version = "2.0.5";
++  version = "2.0.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "iamkubi";
+     repo = "pydactyl";
+     tag = "v${version}";
+-    hash = "sha256-yw5S4I4mtb9URnZ1So1nlZi4v7y0Nz4msx+8SwSi8N4=";
++    hash = "sha256-4WzQQs4WP5AwO8idZsP6J71CwnoD1ilC5Tpcepnf26c=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -33,9 +33,7 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # upstream's tests are not fully maintained
+-    "test_get_file_contents"
+     "test_paginated_response_multipage_iterator"
+-    "test_pterodactyl_client_debug_param"
+   ];
+ 
+   meta = {
