@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/impure-overlays.nix: must always yield a list
-Date: Tue, 02 Dec 2025 21:48:59 +0000
-Message-ID: <466860.merged.1764712139@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 21:49:32 +0000
+Message-ID: <466860.c3604111745@nixpkgs.nixlore.dev>
 In-Reply-To: <466860@nixpkgs.nixlore.dev>
 References: <466860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466860
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466860#issuecomment-3604111745
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 771e8f4fe908395ae9bd7e9601b3e89b338df3c2.
+Successfully created backport PR for `release-25.11`:
+- #467282
