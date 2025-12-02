@@ -1,77 +1,68 @@
 From: "Erin of Yukis" <erin-dev@ninetailed.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/boinc: Add `extraArgs` option to pass custom CLI args to BOINC client
-Date: Tue, 02 Dec 2025 22:09:24 +0000
-Message-ID: <467289.patch.b19adbaa9b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/boinc: Add option to enable Podman based workload support
+Date: Tue, 02 Dec 2025 22:09:25 +0000
+Message-ID: <467289.patch.73cb8aebb5e1@nixpkgs.nixlore.dev>
 In-Reply-To: <467289@nixpkgs.nixlore.dev>
 References: <467289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467289/commits/b19adbaa9b3a6fa81521d0ae2abd50a6d48046bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467289/commits/73cb8aebb5e184f7b473a196b0048b301a9f1bfd
 X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/computing/boinc/client.nix       | 28 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ .../services/computing/boinc/client.nix       | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-index 8467e4b297c1..271ce689655a 100644
+index 271ce689655a..04b7c36f5da3 100644
 --- a/nixos/modules/services/computing/boinc/client.nix
 +++ b/nixos/modules/services/computing/boinc/client.nix
-@@ -2,11 +2,11 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
- let
-   cfg = config.services.boinc;
--  allowRemoteGuiRpcFlag = lib.optionalString cfg.allowRemoteGuiRpc "--allow_remote_gui_rpc";
+@@ -10,7 +10,8 @@ let
  
    fhsEnv = pkgs.buildFHSEnv {
      name = "boinc-fhs-env";
-@@ -77,6 +77,20 @@ in
-           {var}`pkgs.ocl-icd` is also needed in this case.
+-    targetPkgs = pkgs': [ cfg.package ] ++ cfg.extraEnvPackages;
++    targetPkgs =
++      pkgs': [ cfg.package ] ++ cfg.extraEnvPackages ++ lib.optional cfg.enablePodman pkgs.podman;
+     runScript = "/bin/boinc_client";
+   };
+   fhsEnvExecutable = "${fhsEnv}/bin/${fhsEnv.name}";
+@@ -41,6 +42,20 @@ in
        '';
      };
-+
-+    extraArgs = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      default = [ ];
-+      example = [
-+        "--gui_rpc_port"
-+        "31417"
-+      ];
+ 
++    enablePodman = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      example = true;
 +      description = ''
-+        Additional arguments to pass to BOINC client instance.
++        Whether to enable support for running Podman based workloads.
 +
-+        See also: <https://boinc.berkeley.edu/wiki/Client_configuration#Command-line_optionss>
++        BOINC recommends to always enable Docker/Podman in deployments to make
++        it easier for BOINC projects to develop new cross-platform workloads.
++
++        See also: <https://github.com/BOINC/boinc/wiki/Installing-Docker>
 +      '';
 +    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-@@ -99,11 +113,17 @@ in
++
+     allowRemoteGuiRpc = lib.mkOption {
+       type = lib.types.bool;
+       default = false;
+@@ -102,9 +117,14 @@ in
        description = "BOINC Client";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      script = ''
--        exec ${fhsEnvExecutable} --dir ${cfg.dataDir} ${allowRemoteGuiRpcFlag}
--      '';
-       serviceConfig = {
-         User = "boinc";
-+        ExecStart = utils.escapeSystemdExecArgs (
-+          [
-+            fhsEnvExecutable
-+            "--dir"
-+            cfg.dataDir
-+          ]
-+          ++ lib.optional cfg.allowRemoteGuiRpc "--allow_remote_gui_rpc"
-+          ++ cfg.extraArgs
-+        );
-         Nice = 10;
-       };
+       home = cfg.dataDir;
+       isSystemUser = true;
++      autoSubUidGidRange = cfg.enablePodman;
      };
+     users.groups.boinc = { };
+ 
++    virtualisation = lib.mkIf cfg.enablePodman {
++      podman.enable = true;
++    };
++
+     systemd.tmpfiles.rules = [
+       "d '${cfg.dataDir}' - boinc boinc - -"
+     ];
