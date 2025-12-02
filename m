@@ -1,17 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 11.0.0 -> 11.0.1
-Date: Tue, 02 Dec 2025 07:11:14 +0000
-Message-ID: <467042.r3528553078@nixpkgs.nixlore.dev>
-In-Reply-To: <467042@nixpkgs.nixlore.dev>
-References: <467042@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pipewire: pulseaudio socket owned by wrong group when systemWide = true
+Date: Tue, 02 Dec 2025 07:11:57 +0000
+Message-ID: <466987.closed.1764659517@nixpkgs.nixlore.dev>
+In-Reply-To: <466987@nixpkgs.nixlore.dev>
+References: <466987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467042#pullrequestreview-3528553078
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466987
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: datafoo <datafoo@users.noreply.github.com>
+Closed as not planned.
