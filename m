@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo: 1.0.2 -> 1.0.3
-Date: Tue, 02 Dec 2025 16:05:58 +0000
-Message-ID: <467008.c3602801618@nixpkgs.nixlore.dev>
-In-Reply-To: <467008@nixpkgs.nixlore.dev>
-References: <467008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 25.10.3.100-stable -> 25.11.1.558-stable
+Date: Tue, 02 Dec 2025 16:06:22 +0000
+Message-ID: <466994.r3530958946@nixpkgs.nixlore.dev>
+In-Reply-To: <466994@nixpkgs.nixlore.dev>
+References: <466994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467008#issuecomment-3602801618
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466994#pullrequestreview-3530958946
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467184
+Approved.
+
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
