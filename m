@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.397.0 -> 1.399.0
-Date: Tue, 02 Dec 2025 09:14:55 +0000
-Message-ID: <467063.patch.d2bf97a53d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <467063@nixpkgs.nixlore.dev>
-References: <467063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: build hyperv stuff on aa64
+Date: Tue, 02 Dec 2025 09:15:27 +0000
+Message-ID: <467060.merged.1764666927@nixpkgs.nixlore.dev>
+In-Reply-To: <467060@nixpkgs.nixlore.dev>
+References: <467060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467063/commits/d2bf97a53d8b63242c4442b72f4d05460f617e7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467060
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index fb3c53cf8084..958fe7b81649 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.397.0";
-+  version = "1.399.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-js-${finalAttrs.version}.zip";
--    hash = "sha256-LeQP2Ula7gPqis7DeaQGDAN2wtQT9ryZhIDYUBEPreo=";
-+    hash = "sha256-K+3G7ldtU3kBtqfPB9d3MqvguQSZB1BoQdlx2almwGE=";
-     stripRoot = false;
-   };
- 
+Merged into master as c5fd4bfc9c23bdf0bdf75af34eaaed35359c3817.
