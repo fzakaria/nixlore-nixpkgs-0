@@ -1,37 +1,57 @@
-From: "Bert Proesmans" <bproesmans@hotmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windmill: Only test package on x86_64-linux
-Date: Tue, 02 Dec 2025 19:20:47 +0000
-Message-ID: <467235.patch.3b91103cf1e5@nixpkgs.nixlore.dev>
-In-Reply-To: <467235@nixpkgs.nixlore.dev>
-References: <467235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 142.0.7444.175 -> 143.0.7499.40
+Date: Tue, 02 Dec 2025 19:20:54 +0000
+Message-ID: <467236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467235/commits/3b91103cf1e57c63029d86d1c0894b46c6a8066a
-X-GitHub-Login: Bert-Proesmans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467236
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The offborg platform has an aarch64-linux machine without enough
-performance causing unwanted failures. This change prevents offborg
-from running the tests on that platform and wasting resources.
----
- pkgs/by-name/wi/windmill/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://developer.chrome.com/blog/new-in-chrome-143
 
-diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
-index e0d848dd9900..bc400394e1a0 100644
---- a/pkgs/by-name/wi/windmill/package.nix
-+++ b/pkgs/by-name/wi/windmill/package.nix
-@@ -244,7 +244,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./update-ui_builder.sh
-   ];
- 
--  passthru.tests = lib.optionalAttrs (stdenv.hostPlatform.isLinux) nixosTests.windmill;
-+  passthru.tests = lib.optionalAttrs (
-+    # Only ofborg platform x86_64-linux has enough performance for stable/valid test results.
-+    stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
-+  ) nixosTests.windmill;
- 
-   meta = {
-     changelog = "https://github.com/windmill-labs/windmill/blob/${src.rev}/CHANGELOG.md";
+https://developer.chrome.com/release-notes/143
+
+https://chromereleases.googleblog.com/2025/12/stable-channel-update-for-desktop.html
+
+This update includes 13 security fixes.
+
+CVEs:
+CVE-2025-13630 CVE-2025-13631 CVE-2025-13632 CVE-2025-13633 CVE-2025-13634 CVE-2025-13720 CVE-2025-13721 CVE-2025-13635 CVE-2025-13636 CVE-2025-13637 CVE-2025-13638 CVE-2025-13639 CVE-2025-13640
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467236
+base-commit: cd65923b725ed40a3aaf1a7643027223eba8b9af
