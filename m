@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.26.1 -> 0.28.1
-Date: Tue, 02 Dec 2025 14:04:41 +0000
-Message-ID: <466557.c3602236276@nixpkgs.nixlore.dev>
-In-Reply-To: <466557@nixpkgs.nixlore.dev>
-References: <466557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream: Remove unneeded dependencies
+Date: Tue, 02 Dec 2025 14:05:51 +0000
+Message-ID: <466667.merged.1764684351@nixpkgs.nixlore.dev>
+In-Reply-To: <466667@nixpkgs.nixlore.dev>
+References: <466667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466557#issuecomment-3602236276
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466667
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6126
+Merged into master as c8257de98b0b57c38afb28a74072871c216ad352.
