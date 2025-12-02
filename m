@@ -1,19 +1,17 @@
-From: "Safenein" <Safenein@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zuban: 0.1.0 -> 0.3.0 and typeshed fix
-Date: Tue, 02 Dec 2025 07:28:45 +0000
-Message-ID: <464530.c3600602399@nixpkgs.nixlore.dev>
-In-Reply-To: <464530@nixpkgs.nixlore.dev>
-References: <464530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: init at 0.1.0
+Date: Tue, 02 Dec 2025 10:12:22 +0000
+Message-ID: <464310.r3529297973@nixpkgs.nixlore.dev>
+In-Reply-To: <464310@nixpkgs.nixlore.dev>
+References: <464310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464530#issuecomment-3600602399
-X-GitHub-Login: Safenein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464310#pullrequestreview-3529297973
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, you should squash the commits in your branch into a single commit named like the PR
-> 
-> Then it can be approved & someone with write access can schedule the merge
+I don't feel safe of merging this since it's obviously developed for "listing" on Nixpkgs and the project doesn't have any stars. At the same time, it cannot explain why 6 people liked this PR. I can't imagine a situation in which this would happen. If any committer thinks I made a mistake, you can continue.
 
-Hi, is should be OK now.
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
