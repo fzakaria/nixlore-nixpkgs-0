@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjk: add darwin support
-Date: Tue, 02 Dec 2025 05:42:52 +0000
-Message-ID: <462784.merged.1764654172@nixpkgs.nixlore.dev>
-In-Reply-To: <462784@nixpkgs.nixlore.dev>
-References: <462784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phosh-mobile-settings: 0.50.0 -> 0.51.0
+Date: Tue, 02 Dec 2025 11:57:50 +0000
+Message-ID: <462871.r3529713592@nixpkgs.nixlore.dev>
+In-Reply-To: <462871@nixpkgs.nixlore.dev>
+References: <462871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462784
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462871#pullrequestreview-3529713592
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ca156bcb6de20c36922aa7a145b02fba777fb88.
+Approved.
+
+LGMT
+Link to:
+- https://github.com/NixOS/nixpkgs/pull/454938
+- https://github.com/NixOS/nixpkgs/pull/463260
+
+Reviewed-by: ArmelClo <ArmelClo@users.noreply.github.com>
