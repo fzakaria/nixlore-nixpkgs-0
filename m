@@ -1,23 +1,28 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.16.10 -> 0.16.11
-Date: Tue, 02 Dec 2025 15:56:26 +0000
-Message-ID: <467163.r3530901600@nixpkgs.nixlore.dev>
-In-Reply-To: <467163@nixpkgs.nixlore.dev>
-References: <467163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.3.6 -> 2.3.8
+Date: Tue, 02 Dec 2025 15:56:38 +0000
+Message-ID: <467128.c3602753498@nixpkgs.nixlore.dev>
+In-Reply-To: <467128@nixpkgs.nixlore.dev>
+References: <467128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467163#pullrequestreview-3530901600
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467128#issuecomment-3602753498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@wrbbz wants to merge this PR.
 
-Diff: https://github.com/vicinaehq/vicinae/compare/v0.16.10...v0.16.11
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wrbbz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrbbz is a maintainer of all touched packages.
 
-Built on x86_64-linux and aarch64-linux. Runs perfectly on my x86_64-linux machine.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
