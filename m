@@ -1,44 +1,60 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paraview: fix build against qt-6.10.1
-Date: Tue, 02 Dec 2025 13:15:46 +0000
-Message-ID: <467125.patch.ece0f4ee067d@nixpkgs.nixlore.dev>
-In-Reply-To: <467125@nixpkgs.nixlore.dev>
-References: <467125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.22.1 -> 0.22.2
+Date: Tue, 02 Dec 2025 13:16:37 +0000
+Message-ID: <467117.c3602006640@nixpkgs.nixlore.dev>
+In-Reply-To: <467117@nixpkgs.nixlore.dev>
+References: <467117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467125/commits/ece0f4ee067dac992b7d455607e50e45b2831311
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467117#issuecomment-3602006640
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paraview/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paraview/package.nix b/pkgs/by-name/pa/paraview/package.nix
-index d63ab290d7b5..d777225a7143 100644
---- a/pkgs/by-name/pa/paraview/package.nix
-+++ b/pkgs/by-name/pa/paraview/package.nix
-@@ -31,12 +31,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-XlasevXpJbPP0/q4JHCTPLq8fo/ah+FK9k+ZXWBk6wY=";
-   };
- 
--  # When building paraview with external vtk, we can not infer resource_dir
--  # from the path of vtk's libraries. Thus hardcoding the resource_dir.
--  # See https://gitlab.kitware.com/paraview/paraview/-/issues/23043.
-   postPatch = ''
-+    # When building paraview with external vtk, we can not infer resource_dir
-+    # from the path of vtk's libraries. Thus hardcoding the resource_dir.
-+    # See https://gitlab.kitware.com/paraview/paraview/-/issues/23043.
-     substituteInPlace Remoting/Core/vtkPVFileInformation.cxx \
-       --replace-fail "return resource_dir;" "return \"$out/share/paraview\";"
-+
-+    # fix build against qt-6.10.1
-+    substituteInPlace Qt/Core/{pqFlatTreeViewEventTranslator,pqQVTKWidgetEventTranslator}.cxx \
-+      ThirdParty/QtTesting/vtkqttesting/{pqAbstractItemViewEventTranslator,pqBasicWidgetEventTranslator}.cxx \
-+      --replace-fail "mouseEvent->buttons()" "static_cast<int>(mouseEvent->buttons())" \
-+      --replace-fail "mouseEvent->modifiers()" "static_cast<int>(mouseEvent->modifiers())"
-   '';
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467117 --package python313Packages.tokenizers --package python312Packages.tokenizers`
+Commit: `9bcebf7a5278292e9f2095bb13d330406ce3f44f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist (python312Packages.tokenizers.dist.dist)
+- python313Packages.tokenizers
+- python313Packages.tokenizers.dist (python313Packages.tokenizers.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist (python312Packages.tokenizers.dist.dist)
+- python313Packages.tokenizers
+- python313Packages.tokenizers.dist (python313Packages.tokenizers.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist (python312Packages.tokenizers.dist.dist)
+- python313Packages.tokenizers
+- python313Packages.tokenizers.dist (python313Packages.tokenizers.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist (python312Packages.tokenizers.dist.dist)
+- python313Packages.tokenizers
+- python313Packages.tokenizers.dist (python313Packages.tokenizers.dist.dist)
