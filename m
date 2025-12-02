@@ -1,27 +1,15 @@
-From: "TymanWasTaken" <TymanWasTaken@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-v5: 0.8.2 -> 0.12.1
-Date: Tue, 02 Dec 2025 21:34:45 +0000
-Message-ID: <467266.c3604064340@nixpkgs.nixlore.dev>
-In-Reply-To: <467266@nixpkgs.nixlore.dev>
-References: <467266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.91.1 -> 3.91.2
+Date: Tue, 02 Dec 2025 21:35:34 +0000
+Message-ID: <467241.merged.1764711334@nixpkgs.nixlore.dev>
+In-Reply-To: <467241@nixpkgs.nixlore.dev>
+References: <467241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467266#issuecomment-3604064340
-X-GitHub-Login: TymanWasTaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467266`
-Commit: `eac4bd55791978eff6d6a8138e09c90537327802`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-v5
+Merged into master as 281b61b3ab5409d2a30d19d3e79d341135d82334.
