@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanchego: 1.13.2 -> 1.14.1-randomize-compaction
-Date: Mon, 01 Dec 2025 18:30:43 +0000
-Message-ID: <428945.closed.1764613843@nixpkgs.nixlore.dev>
-In-Reply-To: <428945@nixpkgs.nixlore.dev>
-References: <428945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: add rustc-1.88 suppressions
+Date: Tue, 02 Dec 2025 00:44:29 +0000
+Message-ID: <429035.c3599606561@nixpkgs.nixlore.dev>
+In-Reply-To: <429035@nixpkgs.nixlore.dev>
+References: <429035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429035#issuecomment-3599606561
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you resolve the conflict?
