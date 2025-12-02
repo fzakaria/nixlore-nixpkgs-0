@@ -1,42 +1,20 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual: 6.7.0 -> 6.7.1
-Date: Mon, 01 Dec 2025 23:58:09 +0000
-Message-ID: <466977.patch.f2b52a38f04d@nixpkgs.nixlore.dev>
-In-Reply-To: <466977@nixpkgs.nixlore.dev>
-References: <466977@nixpkgs.nixlore.dev>
+Subject: Issue with users.mutableUsers = false
+Date: Tue, 02 Dec 2025 00:01:49 +0000
+Message-ID: <466978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466977/commits/f2b52a38f04de57b2472bcbed1842c0ee20387e0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466978
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/v6.7.0...v6.7.1
+Yesterday, I tried installing NixOS for the first time with modules I had already written, but nixos-install returned a no group nixbld error and the system would not boot (this was on 25.05).
 
-Changelog: https://github.com/Textualize/textual/blob/v6.7.1/CHANGELOG.md
+Today I went to investigate, took a new iso 25.11, got the same error, removed my module with user settings (normal user + root.initialPassword), and everything installed as it should. As far as I understand, this is because nixos-install does chroot and enters mutable commands.
+
+Now that I've dealt with it, it's not a problem, but I would like to know about this before... It could be written in the manual if it is impossible to solve this problem.
+
 ---
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index dad291e0421e..adb583789998 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "6.7.0";
-+  version = "6.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
-     tag = "v${version}";
--    hash = "sha256-hOjTrZNKjqqv0DnMuJRP62AQ3tzdqHmIf0rsQPVvd8s=";
-+    hash = "sha256-JFu30awU50geQI6JMF/3h9ij/fYwczWS22zp9LXtWDk=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/466978
