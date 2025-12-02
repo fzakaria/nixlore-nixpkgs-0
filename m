@@ -1,39 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.ytmusicapi: 1.11.2 -> 1.11.3
-Date: Tue, 02 Dec 2025 21:52:21 +0000
-Message-ID: <467283.patch.fdfd0ff13a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] octavePackages.financial: 0.5.3 -> 0.5.4
+Date: Tue, 02 Dec 2025 21:52:22 +0000
+Message-ID: <467283.patch.f58e48948882@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/fdfd0ff13a490f09e074065259e9c5fbbca49e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/f58e4894888268192ddc2cdf65163693a55a045d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/octave-modules/financial/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
-index 04937aa0e725..f31dc8c4c783 100644
---- a/pkgs/development/python-modules/ytmusicapi/default.nix
-+++ b/pkgs/development/python-modules/ytmusicapi/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/octave-modules/financial/default.nix b/pkgs/development/octave-modules/financial/default.nix
+index 5c7dbbe0c145..bded9c443f48 100644
+--- a/pkgs/development/octave-modules/financial/default.nix
++++ b/pkgs/development/octave-modules/financial/default.nix
+@@ -2,17 +2,22 @@
+   buildOctavePackage,
+   lib,
+   fetchurl,
++  statistics,
+ }:
  
- buildPythonPackage rec {
-   pname = "ytmusicapi";
--  version = "1.11.2";
-+  version = "1.11.3";
-   pyproject = true;
+ buildOctavePackage rec {
+   pname = "financial";
+-  version = "0.5.3";
++  version = "0.5.4";
  
-   src = fetchFromGitHub {
-     owner = "sigma67";
-     repo = "ytmusicapi";
-     tag = version;
--    hash = "sha256-Q7+vc8wc4imHBHImAvxQZHkk3dT4HM3BifDivNjCMtU=";
-+    hash = "sha256-q0VVoKj0N9dvp57Qah4Aeba/JG29Wp8ptIuHz8AvLeM=";
+   src = fetchurl {
+     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "0f963yg6pwvrdk5fg7b71ny47gzy48nqxdzj2ngcfrvmb5az4vmf";
++    sha256 = "sha256-C5BohrTHVMaDrV9GTbp5d0OvXR+szQMjV5hvONFtP7s=";
    };
  
-   build-system = [ setuptools-scm ];
++  requiredOctavePackages = [
++    statistics
++  ];
++
+   meta = {
+     homepage = "https://gnu-octave.github.io/packages/financial/";
+     license = lib.licenses.gpl3Plus;
