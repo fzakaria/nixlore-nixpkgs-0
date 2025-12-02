@@ -1,17 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnvme: 1.15 -> 1.16.1
-Date: Mon, 01 Dec 2025 20:48:08 +0000
-Message-ID: <458467.r3526926702@nixpkgs.nixlore.dev>
-In-Reply-To: <458467@nixpkgs.nixlore.dev>
-References: <458467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemstash: migrate to by name & refactor
+Date: Tue, 02 Dec 2025 00:27:55 +0000
+Message-ID: <458497.c3599570318@nixpkgs.nixlore.dev>
+In-Reply-To: <458497@nixpkgs.nixlore.dev>
+References: <458497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458467#pullrequestreview-3526926702
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458497#issuecomment-3599570318
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-458497-to-release-25.05 origin/release-25.05
+cd .worktree/backport-458497-to-release-25.05
+git switch --create backport-458497-to-release-25.05
+git cherry-pick -x 1b2b5808e8fa29fb698443df961c7465ab4a5db5 02e7276eeeb54e2d9968c2373da6cfb3ac3945bf
+```
