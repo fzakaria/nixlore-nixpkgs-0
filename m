@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 11.0.0 -> 11.0.1
-Date: Tue, 02 Dec 2025 09:24:12 +0000
-Message-ID: <467042.merged.1764667452@nixpkgs.nixlore.dev>
-In-Reply-To: <467042@nixpkgs.nixlore.dev>
-References: <467042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.13 -> 0.9.14
+Date: Tue, 02 Dec 2025 09:24:29 +0000
+Message-ID: <466948.merged.1764667469@nixpkgs.nixlore.dev>
+In-Reply-To: <466948@nixpkgs.nixlore.dev>
+References: <466948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467042
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466948
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 917eb39d2bf5bc28206da38635d46d8cbbe83845.
+Merged into master as 706a981610e62b8fcc458bdb818bac9ed8ee2dbc.
