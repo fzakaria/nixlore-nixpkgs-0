@@ -1,24 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pulseaudio: add tcp.{port,openFirewall} options
-Date: Tue, 02 Dec 2025 08:42:46 +0000
-Message-ID: <466504.rc2580200060@nixpkgs.nixlore.dev>
-In-Reply-To: <466504.rc2577814550@nixpkgs.nixlore.dev>
-References: <466504@nixpkgs.nixlore.dev> <466504.rc2577814550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gbinder-python: 1.1.2 -> 1.3.0, waydroid: 1.5.4 -> 1.6.0, nixos/waydroid: fix systemd service
+Date: Tue, 02 Dec 2025 10:10:47 +0000
+Message-ID: <466506.rc2580506308@nixpkgs.nixlore.dev>
+In-Reply-To: <466506.patch.ff19330fdb2d@nixpkgs.nixlore.dev>
+References: <466506@nixpkgs.nixlore.dev> <466506.patch.ff19330fdb2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466504#discussion_r2580200060
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466506#discussion_r2580506308
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/pulseaudio.nix b/nixos/modules/services/audio/pulseaudio.nix
-> @@ -280,6 +294,9 @@ in
->          services.avahi.publish.enable = true;
->          services.avahi.publish.userServices = true;
->        })
-> +      (lib.mkIf (cfg.tcp.openFirewall && !(isNull cfg.tcp.port)) {
+> diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
 
-> Yeah, to not make it silently fail
-
-Done!
+```suggestion
+   substituteInPlace $out/lib/waydroid/tools/helpers/run.py $out/lib/waydroid/tools/helpers/lxc.py \
+     --replace-fail '"sh"' '"${runtimeShell}"'
+```
