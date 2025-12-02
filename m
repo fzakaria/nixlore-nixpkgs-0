@@ -1,40 +1,53 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.pkgs.beets: use `let in` for version
-Date: Tue, 02 Dec 2025 11:28:23 +0000
-Message-ID: <467091.patch.23b24be9a4f9@nixpkgs.nixlore.dev>
-In-Reply-To: <467091@nixpkgs.nixlore.dev>
-References: <467091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim-qt: build with qt6
+Date: Tue, 02 Dec 2025 11:44:37 +0000
+Message-ID: <467092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091/commits/23b24be9a4f9c8fb84ed4111337ebf5269c2e9ab
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467092
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beets/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-index 47216bc93116..a390d64fe7f6 100644
---- a/pkgs/development/python-modules/beets/default.nix
-+++ b/pkgs/development/python-modules/beets/default.nix
-@@ -106,7 +106,16 @@
-   runCommand,
- }:
- 
--buildPythonPackage rec {
-+let
-+  # Avoid using `rec`, so that using e.g `passthru` or any other attributes
-+  # defined inside, will have to be done via the beets argument, which can be
-+  # overriden. Until `finalAttrs` support reaches `buildPythonPackage`, there
-+  # is no way to avoid this. See:
-+  #
-+  # https://github.com/NixOS/nixpkgs/issues/258246
-+  version = "2.5.1";
-+in
-+buildPythonPackage {
-   pname = "beets";
-   version = "2.5.1";
-   src = fetchFromGitHub {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467092
+base-commit: da7c27d546d1e78e3f5acfdb0c648d94212cea8f
