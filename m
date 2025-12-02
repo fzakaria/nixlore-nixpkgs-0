@@ -1,19 +1,15 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] infisical: 0.41.90 -> 0.43.22
-Date: Tue, 02 Dec 2025 09:43:35 +0000
-Message-ID: <440298.r3529171415@nixpkgs.nixlore.dev>
-In-Reply-To: <440298@nixpkgs.nixlore.dev>
-References: <440298@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
+Date: Tue, 02 Dec 2025 17:56:55 +0000
+Message-ID: <440456.c3603295859@nixpkgs.nixlore.dev>
+In-Reply-To: <440456@nixpkgs.nixlore.dev>
+References: <440456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298#pullrequestreview-3529171415
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3603295859
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, tested login and export of secrets
-
-Reviewed-by: hauskens <hauskens@users.noreply.github.com>
+This should be ready for review/merging. Would appreciate reviews.
