@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nest-cli: 11.0.12 -> 11.0.14
-Date: Tue, 02 Dec 2025 09:57:04 +0000
-Message-ID: <466840.r3529229848@nixpkgs.nixlore.dev>
-In-Reply-To: <466840@nixpkgs.nixlore.dev>
-References: <466840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: 3.3.0-unstable-2025-07-17 -> 3.7.0-unstable-2025-12-02
+Date: Tue, 02 Dec 2025 09:57:33 +0000
+Message-ID: <466855.rc2580457597@nixpkgs.nixlore.dev>
+In-Reply-To: <466855.rc2580453709@nixpkgs.nixlore.dev>
+References: <466855@nixpkgs.nixlore.dev> <466855.rc2580453709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466840#pullrequestreview-3529229848
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466855#discussion_r2580457597
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
+> @@ -2,27 +2,30 @@
+> [...]
+>    openssl,
+>    rust-jemalloc-sys,
+>  }:
+>  
+>  rustPlatform.buildRustPackage {
+>    pname = "hayabusa-sec";
+> -  version = "3.3.0-unstable-2025-07-17";
+> +  version = "3.7.0-unstable-2025-11-22";
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+And the only change was updating readme: https://github.com/Yamato-Security/hayabusa/commit/44e101ca1727088990b37065bf21dec506155b4a
