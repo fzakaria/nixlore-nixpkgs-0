@@ -1,38 +1,36 @@
-From: "superherointj" <sergiomarcelo@ya.ru>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] fluxcd: 2.7.4 -> 2.7.5
-Date: Tue, 02 Dec 2025 21:50:53 +0000
-Message-ID: <467283.patch.153ce91e9e44@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] komga: 1.23.5 -> 1.23.6
+Date: Tue, 02 Dec 2025 21:50:54 +0000
+Message-ID: <467283.patch.d53ca650490f@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/153ce91e9e44c170307774337b596396266b86b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/d53ca650490fd8a8797db85dfd2c6cb1cb18a78b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/fluxcd/flux2/releases/tag/v2.7.5
 ---
- pkgs/by-name/fl/fluxcd/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ko/komga/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fluxcd/package.nix b/pkgs/by-name/fl/fluxcd/package.nix
-index 4ce504ab5e39..c0d0a99cda63 100644
---- a/pkgs/by-name/fl/fluxcd/package.nix
-+++ b/pkgs/by-name/fl/fluxcd/package.nix
-@@ -8,10 +8,10 @@
- }:
+diff --git a/pkgs/by-name/ko/komga/package.nix b/pkgs/by-name/ko/komga/package.nix
+index 3572acb97885..693cca332a72 100644
+--- a/pkgs/by-name/ko/komga/package.nix
++++ b/pkgs/by-name/ko/komga/package.nix
+@@ -10,11 +10,11 @@
  
- let
--  version = "2.7.4";
--  srcHash = "sha256-O3YaT8fFQz4iF8dZmwIVms/6XtJ+v/8hRw0wlSN2jq0=";
--  vendorHash = "sha256-vrIh4gI5SwhNpquNb5jz821ZHjoYlEHod84ljQkQQE4=";
--  manifestsHash = "sha256-5Bohn437eZcTKQ+7FP7eYdTuTq2X7/ennfKqIm58Lgg=";
-+  version = "2.7.5";
-+  srcHash = "sha256-vTb1YE73xxCC4GlR6UW5Ibu+ck+N+KKYUg50csb7eUA=";
-+  vendorHash = "sha256-AgWDvlXVZXXprWCeoNeAMDb6LeYfa9yG5afc7TNISQs=";
-+  manifestsHash = "sha256-CmYuHhEiKxkSRtN+fri2/4ILxpwRy2xGwGqCqcfsQwU=";
+ stdenvNoCC.mkDerivation rec {
+   pname = "komga";
+-  version = "1.23.5";
++  version = "1.23.6";
  
-   manifests = fetchzip {
-     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
+   src = fetchurl {
+     url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
+-    sha256 = "sha256-b8HoXPY6ww4oXtI7ADWh/Mx4W6f2s8OVc7lQ7g3rOiI=";
++    sha256 = "sha256-MU3U9vFtFVUBOKtynwteQfvsCCsyoGHIKwc+0XqDswY=";
+   };
+ 
+   nativeBuildInputs = [
