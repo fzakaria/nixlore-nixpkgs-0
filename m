@@ -1,17 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: kdePackages.powerdevil
+Subject: [PATCH 0/1] [Backport release-25.05] consul: 1.21.5 -> 1.22.1
 Date: Tue, 02 Dec 2025 12:32:56 +0000
-Message-ID: <467100.c3601806506@nixpkgs.nixlore.dev>
-In-Reply-To: <467100@nixpkgs.nixlore.dev>
-References: <467100@nixpkgs.nixlore.dev>
+Message-ID: <467104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467100#issuecomment-3601806506
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467104
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The differences come from `./applets/brightness/main.qml:108` and `:172`, which have correspond to `Connections { target: screenBrightnessControl.displays }` and `Connections { target: screenBrightnessControl }`
+Bot-based backport to `release-25.05`, triggered by a label in #465337.
 
-Reported upstream as https://bugs.kde.org/show_bug.cgi?id=512867
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467104
+base-commit: 9c5dd1374d32a13bbffb60f12e310318ab8d094a
