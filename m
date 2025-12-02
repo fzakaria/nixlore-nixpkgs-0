@@ -1,10 +1,12 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: check if .git exists in nixpkgs directory before parsing rev
-Date: Tue, 02 Dec 2025 11:08:17 +0000
-Message-ID: <467086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: check if .git exists in nixpkgs directory before parsing rev
+Date: Tue, 02 Dec 2025 11:08:18 +0000
+Message-ID: <467086.patch.eee57cfa5192@nixpkgs.nixlore.dev>
+In-Reply-To: <467086@nixpkgs.nixlore.dev>
+References: <467086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467086/commits/eee57cfa5192436e32aa6cbde020cdf4cff96ca2
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,49 +14,115 @@ Content-Transfer-Encoding: 8bit
 
 This should matches more closely the behavior of legacy `nixos-rebuild`.
 
-https://github.com/NixOS/nixpkgs/blob/476148c6342020022817362bb9d65db2b1e0bab8/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L588-L593
-
 Should fix this issue reported in Discourse:
 https://discourse.nixos.org/t/nixos-25-11-released/72711/7.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../nixos-rebuild-ng/src/nixos_rebuild/nix.py |  3 +++
+ .../nixos-rebuild-ng/src/tests/test_main.py   |  4 +--
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 27 ++++++-------------
+ 3 files changed, 13 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467086
-base-commit: f0427e71938936165cd21fb3e7e206de53922372
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 580172b3dac1..cf3f1eefc891 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -382,6 +382,9 @@ def get_nixpkgs_rev(nixpkgs_path: Path | None) -> str | None:
+     if not nixpkgs_path:
+         return None
+ 
++    if not (nixpkgs_path / ".git").exists():
++        return None
++
+     try:
+         # Get current revision
+         r = run_wrapper(
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index 4c5f67196234..cb7c87ad74f3 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -141,7 +141,7 @@ def test_parse_args() -> None:
+ @patch("subprocess.run", autospec=True)
+ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:
+     nixpkgs_path = tmp_path / "nixpkgs"
+-    nixpkgs_path.mkdir()
++    (nixpkgs_path / ".git").mkdir(parents=True)
+     config_path = tmp_path / "test"
+     config_path.touch()
+ 
+@@ -932,7 +932,7 @@ def test_execute_nix_switch_flake_build_host(
+ @patch("subprocess.run", autospec=True)
+ def test_execute_switch_rollback(mock_run: Mock, tmp_path: Path) -> None:
+     nixpkgs_path = tmp_path / "nixpkgs"
+-    nixpkgs_path.touch()
++    (nixpkgs_path / ".git").mkdir(parents=True)
+ 
+     def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
+         if args[0] == "nix-instantiate":
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 20bba2e83818..c4b37bf0c32f 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -345,7 +345,7 @@ def test_get_build_image_variants(mock_run: Mock, tmp_path: Path) -> None:
+         stdout=PIPE,
+     )
+ 
+-    build_attr = m.BuildAttr(Path(tmp_path), "preAttr")
++    build_attr = m.BuildAttr(tmp_path, "preAttr")
+     assert n.get_build_image_variants(build_attr, {"inst_flag": True}) == {
+         "azure": "nixos-image-azure-25.05.20250102.6df2492-x86_64-linux.vhd",
+         "vmware": "nixos-image-vmware-25.05.20250102.6df2492-x86_64-linux.vmdk",
+@@ -404,31 +404,20 @@ def test_get_build_image_variants_flake(mock_run: Mock) -> None:
+     )
+ 
+ 
+-def test_get_nixpkgs_rev() -> None:
++def test_get_nixpkgs_rev(tmpdir: Path) -> None:
+     assert n.get_nixpkgs_rev(None) is None
++    assert n.get_nixpkgs_rev(tmpdir) is None
+ 
+-    path = Path("/path/to/nix")
+-
+-    with patch(
+-        get_qualified_name(n.run_wrapper, n),
+-        autospec=True,
+-        side_effect=[CompletedProcess([], 0, "")],
+-    ) as mock_run:
+-        assert n.get_nixpkgs_rev(path) is None
+-        mock_run.assert_called_with(
+-            ["git", "-C", path, "rev-parse", "--short", "HEAD"],
+-            check=False,
+-            capture_output=True,
+-        )
++    (tmpdir / ".git").mkdir()
+ 
+     expected_calls = [
+         call(
+-            ["git", "-C", path, "rev-parse", "--short", "HEAD"],
++            ["git", "-C", tmpdir, "rev-parse", "--short", "HEAD"],
+             check=False,
+             capture_output=True,
+         ),
+         call(
+-            ["git", "-C", path, "diff", "--quiet"],
++            ["git", "-C", tmpdir, "diff", "--quiet"],
+             check=False,
+         ),
+     ]
+@@ -441,7 +430,7 @@ def test_get_nixpkgs_rev() -> None:
+             CompletedProcess([], returncode=0),
+         ],
+     ) as mock_run:
+-        assert n.get_nixpkgs_rev(path) == ".git.0f7c82403fd6"
++        assert n.get_nixpkgs_rev(tmpdir) == ".git.0f7c82403fd6"
+         mock_run.assert_has_calls(expected_calls)
+ 
+     with patch(
+@@ -452,7 +441,7 @@ def test_get_nixpkgs_rev() -> None:
+             CompletedProcess([], returncode=1),
+         ],
+     ) as mock_run:
+-        assert n.get_nixpkgs_rev(path) == ".git.0f7c82403fd6M"
++        assert n.get_nixpkgs_rev(tmpdir) == ".git.0f7c82403fd6M"
+         mock_run.assert_has_calls(expected_calls)
+ 
+ 
