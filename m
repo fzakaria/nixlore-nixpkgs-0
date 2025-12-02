@@ -1,31 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] buildHomeAssistantComponent: fix typo in check_manifest.py
-Date: Tue, 02 Dec 2025 16:59:51 +0000
-Message-ID: <467204.patch.fa5cf3e5ea64@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] home-assistant-custom-components.volkswagen_we_connect_id: drop
+Date: Tue, 02 Dec 2025 16:59:52 +0000
+Message-ID: <467204.patch.fa1b0614f482@nixpkgs.nixlore.dev>
 In-Reply-To: <467204@nixpkgs.nixlore.dev>
 References: <467204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467204/commits/fa5cf3e5ea64e96c75235fb18627d7d2f5ba917a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467204/commits/fa1b0614f482a2f0d101e51f41a94be459ff28d1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Development on the integration has been discontinued.
 ---
- .../home-assistant/build-custom-component/check_manifest.py     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../volkswagen_we_connect_id/package.nix      | 36 -------------------
+ 1 file changed, 36 deletions(-)
+ delete mode 100644 pkgs/servers/home-assistant/custom-components/volkswagen_we_connect_id/package.nix
 
-diff --git a/pkgs/servers/home-assistant/build-custom-component/check_manifest.py b/pkgs/servers/home-assistant/build-custom-component/check_manifest.py
-index c2a41584effc..7091f49800af 100644
---- a/pkgs/servers/home-assistant/build-custom-component/check_manifest.py
-+++ b/pkgs/servers/home-assistant/build-custom-component/check_manifest.py
-@@ -68,7 +68,7 @@ def main(args):
-     # At least one manifest should match the component name
-     ok &= any(check_derivation_name(manifest) for manifest in manifests)
- 
--    # All requirements need to match, use `ignoreRequirementVersion` to ignore too strict version constraints
-+    # All requirements need to match, use `ignoreVersionRequirement` to ignore too strict version constraints
-     ok &= all(
-         check_requirements(manifest, args.ignore_version_requirement)
-         for manifest in manifests
+diff --git a/pkgs/servers/home-assistant/custom-components/volkswagen_we_connect_id/package.nix b/pkgs/servers/home-assistant/custom-components/volkswagen_we_connect_id/package.nix
+deleted file mode 100644
+index 2077213c1ed3..000000000000
+--- a/pkgs/servers/home-assistant/custom-components/volkswagen_we_connect_id/package.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  ascii-magic,
+-  buildHomeAssistantComponent,
+-  fetchFromGitHub,
+-  lib,
+-  weconnect,
+-}:
+-
+-buildHomeAssistantComponent rec {
+-  owner = "mitch-dc";
+-  domain = "volkswagen_we-connect_id";
+-  version = "0.2.6";
+-
+-  src = fetchFromGitHub {
+-    inherit owner;
+-    repo = "volkswagen_we_connect_id";
+-    tag = "v${version}";
+-    hash = "sha256-f5guxLE93QtTPV1zw1313bzF521pVr0vsUa3hzcRmJo=";
+-  };
+-
+-  dependencies = [
+-    ascii-magic
+-    weconnect
+-  ];
+-
+-  # upstream has no tests
+-  doCheck = false;
+-
+-  meta = {
+-    changelog = "https://github.com/mitch-dc/volkswagen_we_connect_id/releases/tag/v${version}";
+-    description = "Statistics from the Volkswagen ID API";
+-    homepage = "https://github.com/mitch-dc/volkswagen_we_connect_id";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dotlambda ];
+-  };
+-}
