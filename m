@@ -1,64 +1,42 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.console-xkb-and-i18n: init
+Subject: [PATCH 1/1] cargo-about: 0.8.2 -> 0.8.3
 Date: Tue, 02 Dec 2025 13:51:16 +0000
-Message-ID: <467132.patch.5878d67db747@nixpkgs.nixlore.dev>
-In-Reply-To: <467132@nixpkgs.nixlore.dev>
-References: <467132@nixpkgs.nixlore.dev>
+Message-ID: <467133.patch.f6f42f53719c@nixpkgs.nixlore.dev>
+In-Reply-To: <467133@nixpkgs.nixlore.dev>
+References: <467133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467132/commits/5878d67db747de863c7b8c06faeeeef49c08e0d3
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467133/commits/f6f42f53719ce6d3beb0904c05f0e8684412ab08
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based upon reproducer posted here:
-
-https://github.com/NixOS/nixpkgs/issues/445666#issuecomment-3331002679
 ---
- nixos/tests/all-tests.nix            |  1 +
- nixos/tests/console-xkb-and-i18n.nix | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/tests/console-xkb-and-i18n.nix
+ pkgs/by-name/ca/cargo-about/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 4edc8777cf16..0e3e7506ee6d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -385,6 +385,7 @@ in
-   collectd = runTest ./collectd.nix;
-   commafeed = runTest ./commafeed.nix;
-   connman = runTest ./connman.nix;
-+  console-xkb-and-i18n = runTest ./console-xkb-and-i18n.nix;
-   consul = runTest ./consul.nix;
-   consul-template = runTest ./consul-template.nix;
-   containers-bridge = runTest ./containers-bridge.nix;
-diff --git a/nixos/tests/console-xkb-and-i18n.nix b/nixos/tests/console-xkb-and-i18n.nix
-new file mode 100644
-index 000000000000..6dfada160e56
---- /dev/null
-+++ b/nixos/tests/console-xkb-and-i18n.nix
-@@ -0,0 +1,23 @@
-+{ lib, ... }:
-+{
-+  name = "console-xkb-and-i18n";
-+  meta.maintainers = with lib.maintainers; [ doronbehar ];
-+
-+  nodes = {
-+    # Nothing to run on this node, a bug (TODO: where?) is causing a builder of
-+    # the configuration to fail. See:
-+    #
-+    # - https://github.com/NixOS/nixpkgs/issues/445666
-+    # - https://github.com/NixOS/nixpkgs/issues/411374
-+    #
-+    x = {
-+      i18n.defaultLocale = "eo";
-+      console.useXkbConfig = true;
-+      services.xserver.xkb = {
-+        layout = "us";
-+        variant = "colemak";
-+      };
-+    };
-+  };
-+  testScript = { nodes, ... }: "";
-+}
+diff --git a/pkgs/by-name/ca/cargo-about/package.nix b/pkgs/by-name/ca/cargo-about/package.nix
+index ef527579df55..1e3bd2cb53fa 100644
+--- a/pkgs/by-name/ca/cargo-about/package.nix
++++ b/pkgs/by-name/ca/cargo-about/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-about";
+-  version = "0.8.2";
++  version = "0.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "EmbarkStudios";
+     repo = "cargo-about";
+     tag = version;
+-    sha256 = "sha256-cNKZpDlfqEXeOE5lmu79AcKOawkPpk4PQCsBzNtIEbs=";
++    sha256 = "sha256-MRrcSVWcvp0E135ViKbPo7a60TcYjWZNj8ZL/lJ/XDM=";
+   };
+ 
+-  cargoHash = "sha256-NnocSs6UkuF/mCM3lIdFk+r51Iz2bHuYzMT/gEbT/nk=";
++  cargoHash = "sha256-KIc3LPkFGMvNusyRAhaejv6wZjQnDmrGn4cOTYb70KM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
