@@ -1,70 +1,52 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] mdbook: 0.4.52 -> 0.5.1
-Date: Tue, 02 Dec 2025 02:23:08 +0000
-Message-ID: <467009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] mdbook: 0.4.52 -> 0.5.1
+Date: Tue, 02 Dec 2025 02:23:09 +0000
+Message-ID: <467009.patch.f19b523d5c05@nixpkgs.nixlore.dev>
+In-Reply-To: <467009@nixpkgs.nixlore.dev>
+References: <467009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467009/commits/f19b523d5c05d4f58256924cc8b05a7406127fa8
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## TODO
-
-- [x] https://github.com/NixOS/nix/pull/14690
-- [x] backport or patch Nixes
-- [x] check that Lix fix is also available in Nixpkgs
-- [x] devenv
-- [x] `engage`
-- [x] `helix`
-- [x] `evil-helix`
-- [x] `mdbook-cmdrun`  https://github.com/FauconFan/mdbook-cmdrun/pull/23
-
-Alternatively, `mdbook_0_4` could be added.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## Context
-
-- Successor of https://github.com/NixOS/nixpkgs/pull/462777#issuecomment-3581149290
-
 ---
+ pkgs/by-name/md/mdbook/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467009
-base-commit: 836386669a9677898337d69d368ed1071ae1f539
+diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
+index 6a21c8180575..010aabc320d4 100644
+--- a/pkgs/by-name/md/mdbook/package.nix
++++ b/pkgs/by-name/md/mdbook/package.nix
+@@ -8,7 +8,7 @@
+   installShellFiles,
+ }:
+ let
+-  version = "0.4.52";
++  version = "0.5.1";
+ in
+ rustPlatform.buildRustPackage rec {
+   inherit version;
+@@ -18,18 +18,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "rust-lang";
+     repo = "mdBook";
+     tag = "v${version}";
+-    hash = "sha256-a3GSMz1+8Ve5cp4x1NjBlsCU/wMC4Jl3/H9qx7+1XlI=";
++    hash = "sha256-t7Qou3H6dlO97puWQGkPlyb0jjpGoYCrz041iZWWL/s=";
+   };
+ 
+-  cargoHash = "sha256-wvTixSVHXglJM+nBMulZNZKF8pZfNd2G8Z+1PlAWmpk=";
+-
+-  patches = [
+-    (fetchpatch2 {
+-      name = "fix-rust-1.91-tests.patch";
+-      url = "https://github.com/rust-lang/mdBook/commit/841c68d05e763b031524a2b4d679f033cd15e64c.patch?full_index=1";
+-      hash = "sha256-KDQhmFX2TWamtdyssFL69MP3vg9LABb+bF8/7vaFsew=";
+-    })
+-  ];
++  cargoHash = "sha256-bJr0u025syrP/LGgIbXD0mRvQrvnnOntiaAfr/9tQ90=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
