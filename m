@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vde2: fix build with gcc15
-Date: Tue, 02 Dec 2025 19:07:52 +0000
-Message-ID: <467021.c3603566747@nixpkgs.nixlore.dev>
-In-Reply-To: <467021@nixpkgs.nixlore.dev>
-References: <467021@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: The 'Mobile App' integration is required (yet it is installed)
+Date: Tue, 02 Dec 2025 19:10:00 +0000
+Message-ID: <466920.c3603573933@nixpkgs.nixlore.dev>
+In-Reply-To: <466920@nixpkgs.nixlore.dev>
+References: <466920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467021#issuecomment-3603566747
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466920#issuecomment-3603573933
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is nothing wrong with pulling this through staging instead. staging-nixos would be faster, but no harm is done if this goes the slower route.
+Well this should probably be better documented, but at this point it's not a bug. I'll relabel the issue.
