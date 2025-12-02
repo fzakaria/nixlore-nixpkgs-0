@@ -1,71 +1,15 @@
-From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin-desktop: 0.2.3 -> 0.2.4
-Date: Tue, 02 Dec 2025 09:52:32 +0000
-Message-ID: <467071.patch.603ac377cc1c@nixpkgs.nixlore.dev>
-In-Reply-To: <467071@nixpkgs.nixlore.dev>
-References: <467071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: remove the unexpected key bindings
+Date: Tue, 02 Dec 2025 09:53:15 +0000
+Message-ID: <467061.c3601167085@nixpkgs.nixlore.dev>
+In-Reply-To: <467061@nixpkgs.nixlore.dev>
+References: <467061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467071/commits/603ac377cc1cbddf2f2b8f7e117b7d55defbf75f
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467061#issuecomment-3601167085
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atuin-desktop/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
-index 642ddff62162..af849e4513f1 100644
---- a/pkgs/by-name/at/atuin-desktop/package.nix
-+++ b/pkgs/by-name/at/atuin-desktop/package.nix
-@@ -11,6 +11,7 @@
-   pkg-config,
-   pnpm,
- 
-+  alsa-lib,
-   glib-networking,
-   libappindicator-gtk3,
-   openssl,
-@@ -18,27 +19,28 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "atuin-desktop";
--  version = "0.2.3";
-+  version = "0.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "atuinsh";
-     repo = "desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jBCf6Wq7xTgI2VjhQ+RZ3uN7LVh+ZlQ3TDJ0epsGj0M=";
-+    hash = "sha256-XuPbfD6yEt82kHOIiKyxXyKcOkXEF/AsuE7Cde6QNNA=";
-   };
- 
-   cargoRoot = "./.";
--  cargoHash = "sha256-329uNcc8LSNreD8CgPCpEhGCR2PebpmFoaRwZn+oscE=";
-+  cargoHash = "sha256-nmxF7IKmdLr2l6y///7pqcEBe7ijTYWSmB3cy6tTf9E=";
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 2;
--    hash = "sha256-2i1mL4HwwiXrmM1qaWvHhm27U2/oElbOpnXh09ziamo=";
-+    hash = "sha256-Tdcdghhc4cH+cYIeUy3inChgPfb1i9E7F1mpxxWoW4Q=";
-   };
- 
-   nativeBuildInputs = [
-     cargo-tauri.hook
-     pnpm.configHook
-+    rustPlatform.bindgenHook
- 
-     nodejs
-     pkg-config
-@@ -46,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-     glib-networking
-     libappindicator-gtk3
-     openssl
+Checked that `tv init bash` also contains shell completion functions. Could you ask upstream to separate shell completion and shell integration though?
