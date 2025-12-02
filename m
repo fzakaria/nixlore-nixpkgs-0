@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Galen Huntington" <galen.huntington@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] jive: 7.45 -> 7.46
-Date: Tue, 02 Dec 2025 21:51:10 +0000
-Message-ID: <467283.patch.b397c4a5c872@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] xv: 6.04 -> 6.1.0
+Date: Tue, 02 Dec 2025 21:51:11 +0000
+Message-ID: <467283.patch.852aac6fe2ea@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/b397c4a5c872b2fde5e784fa769e2ad6ed9f61dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/852aac6fe2ea20ad4afff8afb216114ac2130c8f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ji/jive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xv/xv/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ji/jive/package.nix b/pkgs/by-name/ji/jive/package.nix
-index fa5fa418a6d3..35f86112b61a 100644
---- a/pkgs/by-name/ji/jive/package.nix
-+++ b/pkgs/by-name/ji/jive/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/xv/xv/package.nix b/pkgs/by-name/xv/xv/package.nix
+index a88e1e764391..a0c78180e6aa 100644
+--- a/pkgs/by-name/xv/xv/package.nix
++++ b/pkgs/by-name/xv/xv/package.nix
+@@ -10,17 +10,18 @@
+   libjpeg,
+   jasper,
+   libxrandr,
++  libexif,
  }:
- stdenv.mkDerivation rec {
-   pname = "jive";
--  version = "7.45";
-+  version = "7.46";
  
-   src = fetchurl {
-     url = "https://repo.maven.apache.org/maven2/org/tango-controls/Jive/${version}/Jive-${version}-jar-with-dependencies.jar";
--    hash = "sha256-a/I4jMlTVYWN9zNBQnWbvT2MBHItexnwPly1XyOeR8U=";
-+    hash = "sha256-AbxTRFi5dCsN/HENTI/o3hBQKZM+cFtJxT3A8RKpQM4=";
+ stdenv.mkDerivation rec {
+   pname = "xv";
+-  version = "6.0.4";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jasper-software";
+     repo = "xv";
+     rev = "v${version}";
+-    sha256 = "sha256-5bhLMGdj7HJOsSOFjNO5s3wDA9XbPTwG+g7OSrKMMXk=";
++    sha256 = "sha256-bq9xEGQRzWZ3/Unu49q6EW9/XSCgpalyXn4l4Mg255g=";
    };
  
-   dontUnpack = true;
+   nativeBuildInputs = [ cmake ];
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+     libjpeg
+     jasper
+     libxrandr
++    libexif
+   ];
+ 
+   meta = {
