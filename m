@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sscg: 4.0.1 -> 4.0.3
-Date: Tue, 02 Dec 2025 14:38:19 +0000
-Message-ID: <467053.merged.1764686299@nixpkgs.nixlore.dev>
-In-Reply-To: <467053@nixpkgs.nixlore.dev>
-References: <467053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: fix build, 0.10.3 -> 0.10.5
+Date: Tue, 02 Dec 2025 14:42:49 +0000
+Message-ID: <466902.merged.1764686569@nixpkgs.nixlore.dev>
+In-Reply-To: <466902@nixpkgs.nixlore.dev>
+References: <466902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467053
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466902
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e34437efa705a650e79fc1183c01b42805d20ca.
+Merged into release-25.11 as 0a4ac17181a2077c58be8f8b408ac8b561603870.
