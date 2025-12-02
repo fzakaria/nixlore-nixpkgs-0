@@ -1,54 +1,28 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenn-cli: 0.2.1 -> 0.2.10
-Date: Tue, 02 Dec 2025 02:53:13 +0000
-Message-ID: <466567.c3599939480@nixpkgs.nixlore.dev>
-In-Reply-To: <466567@nixpkgs.nixlore.dev>
-References: <466567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sigil: 2.6.2 -> 2.7.0
+Date: Tue, 02 Dec 2025 02:53:38 +0000
+Message-ID: <467007.c3599940155@nixpkgs.nixlore.dev>
+In-Reply-To: <467007@nixpkgs.nixlore.dev>
+References: <467007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466567#issuecomment-3599939480
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467007#issuecomment-3599940155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Prince213 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Prince213 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 466567`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- zenn-cli <https://gist.github.com/natsukium/7ab517f2fe4379366c59810118c79bf1>
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- zenn-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- zenn-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- zenn-cli
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
