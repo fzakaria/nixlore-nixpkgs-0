@@ -1,53 +1,57 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim-qt: build with qt6
-Date: Tue, 02 Dec 2025 11:44:37 +0000
-Message-ID: <467092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim-qt: build with qt6
+Date: Tue, 02 Dec 2025 11:44:38 +0000
+Message-ID: <467092.patch.ddfcbf34c55e@nixpkgs.nixlore.dev>
+In-Reply-To: <467092@nixpkgs.nixlore.dev>
+References: <467092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467092/commits/ddfcbf34c55e4647ddd973d6d3a117e1c3ae7559
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ne/neovim-qt-unwrapped/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467092
-base-commit: da7c27d546d1e78e3f5acfdb0c648d94212cea8f
+diff --git a/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix b/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix
+index 611204838fc0..13731f0b9f55 100644
+--- a/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
+   lib,
+-  libsForQt5,
++  qt6,
+   fetchFromGitHub,
+   cmake,
+   doxygen,
+@@ -24,12 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     "-DUSE_SYSTEM_MSGPACK=1"
+     "-DENABLE_TESTS=0" # tests fail because xcb platform plugin is not found
++    "-DWITH_QT=Qt6"
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+     doxygen
+-    libsForQt5.wrapQtAppsHook
++    qt6.wrapQtAppsHook
+     (python3.withPackages (ps: [
+       ps.jinja2
+       ps.msgpack
+@@ -38,8 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     neovim.unwrapped # only used to generate help tags at build time
+-    libsForQt5.qtbase
+-    libsForQt5.qtsvg
++    qt6.qtbase
++    qt6.qtsvg
+     msgpack-c
+   ];
+ 
