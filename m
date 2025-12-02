@@ -1,69 +1,51 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scriv: fix tests by patching fixture
-Date: Tue, 02 Dec 2025 23:34:57 +0000
-Message-ID: <467306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scriv: fix tests by patching fixture
+Date: Tue, 02 Dec 2025 23:34:58 +0000
+Message-ID: <467306.patch.bb8008cfff8d@nixpkgs.nixlore.dev>
+In-Reply-To: <467306@nixpkgs.nixlore.dev>
+References: <467306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467306/commits/bb8008cfff8d3bb4889cac430db7878c2a3352d1
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-scriv build was broken due to the test fixture adding a deprecated argument to Click CliRunner. This broke tests and the whole package build.
-```
-/build/scriv-1.7.0/tests/test_print.py:80: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scriv build was broken due to the test fixture adding a deprecated
+argument to Click CliRunner. This broke tests and the whole package
+build.
 
-command = ['print'], expect_ok = False
-
-    def invoke(command, expect_ok=True):
->       runner = CliRunner(mix_stderr=False)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
-
-/build/scriv-1.7.0/tests/conftest.py:64: TypeError
-```
-The issue was already resolved upstream, but not yet incorporated into a release. Patching for now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The issue was already resolved upstream, but not yet incorporated into a
+release. Patching for now.
 ---
+ pkgs/by-name/sc/scriv/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467306
-base-commit: a5005924afc97014eeb62c4fb6992afc7f1549d6
+diff --git a/pkgs/by-name/sc/scriv/package.nix b/pkgs/by-name/sc/scriv/package.nix
+index c6d475c2a4a0..0a2e3177283f 100644
+--- a/pkgs/by-name/sc/scriv/package.nix
++++ b/pkgs/by-name/sc/scriv/package.nix
+@@ -6,6 +6,7 @@
+   git,
+   scriv,
+   testers,
++  fetchpatch,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -18,6 +19,14 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-fBqL5jUdA2kuXnV4Te6g2PEbLJD5G+GLD7OjdVVbUl4=";
+   };
+ 
++  patches = [
++    # fix tests by removing deprecated Click parameter from fixture
++    (fetchpatch {
++      url = "https://github.com/nedbat/scriv/commit/04ac45da9e1adb24a95ad9643099fe537b3790fd.diff";
++      hash = "sha256-Gle3zWC/WypGHsKmVlqedRAZVWsBjGpzMq3uKuG9+SY=";
++    })
++  ];
++
+   build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies =
