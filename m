@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "c31io" <c31io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psutil: 7.1.2 -> 7.1.3
-Date: Tue, 02 Dec 2025 06:25:27 +0000
-Message-ID: <466459.merged.1764656727@nixpkgs.nixlore.dev>
-In-Reply-To: <466459@nixpkgs.nixlore.dev>
-References: <466459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatbox: 1.17.1 -> 1.18.1
+Date: Tue, 02 Dec 2025 06:37:39 +0000
+Message-ID: <466322.r3528408952@nixpkgs.nixlore.dev>
+In-Reply-To: <466322@nixpkgs.nixlore.dev>
+References: <466322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466459
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466322#pullrequestreview-3528408952
+X-GitHub-Login: c31io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4e086aa8bea37e6d3d100061fb8be7c0759d3b3e.
+Approved.
+
+Reviewed-by: c31io <c31io@users.noreply.github.com>
