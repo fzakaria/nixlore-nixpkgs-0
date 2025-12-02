@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperfine: 1.19.0 -> 1.20.0
-Date: Tue, 02 Dec 2025 01:02:46 +0000
-Message-ID: <463003.c3599645373@nixpkgs.nixlore.dev>
-In-Reply-To: <463003@nixpkgs.nixlore.dev>
-References: <463003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjk: add darwin support
+Date: Tue, 02 Dec 2025 05:42:52 +0000
+Message-ID: <462784.merged.1764654172@nixpkgs.nixlore.dev>
+In-Reply-To: <462784@nixpkgs.nixlore.dev>
+References: <462784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463003#issuecomment-3599645373
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462784
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #466998
+Merged into master as 7ca156bcb6de20c36922aa7a145b02fba777fb88.
