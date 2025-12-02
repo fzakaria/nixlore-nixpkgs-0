@@ -1,59 +1,61 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tamarin-prover: add patch to allow maude 3.5.1
-Date: Tue, 02 Dec 2025 19:19:05 +0000
-Message-ID: <467234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tamarin-prover: add patch to allow maude 3.5.1
+Date: Tue, 02 Dec 2025 19:19:06 +0000
+Message-ID: <467234.patch.1ef3d3a127cc@nixpkgs.nixlore.dev>
+In-Reply-To: <467234@nixpkgs.nixlore.dev>
+References: <467234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467234/commits/1ef3d3a127cc48fd2995d442d9aef31791583f98
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This patch fixes the build failure of tamarin-prover.
-The latest version of maude was not allowd in tamarin, which was causing the build failure.
+The latest version of maude was not allowd in tamarin, which was causing
+the build failure.
 This patch is in upstream, so it should be removed on the next release.
-
-Edit: The CI is failing, but it is building correctly on my machine. This may be due to non-deterministic builds for Haskell packages.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../science/logic/tamarin-prover/default.nix       | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467234
-base-commit: fb09b38580b59f88d981a5c0a657ffe82dfa9a91
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+index 6d382ed87d3d..889613593601 100644
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
++++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
+@@ -9,6 +9,7 @@
+   maude,
+   graphviz,
+   glibcLocales,
++  fetchpatch,
+ }:
+ 
+ let
+@@ -32,9 +33,6 @@ let
+     description = "Security protocol verification in the symbolic model";
+     maintainers = [ lib.maintainers.thoughtpolice ];
+     hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
+-    # Has been broken for a while now:
+-    # https://hydra.nixos.org/job/nixpkgs/trunk/tamarin-prover.x86_64-linux
+-    broken = true;
+   };
+ 
+   # tamarin use symlinks to the LICENSE and Setup.hs files, so for these sublibraries
+@@ -150,6 +148,16 @@ mkDerivation (
+     isLibrary = false;
+     isExecutable = true;
+ 
++    patches = [
++      # Allows tamarin-prover to run with Maude 3.5.1
++      # This should be removed on the next release
++      (fetchpatch {
++        url = "https://github.com/tamarin-prover/tamarin-prover/commit/1a41b507e7f60d081d8c91cd465386d57f814f11.patch";
++        includes = [ "src/Main/Console.hs" ];
++        hash = "sha256-X8qhscwy+efATrl3rLtn0Xi9M5a2CsFrjBbiqvVRtSE=";
++      })
++    ];
++
+     # strip out unneeded deps manually
+     doHaddock = false;
+     enableSharedExecutables = false;
