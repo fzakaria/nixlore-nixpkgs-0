@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taze: 19.9.0 -> 19.9.2
-Date: Tue, 02 Dec 2025 05:43:05 +0000
-Message-ID: <466976.c3600278895@nixpkgs.nixlore.dev>
-In-Reply-To: <466976@nixpkgs.nixlore.dev>
-References: <466976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gojq: 0.12.17 -> 0.12.18
+Date: Tue, 02 Dec 2025 05:43:06 +0000
+Message-ID: <467003.c3600278931@nixpkgs.nixlore.dev>
+In-Reply-To: <467003@nixpkgs.nixlore.dev>
+References: <467003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466976#issuecomment-3600278895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467003#issuecomment-3600278931
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
