@@ -1,78 +1,70 @@
 From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] docs/lib: use note/warning markup more consistently
-Date: Tue, 02 Dec 2025 21:51:02 +0000
-Message-ID: <467283.patch.4fc8af31c027@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] docs/lib: Fix smaller typos
+Date: Tue, 02 Dec 2025 21:51:03 +0000
+Message-ID: <467283.patch.0ba9a655f231@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/4fc8af31c0273cb6b89460f9c145028d3e10f3a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/0ba9a655f231336b8a884f2522a40873eff5a3ce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The changes is lib/attrsets.nix make sure the names are consistent with
+the names used in the respective description.
 ---
  lib/attrsets.nix   | 4 ++--
- lib/generators.nix | 4 ++--
- lib/options.nix    | 8 ++++++--
- 3 files changed, 10 insertions(+), 6 deletions(-)
+ lib/generators.nix | 2 +-
+ lib/trivial.nix    | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index dfcb2d3186fe..b8a98de69971 100644
+index b8a98de69971..b05f8a2f867e 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -715,10 +715,10 @@ rec {
-     Iterates over every name-value pair in the given attribute set.
-     The result of the callback function is often called `acc` for accumulator. It is passed between callbacks from left to right and the final `acc` is the return value of `foldlAttrs`.
+@@ -127,7 +127,7 @@ rec {
  
--    Attention:
--
-+    ::: {.note}
-     There is a completely different function `lib.foldAttrs`
-     which has nothing to do with this function, despite the similar name.
-+    :::
+     : A list of strings representing the attribute path to check from `set`
  
-     # Inputs
+-    `e`
++    `set`
+ 
+     : The nested attribute set to check
+ 
+@@ -563,7 +563,7 @@ rec {
+ 
+     : A list of attribute names to get out of `set`
+ 
+-    `attrs`
++    `set`
+ 
+     : The set to get the named attributes from
  
 diff --git a/lib/generators.nix b/lib/generators.nix
-index ed0cbd881813..613a83e25e5e 100644
+index 613a83e25e5e..2634115daa1b 100644
 --- a/lib/generators.nix
 +++ b/lib/generators.nix
-@@ -756,9 +756,9 @@ rec {
-     * `indent` - initial indent.
-     * `asBindings` - by default generate single value, but with this use attrset to set global vars.
- 
--    Attention:
--
-+    ::: {.note}
-     Regardless of multiline parameter there is no trailing newline.
-+    :::
- 
-     # Inputs
- 
-diff --git a/lib/options.nix b/lib/options.nix
-index 99f47fe96b5d..a36fc2220d21 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -444,14 +444,18 @@ rec {
+@@ -131,7 +131,7 @@ rec {
    /**
-     Require a single definition.
+     Generate a line of key `k` and value `v`, separated by
+     character `sep`. If `sep` appears in `k`, it is escaped.
+-    Helper for synaxes with different separators.
++    Helper for syntaxes with different separators.
  
--    WARNING: Does not perform nested checks, as this does not run the merge function!
-+    ::: {.warning}
-+    Does not perform nested checks, as this does not run the merge function!
-+    :::
-   */
-   mergeOneOption = mergeUniqueOption { message = ""; };
+     `mkValueString` specifies how values should be formatted.
  
-   /**
-     Require a single definition.
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index 64e23a2645dc..317b993f12d2 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -1139,7 +1139,7 @@ in
+     # Type
  
--    NOTE: When the type is not checked completely by check, pass a merge function for further checking (of sub-attributes, etc).
-+    ::: {.note}
-+    When the type is not checked completely by check, pass a merge function for further checking (of sub-attributes, etc).
-+    :::
+     ```
+-    fromHexString :: String -> [ String ]
++    fromHexString :: String -> Int
+     ```
  
-     # Inputs
- 
+     # Examples
