@@ -1,289 +1,256 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] maintainers: drop hdrinka
-Date: Tue, 02 Dec 2025 20:48:30 +0000
-Message-ID: <467259.patch.4a305983c766@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] maintainers: drop jagajaga
+Date: Tue, 02 Dec 2025 20:48:31 +0000
+Message-ID: <467259.patch.965d33a15052@nixpkgs.nixlore.dev>
 In-Reply-To: <467259@nixpkgs.nixlore.dev>
 References: <467259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259/commits/4a305983c766a0454a94626f15740f01be7ffa97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259/commits/965d33a150526fccc43cf2cf7b50e75448e1a36f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reacted to 1 out of 266 maintainer pings in the least 180 days.
+Reacted to 0 out of 58 maintainer pings in the least 180 days.
 ---
- maintainers/maintainer-list.nix                             | 6 ------
- maintainers/team-list.nix                                   | 1 -
- nixos/modules/services/networking/nsd.nix                   | 2 --
- pkgs/applications/graphics/hugin/default.nix                | 1 -
- pkgs/applications/graphics/luminance-hdr/default.nix        | 1 -
- pkgs/applications/networking/irc/communi/default.nix        | 1 -
- pkgs/applications/networking/znc/modules.nix                | 2 --
- pkgs/by-name/at/attract-mode/package.nix                    | 1 -
- pkgs/by-name/ba/backblaze-b2/package.nix                    | 1 -
- pkgs/by-name/cd/cdi2iso/package.nix                         | 1 -
- pkgs/by-name/ep/ephemeralpg/package.nix                     | 1 -
- pkgs/by-name/ma/mapnik/package.nix                          | 1 -
- pkgs/by-name/os/osm-gps-map/package.nix                     | 1 -
- pkgs/by-name/pc/pcsx2/package.nix                           | 1 -
- pkgs/by-name/qt/qtpass/package.nix                          | 1 -
- pkgs/by-name/re/retrofe/package.nix                         | 1 -
- pkgs/by-name/wo/woff2/package.nix                           | 1 -
- pkgs/development/libraries/libcommuni/default.nix           | 1 -
- .../python-modules/phx-class-registry/default.nix           | 4 +---
- pkgs/servers/dns/nsd/default.nix                            | 1 -
- 20 files changed, 1 insertion(+), 29 deletions(-)
+ maintainers/maintainer-list.nix                            | 6 ------
+ pkgs/applications/editors/vim/plugins/overrides.nix        | 1 -
+ pkgs/applications/networking/remote/teamviewer/default.nix | 1 -
+ pkgs/by-name/ap/apulse/package.nix                         | 1 -
+ pkgs/by-name/dj/djmount/package.nix                        | 1 -
+ pkgs/by-name/f2/f2fs-tools/package.nix                     | 4 +---
+ pkgs/by-name/ff/ffmpegthumbnailer/package.nix              | 1 -
+ pkgs/by-name/li/libdigidocpp/package.nix                   | 1 -
+ pkgs/by-name/mo/moc/package.nix                            | 1 -
+ pkgs/by-name/qu/qutebrowser/package.nix                    | 1 -
+ pkgs/by-name/sl/slurm/package.nix                          | 1 -
+ pkgs/by-name/sp/spaceFM/package.nix                        | 1 -
+ pkgs/by-name/st/steam-unwrapped/package.nix                | 1 -
+ pkgs/by-name/vi/viber/package.nix                          | 1 -
+ pkgs/by-name/xa/xalanc/package.nix                         | 1 -
+ pkgs/by-name/xk/xkblayout-state/package.nix                | 1 -
+ pkgs/by-name/xm/xml-security-c/package.nix                 | 1 -
+ pkgs/by-name/ya/yandex-disk/package.nix                    | 1 -
+ 18 files changed, 1 insertion(+), 25 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 36556f1fdefa..f46ce30646e3 100644
+index f46ce30646e3..57121e55d4cd 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -10641,12 +10641,6 @@
-     githubId = 137852;
-     name = "Hraban Luyat";
+@@ -11598,12 +11598,6 @@
+     githubId = 10690970;
+     name = "James Duff";
    };
--  hrdinka = {
--    email = "c.nix@hrdinka.at";
--    github = "hrdinka";
--    githubId = 1436960;
--    name = "Christoph Hrdinka";
+-  jagajaga = {
+-    email = "ars.seroka@gmail.com";
+-    github = "jagajaga";
+-    githubId = 2179419;
+-    name = "Arseniy Seroka";
 -  };
-   hrhino = {
-     email = "hora.rhino@gmail.com";
-     github = "hrhino";
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 49d7f8098484..96b132615084 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -548,7 +548,6 @@ with lib.maintainers;
-   libretro = {
-     members = [
-       aanderse
--      hrdinka
-       thiagokokada
-     ];
-     scope = "Maintain Libretro, RetroArch and related packages.";
-diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-index 46d9d084d7d7..6100f71563f4 100644
---- a/nixos/modules/services/networking/nsd.nix
-+++ b/nixos/modules/services/networking/nsd.nix
-@@ -1047,6 +1047,4 @@ in
-     };
- 
-   };
--
--  meta.maintainers = with lib.maintainers; [ hrdinka ];
- }
-diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
-index f5b4d5509a23..618fcc99d259 100644
---- a/pkgs/applications/graphics/hugin/default.nix
-+++ b/pkgs/applications/graphics/hugin/default.nix
-@@ -95,7 +95,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://hugin.sourceforge.io/";
-     description = "Toolkit for stitching photographs and assembling panoramas, together with an easy to use graphical front end";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ hrdinka ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/applications/graphics/luminance-hdr/default.nix b/pkgs/applications/graphics/luminance-hdr/default.nix
-index 12fbce05b962..6744c10d171e 100644
---- a/pkgs/applications/graphics/luminance-hdr/default.nix
-+++ b/pkgs/applications/graphics/luminance-hdr/default.nix
-@@ -86,6 +86,5 @@ stdenv.mkDerivation rec {
-     description = "Complete open source solution for HDR photography";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.hrdinka ];
-   };
- }
-diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
-index 45e1ea74e4b0..a3b067be3f69 100644
---- a/pkgs/applications/networking/irc/communi/default.nix
-+++ b/pkgs/applications/networking/irc/communi/default.nix
-@@ -79,7 +79,6 @@ stdenv.mkDerivation {
-     mainProgram = "communi";
-     homepage = "https://github.com/communi/communi-desktop";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ hrdinka ];
-     platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
-index ebd32c7f8b0a..955594eeaf0d 100644
---- a/pkgs/applications/networking/znc/modules.nix
-+++ b/pkgs/applications/networking/znc/modules.nix
-@@ -95,7 +95,6 @@ in
-       homepage = "https://github.com/CyberShadow/znc-clientbuffer";
-       license = lib.licenses.asl20;
+   jakecleary = {
+     email = "shout@jakecleary.net";
+     github = "jakecleary";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 2a7748b830ae..634bfe857d4e 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -4207,7 +4207,6 @@ assertNoAdditions {
+       license = lib.licenses.gpl3;
        maintainers = with lib.maintainers; [
--        hrdinka
-         szlend
-         cybershadow
+         marcweber
+-        jagajaga
+         mel
        ];
-@@ -198,7 +197,6 @@ in
-       description = "Advanced playback module for ZNC";
-       homepage = "https://github.com/jpnurmi/znc-playback";
-       license = lib.licenses.asl20;
--      maintainers = with lib.maintainers; [ hrdinka ];
-     };
-   };
- 
-diff --git a/pkgs/by-name/at/attract-mode/package.nix b/pkgs/by-name/at/attract-mode/package.nix
-index 7e67e3fedee2..4a5cbbcd09f9 100644
---- a/pkgs/by-name/at/attract-mode/package.nix
-+++ b/pkgs/by-name/at/attract-mode/package.nix
-@@ -61,7 +61,6 @@ stdenv.mkDerivation {
-     description = "Frontend for arcade cabinets and media PCs";
-     homepage = "http://attractmode.org";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.hrdinka ];
-     platforms = lib.platforms.unix;
-     mainProgram = "attract";
-   };
-diff --git a/pkgs/by-name/ba/backblaze-b2/package.nix b/pkgs/by-name/ba/backblaze-b2/package.nix
-index 2bf5dd4392c5..95f5f51dfcaf 100644
---- a/pkgs/by-name/ba/backblaze-b2/package.nix
-+++ b/pkgs/by-name/ba/backblaze-b2/package.nix
-@@ -105,7 +105,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/Backblaze/B2_Command_Line_Tool";
-     changelog = "https://github.com/Backblaze/B2_Command_Line_Tool/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hrdinka ];
-     mainProgram = "backblaze-b2";
-   };
- }
-diff --git a/pkgs/by-name/cd/cdi2iso/package.nix b/pkgs/by-name/cd/cdi2iso/package.nix
-index 3cf014ad311d..bdeb23b2ba57 100644
---- a/pkgs/by-name/cd/cdi2iso/package.nix
-+++ b/pkgs/by-name/cd/cdi2iso/package.nix
-@@ -26,7 +26,6 @@ stdenv.mkDerivation rec {
-     description = "Very simple utility for converting DiscJuggler images to the standard ISO-9660 format";
-     homepage = "https://sourceforge.net/projects/cdi2iso.berlios";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ hrdinka ];
-     platforms = platforms.all;
-     mainProgram = "cdi2iso";
-   };
-diff --git a/pkgs/by-name/ep/ephemeralpg/package.nix b/pkgs/by-name/ep/ephemeralpg/package.nix
-index 0bd24ea7e473..8b46e96cc273 100644
---- a/pkgs/by-name/ep/ephemeralpg/package.nix
-+++ b/pkgs/by-name/ep/ephemeralpg/package.nix
-@@ -30,7 +30,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://eradman.com/ephemeralpg/";
-     platforms = platforms.all;
+       platforms = lib.platforms.unix;
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index ea7e86b4295e..b9988c35e594 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -164,7 +164,6 @@ mkDerivation rec {
+       "aarch64-linux"
+     ];
      maintainers = with maintainers; [
--      hrdinka
-       medv
-     ];
+-      jagajaga
+       jraygauthier
+       gador
+       c4patino
+diff --git a/pkgs/by-name/ap/apulse/package.nix b/pkgs/by-name/ap/apulse/package.nix
+index ac2ab9763b6f..67a79a6ef5bd 100644
+--- a/pkgs/by-name/ap/apulse/package.nix
++++ b/pkgs/by-name/ap/apulse/package.nix
+@@ -46,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/i-rinat/apulse/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.jagajaga ];
+     mainProgram = "apulse";
    };
-diff --git a/pkgs/by-name/ma/mapnik/package.nix b/pkgs/by-name/ma/mapnik/package.nix
-index b6604b9a6c77..7a7e025388b2 100644
---- a/pkgs/by-name/ma/mapnik/package.nix
-+++ b/pkgs/by-name/ma/mapnik/package.nix
-@@ -128,7 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://mapnik.org";
-     changelog = "https://github.com/mapnik/mapnik/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     maintainers = with lib.maintainers; [
--      hrdinka
-       hummeltech
-     ];
-     teams = [ lib.teams.geospatial ];
-diff --git a/pkgs/by-name/os/osm-gps-map/package.nix b/pkgs/by-name/os/osm-gps-map/package.nix
-index 39d4926eef6e..9a7755a399f0 100644
---- a/pkgs/by-name/os/osm-gps-map/package.nix
-+++ b/pkgs/by-name/os/osm-gps-map/package.nix
-@@ -73,7 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "GTK widget for displaying OpenStreetMap tiles";
-     homepage = "https://nzjrs.github.io/osm-gps-map";
+ })
+diff --git a/pkgs/by-name/dj/djmount/package.nix b/pkgs/by-name/dj/djmount/package.nix
+index d28e6ea0e612..7331bc38a49e 100644
+--- a/pkgs/by-name/dj/djmount/package.nix
++++ b/pkgs/by-name/dj/djmount/package.nix
+@@ -36,7 +36,6 @@ stdenv.mkDerivation rec {
+     description = "UPnP AV client, mounts as a Linux filesystem the media content of compatible UPnP AV devices";
+     mainProgram = "djmount";
+     platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.jagajaga ];
      license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ hrdinka ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
-diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
-index daddd2f377eb..fec0b683025d 100644
---- a/pkgs/by-name/pc/pcsx2/package.nix
-+++ b/pkgs/by-name/pc/pcsx2/package.nix
-@@ -160,7 +160,6 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "pcsx2-qt";
-     maintainers = with lib.maintainers; [
-       _0david0mp
--      hrdinka
-       govanify
-       matteopacini
-     ];
-diff --git a/pkgs/by-name/qt/qtpass/package.nix b/pkgs/by-name/qt/qtpass/package.nix
-index 3e6fec64322c..702caa5e6578 100644
---- a/pkgs/by-name/qt/qtpass/package.nix
-+++ b/pkgs/by-name/qt/qtpass/package.nix
-@@ -77,7 +77,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "qtpass";
-     homepage = "https://qtpass.org";
-     license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.hrdinka ];
-     platforms = lib.platforms.all;
-   };
- })
-diff --git a/pkgs/by-name/re/retrofe/package.nix b/pkgs/by-name/re/retrofe/package.nix
-index d3ec51c5ca25..44792f40125f 100644
---- a/pkgs/by-name/re/retrofe/package.nix
-+++ b/pkgs/by-name/re/retrofe/package.nix
-@@ -106,7 +106,6 @@ stdenv.mkDerivation {
-     description = "Frontend for arcade cabinets and media PCs";
-     homepage = "http://retrofe.nl/";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ hrdinka ];
-     platforms = with platforms; linux;
    };
  }
-diff --git a/pkgs/by-name/wo/woff2/package.nix b/pkgs/by-name/wo/woff2/package.nix
-index bc9e6ec00e6f..c455e5b8a6e0 100644
---- a/pkgs/by-name/wo/woff2/package.nix
-+++ b/pkgs/by-name/wo/woff2/package.nix
-@@ -58,7 +58,6 @@ stdenv.mkDerivation rec {
-     description = "Webfont compression reference code";
-     homepage = "https://github.com/google/woff2";
-     license = licenses.mit;
--    maintainers = [ maintainers.hrdinka ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/libraries/libcommuni/default.nix b/pkgs/development/libraries/libcommuni/default.nix
-index f85f66027f0d..fe9990f873d5 100644
---- a/pkgs/development/libraries/libcommuni/default.nix
-+++ b/pkgs/development/libraries/libcommuni/default.nix
-@@ -61,6 +61,5 @@ stdenv.mkDerivation rec {
-     homepage = "https://communi.github.io";
-     license = licenses.bsd3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ hrdinka ];
-   };
- }
-diff --git a/pkgs/development/python-modules/phx-class-registry/default.nix b/pkgs/development/python-modules/phx-class-registry/default.nix
-index 7b376d7b4c4a..03b771d93671 100644
---- a/pkgs/development/python-modules/phx-class-registry/default.nix
-+++ b/pkgs/development/python-modules/phx-class-registry/default.nix
-@@ -28,8 +28,6 @@ buildPythonPackage rec {
-     description = "Factory and registry pattern for Python classes";
-     homepage = "https://class-registry.readthedocs.io/en/latest/";
-     license = licenses.mit;
--    maintainers = with maintainers; [
--      hrdinka
+diff --git a/pkgs/by-name/f2/f2fs-tools/package.nix b/pkgs/by-name/f2/f2fs-tools/package.nix
+index 2cd29afd8782..a50001e3eeb6 100644
+--- a/pkgs/by-name/f2/f2fs-tools/package.nix
++++ b/pkgs/by-name/f2/f2fs-tools/package.nix
+@@ -55,8 +55,6 @@ stdenv.mkDerivation rec {
+     description = "Userland tools for the f2fs filesystem";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [
+-      jagajaga
 -    ];
 +    maintainers = [ ];
    };
  }
-diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
-index 32920197ce27..d2b4f68661fe 100644
---- a/pkgs/servers/dns/nsd/default.nix
-+++ b/pkgs/servers/dns/nsd/default.nix
-@@ -85,6 +85,5 @@ stdenv.mkDerivation rec {
-     description = "Authoritative only, high performance, simple and open source name server";
-     license = licenses.bsd3;
+diff --git a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
+index ccd6ee4a6abb..3dea2e20478d 100644
+--- a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
++++ b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
+@@ -65,7 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ";
+     homepage = "https://github.com/dirkvdb/ffmpegthumbnailer";
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.jagajaga ];
      platforms = platforms.unix;
--    maintainers = [ maintainers.hrdinka ];
+     mainProgram = "ffmpegthumbnailer";
+   };
+diff --git a/pkgs/by-name/li/libdigidocpp/package.nix b/pkgs/by-name/li/libdigidocpp/package.nix
+index a7a09e96dfee..a7e58c1dbee6 100644
+--- a/pkgs/by-name/li/libdigidocpp/package.nix
++++ b/pkgs/by-name/li/libdigidocpp/package.nix
+@@ -74,7 +74,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = [
+       maintainers.flokli
+-      maintainers.jagajaga
+     ];
    };
  }
+diff --git a/pkgs/by-name/mo/moc/package.nix b/pkgs/by-name/mo/moc/package.nix
+index bb9c35333e23..c91d65966beb 100644
+--- a/pkgs/by-name/mo/moc/package.nix
++++ b/pkgs/by-name/mo/moc/package.nix
+@@ -162,7 +162,6 @@ stdenv.mkDerivation {
+     maintainers = with maintainers; [
+       aethelz
+       pSub
+-      jagajaga
+     ];
+     platforms = platforms.unix;
+     mainProgram = "mocp";
+diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
+index fd4cc63cc78c..ee074b4be32d 100644
+--- a/pkgs/by-name/qu/qutebrowser/package.nix
++++ b/pkgs/by-name/qu/qutebrowser/package.nix
+@@ -168,7 +168,6 @@ python3.pkgs.buildPythonApplication {
+     mainProgram = "qutebrowser";
+     platforms = if enableWideVine then [ "x86_64-linux" ] else qt6Packages.qtwebengine.meta.platforms;
+     maintainers = with lib.maintainers; [
+-      jagajaga
+       rnhmjoj
+       ebzzry
+       dotlambda
+diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
+index 596916865a11..6e9006561bda 100644
+--- a/pkgs/by-name/sl/slurm/package.nix
++++ b/pkgs/by-name/sl/slurm/package.nix
+@@ -152,7 +152,6 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+-      jagajaga
+       markuskowa
+     ];
+   };
+diff --git a/pkgs/by-name/sp/spaceFM/package.nix b/pkgs/by-name/sp/spaceFM/package.nix
+index 7a00979d9b47..d9e22a949530 100644
+--- a/pkgs/by-name/sp/spaceFM/package.nix
++++ b/pkgs/by-name/sp/spaceFM/package.nix
+@@ -97,7 +97,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [
+-      jagajaga
+       obadz
+     ];
+   };
+diff --git a/pkgs/by-name/st/steam-unwrapped/package.nix b/pkgs/by-name/st/steam-unwrapped/package.nix
+index 513ba73b6ecc..d654ba61f9b5 100644
+--- a/pkgs/by-name/st/steam-unwrapped/package.nix
++++ b/pkgs/by-name/st/steam-unwrapped/package.nix
+@@ -52,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://store.steampowered.com/";
+     license = lib.licenses.unfreeRedistributable;
+-    maintainers = with lib.maintainers; [ jagajaga ];
+     teams = with lib.teams; [ steam ];
+     mainProgram = "steam";
+   };
+diff --git a/pkgs/by-name/vi/viber/package.nix b/pkgs/by-name/vi/viber/package.nix
+index 158bde24d1cb..fb2461304b5a 100644
+--- a/pkgs/by-name/vi/viber/package.nix
++++ b/pkgs/by-name/vi/viber/package.nix
+@@ -196,6 +196,5 @@ stdenv.mkDerivation (finalAttrs: {
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with lib.maintainers; [ jagajaga ];
+   };
+ })
+diff --git a/pkgs/by-name/xa/xalanc/package.nix b/pkgs/by-name/xa/xalanc/package.nix
+index 5a98de1b8b3d..67b46d91cbc2 100644
+--- a/pkgs/by-name/xa/xalanc/package.nix
++++ b/pkgs/by-name/xa/xalanc/package.nix
+@@ -44,6 +44,5 @@ stdenv.mkDerivation {
+     mainProgram = "Xalan";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    maintainers = [ lib.maintainers.jagajaga ];
+   };
+ }
+diff --git a/pkgs/by-name/xk/xkblayout-state/package.nix b/pkgs/by-name/xk/xkblayout-state/package.nix
+index 85798f902184..fb9b5fd2a619 100644
+--- a/pkgs/by-name/xk/xkblayout-state/package.nix
++++ b/pkgs/by-name/xk/xkblayout-state/package.nix
+@@ -27,7 +27,6 @@ stdenv.mkDerivation rec {
+     description = "Small command-line program to get/set the current XKB keyboard layout";
+     homepage = "https://github.com/nonpop/xkblayout-state";
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.jagajaga ];
+     platforms = platforms.linux;
+     mainProgram = "xkblayout-state";
+   };
+diff --git a/pkgs/by-name/xm/xml-security-c/package.nix b/pkgs/by-name/xm/xml-security-c/package.nix
+index 6a446e80abb8..df2c5382637e 100644
+--- a/pkgs/by-name/xm/xml-security-c/package.nix
++++ b/pkgs/by-name/xm/xml-security-c/package.nix
+@@ -41,6 +41,5 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "C++ Implementation of W3C security standards for XML";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.jagajaga ];
+   };
+ })
+diff --git a/pkgs/by-name/ya/yandex-disk/package.nix b/pkgs/by-name/ya/yandex-disk/package.nix
+index c62d25c63aa0..e79b072d1ce5 100644
+--- a/pkgs/by-name/ya/yandex-disk/package.nix
++++ b/pkgs/by-name/ya/yandex-disk/package.nix
+@@ -71,7 +71,6 @@ stdenv.mkDerivation rec {
+     description = "Free cloud file storage service";
+     maintainers = with lib.maintainers; [
+       smironov
+-      jagajaga
+     ];
+     platforms = [
+       "i686-linux"
