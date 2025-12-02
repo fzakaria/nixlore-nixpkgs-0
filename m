@@ -1,15 +1,21 @@
-From: "Flokkq" <Flokkq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Init/timr tui
-Date: Tue, 02 Dec 2025 09:15:52 +0000
-Message-ID: <467058.closed.1764666952@nixpkgs.nixlore.dev>
-In-Reply-To: <467058@nixpkgs.nixlore.dev>
-References: <467058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linux/common-config: build hyperv stuff on aa64
+Date: Tue, 02 Dec 2025 09:16:10 +0000
+Message-ID: <467064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467058
-X-GitHub-Login: Flokkq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467064
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #467060.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467064
+base-commit: a9dfc6eb25bbf29d62f648c8abc24377c7c19e40
