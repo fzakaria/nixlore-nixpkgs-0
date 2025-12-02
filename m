@@ -1,93 +1,28 @@
-From: "blurrq" <blurrq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue with users.mutableUsers = false
-Date: Tue, 02 Dec 2025 02:08:20 +0000
-Message-ID: <466978.c3599848079@nixpkgs.nixlore.dev>
-In-Reply-To: <466978@nixpkgs.nixlore.dev>
-References: <466978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigil: 2.6.2 -> 2.7.0
+Date: Tue, 02 Dec 2025 02:10:31 +0000
+Message-ID: <466918.c3599854827@nixpkgs.nixlore.dev>
+In-Reply-To: <466918@nixpkgs.nixlore.dev>
+References: <466918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466978#issuecomment-3599848079
-X-GitHub-Login: blurrq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466918#issuecomment-3599854827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error `group nixbld does not exist`
-On boot luks did not accept the keys I set.
-Then I enter via live iso again, manually unlock partitions, mount, do `nixos-enter` to it, at this `chroot` I see (can't remember exactly but something like)
+@Prince213 wants to merge this PR.
 
-```
-[! No username found@nixos:]
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Prince213 is a maintainer of all touched packages.
 
-After this I wipe everything and take new ISO, 25.11 try to install again in same way, same error, then install everything without module `modules/usersManagment.nix`.
-
-```nix
-{ config, pkgs, lib, ... }:
-
-{
-  users.mutableUsers = false;
-  services.userborn.enable = true;
-  users.enforceIdUniqueness = true;
-  programs.gphoto2.enable = true;
-
-  users.groups = 
-    {
-      media = { };
-    };
-
-  users.users =
-    {
-      root = 
-        {
-          initialPassword = 123;
-        };
-      myuuser = 
-        {
-          isNormalUser = true;
-          createHome = true;
-          description = "Main user";
-          extraGroups = [ "wheel" "media" "camera" "video" "render" "kvm" "disk" "audio" "networkmanager" ];
-
-          initialPassword = 123;
-          #hashedPasswordFile = config.age.secrets.secret1.path;
-          openssh.authorizedKeys.keys = [ "ssh-ed25519 ... myuuser@nixos" ];
-        };
-    };
-}
-```
-
-Also without `modules/determ.nix`
-
-```nix
-{ lib, ... }:
-with lib;
-with builtins;
-let
-  userFilter = v: filterAttrs (user: opts: (opts.uid == null && opts.isSystemUser != true)) v;
-  groupFilter = v: filterAttrs (group: opts: (opts.gid == null)) v;
-
-  hexChars = listToAttrs (imap0 (i: v: {name = v; value = i;}) (stringToCharacters "0123456789abcdef"));
-  hexToInt = s: foldl (a: b: a * 16 + hexChars."${b}") 0 (stringToCharacters s);
-
-  genHash = s: (hexToInt (substring 0 8 (hashString "sha1" s))) * 65535 / 65536 + 65536;
-  genId = outAttr: name: opts: opts // {"${outAttr}" = genHash name;};
-  genIds = outAttr: sets: mapAttrs (genId outAttr) sets; 
-in
-{
-  options.users.users = mkOption {
-    apply = v: v // (genIds "uid" (userFilter v));
-  };
-  options.users.groups = mkOption {
-    apply = v: v // (genIds "gid" (groupFilter v));
-  };
-}
-```
-
-After I remove this modules from `configuratuon.nix` run command
-
-```sh
-sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-install --flake .#hostname
-```
-
-And everything was installed without errors also its work properly after boot.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
