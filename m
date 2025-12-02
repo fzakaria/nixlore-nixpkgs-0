@@ -1,80 +1,56 @@
 From: "Evelyn Chance" <6444703+drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cosmic-ext-extra-sessions: init at 0-unstable-2025-04-02
-Date: Tue, 02 Dec 2025 22:10:32 +0000
-Message-ID: <467290.patch.600857569ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] services.desktopManager.cosmic: enable niri session
+Date: Tue, 02 Dec 2025 22:10:33 +0000
+Message-ID: <467290.patch.57b9702a72da@nixpkgs.nixlore.dev>
 In-Reply-To: <467290@nixpkgs.nixlore.dev>
 References: <467290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290/commits/600857569ede2ecd00ccf8ddf520ec679ce947e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290/commits/57b9702a72dafe8a1e0e62c17b2bfcd11aad6972
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../co/cosmic-ext-extra-sessions/package.nix  | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/co/cosmic-ext-extra-sessions/package.nix
+ nixos/modules/services/desktop-managers/cosmic.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-ext-extra-sessions/package.nix b/pkgs/by-name/co/cosmic-ext-extra-sessions/package.nix
-new file mode 100644
-index 000000000000..0e8a1cd18afe
---- /dev/null
-+++ b/pkgs/by-name/co/cosmic-ext-extra-sessions/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenvNoCC,
-+  nix-update-script,
+diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+index 4a3e6982b933..9e317ec04723 100644
+--- a/nixos/modules/services/desktop-managers/cosmic.nix
++++ b/nixos/modules/services/desktop-managers/cosmic.nix
+@@ -50,6 +50,10 @@ in
+     services.desktopManager.cosmic = {
+       enable = lib.mkEnableOption "COSMIC desktop environment";
+ 
++      extraSessions.niri.enable = lib.mkEnableOption "niri support for the COSMIC session" // {
++        default = false;
++      };
 +
-+  systemd,
-+  bash,
-+  dbus,
-+  cosmic-session,
-+  niri,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "cosmic-ext-extra-sessions";
-+  version = "0-unstable-2025-04-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "Drakulix";
-+    repo = "cosmic-ext-extra-sessions";
-+    rev = "66e065728d81eab86171e542dad08fb628c88494";
-+    hash = "sha256-6JiWdBry63NrnmK3mt9gGSDAcyx/f6L5QsIgZSUakQI=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm0644 $src/niri/cosmic-ext-niri.desktop $out/share/wayland-sessions/cosmic-ext-niri.desktop
-+    install -Dm0755 $src/niri/start-cosmic-ext-niri $out/bin/start-cosmic-ext-niri
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    substituteInPlace $out/share/wayland-sessions/cosmic-ext-niri.desktop \
-+    --replace-fail "/usr/local/bin/start-cosmic-ext-niri" "$out/bin/start-cosmic-ext-niri"
-+
-+    substituteInPlace $out/bin/start-cosmic-ext-niri \
-+    --replace-fail "systemctl" "${systemd}/bin/systemctl" \
-+    --replace-fail "exec bash" "exec ${lib.getExe bash}" \
-+    --replace-fail "/usr/bin/dbus-run-session" "${dbus}/bin/dbus-run-session" \
-+    --replace-fail "/usr/bin/cosmic-session niri" "${lib.getExe cosmic-session} ${lib.getExe niri}"
-+  '';
-+
-+  passthru = {
-+    providedSessions = [ "cosmic-ext-niri" ];
-+
-+    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+  };
-+
-+  meta = {
-+    mainProgram = "cosmic-ext-extra-sessions";
-+    description = "Inofficial session variants for cosmic-epoch";
-+    homepage = "https://github.com/Drakulix/cosmic-ext-extra-sessions";
-+    license = lib.licenses.gpl3;
-+    maintainers = [ lib.teams.cosmic ];
-+  };
-+})
+       showExcludedPkgsWarning = lib.mkEnableOption "the warning for excluding core packages" // {
+         default = true;
+       };
+@@ -102,6 +106,10 @@ in
+           # User may have Flatpaks enabled but might not want the `cosmic-store` package.
+           cosmic-store
+         ]
++        ++ lib.optionals cfg.extraSessions.niri.enable [
++          # User may be passing `cosmic-ext-alternative-startup` store path directly in their compositor config rather than relying on it being in $PATH
++          cosmic-ext-alternative-startup
++        ]
+       )
+     ) config.environment.cosmic.excludePackages;
+ 
+@@ -148,7 +156,10 @@ in
+     security.polkit.enable = true;
+     security.rtkit.enable = true;
+     services.accounts-daemon.enable = true;
+-    services.displayManager.sessionPackages = [ pkgs.cosmic-session ];
++    services.displayManager.sessionPackages = [
++      pkgs.cosmic-session
++    ]
++    ++ lib.optional cfg.extraSessions.niri.enable pkgs.cosmic-ext-extra-sessions;
+     services.libinput.enable = true;
+     services.upower.enable = true;
+     # Required for screen locker
