@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] maintainers: drop various
-Date: Tue, 02 Dec 2025 15:44:57 +0000
-Message-ID: <465018.merged.1764690297@nixpkgs.nixlore.dev>
-In-Reply-To: <465018@nixpkgs.nixlore.dev>
-References: <465018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnx: 1.19.0 -> 1.19.1
+Date: Tue, 02 Dec 2025 18:00:33 +0000
+Message-ID: <464957.merged.1764698433@nixpkgs.nixlore.dev>
+In-Reply-To: <464957@nixpkgs.nixlore.dev>
+References: <464957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465018
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464957
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9f5ca82eca6babd4cfee2578577c111f1383bab.
+Merged into master as dedc570c0e04b49c74e9901237f99289204d73a7.
