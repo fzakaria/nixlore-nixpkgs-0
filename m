@@ -1,30 +1,40 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] nixos/tests/watchdogd: Remove test subcommand invocation
-Date: Tue, 02 Dec 2025 21:51:19 +0000
-Message-ID: <467283.patch.a186d951a9ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] cargo-show-asm: 0.2.54 -> 0.2.55
+Date: Tue, 02 Dec 2025 21:51:20 +0000
+Message-ID: <467283.patch.835fc9fa3417@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/a186d951a9ed6ee74fa29ca5d186b999106f67e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/835fc9fa3417c9ed5493c312e9eed7aab1aa583e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been removed in watchdogd 4.1.
 ---
- nixos/tests/watchdogd.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/ca/cargo-show-asm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/watchdogd.nix b/nixos/tests/watchdogd.nix
-index 5519ca6fb695..af9c1d5d961c 100644
---- a/nixos/tests/watchdogd.nix
-+++ b/nixos/tests/watchdogd.nix
-@@ -20,6 +20,5 @@
-     machine.wait_for_unit("watchdogd.service")
+diff --git a/pkgs/by-name/ca/cargo-show-asm/package.nix b/pkgs/by-name/ca/cargo-show-asm/package.nix
+index 9e6f15f78155..8bbf2e701578 100644
+--- a/pkgs/by-name/ca/cargo-show-asm/package.nix
++++ b/pkgs/by-name/ca/cargo-show-asm/package.nix
+@@ -10,14 +10,14 @@
  
-     assert "i6300ESB" in machine.succeed("watchdogctl status")
--    machine.succeed("watchdogctl test")
-   '';
- }
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-show-asm";
+-  version = "0.2.54";
++  version = "0.2.55";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-AF8fFPdiSZ/odPg3Kp72+LlJ+ox0PU+dH1fhPSt61n8=";
++    hash = "sha256-ZSPlFDnLVQp1uz1VrbXmw8bAM1/ZWojAv7PSFG+k2Pw=";
+   };
+ 
+-  cargoHash = "sha256-cSlM0Ci0fXhAw7vfTxdkL9a4L9r76XdaR5URYYGAdd0=";
++  cargoHash = "sha256-M4nn9MnFtyHh9QX12CHGGOL4gkTy9lozd87Rph4+OBA=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
