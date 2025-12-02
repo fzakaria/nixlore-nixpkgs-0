@@ -1,57 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tokenizers: 0.22.1 -> 0.22.2
-Date: Tue, 02 Dec 2025 13:05:02 +0000
-Message-ID: <467117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tokenizers: 0.22.1 -> 0.22.2
+Date: Tue, 02 Dec 2025 13:05:03 +0000
+Message-ID: <467117.patch.9bcebf7a5278@nixpkgs.nixlore.dev>
+In-Reply-To: <467117@nixpkgs.nixlore.dev>
+References: <467117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467117/commits/9bcebf7a5278292e9f2095bb13d330406ce3f44f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/huggingface/tokenizers/compare/v0.22.1...v0.22.2
+
 Changelog: https://github.com/huggingface/tokenizers/releases/tag/v0.22.2
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/tokenizers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467117
-base-commit: bd708996359444aa54ea97e10779ebc1eb6dad34
+diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+index 2784d653cbec..a55e69894771 100644
+--- a/pkgs/development/python-modules/tokenizers/default.nix
++++ b/pkgs/development/python-modules/tokenizers/default.nix
+@@ -76,14 +76,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "tokenizers";
+-  version = "0.22.1";
++  version = "0.22.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "tokenizers";
+     tag = "v${version}";
+-    hash = "sha256-1ijP16Fw/dRgNXXX9qEymXNaamZmlNFqbfZee82Qz6c=";
++    hash = "sha256-krc+FUA5H3J7L4D1xyjyFMpjXMU8TEfwdfRT4+uvti8=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -93,7 +93,7 @@ buildPythonPackage rec {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-CKbnFtwsEtJ11Wnn8JFpHd7lnUzQMTwJ1DmmB44qciM=";
++    hash = "sha256-anYZ7M5OvLOOHDy+sLuZlHQ/cNTk6xHksBHSHa75iY4=";
+   };
+ 
+   sourceRoot = "${src.name}/bindings/python";
