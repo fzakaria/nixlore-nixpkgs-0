@@ -1,15 +1,15 @@
-From: "Malauch" <Malauch@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox: Settings schema 'org.gtk.Settings.FileChooser' is not installed
-Date: Tue, 02 Dec 2025 10:08:55 +0000
-Message-ID: <466563.c3601233118@nixpkgs.nixlore.dev>
-In-Reply-To: <466563@nixpkgs.nixlore.dev>
-References: <466563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/watchdogd: Remove test subcommand invocation
+Date: Tue, 02 Dec 2025 10:11:06 +0000
+Message-ID: <466916.merged.1764670266@nixpkgs.nixlore.dev>
+In-Reply-To: <466916@nixpkgs.nixlore.dev>
+References: <466916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466563#issuecomment-3601233118
-X-GitHub-Login: Malauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466916
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just would like to add that I have hit the same bug with other applications (Nextcloud client, Kate) on both stable 25.11 and unstable channels. It happens on Gnome desktop environment but on KDE is all good.
+Merged into master as 4dc6940f5cec37f52a5d1789270b557023a80343.
