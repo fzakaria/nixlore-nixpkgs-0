@@ -1,15 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taze: 19.9.0 -> 19.9.2
-Date: Tue, 02 Dec 2025 05:36:41 +0000
-Message-ID: <466976.c3600266650@nixpkgs.nixlore.dev>
-In-Reply-To: <466976@nixpkgs.nixlore.dev>
-References: <466976@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pipewire: pulseaudio socket owned by wrong group when systemWide = true
+Date: Tue, 02 Dec 2025 05:36:49 +0000
+Message-ID: <466987.c3600266876@nixpkgs.nixlore.dev>
+In-Reply-To: <466987@nixpkgs.nixlore.dev>
+References: <466987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466976#issuecomment-3600266650
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466987#issuecomment-3600266876
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> should
+
+Pipewire upstream disagrees: https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/master/src/daemon/systemd/system/pipewire-pulse.socket?ref_type=heads
