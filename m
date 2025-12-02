@@ -1,21 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-25.11] GNOME 49.2
-Date: Tue, 02 Dec 2025 00:08:58 +0000
-Message-ID: <466980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] at-spi2-core: 2.58.1 -> 2.58.2
+Date: Tue, 02 Dec 2025 00:08:59 +0000
+Message-ID: <466980.patch.74cf40ca9599@nixpkgs.nixlore.dev>
+In-Reply-To: <466980@nixpkgs.nixlore.dev>
+References: <466980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466980/commits/74cf40ca959948ffb534f099ab574fca10f96f59
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #465616.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9ee5f177759ac9418ec3792c110b989a93ab0dce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466980
-base-commit: e2505c3ab6ddcac1f0b997ac303ff46d7acd28b9
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index 1ca88332ea10..ab95cb48f6b9 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -28,7 +28,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "at-spi2-core";
+-  version = "2.58.1";
++  version = "2.58.2";
+ 
+   outputs = [
+     "out"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor version}/at-spi2-core-${version}.tar.xz";
+-    hash = "sha256-fzdKajjNcP9LMsnToDEL+oBNlG/tTJ5pp9SfrNy5Xpw=";
++    hash = "sha256-ooI7li7RbN1csfxTZQKf0hg5TYUqzUCYsyGFS9ZpL24=";
+   };
+ 
+   nativeBuildInputs = [
