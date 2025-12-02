@@ -1,86 +1,104 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.beets: allow to override passthru
-Date: Tue, 02 Dec 2025 11:28:21 +0000
-Message-ID: <467091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.beets: allow to override passthru
+Date: Tue, 02 Dec 2025 11:28:22 +0000
+Message-ID: <467091.patch.bef2986729d9@nixpkgs.nixlore.dev>
+In-Reply-To: <467091@nixpkgs.nixlore.dev>
+References: <467091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091/commits/bef2986729d95d0530c58e8729a675781abf5008
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with:
-```diff
-diff --git i/pkgs/top-level/python-packages.nix w/pkgs/top-level/python-packages.nix
-index 6051daa09f6a..2dde3c3c327b 100644
---- i/pkgs/top-level/python-packages.nix
-+++ w/pkgs/top-level/python-packages.nix
-@@ -1871,6 +1871,25 @@ self: super: with self; {
-   beets = callPackage ../development/python-modules/beets {
-     inherit (pkgs) chromaprint;
-   };
-+  beets-test = let
-+    # Not using `overridePythonAttrs` because it doesn't produce a derivation
-+    # with a `.override` method, as required later.
-+    patched = beets.overrideAttrs(oldAttrs: {
-+      patches = oldAttrs.patches ++ [
-+        (pkgs.fetchpatch {
-+          name = "beets-importsource-plugin.patch";
-+          url = "https://github.com/beetbox/beets/commit/9608ec0925979356fb7bf3a870fbde760362a973.patch";
-+          hash = "sha256-wseJe+2jS7hsKKJ5jWrkBlPmOkVwLhPS23PRMqAR7is=";
-+        })
-+      ];
-+      passthru = lib.recursiveUpdate oldAttrs.passthru {
-+        plugins.builtins.importsource = {};
-+      };
-+    });
-+  in
-+    patched.override {
-+      beets = patched;
-+    };
- 
-   beets-alternatives = callPackage ../development/python-modules/beets-alternatives { };
- 
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/beets/default.nix          | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467091
-base-commit: edd5b38be54d222c74caf60810cf9f47598183a6
+diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+index 250f1ea62d72..47216bc93116 100644
+--- a/pkgs/development/python-modules/beets/default.nix
++++ b/pkgs/development/python-modules/beets/default.nix
+@@ -145,7 +145,7 @@ buildPythonPackage rec {
+     typing-extensions
+     lap
+   ]
+-  ++ (lib.concatMap (p: p.propagatedBuildInputs) (lib.attrValues passthru.plugins.enabled));
++  ++ (lib.concatMap (p: p.propagatedBuildInputs) (lib.attrValues beets.passthru.plugins.enabled));
+ 
+   nativeBuildInputs = [
+     gobject-introspection
+@@ -186,7 +186,7 @@ buildPythonPackage rec {
+   makeWrapperArgs = [
+     "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
+     "--set GST_PLUGIN_SYSTEM_PATH_1_0 \"$GST_PLUGIN_SYSTEM_PATH_1_0\""
+-    "--prefix PATH : ${lib.makeBinPath passthru.plugins.wrapperBins}"
++    "--prefix PATH : ${lib.makeBinPath beets.passthru.plugins.wrapperBins}"
+   ];
+ 
+   nativeCheckInputs = [
+@@ -199,12 +199,12 @@ buildPythonPackage rec {
+     pillow
+     writableTmpDirAsHomeHook
+   ]
+-  ++ passthru.plugins.wrapperBins;
++  ++ beets.passthru.plugins.wrapperBins;
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+   disabledTestPaths =
+-    passthru.plugins.disabledTestPaths
++    beets.passthru.plugins.disabledTestPaths
+     ++ [
+       # touches network
+       "test/plugins/test_aura.py"
+@@ -246,14 +246,14 @@ buildPythonPackage rec {
+       \( -name '*.py' -o -path 'beetsplug/*/__init__.py' \) -print \
+       | sed -n -re 's|^beetsplug/([^/.]+).*|\1|p' \
+       | sort -u > plugins_available
+-    ${diffPlugins (lib.attrNames passthru.plugins.builtins) "plugins_available"}
++    ${diffPlugins (lib.attrNames beets.passthru.plugins.builtins) "plugins_available"}
+ 
+     export BEETS_TEST_SHELL="${lib.getExe bashInteractive} --norc"
+ 
+     env EDITOR="${writeScript "beetconfig.sh" ''
+       #!${runtimeShell}
+       cat > "$1" <<CFG
+-      plugins: ${lib.concatStringsSep " " (lib.attrNames passthru.plugins.enabled)}
++      plugins: ${lib.concatStringsSep " " (lib.attrNames beets.passthru.plugins.enabled)}
+       CFG
+     ''}" "$out/bin/beet" config -e
+     env EDITOR=true "$out/bin/beet" config -e
+@@ -433,10 +433,10 @@ buildPythonPackage rec {
+           testPaths = [ ];
+         };
+       };
+-      base = lib.mapAttrs (_: a: { builtin = true; } // a) passthru.plugins.builtins;
++      base = lib.mapAttrs (_: a: { builtin = true; } // a) beets.passthru.plugins.builtins;
+       overrides = lib.mapAttrs (
+         plugName:
+-        lib.throwIf (passthru.plugins.builtins.${plugName}.deprecated or false)
++        lib.throwIf (beets.passthru.plugins.builtins.${plugName}.deprecated or false)
+           "beets evaluation error: Plugin ${plugName} was enabled in pluginOverrides, but it has been removed. Remove the override to fix evaluation."
+       ) pluginOverrides;
+       all = lib.mapAttrs (
+@@ -450,13 +450,13 @@ buildPythonPackage rec {
+           wrapperBins = [ ];
+         }
+         // a
+-      ) (lib.recursiveUpdate passthru.plugins.base passthru.plugins.overrides);
+-      enabled = lib.filterAttrs (_: p: p.enable) passthru.plugins.all;
+-      disabled = lib.filterAttrs (_: p: !p.enable) passthru.plugins.all;
++      ) (lib.recursiveUpdate beets.passthru.plugins.base beets.passthru.plugins.overrides);
++      enabled = lib.filterAttrs (_: p: p.enable) beets.passthru.plugins.all;
++      disabled = lib.filterAttrs (_: p: !p.enable) beets.passthru.plugins.all;
+       disabledTestPaths = lib.flatten (
+-        lib.attrValues (lib.mapAttrs (_: v: v.testPaths) passthru.plugins.disabled)
++        lib.attrValues (lib.mapAttrs (_: v: v.testPaths) beets.passthru.plugins.disabled)
+       );
+-      wrapperBins = lib.concatMap (p: p.wrapperBins) (lib.attrValues passthru.plugins.enabled);
++      wrapperBins = lib.concatMap (p: p.wrapperBins) (lib.attrValues beets.passthru.plugins.enabled);
+     };
+     tests = {
+       gstreamer =
