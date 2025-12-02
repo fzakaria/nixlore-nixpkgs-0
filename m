@@ -1,78 +1,55 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfxstream: fix build with gcc15
-Date: Tue, 02 Dec 2025 06:12:21 +0000
-Message-ID: <467026.c3600347259@nixpkgs.nixlore.dev>
-In-Reply-To: <467026@nixpkgs.nixlore.dev>
-References: <467026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bosch-alarm-mode2: 0.4.8 -> 0.4.10
+Date: Tue, 02 Dec 2025 06:13:11 +0000
+Message-ID: <467032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467026#issuecomment-3600347259
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467032
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/mag1024/bosch-alarm-mode2/compare/v0.4.8...v0.4.10
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 467026`
-Commit: `0bdff8af0d23e85ca587cc37a6f25495dbc76733`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 52 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- OVMFFull
-- OVMFFull.fd
-- colima
-- cot (python313Packages.cot)
-- cot.dist (python313Packages.cot.dist)
-- debos
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- gfxstream
-- goldboot
-- kata-runtime
-- libguestfs (python313Packages.guestfs)
-- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
-- lima
-- mkosi-full
-- mkosi-full.dist
-- mkosi-full.man
-- nemu
-- open-watcom-bin
-- open-watcom-bin-unwrapped
-- out-of-tree
-- python312Packages.cot
-- python312Packages.cot.dist
-- python312Packages.guestfs
-- python312Packages.guestfs.guestfsd
-- qemu
-- qemu.debug
-- qemu.doc
-- qemu.ga
-- qemu_full
-- qemu_full.debug
-- qemu_full.doc
-- qemu_full.ga
-- qemu_kvm
-- qemu_kvm.debug
-- qemu_kvm.doc
-- qemu_kvm.ga
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
-- qtemu
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- rutabaga_gfx
-- rutabaga_gfx.debug
-- vagrant
-- virt-v2v
-- vmctl
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467032
+base-commit: 91ba24ebb918294bef007c697152a2187c1701c7
