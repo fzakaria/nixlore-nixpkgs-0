@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] borgbackup: 1.4.2 -> 1.4.3
-Date: Tue, 02 Dec 2025 19:50:19 +0000
-Message-ID: <467244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] borgbackup: 1.4.2 -> 1.4.3
+Date: Tue, 02 Dec 2025 19:50:20 +0000
+Message-ID: <467244.patch.48b82e1cd338@nixpkgs.nixlore.dev>
+In-Reply-To: <467244@nixpkgs.nixlore.dev>
+References: <467244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467244/commits/48b82e1cd33840a13a6ab53652dbbf8ab9efedd6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/borgbackup/borg/compare/1.4.2...1.4.3
 
 Changelog: https://github.com/borgbackup/borg/blob/refs/tags/1.4.3/docs/changes.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bo/borgbackup/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467244
-base-commit: ec3eddc130085d35e7345bdc930a6bd73181edf7
+diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
+index ef6cc1615be3..a622d94fa9f1 100644
+--- a/pkgs/by-name/bo/borgbackup/package.nix
++++ b/pkgs/by-name/bo/borgbackup/package.nix
+@@ -21,14 +21,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "borgbackup";
+-  version = "1.4.2";
++  version = "1.4.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "borgbackup";
+     repo = "borg";
+     tag = version;
+-    hash = "sha256-KoOulgOkMgnkN3I0Gw9z0YKZvqvPJ0A9sIAxRLOlchU=";
++    hash = "sha256-v42Mv2wz34w2VYu2mPT/K7VtGSYsUDr+NUM99AzpSB0=";
+   };
+ 
+   postPatch = ''
+@@ -142,8 +142,6 @@ python.pkgs.buildPythonApplication rec {
+     "man"
+   ];
+ 
+-  disabled = python.pythonOlder "3.9";
+-
+   passthru.updateScript = nix-update-script {
+     # Only match tags formatted as x.y.z (e.g., 1.2.3)
+     extraArgs = [
