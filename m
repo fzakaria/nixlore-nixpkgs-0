@@ -1,27 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numr: init at 0.1.7
-Date: Tue, 02 Dec 2025 17:34:12 +0000
-Message-ID: <466514.c3603214434@nixpkgs.nixlore.dev>
-In-Reply-To: <466514@nixpkgs.nixlore.dev>
-References: <466514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
+Date: Tue, 02 Dec 2025 18:02:23 +0000
+Message-ID: <466509.rc2582277536@nixpkgs.nixlore.dev>
+In-Reply-To: <466509.patch.016fb4b0180e@nixpkgs.nixlore.dev>
+References: <466509@nixpkgs.nixlore.dev> <466509.patch.016fb4b0180e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466514#issuecomment-3603214434
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2582277536
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/meshtastic.md b/nixos/modules/services/networking/meshtastic.md
+> @@ -0,0 +1,51 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +}
+> +```
+> +
+> +This configuration starts the Meshtasticd server on port `4403` and the web
+> +interface on port `9443`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466514`
-Commit: `baeb27905bbf90e4587782b7072d01d2360a7e73`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- numr
+Does it listen on 0.0.0.0 or 127.0.0.1? Also a nginx with TLS might be nice especially if there is more to do than just these two things.
