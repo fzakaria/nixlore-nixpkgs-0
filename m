@@ -1,55 +1,48 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnet: modernize & make bashless
-Date: Tue, 02 Dec 2025 17:22:22 +0000
-Message-ID: <467210.patch.2cc4c0f386ab@nixpkgs.nixlore.dev>
-In-Reply-To: <467210@nixpkgs.nixlore.dev>
-References: <467210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 23.2.0 -> 23.2.2
+Date: Tue, 02 Dec 2025 17:22:25 +0000
+Message-ID: <467160.c3603168357@nixpkgs.nixlore.dev>
+In-Reply-To: <467160@nixpkgs.nixlore.dev>
+References: <467160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467210/commits/2cc4c0f386abe2eba7e9167d54ad3220518b5f0c
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467160#issuecomment-3603168357
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libnet/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libnet/package.nix b/pkgs/by-name/li/libnet/package.nix
-index c8a6c712c1d6..c6d9ba2a8929 100644
---- a/pkgs/by-name/li/libnet/package.nix
-+++ b/pkgs/by-name/li/libnet/package.nix
-@@ -5,6 +5,7 @@
-   autoconf,
-   automake,
-   libtool,
-+  bash,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -18,12 +19,24 @@ stdenv.mkDerivation rec {
-     hash = "sha256-P3LaDMMNPyEnA8nO1Bm7H0mW/hVBr0cFdg+p2JmWcGI=";
-   };
- 
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-+  outputs = [
-+    "out"
-+    "lib"
-+  ];
-+
-   nativeBuildInputs = [
-     autoconf
-     automake
-     libtool
-   ];
- 
-+  buildInputs = [
-+    bash
-+  ];
-+
-   preConfigure = "./autogen.sh";
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467160`
+Commit: `1c7dca7b96457b0e8eaa6b044ec72e783e7feae4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- balena-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- balena-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- balena-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- balena-cli
