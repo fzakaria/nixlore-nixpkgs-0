@@ -1,33 +1,64 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networking: fix wlanInterfaces udev rule
-Date: Tue, 02 Dec 2025 11:16:44 +0000
-Message-ID: <467088.patch.6238a1d00dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <467088@nixpkgs.nixlore.dev>
-References: <467088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone-ui: 2.2.0 -> 2.8.1
+Date: Tue, 02 Dec 2025 11:18:22 +0000
+Message-ID: <467089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467088/commits/6238a1d00dd02fffb9afa576bbb71056a92c54b5
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467089
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, starting with systemd v258, the INTERFACE property is
-now protected but ID_NET_NAME can be set instead.
----
- nixos/modules/tasks/network-interfaces.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+rclone-ui: 2.2.0 -> 2.8.1
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index a88eb8b0ca64..2a6d00296303 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -1926,7 +1926,7 @@ in
-               # Udev attributes for systemd to name the device and to create a .device target.
-               systemdAttrs =
-                 n:
--                ''NAME:="${n}", ENV{INTERFACE}="${n}", ENV{SYSTEMD_ALIAS}="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
-+                ''NAME:="${n}", ENV{ID_NET_NAME}="${n}", ENV{SYSTEMD_ALIAS}="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
-             in
-             flip (concatMapStringsSep "\n") (attrNames wlanDeviceInterfaces) (
-               device:
+This updates rclone-ui to the latest version.
+
+Changelog highlights since 2.2.0:
+- **v2.8.0:** Adds additional mount types like `UNION`, `CRYPT`, and many other remotes.
+
+The full list of changes can be found on the [rclone-ui releases page](https://github.com/rclone-ui/rclone-ui/releases).
+
+The new patch was made using cloning the repo with the corresponding hash and making the diff manually there adding it here.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467089
+base-commit: 794bd49df8856cc728ab843ca5ee9faed65beac0
