@@ -1,125 +1,271 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] maintainers: drop uri-canva
-Date: Tue, 02 Dec 2025 20:48:35 +0000
-Message-ID: <467259.patch.20011978ff07@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] maintainers: drop zakame
+Date: Tue, 02 Dec 2025 20:48:36 +0000
+Message-ID: <467259.patch.40beaf55c459@nixpkgs.nixlore.dev>
 In-Reply-To: <467259@nixpkgs.nixlore.dev>
 References: <467259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259/commits/20011978ff07a647f29144a5e66b2d9714bcf3f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259/commits/40beaf55c4592e451fe87cb9ba1f70bf873e5bf2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reacted to 0 out of 15 maintainer pings in the least 180 days.
+Reacted to 0 out of 80 maintainer pings in the least 180 days.
 
-Commit bit was recently removed for inactivity.
+Commit bit was recently removed with their approval for inactivity.
 ---
- maintainers/github-teams.json                               | 4 +---
- maintainers/maintainer-list.nix                             | 6 ------
- maintainers/team-list.nix                                   | 1 -
- pkgs/by-name/ba/bazel-buildtools/package.nix                | 1 -
- pkgs/by-name/ed/editorconfig-checker/package.nix            | 1 -
- .../python-modules/algebraic-data-types/default.nix         | 1 -
- pkgs/tools/misc/opentelemetry-collector/releases.nix        | 1 -
- 7 files changed, 1 insertion(+), 14 deletions(-)
+ ci/OWNERS                                       |  6 +++---
+ maintainers/maintainer-list.nix                 |  6 ------
+ maintainers/team-list.nix                       |  1 -
+ pkgs/by-name/aw/awslimitchecker/package.nix     |  1 -
+ pkgs/by-name/ta/taoup/package.nix               |  1 -
+ .../python-modules/onetimepass/default.nix      |  1 -
+ .../python-modules/timecop/default.nix          |  1 -
+ .../python-modules/versionfinder/default.nix    |  1 -
+ pkgs/top-level/perl-packages.nix                | 17 -----------------
+ 9 files changed, 3 insertions(+), 32 deletions(-)
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 4d16d9dbd75e..578c91d2008b 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -49,8 +49,7 @@
-       "ethercrow": 222467,
-       "groodt": 343415,
-       "kalbasit": 87115,
--      "mboes": 51356,
--      "uri-canva": 33242106
-+      "mboes": 51356
-     },
-     "name": "Bazel"
-   },
-@@ -259,7 +258,6 @@
-       "thefloweringash": 42933,
-       "tricktron": 16036882,
-       "uncenter": 47499684,
--      "uri-canva": 33242106,
-       "usertam": 22500027,
-       "veprbl": 245573,
-       "viraptor": 188063,
+diff --git a/ci/OWNERS b/ci/OWNERS
+index e7b4fd3c2de4..19100d11b58e 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -206,9 +206,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+ /pkgs/top-level/haskell-packages.nix          @sternenseemann @maralorn @wolfgangwalther
+ 
+ # Perl
+-/pkgs/development/interpreters/perl @stigtsp @zakame @marcusramberg
+-/pkgs/top-level/perl-packages.nix   @stigtsp @zakame @marcusramberg
+-/pkgs/development/perl-modules      @stigtsp @zakame @marcusramberg
++/pkgs/development/interpreters/perl @stigtsp @marcusramberg
++/pkgs/top-level/perl-packages.nix   @stigtsp @marcusramberg
++/pkgs/development/perl-modules      @stigtsp @marcusramberg
+ 
+ # R
+ /pkgs/applications/science/math/R   @jbedo
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 56c3b743c420..b34d12288cc2 100644
+index b34d12288cc2..efb8e85df618 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -27176,12 +27176,6 @@
-     githubId = 771193;
-     name = "Matej Urbas";
+@@ -29047,12 +29047,6 @@
+     githubId = 62440012;
+     name = "Zain Kergaye";
    };
--  uri-canva = {
--    email = "uri@canva.com";
--    github = "uri-canva";
--    githubId = 33242106;
--    name = "Uri Baghin";
+-  zakame = {
+-    email = "zakame@zakame.net";
+-    github = "zakame";
+-    githubId = 110625;
+-    name = "Zak B. Elep";
 -  };
-   urlordjames = {
-     email = "urlordjames@gmail.com";
-     github = "urlordjames";
+   zakkor = {
+     email = "edward.dalbon@gmail.com";
+     github = "zakkor";
 diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 96b132615084..414173027bc7 100644
+index 414173027bc7..d7bd0f8d3e0b 100644
 --- a/maintainers/team-list.nix
 +++ b/maintainers/team-list.nix
-@@ -79,7 +79,6 @@ with lib.maintainers;
-   bazel = {
+@@ -786,7 +786,6 @@ with lib.maintainers;
      members = [
-       mboes
--      uri-canva
-       cbley
-       olebedev
-       groodt
-diff --git a/pkgs/by-name/ba/bazel-buildtools/package.nix b/pkgs/by-name/ba/bazel-buildtools/package.nix
-index b75df275c641..22c6bf019ee2 100644
---- a/pkgs/by-name/ba/bazel-buildtools/package.nix
-+++ b/pkgs/by-name/ba/bazel-buildtools/package.nix
-@@ -41,7 +41,6 @@ buildGoModule rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       elasticdog
--      uri-canva
+       sgo
+       marcusramberg
+-      zakame
      ];
-     teams = [ lib.teams.bazel ];
-   };
-diff --git a/pkgs/by-name/ed/editorconfig-checker/package.nix b/pkgs/by-name/ed/editorconfig-checker/package.nix
-index bb1e5400dc1b..4c846ebe7329 100644
---- a/pkgs/by-name/ed/editorconfig-checker/package.nix
-+++ b/pkgs/by-name/ed/editorconfig-checker/package.nix
-@@ -42,7 +42,6 @@ buildGoModule (finalAttrs: {
-     homepage = "https://editorconfig-checker.github.io/";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
--      uri-canva
-       zowoq
-     ];
-   };
-diff --git a/pkgs/development/python-modules/algebraic-data-types/default.nix b/pkgs/development/python-modules/algebraic-data-types/default.nix
-index e247c3b3f018..25b6a47366a8 100644
---- a/pkgs/development/python-modules/algebraic-data-types/default.nix
-+++ b/pkgs/development/python-modules/algebraic-data-types/default.nix
-@@ -39,6 +39,5 @@ buildPythonPackage rec {
-     description = "Algebraic data types for Python";
-     homepage = "https://github.com/jspahrsummers/adt";
-     license = licenses.mit;
--    maintainers = with maintainers; [ uri-canva ];
+     scope = "Maintain the Perl interpreter and Perl packages.";
+     shortName = "Perl";
+diff --git a/pkgs/by-name/aw/awslimitchecker/package.nix b/pkgs/by-name/aw/awslimitchecker/package.nix
+index e309decf0818..e4c9d704ebe7 100644
+--- a/pkgs/by-name/aw/awslimitchecker/package.nix
++++ b/pkgs/by-name/aw/awslimitchecker/package.nix
+@@ -57,7 +57,6 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "http://awslimitchecker.readthedocs.org";
+     changelog = "https://github.com/jantman/awslimitchecker/blob/${version}/CHANGES.rst";
+     license = lib.licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; [ zakame ];
+     mainProgram = "awslimitchecker";
    };
  }
-diff --git a/pkgs/tools/misc/opentelemetry-collector/releases.nix b/pkgs/tools/misc/opentelemetry-collector/releases.nix
-index dea4fe118699..0dd0d4510afc 100644
---- a/pkgs/tools/misc/opentelemetry-collector/releases.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/releases.nix
-@@ -136,7 +136,6 @@ let
-           '';
-           license = licenses.asl20;
-           maintainers = with maintainers; [
--            uri-canva
-             jk
-             zimbatm
-           ];
+diff --git a/pkgs/by-name/ta/taoup/package.nix b/pkgs/by-name/ta/taoup/package.nix
+index 6dd95c8ca094..f1cc9a3034be 100644
+--- a/pkgs/by-name/ta/taoup/package.nix
++++ b/pkgs/by-name/ta/taoup/package.nix
+@@ -73,6 +73,5 @@ stdenv.mkDerivation rec {
+     description = "Tao of Unix Programming (Ruby-powered ANSI colored fortunes)";
+     homepage = "https://github.com/globalcitizen/taoup";
+     license = lib.licenses.gpl3Only;
+-    maintainers = [ lib.maintainers.zakame ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/onetimepass/default.nix b/pkgs/development/python-modules/onetimepass/default.nix
+index d43fdbc99bdf..6c0134af870f 100644
+--- a/pkgs/development/python-modules/onetimepass/default.nix
++++ b/pkgs/development/python-modules/onetimepass/default.nix
+@@ -39,6 +39,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/tadeck/onetimepass";
+     changelog = "https://github.com/tadeck/onetimepass/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ zakame ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/timecop/default.nix b/pkgs/development/python-modules/timecop/default.nix
+index 8099f646606c..67fc8cd042ad 100644
+--- a/pkgs/development/python-modules/timecop/default.nix
++++ b/pkgs/development/python-modules/timecop/default.nix
+@@ -34,6 +34,5 @@ buildPythonPackage rec {
+     description = "Port of the most excellent TimeCop Ruby Gem for Python";
+     homepage = "https://github.com/bluekelp/pytimecop";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ zakame ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/versionfinder/default.nix b/pkgs/development/python-modules/versionfinder/default.nix
+index 647b339f4e90..f27decd2c109 100644
+--- a/pkgs/development/python-modules/versionfinder/default.nix
++++ b/pkgs/development/python-modules/versionfinder/default.nix
+@@ -55,6 +55,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/jantman/versionfinder";
+     changelog = "https://github.com/jantman/versionfinder/blob/${version}/CHANGES.rst";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ zakame ];
+   };
+ }
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 635664447ddd..72b09d91b201 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1269,7 +1269,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+       mainProgram = "cpm";
+     };
+   };
+@@ -5721,7 +5720,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -6690,7 +6688,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -14482,7 +14479,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -14505,7 +14501,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -17385,7 +17380,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -21313,7 +21307,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -21759,7 +21752,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -22856,7 +22848,6 @@ with self;
+       description = "(DISCOURAGED) Promises/A+ and flow-control helpers";
+       homepage = "https://github.com/jberger/Mojo-IOLoop-Delay";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -22884,7 +22875,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -25156,7 +25146,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -25237,7 +25226,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -26597,7 +26585,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -27076,7 +27063,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -32358,7 +32344,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -39100,7 +39085,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
+@@ -39119,7 +39103,6 @@ with self;
+         artistic1
+         gpl1Plus
+       ];
+-      maintainers = [ maintainers.zakame ];
+     };
+   };
+ 
