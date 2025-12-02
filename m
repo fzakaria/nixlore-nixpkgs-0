@@ -1,19 +1,27 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/waydroid: waydroid fails to start on latest nixpkgs unstable
-Date: Tue, 02 Dec 2025 10:35:06 +0000
-Message-ID: <459520.c3601350531@nixpkgs.nixlore.dev>
-In-Reply-To: <459520@nixpkgs.nixlore.dev>
-References: <459520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] check-meta: init packageType
+Date: Tue, 02 Dec 2025 13:51:39 +0000
+Message-ID: <459543.rc2581291236@nixpkgs.nixlore.dev>
+In-Reply-To: <459543.patch.bb6ef1f994f2@nixpkgs.nixlore.dev>
+References: <459543@nixpkgs.nixlore.dev> <459543.patch.bb6ef1f994f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459520#issuecomment-3601350531
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2581291236
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out to be an upstream issue that waydroid requires the 53 port. 🤦 
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -249,6 +249,53 @@ Code to be executed on a peripheral device or embedded controller, built by a th
+> [...]
+> +
+> +### `lib.packageTypes.application` {#lib.packageTypes.application}
+> +
+> +A generic application, commonly a GUI or CLI tool.
+> +
+> +### `lib.packageTypes.framework` {#lib.packageTypes.framework}
+> +
+> +A framework used for developing or running applications.
 
-https://github.com/waydroid/waydroid/issues/117
-https://github.com/waydroid/waydroid/issues/903
-https://github.com/waydroid/waydroid/issues/1705
+So something like rails, gcc, go, rust or django?
