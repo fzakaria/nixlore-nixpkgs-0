@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slimserver: allow only ipv4
-Date: Tue, 02 Dec 2025 17:06:22 +0000
-Message-ID: <465619.merged.1764695182@nixpkgs.nixlore.dev>
-In-Reply-To: <465619@nixpkgs.nixlore.dev>
-References: <465619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: disable pythonImportsCheck when cudaSupport is enabled
+Date: Tue, 02 Dec 2025 21:50:13 +0000
+Message-ID: <465751.c3604113652@nixpkgs.nixlore.dev>
+In-Reply-To: <465751@nixpkgs.nixlore.dev>
+References: <465751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465619
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465751#issuecomment-3604113652
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e36a99c828e7428250ca0b0d3da726ae96aaab54.
+> Well... Unfortunately, pythonImportsCheck of all packages that depend on and import llama-cpp-python will fail too.
+
+If you really care, one approach could be to propagate a hook that, at the least, displays a meaningful error message if `pythonImportsCheck` fails, or, at the most, disables the check with a warning
