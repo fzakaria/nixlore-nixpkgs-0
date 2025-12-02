@@ -1,15 +1,15 @@
-From: "erooke" <erooke@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: solvespace: frequent crashes
-Date: Mon, 01 Dec 2025 19:37:49 +0000
-Message-ID: <456311.closed.1764617869@nixpkgs.nixlore.dev>
-In-Reply-To: <456311@nixpkgs.nixlore.dev>
-References: <456311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliases: remove old throwing lua and writers aliases
+Date: Tue, 02 Dec 2025 07:02:22 +0000
+Message-ID: <456468.c3600497194@nixpkgs.nixlore.dev>
+In-Reply-To: <456468@nixpkgs.nixlore.dev>
+References: <456468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456311
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456468#issuecomment-3600497194
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Indeed, wiping the obviously to-be-needed-again-soon supporting code is unreasonable.
