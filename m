@@ -1,38 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdrm: 2.4.128 -> 2.4.129
-Date: Tue, 02 Dec 2025 00:12:12 +0000
-Message-ID: <466981.patch.6820e2319732@nixpkgs.nixlore.dev>
-In-Reply-To: <466981@nixpkgs.nixlore.dev>
-References: <466981@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_grafanaPlugins.grafana-clickhouse-datasource:_4.8.2?= =?utf-8?q?_=E2=86=92_4.11.2?=
+Date: Tue, 02 Dec 2025 00:13:57 +0000
+Message-ID: <466982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466981/commits/6820e2319732ea933d6fb3876925c6a1585b41f6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466982
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg-announce/2025-November/003642.html
-(cherry picked from commit 92e4e51585225bf7d48d066d31b78cc4b54cfbd9)
----
- pkgs/by-name/li/libdrm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apparently - this switched to being an `any` plugin - or at least that's what `update-grafana-plugin.sh` claims when I add `set -x` to it.
 
-diff --git a/pkgs/by-name/li/libdrm/package.nix b/pkgs/by-name/li/libdrm/package.nix
-index f78ff46011f2..c6a4d9e11eb3 100644
---- a/pkgs/by-name/li/libdrm/package.nix
-+++ b/pkgs/by-name/li/libdrm/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.128";
-+  version = "2.4.129";
- 
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-O7NduHAMKgtWnyxnKaU/VJV4aFazEIVMjeV3gqIr3aw=";
-+    hash = "sha256-WXgYP5eNaX4mpQugZhdJZO+wq5fKoeyqG4Yfvl3fd9w=";
-   };
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466982
+base-commit: c03e42e807847e407e1bd13303e1afe5ec99881f
