@@ -1,19 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: reference the current configuration's package
-Date: Tue, 02 Dec 2025 16:54:57 +0000
-Message-ID: <467180.r3531199987@nixpkgs.nixlore.dev>
-In-Reply-To: <467180@nixpkgs.nixlore.dev>
-References: <467180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncons: 1.4.3 -> 1.5.0
+Date: Tue, 02 Dec 2025 16:55:06 +0000
+Message-ID: <467140.merged.1764694506@nixpkgs.nixlore.dev>
+In-Reply-To: <467140@nixpkgs.nixlore.dev>
+References: <467140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467180#pullrequestreview-3531199987
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467140
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Unfortunate that I missed this when reviewing the original PR, thanks for the fix!
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Merged into master as eb5a3579d4c1c256c3fe11ad7870626de22f759c.
