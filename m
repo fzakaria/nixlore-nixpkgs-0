@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timr-tui: init at 1.6.1
-Date: Tue, 02 Dec 2025 12:10:02 +0000
-Message-ID: <467073.c3601715709@nixpkgs.nixlore.dev>
-In-Reply-To: <467073@nixpkgs.nixlore.dev>
-References: <467073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.40.12 -> 3.40.13
+Date: Tue, 02 Dec 2025 12:11:09 +0000
+Message-ID: <467093.merged.1764677469@nixpkgs.nixlore.dev>
+In-Reply-To: <467093@nixpkgs.nixlore.dev>
+References: <467093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467073#issuecomment-3601715709
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467093
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Can you squash the last two commits together please?
+Merged into master as b76cc846837172cb0c0be65651c96809cae9df07.
