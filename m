@@ -1,19 +1,53 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.beets: allow to override passthru
-Date: Tue, 02 Dec 2025 14:58:51 +0000
-Message-ID: <467091.rc2581569403@nixpkgs.nixlore.dev>
-In-Reply-To: <467091.patch.23b24be9a4f9@nixpkgs.nixlore.dev>
-References: <467091@nixpkgs.nixlore.dev> <467091.patch.23b24be9a4f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: 0.22.2 -> 0.22.3
+Date: Tue, 02 Dec 2025 14:59:02 +0000
+Message-ID: <467084.c3602482095@nixpkgs.nixlore.dev>
+In-Reply-To: <467084@nixpkgs.nixlore.dev>
+References: <467084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091#discussion_r2581569403
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467084#issuecomment-3602482095
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+## `nixpkgs-review` result
 
-I'd introduce a `let` with all the attributes instead of the recursive one here (since `buildPythonPackage` doesn't support `finalAttrs` like in `stdenv.mkDerivation`).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The reason for doing so is that it's harder to forget about prefixing `beets.` because it will just result in an evaluation error.
+Command: `nixpkgs-review pr 467084`
+Commit: [`3c6c645af3bf940d382a632c6a4da8dabcfd7b1c`](https://github.com/NixOS/nixpkgs/commit/3c6c645af3bf940d382a632c6a4da8dabcfd7b1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c6c645af3bf940d382a632c6a4da8dabcfd7b1c..pull/467084/head))
+Merge: [`ebaa85dd0c99740b4da7e518dc12c4d9250d2b4e`](https://github.com/NixOS/nixpkgs/commit/ebaa85dd0c99740b4da7e518dc12c4d9250d2b4e)
+
+Logs: https://github.com/blenderfreaky/nixpkgs-review-gha/actions/runs/19862660811
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kopia
+- kopia-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kopia
+- kopia-ui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kopia
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kopia
