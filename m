@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jul-sh" <jul-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pscale: 0.262.0 -> 0.264.0
-Date: Tue, 02 Dec 2025 23:30:07 +0000
-Message-ID: <467303.patch.ca145c04b0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <467303@nixpkgs.nixlore.dev>
-References: <467303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fontspector: init at 1.5.1-git
+Date: Tue, 02 Dec 2025 23:30:37 +0000
+Message-ID: <467304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467303/commits/ca145c04b0a3c2ea6896e1dee9486f46295ae2fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467304
+X-GitHub-Login: jul-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index b470c3ef9a5a..2ab24eefb6f4 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "pscale";
--  version = "0.262.0";
-+  version = "0.264.0";
- 
-   src = fetchFromGitHub {
-     owner = "planetscale";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-+wII4UO+JRY2s48gpztwU3R/jimfvkiW+xUeJJRIBqE=";
-+    sha256 = "sha256-qpnBC8bjF59RMXXpfTWfihiwXnGIxsx2aiQZarU9VxE=";
-   };
- 
--  vendorHash = "sha256-OaPPG2zF48jbZ+WsNmOw0mhucx7cVFbrPFfFolN6s1w=";
-+  vendorHash = "sha256-L4hFH5w8e7c+4LK3LFE3CeMDbuljhew7XhYJ4NkQCs0=";
- 
-   ldflags = [
-     "-s"
+This PR adds [fontspector](https://github.com/fonttools/fontspector), a modern font quality assurance tool built on the Rust-based skrifa library. Fontspector is the successor to fontbakery and performs comprehensive checks on font files to ensure they meet quality standards and specifications, particularly for Google Fonts.
+
+## Changes
+
+- Added `fontspector` package to `pkgs/by-name/fo/fontspector/`
+- Includes patches to support offline builds in Nix's sandboxed environment
+
+## Implementation details
+
+The package includes a patch (`fontspector-offline.patch`) and vendored files that make the build work in Nix's sandboxed environment. The original build script downloads OpenType script and language tag definitions from Microsoft's documentation at build time, which doesn't work in sandboxed builds. The vendored files were generated from the original build script and contain the necessary OpenType definitions.
+
+## Testing
+
+- Built successfully with `nix-build -A fontspector`
+- Verified the binary executes correctly
+
+## Maintainership
+
+Looking for a maintainer to be added to the package.
+
+---
+
+**Metadata:**
+- Package: fontspector
+- Version: 1.5.1-git  
+- License: Apache-2.0
+- Homepage: https://github.com/fonttools/fontspector
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467304
+base-commit: 54f0fc143ce19da5d57eeb71f7d7134405202f0c
