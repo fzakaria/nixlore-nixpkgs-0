@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sscg: 4.0.1 -> 4.0.3
-Date: Tue, 02 Dec 2025 08:17:10 +0000
-Message-ID: <467053.patch.6d04020caa6d@nixpkgs.nixlore.dev>
-In-Reply-To: <467053@nixpkgs.nixlore.dev>
-References: <467053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] monero-{cli,gui}: 0.18.4.3 -> 0.18.4.4
+Date: Tue, 02 Dec 2025 08:19:23 +0000
+Message-ID: <467054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467053/commits/6d04020caa6d24cb2321aba406268f9ce9b00ae8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sscg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #464844.
 
-diff --git a/pkgs/by-name/ss/sscg/package.nix b/pkgs/by-name/ss/sscg/package.nix
-index f5b28e5ccb80..f8379d08d710 100644
---- a/pkgs/by-name/ss/sscg/package.nix
-+++ b/pkgs/by-name/ss/sscg/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sscg";
--  version = "4.0.1";
-+  version = "4.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "sgallagher";
-     repo = "sscg";
-     tag = "sscg-${finalAttrs.version}";
--    hash = "sha256-SWsKYvUDnPuDZfoQGFhSDeYbeaWN0M8GuOfuAMn90gE=";
-+    hash = "sha256-0t3ntUxfh1jFukWGwmdbt0axFfUiH1QEq6wFrGoI7Jk=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467054
+base-commit: 278d0e182a3a915a2facbd55285a57868577183f
