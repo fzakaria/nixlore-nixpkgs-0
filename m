@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpeek: 0.2.4 -> 0.2.5
-Date: Tue, 02 Dec 2025 17:05:56 +0000
-Message-ID: <467207.patch.13c8d7bfb648@nixpkgs.nixlore.dev>
-In-Reply-To: <467207@nixpkgs.nixlore.dev>
-References: <467207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.beets: allow to override passthru
+Date: Tue, 02 Dec 2025 17:10:35 +0000
+Message-ID: <467091.rc2582120579@nixpkgs.nixlore.dev>
+In-Reply-To: <467091.rc2581569403@nixpkgs.nixlore.dev>
+References: <467091@nixpkgs.nixlore.dev> <467091.rc2581569403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467207/commits/13c8d7bfb6486af552c0dce8e0cd201282a9714d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091#discussion_r2582120579
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netpeek/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
 
-diff --git a/pkgs/by-name/ne/netpeek/package.nix b/pkgs/by-name/ne/netpeek/package.nix
-index 626dbc3dd7e2..0a05c87a2543 100644
---- a/pkgs/by-name/ne/netpeek/package.nix
-+++ b/pkgs/by-name/ne/netpeek/package.nix
-@@ -15,14 +15,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "netpeek";
--  version = "0.2.4";
-+  version = "0.2.5";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "ZingyTomato";
-     repo = "NetPeek";
-     tag = "v${version}";
--    hash = "sha256-mouXMFYhCBEUTyPfuaw570ZC40TJuprldiSiP0Il0KA=";
-+    hash = "sha256-b7XHBmFSI3ITojd05M6tytozgfBg0WvN/CWFbk5c/JQ=";
-   };
- 
-   nativeBuildInputs = [
+> `buildPythonPackage` doesn't support `finalAttrs` like in `stdenv.mkDerivation`
+
+Yea indeed it's a real bummer!
+
+> I'd instead introduce a `let` with all the attributes instead of the recursive one here.
+> 
+> The reason for doing so is that it's harder to forget about prefixing `beets.` because it will just result in an evaluation error.
+
+That's a great idea ! Done.
