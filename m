@@ -1,68 +1,53 @@
-From: "Erin of Yukis" <erin-dev@ninetailed.ninja>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/boinc: Add option to enable Podman based workload support
-Date: Tue, 02 Dec 2025 22:09:25 +0000
-Message-ID: <467289.patch.73cb8aebb5e1@nixpkgs.nixlore.dev>
-In-Reply-To: <467289@nixpkgs.nixlore.dev>
-References: <467289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cosmic-ext-alternative-startup: init at 0-unstable-2024-11-24; cosmic-ext-extra-sessions: init at 0-unstable-2025-04-02
+Date: Tue, 02 Dec 2025 22:10:30 +0000
+Message-ID: <467290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467289/commits/73cb8aebb5e184f7b473a196b0048b301a9f1bfd
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/computing/boinc/client.nix       | 22 ++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-index 271ce689655a..04b7c36f5da3 100644
---- a/nixos/modules/services/computing/boinc/client.nix
-+++ b/nixos/modules/services/computing/boinc/client.nix
-@@ -10,7 +10,8 @@ let
- 
-   fhsEnv = pkgs.buildFHSEnv {
-     name = "boinc-fhs-env";
--    targetPkgs = pkgs': [ cfg.package ] ++ cfg.extraEnvPackages;
-+    targetPkgs =
-+      pkgs': [ cfg.package ] ++ cfg.extraEnvPackages ++ lib.optional cfg.enablePodman pkgs.podman;
-     runScript = "/bin/boinc_client";
-   };
-   fhsEnvExecutable = "${fhsEnv}/bin/${fhsEnv.name}";
-@@ -41,6 +42,20 @@ in
-       '';
-     };
- 
-+    enablePodman = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      example = true;
-+      description = ''
-+        Whether to enable support for running Podman based workloads.
-+
-+        BOINC recommends to always enable Docker/Podman in deployments to make
-+        it easier for BOINC projects to develop new cross-platform workloads.
-+
-+        See also: <https://github.com/BOINC/boinc/wiki/Installing-Docker>
-+      '';
-+    };
-+
-     allowRemoteGuiRpc = lib.mkOption {
-       type = lib.types.bool;
-       default = false;
-@@ -102,9 +117,14 @@ in
-       description = "BOINC Client";
-       home = cfg.dataDir;
-       isSystemUser = true;
-+      autoSubUidGidRange = cfg.enablePodman;
-     };
-     users.groups.boinc = { };
- 
-+    virtualisation = lib.mkIf cfg.enablePodman {
-+      podman.enable = true;
-+    };
-+
-     systemd.tmpfiles.rules = [
-       "d '${cfg.dataDir}' - boinc boinc - -"
-     ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467290
+base-commit: a3f7dc761611529d795e93bb506f3711962fb681
