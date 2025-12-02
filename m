@@ -1,15 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] break-time: drop
-Date: Tue, 02 Dec 2025 00:06:49 +0000
-Message-ID: <466970.merged.1764634009@nixpkgs.nixlore.dev>
-In-Reply-To: <466970@nixpkgs.nixlore.dev>
-References: <466970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-25.11] GNOME 49.2
+Date: Tue, 02 Dec 2025 00:08:58 +0000
+Message-ID: <466980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466970
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 831510c20940d7425bb3bde73ccba9457af0d928.
+Bot-based backport to `staging-25.11`, triggered by a label in #465616.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466980
+base-commit: e2505c3ab6ddcac1f0b997ac303ff46d7acd28b9
