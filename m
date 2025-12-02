@@ -1,15 +1,15 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `tic-80` on `*-darwin`
-Date: Tue, 02 Dec 2025 13:32:06 +0000
-Message-ID: <465083.c3602084634@nixpkgs.nixlore.dev>
-In-Reply-To: <465083@nixpkgs.nixlore.dev>
-References: <465083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: 0.4.1 -> 0.5.4
+Date: Tue, 02 Dec 2025 14:44:28 +0000
+Message-ID: <465488.merged.1764686668@nixpkgs.nixlore.dev>
+In-Reply-To: <465488@nixpkgs.nixlore.dev>
+References: <465488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465083#issuecomment-3602084634
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465488
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fix nesbox/TIC-80#2869 has been merged.
+Merged into master as 631b30ef6cb0c40acf76f54ee1b7659019c6471b.
