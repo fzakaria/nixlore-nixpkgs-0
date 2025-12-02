@@ -1,55 +1,60 @@
-From: "Tyler Beckman" <ty@myriation.xyz>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-v5: 0.8.2 -> 0.12.1
-Date: Tue, 02 Dec 2025 21:01:41 +0000
-Message-ID: <467266.patch.eac4bd557919@nixpkgs.nixlore.dev>
-In-Reply-To: <467266@nixpkgs.nixlore.dev>
-References: <467266@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_logseq_0.10.14_=E2=86=92_0.10.15?=
+Date: Tue, 02 Dec 2025 21:04:13 +0000
+Message-ID: <467267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467266/commits/eac4bd55791978eff6d6a8138e09c90537327802
-X-GitHub-Login: TymanWasTaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467267
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-v5/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ca/cargo-v5/package.nix b/pkgs/by-name/ca/cargo-v5/package.nix
-index 32c44d3986fb..ac3a972390c3 100644
---- a/pkgs/by-name/ca/cargo-v5/package.nix
-+++ b/pkgs/by-name/ca/cargo-v5/package.nix
-@@ -7,21 +7,18 @@
-   udev,
-   openssl,
- }:
--
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-v5";
--  version = "0.8.2";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "vexide";
-     repo = "cargo-v5";
--    rev = "9d5f6e014c80838ff2b0cca401bcbd518c1e9274";
--    hash = "sha256-bXzJvlhG/IJOu+D1iluJD3wDoiJXWzXYJ+ZUG6xMCeA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-uIJcl1WfL96tvJ5QebbqnsP4nQqW7aCp4XYXgfu7CuY=";
-   };
- 
--  cargoHash = "sha256-nOcwHy+aji1LgR/VBZDRFDgM+b2ScpVE+H3W5HKEM5o=";
--
--  buildFeatures = [ "full" ];
-+  cargoHash = "sha256-D7zRkzJwh0jBTUFJhggG7Bc5ixMZ4YLtaqZihEQN6hM=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-@@ -37,4 +34,4 @@ rustPlatform.buildRustPackage {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ max-niederman ];
-   };
--}
-+})
+- Unstable (26.05)
+
+### Package name
+
+logseq
+
+### Upstream version
+
+0.10.15
+
+### Nixpkgs version
+
+0.10.14
+
+### Changelog
+
+https://github.com/logseq/logseq/releases/tag/0.10.15
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@TomaSajt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/467267
