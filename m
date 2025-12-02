@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] podofo: 1.0.2 -> 1.0.3
-Date: Tue, 02 Dec 2025 21:51:34 +0000
-Message-ID: <467283.patch.749e29cc9851@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] okteto: 3.13.3 -> 3.13.4
+Date: Tue, 02 Dec 2025 21:51:35 +0000
+Message-ID: <467283.patch.d0081e3c5f23@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/749e29cc9851b15fedade34bbfea2b9e28086ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/d0081e3c5f236300c677e53660285b1a6572f17e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/podofo_1_0/package.nix | 4 ++--
+ pkgs/by-name/ok/okteto/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/podofo_1_0/package.nix b/pkgs/by-name/po/podofo_1_0/package.nix
-index 307f2d745405..09c2c3fc4950 100644
---- a/pkgs/by-name/po/podofo_1_0/package.nix
-+++ b/pkgs/by-name/po/podofo_1_0/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/ok/okteto/package.nix b/pkgs/by-name/ok/okteto/package.nix
+index 227a01881fe8..16481f68de9c 100644
+--- a/pkgs/by-name/ok/okteto/package.nix
++++ b/pkgs/by-name/ok/okteto/package.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podofo";
--  version = "1.0.2";
-+  version = "1.0.3";
+ buildGoModule (finalAttrs: {
+   pname = "okteto";
+-  version = "3.13.3";
++  version = "3.13.4";
  
    src = fetchFromGitHub {
-     owner = "podofo";
-     repo = "podofo";
-     rev = finalAttrs.version;
--    hash = "sha256-mWomK+efiq2oLnYdLSWpqwtSd0WNVU1DsYmDHierQ64=";
-+    hash = "sha256-BJSQkcaE3oKq7ojJgfPyvOphw7pq+ilEIVIxaoIcdXw=";
+     owner = "okteto";
+     repo = "okteto";
+     tag = finalAttrs.version;
+-    hash = "sha256-mHInKRsJSzhorDvsFETTpmIloO6MMs/OyueGb19alHA=";
++    hash = "sha256-vC2X4iZLTUm0Tnc5zJDfKdmhn8wlFLbHRtNbqMmFAgQ=";
    };
  
-   outputs = [
+   vendorHash = "sha256-8pfrp7eOsgpCB44TQXn98G8+5WSn4EnuGKt6JUajAQ8=";
