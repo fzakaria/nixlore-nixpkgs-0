@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: 25.11.11 -> 25.12.1
-Date: Tue, 02 Dec 2025 15:56:36 +0000
-Message-ID: <466935.c3602753301@nixpkgs.nixlore.dev>
-In-Reply-To: <466935@nixpkgs.nixlore.dev>
-References: <466935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 25.11.11 -> 25.12.1
+Date: Tue, 02 Dec 2025 15:56:37 +0000
+Message-ID: <466943.c3602753410@nixpkgs.nixlore.dev>
+In-Reply-To: <466943@nixpkgs.nixlore.dev>
+References: <466943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466935#issuecomment-3602753301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466943#issuecomment-3602753410
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
