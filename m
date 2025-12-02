@@ -1,55 +1,46 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_grafanaPlugins.grafana-clickhouse-datasource:_4.8.2?= =?utf-8?q?_=E2=86=92_4.11.2?=
-Date: Tue, 02 Dec 2025 00:13:57 +0000
-Message-ID: <466982@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_grafanaPlugins.grafana-clickhouse-datasource:_4.8.2?= =?utf-8?q?_=E2=86=92_4.11.2?=
+Date: Tue, 02 Dec 2025 00:13:58 +0000
+Message-ID: <466982.patch.119dc3db6003@nixpkgs.nixlore.dev>
+In-Reply-To: <466982@nixpkgs.nixlore.dev>
+References: <466982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466982/commits/119dc3db600330fd4fb2ce8974142695418e9bb8
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently - this switched to being an `any` plugin - or at least that's what `update-grafana-plugin.sh` claims when I add `set -x` to it.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../grafana-clickhouse-datasource/default.nix       | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/466982
-base-commit: c03e42e807847e407e1bd13303e1afe5ec99881f
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
+index 0dd94721b924..fa75e5e12b43 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
+@@ -1,19 +1,14 @@
+ { grafanaPlugin, lib }:
+ 
+-grafanaPlugin rec {
++grafanaPlugin {
+   pname = "grafana-clickhouse-datasource";
+-  version = "4.8.2";
+-  zipHash = {
+-    x86_64-linux = "sha256-gegkpks7KIHKUG3nmNzEulbhH18eOsx8Afr0tprHFkk=";
+-    aarch64-linux = "sha256-wvde2c+goezC1xFPZZ9MnHEk287E2ScyExKNXDTbcT8=";
+-    x86_64-darwin = "sha256-zS9LfvSOWCKQIv5GsRS48taM31ZN4i2REY+IIQbqisk=";
+-    aarch64-darwin = "sha256-0QfTdgOkfs27EW1VB+AgHPwF1GRcFBxMPBZ9nRyovrs=";
+-  };
++  version = "4.11.2";
++  zipHash = "sha256-VW/d9tcLGbqkTL4rbZnnLGOaSfsyqqy9nBKnaf/FW7U=";
+   meta = with lib; {
+     description = "Connects Grafana to ClickHouse";
+     license = lib.licenses.asl20;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [ moody ];
+-    platforms = attrNames zipHash;
++    platforms = platforms.unix;
+   };
+ }
