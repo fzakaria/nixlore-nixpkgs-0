@@ -1,27 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
-Date: Tue, 02 Dec 2025 19:09:39 +0000
-Message-ID: <466509.rc2582488835@nixpkgs.nixlore.dev>
-In-Reply-To: <466509.rc2582277536@nixpkgs.nixlore.dev>
-References: <466509@nixpkgs.nixlore.dev> <466509.rc2582277536@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 19:09:52 +0000
+Message-ID: <466509.rc2582489539@nixpkgs.nixlore.dev>
+In-Reply-To: <466509.rc2582290715@nixpkgs.nixlore.dev>
+References: <466509@nixpkgs.nixlore.dev> <466509.rc2582290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2582488835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2582489539
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/meshtastic.md b/nixos/modules/services/networking/meshtastic.md
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/me/meshtasticd/package.nix b/pkgs/by-name/me/meshtasticd/package.nix
+> @@ -1,88 +1,164 @@
 > [...]
-> +      };
-> +    };
-> +  };
-> +}
-> +```
-> +
-> +This configuration starts the Meshtasticd server on port `4403` and the web
-> +interface on port `9443`.
+>    nativeBuildInputs = [
+> -    autoPatchelfHook
+> -    dpkg
+> +    libarchive
+> +    pkg-config
+> +    (platformio-core.overridePythonAttrs (oldAttrs: {
+> +      dependencies = oldAttrs.dependencies ++ [
+> +        python3Packages.grpcio-tools
 
-I updated the service documentation accordingly.
+A comment has been added in the file.
