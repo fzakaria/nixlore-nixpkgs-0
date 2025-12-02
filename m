@@ -1,186 +1,407 @@
-From: "Uriel" <imurx@proton.me>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] slimevr: 0.16.3 -> 0.17.0
-Date: Tue, 02 Dec 2025 21:50:55 +0000
-Message-ID: <467283.patch.eceece41cfc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] wpsoffice-cn: init darwin at 12.1.24031
+Date: Tue, 02 Dec 2025 21:50:56 +0000
+Message-ID: <467283.patch.4aa2e601aa02@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/eceece41cfc74f4c41db82f2df3485c74662af42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/4aa2e601aa0266b9ba83ca0532da8fcff8602976
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slimevr-server/deps.json | 64 +++++++++++++-----------
- pkgs/by-name/sl/slimevr/package.nix      | 11 ++--
- 2 files changed, 41 insertions(+), 34 deletions(-)
+ pkgs/by-name/wp/wpsoffice-cn/package.nix | 268 +++++++++++++----------
+ pkgs/by-name/wp/wpsoffice-cn/sources.nix |  15 +-
+ pkgs/by-name/wp/wpsoffice-cn/update.sh   |  37 +++-
+ 3 files changed, 194 insertions(+), 126 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slimevr-server/deps.json b/pkgs/by-name/sl/slimevr-server/deps.json
-index c8c6d829a485..0d9e02f88a90 100644
---- a/pkgs/by-name/sl/slimevr-server/deps.json
-+++ b/pkgs/by-name/sl/slimevr-server/deps.json
-@@ -44,23 +44,23 @@
-    "module": "sha256-IFNqlfL+sr9DBRKMaq7Lb9idxFeYqchfJgK4qAnXUNs=",
-    "pom": "sha256-Q1z/VXiZht7arXF/aPuo1UgklHhWLc2EsirU1lZvRAs="
-   },
--  "com/diffplug/spotless#com.diffplug.spotless.gradle.plugin/7.0.2": {
--   "pom": "sha256-7R3td6KWpv4hpQJ5ySbAe+FK98CMJDfTaFxw/Pa7oC0="
-+  "com/diffplug/spotless#com.diffplug.spotless.gradle.plugin/8.0.0": {
-+   "pom": "sha256-P/Oh7RadAeWWadmHM4wl8jDaB9YpUlOPDdT5R3YokDY="
-   },
--  "com/diffplug/spotless#spotless-lib-extra/3.0.2": {
--   "jar": "sha256-sOd3RtYz1EXnhImsPQitLqGzU3xNBk5KvkbMQtYjA+s=",
--   "module": "sha256-vSVeQkQbWRehU8U9z5fP08IEevN2zF3Yu1Z/aEAWtFk=",
--   "pom": "sha256-IVesGayscKzQRQH8WbvJZNsZD1tx5O1e/s6o5c9o7Os="
-+  "com/diffplug/spotless#spotless-lib-extra/4.0.0": {
-+   "jar": "sha256-eU/w7Rnmc9WDQiAay+mWa7V8opNptlkapAfpH3EIc2c=",
-+   "module": "sha256-dqvsZm0K6Bu7X0LZSYmo9NBgzIv4HAWXyzycbJ8weA0=",
-+   "pom": "sha256-mFOj57ehlVHOyeTfguC9ODVt9gOmFcOjOZCEYD8ZPTQ="
-   },
--  "com/diffplug/spotless#spotless-lib/3.0.2": {
--   "jar": "sha256-P5p/38WwOsIIlINBcJEMFcTyuE7UzjZ3iYowetWJg3w=",
--   "module": "sha256-E1WLrsCR6gDxYmXNNSOBePT+ejv61zXel214XUF/ss0=",
--   "pom": "sha256-jxtFo4m6Jeel8DvZ8KS9BKp+dHXgku6C1VUJYrLPdV8="
-+  "com/diffplug/spotless#spotless-lib/4.0.0": {
-+   "jar": "sha256-N40MNuxkPDeA+rUo52uvANqE/ZRKp1epM/Z3rCg9M84=",
-+   "module": "sha256-92+01yygh52jJV5JO6u5d9b/zZjBRnpQ68oDHCqhBls=",
-+   "pom": "sha256-+cBI1/AcYo5IvXJAaj3WVp2p1ic1wgv1Tf8/XwxdqAI="
-   },
--  "com/diffplug/spotless#spotless-plugin-gradle/7.0.2": {
--   "jar": "sha256-WaNMT4SkjUyNkp4viZBjaeZUduwEmaQ96Hw+QSeXfNU=",
--   "module": "sha256-rxC8mydsNqlNcRh+kVhwJ1yyRVZTntzqGYpYL30Tsws=",
--   "pom": "sha256-JyVoPfbvTNSIr+sgANqJIpQcqQ513D49uFIupxWKaMQ="
-+  "com/diffplug/spotless#spotless-plugin-gradle/8.0.0": {
-+   "jar": "sha256-SBsYKnFP49cVsGv7aNYcwSv5legJIsSSu+BJVp7ImSg=",
-+   "module": "sha256-r/+o5mZMvgJa0XGjawqR2EoPmR66Ppyw8QBMOn5cDJk=",
-+   "pom": "sha256-1bqWuk97BrrT2ObX/uAcy+vrA7tvvzoq509UApXddYU="
-   },
-   "com/fasterxml#oss-parent/38": {
-    "pom": "sha256-yD+PRd/cqNC2s2YcYLP4R4D2cbEuBvka1dHBodH5Zug="
-@@ -139,9 +139,9 @@
-    "module": "sha256-akesUDZOZZhFlAH7hvm2z832N7mzowRbHMM8v0xAghg=",
-    "pom": "sha256-rrO3CiTBA+0MVFQfNfXFEdJ85gyuN2pZbX1lNpf4zJU="
-   },
--  "commons-codec#commons-codec/1.17.0": {
--   "jar": "sha256-9wDegKwnDQNE/ep0aCAdi5yAXlxkgzHDYZ8u4GfM/Fk=",
--   "pom": "sha256-wBxM2l5Aj0HtHYPkoKFwz1OAG2M4q6SfD5BHhrwSFPw="
-+  "commons-codec#commons-codec/1.18.0": {
-+   "jar": "sha256-ugBfMEzvkqPe3iSjitWsm4r8zw2PdYOdbBM4Y0z39uQ=",
-+   "pom": "sha256-dLkW2ksDhMYZ5t1MGN7+iqQ4f3lSBSU8+0u7L0WM3c4="
-   },
-   "commons-io#commons-io/2.16.1": {
-    "jar": "sha256-9B97qs1xaJZEes6XWGIfYsHGsKkdiazuSI2ib8R3yE8=",
-@@ -178,6 +178,9 @@
-   "org/apache/commons#commons-parent/69": {
-    "pom": "sha256-1Q2pw5vcqCPWGNG0oDtz8ZZJf8uGFv0NpyfIYjWSqbs="
-   },
-+  "org/apache/commons#commons-parent/79": {
-+   "pom": "sha256-Yo3zAUis08SRz8trc8euS1mJ5VJqsTovQo3qXUrRDXo="
-+  },
-   "org/apache/logging#logging-parent/11.2.0": {
-    "pom": "sha256-dya9j66DWy0BJIYRvLY+07qZj9TqUaxEJTv57UxyjeA="
-   },
-@@ -246,16 +249,16 @@
-   "org/eclipse/jetty#jetty-bom/9.4.55.v20240627": {
-    "pom": "sha256-plq2UZjcP22y/2kBBlc31UgL52e+wyDgFzqJB68LGdg="
-   },
--  "org/eclipse/jgit#org.eclipse.jgit-parent/6.10.0.202406032230-r": {
--   "pom": "sha256-8tNTmgp5Iv15RwgsGQHSCQ2uB0mGsi2r2XO0OYzR6i4="
-+  "org/eclipse/jgit#org.eclipse.jgit-parent/7.3.0.202506031305-r": {
-+   "pom": "sha256-EuCm1BYOBfIGFJVPhMPmemiCdBhQJTysHHTj+5nXmjQ="
-   },
--  "org/eclipse/jgit#org.eclipse.jgit/6.10.0.202406032230-r": {
--   "jar": "sha256-Q/kvOttoGl8wBrl56NNBwSqM/YAp8ofEK88KgDd1Za4=",
--   "pom": "sha256-BVlUQr62ogYQi2c6qcZpLIPkHfGDF33GcROxzD9Sgd0="
-+  "org/eclipse/jgit#org.eclipse.jgit/7.3.0.202506031305-r": {
-+   "jar": "sha256-xMTho+sa/p3Gqck7HIkG6qq5panNtcld5MyA7/TKDcE=",
-+   "pom": "sha256-vWj77cwn8P6jA6dOS4JFmyRaL8IR0DZDrda/XpxYVyg="
-   },
--  "org/eclipse/platform#org.eclipse.osgi/3.18.500": {
--   "jar": "sha256-gLJ11YN5cjspHqZQJJzDgJyPELNPeKr5iBMs1tQ0q04=",
--   "pom": "sha256-4o9b4Azk7Sx+SAnsrQW5UwfzWhflhWAHhri97juk2Wg="
-+  "org/eclipse/platform#org.eclipse.osgi/3.23.200": {
-+   "jar": "sha256-jZQFjq0/RlGQAWaSSmd8O+tumW8HL6vzhf/dcFELxJM=",
-+   "pom": "sha256-py2jWv3kgc2hDp2UsxpUwbkKe2hQqt5MmtnpVtdIWtA="
-   },
-   "org/jdom#jdom2/2.0.6.1": {
-    "jar": "sha256-CyD0XjoP2PDRLNxTFrBndukCsTZdsAEYh2+RdcYPMCw=",
-@@ -413,6 +416,10 @@
-    "module": "sha256-qnlAydaDEuOdiaZShaqa9F8U2PQ02FDujZPbalbRZ7s=",
-    "pom": "sha256-EJN9RMQlmEy4c5Il00cS4aMUVkHKk6w/fvGG+iX2urw="
-   },
-+  "org/junit#junit-bom/5.11.4": {
-+   "module": "sha256-qaTye+lOmbnVcBYtJGqA9obSd9XTGutUgQR89R2vRuQ=",
-+   "pom": "sha256-GdS3R7IEgFMltjNFUylvmGViJ3pKwcteWTpeTE9eQRU="
-+  },
-   "org/mockito#mockito-bom/4.11.0": {
-    "pom": "sha256-2FMadGyYj39o7V8YjN6pRQBq6pk+xd+eUk4NJ9YUkdo="
-   },
-@@ -496,10 +503,9 @@
-   "com/fasterxml/jackson/dataformat#jackson-dataformats-text/2.15.1": {
-    "pom": "sha256-xLCopnocY3IgeJlhd5bYafE/UerrGsN/wHqcpxPaQjU="
-   },
--  "com/fazecast#jSerialComm/2.11.2": {
--   "jar": "sha256-IG2ScOZI3wMyR+deuECTpek9ePB8U+X+H6n8SmAaxXY=",
--   "module": "sha256-9ogHv84GSzOaAwFlbzbffC8GORkp7GKOyGyOMK7bufw=",
--   "pom": "sha256-jc/TZu3kSH1ZOSy+OvUaN3cUT09dRPinstTcvwBB38I="
-+  "com/fazecast#jSerialComm/2.11.3": {
-+   "jar": "sha256-gL3emsm4iVTy4kmInJg/CSQkBymotuKtipbygFhfzYg=",
-+   "pom": "sha256-8wwUda9nvVO6X1AE8bmHsVG1HKR7zWt8yronW58m9OY="
-   },
-   "com/github/jonpeterson#jackson-module-model-versioning/1.2.2": {
-    "jar": "sha256-FcepndfH5cTcOLXkhn1TZw1YDYqAXvQ4A7qT8IN2Uc0=",
-diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
-index 305e68cac4e3..8d8517b6aa45 100644
---- a/pkgs/by-name/sl/slimevr/package.nix
-+++ b/pkgs/by-name/sl/slimevr/package.nix
-@@ -21,26 +21,26 @@
+diff --git a/pkgs/by-name/wp/wpsoffice-cn/package.nix b/pkgs/by-name/wp/wpsoffice-cn/package.nix
+index f938a09527ad..0ac059754cbb 100644
+--- a/pkgs/by-name/wp/wpsoffice-cn/package.nix
++++ b/pkgs/by-name/wp/wpsoffice-cn/package.nix
+@@ -1,6 +1,8 @@
+ {
+   lib,
+   stdenv,
++  fetchurl,
++  undmg,
+   autoPatchelfHook,
+   runCommandLocal,
+   curl,
+@@ -30,128 +32,55 @@
+ let
+   pname = "wpsoffice-cn";
+   sources = import ./sources.nix;
+-  version = sources.version;
++  version = if stdenv.hostPlatform.isDarwin then sources.darwin-version else sources.linux-version;
  
- rustPlatform.buildRustPackage rec {
-   pname = "slimevr";
--  version = "0.16.3";
-+  version = "0.17.0";
+   fetch =
+-    {
+-      url,
+-      hash,
+-    }:
+-    runCommandLocal "wpsoffice-cn-${version}.deb"
++    if stdenv.hostPlatform.isDarwin then
++      fetchurl
++    else
+       {
+-        outputHashAlgo = "sha256";
+-        outputHash = hash;
+-
+-        nativeBuildInputs = [
+-          curl
+-          coreutils
+-        ];
+-
+-        impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+-        SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-      }
+-      ''
+-        readonly SECURITY_KEY="7f8faaaa468174dc1c9cd62e5f218a5b"
+-
+-        timestamp10=$(date '+%s')
+-        md5hash=($(printf '%s' "$SECURITY_KEY${lib.removePrefix "https://wps-linux-personal.wpscdn.cn" url}$timestamp10" | md5sum))
+-
+-        curl --retry 3 --retry-delay 3 "${url}?t=$timestamp10&k=$md5hash" > $out
+-      '';
+-
+-  srcs = {
+-    x86_64-linux = fetch sources.x86_64;
+-  };
++        url,
++        hash,
++      }:
++      runCommandLocal "wpsoffice-cn-${version}.deb"
++        {
++          outputHashAlgo = "sha256";
++          outputHash = hash;
++
++          nativeBuildInputs = [
++            curl
++            coreutils
++          ];
++
++          impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++          SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++        }
++        ''
++          readonly SECURITY_KEY="7f8faaaa468174dc1c9cd62e5f218a5b"
++
++          timestamp10=$(date '+%s')
++          md5hash=($(printf '%s' "$SECURITY_KEY${lib.removePrefix "https://wps-linux-personal.wpscdn.cn" url}$timestamp10" | md5sum))
++
++          curl --retry 3 --retry-delay 3 "${url}?t=$timestamp10&k=$md5hash" > $out
++        '';
  
-   src = fetchFromGitHub {
-     owner = "SlimeVR";
-     repo = "SlimeVR-Server";
-     tag = "v${version}";
--    hash = "sha256-RYHt0njzzom1wrHTP/7ch/D+YZcixqOeLMcfsGi+Kg8=";
-+    hash = "sha256-/7SQstUWnQcdzRZjY64PL2gfdstUqXhDmwUkCd6bhY4=";
-     # solarxr
-     fetchSubmodules = true;
-   };
+   src =
+-    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-in
++    fetch
++      sources.${stdenv.hostPlatform.system}
++        or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-   buildAndTestSubdir = "gui/src-tauri";
- 
--  cargoHash = "sha256-w2z+EQqkVGLmXQS+AzeJwkGG4ovpz9+ovmLOcUks734=";
-+  cargoHash = "sha256-E825/tkIGphqSPHplDglQPHxPaz8+ZAICuQ/eYZuez4=";
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     pname = "${pname}-pnpm-deps";
-     inherit version src;
-     fetcherVersion = 1;
--    hash = "sha256-b0oCOjxrUQqWmUR6IzTEO75pvJZB7MQD14DNbQm95sA=";
-+    hash = "sha256-EeIwEej2WiD2HGbZTgNoJTDL0t9H3mJ3+8qrPvgn8vY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage rec {
-   patches = [
-     # Upstream code uses Git to find the program version.
-     (replaceVars ./gui-no-git.patch {
--      version = src.rev;
-+      version = src.tag;
-     })
-     # By default, SlimeVR will give a big warning about our `JAVA_TOOL_OPTIONS` changes.
-     ./no-java-tool-options-warning.patch
-@@ -118,6 +118,7 @@ rustPlatform.buildRustPackage rec {
+-stdenv.mkDerivation {
+-  inherit pname src version;
+-
+-  nativeBuildInputs = [ autoPatchelfHook ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    libjpeg
+-    libtool
+-    libxkbcommon
+-    nss
+-    nspr
+-    udev
+-    gtk3
+-    libgbm
+-    libusb1
+-    unixODBC
+-    libsForQt5.qtbase
+-    xorg.libXdamage
+-    xorg.libXtst
+-    xorg.libXv
+-  ];
+-
+-  dontWrapQtApps = true;
+-
+-  stripAllList = [ "opt" ];
+-
+-  runtimeDependencies = map lib.getLib [
+-    cups
+-    dbus
+-    pango
+-  ];
+-
+-  unpackPhase = ''
+-    # Unpack the .deb file
+-    ar x $src
+-    tar -xf data.tar.xz
+-
+-    # Remove unneeded files
+-    rm -rf usr/share/{fonts,locale}
+-    rm -f usr/bin/misc
+-    rm -rf opt/kingsoft/wps-office/{desktops,INSTALL}
+-    rm -f opt/kingsoft/wps-office/office6/lib{peony-wpsprint-menu-plugin,bz2,jpeg,stdc++,gcc_s,odbc*,nss*,dbus-1}.so*
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-
+-    cp -r opt $out
+-    cp -r usr/{bin,share} $out
+-
+-    for i in $out/bin/*; do
+-      substituteInPlace $i \
+-        --replace-fail /opt/kingsoft/wps-office $out/opt/kingsoft/wps-office
+-    done
+-
+-    for i in $out/share/applications/*; do
+-      substituteInPlace $i \
+-        --replace-fail /usr/bin $out/bin
+-    done
+-
+-    runHook postInstall
+-  '';
+-
+-  preFixup = ''
+-    # dlopen dependency
+-    patchelf --add-needed libudev.so.1 $out/opt/kingsoft/wps-office/office6/addons/cef/libcef.so
+-    # libmysqlclient dependency
+-    patchelf --replace-needed libmysqlclient.so.18 libmysqlclient.so $out/opt/kingsoft/wps-office/office6/libFontWatermark.so
+-    patchelf --add-rpath ${libmysqlclient}/lib/mariadb $out/opt/kingsoft/wps-office/office6/libFontWatermark.so
+-    # fix et/wpp/wpspdf failure to launch with no mode configured
+-    for i in $out/bin/*; do
+-      substituteInPlace $i \
+-        --replace-fail '[ $haveConf -eq 1 ] &&' '[ ! $currentMode ] ||'
+-    done
+-  '';
+-
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    updateScript = ./update.sh;
++  };
  
    meta = {
-     homepage = "https://slimevr.dev";
-+    changelog = "https://github.com/SlimeVR/SlimeVR-Server/releases/tag/v${version}";
-     description = "App for facilitating full-body tracking in virtual reality";
-     longDescription = ''
-       App for SlimeVR ecosystem. It orchestrates communication between multiple sensors and integrations, like SteamVR.
+     description = "Office suite, formerly Kingsoft Office";
+     homepage = "https://www.wps.cn";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++      "x86_64-linux"
++    ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     hydraPlatforms = [ ];
+     license = lib.licenses.unfree;
+@@ -162,6 +91,119 @@ stdenv.mkDerivation {
+       pokon548
+       chillcicada
+     ];
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    changelog = "https://linux.wps.cn/wpslinuxlog";
+     mainProgram = "wps";
+   };
+-}
++in
++
++if stdenv.hostPlatform.isDarwin then
++  stdenv.mkDerivation {
++    inherit
++      pname
++      version
++      src
++      passthru
++      meta
++      ;
++
++    nativeBuildInputs = [ undmg ];
++    sourceRoot = ".";
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/Applications
++      cp -a wpsoffice.app $out/Applications
++
++      runHook postInstall
++    '';
++  }
++
++else
++  stdenv.mkDerivation {
++    inherit
++      pname
++      version
++      src
++      passthru
++      meta
++      ;
++
++    nativeBuildInputs = [ autoPatchelfHook ];
++
++    buildInputs = [
++      alsa-lib
++      libjpeg
++      libtool
++      libxkbcommon
++      nss
++      nspr
++      udev
++      gtk3
++      libgbm
++      libusb1
++      unixODBC
++      libsForQt5.qtbase
++      xorg.libXdamage
++      xorg.libXtst
++      xorg.libXv
++    ];
++
++    dontWrapQtApps = true;
++
++    stripAllList = [ "opt" ];
++
++    runtimeDependencies = map lib.getLib [
++      cups
++      dbus
++      pango
++    ];
++
++    unpackPhase = ''
++      # Unpack the .deb file
++      ar x $src
++      tar -xf data.tar.xz
++
++      # Remove unneeded files
++      rm -rf usr/share/{fonts,locale}
++      rm -f usr/bin/misc
++      rm -rf opt/kingsoft/wps-office/{desktops,INSTALL}
++      rm -f opt/kingsoft/wps-office/office6/lib{peony-wpsprint-menu-plugin,bz2,jpeg,stdc++,gcc_s,odbc*,nss*,dbus-1}.so*
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++
++      cp -r opt $out
++      cp -r usr/{bin,share} $out
++
++      for i in $out/bin/*; do
++        substituteInPlace $i \
++          --replace-fail /opt/kingsoft/wps-office $out/opt/kingsoft/wps-office
++      done
++
++      for i in $out/share/applications/*; do
++        substituteInPlace $i \
++          --replace-fail /usr/bin $out/bin
++      done
++
++      runHook postInstall
++    '';
++
++    preFixup = ''
++      # dlopen dependency
++      patchelf --add-needed libudev.so.1 $out/opt/kingsoft/wps-office/office6/addons/cef/libcef.so
++      # libmysqlclient dependency
++      patchelf --replace-needed libmysqlclient.so.18 libmysqlclient.so $out/opt/kingsoft/wps-office/office6/libFontWatermark.so
++      patchelf --add-rpath ${libmysqlclient}/lib/mariadb $out/opt/kingsoft/wps-office/office6/libFontWatermark.so
++      # fix et/wpp/wpspdf failure to launch with no mode configured
++      for i in $out/bin/*; do
++        substituteInPlace $i \
++          --replace-fail '[ $haveConf -eq 1 ] &&' '[ ! $currentMode ] ||'
++      done
++    '';
++  }
+diff --git a/pkgs/by-name/wp/wpsoffice-cn/sources.nix b/pkgs/by-name/wp/wpsoffice-cn/sources.nix
+index dbc2c4fa3c06..edf71f7ff0db 100644
+--- a/pkgs/by-name/wp/wpsoffice-cn/sources.nix
++++ b/pkgs/by-name/wp/wpsoffice-cn/sources.nix
+@@ -1,9 +1,18 @@
+ # Generated by ./update.sh - do not update manually!
+-# Last updated: 2025-11-18
++# Last updated: 2025-11-27
+ {
+-  version = "12.1.2.23578";
+-  x86_64 = {
++  linux-version = "12.1.2.23578";
++  darwin-version = "12.1.24031";
++  x86_64-linux = {
+     url = "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2023/23578/wps-office_12.1.2.23578.AK.preread.sw_542488_amd64.deb";
+     hash = "sha256-IMklnH6rCPZFHElLFF6At5QdDg7Ut/lBZFw+oPwQYWc=";
+   };
++  x86_64-darwin = {
++    url = "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.24031/WPS_Office_12.1.24031(24031)_x64.dmg";
++    hash = "sha256-i4i+o1OmgZdbPTkeRkqlATKnyC3L+tt9cdRQuH4VAXE=";
++  };
++  aarch64-darwin = {
++    url = "https://package.mac.wpscdn.cn/mac_wps_pkg/12.1.24031/WPS_Office_12.1.24031(24031)_arm64.dmg";
++    hash = "sha256-olOgQ8jzO/IFXGJc9YANPC12LoZhzbtSzXjyZXO9x84=";
++  };
+ }
+diff --git a/pkgs/by-name/wp/wpsoffice-cn/update.sh b/pkgs/by-name/wp/wpsoffice-cn/update.sh
+index af186c592407..50923b0f6aa9 100755
+--- a/pkgs/by-name/wp/wpsoffice-cn/update.sh
++++ b/pkgs/by-name/wp/wpsoffice-cn/update.sh
+@@ -8,27 +8,44 @@ export SSL_CERT_FILE=$NIX_SSL_CERT_FILE
+ readonly SECURITY_KEY="7f8faaaa468174dc1c9cd62e5f218a5b"
+ prefix="https://wps-linux-personal.wpscdn.cn"
+ 
+-payload=$(curl -s "https://www.wps.cn/product/wpslinux")
++linux_payload=$(curl -s "https://linux.wps.cn")
++darwin_payload=$(curl -s "https://mac.wps.cn")
+ 
+-version=$(echo "$payload" | grep -oP '(?<=banner_txt">)[^<]+')
++linux_version=$(echo "$linux_payload" | grep -oP '(?<=banner_txt">)[^<]+')
++darwin_version=$(echo "$darwin_payload" | grep -oP '(?<=\s)\d+(?:\.\d+)+(?=/)')
+ 
+-amd64_url=$(echo "$payload" | grep -oP "downLoad\('[^']*'" | head -1 | sed "s/downLoad('//;s/'$//")
++linux_amd64_url=$(echo "$linux_payload" | grep -oP "downLoad\('[^']*'" | head -1 | sed "s/downLoad('//;s/'$//")
++darwin_amd64_url="https://package.mac.wpscdn.cn/mac_wps_pkg/${darwin_version}/WPS_Office_${darwin_version}(${darwin_version##*.})_x64.dmg"
++darwin_arm64_url="https://package.mac.wpscdn.cn/mac_wps_pkg/${darwin_version}/WPS_Office_${darwin_version}(${darwin_version##*.})_arm64.dmg"
+ 
+ timestamp10=$(date '+%s')
+-amd64_md5hash=($(printf '%s' "$SECURITY_KEY${amd64_url#$prefix}$timestamp10" | md5sum))
++linux_amd64_md5hash=($(printf '%s' "$SECURITY_KEY${linux_amd64_url#$prefix}$timestamp10" | md5sum))
+ 
+-amd64_hash=$(nix-prefetch-url --name "wpsoffice-cn-$version.deb" "$amd64_url?t=$timestamp10&k=$amd64_md5hash")
++linux_amd64_hash=$(nix-prefetch-url --name "wpsoffice-cn-$linux_version.deb" "$linux_amd64_url?t=$timestamp10&k=$linux_amd64_md5hash")
++darwin_amd64_hash=$(nix-prefetch-url --name "wpsoffice-cn-$darwin_version.dmg" "$darwin_amd64_url")
++darwin_arm64_hash=$(nix-prefetch-url --name "wpsoffice-cn-$darwin_version.dmg" "$darwin_arm64_url")
+ 
+-amd64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$amd64_hash")
++linux_amd64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$linux_amd64_hash")
++darwin_amd64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$darwin_amd64_hash")
++darwin_arm64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$darwin_arm64_hash")
+ 
+ cat > sources.nix << EOF
+ # Generated by ./update.sh - do not update manually!
+ # Last updated: $(date +%F)
+ {
+-  version = "$version";
+-  x86_64 = {
+-    url = "$amd64_url";
+-    hash = "$amd64_hash";
++  linux-version = "$linux_version";
++  darwin-version = "$darwin_version";
++  x86_64-linux = {
++    url = "$linux_amd64_url";
++    hash = "$linux_amd64_hash";
++  };
++  x86_64-darwin = {
++    url = "$darwin_amd64_url";
++    hash = "$darwin_amd64_hash";
++  };
++  aarch64-darwin = {
++    url = "$darwin_arm64_url";
++    hash = "$darwin_arm64_hash";
+   };
+ }
+ EOF
