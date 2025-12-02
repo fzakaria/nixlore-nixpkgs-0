@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] stackit-cli: 0.48.0 -> 0.49.0
-Date: Tue, 02 Dec 2025 21:51:17 +0000
-Message-ID: <467283.patch.6c3b5dd87e3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] sentry-native: 0.12.1 -> 0.12.2
+Date: Tue, 02 Dec 2025 21:51:18 +0000
+Message-ID: <467283.patch.f341d3a32730@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/6c3b5dd87e3e639bfdd61e3ce66ea073ef828d10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/f341d3a32730fb5fd60fc7bb928276b73780dbc4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/se/sentry-native/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index fe5c2f3d6c29..2eb58454f729 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/by-name/se/sentry-native/package.nix b/pkgs/by-name/se/sentry-native/package.nix
+index bd1675b7e8cd..aa927474adf9 100644
+--- a/pkgs/by-name/se/sentry-native/package.nix
++++ b/pkgs/by-name/se/sentry-native/package.nix
+@@ -10,13 +10,13 @@
  
- buildGoModule rec {
-   pname = "stackit-cli";
--  version = "0.48.0";
-+  version = "0.49.0";
+ stdenv.mkDerivation rec {
+   pname = "sentry-native";
+-  version = "0.12.1";
++  version = "0.12.2";
  
    src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${version}";
--    hash = "sha256-W7X4pe4/Id/rxIKMI/GnhHpKtcIFHi/cbOXQ1HELHaQ=";
-+    hash = "sha256-hhsiFfDrxuBIOWX2tHCMGBRP7z04dmwH4V6KicxzsDc=";
+     owner = "getsentry";
+     repo = "sentry-native";
+     tag = version;
+-    hash = "sha256-zjg5WSa/zKIyFmkXsmtghHaPoexxqE7m9kAA5V9f5Nc=";
++    hash = "sha256-G5h30KZVkRYwW84Si0I8qSgDuPTfFqQMoyctKB8Kq1s=";
    };
  
--  vendorHash = "sha256-C2DnHpXWjoXUNbra+6NVp2h24MWp/5QK2q/9bVTix1E=";
-+  vendorHash = "sha256-6AcSPt5CVFUPpP0ve7XtxbM1pJlPrdi3nKtzgeu649Y=";
- 
-   subPackages = [ "." ];
- 
+   nativeBuildInputs = [
