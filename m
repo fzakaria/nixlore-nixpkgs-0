@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] check-meta: init packageType
-Date: Tue, 02 Dec 2025 15:12:01 +0000
-Message-ID: <459543.rc2581621589@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 15:23:10 +0000
+Message-ID: <459543.rc2581665133@nixpkgs.nixlore.dev>
 In-Reply-To: <459543.rc2581291236@nixpkgs.nixlore.dev>
 References: <459543@nixpkgs.nixlore.dev> <459543.rc2581291236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2581621589
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2581665133
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +
 > +A framework used for developing or running applications.
 
-Rails and Django are web frameworks for Ruby and Python, respectively.
+> Rails and Django are web frameworks for Ruby and Python, respectively.
 
-Having a vaguely defined framework/library split without having (in the other direction) library/plugin split is weird though (I guess it is weirdness of the upstream specification you hope to be compatible with?)
+Oh yeah 
+
+> Having a vaguely defined framework/library split without having (in the other direction) library/plugin split is weird though (I guess it is weirdness of the upstream specification you hope to be compatible with?)
+
+Yeah both SPDX and CycloneDX don't say anything about plug-ins. Likely because there's a bunch of different ways to do it. Although CycloneDX says this:
+
+> All third-party and open source reusable components will likely be a library
+
+So a dynamic library that's being used as a plugin would likely be defined as a library.
