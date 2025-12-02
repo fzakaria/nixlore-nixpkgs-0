@@ -1,23 +1,40 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {rmtfs,tqftpserv}: small fixes
-Date: Tue, 02 Dec 2025 15:40:54 +0000
-Message-ID: <467157.rc2581746234@nixpkgs.nixlore.dev>
-In-Reply-To: <467157.patch.8193b403d2eb@nixpkgs.nixlore.dev>
-References: <467157@nixpkgs.nixlore.dev> <467157.patch.8193b403d2eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] accuweather: migrate accuweather to by name
+Date: Tue, 02 Dec 2025 15:41:38 +0000
+Message-ID: <467146.c3602675953@nixpkgs.nixlore.dev>
+In-Reply-To: <467146@nixpkgs.nixlore.dev>
+References: <467146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467157#discussion_r2581746234
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467146#issuecomment-3602675953
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tq/tqftpserv/package.nix b/pkgs/by-name/tq/tqftpserv/package.nix
-> @@ -12,13 +12,15 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "tqftpserv";
-> -  version = "1.1";
-> +  # Use unstable for fixed systemd service
+## `nixpkgs-review` result
 
-Are you actually able to use the upstream systemd service for this unchanged in `systemd.packages`?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 467146`
+Commit: [`1281ad3b36316312f449396320b6b9eff719c0f2`](https://github.com/NixOS/nixpkgs/commit/1281ad3b36316312f449396320b6b9eff719c0f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1281ad3b36316312f449396320b6b9eff719c0f2..pull/467146/head))
+Merge: [`72124c66ab70e6daa5e62db5743eaa313ab64082`](https://github.com/NixOS/nixpkgs/commit/72124c66ab70e6daa5e62db5743eaa313ab64082)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/19864128215
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
