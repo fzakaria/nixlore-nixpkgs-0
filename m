@@ -1,53 +1,53 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] efibooteditor: enable tests
-Date: Tue, 02 Dec 2025 12:09:10 +0000
-Message-ID: <467098.patch.e7e3e22570ab@nixpkgs.nixlore.dev>
-In-Reply-To: <467098@nixpkgs.nixlore.dev>
-References: <467098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wxpython: disable tests
+Date: Tue, 02 Dec 2025 12:09:49 +0000
+Message-ID: <467099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467098/commits/e7e3e22570abf8adcef959d4a348354515c95934
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467099
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 82c689f134a42da6292f12eb157daca99ab44fad)
----
- pkgs/by-name/ef/efibooteditor/package.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
-index a42b721bd49e..80e0ea1a9d0a 100644
---- a/pkgs/by-name/ef/efibooteditor/package.nix
-+++ b/pkgs/by-name/ef/efibooteditor/package.nix
-@@ -39,7 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
-         'sh -c "pkexec env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY efibooteditor"'
-   '';
- 
--  env.BUILD_VERSION = "v${finalAttrs.version}";
-+  env = {
-+    LANG = "C.UTF8";
-+    BUILD_VERSION = "v${finalAttrs.version}";
-+  };
-+
-   cmakeBuildType = "MinSizeRel";
-   cmakeFlags = [ "-DQT_VERSION_MAJOR=6" ];
- 
-@@ -47,6 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm644 $src/LICENSE.txt $out/share/licenses/efibooteditor/LICENSE
-   '';
- 
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ctest --output-on-failure
-+
-+    runHook postCheck
-+  '';
-+
-   meta = {
-     description = "Boot Editor for (U)EFI based systems";
-     homepage = "https://github.com/Neverous/efibooteditor";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467099
+base-commit: 6e27b1d2884bccb198ff06d92e48989c1197294d
