@@ -1,49 +1,124 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] break-time: mark vulnerable
-Date: Tue, 02 Dec 2025 00:18:35 +0000
-Message-ID: <466985.patch.f886dc97583d@nixpkgs.nixlore.dev>
-In-Reply-To: <466985@nixpkgs.nixlore.dev>
-References: <466985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 6.7.0 -> 6.7.1
+Date: Tue, 02 Dec 2025 00:18:40 +0000
+Message-ID: <466977.c3599548610@nixpkgs.nixlore.dev>
+In-Reply-To: <466977@nixpkgs.nixlore.dev>
+References: <466977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466985/commits/f886dc97583d28558f37eb8a1b735ac5d06ec77c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466977#issuecomment-3599548610
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained upstream, and has the following issues in dependencies:
-  * GHSA-8qv2-5vq6-g2g7
-  * GHSA-2xpg-3hx4-fm9r
-  * GHSA-3288-cwgw-ch86
-  * GHSA-3cj3-jrrp-9rxf
-  * GHSA-mp6r-fgw2-rxfx
-  * GHSA-5h46-h7hh-c6x9
-  * and others
+## `nixpkgs-review` result
 
-(cherry picked from commit 28a435f862bd7f6fbab85ee69622d484bf070c99)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466977`
+Commit: `f2b52a38f04de57b2472bcbed1842c0ee20387e0`
+
 ---
- pkgs/by-name/br/break-time/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/br/break-time/package.nix b/pkgs/by-name/br/break-time/package.nix
-index 141d8d0b2765..ec7851a74085 100644
---- a/pkgs/by-name/br/break-time/package.nix
-+++ b/pkgs/by-name/br/break-time/package.nix
-@@ -46,6 +46,16 @@ rustPlatform.buildRustPackage rec {
-     description = "Break timer that forces you to take a break";
-     mainProgram = "break-time";
-     homepage = "https://github.com/cdepillabout/break-time";
-+    knownVulnerabilities = [
-+      "Unmaintained upstream, and has the following issues in dependencies:"
-+      "GHSA-8qv2-5vq6-g2g7"
-+      "GHSA-2xpg-3hx4-fm9r"
-+      "GHSA-3288-cwgw-ch86"
-+      "GHSA-3cj3-jrrp-9rxf"
-+      "GHSA-mp6r-fgw2-rxfx"
-+      "GHSA-5h46-h7hh-c6x9"
-+      "and others"
-+    ];
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ cdepillabout ];
-     platforms = platforms.linux;
+  :white_check_mark: 98 packages built:
+
+- bagels
+- bagels.dist
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- jiratui
+- jiratui.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- nb-cli
+- nb-cli.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tt-flash
+- python312Packages.tt-flash.dist
+- python312Packages.tt-tools-common
+- python312Packages.tt-tools-common.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tt-flash
+- python313Packages.tt-flash.dist
+- python313Packages.tt-tools-common
+- python313Packages.tt-tools-common.dist
+- rexi
+- rexi.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- tt-burnin
+- tt-burnin.dist
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+- tt-topology
+- tt-topology.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
