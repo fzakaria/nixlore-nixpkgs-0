@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] opencode: 1.0.119 -> 1.0.124
-Date: Tue, 02 Dec 2025 13:13:02 +0000
-Message-ID: <466816.c3601987284@nixpkgs.nixlore.dev>
-In-Reply-To: <466816@nixpkgs.nixlore.dev>
-References: <466816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] wcc: shallow clone and fix header version
+Date: Tue, 02 Dec 2025 13:21:02 +0000
+Message-ID: <466865.merged.1764681662@nixpkgs.nixlore.dev>
+In-Reply-To: <466865@nixpkgs.nixlore.dev>
+References: <466865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466816#issuecomment-3601987284
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466865
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shamil2 Check out https://github.com/numtide/nix-ai-tools if you want to use the most recent release of opencode. The nixpkgs version typically lags behind by a few days because it takes some time for the master branch to get merged into unstable, and the package is only updated every 3-5 days rather than every day.
+Merged into release-25.11 as 8f9d1efcd14827245c4bcc68b5a513ea81ffc199.
