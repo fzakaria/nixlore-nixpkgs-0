@@ -1,29 +1,29 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] lockbook: 25.11.11 -> 25.12.1
-Date: Tue, 02 Dec 2025 21:51:22 +0000
-Message-ID: <467283.patch.7ebe157eae3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] lockbook-desktop: 25.11.11 -> 25.12.1
+Date: Tue, 02 Dec 2025 21:51:23 +0000
+Message-ID: <467283.patch.1730eb6fdc45@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/7ebe157eae3ea6dac2b5d602e8d4b449d1d24a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/1730eb6fdc451e8504b31e343008520b4e779147
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index cc118df70464..735d26d0915d 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -12,16 +12,16 @@ let
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index b242d118609d..243ed812466f 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -18,16 +18,16 @@ let
  in
  rustPlatform.buildRustPackage rec {
-   pname = "lockbook";
+   pname = "lockbook-desktop";
 -  version = "25.11.11";
 +  version = "25.12.1";
  
@@ -38,5 +38,5 @@ index cc118df70464..735d26d0915d 100644
 -  cargoHash = "sha256-whtucq2mmhp+UZYZS2MJ9jnIg7XOh4zziGD2lO710h8=";
 +  cargoHash = "sha256-uruy8BCPAu3kK2DrxX9BsnDHC2igabBdLGfwVLlhNIs=";
  
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+   nativeBuildInputs = [
+     pkg-config
