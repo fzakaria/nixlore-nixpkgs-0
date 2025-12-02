@@ -1,15 +1,15 @@
-From: "barsikus007" <barsikus007@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hatch
-Date: Tue, 02 Dec 2025 06:43:26 +0000
-Message-ID: <461912.closed.1764657806@nixpkgs.nixlore.dev>
-In-Reply-To: <461912@nixpkgs.nixlore.dev>
-References: <461912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchFromGitProvider: init with `<pkg>.overrideAttrs` that dynamically switch fetchers
+Date: Tue, 02 Dec 2025 06:53:07 +0000
+Message-ID: <462034.c3600470459@nixpkgs.nixlore.dev>
+In-Reply-To: <462034@nixpkgs.nixlore.dev>
+References: <462034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461912
-X-GitHub-Login: barsikus007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462034#issuecomment-3600470459
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Inlining `fetchFromGitProvider` directly inside the `fetchFromGitHub` definition saves ~0.5% of RAM at the cost of reusability, which doesn't seem helpful.
