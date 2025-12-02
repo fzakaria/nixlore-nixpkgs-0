@@ -1,23 +1,19 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: prefer-remote-fetch does not expose attributes for fetchers
-Date: Tue, 02 Dec 2025 16:53:53 +0000
-Message-ID: <467200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: reference the current configuration's package
+Date: Tue, 02 Dec 2025 16:54:57 +0000
+Message-ID: <467180.r3531199987@nixpkgs.nixlore.dev>
+In-Reply-To: <467180@nixpkgs.nixlore.dev>
+References: <467180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467200
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467180#pullrequestreview-3531199987
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some fetchers, like `fetchgit` expose additional attributes (`fetchgit.getRevWithTag`). When the `prefer-remote-fetch` overlay is applied, these attributes are no longer exposed.
+Approved.
 
-The only usage I know of is `fetchFromGitHub` when `fetchgit` is used internally.
+Unfortunate that I missed this when reviewing the original PR, thanks for the fix!
 
-## Steps to reproduce
-```shell
-nix-build -E '(import <nixpkgs> { overlays = [(self: super: super.prefer-remote-fetch self super)]; }).fetchFromGitHub { owner = "NixOS"; repo = "nixpkgs"; rev = "b4f59db7583ec331051831a679eda8f3b5c62c24"; forceFetchGit = true; }'
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/467200
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
