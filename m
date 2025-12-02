@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscalesd: 0.3.0 -> 0.4.0
-Date: Tue, 02 Dec 2025 02:38:00 +0000
-Message-ID: <467010.patch.4aa6a8db660d@nixpkgs.nixlore.dev>
-In-Reply-To: <467010@nixpkgs.nixlore.dev>
-References: <467010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sigil: 2.6.2 -> 2.7.0
+Date: Tue, 02 Dec 2025 02:41:04 +0000
+Message-ID: <467007.r3527914423@nixpkgs.nixlore.dev>
+In-Reply-To: <467007@nixpkgs.nixlore.dev>
+References: <467007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467010/commits/4aa6a8db660d7589e558e852c32965c51e3e81ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467007#pullrequestreview-3527914423
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailscalesd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ta/tailscalesd/package.nix b/pkgs/by-name/ta/tailscalesd/package.nix
-index 718b05df48d9..07efa2db98d2 100644
---- a/pkgs/by-name/ta/tailscalesd/package.nix
-+++ b/pkgs/by-name/ta/tailscalesd/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "tailscalesd";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "cfunkhouser";
-     repo = "tailscalesd";
-     rev = "v${version}";
--    hash = "sha256-OcvLVsPtAIaGTxk5SKNme0+i0PsDc8uY/sDcM/L5yqU=";
-+    hash = "sha256-avGgkGgzeupZwqRPT1juRyTs6udpefTI0W0rqmvhwk0=";
-   };
- 
--  vendorHash = "sha256-cBHAo2RL7Q6TJbv1QYrescMFwbSUnGlOmTqqt8CZ/qc=";
-+  vendorHash = "sha256-DowF+3eTe+bC3wqfIznCaLwcl42vRyEzFCbMRZffZS8=";
- 
-   meta = {
-     description = "Prometheus Service Discovery for Tailscale";
+Tested on aarch64-darwin.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
