@@ -1,27 +1,17 @@
-From: "shobu13" <shobu13@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timr-tui: init at 1.6.1
-Date: Tue, 02 Dec 2025 12:00:02 +0000
-Message-ID: <467073.c3601680531@nixpkgs.nixlore.dev>
-In-Reply-To: <467073@nixpkgs.nixlore.dev>
-References: <467073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.40.12 -> 3.40.13
+Date: Tue, 02 Dec 2025 12:05:56 +0000
+Message-ID: <467093.r3529742333@nixpkgs.nixlore.dev>
+In-Reply-To: <467093@nixpkgs.nixlore.dev>
+References: <467093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467073#issuecomment-3601680531
-X-GitHub-Login: shobu13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467093#pullrequestreview-3529742333
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467073`
-Commit: `80babaec651d6d83e4fadd89d2ba0c943038281e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- timr-tui
+Reviewed-by: imincik <imincik@users.noreply.github.com>
