@@ -1,47 +1,52 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyprland: add patch that fixes integration with hyprland
-Date: Tue, 02 Dec 2025 21:47:52 +0000
-Message-ID: <467280.patch.c36c2cba5138@nixpkgs.nixlore.dev>
-In-Reply-To: <467280@nixpkgs.nixlore.dev>
-References: <467280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apptainer: 1.4.4 -> 1.4.5; singularity: 4.3.4 -> 4.3.5
+Date: Tue, 02 Dec 2025 21:47:53 +0000
+Message-ID: <467250.c3604105767@nixpkgs.nixlore.dev>
+In-Reply-To: <467250@nixpkgs.nixlore.dev>
+References: <467250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467280/commits/c36c2cba513874e47341d555f507eab8b1f1ca1d
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467250#issuecomment-3604105767
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyprland/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-index 509225403b6b..2a7762fded35 100644
---- a/pkgs/by-name/py/pyprland/package.nix
-+++ b/pkgs/by-name/py/pyprland/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   python3Packages,
-   nix-update-script,
- }:
-@@ -19,6 +20,16 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-rtAw6tdZY0BKb6Qjk/LHYYMB9nCPzkmw95wdjhJ191s=";
-   };
- 
-+  patches = [
-+    # Remove this patch from versions higher than 2.4.7-17.
-+    # Fixes integration with pyprland 0.52.0+.
-+    (fetchpatch {
-+      url = "https://github.com/hyprland-community/pyprland/commit/21c0479a52df41f15bb798e28f67daab8b1ad0e3.patch";
-+      hash = "sha256-QwEGdraSZmz9goCBTKQLArqQse1TP8b188uiIISshWc=";
-+      includes = [ "pyprland/plugins/pyprland.py" ];
-+    })
-+  ];
-+
-   nativeBuildInputs = with python3Packages; [ poetry-core ];
- 
-   propagatedBuildInputs = with python3Packages; [ aiofiles ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467250 --package apptainer.tests --package singularity.tests`
+Commit: `3bb08e9f62a06e42ab029425a44cc410ea006349`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer.tests.image-hello-cowsay
+- singularity.tests.image-hello-cowsay
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer.tests.image-hello-cowsay
+- singularity.tests.image-hello-cowsay
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apptainer.tests.image-hello-cowsay
+- singularity.tests.image-hello-cowsay
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apptainer.tests.image-hello-cowsay
+- singularity.tests.image-hello-cowsay
