@@ -1,34 +1,15 @@
-From: "nat" <nat@nekopon.pl>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/slimserver: allow only ipv4
-Date: Tue, 02 Dec 2025 21:50:52 +0000
-Message-ID: <467283.patch.09ad882caa5c@nixpkgs.nixlore.dev>
-In-Reply-To: <467283@nixpkgs.nixlore.dev>
-References: <467283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kics: 2.1.16 -> 2.1.17
+Date: Tue, 02 Dec 2025 21:50:53 +0000
+Message-ID: <467269.c3604115357@nixpkgs.nixlore.dev>
+In-Reply-To: <467269@nixpkgs.nixlore.dev>
+References: <467269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/09ad882caa5cd38bafa424ee934cc6b09471d0b4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467269#issuecomment-3604115357
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/slimserver.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/modules/services/audio/slimserver.nix b/nixos/modules/services/audio/slimserver.nix
-index 0f124505addf..c699881811c0 100644
---- a/nixos/modules/services/audio/slimserver.nix
-+++ b/nixos/modules/services/audio/slimserver.nix
-@@ -52,6 +52,11 @@ in
-         User = "slimserver";
-         # Issue 40589: Disable broken image/video support (audio still works!)
-         ExecStart = "${lib.getExe cfg.package} --logdir ${cfg.dataDir}/logs --prefsdir ${cfg.dataDir}/prefs --cachedir ${cfg.dataDir}/cache --noimage --novideo";
-+        # Allow only IPv4 since slimserver breaks with IPv6
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_UNIX"
-+        ];
-       };
-     };
- 
+@NixOS/nixpkgs-merge-bot merge
