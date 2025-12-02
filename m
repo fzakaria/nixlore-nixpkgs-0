@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Flokkq" <Flokkq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopeed: 1.8.2 -> 1.8.3
-Date: Tue, 02 Dec 2025 09:53:46 +0000
-Message-ID: <467072.patch.b252a3a614e8@nixpkgs.nixlore.dev>
-In-Reply-To: <467072@nixpkgs.nixlore.dev>
-References: <467072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] timr-tui: init at 1.6.1
+Date: Tue, 02 Dec 2025 09:55:11 +0000
+Message-ID: <467073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467072/commits/b252a3a614e84579ced03adb493d381284f1522b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467073
+X-GitHub-Login: Flokkq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopeed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
-index c67599bbcb26..9ebd3485003d 100644
---- a/pkgs/by-name/go/gopeed/package.nix
-+++ b/pkgs/by-name/go/gopeed/package.nix
-@@ -8,13 +8,13 @@
- }:
- 
- let
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "GopeedLab";
-     repo = "gopeed";
-     tag = "v${version}";
--    hash = "sha256-KezASQIqyu4GsKaGAhge7gEYMe57GMgzjXlAbmyDI3Y=";
-+    hash = "sha256-ze0hoTR3e3Wrgtv2FlM81faXmij61NEcPLzO4WDXIak=";
-   };
- 
-   metaCommon = {
-@@ -29,7 +29,7 @@ let
-     inherit version src;
-     pname = "libgopeed";
- 
--    vendorHash = "sha256-x9M9zwS5FhsIyGGBi0szWHMfLXCFVgqv8bfSxhHZT2Y=";
-+    vendorHash = "sha256-rIj4T+NEqWla6/+ofosTwagL4/VMovDp1NEYMuzbOrQ=";
- 
-     buildPhase = ''
-       runHook preBuild
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - ~~[ ] [NixOS tests] in [nixos/tests].~~
+  - ~~[ ] [Package tests] at `passthru.tests`.~~
+  - ~~[ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~~
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - ~~[ ] Package update: when the change is major or breaking.~~
+- NixOS Release Notes
+  - ~~[ ] Module addition: when adding a new NixOS module.~~
+  - ~~[ ] Module update: when the change is significant.~~
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467073
+base-commit: 3f29a1258bcb447f365f6cd739a48df9130e8af7
