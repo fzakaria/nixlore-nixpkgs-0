@@ -1,53 +1,54 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "Evelyn Chance" <6444703+drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cosmic-ext-alternative-startup: init at 0-unstable-2024-11-24; cosmic-ext-extra-sessions: init at 0-unstable-2025-04-02
-Date: Tue, 02 Dec 2025 22:10:30 +0000
-Message-ID: <467290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cosmic-ext-alternative-startup: init at 0-unstable-2024-11-24
+Date: Tue, 02 Dec 2025 22:10:31 +0000
+Message-ID: <467290.patch.e2066270ee2b@nixpkgs.nixlore.dev>
+In-Reply-To: <467290@nixpkgs.nixlore.dev>
+References: <467290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290/commits/e2066270ee2b7e4487354fe586df639bffd40b24
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../package.nix                               | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-ext-alternative-startup/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467290
-base-commit: a3f7dc761611529d795e93bb506f3711962fb681
+diff --git a/pkgs/by-name/co/cosmic-ext-alternative-startup/package.nix b/pkgs/by-name/co/cosmic-ext-alternative-startup/package.nix
+new file mode 100644
+index 000000000000..165e13c8b1eb
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-ext-alternative-startup/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cosmic-ext-alternative-startup";
++  version = "0-unstable-2024-11-24";
++
++  src = fetchFromGitHub {
++    owner = "Drakulix";
++    repo = "cosmic-ext-alternative-startup";
++    rev = "8ceda00197c7ec0905cf1dccdc2d67d738e45417";
++    hash = "sha256-0kqn3hZ58uQMl39XXF94yQS1EWmGIK45/JFTAigg/3M=";
++  };
++
++  cargoHash = "sha256-DeMkAG2iINGden0Up013M9mWDN4QHrF+FXoNqpGB+mg=";
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    mainProgram = "cosmic-ext-alternative-startup";
++    description = "Alternative entry point for cosmic-sessions compositor IPC interface";
++    homepage = "https://github.com/Drakulix/cosmic-ext-alternative-startup";
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.teams.cosmic ];
++  };
++})
