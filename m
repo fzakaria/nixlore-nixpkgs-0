@@ -1,21 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] libdrm: 2.4.128 -> 2.4.129
-Date: Tue, 02 Dec 2025 00:12:11 +0000
-Message-ID: <466981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdrm: 2.4.128 -> 2.4.129
+Date: Tue, 02 Dec 2025 00:12:12 +0000
+Message-ID: <466981.patch.6820e2319732@nixpkgs.nixlore.dev>
+In-Reply-To: <466981@nixpkgs.nixlore.dev>
+References: <466981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466981/commits/6820e2319732ea933d6fb3876925c6a1585b41f6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #464478.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changes: https://lists.x.org/archives/xorg-announce/2025-November/003642.html
+(cherry picked from commit 92e4e51585225bf7d48d066d31b78cc4b54cfbd9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/466981
-base-commit: 964ee7438caffced60644af594b42daf31121971
+ pkgs/by-name/li/libdrm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libdrm/package.nix b/pkgs/by-name/li/libdrm/package.nix
+index f78ff46011f2..c6a4d9e11eb3 100644
+--- a/pkgs/by-name/li/libdrm/package.nix
++++ b/pkgs/by-name/li/libdrm/package.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdrm";
+-  version = "2.4.128";
++  version = "2.4.129";
+ 
+   src = fetchurl {
+     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-O7NduHAMKgtWnyxnKaU/VJV4aFazEIVMjeV3gqIr3aw=";
++    hash = "sha256-WXgYP5eNaX4mpQugZhdJZO+wq5fKoeyqG4Yfvl3fd9w=";
+   };
+ 
+   outputs = [
