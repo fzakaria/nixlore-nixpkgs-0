@@ -1,40 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] cargo-show-asm: 0.2.54 -> 0.2.55
-Date: Tue, 02 Dec 2025 21:51:20 +0000
-Message-ID: <467283.patch.835fc9fa3417@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] livebook: 0.17.3 -> 0.18.0
+Date: Tue, 02 Dec 2025 21:51:21 +0000
+Message-ID: <467283.patch.bfbefffc2564@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/835fc9fa3417c9ed5493c312e9eed7aab1aa583e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/bfbefffc2564ccf510e781f4a0f582811b71282d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-show-asm/package.nix | 6 +++---
+ pkgs/development/beam-modules/livebook/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-show-asm/package.nix b/pkgs/by-name/ca/cargo-show-asm/package.nix
-index 9e6f15f78155..8bbf2e701578 100644
---- a/pkgs/by-name/ca/cargo-show-asm/package.nix
-+++ b/pkgs/by-name/ca/cargo-show-asm/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/beam-modules/livebook/default.nix b/pkgs/development/beam-modules/livebook/default.nix
+index 47d5e548c3a9..efcf26f1fa99 100644
+--- a/pkgs/development/beam-modules/livebook/default.nix
++++ b/pkgs/development/beam-modules/livebook/default.nix
+@@ -9,7 +9,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.54";
-+  version = "0.2.55";
+ beamPackages.mixRelease rec {
+   pname = "livebook";
+-  version = "0.17.3";
++  version = "0.18.0";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-AF8fFPdiSZ/odPg3Kp72+LlJ+ox0PU+dH1fhPSt61n8=";
-+    hash = "sha256-ZSPlFDnLVQp1uz1VrbXmw8bAM1/ZWojAv7PSFG+k2Pw=";
+   inherit (beamPackages) elixir;
+ 
+@@ -21,13 +21,13 @@ beamPackages.mixRelease rec {
+     owner = "livebook-dev";
+     repo = "livebook";
+     tag = "v${version}";
+-    hash = "sha256-WElJgW2TxjeUgv6GZwq+hcgl6n4xr8mmCBPqoOGc1+w=";
++    hash = "sha256-cALXl9CQZtg7kVAAWEu5CMbimrsjcfpxXLM1LhtxB/g=";
    };
  
--  cargoHash = "sha256-cSlM0Ci0fXhAw7vfTxdkL9a4L9r76XdaR5URYYGAdd0=";
-+  cargoHash = "sha256-M4nn9MnFtyHh9QX12CHGGOL4gkTy9lozd87Rph4+OBA=";
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-18fmaNuu2KqTGhBBd+pSBfgnrHiqzXc3CMdSpC5lFs8=";
++    hash = "sha256-pfHzcYEEvj+x1/vLKhJ6bAsKGg19UisVK6h0xskhu74=";
+   };
  
-   nativeBuildInputs = [
-     installShellFiles
+   postInstall = ''
