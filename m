@@ -1,59 +1,97 @@
 From: "Mahmoud Abduljawad" <mahmoud@masaar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] feat(prisma): upgrade to v7.0.1
-Date: Tue, 02 Dec 2025 16:17:28 +0000
-Message-ID: <467188.patch.b8c055996911@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] test(prisma): fix test for prisma 7
+Date: Tue, 02 Dec 2025 16:17:29 +0000
+Message-ID: <467188.patch.575fadc9b1bf@nixpkgs.nixlore.dev>
 In-Reply-To: <467188@nixpkgs.nixlore.dev>
 References: <467188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467188/commits/b8c05599691110396055daa8daaa070f02b53ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467188/commits/575fadc9b1bf736efb60b364b43bb87b372ed69b
 X-GitHub-Login: mahmoudajawad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove wrapper for obsolete package `query-engine`
+Fix already broken test, and update for breaking changes of Prisma 7
 ---
- pkgs/by-name/pr/prisma/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/pr/prisma/test-cli.nix | 33 +++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
-index f30a54c35336..6a4fa55b49d2 100644
---- a/pkgs/by-name/pr/prisma/package.nix
-+++ b/pkgs/by-name/pr/prisma/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/pr/prisma/test-cli.nix b/pkgs/by-name/pr/prisma/test-cli.nix
+index d0449df3fc05..36c6c3de4604 100644
+--- a/pkgs/by-name/pr/prisma/test-cli.nix
++++ b/pkgs/by-name/pr/prisma/test-cli.nix
+@@ -4,6 +4,7 @@
+   prisma,
+   prisma-engines,
+   sqlite-interactive,
++  openssl,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prisma";
--  version = "6.18.0";
-+  version = "7.0.1";
+ let
+@@ -15,6 +16,7 @@ runCommand "prisma-cli-tests"
+     nativeBuildInputs = [
+       prisma
+       sqlite-interactive
++      openssl
+     ];
+     meta.timeout = 60;
+   }
+@@ -22,6 +24,9 @@ runCommand "prisma-cli-tests"
+     mkdir $out
+     cd $out
  
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma";
-     rev = finalAttrs.version;
--    hash = "sha256-+WRWa59HlHN2CsYZfr/ptdW3iOuOPfDil8sLR5dWRA4=";
-+    hash = "sha256-bmmthEFMBMJAracWUCU/6Nyic05JglP5t1VAWPVKFnU=";
-   };
++    # Set HOME to a writable directory (Nix sandbox sets it to /homeless-shelter)
++    export HOME=$TMPDIR
++
+     if [ "${prismaMajorVersion}" != "${enginesMajorVersion}" ]; then
+       echo "prisma in version ${prismaMajorVersion} and prisma-engines in ${enginesMajorVersion}. Major versions must match."
+       exit 1
+@@ -30,18 +35,32 @@ runCommand "prisma-cli-tests"
+     # Ensure CLI runs
+     prisma --help > /dev/null
  
-   nativeBuildInputs = [
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-Et1UiZO2zyw9FHW0OuYK7AMfhIy5j7Q7GDQjaL6gjyg=";
-+    hash = "sha256-sJmlMF8nay4/3LTHEWzBWaS8Xq91JRZlzKBfeMnJEMM=";
-   };
+-    # Init a new project
+-    prisma init > /dev/null
++    # Create project structure manually (prisma init requires network access)
++    mkdir -p prisma node_modules
++
++    # The config file needs to be able to import from 'prisma/config'
++    # so we symlink the prisma package into node_modules
++    ln -s ${prisma}/lib/prisma/packages/cli node_modules/prisma
++
++    cat << 'EOF' > prisma.config.ts
++    import { defineConfig } from 'prisma/config'
++
++    export default defineConfig({
++      schema: 'prisma/schema.prisma',
++      datasource: {
++        url: 'file:prisma/test.db',
++      },
++    })
++    EOF
  
-   patchPhase = ''
-@@ -83,9 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Create a simple data model
+-    cat << EOF > prisma/schema.prisma
++    cat << 'EOF' > prisma/schema.prisma
+     datasource db {
+       provider = "sqlite"
+-      url      = "file:test.db"
+     }
  
-     makeWrapper "${lib.getExe nodejs}" "$out/bin/prisma" \
-       --add-flags "$out/lib/prisma/packages/cli/build/index.js" \
--      --set PRISMA_SCHEMA_ENGINE_BINARY ${prisma-engines}/bin/schema-engine \
--      --set PRISMA_QUERY_ENGINE_BINARY ${prisma-engines}/bin/query-engine \
--      --set PRISMA_QUERY_ENGINE_LIBRARY ${lib.getLib prisma-engines}/lib/libquery_engine.node
-+      --set PRISMA_SCHEMA_ENGINE_BINARY ${prisma-engines}/bin/schema-engine
+-    generator js {
+-      provider = "prisma-client-js"
++    generator client {
++      provider = "prisma-client"
+     }
  
-     runHook postInstall
-   '';
+     model A {
+@@ -54,7 +73,7 @@ runCommand "prisma-cli-tests"
+     prisma format > /dev/null
+ 
+     # Create the database
+-    prisma db push --skip-generate > /dev/null
++    prisma db push > /dev/null
+ 
+     # The database file should exist and be a SQLite database
+     sqlite3 prisma/test.db "SELECT id, b FROM A" > /dev/null
