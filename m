@@ -1,31 +1,27 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] prefetch-npm-deps: Enable full LTO
-Date: Tue, 02 Dec 2025 15:30:12 +0000
-Message-ID: <467166.patch.22526da87d13@nixpkgs.nixlore.dev>
-In-Reply-To: <467166@nixpkgs.nixlore.dev>
-References: <467166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {rmtfs,tqftpserv}: small fixes
+Date: Tue, 02 Dec 2025 15:30:28 +0000
+Message-ID: <467157.rc2581696407@nixpkgs.nixlore.dev>
+In-Reply-To: <467157.rc2581672364@nixpkgs.nixlore.dev>
+References: <467157@nixpkgs.nixlore.dev> <467157.rc2581672364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467166/commits/22526da87d13b9df2e6134e3622c847206ab0d60
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467157#discussion_r2581696407
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/node/prefetch-npm-deps/Cargo.toml | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/tq/tqftpserv/package.nix b/pkgs/by-name/tq/tqftpserv/package.nix
+> @@ -12,13 +12,15 @@
+> [...]
+> +  version = "1.1-unstable-2025-08-01";
+>  
+>    src = fetchFromGitHub {
+>      owner = "linux-msm";
+>      repo = "tqftpserv";
+> -    tag = "v${finalAttrs.version}";
+> -    hash = "sha256-Djw2rx1FXYYPXs6Htq7jWcgeXFvfCUoeidKtYUvTqZU=";
+> +    reg = "408ca1ed5e4e0a9ac3650b13d3f3c60079b3e2a3";
 
-diff --git a/pkgs/build-support/node/prefetch-npm-deps/Cargo.toml b/pkgs/build-support/node/prefetch-npm-deps/Cargo.toml
-index 39ee48ce9f6e..d5f789d3eed9 100644
---- a/pkgs/build-support/node/prefetch-npm-deps/Cargo.toml
-+++ b/pkgs/build-support/node/prefetch-npm-deps/Cargo.toml
-@@ -22,3 +22,8 @@ sha2 = "0.10.8"
- tempfile = "3.10.1"
- url = { version = "2.5.0", features = ["serde"] }
- walkdir = "2.5.0"
-+
-+[profile.release]
-+codegen-units = 1
-+lto = true
-+opt-level = 3
+Probs just narHash cached on their side
