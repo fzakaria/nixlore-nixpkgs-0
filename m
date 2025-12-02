@@ -1,53 +1,75 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libkcapi: make bashless
-Date: Tue, 02 Dec 2025 17:21:47 +0000
-Message-ID: <467209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libkcapi: make bashless
+Date: Tue, 02 Dec 2025 17:21:48 +0000
+Message-ID: <467209.patch.4e050f5676e7@nixpkgs.nixlore.dev>
+In-Reply-To: <467209@nixpkgs.nixlore.dev>
+References: <467209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467209/commits/4e050f5676e7cd71e91eb849099119558aafc57c
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libkcapi/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467209
-base-commit: e36a99c828e7428250ca0b0d3da726ae96aaab54
+diff --git a/pkgs/by-name/li/libkcapi/package.nix b/pkgs/by-name/li/libkcapi/package.nix
+index 97009bbe40f9..aea06836eb4e 100644
+--- a/pkgs/by-name/li/libkcapi/package.nix
++++ b/pkgs/by-name/li/libkcapi/package.nix
+@@ -13,17 +13,24 @@
+   kcapi-dgstapp ? true,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libkcapi";
+   version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "smuellerDD";
+     repo = "libkcapi";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-xOI29cjhUGUeHLaYIrPA5ZwwCE9lBdZG6kaW0lo1uL8=";
+   };
+ 
++  outputs = [
++    "out"
++  ]
++  ++ lib.optionals kcapi-test [
++    "selftests"
++  ];
++
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   # libkcapi looks also for a host c compiler when cross-compiling
+@@ -33,6 +40,7 @@ stdenv.mkDerivation rec {
+     buildPackages.stdenv.cc
+   ];
+ 
++  strictDeps = true;
+   enableParallelBuilding = true;
+ 
+   configureFlags =
+@@ -43,6 +51,11 @@ stdenv.mkDerivation rec {
+     ++ lib.optional kcapi-encapp "--enable-kcapi-encapp"
+     ++ lib.optional kcapi-dgstapp "--enable-kcapi-dgstapp";
+ 
++  postInstall = lib.optionalString kcapi-test ''
++    mkdir -p $selftests/bin
++    find $out -iname '*.sh' -exec mv {} $selftests/bin/ \;
++  '';
++
+   meta = {
+     homepage = "http://www.chronox.de/libkcapi.html";
+     description = "Linux Kernel Crypto API User Space Interface Library";
+@@ -56,4 +69,4 @@ stdenv.mkDerivation rec {
+       thillux
+     ];
+   };
+-}
++})
