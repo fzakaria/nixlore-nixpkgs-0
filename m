@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kics: 2.1.16 -> 2.1.17
-Date: Tue, 02 Dec 2025 21:06:13 +0000
-Message-ID: <467269.patch.8070c23e2b36@nixpkgs.nixlore.dev>
-In-Reply-To: <467269@nixpkgs.nixlore.dev>
-References: <467269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ed-odyssey-materials-helper: 3.1.3 -> 3.1.7
+Date: Tue, 02 Dec 2025 21:07:11 +0000
+Message-ID: <467228.c3603963999@nixpkgs.nixlore.dev>
+In-Reply-To: <467228@nixpkgs.nixlore.dev>
+References: <467228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467269/commits/8070c23e2b369444086159b402e9e7032ed84970
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467228#issuecomment-3603963999
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kics/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kics/package.nix b/pkgs/by-name/ki/kics/package.nix
-index 54e0a36f0dc9..9d5a86cef969 100644
---- a/pkgs/by-name/ki/kics/package.nix
-+++ b/pkgs/by-name/ki/kics/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "kics";
--  version = "2.1.16";
-+  version = "2.1.17";
- 
-   src = fetchFromGitHub {
-     owner = "Checkmarx";
-     repo = "kics";
-     tag = "v${version}";
--    hash = "sha256-J+qTLS4NQK3XkXTOQ88kJm+evrpTmORi6aZMIMF2mxc=";
-+    hash = "sha256-GVzzQaf/UO+RyunTILoee7mgPOSbb2n28GY7FUB/BC0=";
-   };
- 
--  vendorHash = "sha256-onj9XCnvYP75NWkLLLQ4OePlMNDVDD1xxUq3SZIx8Po=";
-+  vendorHash = "sha256-yXnVY3LtyaY8SMRXs+FJOTXa8SxBPJ92Znq/wLWZqzo=";
- 
-   subPackages = [ "cmd/console" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467228`
+Commit: `91135b5a55b7fed43f401a6c65ff65841ea4ba84`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
