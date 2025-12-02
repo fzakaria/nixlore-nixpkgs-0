@@ -1,15 +1,17 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "storopoli" <storopoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visual-paradigm-ce: 17.3.20251166 -> 17.3.20251201
-Date: Tue, 02 Dec 2025 18:50:15 +0000
-Message-ID: <467147.c3603509834@nixpkgs.nixlore.dev>
-In-Reply-To: <467147@nixpkgs.nixlore.dev>
-References: <467147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-acp: 0.10.8 -> 0.10.9
+Date: Tue, 02 Dec 2025 18:52:33 +0000
+Message-ID: <467165.r3531683985@nixpkgs.nixlore.dev>
+In-Reply-To: <467165@nixpkgs.nixlore.dev>
+References: <467165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467147#issuecomment-3603509834
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467165#pullrequestreview-3531683985
+X-GitHub-Login: storopoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: storopoli <storopoli@users.noreply.github.com>
