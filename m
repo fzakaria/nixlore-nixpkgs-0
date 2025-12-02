@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-pglock: 1.7.2 -> 1.8.0
-Date: Tue, 02 Dec 2025 11:58:18 +0000
-Message-ID: <467095.patch.d29944eba92e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-pglock: 1.7.2 -> 1.8.0
+Date: Tue, 02 Dec 2025 11:59:45 +0000
+Message-ID: <467095.r3529720907@nixpkgs.nixlore.dev>
 In-Reply-To: <467095@nixpkgs.nixlore.dev>
 References: <467095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467095/commits/d29944eba92e28e03d1245111676bf552267c232
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467095#pullrequestreview-3529720907
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-pglock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-pglock/default.nix b/pkgs/development/python-modules/django-pglock/default.nix
-index 6f6837c940f1..41a321cfefb7 100644
---- a/pkgs/development/python-modules/django-pglock/default.nix
-+++ b/pkgs/development/python-modules/django-pglock/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-pglock";
--  version = "1.7.2";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AmbitionEng";
-     repo = "django-pglock";
-     tag = version;
--    hash = "sha256-FKAIftHNpfGzED0nkrLv3gVhfS7lyqfwZ1mEKsw/Vc8=";
-+    hash = "sha256-IXP7iZmGx0Odn73Tje/UkIpEkHCLhz42kLJppgy2nuU=";
-   };
- 
-   build-system = [ poetry-core ];
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
