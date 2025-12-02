@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_5: 5.2.8 -> 5.2.9
+Subject: [PATCH 100/100] python3Packages.django-pglock: 1.7.2 -> 1.8.0
 Date: Tue, 02 Dec 2025 21:52:31 +0000
-Message-ID: <467187.c3604119944@nixpkgs.nixlore.dev>
-In-Reply-To: <467187@nixpkgs.nixlore.dev>
-References: <467187@nixpkgs.nixlore.dev>
+Message-ID: <467283.patch.d29944eba92e@nixpkgs.nixlore.dev>
+In-Reply-To: <467283@nixpkgs.nixlore.dev>
+References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467187#issuecomment-3604119944
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/d29944eba92e28e03d1245111676bf552267c232
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+---
+ pkgs/development/python-modules/django-pglock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-467187-to-release-25.05 origin/release-25.05
-cd .worktree/backport-467187-to-release-25.05
-git switch --create backport-467187-to-release-25.05
-git cherry-pick -x 17c7cd3fff9bf6b9aec76cd261fa2dc0e0cda393
-```
+diff --git a/pkgs/development/python-modules/django-pglock/default.nix b/pkgs/development/python-modules/django-pglock/default.nix
+index 6f6837c940f1..41a321cfefb7 100644
+--- a/pkgs/development/python-modules/django-pglock/default.nix
++++ b/pkgs/development/python-modules/django-pglock/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-pglock";
+-  version = "1.7.2";
++  version = "1.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "AmbitionEng";
+     repo = "django-pglock";
+     tag = version;
+-    hash = "sha256-FKAIftHNpfGzED0nkrLv3gVhfS7lyqfwZ1mEKsw/Vc8=";
++    hash = "sha256-IXP7iZmGx0Odn73Tje/UkIpEkHCLhz42kLJppgy2nuU=";
+   };
+ 
+   build-system = [ poetry-core ];
