@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] os-prober: 1.83 -> 1.84
-Date: Tue, 02 Dec 2025 18:03:03 +0000
-Message-ID: <467220.patch.d0d4379931a3@nixpkgs.nixlore.dev>
-In-Reply-To: <467220@nixpkgs.nixlore.dev>
-References: <467220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: 0.8.2 -> 0.8.3
+Date: Tue, 02 Dec 2025 18:03:32 +0000
+Message-ID: <467133.c3603318626@nixpkgs.nixlore.dev>
+In-Reply-To: <467133@nixpkgs.nixlore.dev>
+References: <467133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467220/commits/d0d4379931a32e7874f4ee5ea695e449457c4cc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467133#issuecomment-3603318626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/os-prober/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/os/os-prober/package.nix b/pkgs/by-name/os/os-prober/package.nix
-index 0b539d98ac97..4fb30ffd8e8f 100644
---- a/pkgs/by-name/os/os-prober/package.nix
-+++ b/pkgs/by-name/os/os-prober/package.nix
-@@ -16,14 +16,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.83";
-+  version = "1.84";
-   pname = "os-prober";
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "os-prober";
-     rev = version;
--    sha256 = "sha256-cTufM82YE1L7d3kIOtncICInBPEw4o4NzQXB4uDrMKI=";
-+    sha256 = "sha256-91UTiwg4qIi+aCzAto7tCd5WZFjI15XxR1/hZQ0fUa4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
