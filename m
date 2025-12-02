@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
-Date: Tue, 02 Dec 2025 18:06:33 +0000
-Message-ID: <466509.rc2582290715@nixpkgs.nixlore.dev>
-In-Reply-To: <466509.patch.adf01438b650@nixpkgs.nixlore.dev>
-References: <466509@nixpkgs.nixlore.dev> <466509.patch.adf01438b650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: remove unused dependency from httpcore
+Date: Tue, 02 Dec 2025 18:08:45 +0000
+Message-ID: <466339.c3603336389@nixpkgs.nixlore.dev>
+In-Reply-To: <466339@nixpkgs.nixlore.dev>
+References: <466339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2582290715
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466339#issuecomment-3603336389
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meshtasticd/package.nix b/pkgs/by-name/me/meshtasticd/package.nix
-> @@ -1,88 +1,164 @@
-> [...]
->    nativeBuildInputs = [
-> -    autoPatchelfHook
-> -    dpkg
-> +    libarchive
-> +    pkg-config
-> +    (platformio-core.overridePythonAttrs (oldAttrs: {
-> +      dependencies = oldAttrs.dependencies ++ [
-> +        python3Packages.grpcio-tools
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I could not find anything related to that in https://github.com/search?q=repo%3Aplatformio%2Fplatformio-core+grpc&type=code , so a comment would be nice
+https://discourse.nixos.org/t/25-11-upgrade-stuck-on-python3-11-aioquic-1-2-0-build-failure/72657/4
