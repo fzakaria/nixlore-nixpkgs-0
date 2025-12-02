@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 4.8.3 -> 4.9.0
-Date: Tue, 02 Dec 2025 18:49:31 +0000
-Message-ID: <467120.merged.1764701371@nixpkgs.nixlore.dev>
-In-Reply-To: <467120@nixpkgs.nixlore.dev>
-References: <467120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visual-paradigm-ce: 17.3.20251166 -> 17.3.20251201
+Date: Tue, 02 Dec 2025 18:50:15 +0000
+Message-ID: <467147.c3603509834@nixpkgs.nixlore.dev>
+In-Reply-To: <467147@nixpkgs.nixlore.dev>
+References: <467147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467120
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467147#issuecomment-3603509834
+X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baf4b8397701dbd101b2ba4725e898a34b6171ab.
+@NixOS/nixpkgs-merge-bot merge
