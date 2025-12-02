@@ -1,38 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] wsl2-ssh-agent: 0.9.6 -> 0.9.7
-Date: Tue, 02 Dec 2025 21:51:37 +0000
-Message-ID: <467283.patch.eec57f11f673@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] jarl: 0.1.2 -> 0.2.1
+Date: Tue, 02 Dec 2025 21:51:38 +0000
+Message-ID: <467283.patch.006784e42bda@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/eec57f11f6732b3b0228b34b6f5824f2b9b70530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/006784e42bda94cadec1639449a586f9867eb30f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ws/wsl2-ssh-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ja/jarl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ws/wsl2-ssh-agent/package.nix b/pkgs/by-name/ws/wsl2-ssh-agent/package.nix
-index 9814b2a4c651..7d2d381381a9 100644
---- a/pkgs/by-name/ws/wsl2-ssh-agent/package.nix
-+++ b/pkgs/by-name/ws/wsl2-ssh-agent/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule rec {
-   pname = "wsl2-ssh-agent";
--  version = "0.9.6";
-+  version = "0.9.7";
+diff --git a/pkgs/by-name/ja/jarl/package.nix b/pkgs/by-name/ja/jarl/package.nix
+index 9d6627c331b0..6ebd2e2d720f 100644
+--- a/pkgs/by-name/ja/jarl/package.nix
++++ b/pkgs/by-name/ja/jarl/package.nix
+@@ -8,13 +8,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jarl";
+-  version = "0.1.2";
++  version = "0.2.1";
  
    src = fetchFromGitHub {
-     owner = "mame";
-     repo = "wsl2-ssh-agent";
-     tag = "v${version}";
--    hash = "sha256-oFlp6EIh32tuqBuLlSjURpl85bzw1HymJplXoGJAM8k=";
-+    hash = "sha256-7hibPeYoBxhdf+nQy/xUtR4piMP3vddGSNfQwleOgyk=";
+     owner = "etiennebacher";
+     repo = "jarl";
+     tag = finalAttrs.version;
+-    hash = "sha256-ioX2Vh/uQ+VT/gra+DruG0tMOiobEkbcioeucJHBLfQ=";
++    hash = "sha256-kitOw5etVlYr2wMGgoGgWtEAGIm3G04CjTWqGpx5FwI=";
    };
  
-   vendorHash = "sha256-YnqpP+JkbdkCtmuhqHnKqRfKogl+tGdCG11uIbyHtlI=";
+   postPatch = ''
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+                    '(?:/nix)?/(?:build)/(?:nix[\-0-9]+/)?'
+   '';
+ 
+-  cargoHash = "sha256-QdOd/l3FNMaVahGo35hdOMel2GDYcf8ZctkwG00KiNM=";
++  cargoHash = "sha256-wYAth0zrpl/Ub7VnSCiuxi4qtQtuH8WB4CWXcdze5Gs=";
+ 
+   # Don't run integration_tests for jarl-lsp, because it doesn't see
+   # the CARGO_BIN_EXE_jarl env var even if exported in preCheck
