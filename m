@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "HarryPeach" <HarryPeach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich-kiosk: init module
-Date: Tue, 02 Dec 2025 14:09:10 +0000
-Message-ID: <451977.c3602254488@nixpkgs.nixlore.dev>
-In-Reply-To: <451977@nixpkgs.nixlore.dev>
-References: <451977@nixpkgs.nixlore.dev>
+Subject: Re: docker: docker-in-docker fails on Linux Kernel (6.17)
+Date: Tue, 02 Dec 2025 16:25:25 +0000
+Message-ID: <451967.c3602909464@nixpkgs.nixlore.dev>
+In-Reply-To: <451967@nixpkgs.nixlore.dev>
+References: <451967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451977#issuecomment-3602254488
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451967#issuecomment-3602909464
+X-GitHub-Login: HarryPeach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/120
+Peculiarly also fails now on NixOS 25.11, even with kernel backpinned to 6.12
