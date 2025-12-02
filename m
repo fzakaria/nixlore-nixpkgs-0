@@ -1,17 +1,29 @@
-From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melodeon: 0.5.0 -> 0.5.1
-Date: Tue, 02 Dec 2025 10:32:03 +0000
-Message-ID: <466965.r3529390452@nixpkgs.nixlore.dev>
-In-Reply-To: <466965@nixpkgs.nixlore.dev>
-References: <466965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: 3.3.0-unstable-2025-07-17 -> 3.7.0-unstable-2025-12-02
+Date: Tue, 02 Dec 2025 10:33:51 +0000
+Message-ID: <466855.rc2580595081@nixpkgs.nixlore.dev>
+In-Reply-To: <466855.rc2580453709@nixpkgs.nixlore.dev>
+References: <466855@nixpkgs.nixlore.dev> <466855.rc2580453709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466965#pullrequestreview-3529390452
-X-GitHub-Login: edgar-vincent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466855#discussion_r2580595081
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
+> @@ -2,27 +2,30 @@
+> [...]
+>    openssl,
+>    rust-jemalloc-sys,
+>  }:
+>  
+>  rustPlatform.buildRustPackage {
+>    pname = "hayabusa-sec";
+> -  version = "3.3.0-unstable-2025-07-17";
+> +  version = "3.7.0-unstable-2025-11-22";
 
-Reviewed-by: edgar-vincent <edgar-vincent@users.noreply.github.com>
+> From July to November, also the submodule rules have been updated (that are fundamentals for the tool).
+
+But 3.7.0 was updated in Nov 15?
