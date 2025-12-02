@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvm-libs: 22.32.0 -> 22.33.0
-Date: Tue, 02 Dec 2025 19:04:52 +0000
-Message-ID: <467141.merged.1764702292@nixpkgs.nixlore.dev>
-In-Reply-To: <467141@nixpkgs.nixlore.dev>
-References: <467141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-automodapi: 0.20.0 -> 0.21.0
+Date: Tue, 02 Dec 2025 19:05:08 +0000
+Message-ID: <467171.merged.1764702308@nixpkgs.nixlore.dev>
+In-Reply-To: <467171@nixpkgs.nixlore.dev>
+References: <467171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467171
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beb81f7b18bfbbb2c90ad5824cd525921f84e427.
+Merged into master as 09a885c758b3f96a198f650e798274e193658305.
