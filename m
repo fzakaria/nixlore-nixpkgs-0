@@ -1,23 +1,29 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 1.7.7 -> 2.2.0
-Date: Tue, 02 Dec 2025 15:02:30 +0000
-Message-ID: <459211.rc2581583965@nixpkgs.nixlore.dev>
-In-Reply-To: <459211@nixpkgs.nixlore.dev>
-References: <459211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] check-meta: init packageType
+Date: Tue, 02 Dec 2025 15:12:01 +0000
+Message-ID: <459543.rc2581621589@nixpkgs.nixlore.dev>
+In-Reply-To: <459543.rc2581291236@nixpkgs.nixlore.dev>
+References: <459543@nixpkgs.nixlore.dev> <459543.rc2581291236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459211#discussion_r2581583965
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2581621589
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -11,6 +11,8 @@
->  
->  - `spoof` has been removed, as there are many issues upstream with it working on modern OS versions, and it appears to be unmaintained.
->  
-> +- `nerdctl` has been updated to v2 but there are no obvious breaking changes or a migration guide.
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -249,6 +249,53 @@ Code to be executed on a peripheral device or embedded controller, built by a th
+> [...]
+> +
+> +### `lib.packageTypes.application` {#lib.packageTypes.application}
+> +
+> +A generic application, commonly a GUI or CLI tool.
+> +
+> +### `lib.packageTypes.framework` {#lib.packageTypes.framework}
+> +
+> +A framework used for developing or running applications.
 
-The release notes have few lines, so this new line often conflicts with other PRs.
-I'd like to remove this part in this PR.
+Rails and Django are web frameworks for Ruby and Python, respectively.
+
+Having a vaguely defined framework/library split without having (in the other direction) library/plugin split is weird though (I guess it is weirdness of the upstream specification you hope to be compatible with?)
