@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 0.16.3 -> 0.17.0
-Date: Tue, 02 Dec 2025 12:56:52 +0000
-Message-ID: <465079.c3601902519@nixpkgs.nixlore.dev>
-In-Reply-To: <465079@nixpkgs.nixlore.dev>
-References: <465079@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `tic-80` on `*-darwin`
+Date: Tue, 02 Dec 2025 13:32:06 +0000
+Message-ID: <465083.c3602084634@nixpkgs.nixlore.dev>
+In-Reply-To: <465083@nixpkgs.nixlore.dev>
+References: <465083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465079#issuecomment-3601902519
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465083#issuecomment-3602084634
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467113
+Upstream fix nesbox/TIC-80#2869 has been merged.
