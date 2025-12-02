@@ -1,15 +1,29 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {rmtfs,tqftpserv}: small fixes
-Date: Tue, 02 Dec 2025 15:28:37 +0000
-Message-ID: <467157.c3602613844@nixpkgs.nixlore.dev>
-In-Reply-To: <467157@nixpkgs.nixlore.dev>
-References: <467157@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 15:29:27 +0000
+Message-ID: <467157.rc2581691231@nixpkgs.nixlore.dev>
+In-Reply-To: <467157.rc2581672364@nixpkgs.nixlore.dev>
+References: <467157@nixpkgs.nixlore.dev> <467157.rc2581672364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467157#issuecomment-3602613844
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467157#discussion_r2581691231
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ungeskriptet Ah sorry, I didn't spot those, nixpkgs is big. I looked for qrtr and stopped there, because I thought there's no way anybody else was interested in this, thanks so much, I guess we can hack on this together now! Notably I didn't merge this and was surprised at the speed of the merge myself.
+> diff --git a/pkgs/by-name/tq/tqftpserv/package.nix b/pkgs/by-name/tq/tqftpserv/package.nix
+> @@ -12,13 +12,15 @@
+> [...]
+> +  version = "1.1-unstable-2025-08-01";
+>  
+>    src = fetchFromGitHub {
+>      owner = "linux-msm";
+>      repo = "tqftpserv";
+> -    tag = "v${finalAttrs.version}";
+> -    hash = "sha256-Djw2rx1FXYYPXs6Htq7jWcgeXFvfCUoeidKtYUvTqZU=";
+> +    reg = "408ca1ed5e4e0a9ac3650b13d3f3c60079b3e2a3";
+
+My bad, I testing this locally using overrideAttrs.
+
+Thanks
