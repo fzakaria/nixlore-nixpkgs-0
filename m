@@ -1,85 +1,59 @@
 From: "Mahmoud Abduljawad" <mahmoud@masaar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] feat(prisma-engines): upgrade to v7.0.1
-Date: Tue, 02 Dec 2025 16:17:27 +0000
-Message-ID: <467188.patch.d7abc0278686@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] feat(prisma): upgrade to v7.0.1
+Date: Tue, 02 Dec 2025 16:17:28 +0000
+Message-ID: <467188.patch.b8c055996911@nixpkgs.nixlore.dev>
 In-Reply-To: <467188@nixpkgs.nixlore.dev>
 References: <467188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467188/commits/d7abc027868613d1934859c596b7cf13213f0d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467188/commits/b8c05599691110396055daa8daaa070f02b53ebe
 X-GitHub-Login: mahmoudajawad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove `cargo` instructions to build obsolete packages `query-engine`,
-`query-engine-node-api`
-
-Remove obsolete env variables `PRISMA_QUERY_ENGINE_BINARY`, `PRISMA_QUERY_ENGINE_LIBRARY`
+Remove wrapper for obsolete package `query-engine`
 ---
- pkgs/by-name/pr/prisma-engines/package.nix   | 15 +++------------
- pkgs/by-name/pr/prisma-engines/setup-hook.sh |  2 --
- 2 files changed, 3 insertions(+), 14 deletions(-)
+ pkgs/by-name/pr/prisma/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prisma-engines/package.nix b/pkgs/by-name/pr/prisma-engines/package.nix
-index 94be72fc5897..b9126b9456a4 100644
---- a/pkgs/by-name/pr/prisma-engines/package.nix
-+++ b/pkgs/by-name/pr/prisma-engines/package.nix
-@@ -5,7 +5,6 @@
-   pkg-config,
-   protobuf,
-   rustPlatform,
--  stdenv,
- }:
+diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
+index f30a54c35336..6a4fa55b49d2 100644
+--- a/pkgs/by-name/pr/prisma/package.nix
++++ b/pkgs/by-name/pr/prisma/package.nix
+@@ -13,13 +13,13 @@
  
- # Updating this package will force an update for prisma. The
-@@ -13,16 +12,16 @@
- # function correctly.
- rustPlatform.buildRustPackage rec {
-   pname = "prisma-engines";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prisma";
 -  version = "6.18.0";
 +  version = "7.0.1";
  
    src = fetchFromGitHub {
      owner = "prisma";
-     repo = "prisma-engines";
-     rev = version;
--    hash = "sha256-p198o8ON5mGPCxK+gE0mW+JVyQlNsCsqwa8D4MNBkpA=";
-+    hash = "sha256-+8k+M2+WySR2CeywYlhU/jd3av/4UeUoEOlO/qHUk5o=";
+     repo = "prisma";
+     rev = finalAttrs.version;
+-    hash = "sha256-+WRWa59HlHN2CsYZfr/ptdW3iOuOPfDil8sLR5dWRA4=";
++    hash = "sha256-bmmthEFMBMJAracWUCU/6Nyic05JglP5t1VAWPVKFnU=";
    };
  
--  cargoHash = "sha256-bNl04GoxLX+B8dPgqWL/VarreBVebjwNDwQjtQcJnsg=";
-+  cargoHash = "sha256-n83hJfSlvuaoBb3w9Rk8+q2emjGCoPDHhFdoVzhf4sM=";
+   nativeBuildInputs = [
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 1;
+-    hash = "sha256-Et1UiZO2zyw9FHW0OuYK7AMfhIy5j7Q7GDQjaL6gjyg=";
++    hash = "sha256-sJmlMF8nay4/3LTHEWzBWaS8Xq91JRZlzKBfeMnJEMM=";
+   };
  
-   # Use system openssl.
-   OPENSSL_NO_VENDOR = 1;
-@@ -45,20 +44,12 @@ rustPlatform.buildRustPackage rec {
+   patchPhase = ''
+@@ -83,9 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     makeWrapper "${lib.getExe nodejs}" "$out/bin/prisma" \
+       --add-flags "$out/lib/prisma/packages/cli/build/index.js" \
+-      --set PRISMA_SCHEMA_ENGINE_BINARY ${prisma-engines}/bin/schema-engine \
+-      --set PRISMA_QUERY_ENGINE_BINARY ${prisma-engines}/bin/query-engine \
+-      --set PRISMA_QUERY_ENGINE_LIBRARY ${lib.getLib prisma-engines}/lib/libquery_engine.node
++      --set PRISMA_SCHEMA_ENGINE_BINARY ${prisma-engines}/bin/schema-engine
+ 
+     runHook postInstall
    '';
- 
-   cargoBuildFlags = [
--    "-p"
--    "query-engine"
--    "-p"
--    "query-engine-node-api"
-     "-p"
-     "schema-engine-cli"
-     "-p"
-     "prisma-fmt"
-   ];
- 
--  postInstall = ''
--    mv $out/lib/libquery_engine${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libquery_engine.node
--  '';
--
-   # Tests are long to compile
-   doCheck = false;
- 
-diff --git a/pkgs/by-name/pr/prisma-engines/setup-hook.sh b/pkgs/by-name/pr/prisma-engines/setup-hook.sh
-index 9579b47666bf..719845167aed 100644
---- a/pkgs/by-name/pr/prisma-engines/setup-hook.sh
-+++ b/pkgs/by-name/pr/prisma-engines/setup-hook.sh
-@@ -1,4 +1,2 @@
- export PRISMA_SCHEMA_ENGINE_BINARY="@out@/bin/schema-engine"
--export PRISMA_QUERY_ENGINE_BINARY="@out@/bin/query-engine"
--export PRISMA_QUERY_ENGINE_LIBRARY="@out@/lib/libquery_engine.node"
- export PRISMA_FMT_BINARY="@out@/bin/prisma-fmt"
