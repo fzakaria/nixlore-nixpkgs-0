@@ -1,51 +1,19 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scriv: fix tests by patching fixture
-Date: Tue, 02 Dec 2025 23:34:58 +0000
-Message-ID: <467306.patch.bb8008cfff8d@nixpkgs.nixlore.dev>
-In-Reply-To: <467306@nixpkgs.nixlore.dev>
-References: <467306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l-utils: make BPF support optional
+Date: Tue, 02 Dec 2025 23:35:01 +0000
+Message-ID: <467296.r3532557392@nixpkgs.nixlore.dev>
+In-Reply-To: <467296@nixpkgs.nixlore.dev>
+References: <467296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467306/commits/bb8008cfff8d3bb4889cac430db7878c2a3352d1
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467296#pullrequestreview-3532557392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-scriv build was broken due to the test fixture adding a deprecated
-argument to Click CliRunner. This broke tests and the whole package
-build.
+Approved.
 
-The issue was already resolved upstream, but not yet incorporated into a
-release. Patching for now.
----
- pkgs/by-name/sc/scriv/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+LGTM
 
-diff --git a/pkgs/by-name/sc/scriv/package.nix b/pkgs/by-name/sc/scriv/package.nix
-index c6d475c2a4a0..0a2e3177283f 100644
---- a/pkgs/by-name/sc/scriv/package.nix
-+++ b/pkgs/by-name/sc/scriv/package.nix
-@@ -6,6 +6,7 @@
-   git,
-   scriv,
-   testers,
-+  fetchpatch,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -18,6 +19,14 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-fBqL5jUdA2kuXnV4Te6g2PEbLJD5G+GLD7OjdVVbUl4=";
-   };
- 
-+  patches = [
-+    # fix tests by removing deprecated Click parameter from fixture
-+    (fetchpatch {
-+      url = "https://github.com/nedbat/scriv/commit/04ac45da9e1adb24a95ad9643099fe537b3790fd.diff";
-+      hash = "sha256-Gle3zWC/WypGHsKmVlqedRAZVWsBjGpzMq3uKuG9+SY=";
-+    })
-+  ];
-+
-   build-system = with python3.pkgs; [ setuptools ];
- 
-   dependencies =
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
