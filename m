@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-automodapi: 0.20.0 -> 0.21.0
-Date: Tue, 02 Dec 2025 19:05:08 +0000
-Message-ID: <467171.merged.1764702308@nixpkgs.nixlore.dev>
-In-Reply-To: <467171@nixpkgs.nixlore.dev>
-References: <467171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_duplicati_2.1.0.5_=E2=86=92_2.2.0.1?=
+Date: Tue, 02 Dec 2025 19:07:30 +0000
+Message-ID: <467159.c3603565572@nixpkgs.nixlore.dev>
+In-Reply-To: <467159@nixpkgs.nixlore.dev>
+References: <467159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467171
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467159#issuecomment-3603565572
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09a885c758b3f96a198f650e798274e193658305.
+I can only find "canary" releases starting with 2.2.0.1.
