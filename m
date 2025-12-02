@@ -1,43 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deltachat-rpc-server: run versionCheckHook
-Date: Tue, 02 Dec 2025 18:58:48 +0000
-Message-ID: <467229.patch.9fa7b8f1839c@nixpkgs.nixlore.dev>
-In-Reply-To: <467229@nixpkgs.nixlore.dev>
-References: <467229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone-ui: 2.2.0 -> 2.8.1
+Date: Tue, 02 Dec 2025 18:58:53 +0000
+Message-ID: <467089.rc2582461734@nixpkgs.nixlore.dev>
+In-Reply-To: <467089.rc2581443414@nixpkgs.nixlore.dev>
+References: <467089@nixpkgs.nixlore.dev> <467089.rc2581443414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467229/commits/9fa7b8f1839c2745fac509a56db7451e3b4f5dbd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467089#discussion_r2582461734
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deltachat-rpc-server/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/by-name/rc/rclone-ui/package.nix b/pkgs/by-name/rc/rclone-ui/package.nix
 
-diff --git a/pkgs/by-name/de/deltachat-rpc-server/package.nix b/pkgs/by-name/de/deltachat-rpc-server/package.nix
-index 4a0f148ff442..1f4d65648074 100644
---- a/pkgs/by-name/de/deltachat-rpc-server/package.nix
-+++ b/pkgs/by-name/de/deltachat-rpc-server/package.nix
-@@ -2,6 +2,7 @@
-   rustPlatform,
-   libdeltachat,
-   pkg-config,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage {
-@@ -29,6 +30,12 @@ rustPlatform.buildRustPackage {
- 
-   doCheck = false;
- 
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-   meta = libdeltachat.meta // {
-     description = "Delta Chat RPC server exposing JSON-RPC core API over standard I/O";
-     mainProgram = "deltachat-rpc-server";
+I do agree that we should include rclone in in the rclone-ui like so, though it is outside the scope of my PR, so only if this works and it is not blocking for merging the PR I think we should include it 😊 feel free to make an additional patch to prevent the download if you believe this is important for this PR.
