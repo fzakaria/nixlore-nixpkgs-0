@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshified: 1.2.1 -> 1.2.2
-Date: Tue, 02 Dec 2025 11:26:26 +0000
-Message-ID: <466560.c3601555455@nixpkgs.nixlore.dev>
-In-Reply-To: <466560@nixpkgs.nixlore.dev>
-References: <466560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfxstream: fix build with gcc15
+Date: Tue, 02 Dec 2025 11:26:50 +0000
+Message-ID: <467026.c3601557258@nixpkgs.nixlore.dev>
+In-Reply-To: <467026@nixpkgs.nixlore.dev>
+References: <467026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466560#issuecomment-3601555455
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467026#issuecomment-3601557258
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joinemm wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: joinemm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: joinemm is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+New upstream repo (?) at https://github.com/google/gfxstream
+seems to have extra 2 years worth of commits over what we (and other distros) build from:
+https://android.googlesource.com/platform/hardware/google/gfxstream/+/refs/tags/v0.1.2-gfxstream-release
+https://github.com/google/gfxstream/commit/23d05703b94035ac045df60823fb1fc4be0fdf1c
+Not sure whether it is worth reporting as most files that error out on missing `cstdint` are not even there (or got renamed).
+`AstcCpuDecompressor.h` had it added in:
+https://github.com/google/gfxstream/commit/73a7048a600ccec3cf252969626e8bff071d4f8f
