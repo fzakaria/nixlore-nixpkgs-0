@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] sentry-native: 0.12.1 -> 0.12.2
-Date: Tue, 02 Dec 2025 21:51:18 +0000
-Message-ID: <467283.patch.f341d3a32730@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] nixos/tests/watchdogd: Remove test subcommand invocation
+Date: Tue, 02 Dec 2025 21:51:19 +0000
+Message-ID: <467283.patch.a186d951a9ed@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/f341d3a32730fb5fd60fc7bb928276b73780dbc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/a186d951a9ed6ee74fa29ca5d186b999106f67e7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It has been removed in watchdogd 4.1.
 ---
- pkgs/by-name/se/sentry-native/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/watchdogd.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/se/sentry-native/package.nix b/pkgs/by-name/se/sentry-native/package.nix
-index bd1675b7e8cd..aa927474adf9 100644
---- a/pkgs/by-name/se/sentry-native/package.nix
-+++ b/pkgs/by-name/se/sentry-native/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/nixos/tests/watchdogd.nix b/nixos/tests/watchdogd.nix
+index 5519ca6fb695..af9c1d5d961c 100644
+--- a/nixos/tests/watchdogd.nix
++++ b/nixos/tests/watchdogd.nix
+@@ -20,6 +20,5 @@
+     machine.wait_for_unit("watchdogd.service")
  
- stdenv.mkDerivation rec {
-   pname = "sentry-native";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-native";
-     tag = version;
--    hash = "sha256-zjg5WSa/zKIyFmkXsmtghHaPoexxqE7m9kAA5V9f5Nc=";
-+    hash = "sha256-G5h30KZVkRYwW84Si0I8qSgDuPTfFqQMoyctKB8Kq1s=";
-   };
- 
-   nativeBuildInputs = [
+     assert "i6300ESB" in machine.succeed("watchdogctl status")
+-    machine.succeed("watchdogctl test")
+   '';
+ }
