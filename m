@@ -1,15 +1,21 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: drop unused jdk blobs from deps tarball
-Date: Tue, 02 Dec 2025 00:35:26 +0000
-Message-ID: <466866.merged.1764635726@nixpkgs.nixlore.dev>
-In-Reply-To: <466866@nixpkgs.nixlore.dev>
-References: <466866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] envoy: drop unused jdk blobs from deps tarball
+Date: Tue, 02 Dec 2025 00:36:00 +0000
+Message-ID: <466990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466866
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466990
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f53b0d46d320352684242d000b36dcfbbf7b0bc.
+Bot-based backport to `release-25.11`, triggered by a label in #466866.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466990
+base-commit: 1619d00f223caaae934aa6d1a55aa4e24df64da9
