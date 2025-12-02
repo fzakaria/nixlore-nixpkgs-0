@@ -1,19 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayabusa-sec: 3.3.0-unstable-2025-07-17 -> 3.7.0-unstable-2025-12-02
-Date: Tue, 02 Dec 2025 06:06:54 +0000
-Message-ID: <466855.r3528279646@nixpkgs.nixlore.dev>
-In-Reply-To: <466855@nixpkgs.nixlore.dev>
-References: <466855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] break-time: mark vulnerable
+Date: Tue, 02 Dec 2025 06:10:58 +0000
+Message-ID: <466986.merged.1764655858@nixpkgs.nixlore.dev>
+In-Reply-To: <466986@nixpkgs.nixlore.dev>
+References: <466986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466855#pullrequestreview-3528279646
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466986
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, tested working binary with samples EVTX from https://github.com/Yamato-Security/hayabusa-sample-evtx
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+Merged into release-25.11 as d3cf0dc441e013241cbf342120c304e90c9e58a6.
