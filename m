@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayabusa-sec: 3.3.0-unstable-2025-07-17 -> 3.7.0-unstable-2025-12-02
-Date: Tue, 02 Dec 2025 10:33:51 +0000
-Message-ID: <466855.rc2580595081@nixpkgs.nixlore.dev>
-In-Reply-To: <466855.rc2580453709@nixpkgs.nixlore.dev>
-References: <466855@nixpkgs.nixlore.dev> <466855.rc2580453709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] monero-{cli,gui}: 0.18.4.3 -> 0.18.4.4
+Date: Tue, 02 Dec 2025 10:36:26 +0000
+Message-ID: <467054.merged.1764671786@nixpkgs.nixlore.dev>
+In-Reply-To: <467054@nixpkgs.nixlore.dev>
+References: <467054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466855#discussion_r2580595081
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467054
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-> @@ -2,27 +2,30 @@
-> [...]
->    openssl,
->    rust-jemalloc-sys,
->  }:
->  
->  rustPlatform.buildRustPackage {
->    pname = "hayabusa-sec";
-> -  version = "3.3.0-unstable-2025-07-17";
-> +  version = "3.7.0-unstable-2025-11-22";
-
-> From July to November, also the submodule rules have been updated (that are fundamentals for the tool).
-
-But 3.7.0 was updated in Nov 15?
+Merged into release-25.11 as 559818db37cc23a793ff29188b1a3ad3eeb3ef35.
