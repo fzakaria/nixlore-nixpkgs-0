@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild: remove
-Date: Tue, 02 Dec 2025 09:44:45 +0000
-Message-ID: <466809.c3601134984@nixpkgs.nixlore.dev>
-In-Reply-To: <466809@nixpkgs.nixlore.dev>
-References: <466809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jive: 7.45 -> 7.46
+Date: Tue, 02 Dec 2025 09:46:36 +0000
+Message-ID: <466692.c3601142035@nixpkgs.nixlore.dev>
+In-Reply-To: <466692@nixpkgs.nixlore.dev>
+References: <466692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466809#issuecomment-3601134984
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466692#issuecomment-3601142035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@algorithmiker wants to merge this PR.
 
-https://discourse.nixos.org/t/nixos-25-11-released/72711/8
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: algorithmiker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: algorithmiker is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
