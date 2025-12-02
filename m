@@ -1,70 +1,72 @@
 From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] docs/lib: Fix smaller typos
-Date: Tue, 02 Dec 2025 21:51:03 +0000
-Message-ID: <467283.patch.0ba9a655f231@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] docs/lib: Make links to clickable hyperlinks
+Date: Tue, 02 Dec 2025 21:51:04 +0000
+Message-ID: <467283.patch.23808c75a8d6@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/0ba9a655f231336b8a884f2522a40873eff5a3ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/23808c75a8d6107138a633b9bd0acc174d0d5df6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes is lib/attrsets.nix make sure the names are consistent with
-the names used in the respective description.
 ---
- lib/attrsets.nix   | 4 ++--
- lib/generators.nix | 2 +-
- lib/trivial.nix    | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ lib/generators.nix | 6 +++---
+ lib/strings.nix    | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index b8a98de69971..b05f8a2f867e 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -127,7 +127,7 @@ rec {
- 
-     : A list of strings representing the attribute path to check from `set`
- 
--    `e`
-+    `set`
- 
-     : The nested attribute set to check
- 
-@@ -563,7 +563,7 @@ rec {
- 
-     : A list of attribute names to get out of `set`
- 
--    `attrs`
-+    `set`
- 
-     : The set to get the named attributes from
- 
 diff --git a/lib/generators.nix b/lib/generators.nix
-index 613a83e25e5e..2634115daa1b 100644
+index 2634115daa1b..764175d626d2 100644
 --- a/lib/generators.nix
 +++ b/lib/generators.nix
-@@ -131,7 +131,7 @@ rec {
-   /**
-     Generate a line of key `k` and value `v`, separated by
-     character `sep`. If `sep` appears in `k`, it is escaped.
--    Helper for synaxes with different separators.
-+    Helper for syntaxes with different separators.
+@@ -350,7 +350,7 @@ rec {
+     1. values are indented with tabs
+     2. sections can have sub-sections
  
-     `mkValueString` specifies how values should be formatted.
- 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 64e23a2645dc..317b993f12d2 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -1139,7 +1139,7 @@ in
-     # Type
- 
-     ```
--    fromHexString :: String -> [ String ]
-+    fromHexString :: String -> Int
-     ```
+-    Further: https://git-scm.com/docs/git-config#EXAMPLES
++    Further: [git-config examples](https://git-scm.com/docs/git-config#EXAMPLES)
  
      # Examples
+     :::{.example}
+@@ -376,7 +376,7 @@ rec {
+     `attrs`
+ 
+     : Key-value pairs to be converted to a git-config file.
+-      See: https://git-scm.com/docs/git-config#_variables for possible values.
++      See the [git-config documentation](https://git-scm.com/docs/git-config#_variables) for possible values.
+   */
+   toGitINI =
+     attrs:
+@@ -436,7 +436,7 @@ rec {
+   mkDconfKeyValue = mkKeyValueDefault { mkValueString = v: toString (gvariant.mkValue v); } "=";
+ 
+   /**
+-    Generates INI in dconf keyfile style. See https://help.gnome.org/admin/system-admin-guide/stable/dconf-keyfiles.html.en
++    Generates INI in dconf keyfile style. See the [GNOME documentation](https://help.gnome.org/system-admin-guide/dconf-keyfiles.html)
+     for details.
+   */
+   toDconfINI = toINI { mkKeyValue = mkDconfKeyValue; };
+diff --git a/lib/strings.nix b/lib/strings.nix
+index f7590eb5b493..f3c7018d4403 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -2090,7 +2090,7 @@ rec {
+ 
+     `type`
+     : The type of the feature to be set, as described in
+-      https://cmake.org/cmake/help/latest/command/set.html
++      [the CMake set documentation](https://cmake.org/cmake/help/latest/command/set.html)
+       the possible values (case insensitive) are:
+       BOOL FILEPATH PATH STRING INTERNAL LIST
+ 
+@@ -2904,7 +2904,7 @@ rec {
+     Computes the Levenshtein distance between two strings `a` and `b`.
+ 
+     Complexity O(n*m) where n and m are the lengths of the strings.
+-    Algorithm adjusted from https://stackoverflow.com/a/9750974/6605742
++    Algorithm adjusted from [this stackoverflow comment](https://stackoverflow.com/a/9750974/6605742)
+ 
+     # Inputs
+ 
