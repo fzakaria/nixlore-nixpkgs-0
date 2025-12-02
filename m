@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: termbench-pro
-Date: Tue, 02 Dec 2025 12:02:05 +0000
-Message-ID: <465358.closed.1764676925@nixpkgs.nixlore.dev>
-In-Reply-To: <465358@nixpkgs.nixlore.dev>
-References: <465358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn: init darwin at 12.1.24031
+Date: Tue, 02 Dec 2025 12:20:38 +0000
+Message-ID: <465508.merged.1764678038@nixpkgs.nixlore.dev>
+In-Reply-To: <465508@nixpkgs.nixlore.dev>
+References: <465508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465358
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465508
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 53352a1cbe4beeba783597e993ed7dff450ea8e1.
