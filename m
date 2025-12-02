@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sigil: 2.6.2 -> 2.7.0
-Date: Tue, 02 Dec 2025 02:41:14 +0000
-Message-ID: <467007.c3599919450@nixpkgs.nixlore.dev>
-In-Reply-To: <467007@nixpkgs.nixlore.dev>
-References: <467007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipython: 9.5.0 -> 9.7.0
+Date: Tue, 02 Dec 2025 02:43:21 +0000
+Message-ID: <466975.closed.1764643401@nixpkgs.nixlore.dev>
+In-Reply-To: <466975@nixpkgs.nixlore.dev>
+References: <466975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467007#issuecomment-3599919450
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
