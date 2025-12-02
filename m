@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot-mono: Ships incorrect dotnet-sdk version
-Date: Tue, 02 Dec 2025 12:50:50 +0000
-Message-ID: <463831.c3601875171@nixpkgs.nixlore.dev>
-In-Reply-To: <463831@nixpkgs.nixlore.dev>
-References: <463831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tofu-ls: generate schemes in preBuild
+Date: Tue, 02 Dec 2025 13:21:39 +0000
+Message-ID: <463723.c3602031489@nixpkgs.nixlore.dev>
+In-Reply-To: <463723@nixpkgs.nixlore.dev>
+References: <463723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463831#issuecomment-3601875171
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463723#issuecomment-3602031489
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry, I misunderstood what the test does.  It looks like it simply adds `dotnet-sdk_alt` to `nativeBuildInputs`.
-
-What happens if you run godot in a shell with the correct SDK in PATH, e.g. `nix shell nixpkgs#godot-mono nixpkgs#dotnet-sdk_9`?
+@briancarbone is the issue still occuring with tofu-ls 0.3.0 (the version currently shipped in nixpkgs)?
