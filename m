@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] efibooteditor: 1.5.3 -> 1.5.4
-Date: Tue, 02 Dec 2025 12:09:09 +0000
-Message-ID: <467098.patch.e813daafbf96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] efibooteditor: enable tests
+Date: Tue, 02 Dec 2025 12:09:10 +0000
+Message-ID: <467098.patch.e7e3e22570ab@nixpkgs.nixlore.dev>
 In-Reply-To: <467098@nixpkgs.nixlore.dev>
 References: <467098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467098/commits/e813daafbf96c61cbc357d8d31e6ea62b8594c9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467098/commits/e7e3e22570abf8adcef959d4a348354515c95934
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78aad0acae919e05a80e97599db28ec6718c915e)
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 82c689f134a42da6292f12eb157daca99ab44fad)
 ---
- pkgs/by-name/ef/efibooteditor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ef/efibooteditor/package.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
-index 2273b584c6f5..a42b721bd49e 100644
+index a42b721bd49e..80e0ea1a9d0a 100644
 --- a/pkgs/by-name/ef/efibooteditor/package.nix
 +++ b/pkgs/by-name/ef/efibooteditor/package.nix
-@@ -11,13 +11,13 @@
+@@ -39,7 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
+         'sh -c "pkexec env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY efibooteditor"'
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "efibooteditor";
--  version = "1.5.3";
-+  version = "1.5.4";
+-  env.BUILD_VERSION = "v${finalAttrs.version}";
++  env = {
++    LANG = "C.UTF8";
++    BUILD_VERSION = "v${finalAttrs.version}";
++  };
++
+   cmakeBuildType = "MinSizeRel";
+   cmakeFlags = [ "-DQT_VERSION_MAJOR=6" ];
  
-   src = fetchFromGitHub {
-     owner = "Neverous";
-     repo = "efibooteditor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xD40ZzkpwerDYC8nzGVqEHLV0KWbxcc0ApquQjrPJTc=";
-+    hash = "sha256-tufB90EhO/jdCnQfeuibcJu5C7RfCjIxBYp+8uR0Zv0=";
-   };
+@@ -47,6 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm644 $src/LICENSE.txt $out/share/licenses/efibooteditor/LICENSE
+   '';
  
-   buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux efivar;
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++
++    ctest --output-on-failure
++
++    runHook postCheck
++  '';
++
+   meta = {
+     description = "Boot Editor for (U)EFI based systems";
+     homepage = "https://github.com/Neverous/efibooteditor";
