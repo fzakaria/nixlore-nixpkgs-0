@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mission-center: 1.0.2 -> 1.1.0
-Date: Tue, 02 Dec 2025 12:39:25 +0000
-Message-ID: <467106.r3529874105@nixpkgs.nixlore.dev>
-In-Reply-To: <467106@nixpkgs.nixlore.dev>
-References: <467106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: check if .git exists in nixpkgs directory before parsing rev
+Date: Tue, 02 Dec 2025 12:41:42 +0000
+Message-ID: <467086.c3601839108@nixpkgs.nixlore.dev>
+In-Reply-To: <467086@nixpkgs.nixlore.dev>
+References: <467086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467106#pullrequestreview-3529874105
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467086#issuecomment-3601839108
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-25-11-released/72711/12
