@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kupfer: 328 -> 329
-Date: Tue, 02 Dec 2025 06:23:22 +0000
-Message-ID: <467034.patch.4079caf3503c@nixpkgs.nixlore.dev>
-In-Reply-To: <467034@nixpkgs.nixlore.dev>
-References: <467034@nixpkgs.nixlore.dev>
+Subject: Build failure: guile-gcrypt
+Date: Tue, 02 Dec 2025 06:23:49 +0000
+Message-ID: <467035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467034/commits/4079caf3503cd4b79cab4fe3e6a5c1745abab1ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467035
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kupfer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Steps to reproduce: `nix build github:nixos/nixpkgs/662d28f597f1096b71d314c56a5d6984c41546a8#legacyPackages.x86_64-linux.guile-gcrypt --option substitute false`
 
-diff --git a/pkgs/by-name/ku/kupfer/package.nix b/pkgs/by-name/ku/kupfer/package.nix
-index 9de95c5fa487..421b98a8f921 100644
---- a/pkgs/by-name/ku/kupfer/package.nix
-+++ b/pkgs/by-name/ku/kupfer/package.nix
-@@ -20,13 +20,13 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "kupfer";
--  version = "328";
-+  version = "329";
- 
-   format = "other";
- 
-   src = fetchurl {
-     url = "https://github.com/kupferlauncher/kupfer/releases/download/v${version}/kupfer-v${version}.tar.xz";
--    sha256 = "sha256-1oPvcho54uXCvov4eTZTjObL0EecimfxVOxl+bOU6do=";
-+    sha256 = "sha256-9kX30EYYkb7s/T5VfpyqZQ5F1wpvtWfTT790LZmVqq0=";
-   };
- 
-   nativeBuildInputs = [
+Hydra cannot reproduce the build failure as it has cached the source. The source for `guile-gcrypt` is unavailable when building without substituters:
+
+```
+trying https://notabug.org/cwebber/guile-gcrypt/archive/v0.5.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:--  0:01:03 --:--:--     0
+curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+Warning: Problem : HTTP error. Will retry in 1 second. 3 retries left.
+  0     0   0     0   0     0     0     0  --:--:--  0:01:00 --:--:--     0
+curl: (22) The requested URL returned error: 504
+Warning: Problem : HTTP error. Will retry in 2 seconds. 2 retries left.
+  0     0   0     0   0     0     0     0  --:--:--  0:01:00 --:--:--     0
+curl: (22) The requested URL returned error: 504
+Warning: Problem : HTTP error. Will retry in 4 seconds. 1 retry left.
+  0     0   0     0   0     0     0     0  --:--:--  0:01:00 --:--:--     0
+curl: (22) The requested URL returned error: 504
+error: cannot download source from any mirror
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/467035
