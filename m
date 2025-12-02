@@ -1,38 +1,424 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cv2-enumerate-cameras: 1.3.0 -> 1.3.1
-Date: Tue, 02 Dec 2025 08:09:12 +0000
-Message-ID: <467052.patch.b90414b50ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <467052@nixpkgs.nixlore.dev>
-References: <467052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 6.7.0 -> 6.7.1
+Date: Tue, 02 Dec 2025 08:09:55 +0000
+Message-ID: <466977.c3600756342@nixpkgs.nixlore.dev>
+In-Reply-To: <466977@nixpkgs.nixlore.dev>
+References: <466977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467052/commits/b90414b50ac633f12979b5de7de10536a89452c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466977#issuecomment-3600756342
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cv2-enumerate-cameras/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix b/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix
-index d73c78817bd8..3bc4f44176fe 100644
---- a/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix
-+++ b/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "cv2_enumerate_cameras";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "lukehugh";
-     repo = "cv2_enumerate_cameras";
-     tag = "v${version}";
--    hash = "sha256-pIqT5GEEyRIVHjWd9nNSI4oEvsPjOe2mPC3GWxEdonw=";
-+    hash = "sha256-iaSOjVJzRDPqjDaGF2q37JB2iJLc+nVP7F9eTbOq3l8=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466977`
+Commit: `f2b52a38f04de57b2472bcbed1842c0ee20387e0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 98 packages built:
+
+- bagels
+- bagels.dist
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- jiratui
+- jiratui.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- nb-cli
+- nb-cli.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tt-flash
+- python312Packages.tt-flash.dist
+- python312Packages.tt-tools-common
+- python312Packages.tt-tools-common.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tt-flash
+- python313Packages.tt-flash.dist
+- python313Packages.tt-tools-common
+- python313Packages.tt-tools-common.dist
+- rexi
+- rexi.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- tt-burnin
+- tt-burnin.dist
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+- tt-topology
+- tt-topology.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 98 packages built:
+
+- bagels
+- bagels.dist
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- jiratui
+- jiratui.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- nb-cli
+- nb-cli.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tt-flash
+- python312Packages.tt-flash.dist
+- python312Packages.tt-tools-common
+- python312Packages.tt-tools-common.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tt-flash
+- python313Packages.tt-flash.dist
+- python313Packages.tt-tools-common
+- python313Packages.tt-tools-common.dist
+- rexi
+- rexi.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- tt-burnin
+- tt-burnin.dist
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+- tt-topology
+- tt-topology.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 92 packages built:
+
+- bagels
+- bagels.dist
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- jiratui
+- jiratui.dist
+- mutmut
+- mutmut.dist
+- nb-cli
+- nb-cli.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tt-flash
+- python312Packages.tt-flash.dist
+- python312Packages.tt-tools-common
+- python312Packages.tt-tools-common.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tt-flash
+- python313Packages.tt-flash.dist
+- python313Packages.tt-tools-common
+- python313Packages.tt-tools-common.dist
+- rexi
+- rexi.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- tt-burnin
+- tt-burnin.dist
+- tt-smi
+- tt-smi.dist
+- tt-topology
+- tt-topology.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 92 packages built:
+
+- bagels
+- bagels.dist
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- jiratui
+- jiratui.dist
+- mutmut
+- mutmut.dist
+- nb-cli
+- nb-cli.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tt-flash
+- python312Packages.tt-flash.dist
+- python312Packages.tt-tools-common
+- python312Packages.tt-tools-common.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tt-flash
+- python313Packages.tt-flash.dist
+- python313Packages.tt-tools-common
+- python313Packages.tt-tools-common.dist
+- rexi
+- rexi.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- tt-burnin
+- tt-burnin.dist
+- tt-smi
+- tt-smi.dist
+- tt-topology
+- tt-topology.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
