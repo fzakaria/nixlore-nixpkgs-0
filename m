@@ -1,44 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apptainer: 1.4.4 -> 1.4.5; singularity: 4.3.4 -> 4.3.5
-Date: Tue, 02 Dec 2025 20:29:22 +0000
-Message-ID: <467250.c3603845087@nixpkgs.nixlore.dev>
-In-Reply-To: <467250@nixpkgs.nixlore.dev>
-References: <467250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/hyperv: Fix hotplug and IO scheduler warnings on boot
+Date: Tue, 02 Dec 2025 20:30:22 +0000
+Message-ID: <467257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467250#issuecomment-3603845087
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467257
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This fixes a few warnings by applying two changes:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Restrict the udev rule for CPU/memory hotplugging to only change the state of hardware that is currently offline. This prevents the journal from being spammed with:
+`Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument`
 
-Command: `nixpkgs-review pr 467250`
-Commit: `3bb08e9f62a06e42ab029425a44cc410ea006349`
+- Remove the "elevator=noop" kernel commandline option since it was removed years ago, replacing it with a new udev rule. The udev rule is restricted to only Microsoft virtual disks.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- apptainer
-- apptainer-overriden-nixos
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/467257
+base-commit: dcd0318502c47838f731f575baef8429b8a2ab10
