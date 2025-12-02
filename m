@@ -1,256 +1,188 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] maintainers: drop jagajaga
-Date: Tue, 02 Dec 2025 20:48:31 +0000
-Message-ID: <467259.patch.965d33a15052@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] maintainers: drop lsix
+Date: Tue, 02 Dec 2025 20:48:32 +0000
+Message-ID: <467259.patch.11e45413f5c8@nixpkgs.nixlore.dev>
 In-Reply-To: <467259@nixpkgs.nixlore.dev>
 References: <467259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259/commits/965d33a150526fccc43cf2cf7b50e75448e1a36f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259/commits/11e45413f5c81ac7a1f5ec95f30fcc81c05dca68
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reacted to 0 out of 58 maintainer pings in the least 180 days.
+Reacted to 0 out of 16 maintainer pings in the least 180 days.
 ---
  maintainers/maintainer-list.nix                            | 6 ------
- pkgs/applications/editors/vim/plugins/overrides.nix        | 1 -
- pkgs/applications/networking/remote/teamviewer/default.nix | 1 -
- pkgs/by-name/ap/apulse/package.nix                         | 1 -
- pkgs/by-name/dj/djmount/package.nix                        | 1 -
- pkgs/by-name/f2/f2fs-tools/package.nix                     | 4 +---
- pkgs/by-name/ff/ffmpegthumbnailer/package.nix              | 1 -
- pkgs/by-name/li/libdigidocpp/package.nix                   | 1 -
- pkgs/by-name/mo/moc/package.nix                            | 1 -
- pkgs/by-name/qu/qutebrowser/package.nix                    | 1 -
- pkgs/by-name/sl/slurm/package.nix                          | 1 -
- pkgs/by-name/sp/spaceFM/package.nix                        | 1 -
- pkgs/by-name/st/steam-unwrapped/package.nix                | 1 -
- pkgs/by-name/vi/viber/package.nix                          | 1 -
- pkgs/by-name/xa/xalanc/package.nix                         | 1 -
- pkgs/by-name/xk/xkblayout-state/package.nix                | 1 -
- pkgs/by-name/xm/xml-security-c/package.nix                 | 1 -
- pkgs/by-name/ya/yandex-disk/package.nix                    | 1 -
- 18 files changed, 1 insertion(+), 25 deletions(-)
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix               | 1 -
+ pkgs/applications/gis/qgis/unwrapped.nix                   | 1 -
+ pkgs/by-name/li/libidn/package.nix                         | 1 -
+ pkgs/by-name/po/poezio/package.nix                         | 1 -
+ pkgs/development/python-modules/kubernetes/default.nix     | 1 -
+ pkgs/development/python-modules/pyparted/default.nix       | 1 -
+ pkgs/development/python-modules/pyproj/default.nix         | 1 -
+ pkgs/development/python-modules/pytest/7.nix               | 1 -
+ pkgs/development/python-modules/qscintilla/default.nix     | 1 -
+ pkgs/development/python-modules/xtensor-python/default.nix | 1 -
+ pkgs/development/python2-modules/pytest/default.nix        | 1 -
+ pkgs/development/tools/misc/gdb/default.nix                | 1 -
+ 13 files changed, 18 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f46ce30646e3..57121e55d4cd 100644
+index 57121e55d4cd..c6b75ad090d8 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -11598,12 +11598,6 @@
-     githubId = 10690970;
-     name = "James Duff";
+@@ -15242,12 +15242,6 @@
+     githubId = 5341193;
+     name = "Leon Schuermann";
    };
--  jagajaga = {
--    email = "ars.seroka@gmail.com";
--    github = "jagajaga";
--    githubId = 2179419;
--    name = "Arseniy Seroka";
+-  lsix = {
+-    email = "lsix@lancelotsix.com";
+-    github = "lsix";
+-    githubId = 724339;
+-    name = "Lancelot SIX";
 -  };
-   jakecleary = {
-     email = "shout@jakecleary.net";
-     github = "jakecleary";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 2a7748b830ae..634bfe857d4e 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -4207,7 +4207,6 @@ assertNoAdditions {
-       license = lib.licenses.gpl3;
-       maintainers = with lib.maintainers; [
-         marcweber
--        jagajaga
-         mel
-       ];
-       platforms = lib.platforms.unix;
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index ea7e86b4295e..b9988c35e594 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -164,7 +164,6 @@ mkDerivation rec {
-       "aarch64-linux"
-     ];
-     maintainers = with maintainers; [
--      jagajaga
-       jraygauthier
-       gador
-       c4patino
-diff --git a/pkgs/by-name/ap/apulse/package.nix b/pkgs/by-name/ap/apulse/package.nix
-index ac2ab9763b6f..67a79a6ef5bd 100644
---- a/pkgs/by-name/ap/apulse/package.nix
-+++ b/pkgs/by-name/ap/apulse/package.nix
-@@ -46,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/i-rinat/apulse/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.jagajaga ];
-     mainProgram = "apulse";
-   };
- })
-diff --git a/pkgs/by-name/dj/djmount/package.nix b/pkgs/by-name/dj/djmount/package.nix
-index d28e6ea0e612..7331bc38a49e 100644
---- a/pkgs/by-name/dj/djmount/package.nix
-+++ b/pkgs/by-name/dj/djmount/package.nix
-@@ -36,7 +36,6 @@ stdenv.mkDerivation rec {
-     description = "UPnP AV client, mounts as a Linux filesystem the media content of compatible UPnP AV devices";
-     mainProgram = "djmount";
-     platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.jagajaga ];
-     license = lib.licenses.gpl2Plus;
-   };
- }
-diff --git a/pkgs/by-name/f2/f2fs-tools/package.nix b/pkgs/by-name/f2/f2fs-tools/package.nix
-index 2cd29afd8782..a50001e3eeb6 100644
---- a/pkgs/by-name/f2/f2fs-tools/package.nix
-+++ b/pkgs/by-name/f2/f2fs-tools/package.nix
-@@ -55,8 +55,6 @@ stdenv.mkDerivation rec {
-     description = "Userland tools for the f2fs filesystem";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      jagajaga
--    ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
-index ccd6ee4a6abb..3dea2e20478d 100644
---- a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
-+++ b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
-@@ -65,7 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ";
-     homepage = "https://github.com/dirkvdb/ffmpegthumbnailer";
+   ltavard = {
+     email = "laure.tavard@univ-grenoble-alpes.fr";
+     github = "ltavard";
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 02726e6738d4..a7f219c4c5c3 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -203,7 +203,6 @@ mkDerivation rec {
+     description = "Free and Open Source Geographic Information System";
+     homepage = "https://www.qgis.org";
      license = licenses.gpl2Plus;
--    maintainers = [ maintainers.jagajaga ];
-     platforms = platforms.unix;
-     mainProgram = "ffmpegthumbnailer";
+-    maintainers = with maintainers; [ lsix ];
+     teams = [ teams.geospatial ];
+     platforms = with platforms; linux;
    };
-diff --git a/pkgs/by-name/li/libdigidocpp/package.nix b/pkgs/by-name/li/libdigidocpp/package.nix
-index a7a09e96dfee..a7e58c1dbee6 100644
---- a/pkgs/by-name/li/libdigidocpp/package.nix
-+++ b/pkgs/by-name/li/libdigidocpp/package.nix
-@@ -74,7 +74,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = [
-       maintainers.flokli
--      maintainers.jagajaga
-     ];
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 8a63c3dbb084..ebeda7df6087 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -199,7 +199,6 @@ mkDerivation rec {
+     description = "Free and Open Source Geographic Information System";
+     homepage = "https://www.qgis.org";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ lsix ];
+     teams = [ teams.geospatial ];
+     platforms = with platforms; linux;
+   };
+diff --git a/pkgs/by-name/li/libidn/package.nix b/pkgs/by-name/li/libidn/package.nix
+index c60f4815390d..d36eedac8fe9 100644
+--- a/pkgs/by-name/li/libidn/package.nix
++++ b/pkgs/by-name/li/libidn/package.nix
+@@ -53,6 +53,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl2Plus;
+     pkgConfigModules = [ "libidn" ];
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ lsix ];
+   };
+ })
+diff --git a/pkgs/by-name/po/poezio/package.nix b/pkgs/by-name/po/poezio/package.nix
+index f6146e5e8b85..846af28d28db 100644
+--- a/pkgs/by-name/po/poezio/package.nix
++++ b/pkgs/by-name/po/poezio/package.nix
+@@ -53,6 +53,5 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://poez.io";
+     changelog = "https://codeberg.org/poezio/poezio/src/tag/v${version}/CHANGELOG";
+     license = lib.licenses.zlib;
+-    maintainers = with lib.maintainers; [ lsix ];
    };
  }
-diff --git a/pkgs/by-name/mo/moc/package.nix b/pkgs/by-name/mo/moc/package.nix
-index bb9c35333e23..c91d65966beb 100644
---- a/pkgs/by-name/mo/moc/package.nix
-+++ b/pkgs/by-name/mo/moc/package.nix
-@@ -162,7 +162,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
+index a744f4086c65..cfb53b58ff88 100644
+--- a/pkgs/development/python-modules/kubernetes/default.nix
++++ b/pkgs/development/python-modules/kubernetes/default.nix
+@@ -73,6 +73,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/kubernetes-client/python";
+     changelog = "https://github.com/kubernetes-client/python/releases/tag/${src.tag}";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ lsix ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pyparted/default.nix b/pkgs/development/python-modules/pyparted/default.nix
+index 1d25461eddc6..6c8d93e0c2b8 100644
+--- a/pkgs/development/python-modules/pyparted/default.nix
++++ b/pkgs/development/python-modules/pyparted/default.nix
+@@ -50,6 +50,5 @@ buildPythonPackage rec {
+     description = "Python interface for libparted";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ lsix ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
+index 24a33e3733af..1f552b3e7e34 100644
+--- a/pkgs/development/python-modules/pyproj/default.nix
++++ b/pkgs/development/python-modules/pyproj/default.nix
+@@ -103,7 +103,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/pyproj4/pyproj/blob/${src.rev}/docs/history.rst";
+     license = licenses.mit;
      maintainers = with maintainers; [
-       aethelz
-       pSub
--      jagajaga
-     ];
-     platforms = platforms.unix;
-     mainProgram = "mocp";
-diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index fd4cc63cc78c..ee074b4be32d 100644
---- a/pkgs/by-name/qu/qutebrowser/package.nix
-+++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -168,7 +168,6 @@ python3.pkgs.buildPythonApplication {
-     mainProgram = "qutebrowser";
-     platforms = if enableWideVine then [ "x86_64-linux" ] else qt6Packages.qtwebengine.meta.platforms;
-     maintainers = with lib.maintainers; [
--      jagajaga
-       rnhmjoj
-       ebzzry
+-      lsix
        dotlambda
-diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-index 596916865a11..6e9006561bda 100644
---- a/pkgs/by-name/sl/slurm/package.nix
-+++ b/pkgs/by-name/sl/slurm/package.nix
-@@ -152,7 +152,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.linux;
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
--      jagajaga
-       markuskowa
      ];
-   };
-diff --git a/pkgs/by-name/sp/spaceFM/package.nix b/pkgs/by-name/sp/spaceFM/package.nix
-index 7a00979d9b47..d9e22a949530 100644
---- a/pkgs/by-name/sp/spaceFM/package.nix
-+++ b/pkgs/by-name/sp/spaceFM/package.nix
-@@ -97,7 +97,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [
--      jagajaga
-       obadz
-     ];
-   };
-diff --git a/pkgs/by-name/st/steam-unwrapped/package.nix b/pkgs/by-name/st/steam-unwrapped/package.nix
-index 513ba73b6ecc..d654ba61f9b5 100644
---- a/pkgs/by-name/st/steam-unwrapped/package.nix
-+++ b/pkgs/by-name/st/steam-unwrapped/package.nix
-@@ -52,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://store.steampowered.com/";
-     license = lib.licenses.unfreeRedistributable;
--    maintainers = with lib.maintainers; [ jagajaga ];
-     teams = with lib.teams; [ steam ];
-     mainProgram = "steam";
-   };
-diff --git a/pkgs/by-name/vi/viber/package.nix b/pkgs/by-name/vi/viber/package.nix
-index 158bde24d1cb..fb2461304b5a 100644
---- a/pkgs/by-name/vi/viber/package.nix
-+++ b/pkgs/by-name/vi/viber/package.nix
-@@ -196,6 +196,5 @@ stdenv.mkDerivation (finalAttrs: {
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
-     platforms = [ "x86_64-linux" ];
--    maintainers = with lib.maintainers; [ jagajaga ];
-   };
- })
-diff --git a/pkgs/by-name/xa/xalanc/package.nix b/pkgs/by-name/xa/xalanc/package.nix
-index 5a98de1b8b3d..67b46d91cbc2 100644
---- a/pkgs/by-name/xa/xalanc/package.nix
-+++ b/pkgs/by-name/xa/xalanc/package.nix
-@@ -44,6 +44,5 @@ stdenv.mkDerivation {
-     mainProgram = "Xalan";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
--    maintainers = [ lib.maintainers.jagajaga ];
+     teams = [ teams.geospatial ];
+diff --git a/pkgs/development/python-modules/pytest/7.nix b/pkgs/development/python-modules/pytest/7.nix
+index e0506219976d..3c164999bed4 100644
+--- a/pkgs/development/python-modules/pytest/7.nix
++++ b/pkgs/development/python-modules/pytest/7.nix
+@@ -109,7 +109,6 @@ let
+       maintainers = with maintainers; [
+         lovek323
+         madjar
+-        lsix
+       ];
+       license = licenses.mit;
+     };
+diff --git a/pkgs/development/python-modules/qscintilla/default.nix b/pkgs/development/python-modules/qscintilla/default.nix
+index 39b743f9659f..d0074f716990 100644
+--- a/pkgs/development/python-modules/qscintilla/default.nix
++++ b/pkgs/development/python-modules/qscintilla/default.nix
+@@ -85,7 +85,6 @@ pythonPackages.buildPythonPackage {
+   meta = with lib; {
+     description = "Python binding to QScintilla, Qt based text editing control";
+     license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ lsix ];
+     homepage = "https://www.riverbankcomputing.com/software/qscintilla/";
    };
  }
-diff --git a/pkgs/by-name/xk/xkblayout-state/package.nix b/pkgs/by-name/xk/xkblayout-state/package.nix
-index 85798f902184..fb9b5fd2a619 100644
---- a/pkgs/by-name/xk/xkblayout-state/package.nix
-+++ b/pkgs/by-name/xk/xkblayout-state/package.nix
-@@ -27,7 +27,6 @@ stdenv.mkDerivation rec {
-     description = "Small command-line program to get/set the current XKB keyboard layout";
-     homepage = "https://github.com/nonpop/xkblayout-state";
-     license = licenses.gpl2;
--    maintainers = [ maintainers.jagajaga ];
-     platforms = platforms.linux;
-     mainProgram = "xkblayout-state";
-   };
-diff --git a/pkgs/by-name/xm/xml-security-c/package.nix b/pkgs/by-name/xm/xml-security-c/package.nix
-index 6a446e80abb8..df2c5382637e 100644
---- a/pkgs/by-name/xm/xml-security-c/package.nix
-+++ b/pkgs/by-name/xm/xml-security-c/package.nix
-@@ -41,6 +41,5 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "C++ Implementation of W3C security standards for XML";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.unix;
--    maintainers = [ lib.maintainers.jagajaga ];
-   };
- })
-diff --git a/pkgs/by-name/ya/yandex-disk/package.nix b/pkgs/by-name/ya/yandex-disk/package.nix
-index c62d25c63aa0..e79b072d1ce5 100644
---- a/pkgs/by-name/ya/yandex-disk/package.nix
-+++ b/pkgs/by-name/ya/yandex-disk/package.nix
-@@ -71,7 +71,6 @@ stdenv.mkDerivation rec {
-     description = "Free cloud file storage service";
-     maintainers = with lib.maintainers; [
-       smironov
--      jagajaga
+diff --git a/pkgs/development/python-modules/xtensor-python/default.nix b/pkgs/development/python-modules/xtensor-python/default.nix
+index 3a9288570f7c..617460d7072f 100644
+--- a/pkgs/development/python-modules/xtensor-python/default.nix
++++ b/pkgs/development/python-modules/xtensor-python/default.nix
+@@ -43,7 +43,6 @@ toPythonModule (
+       homepage = "https://github.com/xtensor-stack/xtensor-python";
+       description = "Python bindings for the xtensor C++ multi-dimensional array library";
+       license = lib.licenses.bsd3;
+-      maintainers = with lib.maintainers; [ lsix ];
+     };
+   })
+ )
+diff --git a/pkgs/development/python2-modules/pytest/default.nix b/pkgs/development/python2-modules/pytest/default.nix
+index 44d14de952f3..95602bfb09bf 100644
+--- a/pkgs/development/python2-modules/pytest/default.nix
++++ b/pkgs/development/python2-modules/pytest/default.nix
+@@ -97,7 +97,6 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [
+       lovek323
+       madjar
+-      lsix
      ];
-     platforms = [
-       "i686-linux"
+     license = licenses.mit;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 55b2572df2ff..1e80532dcb97 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -217,7 +217,6 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [
+       pierron
+       globin
+-      lsix
+     ];
+   };
+ }
