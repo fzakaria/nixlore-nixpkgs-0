@@ -1,15 +1,21 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/espanso: wrong package is used with mixed nixpkgs inputs
-Date: Tue, 02 Dec 2025 17:01:18 +0000
-Message-ID: <467178.closed.1764694878@nixpkgs.nixlore.dev>
-In-Reply-To: <467178@nixpkgs.nixlore.dev>
-References: <467178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/espanso: reference the current configuration's package
+Date: Tue, 02 Dec 2025 17:01:54 +0000
+Message-ID: <467205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467178
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-25.11`, triggered by a label in #467180.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467205
+base-commit: dd06bc86003d666801fd7171c9939fa1df965ff2
