@@ -1,26 +1,23 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ifstate: fix initrd tests
-Date: Tue, 02 Dec 2025 19:22:41 +0000
-Message-ID: <466240.c3603622456@nixpkgs.nixlore.dev>
-In-Reply-To: <466240@nixpkgs.nixlore.dev>
-References: <466240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
+Date: Tue, 02 Dec 2025 20:34:46 +0000
+Message-ID: <466509.c3603862040@nixpkgs.nixlore.dev>
+In-Reply-To: <466509@nixpkgs.nixlore.dev>
+References: <466509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466240#issuecomment-3603622456
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#issuecomment-3603862040
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 466240`
-Commit: [`f73ef8f753d0a7ac71e20cb30cfe33522fa052fc`](https://github.com/NixOS/nixpkgs/commit/f73ef8f753d0a7ac71e20cb30cfe33522fa052fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f73ef8f753d0a7ac71e20cb30cfe33522fa052fc..pull/466240/head))
-Merge: [`0f16b885a96aaca617607344ad45704fcd25b091`](https://github.com/NixOS/nixpkgs/commit/0f16b885a96aaca617607344ad45704fcd25b091)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/19870706816
+Command: `nixpkgs-review pr 466509`
+Commit: `071a3283a3885d87f1c81f7a708a0ebb18ddaf1b`
 
 ---
 ### `x86_64-linux`
@@ -30,6 +27,19 @@ Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/1987070
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
+  :white_check_mark: 10 packages built:
+
+- contact
+- contact.dist
+- meshtastic
+- meshtastic-web
+- meshtastic.dist
+- meshtasticd
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+
 ---
 ### `aarch64-linux`
 
@@ -37,3 +47,30 @@ Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/1987070
 
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
+
+  :white_check_mark: 10 packages built:
+
+- contact
+- contact.dist
+- meshtastic
+- meshtastic-web
+- meshtastic.dist
+- meshtasticd
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- meshtastic-web
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- meshtastic-web
