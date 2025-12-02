@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: fix build, 0.10.3 -> 0.10.5
-Date: Tue, 02 Dec 2025 14:42:49 +0000
-Message-ID: <466902.merged.1764686569@nixpkgs.nixlore.dev>
-In-Reply-To: <466902@nixpkgs.nixlore.dev>
-References: <466902@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: The 'Mobile App' integration is required (yet it is installed)
+Date: Tue, 02 Dec 2025 15:26:16 +0000
+Message-ID: <466920.c3602602241@nixpkgs.nixlore.dev>
+In-Reply-To: <466920@nixpkgs.nixlore.dev>
+References: <466920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466902
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466920#issuecomment-3602602241
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0a4ac17181a2077c58be8f8b408ac8b561603870.
+So this can be closed?
