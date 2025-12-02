@@ -1,145 +1,78 @@
 From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] docs/lib: use example markup consistently
-Date: Tue, 02 Dec 2025 21:51:01 +0000
-Message-ID: <467283.patch.0f8e9ceb2175@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] docs/lib: use note/warning markup more consistently
+Date: Tue, 02 Dec 2025 21:51:02 +0000
+Message-ID: <467283.patch.4fc8af31c027@nixpkgs.nixlore.dev>
 In-Reply-To: <467283@nixpkgs.nixlore.dev>
 References: <467283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/0f8e9ceb2175f2c8e63d966dffd35372ba370a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467283/commits/4fc8af31c0273cb6b89460f9c145028d3e10f3a9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fetchers.nix | 30 ++++++++++++++++--------------
- lib/trivial.nix  | 32 ++++++++++++++++++++++++--------
- 2 files changed, 40 insertions(+), 22 deletions(-)
+ lib/attrsets.nix   | 4 ++--
+ lib/generators.nix | 4 ++--
+ lib/options.nix    | 8 ++++++--
+ 3 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/lib/fetchers.nix b/lib/fetchers.nix
-index c09dbc799103..34698ad872bb 100644
---- a/lib/fetchers.nix
-+++ b/lib/fetchers.nix
-@@ -43,8 +43,22 @@ rec {
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index dfcb2d3186fe..b8a98de69971 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -715,10 +715,10 @@ rec {
+     Iterates over every name-value pair in the given attribute set.
+     The result of the callback function is often called `acc` for accumulator. It is passed between callbacks from left to right and the final `acc` is the return value of `foldlAttrs`.
  
-     All other attributes in the set remain as-is.
- 
--    # Example
-+    # Type
-+    ```
-+    normalizeHash :: { hashTypes :: List String, required :: Bool } -> AttrSet -> AttrSet
-+    ```
-+
-+    # Arguments
- 
-+    hashTypes
-+    : the set of attribute names accepted as hash inputs, in addition to `hash`
-+
-+    required
-+    : whether to throw if no hash was present in the input; otherwise returns the original input, unmodified
-+
-+    # Example
-+    ::: {.example}
-+    ## `lib.fetchers.normalizeHash` usage example
-     ```nix
-     normalizeHash { } { hash = ""; foo = "bar"; }
-     =>
-@@ -72,19 +86,7 @@ rec {
-       outputHashAlgo = "sha512";
-     }
-     ```
+-    Attention:
 -
--    # Type
--    ```
--    normalizeHash :: { hashTypes :: List String, required :: Bool } -> AttrSet -> AttrSet
--    ```
--
--    # Arguments
--
--    hashTypes
--    : the set of attribute names accepted as hash inputs, in addition to `hash`
--
--    required
--    : whether to throw if no hash was present in the input; otherwise returns the original input, unmodified
++    ::: {.note}
+     There is a completely different function `lib.foldAttrs`
+     which has nothing to do with this function, despite the similar name.
 +    :::
-   */
-   normalizeHash =
-     {
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 9edb1e862383..64e23a2645dc 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -1143,7 +1143,8 @@ in
-     ```
  
-     # Examples
--
-+    :::{.example}
-+    ## `lib.trivial.fromHexString` usage examples
-     ```nix
-     fromHexString "FF"
-     => 255
-@@ -1151,6 +1152,7 @@ in
-     fromHexString "0x7fffffffffffffff"
-     => 9223372036854775807
-     ```
-+    :::
-   */
-   fromHexString =
-     str:
-@@ -1171,13 +1173,20 @@ in
- 
-   /**
-     Convert the given positive integer to a string of its hexadecimal
--    representation. For example:
-+    representation.
- 
-+    # Examples
-+    :::{.example}
-+    ## `lib.trivial.toHexString` usage example
-+
-+    ```nix
-     toHexString 0 => "0"
- 
-     toHexString 16 => "10"
- 
-     toHexString 250 => "FA"
-+    ```
-+    :::
-   */
-   toHexString =
-     let
-@@ -1197,12 +1206,6 @@ in
-     `toBaseDigits base i` converts the positive integer `i` to a list of its
-     digits in the given base.
- 
--    toBaseDigits 10 123 => [ 1 2 3 ]
--
--    toBaseDigits 2 6 => [ 1 1 0 ]
--
--    toBaseDigits 16 250 => [ 15 10 ]
--
      # Inputs
  
-     `base`
-@@ -1212,6 +1215,19 @@ in
-     `i`
+diff --git a/lib/generators.nix b/lib/generators.nix
+index ed0cbd881813..613a83e25e5e 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -756,9 +756,9 @@ rec {
+     * `indent` - initial indent.
+     * `asBindings` - by default generate single value, but with this use attrset to set global vars.
  
-     : 2\. Function argument
-+
-+    # Examples
-+    :::{.example}
-+    ## `lib.trivial.toBaseDigits`
-+
-+    ```nix
-+    toBaseDigits 10 123 => [ 1 2 3 ]
-+
-+    toBaseDigits 2 6 => [ 1 1 0 ]
-+
-+    toBaseDigits 16 250 => [ 15 10 ]
-+    ```
+-    Attention:
+-
++    ::: {.note}
+     Regardless of multiline parameter there is no trailing newline.
++    :::
+ 
+     # Inputs
+ 
+diff --git a/lib/options.nix b/lib/options.nix
+index 99f47fe96b5d..a36fc2220d21 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -444,14 +444,18 @@ rec {
+   /**
+     Require a single definition.
+ 
+-    WARNING: Does not perform nested checks, as this does not run the merge function!
++    ::: {.warning}
++    Does not perform nested checks, as this does not run the merge function!
 +    :::
    */
-   toBaseDigits =
-     base: i:
+   mergeOneOption = mergeUniqueOption { message = ""; };
+ 
+   /**
+     Require a single definition.
+ 
+-    NOTE: When the type is not checked completely by check, pass a merge function for further checking (of sub-attributes, etc).
++    ::: {.note}
++    When the type is not checked completely by check, pass a merge function for further checking (of sub-attributes, etc).
++    :::
+ 
+     # Inputs
+ 
