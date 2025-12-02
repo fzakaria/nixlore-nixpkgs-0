@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyshp: 3.0.2.post1 -> 3.0.3
-Date: Tue, 02 Dec 2025 19:29:20 +0000
-Message-ID: <467239.patch.713c136b7aee@nixpkgs.nixlore.dev>
-In-Reply-To: <467239@nixpkgs.nixlore.dev>
-References: <467239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timr-tui: init at 1.6.1
+Date: Tue, 02 Dec 2025 19:30:09 +0000
+Message-ID: <467073.rc2582544996@nixpkgs.nixlore.dev>
+In-Reply-To: <467073.patch.e7f002afaa80@nixpkgs.nixlore.dev>
+References: <467073@nixpkgs.nixlore.dev> <467073.patch.e7f002afaa80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467239/commits/713c136b7aeed40f095e86d57ff8efd4c701b5f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467073#discussion_r2582544996
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyshp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ti/timr-tui/package.nix b/pkgs/by-name/ti/timr-tui/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +        pipewire
+> +      ];
+> +    })
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    writableTmpDirAsHomeHook
+> +  ];
 
-diff --git a/pkgs/development/python-modules/pyshp/default.nix b/pkgs/development/python-modules/pyshp/default.nix
-index 9e3cb3c34620..54da6ecf661c 100644
---- a/pkgs/development/python-modules/pyshp/default.nix
-+++ b/pkgs/development/python-modules/pyshp/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyshp";
--  version = "3.0.2.post1";
-+  version = "3.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "GeospatialPython";
-     repo = "pyshp";
-     tag = version;
--    hash = "sha256-iW8zE/ZRDzSD+uzcHhxey7MxRvWDML3t0/mevz/cvXQ=";
-+    hash = "sha256-LsiTJpcO6KYZb3D6ysBWimFS1zEr0vQ9E9cOcC1jdLo=";
-   };
- 
-   build-system = [ hatchling ];
+```suggestion
+  ];
+  
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+  versionCheckProgramArg = "--version";
+  doInstallCheck = true;
+  
+  passthru.updateScript = nix-update-script { };
+```
