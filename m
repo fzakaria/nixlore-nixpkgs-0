@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/gollum: remove services.gollum.local-time option
-Date: Tue, 02 Dec 2025 12:22:01 +0000
-Message-ID: <466895.merged.1764678121@nixpkgs.nixlore.dev>
-In-Reply-To: <466895@nixpkgs.nixlore.dev>
-References: <466895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.12.1 -> 0.12.2
+Date: Tue, 02 Dec 2025 12:22:27 +0000
+Message-ID: <466917.merged.1764678147@nixpkgs.nixlore.dev>
+In-Reply-To: <466917@nixpkgs.nixlore.dev>
+References: <466917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466895
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1aab89277eb2d87823d5b69bae631a2496cff57a.
+Merged into master as 8695a682e3fa7ec20d7f4ec2eb53dd4aa8f48eef.
