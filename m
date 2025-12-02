@@ -1,22 +1,27 @@
-From: "stapelberg" <stapelberg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyjwkest: remove 'future' dependency to fix build
-Date: Tue, 02 Dec 2025 16:44:31 +0000
-Message-ID: <466877.rc2582017958@nixpkgs.nixlore.dev>
-In-Reply-To: <466877.rc2580574192@nixpkgs.nixlore.dev>
-References: <466877@nixpkgs.nixlore.dev> <466877.rc2580574192@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 16:45:36 +0000
+Message-ID: <466877.rc2582021259@nixpkgs.nixlore.dev>
+In-Reply-To: <466877.patch.dbefe89d9e3c@nixpkgs.nixlore.dev>
+References: <466877@nixpkgs.nixlore.dev> <466877.patch.dbefe89d9e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466877#discussion_r2582017958
-X-GitHub-Login: stapelberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466877#discussion_r2582021259
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pyjwkest/default.nix b/pkgs/development/python-modules/pyjwkest/default.nix
-> @@ -27,7 +26,6 @@ buildPythonPackage rec {
+> @@ -1,35 +1,48 @@
+> [...]
+>  buildPythonPackage rec {
+>    pname = "pyjwkest";
+> -  version = "1.4.2";
+> -  format = "setuptools";
+> +  version = "1.4.4";
+> +  pyproject = true;
 >  
->    buildInputs = [ pytest ];
->    propagatedBuildInputs = [
-> -    future
+>    meta = {
 
-Sure, done. To run the tests, we need to switch from PyPI (release contains no tests) to GitHub (source repository includes tests). The package changed upstream location, and the old version (v1.4.2) does not have a corresponding tag on GitHub, so we need to upgrade to v1.4.4.
+could you also move meta to the bottom?
