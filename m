@@ -1,17 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "shobu13" <shobu13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-pglock: 1.7.2 -> 1.8.0
-Date: Tue, 02 Dec 2025 11:59:45 +0000
-Message-ID: <467095.r3529720907@nixpkgs.nixlore.dev>
-In-Reply-To: <467095@nixpkgs.nixlore.dev>
-References: <467095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timr-tui: init at 1.6.1
+Date: Tue, 02 Dec 2025 12:00:02 +0000
+Message-ID: <467073.c3601680531@nixpkgs.nixlore.dev>
+In-Reply-To: <467073@nixpkgs.nixlore.dev>
+References: <467073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467095#pullrequestreview-3529720907
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467073#issuecomment-3601680531
+X-GitHub-Login: shobu13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467073`
+Commit: `80babaec651d6d83e4fadd89d2ba0c943038281e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- timr-tui
