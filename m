@@ -1,15 +1,15 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5-threadsafe: 1.14.6 -> 2.1.0
-Date: Mon, 01 Dec 2025 18:58:04 +0000
-Message-ID: <460534.c3598377719@nixpkgs.nixlore.dev>
-In-Reply-To: <460534@nixpkgs.nixlore.dev>
-References: <460534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: 0.27.0 -> 0.28.0
+Date: Tue, 02 Dec 2025 00:32:37 +0000
+Message-ID: <460194.c3599581358@nixpkgs.nixlore.dev>
+In-Reply-To: <460194@nixpkgs.nixlore.dev>
+References: <460194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460534#issuecomment-3598377719
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460194#issuecomment-3599581358
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to get eyes on it, [here](https://github.com/Unidata/netcdf-c/issues/3202) is the tracking issue for building netcdf with hdf5 2.0
+v0.29.0 released! https://github.com/karakeep-app/karakeep/releases/tag/v0.29.0
