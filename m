@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The nixpkgs Go package has runtime components compiled with go1.25.0 but allows toolchain to be different versions and Version mismatches are treated as fatal errors instead of warnings.
-Date: Sun, 23 Nov 2025 06:28:21 +0000
-Message-ID: <454558.closed.1763879301@nixpkgs.nixlore.dev>
-In-Reply-To: <454558@nixpkgs.nixlore.dev>
-References: <454558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: migrate python3Packages with toPythonApplication to by-name
+Date: Tue, 02 Dec 2025 18:03:58 +0000
+Message-ID: <454559.rc2582281635@nixpkgs.nixlore.dev>
+In-Reply-To: <454559.rc2479168948@nixpkgs.nixlore.dev>
+References: <454559@nixpkgs.nixlore.dev> <454559.rc2479168948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454558
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454559#discussion_r2582281635
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/ac/acquire/package.nix b/pkgs/by-name/ac/acquire/package.nix
+> @@ -0,0 +1 @@
+> +{ python3Packages }: with python3Packages; toPythonApplication acquire
+
+Afaict, all of these approaches have the problem of overriding attributes from `python3Packages` with top-level ones. E.g. `python3Packages.gpgme` shouldn't be overridden with `pkgs.gpgme`. Thus we need some way to make these functions only accept explicit arguments.
