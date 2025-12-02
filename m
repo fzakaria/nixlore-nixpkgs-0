@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: remove unused dependency from httpcore
-Date: Tue, 02 Dec 2025 18:08:45 +0000
-Message-ID: <466339.c3603336389@nixpkgs.nixlore.dev>
-In-Reply-To: <466339@nixpkgs.nixlore.dev>
-References: <466339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
+Date: Tue, 02 Dec 2025 18:44:33 +0000
+Message-ID: <466509.rc2582423317@nixpkgs.nixlore.dev>
+In-Reply-To: <466509.rc2582277536@nixpkgs.nixlore.dev>
+References: <466509@nixpkgs.nixlore.dev> <466509.rc2582277536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466339#issuecomment-3603336389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2582423317
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/meshtastic.md b/nixos/modules/services/networking/meshtastic.md
+> @@ -0,0 +1,51 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +}
+> +```
+> +
+> +This configuration starts the Meshtasticd server on port `4403` and the web
+> +interface on port `9443`.
 
-https://discourse.nixos.org/t/25-11-upgrade-stuck-on-python3-11-aioquic-1-2-0-build-failure/72657/4
+Yes, it listen on all the interfaces.
+
+https://github.com/user-attachments/assets/6a887a39-78ae-4e1c-ad9d-359515350e37
+
+=> https://github.com/meshtastic/WiFi/blob/master/src/WiFiServer.cpp#L50
