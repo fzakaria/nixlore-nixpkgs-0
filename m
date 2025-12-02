@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sigil: 2.6.2 -> 2.7.0
-Date: Tue, 02 Dec 2025 02:58:46 +0000
-Message-ID: <467007.merged.1764644326@nixpkgs.nixlore.dev>
-In-Reply-To: <467007@nixpkgs.nixlore.dev>
-References: <467007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenn-cli: 0.2.1 -> 0.2.10
+Date: Tue, 02 Dec 2025 03:16:39 +0000
+Message-ID: <466567.merged.1764645399@nixpkgs.nixlore.dev>
+In-Reply-To: <466567@nixpkgs.nixlore.dev>
+References: <466567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467007
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466567
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4e5d4f3bda751a1e155552a2fa20fe08403ff7a5.
+Merged into master as a0f8f1a37a9d1e2279d4f1749f3c34f993e18769.
