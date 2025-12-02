@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beets: Allow to override any argument (not just ffmpeg)
-Date: Tue, 02 Dec 2025 18:01:42 +0000
-Message-ID: <467057.c3603312712@nixpkgs.nixlore.dev>
-In-Reply-To: <467057@nixpkgs.nixlore.dev>
-References: <467057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] netpeek: 0.2.4 -> 0.2.5
+Date: Tue, 02 Dec 2025 18:02:02 +0000
+Message-ID: <467219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467057#issuecomment-3603312712
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait for that PR. I also didn't think about the issue of potentially overriding attributes that exist both at the top-level and in `python3Packages`.
+Bot-based backport to `release-25.11`, triggered by a label in #467207.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467219
+base-commit: e01315fd86b97d8f3e486ed1a6f1222f9e005704
