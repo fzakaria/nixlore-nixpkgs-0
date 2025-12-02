@@ -1,87 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyjwkest: remove 'future' dependency to fix build
-Date: Tue, 02 Dec 2025 17:16:19 +0000
-Message-ID: <466877.c3603145428@nixpkgs.nixlore.dev>
-In-Reply-To: <466877@nixpkgs.nixlore.dev>
-References: <466877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fennel-ls: 0.2.2 -> 0.2.3
+Date: Tue, 02 Dec 2025 17:20:20 +0000
+Message-ID: <466800.c3603160544@nixpkgs.nixlore.dev>
+In-Reply-To: <466800@nixpkgs.nixlore.dev>
+References: <466800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466877#issuecomment-3603145428
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466800#issuecomment-3603160544
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 466877`
-Commit: [`dbefe89d9e3c8cad3d417754bbb819963f97be99`](https://github.com/NixOS/nixpkgs/commit/dbefe89d9e3c8cad3d417754bbb819963f97be99) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbefe89d9e3c8cad3d417754bbb819963f97be99..pull/466877/head))
-Merge: [`27898ea8d9ab1997637dba64b2c98b58c236ed9c`](https://github.com/NixOS/nixpkgs/commit/27898ea8d9ab1997637dba64b2c98b58c236ed9c)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19866779199
+Command: `nixpkgs-review pr 466800`
+Commit: `918929c8b89d7b146c11d6b0687ce9bb9ef1b132`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.oic
-- python312Packages.oic.dist
-- python312Packages.pyjwkest
-- python312Packages.pyjwkest.dist
-- rucio (python312Packages.rucio)
-- rucio.dist (python312Packages.rucio.dist)
-- python313Packages.oic
-- python313Packages.oic.dist
-- python313Packages.pyjwkest
-- python313Packages.pyjwkest.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.oic
-- python312Packages.oic.dist
-- python312Packages.pyjwkest
-- python312Packages.pyjwkest.dist
-- rucio (python312Packages.rucio)
-- rucio.dist (python312Packages.rucio.dist)
-- python313Packages.oic
-- python313Packages.oic.dist
-- python313Packages.pyjwkest
-- python313Packages.pyjwkest.dist
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.oic
-- python312Packages.oic.dist
-- python312Packages.pyjwkest
-- python312Packages.pyjwkest.dist
-- rucio (python312Packages.rucio)
-- rucio.dist (python312Packages.rucio.dist)
-- python313Packages.oic
-- python313Packages.oic.dist
-- python313Packages.pyjwkest
-- python313Packages.pyjwkest.dist
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.oic
-- python312Packages.oic.dist
-- python312Packages.pyjwkest
-- python312Packages.pyjwkest.dist
-- rucio (python312Packages.rucio)
-- rucio.dist (python312Packages.rucio.dist)
-- python313Packages.oic
-- python313Packages.oic.dist
-- python313Packages.pyjwkest
-- python313Packages.pyjwkest.dist
+- fennel-ls
