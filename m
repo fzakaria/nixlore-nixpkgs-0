@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_release-notes/rl-2511:?= =?utf-8?q?_fix_link_markdown_for_`#opt-services.pocket-id=E2=80=A6?=
-Date: Tue, 02 Dec 2025 05:45:24 +0000
-Message-ID: <467024.merged.1764654324@nixpkgs.nixlore.dev>
-In-Reply-To: <467024@nixpkgs.nixlore.dev>
-References: <467024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vde2: fix build with gcc15
+Date: Tue, 02 Dec 2025 05:47:03 +0000
+Message-ID: <467021.closed.1764654423@nixpkgs.nixlore.dev>
+In-Reply-To: <467021@nixpkgs.nixlore.dev>
+References: <467021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467024
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 24a9cac0303587990ed7fcca61a70b81a22bc160.
+Closed without merging.
