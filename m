@@ -1,53 +1,51 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "pilz0" <marie0@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafanaPlugins.netsage-sankey-panel: init at 1.1.4
-Date: Tue, 02 Dec 2025 17:23:44 +0000
-Message-ID: <467213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafanaPlugins.netsage-sankey-panel: init at 1.1.4
+Date: Tue, 02 Dec 2025 17:23:45 +0000
+Message-ID: <467213.patch.ec643722a1a9@nixpkgs.nixlore.dev>
+In-Reply-To: <467213@nixpkgs.nixlore.dev>
+References: <467213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467213/commits/ec643722a1a933dbb8facf608fdac0ed0d476c72
 X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../plugins/netsage-sankey-panel/default.nix        | 13 +++++++++++++
+ pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467213
-base-commit: 6f63a036cb084865df052b30d6b25eb3b76d7935
+diff --git a/pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix
+new file mode 100644
+index 000000000000..954ea7f4294c
+--- /dev/null
++++ b/pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix
+@@ -0,0 +1,13 @@
++{ grafanaPlugin, lib }:
++
++grafanaPlugin {
++  pname = "netsage-sankey-panel";
++  version = "1.1.4";
++  zipHash = "sha256-z5Np45xdv3zXww+uvmMlN/brRgwT9yCjl+pNpWH7Ky4=";
++  meta = {
++    description = "Panel plugin for generating Sankey diagrams in Grafana 7.0+. Sankey diagrams are good for visualizing flow data and the width of the flows will be proportionate to the selected metric.";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.pilz ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
+index 89c749ef3bcf..c6029394f723 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
+@@ -29,6 +29,7 @@
+   marcusolsson-csv-datasource = callPackage ./marcusolsson-csv-datasource { };
+   marcusolsson-dynamictext-panel = callPackage ./marcusolsson-dynamictext-panel { };
+   marcusolsson-json-datasource = callPackage ./marcusolsson-json-datasource { };
++  netsage-sankey-panel = callPackage ./netsage-sankey-panel { };
+   redis-app = callPackage ./redis-app { };
+   redis-datasource = callPackage ./redis-datasource { };
+   redis-explorer-app = callPackage ./redis-explorer-app { };
