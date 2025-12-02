@@ -1,60 +1,199 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.6.10.5815 -> 6.6.11.6052
-Date: Tue, 02 Dec 2025 15:52:38 +0000
-Message-ID: <467048.r3530881641@nixpkgs.nixlore.dev>
-In-Reply-To: <467048@nixpkgs.nixlore.dev>
-References: <467048@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-flow:_4.0.2_=E2=86=92_5.0.?= =?utf-8?q?0?=
+Date: Tue, 02 Dec 2025 15:53:53 +0000
+Message-ID: <467019.c3602741092@nixpkgs.nixlore.dev>
+In-Reply-To: <467019@nixpkgs.nixlore.dev>
+References: <467019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467048#pullrequestreview-3530881641
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467019#issuecomment-3602741092
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-#### Review per https://github.com/NixOS/nixpkgs/tree/2d293cbfa5a793b4c50d17c05ef9e385b90edf6c/pkgs#package-updates
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-##### Reviewed points
+Command: `nixpkgs-review pr 467019`
+Commit: [`029091fc68f9552054665f96d69311affcf3ee83`](https://github.com/NixOS/nixpkgs/commit/029091fc68f9552054665f96d69311affcf3ee83) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/029091fc68f9552054665f96d69311affcf3ee83..pull/467019/head))
+Merge: [`42708fc21be0ce9ec9cc111b7dacb9927dc4273b`](https://github.com/NixOS/nixpkgs/commit/42708fc21be0ce9ec9cc111b7dacb9927dc4273b)
 
-Everything tested after cherry-picking onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/2d293cbfa5a793b4c50d17c05ef9e385b90edf6c):
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/19863617487
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on `x86_64-linux`
-- [x] executables tested on `x86_64-linux`
-- [x] any change of upstream are verified  (*none*)
-- [x] the motives for any special packaging choices are documented  (*none*)
-- [x] all depending packages build  (*none*)
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed  (*none*)
-- [x] patches that are remotely available are fetched rather than vendored  (*none*)
+---
+### `x86_64-linux`
 
-More: Tested with Plasma6/X11/Pulseaudio (unchecked means "not tested"):
+  :white_check_mark: 38 packages built:
 
-- [x] sidebar loads (albeit empty on my installation, cf. https://github.com/NixOS/nixpkgs/issues/344931 )
-- [x] audio is "collected" by zoom: microphone test shows amplitude and repeats the audio
-- [x] audio is produced: "Test speaker" generates audible ting-a-ling
-- [x] other participant's audio in video conference is audible
-- [x] other participants can hear me
-- [x] other participant's camera picture is received/shown
-- [x] other participants can see my camera picture
-- [x] other participant's screen share is received/shown
-- [x] other participants can see my screen sharing
-- [x] "Participants" dialog box is shown (cf. https://github.com/NixOS/nixpkgs/issues/116355 )
-- [ ] receiving an image via in-meeting chat is possible (cf. https://github.com/NixOS/nixpkgs/issues/452768 )
-- [x] settings dialog is shown/useable  (cf. https://github.com/NixOS/nixpkgs/pull/410244 )
-- [x] SSO works: Zoom starts Firefox, then Firefox calls back to Zoom after login, as usual
-- [x] reading team chat messages works
-- [x] writing team chat messages works
-- [ ] sidebar shows content
-- [ ] Pipewire
-- [ ] Wayland
-- [ ] xdg-desktop-portal (cf. https://github.com/NixOS/nixpkgs/issues/359533 )
-- [ ] Darwin
+- ocamlPackages.awa-mirage
+- ocamlPackages.carton
+- ocamlPackages.carton-git
+- ocamlPackages.carton-lwt
+- ocamlPackages.conduit-mirage
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.dns-client-mirage
+- ocamlPackages.dns-mirage
+- ocamlPackages.dns-resolver
+- ocamlPackages.dns-server
+- ocamlPackages.dns-stub
+- ocamlPackages.git
+- ocamlPackages.git-mirage
+- ocamlPackages.git-paf
+- ocamlPackages.git-unix
+- ocamlPackages.gluten-mirage
+- ocamlPackages.happy-eyeballs-mirage
+- ocamlPackages.http-mirage-client
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.letsencrypt-mirage
+- ocamlPackages.mimic
+- ocamlPackages.mimic-happy-eyeballs
+- ocamlPackages.mirage-console
+- ocamlPackages.mirage-flow
+- ocamlPackages.mirage-flow-combinators
+- ocamlPackages.mirage-flow-unix
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-protocols
+- ocamlPackages.paf
+- ocamlPackages.paf-cohttp
+- ocamlPackages.plotkicadsch
+- ocamlPackages.tcpip
+- ocamlPackages.tls-mirage
+- ocamlPackages.vchan
 
-##### Comments
+---
+### `aarch64-linux`
 
-In contrast to @r-ryantm's report, `zoom-us.tests` build/pass on my machine.
+  :white_check_mark: 38 packages built:
 
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+- ocamlPackages.awa-mirage
+- ocamlPackages.carton
+- ocamlPackages.carton-git
+- ocamlPackages.carton-lwt
+- ocamlPackages.conduit-mirage
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.dns-client-mirage
+- ocamlPackages.dns-mirage
+- ocamlPackages.dns-resolver
+- ocamlPackages.dns-server
+- ocamlPackages.dns-stub
+- ocamlPackages.git
+- ocamlPackages.git-mirage
+- ocamlPackages.git-paf
+- ocamlPackages.git-unix
+- ocamlPackages.gluten-mirage
+- ocamlPackages.happy-eyeballs-mirage
+- ocamlPackages.http-mirage-client
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.letsencrypt-mirage
+- ocamlPackages.mimic
+- ocamlPackages.mimic-happy-eyeballs
+- ocamlPackages.mirage-console
+- ocamlPackages.mirage-flow
+- ocamlPackages.mirage-flow-combinators
+- ocamlPackages.mirage-flow-unix
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-protocols
+- ocamlPackages.paf
+- ocamlPackages.paf-cohttp
+- ocamlPackages.plotkicadsch
+- ocamlPackages.tcpip
+- ocamlPackages.tls-mirage
+- ocamlPackages.vchan
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 38 packages built:
+
+- ocamlPackages.awa-mirage
+- ocamlPackages.carton
+- ocamlPackages.carton-git
+- ocamlPackages.carton-lwt
+- ocamlPackages.conduit-mirage
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.dns-client-mirage
+- ocamlPackages.dns-mirage
+- ocamlPackages.dns-resolver
+- ocamlPackages.dns-server
+- ocamlPackages.dns-stub
+- ocamlPackages.git
+- ocamlPackages.git-mirage
+- ocamlPackages.git-paf
+- ocamlPackages.git-unix
+- ocamlPackages.gluten-mirage
+- ocamlPackages.happy-eyeballs-mirage
+- ocamlPackages.http-mirage-client
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.letsencrypt-mirage
+- ocamlPackages.mimic
+- ocamlPackages.mimic-happy-eyeballs
+- ocamlPackages.mirage-console
+- ocamlPackages.mirage-flow
+- ocamlPackages.mirage-flow-combinators
+- ocamlPackages.mirage-flow-unix
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-protocols
+- ocamlPackages.paf
+- ocamlPackages.paf-cohttp
+- ocamlPackages.plotkicadsch
+- ocamlPackages.tcpip
+- ocamlPackages.tls-mirage
+- ocamlPackages.vchan
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 38 packages built:
+
+- ocamlPackages.awa-mirage
+- ocamlPackages.carton
+- ocamlPackages.carton-git
+- ocamlPackages.carton-lwt
+- ocamlPackages.conduit-mirage
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.dns-client-mirage
+- ocamlPackages.dns-mirage
+- ocamlPackages.dns-resolver
+- ocamlPackages.dns-server
+- ocamlPackages.dns-stub
+- ocamlPackages.git
+- ocamlPackages.git-mirage
+- ocamlPackages.git-paf
+- ocamlPackages.git-unix
+- ocamlPackages.gluten-mirage
+- ocamlPackages.happy-eyeballs-mirage
+- ocamlPackages.http-mirage-client
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.letsencrypt-mirage
+- ocamlPackages.mimic
+- ocamlPackages.mimic-happy-eyeballs
+- ocamlPackages.mirage-console
+- ocamlPackages.mirage-flow
+- ocamlPackages.mirage-flow-combinators
+- ocamlPackages.mirage-flow-unix
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-protocols
+- ocamlPackages.paf
+- ocamlPackages.paf-cohttp
+- ocamlPackages.plotkicadsch
+- ocamlPackages.tcpip
+- ocamlPackages.tls-mirage
+- ocamlPackages.vchan
