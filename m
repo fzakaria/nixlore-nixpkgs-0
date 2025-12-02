@@ -1,33 +1,31 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ledger-web: remove peterhoeg as maintainer
-Date: Tue, 02 Dec 2025 22:26:13 +0000
-Message-ID: <467294.patch.99fb8b732899@nixpkgs.nixlore.dev>
-In-Reply-To: <467294@nixpkgs.nixlore.dev>
-References: <467294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-11-17 -> 0-unstable-2025-11-28
+Date: Tue, 02 Dec 2025 22:28:10 +0000
+Message-ID: <467079.c3604219364@nixpkgs.nixlore.dev>
+In-Reply-To: <467079@nixpkgs.nixlore.dev>
+References: <467079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467294/commits/99fb8b732899d51297a594d3cc27bda2c70d1d1f
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467079#issuecomment-3604219364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/NixOS/nixpkgs/pull/466681#issuecomment-3598549721.
+@qubitnano wants to merge this PR.
 
-(cherry picked from commit 8e36bd1b438cff693eb7a278ce81e4f29981dc94)
----
- pkgs/by-name/le/ledger-web/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qubitnano is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/le/ledger-web/package.nix b/pkgs/by-name/le/ledger-web/package.nix
-index 7a088944fb26..21efff5a4e29 100644
---- a/pkgs/by-name/le/ledger-web/package.nix
-+++ b/pkgs/by-name/le/ledger-web/package.nix
-@@ -26,7 +26,6 @@ bundlerApp {
-     homepage = "https://github.com/peterkeen/ledger-web";
-     license = licenses.mit;
-     maintainers = with maintainers; [
--      peterhoeg
-       manveru
-       nicknovitski
-     ];
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
