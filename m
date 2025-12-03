@@ -1,31 +1,28 @@
-From: "7karni" <7karni@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/gradle: edit (split sentence)
-Date: Wed, 03 Dec 2025 12:15:26 +0000
-Message-ID: <467467.patch.e2841249077a@nixpkgs.nixlore.dev>
-In-Reply-To: <467467@nixpkgs.nixlore.dev>
-References: <467467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2025-11-01 -> 0-unstable-2025-11-28
+Date: Wed, 03 Dec 2025 12:17:46 +0000
+Message-ID: <467422.c3606591620@nixpkgs.nixlore.dev>
+In-Reply-To: <467422@nixpkgs.nixlore.dev>
+References: <467422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467467/commits/e2841249077a62501f3af5e7c4445068f356c289
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467422#issuecomment-3606591620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/gradle.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@arunoruto wants to merge this PR.
 
-diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
-index e2dc35b89190..8f3659d3dd6d 100644
---- a/doc/languages-frameworks/gradle.section.md
-+++ b/doc/languages-frameworks/gradle.section.md
-@@ -138,7 +138,7 @@ The update script does the following:
-   downstream, non-nixpkgs projects)
- - `data` - path to the dependencies lockfile (can be relative to the
-   package, can be absolute). In nixpkgs, it's discouraged to have the
--  lockfiles be named anything other than `deps.json`, consider creating
-+  lockfiles be named anything other than `deps.json`. Consider creating
-   subdirectories if your package requires multiple `deps.json` files.
- 
- ## Environment {#gradle-environment}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arunoruto is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
