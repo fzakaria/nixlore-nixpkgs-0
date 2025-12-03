@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fix cygwin build
-Date: Wed, 03 Dec 2025 17:56:52 +0000
-Message-ID: <467538.rc2586104267@nixpkgs.nixlore.dev>
-In-Reply-To: <467538@nixpkgs.nixlore.dev>
-References: <467538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 25.11.11 -> 25.12.1
+Date: Wed, 03 Dec 2025 17:57:05 +0000
+Message-ID: <467181.merged.1764784625@nixpkgs.nixlore.dev>
+In-Reply-To: <467181@nixpkgs.nixlore.dev>
+References: <467181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467538#discussion_r2586104267
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467181
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-> @@ -40,6 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        substituteInPlace \
-> +          blake3_impl.h \
-> +          blake3_dispatch.c \
-> +          --replace-fail 'defined(_WIN32)' '(defined(_WIN32) || defined(__CYGWIN__))'
-> +      ''
-> +    else
-> +      null;
-> +
-
-I think you meant to replace this with the explicit patch?
+Merged into release-25.11 as 169b8dbe414e32f5c34e8879f268e9d65cbf5d07.
