@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sqlite: Infinite recursion when cross compiling to aarch64-android
-Date: Tue, 02 Dec 2025 20:52:39 +0000
-Message-ID: <448874.closed.1764708759@nixpkgs.nixlore.dev>
-In-Reply-To: <448874@nixpkgs.nixlore.dev>
-References: <448874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.39.4 -> 5.0.0
+Date: Wed, 03 Dec 2025 08:47:53 +0000
+Message-ID: <448898.c3605712255@nixpkgs.nixlore.dev>
+In-Reply-To: <448898@nixpkgs.nixlore.dev>
+References: <448898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448874
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448898#issuecomment-3605712255
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/docker/compose/releases/tag/v5.0.0 released
