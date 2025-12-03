@@ -1,55 +1,41 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: =?utf-8?q?Juan_Pedro_Bol=C3=ADvar_Puente?= <raskolnikov@gnu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dracula-icon-theme: 0-unstable-2024-05-26 -> 0-unstable-2025-08-2
-Date: Wed, 03 Dec 2025 10:19:20 +0000
-Message-ID: <467430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dracula-icon-theme: 0-unstable-2024-05-26 -> 0-unstable-2025-08-2
+Date: Wed, 03 Dec 2025 10:19:21 +0000
+Message-ID: <467430.patch.a81273828ce3@nixpkgs.nixlore.dev>
+In-Reply-To: <467430@nixpkgs.nixlore.dev>
+References: <467430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467430/commits/a81273828ce3ceac92f6811fa15e5b8562394675
 X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade to latest Dracula icon theme. Adds missing folder icons and updates folder style.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dr/dracula-icon-theme/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467430
-base-commit: 8279f6e74ef05020c4d088008b679a7e6b36583a
+diff --git a/pkgs/by-name/dr/dracula-icon-theme/package.nix b/pkgs/by-name/dr/dracula-icon-theme/package.nix
+index 92441b185ed4..f82e4fa531ce 100644
+--- a/pkgs/by-name/dr/dracula-icon-theme/package.nix
++++ b/pkgs/by-name/dr/dracula-icon-theme/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "dracula-icon-theme";
+-  version = "0-unstable-2024-05-26";
++  version = "0-unstable-2025-08-2";
+ 
+   src = fetchFromGitHub {
+-    owner = "m4thewz";
+-    repo = "dracula-icons";
+-    rev = "6232e5217429a3ae6396c9e054f5338cecdbb7a5";
+-    hash = "sha256-u2cIUTLWYs8VIqg6ZAUyz0nmzuFAZC4oh7bE67+B1Vg=";
++    owner  = "m4thewz";
++    repo   = "dracula-icons";
++    rev    = "de2a8edd94608ba0ac4dcf5a187af0ffaa511ebc";
++    sha256 = "sha256-JUjC6oalD7teSzzdMqLTXn7eJTZQbPP/oDeLBC7bG6E=";
+   };
+ 
+   nativeBuildInputs = [
