@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lvm2: 2.03.35 -> 2.03.37
-Date: Wed, 03 Dec 2025 19:44:31 +0000
-Message-ID: <467577.reopened.1764791071@nixpkgs.nixlore.dev>
-In-Reply-To: <467577@nixpkgs.nixlore.dev>
-References: <467577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nginxMainline: 1.29.2 -> 1.29.3
+Date: Wed, 03 Dec 2025 19:45:39 +0000
+Message-ID: <467569.r3536657510@nixpkgs.nixlore.dev>
+In-Reply-To: <467569@nixpkgs.nixlore.dev>
+References: <467569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467577
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467569#pullrequestreview-3536657510
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
