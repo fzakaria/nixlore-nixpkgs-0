@@ -1,71 +1,51 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_google-cloud-sdk_537.0.0_=E2=86=92_548.0.0?=
-Date: Wed, 03 Dec 2025 10:31:34 +0000
-Message-ID: <467438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dysk: 3.4.0 -> 3.5.0
+Date: Wed, 03 Dec 2025 10:34:38 +0000
+Message-ID: <467149.c3606171589@nixpkgs.nixlore.dev>
+In-Reply-To: <467149@nixpkgs.nixlore.dev>
+References: <467149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467438
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467149#issuecomment-3606171589
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 467149`
+Commit: [`db9cb164a92c5e4f45d9ea03960f0f984c449672`](https://github.com/NixOS/nixpkgs/commit/db9cb164a92c5e4f45d9ea03960f0f984c449672) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db9cb164a92c5e4f45d9ea03960f0f984c449672..pull/467149/head))
+Merge: [`59fab49fd145c0b410eda7c37d42722975cdc006`](https://github.com/NixOS/nixpkgs/commit/59fab49fd145c0b410eda7c37d42722975cdc006)
 
-google-cloud-sdk
-
-### Upstream version
-
-548.0.0
-
-### Nixpkgs version
-
-437.0.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-https://cloud.google.com/sdk/docs/install-sdk#latest-version
-
-### Notify maintainers
-
-
-Hi dear maintainers !
-
-I tried to use you script update.sh to generate the MR my self, but the version reported is 207 and not 548.
-How can I help here? 
-
-@iAmMrinal0 
-@marcusramberg 
-@pradyuman 
-@stephenmw 
-@zimbatm 
-@ryan4yin 
+Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/19890472471
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- dysk
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/467438
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dysk
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dysk
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dysk
