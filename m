@@ -1,17 +1,15 @@
-From: "sghng" <sghng@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] typ2docx: init at 0.8.0; python3Packages.{saxonche, pdfservices-sdk}: init
-Date: Wed, 03 Dec 2025 05:11:39 +0000
-Message-ID: <467150.c3605116329@nixpkgs.nixlore.dev>
-In-Reply-To: <467150@nixpkgs.nixlore.dev>
-References: <467150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apptainer: 1.4.4 -> 1.4.5; singularity: 4.3.4 -> 4.3.5
+Date: Wed, 03 Dec 2025 05:14:09 +0000
+Message-ID: <467250.merged.1764738849@nixpkgs.nixlore.dev>
+In-Reply-To: <467250@nixpkgs.nixlore.dev>
+References: <467250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467150#issuecomment-3605116329
-X-GitHub-Login: sghng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467250
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HHR2020 I have a feeling that it's because we didn't do the inclusion of lock file in the appropriate way. The whole point of Nix is about reproducibility, there's no way that CI is "stricter" (everything should be strict).
-
-Maybe you should do search for examples on how other packages are doing this kind of patching/additional file inclusion? I LLM gave me some hints but I'm not sure if they are valid.
+Merged into master as 780a7914f8a678ca99800fcfd5a0872bf6fd6211.
