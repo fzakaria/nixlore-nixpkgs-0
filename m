@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/chrony: do not require CAP_SYS_TIME when not controlling system clock
-Date: Wed, 03 Dec 2025 01:15:03 +0000
-Message-ID: <443011.c3604616769@nixpkgs.nixlore.dev>
-In-Reply-To: <443011@nixpkgs.nixlore.dev>
-References: <443011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: build from source
+Date: Wed, 03 Dec 2025 06:51:12 +0000
+Message-ID: <442910.c3605353541@nixpkgs.nixlore.dev>
+In-Reply-To: <442910@nixpkgs.nixlore.dev>
+References: <442910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443011#issuecomment-3604616769
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#issuecomment-3605353541
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467336
+Just noticed building the user manual PDF fails and an empty file is generated, so it still passes.
