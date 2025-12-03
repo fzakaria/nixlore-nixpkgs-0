@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa: don't apply autoPatchelfHook on darwin
-Date: Wed, 03 Dec 2025 09:29:38 +0000
-Message-ID: <464391.c3605894702@nixpkgs.nixlore.dev>
-In-Reply-To: <464391@nixpkgs.nixlore.dev>
-References: <464391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixinsight: 1.8.9-3-20240625 -> 1.9.3-20250402
+Date: Wed, 03 Dec 2025 10:31:25 +0000
+Message-ID: <464270.merged.1764757885@nixpkgs.nixlore.dev>
+In-Reply-To: <464270@nixpkgs.nixlore.dev>
+References: <464270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464391#issuecomment-3605894702
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464270
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even with this PR, `sherpa` remains marked as broken and it won't build even when override it, erroring out on the `patchelf` command pointed out above (on aarch64-darwin).
+Merged into master as 4f63c05ccc1b213a2318b93a4dfbf351a57bcdaa.
