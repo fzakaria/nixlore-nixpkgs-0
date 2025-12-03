@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weconnect-mqtt: 0.49.4 -> 0.49.5
-Date: Wed, 03 Dec 2025 20:57:06 +0000
-Message-ID: <467510.merged.1764795426@nixpkgs.nixlore.dev>
-In-Reply-To: <467510@nixpkgs.nixlore.dev>
-References: <467510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rocq-prover.vsrocq: 2.3.2 -> 2.3.4
+Date: Wed, 03 Dec 2025 20:59:40 +0000
+Message-ID: <467514.merged.1764795580@nixpkgs.nixlore.dev>
+In-Reply-To: <467514@nixpkgs.nixlore.dev>
+References: <467514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467514
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a263b078cd115034c451810575afabb99f389126.
+Merged into master as ebc94f855ef25347c314258c10393a92794e7ab9.
