@@ -1,15 +1,16 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: fix shell session outputs being piped to syslog
-Date: Sun, 23 Nov 2025 10:19:03 +0000
-Message-ID: <427541.c3567794018@nixpkgs.nixlore.dev>
-In-Reply-To: <427541@nixpkgs.nixlore.dev>
-References: <427541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hue-cli: move to by-name
+Date: Wed, 03 Dec 2025 01:20:38 +0000
+Message-ID: <427498.c3604628658@nixpkgs.nixlore.dev>
+In-Reply-To: <427498@nixpkgs.nixlore.dev>
+References: <427498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#issuecomment-3567794018
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427498#issuecomment-3604628658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan to pick this up again after 25.11 has landed.
+Successfully created backport PR for `release-25.05`:
+- #467338
