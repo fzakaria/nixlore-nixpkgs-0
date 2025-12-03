@@ -1,27 +1,15 @@
-From: "joncorv" <joncorv@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmrs-gui: init at 1.5.1
-Date: Wed, 03 Dec 2025 06:12:38 +0000
-Message-ID: <467311.rc2583773969@nixpkgs.nixlore.dev>
-In-Reply-To: <467311.rc2583581507@nixpkgs.nixlore.dev>
-References: <467311@nixpkgs.nixlore.dev> <467311.rc2583581507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyspelling: 2.12 -> 2.12.1
+Date: Wed, 03 Dec 2025 06:13:41 +0000
+Message-ID: <467360.merged.1764742421@nixpkgs.nixlore.dev>
+In-Reply-To: <467360@nixpkgs.nixlore.dev>
+References: <467360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467311#discussion_r2583773969
-X-GitHub-Login: joncorv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467360
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmrs/package.nix b/pkgs/by-name/nm/nmrs/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    wayland
-> +    glib
-> +    gobject-introspection
-> +    gtk4
-> +    libadwaita
-> +  ];
-> +
-> +  doCheck = false;
-
-ok great --- thanks. I'll put that through its paces.
+Merged into master as 73ad121b734ea90e4ab20e560133edfd44a2f256.
