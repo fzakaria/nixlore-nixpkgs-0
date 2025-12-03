@@ -1,37 +1,21 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xnviewmp: 1.9.5 -> 1.9.7
-Date: Wed, 03 Dec 2025 21:54:51 +0000
-Message-ID: <467620.patch.26d322742a87@nixpkgs.nixlore.dev>
-In-Reply-To: <467620@nixpkgs.nixlore.dev>
-References: <467620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uv: 0.9.14 -> 0.9.15
+Date: Wed, 03 Dec 2025 21:56:44 +0000
+Message-ID: <467621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467620/commits/26d322742a87bbc53c933fa07a4e10f8823565d5
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.xnview.com/mantisbt/changelog_page.php
----
- pkgs/by-name/xn/xnviewmp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #467554.
 
-diff --git a/pkgs/by-name/xn/xnviewmp/package.nix b/pkgs/by-name/xn/xnviewmp/package.nix
-index 2e004a88dac2..895c6f39b58c 100644
---- a/pkgs/by-name/xn/xnviewmp/package.nix
-+++ b/pkgs/by-name/xn/xnviewmp/package.nix
-@@ -25,11 +25,11 @@ let
- in
- appimageTools.wrapType2 rec {
-   pname = "xnviewmp";
--  version = "1.9.5";
-+  version = "1.9.7";
- 
-   src = fetchurl {
-     url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.17-x86_64.AppImage";
--    hash = "sha256-flLFyl4c0+kaQyXXzCpK/uSQ4tvRBUEYSgC4wqf4QMw=";
-+    hash = "sha256-PUV46AmzFBtBh361dS84rtZM5N7mKBG9aLkoyvz16R0=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467621
+base-commit: 65a10e89a08a590d42b4432a5c453e95c4d3def3
