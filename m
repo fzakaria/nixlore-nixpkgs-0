@@ -1,19 +1,15 @@
-From: "xavwe" <xavwe@users.noreply.github.com>
+From: "aguirre-matteo" <aguirre-matteo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibrePlugins.epubmerge: init at 3.2.0
-Date: Sat, 29 Nov 2025 21:12:23 +0000
-Message-ID: <435104.c3591942404@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 12:38:57 +0000
+Message-ID: <435104.c3606667497@nixpkgs.nixlore.dev>
 In-Reply-To: <435104@nixpkgs.nixlore.dev>
 References: <435104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435104#issuecomment-3591942404
-X-GitHub-Login: xavwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435104#issuecomment-3606667497
+X-GitHub-Login: aguirre-matteo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your message! I just researched  but never used `symlinkJoin` ([docs](https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-symlinkJoin)).
-It depends on the home manager implementation in which way we package it… 
-Unfortunately the [issue](https://github.com/nix-community/home-manager/issues/6171) is currently stale…
-
-@aguirre-matteo It seems like you were trying to implement it. Do you plan to use symlinkJoin. If you do I will update the pr…
+Sorry for the late reply. Yeah, @ambroisie is right, it would be easier if we name the zip file as `${pname}.zip`. Still, I'm not quite sure if we could use `symlinkJoin` in this case, because plugins store their logs and settings in `/plugins`, so if we do `xdg.configFile."calibre/plugins".source = lib.symlinkJoin { paths = cfg.plugins; };` then users won't be able to set the plugins settings in the GUI plus the risk of Calibre crashing since the `/nix` filesystem is read-only.
