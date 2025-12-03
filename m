@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "langfingaz" <langfingaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] summon: 0.10.8 -> 0.10.9
-Date: Wed, 03 Dec 2025 09:14:21 +0000
-Message-ID: <465696.merged.1764753261@nixpkgs.nixlore.dev>
-In-Reply-To: <465696@nixpkgs.nixlore.dev>
-References: <465696@nixpkgs.nixlore.dev>
+Subject: Re: nixos/syncthing: 25.11 database migration race condition
+Date: Wed, 03 Dec 2025 12:32:27 +0000
+Message-ID: <465573.c3606644267@nixpkgs.nixlore.dev>
+In-Reply-To: <465573@nixpkgs.nixlore.dev>
+References: <465573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465696
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465573#issuecomment-3606644267
+X-GitHub-Login: langfingaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85955018a394f50fd1ffb096a19499d82948b3aa.
+Thanks for sharing your script. I changed the `API_KEY` line to use the `configDir` option. With that it worked for me as well.
+
+```shell
+API_KEY=$(${pkgs.libxml2}/bin/xmllint --xpath 'string(configuration/gui/apikey)' ${config.services.syncthing.configDir}/config.xml)
+
+```
