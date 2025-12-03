@@ -1,37 +1,25 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/impure-overlays.nix: must be functions
-Date: Wed, 03 Dec 2025 16:02:31 +0000
-Message-ID: <467521.patch.e56305843542@nixpkgs.nixlore.dev>
-In-Reply-To: <467521@nixpkgs.nixlore.dev>
-References: <467521@nixpkgs.nixlore.dev>
+Subject: nixosTest no longer evaluates in 25.11
+Date: Wed, 03 Dec 2025 16:04:38 +0000
+Message-ID: <467522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467521/commits/e56305843542d61ca5b129151a0dc75b58c445ad
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467522
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-followup to #466860
+As of 25.11, `pkgs.nixosTest` shows the error:
+```
+       error: 'nixosTest' has been renamed to/replaced by 'testers.nixosTest'
+```
+When I change the code from `pkgs.nixosTest` to `pkgs.testers.nixosTest`, I see:
+```
+       error: Module `:anon-8:anon-1' has an unsupported attribute `_prefix'. This is caused by introducing a top-level `config' or `options' attribute. Add configuration attributes immediately on the top level instead, or move all of them (namely: _prefix documentation lib specialArgs) into the explicit `config' attribute.
+```
 
-(cherry picked from commit 6264db5dddf34306f84ad066f94a191a32112746)
+I've seen this error before, when indeed I had done what the error suggests, but that's not the case this time.
+
 ---
- pkgs/top-level/impure-overlays.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/impure-overlays.nix b/pkgs/top-level/impure-overlays.nix
-index a46571d08840..3d0c6831b919 100644
---- a/pkgs/top-level/impure-overlays.nix
-+++ b/pkgs/top-level/impure-overlays.nix
-@@ -38,7 +38,10 @@ let
-       )
-     else
-       # it's a file, so the result is the contents of the file itself
--      [ (import path) ];
-+      let
-+        overlay = import path;
-+      in
-+      if builtins.isFunction overlay then [ overlay ] else overlay;
- in
- if pathOverlays != "" && builtins.pathExists pathOverlays then
-   overlays pathOverlays
+GitHub: https://github.com/NixOS/nixpkgs/issues/467522
