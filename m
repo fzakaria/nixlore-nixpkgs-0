@@ -1,8 +1,8 @@
 From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
-Date: Wed, 03 Dec 2025 21:13:32 +0000
-Message-ID: <465963.closed.1764796412@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 21:13:37 +0000
+Message-ID: <465963.reopened.1764796417@nixpkgs.nixlore.dev>
 In-Reply-To: <465963@nixpkgs.nixlore.dev>
 References: <465963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
