@@ -1,19 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tamarin-prover: add patch to allow maude 3.5.1
-Date: Wed, 03 Dec 2025 16:52:50 +0000
-Message-ID: <467234.r3536037528@nixpkgs.nixlore.dev>
-In-Reply-To: <467234@nixpkgs.nixlore.dev>
-References: <467234@nixpkgs.nixlore.dev>
+Subject: Re: nixosTest no longer evaluates in 25.11
+Date: Wed, 03 Dec 2025 16:52:54 +0000
+Message-ID: <467522.c3607822680@nixpkgs.nixlore.dev>
+In-Reply-To: <467522@nixpkgs.nixlore.dev>
+References: <467522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467234#pullrequestreview-3536037528
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467522#issuecomment-3607822680
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Here is clean repro: https://github.com/NorfairKing/bevel/pull/11
 
-Thank you!
+```
+nix build github:NorfairKing/bevel/nixos-25.11#checks.x86_64-linux.nixos-module-test 
+```
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Here are the logs:
+
+```
+https://staging.nix-ci.com/gh:NorfairKing:bevel/nixos-25.11/b4de00398516d9838dd69337299bc00e7131d02d/caa2ef37-ca91-4446-b67e-d6098708bb8c
+```
