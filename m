@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubetui: 1.10.1 -> 1.10.2
-Date: Wed, 03 Dec 2025 06:22:10 +0000
-Message-ID: <466496.merged.1764742930@nixpkgs.nixlore.dev>
-In-Reply-To: <466496@nixpkgs.nixlore.dev>
-References: <466496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: 1.5.7 -> 1.5.8
+Date: Wed, 03 Dec 2025 06:23:54 +0000
+Message-ID: <466337.merged.1764743034@nixpkgs.nixlore.dev>
+In-Reply-To: <466337@nixpkgs.nixlore.dev>
+References: <466337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466337
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ff30dea2fd667052f22d8f73e0b33531de85b2.
+Merged into master as f04b31f59ec7a73bd4416e816be1647b9600d134.
