@@ -1,57 +1,66 @@
-From: "emaiax" <emaiax@users.noreply.github.com>
+From: "Eduardo Maia" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] prometheus-fastcom-exporter: init module
-Date: Wed, 03 Dec 2025 02:09:11 +0000
-Message-ID: <467350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fastcom-exporter: init module at 1.3.3
+Date: Wed, 03 Dec 2025 02:09:12 +0000
+Message-ID: <467350.patch.f2d4f6fde46b@nixpkgs.nixlore.dev>
+In-Reply-To: <467350@nixpkgs.nixlore.dev>
+References: <467350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467350/commits/f2d4f6fde46b0e22cfc7ccf928db548248716af7
 X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces the `prometheus-fastcom-exporter` package and nixos module for configuring the Prometheus fastcom-exporter. This enables monitoring of network speed metrics via Prometheus using Fast.com.
-
-ref: https://github.com/caarlos0/fastcom-exporter
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adds new package `prometheus-fastcom-exporter` that exports Fast.com speedtest results as Prometheus metrics
 ---
+ .../prometheus-fastcom-exporter/package.nix   | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467350
-base-commit: f0dadbf3f06b8ddb5bd4da08f4a78f5230849d55
+diff --git a/pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix b/pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix
+new file mode 100644
+index 000000000000..aa2800b142df
+--- /dev/null
++++ b/pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix
+@@ -0,0 +1,40 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++  nixosTests,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "prometheus-fastcom-exporter";
++  version = "1.3.3";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "caarlos0";
++    repo = "fastcom-exporter";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-fWHEAhdkNGGPvUybanaaUJu4vZ2iwIgOcoU8iHRTrI4=";
++  };
++
++  vendorHash = "sha256-B7Wc1htpXN7yRoKTEEWvfH8QST52ZfgHLBZPfBSTsD0=";
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) fastcom; };
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.builtBy=nixpkgs"
++    "-X main.commit=unknown"
++    "-X main.date=unknown"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  meta = {
++    homepage = "https://github.com/caarlos0/fastcom-exporter";
++    description = "Exports Fast.com speedtest results as prometheus metrics";
++    mainProgram = "fastcom-exporter";
++    maintainers = with lib.maintainers; [ emaiax ];
++    license = lib.licenses.asl20;
++  };
++})
