@@ -1,53 +1,15 @@
-From: "networkException" <git@nwex.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lasuite-docs-collaboration-server: 3.6.0 -> 4.0.0
-Date: Wed, 03 Dec 2025 00:20:57 +0000
-Message-ID: <467321.patch.68d5fd3050f7@nixpkgs.nixlore.dev>
-In-Reply-To: <467321@nixpkgs.nixlore.dev>
-References: <467321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.django_4: 4.2.26 -> 4.2.27
+Date: Wed, 03 Dec 2025 00:21:03 +0000
+Message-ID: <467191.merged.1764721263@nixpkgs.nixlore.dev>
+In-Reply-To: <467191@nixpkgs.nixlore.dev>
+References: <467191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467321/commits/68d5fd3050f7b1ef02330b562d3cac62f7ada302
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467191
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/suitenumerique/docs/releases/tag/v3.7.0
-https://github.com/suitenumerique/docs/releases/tag/v3.8.0
-https://github.com/suitenumerique/docs/releases/tag/v3.8.1
-https://github.com/suitenumerique/docs/releases/tag/v3.8.2
-https://github.com/suitenumerique/docs/releases/tag/v3.9.0
-https://github.com/suitenumerique/docs/releases/tag/v4.0.0
-(cherry picked from commit ca49d25259abefeb11db75c2ffb4e962f9ef0cb3)
----
- .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-index 4aec5a19498f..9cfd59498482 100644
---- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -13,20 +13,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lasuite-docs-collaboration-server";
--  version = "3.6.0";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${version}";
--    hash = "sha256-8bD+rBEN0GEQz3tiPEQYmf/mpijPefFmQchGhYkVBVY=";
-+    hash = "sha256-rhbS6NYk8sZmtrNpKJrm24vOwAJGEDVS9fpFWuyvPGA=";
-   };
- 
-   sourceRoot = "source/src/frontend";
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/src/frontend/yarn.lock";
--    hash = "sha256-b4JBjJUB1i9jYSy+RFkXKmq6rzp28xHLdPNSH0QO1Ek=";
-+    hash = "sha256-ZMeLHpwM0yZvYmA/HSuWbcdqxOH707NNzXppEzV2wEw=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging-25.11 as 33600f8709a9f6a3840d5a35754908097308551b.
