@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycync: 0.4.3 -> 0.5.0
-Date: Wed, 03 Dec 2025 04:25:17 +0000
-Message-ID: <467367.merged.1764735917@nixpkgs.nixlore.dev>
-In-Reply-To: <467367@nixpkgs.nixlore.dev>
-References: <467367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltatouch: 2.22.0 -> 2.25.1
+Date: Wed, 03 Dec 2025 04:25:33 +0000
+Message-ID: <467268.merged.1764735933@nixpkgs.nixlore.dev>
+In-Reply-To: <467268@nixpkgs.nixlore.dev>
+References: <467268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467268
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac90f767e76ad3d6e9d54a7f8ba0d38ff09b694.
+Merged into master as f2b30173471d502be64b52c79b10882bb6cfcc9e.
