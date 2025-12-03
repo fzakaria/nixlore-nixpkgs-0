@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: 0.9.14 -> 0.9.15
-Date: Wed, 03 Dec 2025 21:56:07 +0000
-Message-ID: <467554.merged.1764798967@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 21:56:45 +0000
+Message-ID: <467554.c3609011186@nixpkgs.nixlore.dev>
 In-Reply-To: <467554@nixpkgs.nixlore.dev>
 References: <467554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467554
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467554#issuecomment-3609011186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78a51b69699c3f6b366dc5c2fb62a567b8334459.
+Successfully created backport PR for `release-25.11`:
+- #467621
