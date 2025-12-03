@@ -1,27 +1,16 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "dunderrrrrr" <dunderrrrrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-checker: 0.2.8 -> 0.2.10
-Date: Tue, 02 Dec 2025 23:15:53 +0000
-Message-ID: <465752.c3604343487@nixpkgs.nixlore.dev>
-In-Reply-To: <465752@nixpkgs.nixlore.dev>
-References: <465752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.htpy: init 25.12.0
+Date: Wed, 03 Dec 2025 07:35:48 +0000
+Message-ID: <465708.c3605475934@nixpkgs.nixlore.dev>
+In-Reply-To: <465708@nixpkgs.nixlore.dev>
+References: <465708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465752#issuecomment-3604343487
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465708#issuecomment-3605475934
+X-GitHub-Login: dunderrrrrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465752`
-Commit: `d5fe3b644bf980bb375a49fb07b49a5a36523389`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flake-checker
+@acid-bong there's a newer version of htpy now so I have updated the PR. 
+is there anything else that needs to be done here or are we just waiting for @natsukium to review?
