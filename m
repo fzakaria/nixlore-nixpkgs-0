@@ -1,22 +1,21 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC beta 9
-Date: Wed, 03 Dec 2025 18:54:45 +0000
-Message-ID: <467552.c3608332570@nixpkgs.nixlore.dev>
-In-Reply-To: <467552@nixpkgs.nixlore.dev>
-References: <467552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] htb-toolkit: 0-unstable-2025-03-15 -> 0-unstable-2025-08-12
+Date: Wed, 03 Dec 2025 18:54:55 +0000
+Message-ID: <467555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467552#issuecomment-3608332570
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of running the following command, haven't built anything yet. Hence in draft state.
-```
-$ nix-shell maintainers/scripts/update.nix \
-    --argstr skip-prompt true \
-    --argstr max-workers 50 \
-    --argstr keep-going true \
-    --arg predicate '(path: pkg: let lib = import <nixpkgs/lib>; in lib.lists.elem lib.teams.cosmic (pkg.meta.teams or []))'
-```
+Bot-based backport to `release-25.11`, triggered by a label in #436749.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467555
+base-commit: 5b312a6495bbfc1bd8f68a47571bb62919165623
