@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydyf: 0.11.0 -> 0.12.1
-Date: Wed, 03 Dec 2025 19:02:15 +0000
-Message-ID: <467558.patch.c4b7d04a3353@nixpkgs.nixlore.dev>
-In-Reply-To: <467558@nixpkgs.nixlore.dev>
-References: <467558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] audiobookshelf: 2.30.0 -> 2.31.0
+Date: Wed, 03 Dec 2025 19:04:04 +0000
+Message-ID: <467559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467558/commits/c4b7d04a3353363cdc1761c887099ffe2aa3eb3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydyf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #467548.
 
-diff --git a/pkgs/development/python-modules/pydyf/default.nix b/pkgs/development/python-modules/pydyf/default.nix
-index 8f9b12f17c0a..47b3a3e2fd4c 100644
---- a/pkgs/development/python-modules/pydyf/default.nix
-+++ b/pkgs/development/python-modules/pydyf/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydyf";
--  version = "0.11.0";
-+  version = "0.12.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OU3d9hnMqdDFVxXjxV6hIam/nLx4DNwSAaJCeRe4a2Q=";
-+    hash = "sha256-+9fnWVQaxyXCnFBmEgA945Mkm5QxDqeK5Eyx0EsiAJU=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467559
+base-commit: fd5362438af41da3bf6bfeec2e941f251fc00496
