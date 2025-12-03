@@ -1,16 +1,18 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.05] chromium,chromedriver: 142.0.7444.175 -> 143.0.7499.40
-Date: Wed, 03 Dec 2025 13:43:48 +0000
-Message-ID: <467299.r3535116322@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 13:44:29 +0000
+Message-ID: <467299.r3535119129@nixpkgs.nixlore.dev>
 In-Reply-To: <467299@nixpkgs.nixlore.dev>
 References: <467299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467299#pullrequestreview-3535116322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467299#pullrequestreview-3535119129
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ~~~shellSession
 $ nix-build -A nixosTests.chromium
@@ -59,3 +61,5 @@ Commit: `a9acdeb945eec2ea9ab7ee3a8c6b8d77fb00e315`
 - undetected-chromedriver
 - vhs
 - wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
