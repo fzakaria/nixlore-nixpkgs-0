@@ -1,17 +1,27 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-confinement: Fix with template units
-Date: Wed, 03 Dec 2025 14:23:26 +0000
-Message-ID: <464709.c3607111628@nixpkgs.nixlore.dev>
-In-Reply-To: <464709@nixpkgs.nixlore.dev>
-References: <464709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
+Date: Wed, 03 Dec 2025 14:49:15 +0000
+Message-ID: <464965.rc2585424498@nixpkgs.nixlore.dev>
+In-Reply-To: <464965.rc2572960044@nixpkgs.nixlore.dev>
+References: <464965@nixpkgs.nixlore.dev> <464965.rc2572960044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464709#issuecomment-3607111628
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#discussion_r2585424498
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I compared the tests and I think the difference between them is that my initial test has the 1st client exit before the 2nd client calls fortune. Your test has all clients call fortune, and only then do they all exit.
+> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+> @@ -306,19 +331,26 @@ stdenv.mkDerivation rec {
+> [...]
+>        patchelf --replace-needed libjpeg.so.8 libjpeg.so $fname
+>      done
+> +
+> +    # 25.08.0+ bundles webkit2gtk 4.0
+> +    find $out/opt/citrix-icaclient/usr/lib -name "libwebkit2gtk-4.0.so.*" | while read -r fname; do
+> +      # lib needs libjpeg.so.8, but nixpkgs provides libjpeg.so.9
+> +      patchelf --replace-needed libjpeg.so.8 libjpeg.so $fname
+> +    done
 
-You're right, that is the one thing I overlooked in my implementation. Thanks! Will update the test later today.
+Used `libjpeg8` now, it at least starts up now.
