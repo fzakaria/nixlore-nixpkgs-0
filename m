@@ -1,19 +1,15 @@
-From: "rouven0" <rouven0@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-icon-theme: 0-unstable-2024-05-26 -> 0-unstable-2025-08-2
-Date: Wed, 03 Dec 2025 13:05:03 +0000
-Message-ID: <467430.r3534949042@nixpkgs.nixlore.dev>
-In-Reply-To: <467430@nixpkgs.nixlore.dev>
-References: <467430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] apptainer: 1.4.3 -> 1.4.4
+Date: Wed, 03 Dec 2025 13:05:32 +0000
+Message-ID: <467468.c3606765275@nixpkgs.nixlore.dev>
+In-Reply-To: <467468@nixpkgs.nixlore.dev>
+References: <467468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467430#pullrequestreview-3534949042
-X-GitHub-Login: rouven0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467468#issuecomment-3606765275
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: rouven0 <rouven0@users.noreply.github.com>
+The reported image build failure on aarch64-linux is due to nixpkgs-review-gha's aarch64-linux builder not supporting kvm build.
