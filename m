@@ -1,8 +1,8 @@
 From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] pixieditor: 2.0.1.14 -> 2.0.1.18, add updateScript
-Date: Wed, 03 Dec 2025 14:59:58 +0000
-Message-ID: <461631.closed.1764773998@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 15:00:02 +0000
+Message-ID: <461631.reopened.1764774002@nixpkgs.nixlore.dev>
 In-Reply-To: <461631@nixpkgs.nixlore.dev>
 References: <461631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
