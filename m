@@ -1,19 +1,24 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdf: 0.4.3 -> 0.5.0
-Date: Wed, 03 Dec 2025 11:50:30 +0000
-Message-ID: <467405.r3534685554@nixpkgs.nixlore.dev>
-In-Reply-To: <467405@nixpkgs.nixlore.dev>
-References: <467405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptables: add tests
+Date: Wed, 03 Dec 2025 11:50:40 +0000
+Message-ID: <467255.rc2584809843@nixpkgs.nixlore.dev>
+In-Reply-To: <467255.rc2583533926@nixpkgs.nixlore.dev>
+References: <467255@nixpkgs.nixlore.dev> <467255.rc2583533926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467405#pullrequestreview-3534685554
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467255#discussion_r2584809843
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+> @@ -86,6 +101,62 @@ stdenv.mkDerivation rec {
+>        url = "https://git.netfilter.org/iptables";
+>        rev-prefix = "v";
+>      };
+> +
+> +    # Tests are run in a VM because they require access to the kernel (to modify rule chains)
+> +    tests.withCheck = vmTools.runInLinuxVM (
 
-Tested on aarch64 macos and x86_64 linux. It seems to run well on pdfs. LGTM
-
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+Oh, I see, that is a hack I've not noticed
