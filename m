@@ -1,17 +1,27 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevia: init at 0.51.0
-Date: Wed, 03 Dec 2025 17:14:06 +0000
-Message-ID: <466897.c3607916296@nixpkgs.nixlore.dev>
-In-Reply-To: <466897@nixpkgs.nixlore.dev>
-References: <466897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland-satellite: 0.7 -> 0.8
+Date: Wed, 03 Dec 2025 17:32:55 +0000
+Message-ID: <466734.c3607998481@nixpkgs.nixlore.dev>
+In-Reply-To: <466734@nixpkgs.nixlore.dev>
+References: <466734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466897#issuecomment-3607916296
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466734#issuecomment-3607998481
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/c7883f5e-af2d-4f67-8563-2313a9bea4a7
+## `nixpkgs-review` result
 
-@MatthewCroughan Stevia works now after adding wrapGAppsHook3 :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466734`
+Commit: `31e0e38dc6b42a7237fef908a5bf55e4b9e11805`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xwayland-satellite
