@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mathpix-snipping-tool: 03.00.0072 -> 03.00.0138
-Date: Tue, 02 Dec 2025 19:29:16 +0000
-Message-ID: <456760.merged.1764703756@nixpkgs.nixlore.dev>
-In-Reply-To: <456760@nixpkgs.nixlore.dev>
-References: <456760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.4.3 -> 1.4.4
+Date: Wed, 03 Dec 2025 12:30:34 +0000
+Message-ID: <456808.c3606637411@nixpkgs.nixlore.dev>
+In-Reply-To: <456808@nixpkgs.nixlore.dev>
+References: <456808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456760
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456808#issuecomment-3606637411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec3eddc130085d35e7345bdc930a6bd73181edf7.
+Successfully created backport PR for `release-25.05`:
+- #467468
