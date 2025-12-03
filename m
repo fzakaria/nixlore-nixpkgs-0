@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-kms-plugin: 0.15.1 -> 0.15.2
-Date: Wed, 03 Dec 2025 20:45:41 +0000
-Message-ID: <467404.merged.1764794741@nixpkgs.nixlore.dev>
-In-Reply-To: <467404@nixpkgs.nixlore.dev>
-References: <467404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sharkiq: 1.4.2 -> 1.4.3
+Date: Wed, 03 Dec 2025 20:46:24 +0000
+Message-ID: <467461.r3536863350@nixpkgs.nixlore.dev>
+In-Reply-To: <467461@nixpkgs.nixlore.dev>
+References: <467461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467461#pullrequestreview-3536863350
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89fe2417df99182549c1fc02cc53560a1c4536b3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
