@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcoap: 4.3.5 -> 4.3.5a
-Date: Wed, 03 Dec 2025 08:13:00 +0000
-Message-ID: <465809.c3605589455@nixpkgs.nixlore.dev>
-In-Reply-To: <465809@nixpkgs.nixlore.dev>
-References: <465809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce: 3.7.0 -> 3.7.1
+Date: Wed, 03 Dec 2025 09:12:51 +0000
+Message-ID: <466044.merged.1764753171@nixpkgs.nixlore.dev>
+In-Reply-To: <466044@nixpkgs.nixlore.dev>
+References: <466044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465809#issuecomment-3605589455
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466044
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467400
+Merged into master as a06517a0e588c229171af5393f4545650d2471dc.
