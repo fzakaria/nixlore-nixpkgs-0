@@ -2,30 +2,30 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cmake-format: migrate to by-name
 Date: Wed, 03 Dec 2025 23:20:32 +0000
-Message-ID: <467640.rc2586912725@nixpkgs.nixlore.dev>
+Message-ID: <467640.rc2586912737@nixpkgs.nixlore.dev>
 In-Reply-To: <467640.patch.eff08feb684a@nixpkgs.nixlore.dev>
 References: <467640@nixpkgs.nixlore.dev> <467640.patch.eff08feb684a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467640#discussion_r2586912725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467640#discussion_r2586912737
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cm/cmake-format/package.nix b/pkgs/by-name/cm/cmake-format/package.nix
-> @@ -1,29 +1,22 @@
+> @@ -34,12 +27,11 @@ buildPythonApplication rec {
 > [...]
->    version = "0.6.13";
->    # The source distribution does not build because of missing files.
->    format = "wheel";
->  
->    src = fetchPypi {
->      inherit version format;
-> -    python = "py3";
->      pname = "cmakelang";
+> +  meta = {
+>      description = "Source code formatter for cmake listfiles";
+>      homepage = "https://github.com/cheshirekow/cmake_format";
+> -    license = licenses.gpl3;
+> -    maintainers = [ maintainers.tobim ];
+> +    license = lib.licenses.gpl3;
+> +    maintainers = with lib.maintainers; [ tobim ];
+>      mainProgram = "cmake-format";
 
-The `python` attribute was removed from `fetchPypi`, but it's necessary for wheel format fetches. Without it, fetchPypi may not correctly construct the download URL for the platform-specific wheel. Add back `python = "py3";` to ensure the correct wheel is fetched.
+[nitpick] The `platforms` attribute was removed from meta. While `platforms.all` is often the default, it's better to be explicit about platform support, especially when migrating packages. Consider adding `platforms = lib.platforms.all;` to maintain consistency with the original definition.
 ```suggestion
-    pname = "cmakelang";
-    python = "py3";
+    mainProgram = "cmake-format";
+    platforms = lib.platforms.all;
 ```
