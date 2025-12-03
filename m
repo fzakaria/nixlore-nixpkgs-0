@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flow-state: init at 1.0.3
-Date: Wed, 03 Dec 2025 03:28:04 +0000
-Message-ID: <448005.c3604889520@nixpkgs.nixlore.dev>
-In-Reply-To: <448005@nixpkgs.nixlore.dev>
-References: <448005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
+Date: Wed, 03 Dec 2025 16:24:12 +0000
+Message-ID: <447752.rc2585802163@nixpkgs.nixlore.dev>
+In-Reply-To: <447752.rc2553863615@nixpkgs.nixlore.dev>
+References: <447752@nixpkgs.nixlore.dev> <447752.rc2553863615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448005#issuecomment-3604889520
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2585802163
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467364
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -42,6 +46,26 @@ rec {
+> [...]
+> +    linux-kernel = {
+> +      name = "powerpc64";
+> +
+> +      baseConfig = "ppc64_defconfig";
+> +      target = "vmlinux";
+> +      autoModules = true;
+> +      # avoid driver/FS trouble arising from unusual page size
+> +      extraConfig = ''
+
+Ah, you meant *just* the `extraConfig` part?
