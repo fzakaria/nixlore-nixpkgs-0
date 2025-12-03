@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] murmure: init at 1.9.0
-Date: Wed, 03 Dec 2025 07:01:37 +0000
-Message-ID: <455882.c3605383143@nixpkgs.nixlore.dev>
-In-Reply-To: <455882@nixpkgs.nixlore.dev>
-References: <455882@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 09:09:26 +0000
+Message-ID: <455882.rc2584243048@nixpkgs.nixlore.dev>
+In-Reply-To: <455882.rc2581507753@nixpkgs.nixlore.dev>
+References: <455882@nixpkgs.nixlore.dev> <455882.rc2581507753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455882#issuecomment-3605383143
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455882#discussion_r2584243048
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 1.5.0 is out now
+> diff --git a/pkgs/by-name/mu/murmure/package.nix b/pkgs/by-name/mu/murmure/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  meta = {
+> +    description = "Privacy-first and free Speech-to-Text";
+> +    homepage = "https://github.com/Kieirra/murmure";
+> +    changelog = "https://github.com/Kieirra/murmure/releases/tag/${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ GaetanLepage ];
+> +    mainProgram = "murmure";
+> +    platforms = lib.platforms.all;
+
+You mean `lib.platforms.unix`?
