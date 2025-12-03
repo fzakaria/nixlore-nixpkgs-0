@@ -1,27 +1,28 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: make BPF support optional
-Date: Wed, 03 Dec 2025 14:30:25 +0000
-Message-ID: <467296.r3535346136@nixpkgs.nixlore.dev>
-In-Reply-To: <467296@nixpkgs.nixlore.dev>
-References: <467296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.110.3 -> 0.111.0
+Date: Wed, 03 Dec 2025 14:32:03 +0000
+Message-ID: <467466.c3607150576@nixpkgs.nixlore.dev>
+In-Reply-To: <467466@nixpkgs.nixlore.dev>
+References: <467466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467296#pullrequestreview-3535346136
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467466#issuecomment-3607150576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@croissong wants to merge this PR.
 
-I tested on `x86_64-linux`, with `withBPF=true` and `withBPF=false`, after cherry-picking onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/2d293cbfa5a793b4c50d17c05ef9e385b90edf6c):
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: croissong is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: croissong is a maintainer of all touched packages.
 
-- [x] The output of `v4l2-ctl --list-formats-ext -d /dev/video${NUMBER}` seems alright.
-- [x] `dvbv5-zap --adapter=${ADAPTER} --channel=channels.dvbv5 --pat --output=/tmp/output.ts ${CHANNEL_NAME}` records some TV into the output file as expected (tested with dvb-t2 and dvb-s2).
-- [x] `qv4l2` starts up and looks nice (I haven't tested any hardware access with this program).
-- [x] `dtv-scan-tables` builds (it uses `${v4l-utils}/bin/dvb-format-convert` during the build).
-- [x] `dvbv5-scan --get_frontend --nit ${dtv-scan-tables}/share/dvbv5/dvb-t/${SOME_TRANSPONDER_FILE}` finds a lot of dvb-t channels, as it should.
-- [x] `mpv av://v4l2:/dev/video${NUMBER}` shows a webcam's video stream.
-- [x] `mpv dvb://${CHANNEL}` works (tested with dvb-s).
-
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
