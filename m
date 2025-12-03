@@ -1,160 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.gensim: 4.3.3 -> 4.4.0, python3Packages.cltk: 1.5.0 -> 2.0.4
-Date: Tue, 02 Dec 2025 21:22:42 +0000
-Message-ID: <462893.c3604027458@nixpkgs.nixlore.dev>
-In-Reply-To: <462893@nixpkgs.nixlore.dev>
-References: <462893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/knot: add missing settings sections
+Date: Wed, 03 Dec 2025 01:03:43 +0000
+Message-ID: <462715.c3604585948@nixpkgs.nixlore.dev>
+In-Reply-To: <462715@nixpkgs.nixlore.dev>
+References: <462715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462893#issuecomment-3604027458
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462715#issuecomment-3604585948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 462893`
-Commit: `1550a4d4641774fddd760b71bfef75cac9f5013f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 32 packages built:
-
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.cltk
-- python312Packages.cltk.dist
-- python312Packages.fuzzytm
-- python312Packages.fuzzytm.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.graspologic
-- python312Packages.graspologic.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
-- python313Packages.bpemb
-- python313Packages.bpemb.dist
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.fuzzytm
-- python313Packages.fuzzytm.dist
-- python313Packages.gensim
-- python313Packages.gensim.dist
-- python313Packages.natasha
-- python313Packages.natasha.dist
-- python313Packages.navec
-- python313Packages.navec.dist
-- python313Packages.slovnet
-- python313Packages.slovnet.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.cltk
-- python312Packages.cltk.dist
-- python312Packages.fuzzytm
-- python312Packages.fuzzytm.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
-- python313Packages.bpemb
-- python313Packages.bpemb.dist
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.fuzzytm
-- python313Packages.fuzzytm.dist
-- python313Packages.gensim
-- python313Packages.gensim.dist
-- python313Packages.natasha
-- python313Packages.natasha.dist
-- python313Packages.navec
-- python313Packages.navec.dist
-- python313Packages.slovnet
-- python313Packages.slovnet.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.cltk
-- python312Packages.cltk.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.graspologic
-- python312Packages.graspologic.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
-- python313Packages.bpemb
-- python313Packages.bpemb.dist
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.gensim
-- python313Packages.gensim.dist
-- python313Packages.natasha
-- python313Packages.natasha.dist
-- python313Packages.navec
-- python313Packages.navec.dist
-- python313Packages.slovnet
-- python313Packages.slovnet.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.cltk
-- python312Packages.cltk.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.graspologic
-- python312Packages.graspologic.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
-- python313Packages.bpemb
-- python313Packages.bpemb.dist
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.gensim
-- python313Packages.gensim.dist
-- python313Packages.natasha
-- python313Packages.natasha.dist
-- python313Packages.navec
-- python313Packages.navec.dist
-- python313Packages.slovnet
-- python313Packages.slovnet.dist
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-462715-to-release-25.11 origin/release-25.11
+cd .worktree/backport-462715-to-release-25.11
+git switch --create backport-462715-to-release-25.11
+git cherry-pick -x 6872bb87de3c557280137c55a91dc94e00a3065d 107177ec1c15065686f170dd2887f3a6b04acba2
+```
