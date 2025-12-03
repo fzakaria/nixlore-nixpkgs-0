@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nuclear: 2.5.0 -> 2.6.1
-Date: Wed, 03 Dec 2025 09:13:33 +0000
-Message-ID: <466010.merged.1764753213@nixpkgs.nixlore.dev>
-In-Reply-To: <466010@nixpkgs.nixlore.dev>
-References: <466010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ollama: remove `acceleration` option in favor of setting `package`
+Date: Wed, 03 Dec 2025 09:53:11 +0000
+Message-ID: <466004.rc2584399598@nixpkgs.nixlore.dev>
+In-Reply-To: <466004.rc2572293433@nixpkgs.nixlore.dev>
+References: <466004@nixpkgs.nixlore.dev> <466004.rc2572293433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466010
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466004#discussion_r2584399598
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b8a6efc0a808bafaeb61b07b162657c811a19e8.
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -8,7 +8,7 @@ let
+>    inherit (lib) literalExpression types;
+>  
+>    cfg = config.services.ollama;
+> -  ollamaPackage = cfg.package.override { inherit (cfg) acceleration; };
+> +  ollama = lib.getExe cfg.package;
+
+@drupol Do you think this needs to be removed/reverted before merging?
