@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 315.251125.0 -> 315.251202.0
-Date: Wed, 03 Dec 2025 21:13:56 +0000
-Message-ID: <467602.patch.5c2e616f001b@nixpkgs.nixlore.dev>
-In-Reply-To: <467602@nixpkgs.nixlore.dev>
-References: <467602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: 8.17.101 -> 8.17.115
+Date: Wed, 03 Dec 2025 21:14:00 +0000
+Message-ID: <467593.r3536953179@nixpkgs.nixlore.dev>
+In-Reply-To: <467593@nixpkgs.nixlore.dev>
+References: <467593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467602/commits/5c2e616f001b759a268b2aca92c9776d6191be7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467593#pullrequestreview-3536953179
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 386f4dc00a4c..cf323291243e 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "315.251125.0";
-+  version = "315.251202.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-bM1Dno7CV4qr7ONh61SSU4ydx/bbE5C++meOle/9a9M=";
-+    hash = "sha256-DcuOA0fDmPu0vYjHqS/AEKsMkYrnK/ZjbwMds4WwhAk=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+@NixOS/nixpkgs-merge-bot merge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467593`
+Commit: `5ebd152e0321ede4c01968dd02753159c2891704`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fflogs
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
