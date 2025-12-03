@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pyroute2: 0.9.4 -> 0.9.5
-Date: Wed, 03 Dec 2025 10:28:05 +0000
-Message-ID: <466921.c3606142374@nixpkgs.nixlore.dev>
-In-Reply-To: <466921@nixpkgs.nixlore.dev>
-References: <466921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-kiosk: 0.26.1 -> 0.28.1
+Date: Wed, 03 Dec 2025 10:30:55 +0000
+Message-ID: <466557.r3534339001@nixpkgs.nixlore.dev>
+In-Reply-To: <466557@nixpkgs.nixlore.dev>
+References: <466557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466921#issuecomment-3606142374
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466557#pullrequestreview-3534339001
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467436
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
