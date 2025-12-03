@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.4.2 -> 1.4.3
-Date: Wed, 03 Dec 2025 09:20:46 +0000
-Message-ID: <447211.c3605858367@nixpkgs.nixlore.dev>
-In-Reply-To: <447211@nixpkgs.nixlore.dev>
-References: <447211@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: python3Packages.pycparser 2.22 -> 2.23
+Date: Wed, 03 Dec 2025 20:03:10 +0000
+Message-ID: <447462.closed.1764792190@nixpkgs.nixlore.dev>
+In-Reply-To: <447462@nixpkgs.nixlore.dev>
+References: <447462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447211#issuecomment-3605858367
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447462
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #467414
+Closed.
