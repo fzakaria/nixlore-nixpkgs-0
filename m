@@ -1,17 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 1.0.23 -> 1.0.24
-Date: Wed, 03 Dec 2025 15:40:32 +0000
-Message-ID: <466675.r3535673748@nixpkgs.nixlore.dev>
-In-Reply-To: <466675@nixpkgs.nixlore.dev>
-References: <466675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/impure-overlays.nix: must always yield a list
+Date: Wed, 03 Dec 2025 15:53:07 +0000
+Message-ID: <466860.c3607539214@nixpkgs.nixlore.dev>
+In-Reply-To: <466860@nixpkgs.nixlore.dev>
+References: <466860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466675#pullrequestreview-3535673748
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466860#issuecomment-3607539214
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+Apologies for the breakage! I’ll take a look at your PR today when I have a moment.
