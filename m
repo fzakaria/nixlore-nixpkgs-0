@@ -1,22 +1,47 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 580.95.05 -> 580.105.08 (x86_64 only)
-Date: Tue, 02 Dec 2025 21:26:20 +0000
-Message-ID: <458794.c3604038704@nixpkgs.nixlore.dev>
-In-Reply-To: <458794@nixpkgs.nixlore.dev>
-References: <458794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontc: 0.3.0 -> 0.3.2
+Date: Wed, 03 Dec 2025 02:39:53 +0000
+Message-ID: <458826.rc2583432848@nixpkgs.nixlore.dev>
+In-Reply-To: <458826.patch.301b3dc46222@nixpkgs.nixlore.dev>
+References: <458826@nixpkgs.nixlore.dev> <458826.patch.301b3dc46222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458794#issuecomment-3604038704
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458826#discussion_r2583432848
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Kiskae What do you think about rolling `production` back to 580.95.05 and moving 580.105.08 to `latest`? (seeing the bug in this update affects more people than anticipated)
+> diff --git a/pkgs/by-name/fo/fontc/Cargo.lock b/pkgs/by-name/fo/fontc/Cargo.lock
+> @@ -19,19 +10,13 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+>  
+>  [[package]]
+>  name = "aho-corasick"
+> -version = "1.1.3"
+> +version = "1.1.4"
 
-That would be fine by me, but slightly annoying if we want to backport it.
-There probably needs to be some discussion about better ways to support driver releases. (Both in stable and unstable)
+**note (non-blocking):**
 
-> That is for the beta branch, so not relevant for what driver we default to (feel free to update the `beta` attribute to this driver in a PR though!)
+Since [upstream](https://github.com/googlefonts/fontc/pull/1723) does not save `Cargo.lock` in the repository, I suggest we switch to `fetchCrate` for the next update.
 
-https://github.com/NixOS/nixpkgs/pull/467274
+ref: `https://github.com/NixOS/nixpkgs/issues/327064`
+
+```console
+> curl -OL https://crates.io/api/v1/crates/fontc/0.3.2/download
+> tar xvf download
+fontc-0.3.2/.cargo_vcs_info.json
+fontc-0.3.2/Cargo.lock
+fontc-0.3.2/Cargo.toml
+fontc-0.3.2/Cargo.toml.orig
+fontc-0.3.2/README.md
+fontc-0.3.2/build.rs
+fontc-0.3.2/src/args.rs
+fontc-0.3.2/src/error.rs
+fontc-0.3.2/src/lib.rs
+fontc-0.3.2/src/main.rs
+fontc-0.3.2/src/timing.rs
+fontc-0.3.2/src/work.rs
+fontc-0.3.2/src/workload.rs
+```
+
+Relevant package maintainers will be more able to merge automated PRs from [nixpkgs-update](https://nixpkgs-update-logs.nix-community.org/fontc/) using `nixpkgs-merge-bot`.
