@@ -1,17 +1,36 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: check if .git exists in nixpkgs directory before parsing rev
-Date: Wed, 03 Dec 2025 17:40:00 +0000
-Message-ID: <467086.r3536213189@nixpkgs.nixlore.dev>
-In-Reply-To: <467086@nixpkgs.nixlore.dev>
-References: <467086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miriway: 25.12 -> 25.13
+Date: Wed, 03 Dec 2025 17:40:08 +0000
+Message-ID: <467503.r3536213642@nixpkgs.nixlore.dev>
+In-Reply-To: <467503@nixpkgs.nixlore.dev>
+References: <467503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467086#pullrequestreview-3536213189
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467503#pullrequestreview-3536213642
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467503`
+Commit: `68d40bb7d452dbdbc25076f52106adcfc10b60de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- miriway
+- nixpkgs-manual
+
+---
+
+`miriway.passthru.tests` passes, screenshots look fine. LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
