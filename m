@@ -1,42 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.sharkiq: 1.4.2 -> 1.4.3
-Date: Wed, 03 Dec 2025 11:50:55 +0000
-Message-ID: <467461.patch.d64d583aec14@nixpkgs.nixlore.dev>
-In-Reply-To: <467461@nixpkgs.nixlore.dev>
-References: <467461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dms-shell, dsearch, dgop, dms-greeter: init packages and NixOS modules
+Date: Wed, 03 Dec 2025 11:51:27 +0000
+Message-ID: <467407.c3606492985@nixpkgs.nixlore.dev>
+In-Reply-To: <467407@nixpkgs.nixlore.dev>
+References: <467407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467461/commits/d64d583aec14cfa6ce12f6f7af5db74090c875cd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467407#issuecomment-3606492985
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/JeffResc/sharkiq/compare/v1.4.2...v1.4.3
+Fails with hash mismatches on both x86 and arm linux when running through nixpkgs-review:
 
-Changelog: https://github.com/JeffResc/sharkiq/releases/tag/v1.4.3
----
- pkgs/development/python-modules/sharkiq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+error: Cannot build '/nix/store/ad6wcyy84izbmw1dqbaq91jm2llrzjvj-review-shell.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/yysc962nirnd0pyvizxcrdp5jjzlpbll-review-shell
+┏━ 7 Errors:
+ ⋮
+┃        Output paths:
+┃          /nix/store/gc88ibqf01jbc2f6f5lrfyw8v3yhwdxf-dsearch-0.0.7
+┃ error: Cannot build '/nix/store/hwl48k4ji4039fqfnc9hxddwqvqvsr23-dsearch-0.0.7-go-modules.drv'.
+┃        Reason: 1 dependency failed.
+┃        Output paths:
+┃          /nix/store/bbk74nx94zmq3z688ij4kfamdlsa6561-dsearch-0.0.7-go-modules
+┃ error: hash mismatch in fixed-output derivation '/nix/store/x714n9rag7gw17524qpm7a19zxxxy061-source.drv':
+┃          specified: sha256-iyeIqpFn49CwftVeiYHaw2mSfJeZw2gX7urOzwnWQiA=
+┃             got:    sha256-rtfymtzsxEuto1mOm8A5ubREJzXKCai6dw9Na1Fa21Q=
+┃ error: Cannot build '/nix/store/856z85wfw6gfd07h1rjqh7i69pmr6k8v-dgop-0.1.11.drv'.
+┃        Reason: 2 dependencies failed.
+┃        Output paths:
+┃          /nix/store/q6ipwcpsr226b5n53clzsrmbrb81kmz5-dgop-0.1.11
+┃ error: Cannot build '/nix/store/4cdw8fydr0b7ywr4dp2yzj80cv100x2z-dgop-0.1.11-go-modules.drv'.
+┃        Reason: 1 dependency failed.
+┃        Output paths:
+┃          /nix/store/pj24bpsvsygmz82vdsjm8xsyrmj9rxbq-dgop-0.1.11-go-modules
+┃ error: hash mismatch in fixed-output derivation '/nix/store/p9jq85p86rixrdnj8sw0yvkpcli4id36-source.drv':
+┃          specified: sha256-UykYGrGFOFTmDpKTLNxj1wvd1gbDG4TkqLNSbV0TYwk=
+┃             got:    sha256-QhzRn7pYN35IFpKjjxJAj3GPJECuC+VLhoGem3ezycc=
+┣━ Dependency Graph:
 
-diff --git a/pkgs/development/python-modules/sharkiq/default.nix b/pkgs/development/python-modules/sharkiq/default.nix
-index 738a44e0a8f1..6e73a265f521 100644
---- a/pkgs/development/python-modules/sharkiq/default.nix
-+++ b/pkgs/development/python-modules/sharkiq/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "sharkiq";
--  version = "1.4.2";
-+  version = "1.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "JeffResc";
-     repo = "sharkiq";
-     tag = "v${version}";
--    hash = "sha256-VhWqYYGZRsEPW4g9kQznr50ujGhLcTs+TS3atxsqCng=";
-+    hash = "sha256-SZAOV9a3hy3RDIQVA0pzquNS1OxzAsTd1veo2fqjaNU=";
-   };
- 
-   postPatch = ''
+```
