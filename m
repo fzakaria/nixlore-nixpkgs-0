@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-router: 2.6.2 -> 2.6.3
-Date: Wed, 03 Dec 2025 20:44:10 +0000
-Message-ID: <467397.merged.1764794650@nixpkgs.nixlore.dev>
-In-Reply-To: <467397@nixpkgs.nixlore.dev>
-References: <467397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.txtai: 9.1.0 -> 9.2.0
+Date: Wed, 03 Dec 2025 20:44:30 +0000
+Message-ID: <467523.r3536858122@nixpkgs.nixlore.dev>
+In-Reply-To: <467523@nixpkgs.nixlore.dev>
+References: <467523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467523#pullrequestreview-3536858122
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d32643163fd0195118eef28f7a6085c669fc286.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
