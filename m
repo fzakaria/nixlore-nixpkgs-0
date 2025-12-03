@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/zammad: remove openPorts option, add options to configure nginx, add zammad wrapper, fix filesystem storage
-Date: Wed, 03 Dec 2025 00:26:40 +0000
-Message-ID: <451208.c3604500022@nixpkgs.nixlore.dev>
-In-Reply-To: <451208@nixpkgs.nixlore.dev>
-References: <451208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
+Date: Wed, 03 Dec 2025 09:51:49 +0000
+Message-ID: <451447.merged.1764755509@nixpkgs.nixlore.dev>
+In-Reply-To: <451447@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451208#issuecomment-3604500022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467323
+Merged into master as d3924737e2575672b078c451f3fe38e11dcc80c2.
