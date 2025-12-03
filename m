@@ -1,12 +1,12 @@
 From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dms-shell, dsearch, dgop, dms-greeter: init packages and NixOS modules
-Date: Wed, 03 Dec 2025 22:40:51 +0000
-Message-ID: <467407.c3609150160@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 22:44:44 +0000
+Message-ID: <467407.c3609158843@nixpkgs.nixlore.dev>
 In-Reply-To: <467407@nixpkgs.nixlore.dev>
 References: <467407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467407#issuecomment-3609150160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467407#issuecomment-3609158843
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 467407`
 Commit: `b744e5ab0bb291629c75f7aa0d75cf65499137ef`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :fast_forward: 2 packages blacklisted:
 
