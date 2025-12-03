@@ -1,29 +1,27 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.willow: 1.11.0 -> 1.12.0, update dependencies
-Date: Wed, 03 Dec 2025 08:45:41 +0000
-Message-ID: <457359.rc2584159291@nixpkgs.nixlore.dev>
-In-Reply-To: <457359.rc2583491062@nixpkgs.nixlore.dev>
-References: <457359@nixpkgs.nixlore.dev> <457359.rc2583491062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.31.0 -> 1.32.4
+Date: Wed, 03 Dec 2025 18:53:19 +0000
+Message-ID: <457522.c3608328019@nixpkgs.nixlore.dev>
+In-Reply-To: <457522@nixpkgs.nixlore.dev>
+References: <457522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457359#discussion_r2584159291
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457522#issuecomment-3608328019
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
-> @@ -36,17 +33,16 @@ buildPythonPackage rec {
-> [...]
-> -    numpy
->      opencv4
->      pytestCheckHook
-> -    pillow
-> -    wand
->    ]
-> -  ++ optional-dependencies.heif;
-> +  ++ lib.flatten (lib.attrValues optional-dependencies);
+## `nixpkgs-review` result
 
-I was kinda surprised to see such a function since noogle, nor google could tell anything about it. Turns out it was literally added 5 days ago.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blame/94e3cc10c347d3a5109bb74c6f629999a23e81e6/lib/lists.nix#L2000
+Command: `nixpkgs-review pr 457522`
+Commit: `e64bad200bea195464e49361e342472893d85f8e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.advanced-scene-switcher
