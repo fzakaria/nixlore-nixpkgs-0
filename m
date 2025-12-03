@@ -1,15 +1,28 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fooyin
-Date: Wed, 03 Dec 2025 17:50:05 +0000
-Message-ID: <467288.c3608070550@nixpkgs.nixlore.dev>
-In-Reply-To: <467288@nixpkgs.nixlore.dev>
-References: <467288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 25.11.11 -> 25.12.1
+Date: Wed, 03 Dec 2025 17:51:54 +0000
+Message-ID: <467181.c3608078726@nixpkgs.nixlore.dev>
+In-Reply-To: <467181@nixpkgs.nixlore.dev>
+References: <467181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467288#issuecomment-3608070550
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467181#issuecomment-3608078726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like there's an open PR to fix this upstream: https://github.com/fooyin/fooyin/pull/780
+@Parth wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Parth is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
