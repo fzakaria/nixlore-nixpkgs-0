@@ -1,37 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Elec3137" <Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] check-meta: init packageType
-Date: Tue, 02 Dec 2025 15:23:10 +0000
-Message-ID: <459543.rc2581665133@nixpkgs.nixlore.dev>
-In-Reply-To: <459543.rc2581291236@nixpkgs.nixlore.dev>
-References: <459543@nixpkgs.nixlore.dev> <459543.rc2581291236@nixpkgs.nixlore.dev>
+Subject: Re: nixos/waydroid: waydroid fails to start on latest nixpkgs unstable
+Date: Wed, 03 Dec 2025 00:46:53 +0000
+Message-ID: <459520.c3604546481@nixpkgs.nixlore.dev>
+In-Reply-To: <459520@nixpkgs.nixlore.dev>
+References: <459520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459543#discussion_r2581665133
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459520#issuecomment-3604546481
+X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -249,6 +249,53 @@ Code to be executed on a peripheral device or embedded controller, built by a th
-> [...]
-> +
-> +### `lib.packageTypes.application` {#lib.packageTypes.application}
-> +
-> +A generic application, commonly a GUI or CLI tool.
-> +
-> +### `lib.packageTypes.framework` {#lib.packageTypes.framework}
-> +
-> +A framework used for developing or running applications.
+> It turns out to be an upstream issue that waydroid requires the 53 port. 🤦
 
-> Rails and Django are web frameworks for Ruby and Python, respectively.
+Glad you found the issue, and thanks for the links; Do you think we can mention this within the module somewhere? Perhaps an assertion that port 53 would not be used by any other process is possible?
 
-Oh yeah 
+> I can't reproduce the nft problem anymore.
 
-> Having a vaguely defined framework/library split without having (in the other direction) library/plugin split is weird though (I guess it is weirdness of the upstream specification you hope to be compatible with?)
-
-Yeah both SPDX and CycloneDX don't say anything about plug-ins. Likely because there's a bunch of different ways to do it. Although CycloneDX says this:
-
-> All third-party and open source reusable components will likely be a library
-
-So a dynamic library that's being used as a plugin would likely be defined as a library.
+So my PR makes sense then? Is it an acceptable way to solve the waydroid module breaking by default on the latest kernel?
