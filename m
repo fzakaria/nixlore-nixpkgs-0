@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-huggingface: 1.0.1 -> 1.1.0
-Date: Wed, 03 Dec 2025 00:31:23 +0000
-Message-ID: <467233.merged.1764721883@nixpkgs.nixlore.dev>
-In-Reply-To: <467233@nixpkgs.nixlore.dev>
-References: <467233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lasuite-docs{-frontend,-collaboration-server}: 3.6.0 -> 4.0.0, lasuite-docs: 3.9.0 -> 4.0.0
+Date: Wed, 03 Dec 2025 00:32:57 +0000
+Message-ID: <467305.rc2583217069@nixpkgs.nixlore.dev>
+In-Reply-To: <467305.rc2583205707@nixpkgs.nixlore.dev>
+References: <467305@nixpkgs.nixlore.dev> <467305.rc2583205707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467233
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467305#discussion_r2583217069
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951a3078a7423bc0399894a3705432aaeecf8d18.
+> diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+
+Yeah, we should probably merge some of that.
