@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: fix build on darwin
-Date: Wed, 03 Dec 2025 02:47:50 +0000
-Message-ID: <467197.merged.1764730070@nixpkgs.nixlore.dev>
-In-Reply-To: <467197@nixpkgs.nixlore.dev>
-References: <467197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ollama: fix build on darwin
+Date: Wed, 03 Dec 2025 02:48:26 +0000
+Message-ID: <467356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467197
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a71e07fbfe4afdc7863eba4aed186562f390f557.
+Bot-based backport to `release-25.11`, triggered by a label in #467197.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467356
+base-commit: f28f50502e9b287ad6073b19ad1d670c6ba143ac
