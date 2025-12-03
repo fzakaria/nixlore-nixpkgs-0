@@ -1,65 +1,68 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: =?utf-8?q?Rolf_Schr=C3=B6der?= <rolf.schr@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] geoserver: 2.27.2 -> 2.28.1
-Date: Wed, 03 Dec 2025 09:05:46 +0000
-Message-ID: <467409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] geoserver: apply formatter & linter
+Date: Wed, 03 Dec 2025 09:05:47 +0000
+Message-ID: <467409.patch.caa5f5827775@nixpkgs.nixlore.dev>
+In-Reply-To: <467409@nixpkgs.nixlore.dev>
+References: <467409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467409/commits/caa5f5827775b960d7cb1ddb1312190d1d221dab
 X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates geoserver.nix to version 2.28.1.
-
-In order to do this, I
-- formatted/linted the update shell script
-- updated the sourceforge URL (see also this [comment](https://github.com/NixOS/nixpkgs/pull/409110/files#r2584083247))
-- split up the geofence-server in to geofence-server-h2 & geofence-server-postgres (both not used as geofence-server wasn't neither)
-- disabled the libjpeg-turbo extension because of Java errors (which I havent' looked into furthermore).
-
-Tests are passing for me (`nix build -L .#geoserver.tests.geoserver`)
-
-This PR supersedes https://github.com/NixOS/nixpkgs/pull/452631 which can be close now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ge/geoserver/update.sh | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467409
-base-commit: f7539fd284bc3c4ed07f0a91b1f12080dbb97e2f
+diff --git a/pkgs/by-name/ge/geoserver/update.sh b/pkgs/by-name/ge/geoserver/update.sh
+index e3b2f25fbaa4..a172161e1a91 100755
+--- a/pkgs/by-name/ge/geoserver/update.sh
++++ b/pkgs/by-name/ge/geoserver/update.sh
+@@ -2,7 +2,7 @@
+ #!nix-shell -I ./. -i bash -p common-updater-scripts jq
+ 
+ set -eEuo pipefail
+-test ${DEBUG:-0} -eq 1 && set -x
++test "${DEBUG:-0}" -eq 1 && set -x
+ 
+ # Current version.
+ LATEST_NIXPKGS_VERSION=$(nix eval --raw .#geoserver.version 2>/dev/null)
+@@ -12,7 +12,7 @@ UPDATE_NIX_OLD_VERSION=${UPDATE_NIX_OLD_VERSION:-$LATEST_NIXPKGS_VERSION}
+ LATEST_GITHUB_VERSION=$(curl -s "https://api.github.com/repos/geoserver/geoserver/releases/latest" | jq -r '.tag_name')
+ UPDATE_NIX_NEW_VERSION=${UPDATE_NIX_NEW_VERSION:-$LATEST_GITHUB_VERSION}
+ 
+-SMALLEST_VERSION=$(printf "$UPDATE_NIX_OLD_VERSION\n$UPDATE_NIX_NEW_VERSION" | sort --version-sort | head -n 1)
++SMALLEST_VERSION=$(printf "%s\n%s" "$UPDATE_NIX_OLD_VERSION" "$UPDATE_NIX_NEW_VERSION" | sort --version-sort | head -n 1)
+ 
+ if [[ "$SMALLEST_VERSION" == "$UPDATE_NIX_NEW_VERSION" ]]; then
+   echo "geoserver is up-to-date: $SMALLEST_VERSION"
+@@ -24,18 +24,18 @@ update-source-version geoserver "$UPDATE_NIX_NEW_VERSION"
+ 
+ cd "$(dirname "$(readlink -f "$0")")"
+ 
+-EXT_NAMES=($(grep -o -E "hash = .*?; # .*$" ./extensions.nix | sed 's/.* # //' | sort))
++mapfile -t EXT_NAMES < <(grep -o -E "hash = .*?; # .*$" ./extensions.nix | sed 's/.* # //' | sort)
+ 
+-if [[ $# -gt 0 ]] ; then
+-    EXT_NAMES=(${@:1})
++if [[ $# -gt 0 ]]; then
++  EXT_NAMES=("${@:1}")
+ fi
+ 
+-for EXT_NAME in "${EXT_NAMES[@]}" ; do
+-    echo "Updating extension $EXT_NAME..."
+-    URL="mirror://sourceforge/geoserver/GeoServer/${UPDATE_NIX_NEW_VERSION}/extensions/geoserver-${UPDATE_NIX_NEW_VERSION}-${EXT_NAME}-plugin.zip"
+-    HASH=$(nix-hash --to-sri --type sha256 $(nix-prefetch-url --unpack "$URL"))
+-    sed -i "s@version = \".*\"; # $EXT_NAME@version = \"$UPDATE_NIX_NEW_VERSION\"; # $EXT_NAME@" ./extensions.nix
+-    sed -i "s@hash = \".*\"; # $EXT_NAME@hash = \"$HASH\"; # $EXT_NAME@" ./extensions.nix
++for EXT_NAME in "${EXT_NAMES[@]}"; do
++  echo "Updating extension $EXT_NAME..."
++  URL="mirror://sourceforge/geoserver/GeoServer/${UPDATE_NIX_NEW_VERSION}/extensions/geoserver-${UPDATE_NIX_NEW_VERSION}-${EXT_NAME}-plugin.zip"
++  HASH=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url --unpack "$URL")")
++  sed -i "s@version = \".*\"; # $EXT_NAME@version = \"$UPDATE_NIX_NEW_VERSION\"; # $EXT_NAME@" ./extensions.nix
++  sed -i "s@hash = \".*\"; # $EXT_NAME@hash = \"$HASH\"; # $EXT_NAME@" ./extensions.nix
+ done
+ 
+ cd -
