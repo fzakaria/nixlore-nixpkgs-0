@@ -1,19 +1,30 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.emoji-country-flag: init at 2.1.0
-Date: Wed, 03 Dec 2025 18:24:59 +0000
-Message-ID: <467546.patch.ce3306f1a4f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] varia: add python3 dependency emoji-country-flag
+Date: Wed, 03 Dec 2025 18:25:00 +0000
+Message-ID: <467546.patch.6b09d208d022@nixpkgs.nixlore.dev>
 In-Reply-To: <467546@nixpkgs.nixlore.dev>
 References: <467546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467546/commits/ce3306f1a4f2929ae59f2f8cba7d0675fd2ea74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467546/commits/6b09d208d0220c455c5770fd7711d56561d3ce73
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 ---
-[nixlore: this commit changes 50098 files, too many to show as a patch.]
+ pkgs/by-name/va/varia/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ce3306f1a4f2929ae59f2f8cba7d0675fd2ea74b.patch
+diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
+index f7fd91d59a20..9362f5c4c32a 100644
+--- a/pkgs/by-name/va/varia/package.nix
++++ b/pkgs/by-name/va/varia/package.nix
+@@ -42,6 +42,7 @@ python3Packages.buildPythonApplication rec {
+     pygobject3
+     aria2p
+     yt-dlp
++    emoji-country-flag
+   ];
+ 
+   postInstall = ''
