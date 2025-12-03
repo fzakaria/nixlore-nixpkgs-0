@@ -1,17 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.6.3 -> 2.0.0
-Date: Wed, 03 Dec 2025 19:26:20 +0000
-Message-ID: <467565.rc2586345428@nixpkgs.nixlore.dev>
-In-Reply-To: <467565.patch.1c8d0a5332a6@nixpkgs.nixlore.dev>
-References: <467565@nixpkgs.nixlore.dev> <467565.patch.1c8d0a5332a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: 0.4.3 -> 0.5.0
+Date: Wed, 03 Dec 2025 19:28:44 +0000
+Message-ID: <467568.c3608494322@nixpkgs.nixlore.dev>
+In-Reply-To: <467568@nixpkgs.nixlore.dev>
+References: <467568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467565#discussion_r2586345428
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467568#issuecomment-3608494322
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codesnap-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codesnap-nvim/default.nix
+## `nixpkgs-review` result
 
-Needs to be updated.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467568`
+Commit: `74eea78cf22a5a1575fa1497c6a90eefc6a9c728`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- tdf
