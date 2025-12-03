@@ -1,51 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 2.3 -> 2.4
-Date: Wed, 03 Dec 2025 07:12:12 +0000
-Message-ID: <467345.c3605413204@nixpkgs.nixlore.dev>
-In-Reply-To: <467345@nixpkgs.nixlore.dev>
-References: <467345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.18.6 -> 0.20.1
+Date: Wed, 03 Dec 2025 07:15:16 +0000
+Message-ID: <467107.c3605422667@nixpkgs.nixlore.dev>
+In-Reply-To: <467107@nixpkgs.nixlore.dev>
+References: <467107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467345#issuecomment-3605413204
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467107#issuecomment-3605422667
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@x123 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: x123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: x123 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 467345`
-Commit: [`e63bad63cec4d3d4c34abb0acb69906722f7cdda`](https://github.com/NixOS/nixpkgs/commit/e63bad63cec4d3d4c34abb0acb69906722f7cdda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e63bad63cec4d3d4c34abb0acb69906722f7cdda..pull/467345/head))
-Merge: [`2796961785654aaefdbc5a112dc4f8c92307e96b`](https://github.com/NixOS/nixpkgs/commit/2796961785654aaefdbc5a112dc4f8c92307e96b)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/19885297987
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- nextvi
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nextvi
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- nextvi
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- nextvi
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
