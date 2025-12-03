@@ -1,41 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infracost: 0.10.42 -> 0.10.43
-Date: Wed, 03 Dec 2025 14:04:31 +0000
-Message-ID: <467495.patch.5f2ed1e13fd9@nixpkgs.nixlore.dev>
-In-Reply-To: <467495@nixpkgs.nixlore.dev>
-References: <467495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] singularity: 4.3.2 -> 4.3.3
+Date: Wed, 03 Dec 2025 14:06:28 +0000
+Message-ID: <467496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467495/commits/5f2ed1e13fd983162c2ca9431237d075cf6261db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467496
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infracost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #435225.
 
-diff --git a/pkgs/by-name/in/infracost/package.nix b/pkgs/by-name/in/infracost/package.nix
-index 12d3817f5b13..9236fd434258 100644
---- a/pkgs/by-name/in/infracost/package.nix
-+++ b/pkgs/by-name/in/infracost/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule rec {
-   pname = "infracost";
--  version = "0.10.42";
-+  version = "0.10.43";
- 
-   src = fetchFromGitHub {
-     owner = "infracost";
-     rev = "v${version}";
-     repo = "infracost";
--    sha256 = "sha256-o6QVD6zZUs8eGTavxBhlcdiiBgG8w5fiYsb3ohHh+Vg=";
-+    sha256 = "sha256-02HQp11MfUKK0tXcBRmGqatG5C7462VEWtHHCjLv32I=";
-   };
--  vendorHash = "sha256-So2D6FNX0SETgC1B0tKVDy0JlImHokJWB2roklonuMY=";
-+  vendorHash = "sha256-cNL68orv14HhzwsuaqzfDbVnBsMNE3Lu4EiCvKQhgpM=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467496
+base-commit: 9296097473ba459afe78084a5621c1078a0819c3
