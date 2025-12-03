@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _9pfs: 0.4 -> 0.5
-Date: Wed, 03 Dec 2025 17:09:07 +0000
-Message-ID: <467532.patch.e7bbdca4143c@nixpkgs.nixlore.dev>
-In-Reply-To: <467532@nixpkgs.nixlore.dev>
-References: <467532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python313Packages.python-openstackclient: add octaviaclient in openstack-full
+Date: Wed, 03 Dec 2025 17:09:47 +0000
+Message-ID: <467533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467532/commits/e7bbdca4143c47dda7145f4b9564d8cd42034a1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_9/_9pfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #465965.
 
-diff --git a/pkgs/by-name/_9/_9pfs/package.nix b/pkgs/by-name/_9/_9pfs/package.nix
-index 9d31973a4a52..618710516d33 100644
---- a/pkgs/by-name/_9/_9pfs/package.nix
-+++ b/pkgs/by-name/_9/_9pfs/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "9pfs";
--  version = "0.4";
-+  version = "0.5";
- 
-   src = fetchFromGitHub {
-     owner = "ftrvxmtrx";
-     repo = "9pfs";
-     tag = version;
--    sha256 = "sha256-nlJ4Zh13T78r0Dn3Ky/XLhipeMbMFbn0qGCJnUCBd3Y=";
-+    sha256 = "sha256-NT8oIQK8Os3HRZLOH2OvauiCvh5bXZFbeEtTFbzNvrs=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467533
+base-commit: f8685115b2c32d1495e8a95633e856d6a587de2a
