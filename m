@@ -1,43 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ansifilter: no with lib; in meta
-Date: Wed, 03 Dec 2025 09:49:59 +0000
-Message-ID: <467425.patch.3a6e668436f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ansifilter: adopt
+Date: Wed, 03 Dec 2025 09:50:00 +0000
+Message-ID: <467425.patch.c05be33f5a92@nixpkgs.nixlore.dev>
 In-Reply-To: <467425@nixpkgs.nixlore.dev>
 References: <467425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467425/commits/3a6e668436f5ba3d3ab4afc6e263ed44fab65139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467425/commits/c05be33f5a920be815725d939b76fa3547ab2ce3
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ansifilter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/an/ansifilter/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/an/ansifilter/package.nix b/pkgs/by-name/an/ansifilter/package.nix
-index 1d56a89594f4..29dcdd7026cd 100644
+index 29dcdd7026cd..8e35f25764dd 100644
 --- a/pkgs/by-name/an/ansifilter/package.nix
 +++ b/pkgs/by-name/an/ansifilter/package.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "conf_dir=/etc/ansifilter"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Tool to convert ANSI to other formats";
-     mainProgram = "ansifilter";
-     longDescription = ''
-@@ -40,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-       (HTML, TeX, LaTeX, RTF, Pango or BBCode)
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
      '';
      homepage = "http://www.andre-simon.de/doku/ansifilter/en/ansifilter.html";
--    license = licenses.gpl3;
--    maintainers = [ ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ doronbehar ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
    };
  })
