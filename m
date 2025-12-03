@@ -1,46 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-toolbox: 3.1.0.62320 -> 3.4.3.81140
-Date: Wed, 03 Dec 2025 21:34:18 +0000
-Message-ID: <467613.patch.9bf27bd6a272@nixpkgs.nixlore.dev>
-In-Reply-To: <467613@nixpkgs.nixlore.dev>
-References: <467613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 315.251125.0 -> 315.251202.0
+Date: Wed, 03 Dec 2025 21:35:55 +0000
+Message-ID: <467602.c3608938479@nixpkgs.nixlore.dev>
+In-Reply-To: <467602@nixpkgs.nixlore.dev>
+References: <467602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467613/commits/9bf27bd6a272949c00b7819cd869e7f18080d58c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467602#issuecomment-3608938479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jetbrains-toolbox/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@0xda157 wants to merge this PR.
 
-diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-index e883a994d56c..568d86a66452 100644
---- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
-+++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "jetbrains-toolbox";
--  version = "3.1.0.62320";
-+  version = "3.4.3.81140";
- 
-   updateScript = ./update.sh;
- 
-@@ -55,10 +55,10 @@ let
-         aarch64 = "-arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-Fmnj1mYMpsiBpnERiWPAwQaH7qLqkrTICn0mxX0h+2U=";
--        aarch64-linux = "sha256-ogLaPN9nxZFQ09qmIF2mEi5o9LVgjoGtmYclc6KmrNU=";
--        x86_64-darwin = "sha256-hO5J9I8ZrzsgGtb9dMg2SeI/PrxpkFRjDRUdrjqMnPw=";
--        aarch64-darwin = "sha256-xA0LbwDKR6/64K9uUJHvrPC+0mRLGM/axz8+Knc+X8A=";
-+        x86_64-linux = "sha256-cDquMMb2gcRv6juEo2Ty4KgoKG5zBYtq+0mppnq4vyU=";
-+        aarch64-linux = "sha256-jF9Evg6IZVEz6Nsl8XYb0nIyaO/yqdEEYOs+k2vZ8jo=";
-+        x86_64-darwin = "sha256-AiaER3tqV1GXL3E1ImWdIjWt/iElt+kxNTHz7bpgeQw=";
-+        aarch64-darwin = "sha256-UIh7HRx+ofdnxA8Bv6kI2L0pFmWW0UMApexffe+9bY0=";
-       };
-     in
-     selectKernel {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: 0xda157 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0xda157 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
