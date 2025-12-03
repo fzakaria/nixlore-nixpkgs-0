@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonata: 1.7.1 -> 1.7.2
-Date: Wed, 03 Dec 2025 07:55:02 +0000
-Message-ID: <465733.merged.1764748502@nixpkgs.nixlore.dev>
-In-Reply-To: <465733@nixpkgs.nixlore.dev>
-References: <465733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2025-11-11 -> 0-unstable-2025-11-26
+Date: Wed, 03 Dec 2025 08:15:07 +0000
+Message-ID: <465611.merged.1764749707@nixpkgs.nixlore.dev>
+In-Reply-To: <465611@nixpkgs.nixlore.dev>
+References: <465611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465611
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15dca86ebe67233673bd59195177659bde2b6ea8.
+Merged into master as f68122157499e5fcc98d39943ecd94a22b954390.
