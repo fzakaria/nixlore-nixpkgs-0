@@ -1,19 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] treewide: mark failing packages as broken
-Date: Wed, 03 Dec 2025 14:02:21 +0000
-Message-ID: <467426.r3535219125@nixpkgs.nixlore.dev>
-In-Reply-To: <467426@nixpkgs.nixlore.dev>
-References: <467426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vscode-diff-nvim: move to non-generated
+Date: Wed, 03 Dec 2025 14:03:36 +0000
+Message-ID: <467493.c3607025672@nixpkgs.nixlore.dev>
+In-Reply-To: <467493@nixpkgs.nixlore.dev>
+References: <467493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467426#pullrequestreview-3535219125
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467493#issuecomment-3607025672
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I just verified these are all failing on 25.11 too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Command: `nixpkgs-review pr 467493`
+Commit: `811ef188a67412e74c86dfee172f54d427c6eb27`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vscode-diff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vscode-diff-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vscode-diff-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vscode-diff-nvim
