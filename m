@@ -1,46 +1,55 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dms-shell, dsearch, dgop, dms-greeter: init packages and NixOS modules
-Date: Wed, 03 Dec 2025 11:51:27 +0000
-Message-ID: <467407.c3606492985@nixpkgs.nixlore.dev>
-In-Reply-To: <467407@nixpkgs.nixlore.dev>
-References: <467407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pip-audit: 2.9.0 -> 2.10.0
+Date: Wed, 03 Dec 2025 11:51:59 +0000
+Message-ID: <467462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467407#issuecomment-3606492985
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467462
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails with hash mismatches on both x86 and arm linux when running through nixpkgs-review:
+Changelog: https://github.com/pypa/pip-audit/releases/tag/v2.10.0
 
-```
-error: Cannot build '/nix/store/ad6wcyy84izbmw1dqbaq91jm2llrzjvj-review-shell.drv'.
-       Reason: 2 dependencies failed.
-       Output paths:
-         /nix/store/yysc962nirnd0pyvizxcrdp5jjzlpbll-review-shell
-┏━ 7 Errors:
- ⋮
-┃        Output paths:
-┃          /nix/store/gc88ibqf01jbc2f6f5lrfyw8v3yhwdxf-dsearch-0.0.7
-┃ error: Cannot build '/nix/store/hwl48k4ji4039fqfnc9hxddwqvqvsr23-dsearch-0.0.7-go-modules.drv'.
-┃        Reason: 1 dependency failed.
-┃        Output paths:
-┃          /nix/store/bbk74nx94zmq3z688ij4kfamdlsa6561-dsearch-0.0.7-go-modules
-┃ error: hash mismatch in fixed-output derivation '/nix/store/x714n9rag7gw17524qpm7a19zxxxy061-source.drv':
-┃          specified: sha256-iyeIqpFn49CwftVeiYHaw2mSfJeZw2gX7urOzwnWQiA=
-┃             got:    sha256-rtfymtzsxEuto1mOm8A5ubREJzXKCai6dw9Na1Fa21Q=
-┃ error: Cannot build '/nix/store/856z85wfw6gfd07h1rjqh7i69pmr6k8v-dgop-0.1.11.drv'.
-┃        Reason: 2 dependencies failed.
-┃        Output paths:
-┃          /nix/store/q6ipwcpsr226b5n53clzsrmbrb81kmz5-dgop-0.1.11
-┃ error: Cannot build '/nix/store/4cdw8fydr0b7ywr4dp2yzj80cv100x2z-dgop-0.1.11-go-modules.drv'.
-┃        Reason: 1 dependency failed.
-┃        Output paths:
-┃          /nix/store/pj24bpsvsygmz82vdsjm8xsyrmj9rxbq-dgop-0.1.11-go-modules
-┃ error: hash mismatch in fixed-output derivation '/nix/store/p9jq85p86rixrdnj8sw0yvkpcli4id36-source.drv':
-┃          specified: sha256-UykYGrGFOFTmDpKTLNxj1wvd1gbDG4TkqLNSbV0TYwk=
-┃             got:    sha256-QhzRn7pYN35IFpKjjxJAj3GPJECuC+VLhoGem3ezycc=
-┣━ Dependency Graph:
+## Things done
 
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467462
+base-commit: 81e104ec9b141d9b9fe533ed2b330fe44d2b3ad2
