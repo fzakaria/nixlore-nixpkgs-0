@@ -1,21 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] audiobookshelf: 2.30.0 -> 2.31.0
-Date: Wed, 03 Dec 2025 19:04:04 +0000
-Message-ID: <467559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] audiobookshelf.updateScript: fix dependencies
+Date: Wed, 03 Dec 2025 19:04:05 +0000
+Message-ID: <467559.patch.7244336954d2@nixpkgs.nixlore.dev>
+In-Reply-To: <467559@nixpkgs.nixlore.dev>
+References: <467559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467559/commits/7244336954d2e162827b158aba35b52d7cfc3c88
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467548.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7629ac374aaa01e996688ebf864245d608fa560e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467559
-base-commit: fd5362438af41da3bf6bfeec2e941f251fc00496
+ pkgs/by-name/au/audiobookshelf/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/au/audiobookshelf/update.sh b/pkgs/by-name/au/audiobookshelf/update.sh
+index 5495f310b7b8..b5a0e08d569b 100755
+--- a/pkgs/by-name/au/audiobookshelf/update.sh
++++ b/pkgs/by-name/au/audiobookshelf/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnused gawk nix-prefetch nix-prefetch-git common-updater-scripts jq prefetch-npm-deps
++#!nix-shell -i bash -p curl gnused nix-prefetch-git common-updater-scripts jq prefetch-npm-deps ripgrep
+ 
+ set -euo pipefail
+ 
