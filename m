@@ -1,51 +1,31 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.29 -> 0.0.1-alpha.31
-Date: Wed, 03 Dec 2025 19:39:42 +0000
-Message-ID: <467553.c3608531441@nixpkgs.nixlore.dev>
-In-Reply-To: <467553@nixpkgs.nixlore.dev>
-References: <467553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
+Date: Wed, 03 Dec 2025 19:45:35 +0000
+Message-ID: <467550.rc2586399245@nixpkgs.nixlore.dev>
+In-Reply-To: <467550.patch.75bdc641bc38@nixpkgs.nixlore.dev>
+References: <467550@nixpkgs.nixlore.dev> <467550.patch.75bdc641bc38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467553#issuecomment-3608531441
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#discussion_r2586399245
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3032,6 +3032,13 @@ with haskellLib;
+> [...]
+>    ] (doJailbreak super.http2-client);
+>  
+> +  # Needs tls >= 2.1.10
+> +  http2-tls = super.http2-tls.override { tls = self.tls_2_1_12; };
+> +
+> +  # Relax http2 version bound (5.3.9 -> 5.3.10)
+> +  # Tests fail with duplicate IsLabel instance error
+> +  grapesy = dontCheck (doJailbreak super.grapesy);
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Given that upstream has a very explicit bound for this, including a comment about tests... we should probably *not* just jailbreak and disable tests.
 
-Command: `nixpkgs-review pr 467553`
-Commit: `42d3faee36f24511df84165f1386951b64adc176`
+https://github.com/well-typed/grapesy/blob/4ce0c73ba1bb3c0d48efbed98a39201cd1ba2712/grapesy/grapesy.cabal#L177-L181
 
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- ty
-
----
-
-Error logs: `aarch64-darwin`
-
-ty
-<pre>  crates/ty_python_semantic/resources/mdtest/generics/specialize_constrained.md:199 unmatched assertion: revealed: ty_extensions.Specialization[T@constrained_by_gradual = Base]
-  crates/ty_python_semantic/resources/mdtest/generics/specialize_constrained.md:199 unexpected error: 17 [revealed-type] "Revealed type: `ty_extensions.Specialization[T@constrained_by_gradual = object]`"
-
-To rerun this specific test, set the environment variable: MDTEST_TEST_FILTER='specialize_constrain… - Creating a specializ… - Constrained typevar (23c2daffe4f76bb3)'
-MDTEST_TEST_FILTER='specialize_constrain… - Creating a specializ… - Constrained typevar (23c2daffe4f76bb3)' cargo test -p ty_python_semantic --test mdtest -- mdtest__generics_specialize_constrained
-
---------------------------------------------------
-
-thread 'mdtest__generics_specialize_constrained' (7216301) panicked at crates/ty_test/src/lib.rs:152:5:
-Some tests failed.
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    mdtest__generics_specialize_constrained
-
-test result: FAILED(B. 290 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.04s
-
-error: test failed, to rerun pass `-p ty_python_semantic --test mdtest`</pre>
+Can you create an upstream issue / PR first? Maybe see how to fix the tests?
