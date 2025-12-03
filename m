@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.datawrangler: 1.22.0 -> 1.24.0
-Date: Wed, 03 Dec 2025 19:55:58 +0000
-Message-ID: <466554.merged.1764791758@nixpkgs.nixlore.dev>
-In-Reply-To: <466554@nixpkgs.nixlore.dev>
-References: <466554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nh: meta rewrite
+Date: Wed, 03 Dec 2025 21:16:27 +0000
+Message-ID: <466437.rc2586634754@nixpkgs.nixlore.dev>
+In-Reply-To: <466437.rc2573351731@nixpkgs.nixlore.dev>
+References: <466437@nixpkgs.nixlore.dev> <466437.rc2573351731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466554
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466437#discussion_r2586634754
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cc29663b10b1b84cd5f136dd276045064ddd6f2.
+> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+> @@ -27,4 +27,20 @@ symlinkJoin {
+> [...]
+> +      homepage
+> +      license
+> +      mainProgram
+> +      maintainers
+> +      ;
+> +
+> +    # To prevent builds on hydra
+> +    hydraPlatforms = [ ];
+
+Okay then
