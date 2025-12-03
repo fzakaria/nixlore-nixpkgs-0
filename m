@@ -1,20 +1,24 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "masrlinu" <masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] acli: init at 1.3.7
-Date: Wed, 03 Dec 2025 17:15:23 +0000
-Message-ID: <446714.c3607921855@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 18:39:50 +0000
+Message-ID: <446714.c3608282657@nixpkgs.nixlore.dev>
 In-Reply-To: <446714@nixpkgs.nixlore.dev>
 References: <446714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446714#issuecomment-3607921855
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446714#issuecomment-3608282657
+X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> │ Failed to start STDIO MCP server: atlassian (command:                       │
-> │ /home/ma/.local/share/acli/1.3.7-stable/plugin/rovodev/at...              │
+> Since I don't have a Rovodev subscription, I cannot fully test it myself.
 
-Are there any more logs available? Since I don't have a Rovodev subscription, I cannot fully test it myself. 
+I also don't have a Robodev subscription. You should create an account, it is completely for free and you get free GPT 5 and Claude 4.5 access!
 
-I think this is all we can do for now. `buildFHSEnv` provides a standard environment for these binaries to run, though it is possible there are extra dependencies I am unaware of. Hopefully, someone with more knowledge of atlassian can help out with the rest.
+You just need to create an account and get a free unscoped api token here:
+https://id.atlassian.com/manage-profile/security/api-tokens
+
+Then you should start `acli rovodev auth login` and enter your email and the free token. 
+
+After that, you can use the ai completely for free by entering `acli rovodev run` in the folder, the ai should have access to. You can ask it anything and it will do what you want :-)
