@@ -1,42 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.meilisearch: 0.38.0 -> 0.39.0
-Date: Wed, 03 Dec 2025 11:28:14 +0000
-Message-ID: <467453.patch.85e22ea392da@nixpkgs.nixlore.dev>
-In-Reply-To: <467453@nixpkgs.nixlore.dev>
-References: <467453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: 0.4.3 -> 0.5.0
+Date: Wed, 03 Dec 2025 11:30:19 +0000
+Message-ID: <467405.c3606417037@nixpkgs.nixlore.dev>
+In-Reply-To: <467405@nixpkgs.nixlore.dev>
+References: <467405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467453/commits/85e22ea392dae7e8c7426995dc7cd2ba5b564afb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467405#issuecomment-3606417037
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meilisearch/meilisearch-python/compare/v0.38.0...v0.39.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/meilisearch/meilisearch-python/releases/tag/v0.39.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467405`
+Commit: `5eac7f5794c0a7eb06536ccf0b6969acdf78fd1c`
+
 ---
- pkgs/development/python-modules/meilisearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-index 831e1a3a7a58..bdc9debb5566 100644
---- a/pkgs/development/python-modules/meilisearch/default.nix
-+++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "meilisearch";
--  version = "0.38.0";
-+  version = "0.39.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "meilisearch";
-     repo = "meilisearch-python";
-     tag = "v${version}";
--    hash = "sha256-KTWeBjNQDZEla2iDfsW5cuGfjoV0c2MV8HrOxg0hs4E=";
-+    hash = "sha256-+BhoJjYpvRSMK8P6coHYH0KFTDUKOeeEmyogYpAMWeE=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- tdf
