@@ -1,85 +1,53 @@
-From: "L0L1P0P1" <L0L1P0P1@users.noreply.github.com>
+From: "no-materials" <no-materials@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: varia: fails to launch (ModuleNotFoundError: No module named 'flag'
-Date: Wed, 03 Dec 2025 09:06:11 +0000
-Message-ID: <467411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.63.0 -> 0.64.0
+Date: Wed, 03 Dec 2025 09:10:07 +0000
+Message-ID: <467412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467411
-X-GitHub-Login: L0L1P0P1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467412
+X-GitHub-Login: no-materials
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Stable (25.11)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Describe the bug
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-varia does not launch in the latest nixos 25.11 because of an import error.
-
-### Steps to reproduce
-
-1. add varia (nixpkgs 25.11) to environment
-2. run varia in shell
-
-### Expected behaviour
-
-varia gets launched
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-error recieved:
-```
-Traceback (most recent call last):
-  File "/nix/store/y4irppkvyxbyc6jv46j930g69cchm9ch-varia-2025.10.14-1/bin/.varia-wrapped", line 60, in <module>
-    from variamain import main
-  File "/nix/store/y4irppkvyxbyc6jv46j930g69cchm9ch-varia-2025.10.14-1/share/varia/varia/variamain.py", line 20, in <module>
-    from download.actionrow import on_download_clicked
-  File "/nix/store/y4irppkvyxbyc6jv46j930g69cchm9ch-varia-2025.10.14-1/share/varia/varia/download/actionrow.py", line 7, in <module>
-    from download.details import show_download_details_dialog
-  File "/nix/store/y4irppkvyxbyc6jv46j930g69cchm9ch-varia-2025.10.14-1/share/varia/varia/download/details.py", line 4, in <module>
-    import flag
-ModuleNotFoundError: No module named 'flag'
-```
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.59, NixOS, 25.11 (Xantusia), 25.11.20251130.8bb5646`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/dgp9wmspgm6zhl66f0c81rvg3v7wwbsb-source`
-
-### Notify maintainers
-
-@Aleksanaa
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/467411
+GitHub: https://github.com/NixOS/nixpkgs/pull/467412
+base-commit: f7539fd284bc3c4ed07f0a91b1f12080dbb97e2f
