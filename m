@@ -1,99 +1,240 @@
 From: "LuckShiba" <luckshiba@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] dms-shell: init at 0.6.2
-Date: Wed, 03 Dec 2025 08:59:42 +0000
-Message-ID: <467407.patch.45a96143a1a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/dms-shell: add module
+Date: Wed, 03 Dec 2025 08:59:43 +0000
+Message-ID: <467407.patch.6e3c1bf5d280@nixpkgs.nixlore.dev>
 In-Reply-To: <467407@nixpkgs.nixlore.dev>
 References: <467407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467407/commits/45a96143a1a34b85a2285414133bb0b6d2bf1aae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467407/commits/6e3c1bf5d28084486cc4482a49f26481f52fd3f7
 X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dm/dms-shell/package.nix | 74 +++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/dm/dms-shell/package.nix
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/programs/wayland/dms-shell.nix | 202 +++++++++++++++++++
+ 2 files changed, 203 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/dms-shell.nix
 
-diff --git a/pkgs/by-name/dm/dms-shell/package.nix b/pkgs/by-name/dm/dms-shell/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 50323f0dd888..415e09f706f3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -340,6 +340,7 @@
+   ./programs/vivid.nix
+   ./programs/vscode.nix
+   ./programs/wavemon.nix
++  ./programs/wayland/dms-shell.nix
+   ./programs/wayland/dwl.nix
+   ./programs/wayland/gtklock.nix
+   ./programs/wayland/hyprland.nix
+diff --git a/nixos/modules/programs/wayland/dms-shell.nix b/nixos/modules/programs/wayland/dms-shell.nix
 new file mode 100644
-index 000000000000..a9ad173a1c62
+index 000000000000..a49330fddcf5
 --- /dev/null
-+++ b/pkgs/by-name/dm/dms-shell/package.nix
-@@ -0,0 +1,74 @@
++++ b/nixos/modules/programs/wayland/dms-shell.nix
+@@ -0,0 +1,202 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  makeWrapper,
-+  procps,
-+  nix-update-script,
-+  bashNonInteractive,
++  pkgs,
++  ...
 +}:
 +
-+buildGoModule rec {
-+  pname = "dms-shell";
-+  version = "0.6.2";
++let
++  inherit (lib)
++    mkEnableOption
++    mkOption
++    mkIf
++    mkPackageOption
++    types
++    optional
++    optionals
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "AvengeMedia";
-+    repo = "DankMaterialShell";
-+    tag = "v${version}";
-+    hash = "sha256-dLbiTWsKoF0if/Wqet/+L90ILdAaBqp+REGOou8uH3k=";
++  cfg = config.programs.dms-shell;
++
++  optionalPackages =
++    optionals cfg.enableSystemMonitoring [ pkgs.dgop ]
++    ++ optionals cfg.enableClipboard [
++      pkgs.cliphist
++      pkgs.wl-clipboard
++    ]
++    ++ optionals cfg.enableVPN [
++      pkgs.glib
++      pkgs.networkmanager
++    ]
++    ++ optional cfg.enableBrightnessControl pkgs.brightnessctl
++    ++ optional cfg.enableColorPicker pkgs.hyprpicker
++    ++ optional cfg.enableDynamicTheming pkgs.matugen
++    ++ optional cfg.enableAudioWavelength pkgs.cava
++    ++ optional cfg.enableCalendarEvents pkgs.khal
++    ++ optional cfg.enableSystemSound pkgs.kdePackages.qtmultimedia;
++in
++{
++  options.programs.dms-shell = {
++    enable = mkEnableOption "DankMaterialShell, a complete desktop shell for Wayland compositors";
++
++    package = mkPackageOption pkgs "dms-shell" { };
++
++    systemd = {
++      target = mkOption {
++        type = types.str;
++        default = "graphical-session.target";
++        description = ''
++          The systemd target that will automatically start the DankMaterialShell service.
++
++          Common targets include:
++          - `graphical-session.target` for most desktop environments
++          - `wayland-session.target` for Wayland-specific sessions
++        '';
++      };
++
++      restartIfChanged = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to restart the dms.service when the DankMaterialShell package or
++          configuration changes. This ensures the latest version is always running
++          after a system rebuild.
++        '';
++      };
++    };
++
++    enableSystemMonitoring = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for system monitoring widgets.
++        This includes process list viewers and system resource monitors.
++
++        Requires: dgop
++      '';
++    };
++
++    enableClipboard = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for clipboard management widgets.
++        This enables clipboard history and clipboard manager functionality.
++
++        Requires: cliphist, wl-clipboard
++      '';
++    };
++
++    enableVPN = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for VPN widgets.
++        This enables VPN status monitoring and management through NetworkManager.
++
++        Requires: glib, networkmanager
++      '';
++    };
++
++    enableBrightnessControl = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for brightness and backlight control.
++        This enables screen brightness adjustment widgets.
++
++        Requires: brightnessctl
++      '';
++    };
++
++    enableColorPicker = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for color picking functionality.
++        This enables on-screen color picker tools.
++
++        Requires: hyprpicker
++      '';
++    };
++
++    enableDynamicTheming = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for dynamic theming support.
++        This enables automatic theme generation based on wallpapers and other sources.
++
++        Requires: matugen
++      '';
++    };
++
++    enableAudioWavelength = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for audio wavelength visualization.
++        This enables audio spectrum and waveform visualizer widgets.
++
++        Requires: cava
++      '';
++    };
++
++    enableCalendarEvents = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for calendar events support.
++        This enables calendar widgets that display events and reminders via khal.
++
++        Requires: khal
++      '';
++    };
++
++    enableSystemSound = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to install dependencies required for system sound support.
++        This enables audio playback for system notifications and events.
++
++        Requires: qtmultimedia
++      '';
++    };
++
++    quickshell = {
++      package = mkPackageOption pkgs "quickshell" { };
++    };
 +  };
 +
-+  sourceRoot = "${src.name}/core";
++  config = mkIf cfg.enable {
++    environment.etc."xdg/quickshell/dms".source = "${cfg.package}/share/quickshell/dms";
 +
-+  vendorHash = "sha256-nc4CvEPfJ6l16/zmhnXr1jqpi6BeSXd3g/51djbEfpQ=";
++    systemd.packages = [ cfg.package ];
 +
-+  ldflags = [
-+    "-w"
-+    "-s"
-+    "-X main.Version=${version}"
-+  ];
++    systemd.user.services.dms = {
++      wantedBy = [ cfg.systemd.target ];
++      restartTriggers = optional cfg.systemd.restartIfChanged "${cfg.package}/share/quickshell/dms";
++      path = lib.mkForce [ ];
++    };
 +
-+  subPackages = [ "cmd/dms" ];
++    environment.systemPackages = [
++      cfg.package
++      cfg.quickshell.package
++      pkgs.ddcutil
++      pkgs.libsForQt5.qt5ct
++      pkgs.kdePackages.qt6ct
++    ]
++    ++ optionalPackages;
 +
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
++    fonts.packages = with pkgs; [
++      fira-code
++      inter
++      material-symbols
++    ];
 +
-+  postInstall = ''
-+    mkdir -p $out/share/quickshell
-+    cp -r ${src}/quickshell $out/share/quickshell/dms
-+
-+    wrapProgram $out/bin/dms --add-flags "-c $out/share/quickshell/dms"
-+
-+    install -Dm644 ${src}/quickshell/assets/systemd/dms.service \
-+      $out/lib/systemd/user/dms.service
-+    substituteInPlace $out/lib/systemd/user/dms.service \
-+      --replace-fail /usr/bin/dms $out/bin/dms \
-+      --replace-fail /usr/bin/pkill ${procps}/bin/pkill
-+
-+    substituteInPlace $out/share/quickshell/dms/Modules/Greetd/assets/dms-greeter \
-+      --replace-fail /bin/bash ${bashNonInteractive}/bin/bash
-+
-+    installShellCompletion --cmd dms \
-+      --bash <($out/bin/dms completion bash) \
-+      --fish <($out/bin/dms completion fish) \
-+      --zsh <($out/bin/dms completion zsh)
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
++    hardware.graphics.enable = lib.mkDefault true;
 +  };
 +
-+  meta = {
-+    description = "Desktop shell for wayland compositors built with Quickshell & GO";
-+    homepage = "https://danklinux.com";
-+    changelog = "https://github.com/AvengeMedia/DankMaterialShell/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ luckshiba ];
-+    mainProgram = "dms";
-+    platforms = lib.platforms.linux;
-+  };
++  meta.maintainers = with lib.maintainers; [ luckshiba ];
 +}
