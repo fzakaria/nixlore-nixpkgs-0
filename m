@@ -1,21 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] apptainer: 1.4.4 -> 1.4.5; singularity: 4.3.4 -> 4.3.5
-Date: Wed, 03 Dec 2025 05:14:40 +0000
-Message-ID: <467378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apptainer: 1.4.4 -> 1.4.5
+Date: Wed, 03 Dec 2025 05:14:41 +0000
+Message-ID: <467378.patch.cf1f2c0ccc8e@nixpkgs.nixlore.dev>
+In-Reply-To: <467378@nixpkgs.nixlore.dev>
+References: <467378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467378/commits/cf1f2c0ccc8eeb6818c1add1398a58e00158269a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467250.
+Diff: https://github.com/apptainer/apptainer/compare/v1.4.4...v1.4.5
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog:
+https://github.com/apptainer/apptainer/blob/v1.4.5/CHANGELOG.md
+(cherry picked from commit e7e9daf3ff8f9f8dd0a604743a8c7ad093e264ca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467378
-base-commit: 84348fea8ff318e2ab7ae3ab51c4181d045b39e2
+ pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index f46042addf88..1c447a55eff4 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -9,19 +9,19 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "apptainer";
+-        version = "1.4.4";
++        version = "1.4.5";
+         projectName = "apptainer";
+ 
+         src = fetchFromGitHub {
+           owner = "apptainer";
+           repo = "apptainer";
+           tag = "v${version}";
+-          hash = "sha256-d3XcN+Jc9KHzVCHOatgpId/DeY/HhVkI9eF+48rzxO4=";
++          hash = "sha256-J8q/dUW5OPbMXpeZfRP3C2nseimH+HBhkSLoIAE6NlI=";
+         };
+ 
+         # Override vendorHash with overrideAttrs.
+         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
+-        vendorHash = "sha256-l8c85M9IdLNhZ40FkC+zH+0wHKcYHcXFbhMklCLULzs=";
++        vendorHash = "sha256-47Ri7Jdy31rIp+lon6kkpa5e7pgPevU8ajsIa/RVScY=";
+ 
+         extraDescription = " (previously known as Singularity)";
+         extraMeta.homepage = "https://apptainer.org";
