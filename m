@@ -1,39 +1,27 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sm64coopdx: 1.3.2 -> 1.4
-Date: Wed, 03 Dec 2025 18:05:15 +0000
-Message-ID: <467543.patch.edcca06617a2@nixpkgs.nixlore.dev>
-In-Reply-To: <467543@nixpkgs.nixlore.dev>
-References: <467543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: fix build against QT 6.10
+Date: Wed, 03 Dec 2025 18:07:06 +0000
+Message-ID: <467542.c3608140275@nixpkgs.nixlore.dev>
+In-Reply-To: <467542@nixpkgs.nixlore.dev>
+References: <467542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467543/commits/edcca06617a2c153fe5be203acc8b7e06937b699
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467542#issuecomment-3608140275
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/sm64coopdx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
-index 542048170496..f360d9b6da5b 100644
---- a/pkgs/by-name/sm/sm64coopdx/package.nix
-+++ b/pkgs/by-name/sm/sm64coopdx/package.nix
-@@ -37,13 +37,13 @@ in
- # note: there is a generic builder in pkgs/games/sm64ex/generic.nix that is meant to help build sm64ex and its forks; however sm64coopdx has departed significantly enough in its build that it doesn't make sense to use that other than the baseRom derivation
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sm64coopdx";
--  version = "1.3.2";
-+  version = "1.4";
- 
-   src = fetchFromGitHub {
-     owner = "coop-deluxe";
-     repo = "sm64coopdx";
--    rev = "v1.3.2";
--    hash = "sha256-FHH3+pGowkT8asDmU9qxPNDKy4VPKlkA0X7e4gnX9KY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ct7X6LCitk1QID00guvYOMfIwnZccMeXqXwUB3ioKh8=";
-   };
- 
-   patches = [ ./no-update-check.patch ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467542`
+Commit: `fb6814595205894791920d8b08a3af5477c04c44`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sdrangel
