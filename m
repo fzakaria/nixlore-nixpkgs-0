@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.weconnect-mqtt: 0.49.4 -> 0.49.5
-Date: Wed, 03 Dec 2025 15:13:24 +0000
-Message-ID: <467510.patch.9c4042255e52@nixpkgs.nixlore.dev>
-In-Reply-To: <467510@nixpkgs.nixlore.dev>
-References: <467510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: disable checkPhase on Darwin
+Date: Wed, 03 Dec 2025 15:13:44 +0000
+Message-ID: <467504.r3535550249@nixpkgs.nixlore.dev>
+In-Reply-To: <467504@nixpkgs.nixlore.dev>
+References: <467504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467510/commits/9c4042255e52efbd48a68c836ff93c5e0db81197
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467504#pullrequestreview-3535550249
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index 2a550085fb2f..50e3f9127212 100644
---- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
-+++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect-mqtt";
--  version = "0.49.4";
-+  version = "0.49.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tillsteinbach";
-     repo = "WeConnect-mqtt";
-     tag = "v${version}";
--    hash = "sha256-I1//jAF7Exz5d+5B3lhcdokh7xlUoJUFryqTQwFqWuM=";
-+    hash = "sha256-69p7lAO7W+odrm1kLhvB8v4kNKx6IWBUSOQKgrxVCCY=";
-   };
- 
-   postPatch = ''
+Hydra is stable right now, but I expect it will be flaky soon without this skip.
+This is what we have seen in unstable channels and GHA.
+```console
+> hydra-check rumdl --arch aarch64-darwin --channel nixpkgs-25.11-darwin
+Build Status for rumdl.aarch64-darwin on jobset nixpkgs/nixpkgs-25.11-darwin
+https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.11-darwin/rumdl.aarch64-darwin
+✔  rumdl-0.0.185  2025-11-30  https://hydra.nixos.org/build/315274994
+✔  rumdl-0.0.181  2025-11-25  https://hydra.nixos.org/build/315063307
+
+> hydra-check rumdl --arch x86_64-darwin --channel nixpkgs-25.11-darwin
+Build Status for rumdl.x86_64-darwin on jobset nixpkgs/nixpkgs-25.11-darwin
+https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.11-darwin/rumdl.x86_64-darwin
+✔  rumdl-0.0.185  2025-11-30  https://hydra.nixos.org/build/315274991
+✔  rumdl-0.0.181  2025-11-25  https://hydra.nixos.org/build/315063490
+```
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467504`
+Commit: `2dabcc33904fc15466f821622d8b66c4703805fa`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
