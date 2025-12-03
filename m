@@ -1,48 +1,53 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lasuite-docs: 3.9.0 -> 4.0.0
-Date: Wed, 03 Dec 2025 00:20:55 +0000
-Message-ID: <467321.patch.5234d5c1afb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lasuite-docs-frontend: 3.6.0 -> 4.0.0
+Date: Wed, 03 Dec 2025 00:20:56 +0000
+Message-ID: <467321.patch.cce19ba670fb@nixpkgs.nixlore.dev>
 In-Reply-To: <467321@nixpkgs.nixlore.dev>
 References: <467321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467321/commits/5234d5c1afb2c5b29e1b06dbd432c1c0174959c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467321/commits/cce19ba670fbe5aba1455b9e4ac0259e45542379
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/suitenumerique/docs/releases/tag/v3.7.0
+https://github.com/suitenumerique/docs/releases/tag/v3.8.0
+https://github.com/suitenumerique/docs/releases/tag/v3.8.1
+https://github.com/suitenumerique/docs/releases/tag/v3.8.2
+https://github.com/suitenumerique/docs/releases/tag/v3.9.0
 https://github.com/suitenumerique/docs/releases/tag/v4.0.0
-(cherry picked from commit 4312b992c33d07d6ec89e8fce385ee7f4c14cd90)
+(cherry picked from commit 25351f099254a3b633c2bcff606197e42548b492)
 ---
- pkgs/by-name/la/lasuite-docs/package.nix | 6 +++---
+ pkgs/by-name/la/lasuite-docs-frontend/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-index 5a4d3c3cc4c3..865fb2419bb5 100644
---- a/pkgs/by-name/la/lasuite-docs/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs/package.nix
-@@ -26,12 +26,12 @@ let
-     };
-   };
+diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+index 3862e34dac5f..8f3542f7d722 100644
+--- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+@@ -12,20 +12,20 @@
  
--  version = "3.9.0";
+ stdenv.mkDerivation rec {
+   pname = "lasuite-docs-frontend";
+-  version = "3.6.0";
 +  version = "4.0.0";
+ 
    src = fetchFromGitHub {
      owner = "suitenumerique";
      repo = "docs";
      tag = "v${version}";
--    hash = "sha256-qlnDv2NYs6XCZDos/8CflyO/0GmYKd45/efDDNGGsic=";
+-    hash = "sha256-8bD+rBEN0GEQz3tiPEQYmf/mpijPefFmQchGhYkVBVY=";
 +    hash = "sha256-rhbS6NYk8sZmtrNpKJrm24vOwAJGEDVS9fpFWuyvPGA=";
    };
  
-   mail-templates = stdenv.mkDerivation {
-@@ -44,7 +44,7 @@ let
+   sourceRoot = "source/src/frontend";
  
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${src}/src/mail/yarn.lock";
--      hash = "sha256-+kjU8eGk5CFh6/Z4G5G4XiaZ5OOBO5WB4d7lU7evXs0=";
-+      hash = "sha256-kwt4vSIiC8NNaKmygl2moV8ft02eB4ylPND4oe9tBUA=";
-     };
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/src/frontend/yarn.lock";
+-    hash = "sha256-b4JBjJUB1i9jYSy+RFkXKmq6rzp28xHLdPNSH0QO1Ek=";
++    hash = "sha256-ZMeLHpwM0yZvYmA/HSuWbcdqxOH707NNzXppEzV2wEw=";
+   };
  
-     nativeBuildInputs = [
+   nativeBuildInputs = [
