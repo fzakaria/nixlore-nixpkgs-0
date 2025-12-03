@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcsfuse: 3.5.1 -> 3.5.2
-Date: Wed, 03 Dec 2025 06:02:47 +0000
-Message-ID: <466642.merged.1764741767@nixpkgs.nixlore.dev>
-In-Reply-To: <466642@nixpkgs.nixlore.dev>
-References: <466642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sslscan: 2.2.0 -> 2.2.1
+Date: Wed, 03 Dec 2025 06:04:36 +0000
+Message-ID: <466633.merged.1764741876@nixpkgs.nixlore.dev>
+In-Reply-To: <466633@nixpkgs.nixlore.dev>
+References: <466633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466633
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9ff7dff1fcc8983d65c8fb15d5ad1c198bbc2a4.
+Merged into master as 15df8a5bd2eb3a4625cc29b382595119e4eed9ed.
