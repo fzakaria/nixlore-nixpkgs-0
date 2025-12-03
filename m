@@ -1,31 +1,30 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentencepiece: mark as broken on Darwin (can remove after 0.2.1 release)
-Date: Wed, 03 Dec 2025 00:59:29 +0000
-Message-ID: <467335.patch.0daf57837346@nixpkgs.nixlore.dev>
-In-Reply-To: <467335@nixpkgs.nixlore.dev>
-References: <467335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-groq: 1.0.1 -> 1.1.0
+Date: Wed, 03 Dec 2025 01:03:48 +0000
+Message-ID: <467254.c3604586129@nixpkgs.nixlore.dev>
+In-Reply-To: <467254@nixpkgs.nixlore.dev>
+References: <467254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467335/commits/0daf5783734639a5e350ed2dc7afabca8194561e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467254#issuecomment-3604586129
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sentencepiece/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/sentencepiece/package.nix b/pkgs/by-name/se/sentencepiece/package.nix
-index 5963ae9582a9..7ee04afe12c1 100644
---- a/pkgs/by-name/se/sentencepiece/package.nix
-+++ b/pkgs/by-name/se/sentencepiece/package.nix
-@@ -42,5 +42,8 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ pashashocky ];
-+    # sentencepiece 0.2.1 segfaults on darwin when instantiated
-+    # See https://github.com/NixOS/nixpkgs/issues/466092
-+    badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467254`
+Commit: `2fde943df6040f9d0d5feac4656223b1769b90b6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
