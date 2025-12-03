@@ -1,43 +1,43 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.9.14 -> 0.9.15
-Date: Wed, 03 Dec 2025 18:54:04 +0000
-Message-ID: <467554.patch.b3c0c6b0e4d7@nixpkgs.nixlore.dev>
-In-Reply-To: <467554@nixpkgs.nixlore.dev>
-References: <467554@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] cosmic-store: 1.0.0-beta.8 -> 1.0.0-beta.9
+Date: Wed, 03 Dec 2025 18:54:05 +0000
+Message-ID: <467552.patch.01b21dc977f4@nixpkgs.nixlore.dev>
+In-Reply-To: <467552@nixpkgs.nixlore.dev>
+References: <467552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467554/commits/b3c0c6b0e4d73e871c7ff0ce40b836f67e4bb6d6
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467552/commits/01b21dc977f4711de2ae4f448c551f33a6d94145
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/uv/releases/tag/0.9.15
 ---
- pkgs/by-name/uv/uv/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-store/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 71df593eb8d1..17a26fb49603 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,16 +18,16 @@
+diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
+index 8d2df5c76e0e..252f7f938691 100644
+--- a/pkgs/by-name/co/cosmic-store/package.nix
++++ b/pkgs/by-name/co/cosmic-store/package.nix
+@@ -15,17 +15,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.9.14";
-+  version = "0.9.15";
+   pname = "cosmic-store";
+-  version = "1.0.0-beta.8";
++  version = "1.0.0-beta.9";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-3onsgWbcjci1X/nFzuZtrqAUbi4h185UUepTlz0rmOs=";
-+    hash = "sha256-SZg89Ca1Zx3IHJaDWcX2TYkCVvPO3Q6zUCYlAETbIzQ=";
+     owner = "pop-os";
+     repo = "cosmic-store";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-rrM0ibnapXv+IYDPqw/dXQJ44cDWPNlz7rREVQw5J1o=";
++    hash = "sha256-6PysnBu6b4REfmIwk7MgYZpNXeFKX2kIrwoflqAAKNg=";
    };
  
--  cargoHash = "sha256-ZjpONwxIglfft9LMsiyqbelZ1Ybn1pO2Z6/vWZibmXY=";
-+  cargoHash = "sha256-e+a/nT1EaI8llGpeO9QkoeenMnkxdTAHVZa3y6zl5io=";
+-  cargoHash = "sha256-nJLowAuWvj5JfmPyExQyfCJ9pqNJ0OdzPPku9z7RDWc=";
++  cargoHash = "sha256-n9QuACHrSctmH8qLpDL3Z6iGyKXhYKVoGOiw14jVIkc=";
  
-   buildInputs = [
-     rust-jemalloc-sys
+   nativeBuildInputs = [
+     just
