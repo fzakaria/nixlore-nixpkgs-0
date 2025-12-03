@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lasuite-docs-frontend: 3.6.0 -> 4.0.0
-Date: Wed, 03 Dec 2025 00:20:56 +0000
-Message-ID: <467321.patch.cce19ba670fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lasuite-docs-collaboration-server: 3.6.0 -> 4.0.0
+Date: Wed, 03 Dec 2025 00:20:57 +0000
+Message-ID: <467321.patch.68d5fd3050f7@nixpkgs.nixlore.dev>
 In-Reply-To: <467321@nixpkgs.nixlore.dev>
 References: <467321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467321/commits/cce19ba670fbe5aba1455b9e4ac0259e45542379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467321/commits/68d5fd3050f7b1ef02330b562d3cac62f7ada302
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ https://github.com/suitenumerique/docs/releases/tag/v3.8.1
 https://github.com/suitenumerique/docs/releases/tag/v3.8.2
 https://github.com/suitenumerique/docs/releases/tag/v3.9.0
 https://github.com/suitenumerique/docs/releases/tag/v4.0.0
-(cherry picked from commit 25351f099254a3b633c2bcff606197e42548b492)
+(cherry picked from commit ca49d25259abefeb11db75c2ffb4e962f9ef0cb3)
 ---
- pkgs/by-name/la/lasuite-docs-frontend/package.nix | 6 +++---
+ .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-index 3862e34dac5f..8f3542f7d722 100644
---- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-@@ -12,20 +12,20 @@
+diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+index 4aec5a19498f..9cfd59498482 100644
+--- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+@@ -13,20 +13,20 @@
  
  stdenv.mkDerivation rec {
-   pname = "lasuite-docs-frontend";
+   pname = "lasuite-docs-collaboration-server";
 -  version = "3.6.0";
 +  version = "4.0.0";
  
