@@ -1,17 +1,17 @@
-From: "Preisschild" <Preisschild@users.noreply.github.com>
+From: "joncorv" <joncorv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stern: 1.33.0 -> 1.33.1
-Date: Tue, 02 Dec 2025 13:13:16 +0000
-Message-ID: <458465.r3530051750@nixpkgs.nixlore.dev>
-In-Reply-To: <458465@nixpkgs.nixlore.dev>
-References: <458465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filera: init at 0.4.6
+Date: Wed, 03 Dec 2025 00:07:25 +0000
+Message-ID: <458290.c3604460741@nixpkgs.nixlore.dev>
+In-Reply-To: <458290@nixpkgs.nixlore.dev>
+References: <458290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458465#pullrequestreview-3530051750
-X-GitHub-Login: Preisschild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458290#issuecomment-3604460741
+X-GitHub-Login: joncorv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@dotlambda Hi - it's been 4 weeks since I addressed your review feedback. I completely understand you're busy, but this is blocking me from contributing other packages since I need to be in the maintainer list first.
 
-Reviewed-by: Preisschild <Preisschild@users.noreply.github.com>
+Would you be able to take a quick look, or should I ask someone else to review? Happy to make any additional changes needed.
