@@ -1,25 +1,51 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] typ2docx: init at 0.8.0; python3Packages.{saxonche, pdfservices-sdk}: init
-Date: Wed, 03 Dec 2025 14:18:19 +0000
-Message-ID: <467150.c3607088837@nixpkgs.nixlore.dev>
-In-Reply-To: <467150@nixpkgs.nixlore.dev>
-References: <467150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protols: 0.13.0 -> 0.13.1
+Date: Wed, 03 Dec 2025 14:18:31 +0000
+Message-ID: <467482.c3607089744@nixpkgs.nixlore.dev>
+In-Reply-To: <467482@nixpkgs.nixlore.dev>
+References: <467482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467150#issuecomment-3607088837
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467482#issuecomment-3607089744
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @HHR2020 I have a feeling that it's because we didn't do the inclusion of lock file in the appropriate way. The whole point of Nix is about reproducibility, there's no way that CI is "stricter" (everything should be strict).
+## `nixpkgs-review` result
 
-The current way of lock file inclusion is not appropriate as it triggers [import from derivation](https://nix.dev/manual/nix/2.26/language/import-from-derivation), which is enabled by default but not allowed in nixpkgs because it slows down the evaluation.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Finally I found a solution in nixpkgs manual, it turns out that [fetchCargoVendor](https://nixos.org/manual/nixpkgs/unstable/#vendoring-of-dependencies) allows patching.
+Command: `nixpkgs-review pr 467482`
+Commit: [`c9ce1619f197270b3f79b49ccf24750f1267b484`](https://github.com/NixOS/nixpkgs/commit/c9ce1619f197270b3f79b49ccf24750f1267b484) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9ce1619f197270b3f79b49ccf24750f1267b484..pull/467482/head))
+Merge: [`6f8cd78db53229512025709a0d47bc51dd7b2f70`](https://github.com/NixOS/nixpkgs/commit/6f8cd78db53229512025709a0d47bc51dd7b2f70)
 
-> Also, it might be a good idea to ask if Adobe/Saxonica are willing to maintain the dependencies.
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/19896410149
 
-The 2 dependencies are quite easy to maintain(as bots will help making update prs; it would be better if Saxonica distribute a source package instead of wheels though). Asking upstream developer to maintain sounds odd to me if they don't use nix, but it's good to hear that Saxonica devs are responsive.
+---
+### `x86_64-linux`
 
-So, I think this pr is ready, but we need to wait until #454434 [gets into master](https://nixpk.gs/pr-tracker.html?pr=454434)
+  :white_check_mark: 1 package built:
+
+- protols
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protols
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- protols
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- protols
