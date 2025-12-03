@@ -1,23 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fix cygwin build
-Date: Wed, 03 Dec 2025 17:57:41 +0000
-Message-ID: <467538.rc2586106665@nixpkgs.nixlore.dev>
-In-Reply-To: <467538@nixpkgs.nixlore.dev>
-References: <467538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-vp9: init at 0.3.1
+Date: Wed, 03 Dec 2025 17:58:14 +0000
+Message-ID: <467448.r3536279875@nixpkgs.nixlore.dev>
+In-Reply-To: <467448@nixpkgs.nixlore.dev>
+References: <467448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467538#discussion_r2586106665
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467448#pullrequestreview-3536279875
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libedit/package.nix b/pkgs/by-name/li/libedit/package.nix
-> @@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    patches = [
-> -    ./01-cygwin.patch
-> +    (if stdenv.hostPlatform.isCygwin then ./01-cygwin-new.patch else ./01-cygwin.patch)
+It looks like I packaged this for testing exactly 4 years ago but never upstreamed it ^^'
 
-This is just to avoid a mass rebuild, I take it?
+What's the rationale behind packaging the unstable version? Unless there is a specific reason to prefer the newer development state, I'd prefer packaging the last tagged release.
+
+Diff LGTM at a glance.
