@@ -1,66 +1,93 @@
 From: "Eduardo Maia" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] fastcom-exporter: init module at 1.3.3
-Date: Wed, 03 Dec 2025 02:09:12 +0000
-Message-ID: <467350.patch.f2d4f6fde46b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/prometheus: init fastcom-exporter
+Date: Wed, 03 Dec 2025 02:09:13 +0000
+Message-ID: <467350.patch.15ef77787488@nixpkgs.nixlore.dev>
 In-Reply-To: <467350@nixpkgs.nixlore.dev>
 References: <467350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467350/commits/f2d4f6fde46b0e22cfc7ccf928db548248716af7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467350/commits/15ef7778748824e67fe358607ad66738837fe9a2
 X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds new package `prometheus-fastcom-exporter` that exports Fast.com speedtest results as Prometheus metrics
+Introduces a new NixOS module for the Prometheus Fast.com speedtest exporter, allowing configuration of debug mode and refresh interval.
 ---
- .../prometheus-fastcom-exporter/package.nix   | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/fastcom.nix          | 54 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/fastcom.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix b/pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index b1d7f62b582e..d1bfae151d67 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -64,6 +64,7 @@ let
+         "ebpf"
+         "elasticsearch"
+         "fail2ban"
++        "fastcom"
+         "fastly"
+         "flow"
+         "fritz"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fastcom.nix b/nixos/modules/services/monitoring/prometheus/exporters/fastcom.nix
 new file mode 100644
-index 000000000000..aa2800b142df
+index 000000000000..2b9fb52db6d5
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-fastcom-exporter/package.nix
-@@ -0,0 +1,40 @@
++++ b/nixos/modules/services/monitoring/prometheus/exporters/fastcom.nix
+@@ -0,0 +1,54 @@
 +{
-+  buildGoModule,
-+  fetchFromGitHub,
++  config,
 +  lib,
-+  nixosTests,
++  pkgs,
++  utils,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "prometheus-fastcom-exporter";
-+  version = "1.3.3";
-+  __structuredAttrs = true;
++let
++  inherit (lib)
++    concatStringsSep
++    mkOption
++    optionalString
++    types
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "caarlos0";
-+    repo = "fastcom-exporter";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-fWHEAhdkNGGPvUybanaaUJu4vZ2iwIgOcoU8iHRTrI4=";
++  cfg = config.services.prometheus.exporters.fastcom;
++in
++{
++  port = 9877;
++
++  extraOpts = with types; {
++    debug = mkOption {
++      type = bool;
++      default = false;
++      description = ''
++        Print debug information.
++      '';
++    };
++
++    refreshInterval = mkOption {
++      type = str;
++      default = "30m";
++      example = "1h";
++      description = ''
++        Refresh interval for the Fast.com speedtest. It will cache the results for the given duration.
++      '';
++    };
 +  };
 +
-+  vendorHash = "sha256-B7Wc1htpXN7yRoKTEEWvfH8QST52ZfgHLBZPfBSTsD0=";
-+
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) fastcom; };
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.builtBy=nixpkgs"
-+    "-X main.commit=unknown"
-+    "-X main.date=unknown"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/caarlos0/fastcom-exporter";
-+    description = "Exports Fast.com speedtest results as prometheus metrics";
-+    mainProgram = "fastcom-exporter";
-+    maintainers = with lib.maintainers; [ emaiax ];
-+    license = lib.licenses.asl20;
++  serviceOpts = {
++    serviceConfig = {
++      ExecStart = concatStringsSep " " (
++        [
++          "${pkgs.prometheus-fastcom-exporter}/bin/fastcom-exporter"
++          "--bind ${cfg.listenAddress}:${toString cfg.port}"
++          "--refresh.interval ${cfg.refreshInterval}"
++          (optionalString cfg.debug "--debug")
++        ]
++        ++ cfg.extraFlags
++      );
++    };
 +  };
-+})
++}
