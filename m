@@ -1,21 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Overloader" <overloader@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] flow-state: init at 1.0.3
-Date: Wed, 03 Dec 2025 03:28:03 +0000
-Message-ID: <467364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add overloader
+Date: Wed, 03 Dec 2025 03:28:04 +0000
+Message-ID: <467364.patch.83d90ae0d736@nixpkgs.nixlore.dev>
+In-Reply-To: <467364@nixpkgs.nixlore.dev>
+References: <467364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467364/commits/83d90ae0d7367761e0dc5bddf026d74dd29f1801
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #448005.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ac3e8fa3258ca37a534122795a7b8e8de7896e7a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467364
-base-commit: 03ec0ec6f8506bdc2343f2162fe82d3a0d9596c9
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 74cd657e6148..4905284e0399 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19758,6 +19758,13 @@
+     githubId = 83010835;
+     keys = [ { fingerprint = "0181 FF89 4F34 7FCC EB06  5710 4C88 A185 FB89 301E"; } ];
+   };
++  overloader = {
++    name = "Overloader";
++    github = "Overloader6";
++    githubId = 22007229;
++    email = "overloader@tutanota.com";
++    keys = [ { fingerprint = "B96E 6D41 E47B 042C 64A2  1D9A 8B17 537A AF09 AF18"; } ];
++  };
+   ovlach = {
+     email = "ondrej@vlach.xyz";
+     name = "Ondrej Vlach";
