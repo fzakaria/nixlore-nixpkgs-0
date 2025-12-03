@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sdl3: 3.2.26 -> 3.2.28
-Date: Wed, 03 Dec 2025 16:42:38 +0000
-Message-ID: <467527.patch.95c583a64d97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sdl2-compat: 2.32.58 -> 2.32.60
+Date: Wed, 03 Dec 2025 16:42:39 +0000
+Message-ID: <467527.patch.9081cd4c6df9@nixpkgs.nixlore.dev>
 In-Reply-To: <467527@nixpkgs.nixlore.dev>
 References: <467527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467527/commits/95c583a64d975e9911f73c6b86810f547ee52974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467527/commits/9081cd4c6df9c9b665057801f78442dab011c2c6
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/sd/sdl3/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/sd/sdl2-compat/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index 0e5feb85776a..48ef594995ad 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -61,7 +61,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
- 
+diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+index e16eb5927cec..fde780a23042 100644
+--- a/pkgs/by-name/sd/sdl2-compat/package.nix
++++ b/pkgs/by-name/sd/sdl2-compat/package.nix
+@@ -2,7 +2,6 @@
+   cmake,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   ninja,
+   sdl3,
+   stdenv,
+@@ -31,13 +30,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl3";
--  version = "3.2.26";
-+  version = "3.2.28";
+   pname = "sdl2-compat";
+-  version = "2.32.58";
++  version = "2.32.60";
  
-   outputs = [
-     "lib"
-@@ -74,18 +74,14 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "libsdl-org";
-     repo = "SDL";
+     repo = "sdl2-compat";
      tag = "release-${finalAttrs.version}";
--    hash = "sha256-edcub/zeho4mB3tItp+PSD5l+H6jUPm3seiBP6ppT0k=";
-+    hash = "sha256-nfnvzog1bON2IaBOeWociV82lmRY+qXgdeXBe6GYlww=";
+-    hash = "sha256-Ngmr/KG5dQ1IDVafn2Jw/29hFCzPGKc9GOenT/4fsIM=";
++    hash = "sha256-8nhSyifEeYEZj9tqid1x67jhxqmrR61NwQ/g0Z8vbw8=";
    };
  
-   postPatch =
-     # Tests timeout on Darwin
--    # `testtray` loads assets from a relative path, which we are patching to be absolute
-     lib.optionalString (finalAttrs.finalPackage.doCheck) ''
-       substituteInPlace test/CMakeLists.txt \
-         --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
+   nativeBuildInputs = [
+@@ -74,12 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./find-headers.patch
 -
--      substituteInPlace test/testtray.c \
--        --replace-warn '../test/' '${placeholder "installedTests"}/share/assets/'
-     ''
-     + lib.optionalString waylandSupport ''
-       substituteInPlace src/video/wayland/SDL_waylandmessagebox.c \
+-    # https://github.com/libsdl-org/sdl2-compat/pull/545
+-    (fetchpatch2 {
+-      url = "https://github.com/libsdl-org/sdl2-compat/commit/b799076c72c2492224e81544f58f92b737cccbd3.patch?full_index=1";
+-      hash = "sha256-fAc8yBlT+XFHDKcF4MFgBAz2WtXGmhYzNNrjaGSr+do=";
+-    })
+   ];
+   setupHook = ./setup-hook.sh;
+ 
