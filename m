@@ -1,21 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.2.3 -> 0.2.4
-Date: Wed, 03 Dec 2025 16:43:00 +0000
-Message-ID: <467528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: 0.2.3 -> 0.2.4
+Date: Wed, 03 Dec 2025 16:43:01 +0000
+Message-ID: <467071.c3607777034@nixpkgs.nixlore.dev>
+In-Reply-To: <467071@nixpkgs.nixlore.dev>
+References: <467071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467071#issuecomment-3607777034
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467071.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467528
-base-commit: 99b067a0595245722bcc0b1c00c9e5b766c769e8
+Successfully created backport PR for `release-25.11`:
+- #467528
