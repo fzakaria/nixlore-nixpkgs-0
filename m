@@ -1,25 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windmill: Only test package on x86_64-linux
-Date: Wed, 03 Dec 2025 12:45:32 +0000
-Message-ID: <467235.rc2584975049@nixpkgs.nixlore.dev>
-In-Reply-To: <467235.patch.3b91103cf1e5@nixpkgs.nixlore.dev>
-References: <467235@nixpkgs.nixlore.dev> <467235.patch.3b91103cf1e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.regex: 2025.9.18 -> 2025.11.3
+Date: Wed, 03 Dec 2025 12:47:34 +0000
+Message-ID: <467470.r3534884516@nixpkgs.nixlore.dev>
+In-Reply-To: <467470@nixpkgs.nixlore.dev>
+References: <467470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467235#discussion_r2584975049
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467470#pullrequestreview-3534884516
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
-> @@ -244,7 +244,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      ./update-ui_builder.sh
->    ];
->  
-> -  passthru.tests = lib.optionalAttrs (stdenv.hostPlatform.isLinux) nixosTests.windmill;
-> +  passthru.tests = lib.optionalAttrs (
-> +    # Only ofborg platform x86_64-linux has enough performance for stable/valid test results.
-> +    stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
+Approved.
 
-The reason I say this is not correct enough, is this way of writing essentially ignores the test on hydra, and nixpkgs-review for potential reviewers who want to run nixos test on aarch64-linux, just because aarch64-linux ofborg runner isn't performant or stable enough.
+Thanks! 
+
+This package always triggers a lot of rebuilds, you'll probably want to target staging?
+
+Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
