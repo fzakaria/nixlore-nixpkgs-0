@@ -1,55 +1,40 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Vikingnope" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] act: 0.2.82 -> 0.2.83
-Date: Wed, 03 Dec 2025 22:26:05 +0000
-Message-ID: <467630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] act: 0.2.82 -> 0.2.83
+Date: Wed, 03 Dec 2025 22:26:06 +0000
+Message-ID: <467630.patch.8be4532c4b07@nixpkgs.nixlore.dev>
+In-Reply-To: <467630@nixpkgs.nixlore.dev>
+References: <467630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467630/commits/8be4532c4b07891f944c25215cf636453c62ee9e
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nektos/act/releases/tag/v0.2.83
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ac/act/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467630
-base-commit: 08a05050f9480075a76fc8556c894365b2e2352c
+diff --git a/pkgs/by-name/ac/act/package.nix b/pkgs/by-name/ac/act/package.nix
+index b407ba2b7c57..9563f50ebcdd 100644
+--- a/pkgs/by-name/ac/act/package.nix
++++ b/pkgs/by-name/ac/act/package.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "0.2.82";
++  version = "0.2.83";
+ in
+ buildGoModule {
+   pname = "act";
+@@ -18,7 +18,7 @@ buildGoModule {
+     owner = "nektos";
+     repo = "act";
+     tag = "v${version}";
+-    hash = "sha256-NIslUM0kvgS4szejCngb1zJ+cjlJ970XkeegDjyOYIs=";
++    hash = "sha256-3z6+WcfxHyPTgsOHs2NPd4x7buMBr3jCA2zqd6kBb6k=";
+   };
+ 
+   vendorHash = "sha256-EQgW+I0HjJhKioN0Moke9i+OggyJOSOHyatYnED4NX4=";
