@@ -1,37 +1,44 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moc: fix build (undefined AM_ICONV from gettext)
-Date: Wed, 03 Dec 2025 08:44:17 +0000
-Message-ID: <467170.c3605698179@nixpkgs.nixlore.dev>
-In-Reply-To: <467170@nixpkgs.nixlore.dev>
-References: <467170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] apptainer: 1.4.4 -> 1.4.5; singularity: 4.3.4 -> 4.3.5
+Date: Wed, 03 Dec 2025 08:47:39 +0000
+Message-ID: <467378.c3605711508@nixpkgs.nixlore.dev>
+In-Reply-To: <467378@nixpkgs.nixlore.dev>
+References: <467378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467170#issuecomment-3605698179
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467378#issuecomment-3605711508
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 467170`
-Commit: [`277577f3fa1d9ae3278c4441649e2ee0e5a7f8f1`](https://github.com/NixOS/nixpkgs/commit/277577f3fa1d9ae3278c4441649e2ee0e5a7f8f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/277577f3fa1d9ae3278c4441649e2ee0e5a7f8f1..pull/467170/head))
-Merge: [`4c6eac551d562d5d411366051c0d153f19fba0aa`](https://github.com/NixOS/nixpkgs/commit/4c6eac551d562d5d411366051c0d153f19fba0aa)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19887247050
+Command: `nixpkgs-review pr 467378`
+Commit: `bc4b25e4600759afcd904a2c27647f540d8766c0`
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- moc
+- apptainer
+- apptainer-overriden-nixos
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- moc
+- apptainer
+- apptainer-overriden-nixos
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
