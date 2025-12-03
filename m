@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi: 10.0.156 -> 10.0.161
-Date: Wed, 03 Dec 2025 14:44:33 +0000
-Message-ID: <467502.patch.07a48e9dfb7c@nixpkgs.nixlore.dev>
-In-Reply-To: <467502@nixpkgs.nixlore.dev>
-References: <467502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l-utils: make BPF support optional
+Date: Wed, 03 Dec 2025 14:46:04 +0000
+Message-ID: <467296.c3607216594@nixpkgs.nixlore.dev>
+In-Reply-To: <467296@nixpkgs.nixlore.dev>
+References: <467296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467502/commits/07a48e9dfb7ca6208fbdeceeecaa5d6ead5fcb93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467296#issuecomment-3607216594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unifi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Yarny0 wants to merge this PR.
 
-diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-index b1757d7150f4..fb1e960a252e 100644
---- a/pkgs/by-name/un/unifi/package.nix
-+++ b/pkgs/by-name/un/unifi/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "unifi-controller";
--  version = "10.0.156";
-+  version = "10.0.161";
- 
-   # see https://community.ui.com/releases / https://www.ui.com/download/unifi
-   src = fetchurl {
-     url = "https://dl.ui.com/unifi/${finalAttrs.version}/unifi_sysvinit_all.deb";
--    hash = "sha256-FlWsCAH6HN7HzoTLJET36FhGi/ci52jSP7132ayKvpA=";
-+    hash = "sha256-vk7t9WRR65BPlHspZGmpVc1XUy/OHANRJpR3jI+2wtI=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Yarny0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Yarny0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
