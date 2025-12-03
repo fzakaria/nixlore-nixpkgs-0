@@ -1,17 +1,29 @@
-From: "Kha" <Kha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elan: use bundled clang and ld.lld
-Date: Tue, 02 Dec 2025 09:21:58 +0000
-Message-ID: <457058.c3601037796@nixpkgs.nixlore.dev>
-In-Reply-To: <457058@nixpkgs.nixlore.dev>
-References: <457058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.willow: 1.11.0 -> 1.12.0, update dependencies
+Date: Wed, 03 Dec 2025 03:21:32 +0000
+Message-ID: <457359.rc2583491062@nixpkgs.nixlore.dev>
+In-Reply-To: <457359.patch.d48b9acf0bb1@nixpkgs.nixlore.dev>
+References: <457359@nixpkgs.nixlore.dev> <457359.patch.d48b9acf0bb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457058#issuecomment-3601037796
-X-GitHub-Login: Kha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457359#discussion_r2583491062
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you explain what the patched Clang and LLD do differently to upstream – is there any way we could use the Nixpkgs LLVM packaging instead?
+> diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
+> @@ -36,17 +33,16 @@ buildPythonPackage rec {
+> [...]
+> -    numpy
+>      opencv4
+>      pytestCheckHook
+> -    pillow
+> -    wand
+>    ]
+> -  ++ optional-dependencies.heif;
+> +  ++ lib.flatten (lib.attrValues optional-dependencies);
 
-Our LLVM is compiled with some custom flags but I think the larger issue is that the LLVM API is not stable. So as elan needs to work with arbitrary Lean versions using arbitrary LLVM versions, including future ones ideally, it wouldn't be clear to me how to do such a substitution in a robust way.
+```suggestion
+  ++ lib.concatAttrValues optional-dependencies;
+```
