@@ -1,21 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ollama: fix build on darwin
-Date: Wed, 03 Dec 2025 02:48:26 +0000
-Message-ID: <467356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: fix build on darwin
+Date: Wed, 03 Dec 2025 02:48:27 +0000
+Message-ID: <467356.patch.10ff8084f02d@nixpkgs.nixlore.dev>
+In-Reply-To: <467356@nixpkgs.nixlore.dev>
+References: <467356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467356/commits/10ff8084f02df42d53d4646a22fdea0aa46cafd9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467197.
+The app dir is a GUI app for macOS and Windows that was added, it
+doesn’t build, so simply omit it (Homebrew does the same, FWIW).
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Two test files are failing due to an inability to initialize Metal
+(presumably due to sandboxing), so disable them.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 275411d99d123478fad2c77b916cf7c886f41d38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467356
-base-commit: f28f50502e9b287ad6073b19ad1d670c6ba143ac
+ pkgs/by-name/ol/ollama/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 2bb399e922cc..4d489fd6ca69 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -187,6 +187,12 @@ goBuild (finalAttrs: {
+   postPatch = ''
+     substituteInPlace version/version.go \
+       --replace-fail 0.0.0 '${finalAttrs.version}'
++    rm -r app
++  ''
++  # disable tests that fail in sandbox due to Metal init failure
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    rm ml/backend/ggml/ggml_test.go
++    rm ml/nn/pooling/pooling_test.go
+   '';
+ 
+   overrideModAttrs = (
