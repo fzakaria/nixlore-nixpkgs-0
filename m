@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] progress-tracker: 1.7.1 -> 1.7.2
-Date: Wed, 03 Dec 2025 08:15:40 +0000
-Message-ID: <465732.c3605597560@nixpkgs.nixlore.dev>
-In-Reply-To: <465732@nixpkgs.nixlore.dev>
-References: <465732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeshark: 52.9.0 -> 52.10.0
+Date: Wed, 03 Dec 2025 08:17:23 +0000
+Message-ID: <465599.merged.1764749843@nixpkgs.nixlore.dev>
+In-Reply-To: <465599@nixpkgs.nixlore.dev>
+References: <465599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465732#issuecomment-3605597560
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465599
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-465732-to-release-25.11 origin/release-25.11
-cd .worktree/backport-465732-to-release-25.11
-git switch --create backport-465732-to-release-25.11
-git cherry-pick -x 1e034c82a739f38ee0907e188d3b9cc2f781b9c7
-```
+Merged into master as 71e7bad3882332676484dd97c9e49bce236e67ee.
