@@ -1,28 +1,21 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] efibooteditor: 1.5.3 -> 1.5.4
-Date: Wed, 03 Dec 2025 05:04:52 +0000
-Message-ID: <467098.c3605103882@nixpkgs.nixlore.dev>
-In-Reply-To: <467098@nixpkgs.nixlore.dev>
-References: <467098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] apptainer: 1.4.1 -> 1.4.2
+Date: Wed, 03 Dec 2025 05:06:47 +0000
+Message-ID: <467374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467098#issuecomment-3605103882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467374
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+Bot-based backport to `release-25.05`, triggered by a label in #431951.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467374
+base-commit: eaed4808ccaf2e00bbe79c8acd652d61eddfa4c6
