@@ -1,27 +1,28 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-ext-alternative-startup: init at 0-unstable-2024-11-24; cosmic-ext-extra-sessions: init at 0-unstable-2025-04-02
-Date: Wed, 03 Dec 2025 09:17:00 +0000
-Message-ID: <467290.rc2584270872@nixpkgs.nixlore.dev>
-In-Reply-To: <467290.rc2583132507@nixpkgs.nixlore.dev>
-References: <467290@nixpkgs.nixlore.dev> <467290.rc2583132507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
+Date: Wed, 03 Dec 2025 09:18:11 +0000
+Message-ID: <467398.c3605847400@nixpkgs.nixlore.dev>
+In-Reply-To: <467398@nixpkgs.nixlore.dev>
+References: <467398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290#discussion_r2584270872
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#issuecomment-3605847400
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-ext-extra-sessions/package.nix b/pkgs/by-name/co/cosmic-ext-extra-sessions/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  systemd,
-> +  bash,
-> +  dbus,
-> +  cosmic-session,
-> +  niri,
-> +
-> +  enableNiri ? true,
+## `nixpkgs-review` result
 
-This won't be an issue when Sway and Miracle are added
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467398`
+Commit: `fe84da35f8eb204c49792fa2214e14349688a225`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
