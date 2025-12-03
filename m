@@ -1,56 +1,41 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.deal: 4.24.5 -> 4.24.6
-Date: Wed, 03 Dec 2025 07:17:21 +0000
-Message-ID: <467392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.deal: 4.24.5 -> 4.24.6
+Date: Wed, 03 Dec 2025 07:17:22 +0000
+Message-ID: <467392.patch.30f680fd64f6@nixpkgs.nixlore.dev>
+In-Reply-To: <467392@nixpkgs.nixlore.dev>
+References: <467392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467392/commits/30f680fd64f696cfe116cf2fc1fa28705b664064
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/life4/deal/releases/tag/4.24.6
-Diff: https://github.com/life4/deal/compare/4.24.5...4.24.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ pkgs/development/python-modules/deal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467392
-base-commit: e92a24e290f172ab401a1a170298eeaee49de5ed
+diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
+index dc8a622f4772..2ffbf6623162 100644
+--- a/pkgs/development/python-modules/deal/default.nix
++++ b/pkgs/development/python-modules/deal/default.nix
+@@ -21,7 +21,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "deal";
+-  version = "4.24.5";
++  version = "4.24.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "life4";
+     repo = "deal";
+     tag = version;
+-    hash = "sha256-oSvLi+9JYnwilJa63MuGb2iir2Mjr3UewzpPLCtOVzs=";
++    hash = "sha256-nLZ06Xfa9Q+Saf8qPXG1Xo6y6oO6kifhfK/gryZ6q90=";
+   };
+ 
+   build-system = [ flit-core ];
