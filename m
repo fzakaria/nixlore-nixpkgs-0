@@ -1,33 +1,48 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gst_all_1.gst-plugins-rs: install pkgconfig files
-Date: Wed, 03 Dec 2025 21:05:17 +0000
-Message-ID: <467598.patch.2b6d6279388a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gst_all_1.gst-plugins-rs: 0.14.2 -> 0.14.4
+Date: Wed, 03 Dec 2025 21:05:18 +0000
+Message-ID: <467598.patch.840ac0bbc32e@nixpkgs.nixlore.dev>
 In-Reply-To: <467598@nixpkgs.nixlore.dev>
 References: <467598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467598/commits/2b6d6279388affb4f2bbdd00299e1dbfd07787dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467598/commits/840ac0bbc32ef564ec67f9ae4625673072c00612
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/blob/0.14.4/CHANGELOG.md
 ---
- pkgs/development/libraries/gstreamer/rs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/gstreamer/rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-index 46ecec7c2901..b696d8b075b5 100644
+index b696d8b075b5..0eaf22962740 100644
 --- a/pkgs/development/libraries/gstreamer/rs/default.nix
 +++ b/pkgs/development/libraries/gstreamer/rs/default.nix
-@@ -227,6 +227,10 @@ stdenv.mkDerivation (finalAttrs: {
-     export XDG_CACHE_HOME=$(mktemp -d)
-   '';
+@@ -135,7 +135,7 @@ assert lib.assertMsg (invalidPlugins == [ ])
  
-+  postInstall = ''
-+    install -Dm444 -t ''${!outputDev}/lib/pkgconfig gst*.pc
-+  '';
-+
-   doInstallCheck =
-     (lib.elem "webp" selectedPlugins) && !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isElf;
-   installCheckPhase = ''
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gst-plugins-rs";
+-  version = "0.14.2";
++  version = "0.14.4";
+ 
+   outputs = [
+     "out"
+@@ -147,13 +147,13 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "gstreamer";
+     repo = "gst-plugins-rs";
+     rev = finalAttrs.version;
+-    hash = "sha256-mIq8Fo6KoxAo1cL2NQHnSMPgzUWl1eNJUujdaerGjFA=";
++    hash = "sha256-MZyYHMq6gFJkVxlrmeXUjOmRYsQBHj0848cnF+7mtbU=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+     name = "gst-plugins-rs-${finalAttrs.version}";
+-    hash = "sha256-Z1mqpVL2SES1v0flykOwoDX2/apZHxg7eI5If4BsP4o=";
++    hash = "sha256-T+fdu+Oe07Uf1YoRGYl2DMb1QgdSZVLwcOqH4bBNGXU=";
+   };
+ 
+   strictDeps = true;
