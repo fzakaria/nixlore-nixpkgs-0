@@ -1,15 +1,15 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "scraptux" <scraptux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shear: 1.6.6 -> 1.7.1
-Date: Wed, 03 Dec 2025 17:28:51 +0000
-Message-ID: <467534.reopened.1764782931@nixpkgs.nixlore.dev>
-In-Reply-To: <467534@nixpkgs.nixlore.dev>
-References: <467534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.17.0 -> 1.18.0
+Date: Wed, 03 Dec 2025 17:32:33 +0000
+Message-ID: <467442.c3607996801@nixpkgs.nixlore.dev>
+In-Reply-To: <467442@nixpkgs.nixlore.dev>
+References: <467442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467534
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467442#issuecomment-3607996801
+X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
