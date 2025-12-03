@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faissWithCuda: 1.13.0 -> 1.13.1
-Date: Wed, 03 Dec 2025 01:49:53 +0000
-Message-ID: <467346.patch.cb1a7d27bbdb@nixpkgs.nixlore.dev>
-In-Reply-To: <467346@nixpkgs.nixlore.dev>
-References: <467346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] unixtools.more: fix accessing version on darwin
+Date: Wed, 03 Dec 2025 01:51:21 +0000
+Message-ID: <467347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467346/commits/cb1a7d27bbdb1d0b52d60774a6108ee8d9f52c17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467347
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faiss/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #461422.
 
-diff --git a/pkgs/by-name/fa/faiss/package.nix b/pkgs/by-name/fa/faiss/package.nix
-index f7429b62c479..6d68deb5d43b 100644
---- a/pkgs/by-name/fa/faiss/package.nix
-+++ b/pkgs/by-name/fa/faiss/package.nix
-@@ -40,7 +40,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "faiss";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   outputs = [ "out" ] ++ lib.optionals pythonSupport [ "dist" ];
- 
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebookresearch";
-     repo = "faiss";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8o66YbAH2pqPjW7yG2pfuEdEyEzoopE2DJNV70XymUY=";
-+    hash = "sha256-qRwQhQyCjKkz0y14ryWjPdWuibfyb23Bi4/3cTkO8C4=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467347
+base-commit: 640e50e9b8844714e152e3b757aceb838936c6d4
