@@ -1,15 +1,15 @@
-From: "Anninzy" <Anninzy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau-lsp: 1.56.2 -> 1.57.1
-Date: Wed, 03 Dec 2025 16:53:12 +0000
-Message-ID: <467520.c3607824127@nixpkgs.nixlore.dev>
-In-Reply-To: <467520@nixpkgs.nixlore.dev>
-References: <467520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: check if .git exists in nixpkgs directory before parsing rev
+Date: Wed, 03 Dec 2025 16:53:14 +0000
+Message-ID: <467086.c3607824213@nixpkgs.nixlore.dev>
+In-Reply-To: <467086@nixpkgs.nixlore.dev>
+References: <467086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467520#issuecomment-3607824127
-X-GitHub-Login: Anninzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467086#issuecomment-3607824213
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+CC @philiptaron.
