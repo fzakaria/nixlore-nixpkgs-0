@@ -1,15 +1,48 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qq: Can't login after in-application update
-Date: Wed, 03 Dec 2025 15:45:58 +0000
-Message-ID: <467454.c3607497694@nixpkgs.nixlore.dev>
-In-Reply-To: <467454@nixpkgs.nixlore.dev>
-References: <467454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gthumb:_3.12.8.1_=E2=86=92_3.12.8.2?=
+Date: Wed, 03 Dec 2025 15:48:14 +0000
+Message-ID: <467517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467454#issuecomment-3607497694
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467517
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably caused by the automatic update. The previous version had a rollback mechanism, while this version does not. You can manually modify the config file at `~/.config/QQ/versions/config.json` to revert via setting the `curVersion` to `3.2.21-42086`.
+https://gitlab.gnome.org/GNOME/gthumb/-/compare/3.12.8.1...3.12.8.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467517
+base-commit: 0b8cec1eb2241336971009cdd4af641b930d0d97
