@@ -1,15 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 3.2.9 -> 3.3.0
-Date: Wed, 03 Dec 2025 12:11:44 +0000
-Message-ID: <465782.c3606567132@nixpkgs.nixlore.dev>
-In-Reply-To: <465782@nixpkgs.nixlore.dev>
-References: <465782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
+Date: Wed, 03 Dec 2025 12:12:07 +0000
+Message-ID: <465963.c3606568603@nixpkgs.nixlore.dev>
+In-Reply-To: <465963@nixpkgs.nixlore.dev>
+References: <465963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465782#issuecomment-3606567132
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963#issuecomment-3606568603
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@andre4ik3 I added util-linux in the default session path as mentioned in #466564.
