@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vscodevim.vim: 1.32.1 -> 1.32.2
-Date: Wed, 03 Dec 2025 19:55:04 +0000
-Message-ID: <466798.r3536685942@nixpkgs.nixlore.dev>
-In-Reply-To: <466798@nixpkgs.nixlore.dev>
-References: <466798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.taxi 6.3.1 -> 6.3.2
+Date: Wed, 03 Dec 2025 19:55:58 +0000
+Message-ID: <466679.merged.1764791758@nixpkgs.nixlore.dev>
+In-Reply-To: <466679@nixpkgs.nixlore.dev>
+References: <466679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466798#pullrequestreview-3536685942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466679
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 47bf868b75722896e0f10335c1b549625dc42dbf.
