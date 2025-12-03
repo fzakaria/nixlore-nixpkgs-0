@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rouven0" <rouven0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.16.17 -> 3.16.14.5
-Date: Wed, 03 Dec 2025 13:04:01 +0000
-Message-ID: <467480.closed.1764767041@nixpkgs.nixlore.dev>
-In-Reply-To: <467480@nixpkgs.nixlore.dev>
-References: <467480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-icon-theme: 0-unstable-2024-05-26 -> 0-unstable-2025-08-2
+Date: Wed, 03 Dec 2025 13:05:03 +0000
+Message-ID: <467430.r3534949042@nixpkgs.nixlore.dev>
+In-Reply-To: <467430@nixpkgs.nixlore.dev>
+References: <467430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467480
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467430#pullrequestreview-3534949042
+X-GitHub-Login: rouven0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+lgtm
+
+Reviewed-by: rouven0 <rouven0@users.noreply.github.com>
