@@ -1,31 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.sharkiq: 1.4.2 -> 1.4.3
-Date: Wed, 03 Dec 2025 13:29:56 +0000
-Message-ID: <467461.c3606868685@nixpkgs.nixlore.dev>
-In-Reply-To: <467461@nixpkgs.nixlore.dev>
-References: <467461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vectorcode-nvim: update homepage link
+Date: Wed, 03 Dec 2025 13:30:37 +0000
+Message-ID: <467485.r3535061524@nixpkgs.nixlore.dev>
+In-Reply-To: <467485@nixpkgs.nixlore.dev>
+References: <467485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467461#issuecomment-3606868685
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467485#pullrequestreview-3535061524
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Commit message (and PR title) should be `vimPlugins.vectorcode-nvim: update homepage link`, otherwise LGTM
 
-Command: `nixpkgs-review pr 467461`
-Commit: `d64d583aec14cfa6ce12f6f7af5db74090c875cd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.sharkiq
-- python312Packages.sharkiq
-- python312Packages.sharkiq.dist
-- python313Packages.sharkiq
-- python313Packages.sharkiq.dist
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
