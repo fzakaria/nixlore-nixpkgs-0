@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: 4.0beta41 -> 4.0beta42
-Date: Wed, 03 Dec 2025 11:11:06 +0000
-Message-ID: <467444.r3534542151@nixpkgs.nixlore.dev>
-In-Reply-To: <467444@nixpkgs.nixlore.dev>
-References: <467444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pkgs/impure-overlays.nix: must always yield a list
+Date: Wed, 03 Dec 2025 11:11:53 +0000
+Message-ID: <467282.c3606344335@nixpkgs.nixlore.dev>
+In-Reply-To: <467282@nixpkgs.nixlore.dev>
+References: <467282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467444#pullrequestreview-3534542151
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467282#issuecomment-3606344335
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+cross post: https://github.com/NixOS/nixpkgs/pull/466860#issuecomment-3606339650
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+this broke things for us
