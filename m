@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ni: 27.0.1 -> 28.0.0
-Date: Wed, 03 Dec 2025 18:15:24 +0000
-Message-ID: <467476.c3608180834@nixpkgs.nixlore.dev>
-In-Reply-To: <467476@nixpkgs.nixlore.dev>
-References: <467476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fix cygwin build
+Date: Wed, 03 Dec 2025 18:15:27 +0000
+Message-ID: <467538.rc2586157631@nixpkgs.nixlore.dev>
+In-Reply-To: <467538.rc2586106665@nixpkgs.nixlore.dev>
+References: <467538@nixpkgs.nixlore.dev> <467538.rc2586106665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467476#issuecomment-3608180834
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467538#discussion_r2586157631
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xiaoxiangmoe wants to merge this PR.
+> diff --git a/pkgs/by-name/li/libedit/package.nix b/pkgs/by-name/li/libedit/package.nix
+> @@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    patches = [
+> -    ./01-cygwin.patch
+> +    (if stdenv.hostPlatform.isCygwin then ./01-cygwin-new.patch else ./01-cygwin.patch)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Yeah, this is the ugliest example, because the patch was applied unconditionally.
