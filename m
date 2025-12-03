@@ -1,17 +1,28 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] runme: 3.16.1 -> 3.16.4
-Date: Wed, 03 Dec 2025 09:52:57 +0000
-Message-ID: <463354.c3605987434@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 09:54:32 +0000
+Message-ID: <463354.c3605992923@nixpkgs.nixlore.dev>
 In-Reply-To: <463354@nixpkgs.nixlore.dev>
 References: <463354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463354#issuecomment-3605987434
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463354#issuecomment-3605992923
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested build and basic functionality
+@7karni wants to merge this PR.
 
-https://github.com/user-attachments/assets/dbd71bc4-f675-4694-b529-b9a05572ef63
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: 7karni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 7karni is a maintainer of all touched packages.
+
+:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
