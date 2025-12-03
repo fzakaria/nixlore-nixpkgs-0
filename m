@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgbackup: 1.4.2 -> 1.4.3
-Date: Wed, 03 Dec 2025 12:39:11 +0000
-Message-ID: <467244.c3606668208@nixpkgs.nixlore.dev>
-In-Reply-To: <467244@nixpkgs.nixlore.dev>
-References: <467244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] singularity: 4.3.1 -> 4.3.2
+Date: Wed, 03 Dec 2025 12:39:13 +0000
+Message-ID: <467380.c3606668369@nixpkgs.nixlore.dev>
+In-Reply-To: <467380@nixpkgs.nixlore.dev>
+References: <467380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467244#issuecomment-3606668208
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467380#issuecomment-3606668369
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-467244-to-release-25.11 origin/release-25.11
-cd .worktree/backport-467244-to-release-25.11
-git switch --create backport-467244-to-release-25.11
-git cherry-pick -x 48b82e1cd33840a13a6ab53652dbbf8ab9efedd6 4ed4b3cff61277d38c1d56c490bcb0c1f0ead9cc
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 467380 -a singularity.tests.image-hello-cowsay`
+Commit: [`e8b291b3723678775ecdfbc72052667949fda6d1`](https://github.com/NixOS/nixpkgs/commit/e8b291b3723678775ecdfbc72052667949fda6d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8b291b3723678775ecdfbc72052667949fda6d1..pull/467380/head))
+Merge: [`308c4619c3aa8a99e67dec0c6949f23926dfa461`](https://github.com/NixOS/nixpkgs/commit/308c4619c3aa8a99e67dec0c6949f23926dfa461)
+
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/19893852692
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- singularity.tests.image-hello-cowsay
+- udocker
+- udocker.dist
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- singularity.tests.image-hello-cowsay
+
+  :white_check_mark: 4 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
