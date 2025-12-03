@@ -1,61 +1,58 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests.fetchtorrent: don't run these tests on Hydra, take 2
-Date: Wed, 03 Dec 2025 20:19:08 +0000
-Message-ID: <467585.patch.2b6ffb3b326d@nixpkgs.nixlore.dev>
-In-Reply-To: <467585@nixpkgs.nixlore.dev>
-References: <467585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.285 -> 0.13.297
+Date: Wed, 03 Dec 2025 20:27:36 +0000
+Message-ID: <467586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467585/commits/2b6ffb3b326da00ecc04c78567fb698fe2d69bf6
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467586
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As reported in https://github.com/NixOS/nixpkgs/pull/464999#issuecomment-3593574707, I landed this on the wrong attrset and didn't check it.
 
-Now validated with `nix-instantiate --strict  --json --eval -A tests.fetchtorrent.http-link.meta.hydraPlatforms`
+Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/refs/tags/0.13.285...refs/tags/0.13.297
+
+Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.297/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/build-support/fetchtorrent/tests.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/build-support/fetchtorrent/tests.nix b/pkgs/build-support/fetchtorrent/tests.nix
-index 3e3f6c9adfb8..69d47d589998 100644
---- a/pkgs/build-support/fetchtorrent/tests.nix
-+++ b/pkgs/build-support/fetchtorrent/tests.nix
-@@ -29,11 +29,6 @@ let
-     '';
-     license = lib.licenses.cc-by-30;
-     homepage = "https://durian.blender.org/";
--
--    # Reported in https://github.com/NixOS/nixpkgs/pull/458193#issuecomment-3575753211 that these
--    # tests are causing Hydra to spin for hours. They all pass locally, and we don't care too much
--    # about running them on Hydra.
--    hydraPlatforms = [ ];
-   };
- 
-   # Via https://webtorrent.io/free-torrents
-@@ -64,10 +59,20 @@ let
-     popd
-   '';
- 
--  # Fixed output derivation hash is identical for all derivations: the empty
--  # directory.
-   fetchtorrentWithHash =
--    args: fetchtorrent ({ hash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="; } // args);
-+    args:
-+    fetchtorrent (
-+      {
-+        # Fixed output derivation hash is identical for all derivations: the empty directory.
-+        hash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+
-+        # Reported in https://github.com/NixOS/nixpkgs/pull/458193#issuecomment-3575753211
-+        # that these tests are causing Hydra to spin for hours on macOS.
-+        # They all pass locally, and we don't care too much about running them on Hydra.
-+        meta.hydraPlatforms = [ ];
-+      }
-+      // args
-+    );
- in
- # Seems almost but not quite worth using lib.mapCartesianProduct...
- builtins.mapAttrs (n: v: testers.invalidateFetcherByDrvHash fetchtorrentWithHash v) {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467586
+base-commit: 057149df506807955ea88ee056f254797667bc6c
