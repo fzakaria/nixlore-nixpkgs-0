@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.datawrangler: 1.22.0 -> 1.24.0
-Date: Wed, 03 Dec 2025 19:47:49 +0000
-Message-ID: <466554.r3536664094@nixpkgs.nixlore.dev>
-In-Reply-To: <466554@nixpkgs.nixlore.dev>
-References: <466554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certifi: 2025.07.14 -> 2025.11.12
+Date: Wed, 03 Dec 2025 19:55:37 +0000
+Message-ID: <466085.c3608592550@nixpkgs.nixlore.dev>
+In-Reply-To: <466085@nixpkgs.nixlore.dev>
+References: <466085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466554#pullrequestreview-3536664094
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466085#issuecomment-3608592550
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+The commit message should be `python3Packages.certifi: 2025.07.14 -> 2025.11.12`.
