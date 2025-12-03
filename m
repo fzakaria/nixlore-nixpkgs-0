@@ -1,44 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pyroute2: 0.9.4 -> 0.9.5
-Date: Wed, 03 Dec 2025 10:28:04 +0000
-Message-ID: <467436.patch.b80d09093328@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyroute2: remove disabled
+Date: Wed, 03 Dec 2025 10:28:05 +0000
+Message-ID: <467436.patch.7b4d6c56f437@nixpkgs.nixlore.dev>
 In-Reply-To: <467436@nixpkgs.nixlore.dev>
 References: <467436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467436/commits/b80d09093328ccb5103fe39a7e783e84c50fa9d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467436/commits/7b4d6c56f4371afec96f013a7a6f4ac8497f9d88
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/svinota/pyroute2/compare/0.9.4...0.9.5
-
-Changelog: https://github.com/svinota/pyroute2/blob/0.9.5/CHANGELOG.rst
-(cherry picked from commit d5efade5189f24e48e2163b34a4090b07465aa8a)
+(cherry picked from commit c5e22569e124bb7d70d7d667019edca3bfe443f0)
 ---
- pkgs/development/python-modules/pyroute2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyroute2/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index b501bddec5df..14d79a8d2bd0 100644
+index 14d79a8d2bd0..2de70282e0c7 100644
 --- a/pkgs/development/python-modules/pyroute2/default.nix
 +++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -8,7 +8,7 @@
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "pyroute2";
--  version = "0.9.4";
-+  version = "0.9.5";
+@@ -11,8 +10,6 @@ buildPythonPackage rec {
+   version = "0.9.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "svinota";
      repo = "pyroute2";
-     tag = version;
--    hash = "sha256-D603ZrLbc/6REx6X0bMvZzeyo0fgTsFL7J+iRTiQLgQ=";
-+    hash = "sha256-KPXDXRQWonuTyy1SsvgO7jXjawiRj1XJ3zte5ZHanRw=";
-   };
- 
-   build-system = [ setuptools ];
