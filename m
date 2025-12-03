@@ -1,53 +1,60 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL_compat: 1.2.70 -> 1.2.72
-Date: Wed, 03 Dec 2025 16:56:55 +0000
-Message-ID: <467531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL_compat: 1.2.70 -> 1.2.72
+Date: Wed, 03 Dec 2025 16:56:56 +0000
+Message-ID: <467531.patch.e14841b8100a@nixpkgs.nixlore.dev>
+In-Reply-To: <467531@nixpkgs.nixlore.dev>
+References: <467531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467531/commits/e14841b8100af8364367673aa7e8d1c9e9397d03
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/sd/SDL_compat/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467531
-base-commit: 3f1c9bee65263971e044ae52d04b36584c1b1f61
+diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
+index c47b15a164ab..1ee22a2e3e9b 100644
+--- a/pkgs/by-name/sd/SDL_compat/package.nix
++++ b/pkgs/by-name/sd/SDL_compat/package.nix
+@@ -4,7 +4,6 @@
+   cmake,
+   darwin,
+   fetchFromGitHub,
+-  fetchpatch2,
+   libGLU,
+   libiconv,
+   libX11,
+@@ -28,13 +27,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL_compat";
+-  version = "1.2.70";
++  version = "1.2.72";
+ 
+   src = fetchFromGitHub {
+     owner = "libsdl-org";
+     repo = "sdl12-compat";
+     rev = "release-" + finalAttrs.version;
+-    hash = "sha256-vmbkeBpuzgq1B/6rp9/Gy8+Y7aF5uz8lC/mK0uA9v7I=";
++    hash = "sha256-dTBsbLJFQSaWWhn1+CCQopq7sBONxvlaAximmo3iYVM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -90,12 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # adds their include and library paths to environment variables. The sdl-config
+     # is patched to use these variables to produce correct flags for compiler.
+     ./find-headers.patch
+-
+-    # https://github.com/libsdl-org/sdl12-compat/issues/382
+-    (fetchpatch2 {
+-      url = "https://github.com/libsdl-org/sdl12-compat/commit/bef8f7412dd44edc4f7e14dc35d3b20399e25496.patch?full_index=1";
+-      hash = "sha256-5kJawjmA8C3uH3OIXHmqQjnIRtoTJtXmm3iLxG3e1qc=";
+-    })
+   ];
+   setupHook = ./setup-hook.sh;
+ 
