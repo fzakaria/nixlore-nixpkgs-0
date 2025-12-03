@@ -1,32 +1,22 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.6.3 -> 2.0.0
-Date: Wed, 03 Dec 2025 20:32:11 +0000
-Message-ID: <467565.rc2586526025@nixpkgs.nixlore.dev>
-In-Reply-To: <467565.patch.1c8d0a5332a6@nixpkgs.nixlore.dev>
-References: <467565@nixpkgs.nixlore.dev> <467565.patch.1c8d0a5332a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v4l2loopback: Add update script and update to latest version (0.15.3). Fixes Linux 6.18 build.
+Date: Wed, 03 Dec 2025 20:32:29 +0000
+Message-ID: <467572.c3608728944@nixpkgs.nixlore.dev>
+In-Reply-To: <467572@nixpkgs.nixlore.dev>
+References: <467572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467565#discussion_r2586526025
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467572#issuecomment-3608728944
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codesnap-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codesnap-nvim/default.nix
-> @@ -2,56 +2,68 @@
-> [...]
->      in
->      ''
-> -      rm -r $out/lua/*.so
-> -      cp ${codesnap-lib}/lib/libgenerator.${extension} $out/lua/generator.so
-> +      substituteInPlace lua/codesnap/fetch.lua \
-> +        --replace-fail \
-> +          "local lib_name = get_platform_lib_name()" \
-> +          "local lib_name = 'libgenerator.${extension}'" \
+I *DO NOT* know if we can drop the `-${kernel.version}` suffix from `version`. I think it might be possible since it seems the upstream folks seem to try to support all versions at once (based on https://github.com/v4l2loopback/v4l2loopback/commit/3b09d3c53997f5f05e8d0db9222706585dbbe67a)
 
-This shouldn't have changed, did it? 
+I'll need a maintainers to verify whether this can be done. If not maybe we can check if `nix-update` supports or could support this extra kernel version suffix.
 
-> Note: the destination should be generator.so, even on darwin
-> https://github.com/mistricky/codesnap.nvim/blob/main/scripts/build_generator.sh
 
-Oh, nvm I see you're replacing the lua code finding the file itself so we don't rely on neovim finding it.
+Maintainers:
+- @moni
+- @Bot-wxt1221
