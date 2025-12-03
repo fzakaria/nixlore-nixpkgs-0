@@ -1,17 +1,21 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.molecule: 25.11.1 -> 25.12.0
-Date: Wed, 03 Dec 2025 07:44:32 +0000
-Message-ID: <467334.r3533617461@nixpkgs.nixlore.dev>
-In-Reply-To: <467334@nixpkgs.nixlore.dev>
-References: <467334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nixos/ersatztv: fix mismatch between environment type firewall port
+Date: Wed, 03 Dec 2025 07:46:53 +0000
+Message-ID: <467395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467334#pullrequestreview-3533617461
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #464794.
 
-Reviewed-by: dawidd6 <dawidd6@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467395
+base-commit: 84348fea8ff318e2ab7ae3ab51c4181d045b39e2
