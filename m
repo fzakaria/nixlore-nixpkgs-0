@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storj-uplink: 1.142.4 -> 1.142.7
-Date: Wed, 03 Dec 2025 08:19:38 +0000
-Message-ID: <465578.merged.1764749978@nixpkgs.nixlore.dev>
-In-Reply-To: <465578@nixpkgs.nixlore.dev>
-References: <465578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.htpy: init 25.12.0
+Date: Wed, 03 Dec 2025 08:26:06 +0000
+Message-ID: <465708.c3605630432@nixpkgs.nixlore.dev>
+In-Reply-To: <465708@nixpkgs.nixlore.dev>
+References: <465708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465578
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465708#issuecomment-3605630432
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bc82c0c5545a72c3baa0b3b8bdd21c45a2abcb7.
+in 2 days[^1], link this pr in the review request threads on Discourse (specifically "Already reviewed", because i reviewed and approved), Discord (any of them) or Matrix
+
+[^1]: all they have a rule of at least 7 days of inactivity (rebase or version bump shouldn't count)
