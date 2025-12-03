@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pandas-stubs: 2.3.2.250926 -> 2.3.3.260113
-Date: Wed, 03 Dec 2025 06:55:07 +0000
-Message-ID: <467388.patch.04b18da916c0@nixpkgs.nixlore.dev>
-In-Reply-To: <467388@nixpkgs.nixlore.dev>
-References: <467388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.262.0 -> 0.264.0
+Date: Wed, 03 Dec 2025 07:01:42 +0000
+Message-ID: <467303.c3605383388@nixpkgs.nixlore.dev>
+In-Reply-To: <467303@nixpkgs.nixlore.dev>
+References: <467303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467388/commits/04b18da916c0a5908bc303db80c5c4f2cc262365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467303#issuecomment-3605383388
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pandas-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kashw2 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
-index 4359bf17c765..c4003e943cac 100644
---- a/pkgs/development/python-modules/pandas-stubs/default.nix
-+++ b/pkgs/development/python-modules/pandas-stubs/default.nix
-@@ -35,14 +35,14 @@
- 
- buildPythonPackage rec {
-   pname = "pandas-stubs";
--  version = "2.3.2.250926";
-+  version = "2.3.3.260113";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pandas-dev";
-     repo = "pandas-stubs";
-     tag = "v${version}";
--    hash = "sha256-nyyuDvhF9GY+vKGHpup7nrsrNf+Y3dYNawXyfxGPEpQ=";
-+    hash = "sha256-DJS3aG79IZowiTqHeOEgDdlH9Z1SXrbZ7yplCrFTtzw=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
