@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgbackup: 1.4.2 -> 1.4.3
-Date: Wed, 03 Dec 2025 12:13:18 +0000
-Message-ID: <467244.c3606573500@nixpkgs.nixlore.dev>
-In-Reply-To: <467244@nixpkgs.nixlore.dev>
-References: <467244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202512011 -> 0.1.202512021
+Date: Wed, 03 Dec 2025 12:13:24 +0000
+Message-ID: <467167.merged.1764764004@nixpkgs.nixlore.dev>
+In-Reply-To: <467167@nixpkgs.nixlore.dev>
+References: <467167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467244#issuecomment-3606573500
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467167
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/borgbackup/borg/blob/refs/tags/1.4.3/docs/changes.rst#version-143-2025-12-02
-
-no obvious breaking changes and we likely want the compaction changes.
+Merged into master as 7efbb1d9b981569084435ca3bc39682f5fd70d60.
