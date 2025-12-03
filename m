@@ -1,31 +1,56 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
-Date: Wed, 03 Dec 2025 19:45:35 +0000
-Message-ID: <467550.rc2586399245@nixpkgs.nixlore.dev>
-In-Reply-To: <467550.patch.75bdc641bc38@nixpkgs.nixlore.dev>
-References: <467550@nixpkgs.nixlore.dev> <467550.patch.75bdc641bc38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.14 -> 0.9.15
+Date: Wed, 03 Dec 2025 19:46:50 +0000
+Message-ID: <467554.c3608562069@nixpkgs.nixlore.dev>
+In-Reply-To: <467554@nixpkgs.nixlore.dev>
+References: <467554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#discussion_r2586399245
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467554#issuecomment-3608562069
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3032,6 +3032,13 @@ with haskellLib;
-> [...]
->    ] (doJailbreak super.http2-client);
->  
-> +  # Needs tls >= 2.1.10
-> +  http2-tls = super.http2-tls.override { tls = self.tls_2_1_12; };
-> +
-> +  # Relax http2 version bound (5.3.9 -> 5.3.10)
-> +  # Tests fail with duplicate IsLabel instance error
-> +  grapesy = dontCheck (doJailbreak super.grapesy);
+## `nixpkgs-review` result
 
-Given that upstream has a very explicit bound for this, including a comment about tests... we should probably *not* just jailbreak and disable tests.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/well-typed/grapesy/blob/4ce0c73ba1bb3c0d48efbed98a39201cd1ba2712/grapesy/grapesy.cabal#L177-L181
+Command: `nixpkgs-review pr 467554`
+Commit: `b3c0c6b0e4d73e871c7ff0ce40b836f67e4bb6d6`
 
-Can you create an upstream issue / PR first? Maybe see how to fix the tests?
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 30 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- prek
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.nox
+- python312Packages.nox.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
