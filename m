@@ -1,55 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pip-audit: 2.9.0 -> 2.10.0
-Date: Wed, 03 Dec 2025 11:51:59 +0000
-Message-ID: <467462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pip-audit: 2.9.0 -> 2.10.0
+Date: Wed, 03 Dec 2025 11:52:00 +0000
+Message-ID: <467462.patch.f4132ec041c9@nixpkgs.nixlore.dev>
+In-Reply-To: <467462@nixpkgs.nixlore.dev>
+References: <467462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467462/commits/f4132ec041c999ad646831e7be5bbda22550a7d0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/pypa/pip-audit/releases/tag/v2.10.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pi/pip-audit/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467462
-base-commit: 81e104ec9b141d9b9fe533ed2b330fe44d2b3ad2
+diff --git a/pkgs/by-name/pi/pip-audit/package.nix b/pkgs/by-name/pi/pip-audit/package.nix
+index 2f4e7b3d56d3..2aa4d3b6d471 100644
+--- a/pkgs/by-name/pi/pip-audit/package.nix
++++ b/pkgs/by-name/pi/pip-audit/package.nix
+@@ -2,18 +2,19 @@
+   lib,
+   fetchFromGitHub,
+   python3,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "pip-audit";
+-  version = "2.9.0";
++  version = "2.10.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "trailofbits";
+     repo = "pip-audit";
+     tag = "v${version}";
+-    hash = "sha256-j8ZKqE7PEwaCTUNnJunqM0A2eyuWfx8zG5i3nmZERow=";
++    hash = "sha256-fnIwtXFswKcfz/8VssL4UVukwkq6CC63NCyqqbqziO8=";
+   };
+ 
+   pythonRelaxDeps = [ "cyclonedx-python-lib" ];
+@@ -31,21 +32,19 @@ python3.pkgs.buildPythonApplication rec {
+       pip-requirements-parser
+       platformdirs
+       rich
+-      toml
++      tomli
++      tomli-w
+     ]
+     ++ cachecontrol.optional-dependencies.filecache;
+ 
+   nativeCheckInputs = with python3.pkgs; [
+     pretend
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
+ 
+   pythonImportsCheck = [ "pip_audit" ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d);
+-  '';
+-
+   disabledTestPaths = [
+     # Tests require network access
+     "test/dependency_source/test_requirement.py"
+@@ -54,11 +53,12 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   disabledTests = [
+-    # Tests requrire network access
++    # Tests require network access
++    "test_esms"
+     "test_get_pip_cache"
+-    "test_virtual_env"
+-    "test_pyproject_source"
+     "test_pyproject_source_duplicate_deps"
++    "test_pyproject_source"
++    "test_virtual_env"
+   ];
+ 
+   meta = with lib; {
