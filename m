@@ -1,17 +1,28 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.16.10 -> 0.16.11
-Date: Wed, 03 Dec 2025 03:37:50 +0000
-Message-ID: <467163.r3533046673@nixpkgs.nixlore.dev>
-In-Reply-To: <467163@nixpkgs.nixlore.dev>
-References: <467163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gita: 0.16.6.1 -> 0.16.8.2
+Date: Wed, 03 Dec 2025 03:42:31 +0000
+Message-ID: <467355.rc2583519173@nixpkgs.nixlore.dev>
+In-Reply-To: <467355.patch.677ed6ce93ac@nixpkgs.nixlore.dev>
+References: <467355@nixpkgs.nixlore.dev> <467355.patch.677ed6ce93ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467163#pullrequestreview-3533046673
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467355#discussion_r2583519173
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gi/gita/package.nix b/pkgs/by-name/gi/gita/package.nix
+> @@ -1,42 +1,65 @@
+> [...]
+> +    python3Packages.pytestCheckHook
+> +    writableTmpDirAsHomeHook
+> +  ];
+> +
+> +  enabledTestPaths = [
+> +    "${src}/tests"
+> +  ];
+> +
 
-Reviewed-by: zstg <zstg@users.noreply.github.com>
+```suggestion
+```
