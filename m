@@ -1,50 +1,39 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.1-alpha.29 -> 0.0.1-alpha.31
-Date: Wed, 03 Dec 2025 18:53:48 +0000
-Message-ID: <467553.patch.239ccbbc0902@nixpkgs.nixlore.dev>
-In-Reply-To: <467553@nixpkgs.nixlore.dev>
-References: <467553@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/25] cosmic-edit: 1.0.0-beta.8 -> 1.0.0-beta.9
+Date: Wed, 03 Dec 2025 18:53:49 +0000
+Message-ID: <467552.patch.4c15fc95530d@nixpkgs.nixlore.dev>
+In-Reply-To: <467552@nixpkgs.nixlore.dev>
+References: <467552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467553/commits/239ccbbc0902d8ecafca7a01b660c2709416ab38
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467552/commits/4c15fc95530de0580546ec8354d892a7047c6a26
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.1-alpha.30
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.1-alpha.31
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-edit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index e4d897851bcf..10d948a18d29 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
+index 3a2b7178a02b..f6db5214c206 100644
+--- a/pkgs/by-name/co/cosmic-edit/package.nix
++++ b/pkgs/by-name/co/cosmic-edit/package.nix
+@@ -16,14 +16,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.1-alpha.29";
-+  version = "0.0.1-alpha.31";
+   pname = "cosmic-edit";
+-  version = "1.0.0-beta.8";
++  version = "1.0.0-beta.9";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-64/SE+B5fIaPS2qWHBNza8w14ID9xUVH8GhXSSB8Fbw=";
-+    hash = "sha256-aGsDeDlmd7ro3kI5YnpuMCByBQaOMsBWIbfgtRfkS4k=";
+     owner = "pop-os";
+     repo = "cosmic-edit";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-Zk4qo/2ZdlAv2g1gIoMfzRXwndmqtyIqtX/2Z1nmhLM=";
++    hash = "sha256-lqM2MYuGXUh0gTosjbJbusP5daHhs7tsnDTmYzh1Vbo=";
    };
  
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-ySR1pe9zwihjTzr3qhv71LuJbrhBWgZ+z+n9qEEern4=";
-+  cargoHash = "sha256-qVcK/4VjOM6vIBh+BBG7iK+x9RmoSlg8EurUKz+5xqs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   cargoHash = "sha256-6b6m6mZTa3Li74JCm6czR0VBc7H5IRTPr7yic3V1FL4=";
