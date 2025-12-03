@@ -1,74 +1,48 @@
-From: "ezratweaver" <ezratweaver@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] adw-bluetooth: init at 1.0.0
-Date: Wed, 03 Dec 2025 15:25:47 +0000
-Message-ID: <467511.patch.13b97b1b8b57@nixpkgs.nixlore.dev>
-In-Reply-To: <467511@nixpkgs.nixlore.dev>
-References: <467511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Pantheon updates 2025-12-03
+Date: Wed, 03 Dec 2025 15:28:59 +0000
+Message-ID: <467512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467511/commits/13b97b1b8b576b004a4e9a9c536bb4943d598989
-X-GitHub-Login: ezratweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467512
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adw-bluetooth/package.nix | 49 +++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/ad/adw-bluetooth/package.nix
+Closes #467891
 
-diff --git a/pkgs/by-name/ad/adw-bluetooth/package.nix b/pkgs/by-name/ad/adw-bluetooth/package.nix
-new file mode 100644
-index 000000000000..fde7d2367c9a
---- /dev/null
-+++ b/pkgs/by-name/ad/adw-bluetooth/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  blueprint-compiler,
-+  typescript,
-+  desktop-file-utils,
-+  wrapGAppsHook4,
-+  gjs,
-+  libadwaita,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "adw-bluetooth";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ezratweaver";
-+    repo = "adw-bluetooth";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/KJpB9i6tFDnB3C0tPtJtt8tTDfNftIkHmP1JSVSZNY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    blueprint-compiler
-+    typescript
-+    desktop-file-utils
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gjs
-+    libadwaita
-+  ];
-+
-+  meta = {
-+    description = "GNOME Inspired LibAdwaita Bluetooth Applet";
-+    homepage = "https://github.com/ezratweaver/adw-bluetooth";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ ezratweaver ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467512
+base-commit: 28944de8e5fee5343ddc75de812ced58871abe0c
