@@ -1,41 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fleet: 4.76.1 -> 4.77.0
-Date: Wed, 03 Dec 2025 01:31:38 +0000
-Message-ID: <467341.patch.81ea8a5dbdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <467341@nixpkgs.nixlore.dev>
-References: <467341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsduck: drop
+Date: Wed, 03 Dec 2025 01:36:10 +0000
+Message-ID: <467342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467341/commits/81ea8a5dbdd8d2a16b21e8367426b17600867429
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467342
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fleet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Broken since at least 13438d9a3fabc4d9d499b584d9c32f5d4aee4bed (i.e. for the entire life of 25.05). And unmaintained upstream for 7 years.
 
-diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index c89febed8ba3..407f7c471b8c 100644
---- a/pkgs/by-name/fl/fleet/package.nix
-+++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fleet";
--  version = "4.76.1";
-+  version = "4.77.0";
- 
-   src = fetchFromGitHub {
-     owner = "fleetdm";
-     repo = "fleet";
-     tag = "fleet-v${finalAttrs.version}";
--    hash = "sha256-DWrErGFKhhAP+qePYz5VJ26dySMOicGkHEN16J9qOx4=";
-+    hash = "sha256-3GrEjXNHts4qEjv8GhQSwAtcC6/I94SWbr6D4aPXW5c=";
-   };
--  vendorHash = "sha256-VLxhlzuQqt/jtUwllCutj2CO2tXWFgLRpU2mGtZM6RE=";
-+  vendorHash = "sha256-DXCfuEGMmcbVcV2LBa6oPMPDtkbkomdgbV4LlMV9qe8=";
- 
-   subPackages = [
-     "cmd/fleet"
+Link to upstream: https://github.com/senchalabs/jsduck
+
+Marking for backport to 25.11: since it has been broken for all of 25.11, removing it doesn't break anyone further.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467342
+base-commit: af6e115058bd49e45aa537b80d8c3177c17a8850
