@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cldr-annotations: 46.1 -> 48
-Date: Wed, 03 Dec 2025 04:39:12 +0000
-Message-ID: <459320.merged.1764736752@nixpkgs.nixlore.dev>
-In-Reply-To: <459320@nixpkgs.nixlore.dev>
-References: <459320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
+Date: Wed, 03 Dec 2025 11:06:42 +0000
+Message-ID: <459416.c3606318652@nixpkgs.nixlore.dev>
+In-Reply-To: <459416@nixpkgs.nixlore.dev>
+References: <459416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459320
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#issuecomment-3606318652
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb159a91bb2421c8faf88a97f6ff4dd291f476ad.
+> Ensure all CUDA redists which have stubs have a stubs output and do not propagate them by default.
+
+s/do not propagate by default/only propagate them in `dev`, not in `out`/
