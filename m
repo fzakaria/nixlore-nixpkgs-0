@@ -1,49 +1,76 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity: 4.3.2 -> 4.3.3
-Date: Wed, 03 Dec 2025 14:06:29 +0000
-Message-ID: <467496.patch.2c3495ab7bcd@nixpkgs.nixlore.dev>
-In-Reply-To: <467496@nixpkgs.nixlore.dev>
-References: <467496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.23.1 -> 2.24.0
+Date: Wed, 03 Dec 2025 14:09:17 +0000
+Message-ID: <467487.c3607049243@nixpkgs.nixlore.dev>
+In-Reply-To: <467487@nixpkgs.nixlore.dev>
+References: <467487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467496/commits/2c3495ab7bcd711a4569b78d3da3f027bde2a35a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467487#issuecomment-3607049243
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sylabs/singularity/compare/v4.3.2...v4.3.3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/sylabs/singularity/releases/tag/v4.3.3
-(cherry picked from commit 1f84f90af5d62e00e8fbeddd51d6a70959b280b7)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467487`
+Commit: `c6cdd4da379e18a01fac14007ec4dbb1f4c55dbc`
+
 ---
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index 697cab569f47..8371ca532a05 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -46,19 +46,19 @@ let
-     callPackage
-       (import ./generic.nix rec {
-         pname = "singularity-ce";
--        version = "4.3.2";
-+        version = "4.3.3";
-         projectName = "singularity";
- 
-         src = fetchFromGitHub {
-           owner = "sylabs";
-           repo = "singularity";
-           tag = "v${version}";
--          hash = "sha256-lYYY449agINk1cwRl06gstGhkwQKaeZdLnwT6bW6HY4=";
-+          hash = "sha256-gQuakfQgB5gLVYLmmThy06CyGBhlBOCJI9jaEm7ucf0=";
-         };
- 
-         # Override vendorHash with overrideAttrs.
-         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
--        vendorHash = "sha256-3CEkaG8k6W1/8v8tsVLXdSV68QHUgn5/BEd8qjkW7ik=";
-+        vendorHash = "sha256-z8bLbudm1b5xFCAUpL/m90vxwLJlBqpQCjAEjSYOQH8=";
- 
-         extraConfigureFlags = [
-           # Do not build squashfuse from the Git submodule sources, use Nixpkgs provided version
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
