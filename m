@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] vatprism: 0.3.5 -> 0.3.6
-Date: Wed, 03 Dec 2025 11:04:38 +0000
-Message-ID: <467415.merged.1764759878@nixpkgs.nixlore.dev>
-In-Reply-To: <467415@nixpkgs.nixlore.dev>
-References: <467415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e1s: 1.0.51 -> 1.0.52
+Date: Wed, 03 Dec 2025 11:05:08 +0000
+Message-ID: <467383.merged.1764759908@nixpkgs.nixlore.dev>
+In-Reply-To: <467383@nixpkgs.nixlore.dev>
+References: <467383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467415
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f27d6578053dfba71ffe5156a8274a552340b730.
+Merged into master as 6b9bdc86c1a13f8a0cc07ef198a56bfc38f187c8.
