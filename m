@@ -1,31 +1,27 @@
-From: "Eduardo Maia" <emaiax@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/prometheus: release note for fastcom-exporter
-Date: Wed, 03 Dec 2025 02:09:15 +0000
-Message-ID: <467350.patch.3d4ab2e1c8bc@nixpkgs.nixlore.dev>
-In-Reply-To: <467350@nixpkgs.nixlore.dev>
-References: <467350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ksmbd-tools: 3.5.5 -> 3.5.6
+Date: Wed, 03 Dec 2025 02:10:30 +0000
+Message-ID: <467343.c3604725510@nixpkgs.nixlore.dev>
+In-Reply-To: <467343@nixpkgs.nixlore.dev>
+References: <467343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467350/commits/3d4ab2e1c8bc1e467dad206b39fe11cd35f2799d
-X-GitHub-Login: emaiax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467343#issuecomment-3604725510
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index f1b37bf1dd93..b0816e53073e 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -32,6 +32,8 @@
- 
- - [mail-tlsa-check-exporter](https://github.com/ietf-tools/mail-tlsa-check-exporter), validates SMTP / IMAP server certificates against a TLSA record as a Prometheus exporter. Available as [services.prometheus.exporters.mail-tlsa-check](#opt-services.prometheus.exporters.mail-tlsa-check.enable).
- 
-+- [fastcom-exporter](https://github.com/caarlos0/fastcom-exporter), exports Fast.com speedtest results as a Prometheus exporter. Available as [services.prometheus.exporters.fastcom](#opt-services.prometheus.exporters.fastcom.enable).
-+
- - [CastSponsorSkip](https://github.com/gabe565/CastSponsorSkip/), skips YouTube sponsorships (and sometimes ads) on all local Google Cast devices.
- 
- - [Stump](https://www.stumpapp.dev/), a free and open source comics, manga and digital book server with OPDS support. Available as [services.stump](#opt-services.stump.enable).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467343`
+Commit: `cf1f642d99f283c7d35e25dc8031d5c52345e60f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ksmbd-tools
