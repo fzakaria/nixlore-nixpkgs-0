@@ -1,15 +1,15 @@
-From: "Gleydar" <Gleydar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: emacsPackages.org
-Date: Wed, 03 Dec 2025 14:52:42 +0000
-Message-ID: <467491.closed.1764773562@nixpkgs.nixlore.dev>
-In-Reply-To: <467491@nixpkgs.nixlore.dev>
-References: <467491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l-utils: make BPF support optional
+Date: Wed, 03 Dec 2025 14:54:27 +0000
+Message-ID: <467296.merged.1764773667@nixpkgs.nixlore.dev>
+In-Reply-To: <467296@nixpkgs.nixlore.dev>
+References: <467296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467491
-X-GitHub-Login: Gleydar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as a607eed1d3a47d2f85d7167a680b9208ba05850d.
