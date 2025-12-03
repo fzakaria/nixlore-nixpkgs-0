@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slumber: 4.2.0 -> 4.2.1
+Subject: Re: [PATCH 0/1] kube-router: 2.6.2 -> 2.6.3
 Date: Wed, 03 Dec 2025 20:44:10 +0000
-Message-ID: <467370.merged.1764794650@nixpkgs.nixlore.dev>
-In-Reply-To: <467370@nixpkgs.nixlore.dev>
-References: <467370@nixpkgs.nixlore.dev>
+Message-ID: <467397.merged.1764794650@nixpkgs.nixlore.dev>
+In-Reply-To: <467397@nixpkgs.nixlore.dev>
+References: <467397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467397
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c88fabd325f9d67d86137a3e57bdc34f9544fd13.
+Merged into master as 6d32643163fd0195118eef28f7a6085c669fc286.
