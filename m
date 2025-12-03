@@ -1,19 +1,15 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ersatztv: 25.8.0 -> 25.9.0
-Date: Wed, 03 Dec 2025 13:50:55 +0000
-Message-ID: <467302.r3535147464@nixpkgs.nixlore.dev>
-In-Reply-To: <467302@nixpkgs.nixlore.dev>
-References: <467302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.334 -> 1.4.336
+Date: Wed, 03 Dec 2025 13:51:38 +0000
+Message-ID: <467469.c3606958909@nixpkgs.nixlore.dev>
+In-Reply-To: <467469@nixpkgs.nixlore.dev>
+References: <467469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467302#pullrequestreview-3535147464
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467469#issuecomment-3606958909
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, thanks!
-
-Reviewed-by: allout58 <allout58@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
