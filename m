@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.pure: 4.12.0 -> 4.15.0
-Date: Wed, 03 Dec 2025 14:14:13 +0000
-Message-ID: <467497.patch.fc396c6d2588@nixpkgs.nixlore.dev>
-In-Reply-To: <467497@nixpkgs.nixlore.dev>
-References: <467497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.110.3 -> 0.111.0
+Date: Wed, 03 Dec 2025 14:14:30 +0000
+Message-ID: <467466.c3607071742@nixpkgs.nixlore.dev>
+In-Reply-To: <467466@nixpkgs.nixlore.dev>
+References: <467466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467497/commits/fc396c6d2588031e68eebc9bc88437427b470199
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467466#issuecomment-3607071742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/pure.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@croissong wants to merge this PR.
 
-diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
-index e4ce0bba041c..438f30145a0a 100644
---- a/pkgs/shells/fish/plugins/pure.nix
-+++ b/pkgs/shells/fish/plugins/pure.nix
-@@ -8,13 +8,13 @@
- 
- buildFishPlugin rec {
-   pname = "pure";
--  version = "4.12.0";
-+  version = "4.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "pure-fish";
-     repo = "pure";
-     rev = "v${version}";
--    hash = "sha256-QG/saZReqpYiSXTG+nPmkJ5ETAAdo0mVrUqyepu7Pvs=";
-+    hash = "sha256-fqcIfst9YnkOi50pIUMoJJQ7s1w1Vr6hRdEFo+FWIZY=";
-   };
- 
-   nativeCheckInputs = [ git ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: croissong is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: croissong is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
