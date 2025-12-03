@@ -1,28 +1,19 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.57 -> 2.0.58
-Date: Wed, 03 Dec 2025 22:51:54 +0000
-Message-ID: <467631.c3609174879@nixpkgs.nixlore.dev>
-In-Reply-To: <467631@nixpkgs.nixlore.dev>
-References: <467631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.214.7 -> 0.215.3
+Date: Wed, 03 Dec 2025 22:55:45 +0000
+Message-ID: <467629.c3609183398@nixpkgs.nixlore.dev>
+In-Reply-To: <467629@nixpkgs.nixlore.dev>
+References: <467629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467631#issuecomment-3609174879
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467629#issuecomment-3609183398
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Commit message format is wrong, but you're already doing it right in the PR title. Just apply the same to the commit message.
+> 
+> Also PR description and/or commit description body should include a link to the changelog.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467631`
-Commit: `6cc97b128e1bdb27729b3d3c38dadae3d57c89bb`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Sorry about that, thanks for letting me know. Should be correct now.
