@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvgm: 0-unstable-2025-08-31 -> 0-unstable-2025-11-28
-Date: Wed, 03 Dec 2025 18:49:24 +0000
-Message-ID: <461981.merged.1764787764@nixpkgs.nixlore.dev>
-In-Reply-To: <461981@nixpkgs.nixlore.dev>
-References: <461981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-command-community-project: 6.2.2 -> 6.2.2-nightly-2025-11-30
+Date: Wed, 03 Dec 2025 21:43:39 +0000
+Message-ID: <462037.rc2586708017@nixpkgs.nixlore.dev>
+In-Reply-To: <462037.rc2581027796@nixpkgs.nixlore.dev>
+References: <462037@nixpkgs.nixlore.dev> <462037.rc2581027796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461981
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462037#discussion_r2586708017
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc86b3516e47faaf3cf76b7c1da036c8b6f43622.
+> diff --git a/pkgs/by-name/co/cortex-command-community-project/package.nix b/pkgs/by-name/co/cortex-command-community-project/package.nix
+> @@ -4,38 +4,37 @@
+> [...]
+> +  tracy,
+>    onetbb,
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "cortex-command-community-project";
+> -  version = "6.2.2";
+> +  version = "6.2.2-nightly-2025-11-30";
+
+Fixed, thanks.
