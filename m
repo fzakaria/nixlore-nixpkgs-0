@@ -1,82 +1,27 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peering-manager: 1.9.7 -> 1.10.1, use django 5.2
-Date: Wed, 03 Dec 2025 09:28:36 +0000
-Message-ID: <467416.patch.47e7f1efe837@nixpkgs.nixlore.dev>
-In-Reply-To: <467416@nixpkgs.nixlore.dev>
-References: <467416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: stop blackholing `vde_switch` stderr
+Date: Wed, 03 Dec 2025 09:31:33 +0000
+Message-ID: <467248.rc2584322916@nixpkgs.nixlore.dev>
+In-Reply-To: <467248.patch.2a50c1a69345@nixpkgs.nixlore.dev>
+References: <467248@nixpkgs.nixlore.dev> <467248.patch.2a50c1a69345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467416/commits/47e7f1efe837972c38ee13fc4c86cd32e8d6d6c3
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467248#discussion_r2584322916
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/peering-manager/peering-manager/releases/tag/v1.10.1
-Diff: https://github.com/peering-manager/peering-manager/compare/v1.9.7...v1.10.1
+> diff --git a/nixos/lib/test-driver/src/test_driver/vlan.py b/nixos/lib/test-driver/src/test_driver/vlan.py
+> @@ -33,33 +64,62 @@ def __init__(self, nr: int, tmp_dir: Path, logger: AbstractLogger):
+> [...]
+>          assert self.process.stdout is not None
+> -        self.process.stdout.readline()
+> -        if not (self.socket_dir / "ctl").exists():
+> -            self.logger.error("cannot start vde_switch")
+> +        for line in readline_with_timeout(
+> +            self.process.stdout, timeout=dt.timedelta(seconds=5)
+> +        ):
+> +            if line == "1000 Success\n":
 
-peering-manager 1.9.x should use django 5.1, peering-manager 1.10.x should use django 5.2
----
- pkgs/by-name/pe/peering-manager/package.nix | 22 ++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/pe/peering-manager/package.nix b/pkgs/by-name/pe/peering-manager/package.nix
-index 47236b92abb3..16832617ce0a 100644
---- a/pkgs/by-name/pe/peering-manager/package.nix
-+++ b/pkgs/by-name/pe/peering-manager/package.nix
-@@ -7,21 +7,28 @@
-   plugins ? ps: [ ],
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    packageOverrides = final: prev: {
-+      django = prev.django_5_2;
-+    };
-+  };
-+in
-+python.pkgs.buildPythonApplication rec {
-   pname = "peering-manager";
--  version = "1.9.7";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "peering-manager";
-     repo = "peering-manager";
-     tag = "v${version}";
--    sha256 = "sha256-lxelWtiMO6w8Tt7zK/NDdmc3PaKlGibKjSfhD+tGrCU=";
-+    sha256 = "sha256-ByECaQ6NW1Su+k/j/bcKJqFf7bStdWZxOZn95GJEqBg=";
-   };
- 
-   format = "other";
- 
-   propagatedBuildInputs =
--    with python3.pkgs;
-+    with python.pkgs;
-     [
-       django
-       django-debug-toolbar
-@@ -46,9 +53,10 @@ python3.pkgs.buildPythonApplication rec {
-       pyyaml
-       requests
-       social-auth-app-django
-+      pytz
-       tzdata
-     ]
--    ++ plugins python3.pkgs;
-+    ++ plugins python.pkgs;
- 
-   buildPhase = ''
-     runHook preBuild
-@@ -70,8 +78,8 @@ python3.pkgs.buildPythonApplication rec {
- 
-   passthru = {
-     # PYTHONPATH of all dependencies used by the package
--    python = python3;
--    pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
-+    inherit python;
-+    pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
- 
-     tests = {
-       inherit (nixosTests) peering-manager;
+This is only a nitpick but i find `"1000 Success" in line` slighty more appropriate and robust.
