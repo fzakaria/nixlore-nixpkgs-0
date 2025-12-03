@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miriway: 25.12 -> 25.13
-Date: Wed, 03 Dec 2025 17:45:22 +0000
-Message-ID: <467503.merged.1764783922@nixpkgs.nixlore.dev>
-In-Reply-To: <467503@nixpkgs.nixlore.dev>
-References: <467503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fix cygwin build
+Date: Wed, 03 Dec 2025 17:46:15 +0000
+Message-ID: <467538.c3608054841@nixpkgs.nixlore.dev>
+In-Reply-To: <467538@nixpkgs.nixlore.dev>
+References: <467538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467503
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467538#issuecomment-3608054841
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81ad5f3cc52d58ff9875d9e5d12888e23ec8662f.
+@ofborg build pkgsCross.x86_64-cygwin.nix
