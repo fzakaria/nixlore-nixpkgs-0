@@ -1,17 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/gradle: grammatical edits to gradle language framework page
-Date: Wed, 03 Dec 2025 19:27:27 +0000
-Message-ID: <467467.r3536594781@nixpkgs.nixlore.dev>
-In-Reply-To: <467467@nixpkgs.nixlore.dev>
-References: <467467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: 1.13.0 -> 1.13.1
+Date: Wed, 03 Dec 2025 19:32:59 +0000
+Message-ID: <467423.r3536611327@nixpkgs.nixlore.dev>
+In-Reply-To: <467423@nixpkgs.nixlore.dev>
+References: <467423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467467#pullrequestreview-3536594781
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467423#pullrequestreview-3536611327
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Actually, sorry, one thing: can you amend the commit messages to be prefixed with `doc/gradle: ` or similar?
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
