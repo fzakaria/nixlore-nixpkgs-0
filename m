@@ -1,74 +1,15 @@
-From: "mpilgrem" <mpilgrem@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stack: Built against deprecated `rio-0.1.23.0` (which has a serious bug), and fails
-Date: Wed, 03 Dec 2025 21:40:32 +0000
-Message-ID: <467614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 315.251125.0 -> 315.251202.0
+Date: Wed, 03 Dec 2025 21:40:42 +0000
+Message-ID: <467602.merged.1764798042@nixpkgs.nixlore.dev>
+In-Reply-To: <467602@nixpkgs.nixlore.dev>
+References: <467602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467614
-X-GitHub-Login: mpilgrem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.11)
-
-### Describe the bug
-
-See:
-* https://github.com/commercialhaskell/stack/issues/6824
-* https://github.com/commercialhaskell/rio/issues/264
-
-The 'official' build of Stack 3.7.1 is built against `rio-0.1.22.0` but the `nixpkgs` project appears to have built a version of 'Stack 3.7.1' against now-deprecated `rio-0.1.23.0`. `rio-0.1.24.0` fixes a serious bug in `rio-0.1.23.0`.
-
-### Steps to reproduce
-
-See the Stack issue above.
-
-### Expected behaviour
-
-That the `nixpkgs` projects 'Stack 3.7.1' behaves like the 'official' Stack 3.7.1.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-I am not a `nix-shell` user.
-
-### Notify maintainers
-
-@cdepillabout 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/467614
+Merged into master as 465186ffa666beab6de0fa8a7ffbe2a8ec3872d1.
