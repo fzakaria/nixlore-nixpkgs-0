@@ -1,31 +1,25 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] praat: add pancaek as maintainer
-Date: Wed, 03 Dec 2025 22:42:00 +0000
-Message-ID: <467635.patch.af62d2a76ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <467635@nixpkgs.nixlore.dev>
-References: <467635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_111{,-bin}: drop as EOL
+Date: Wed, 03 Dec 2025 22:45:56 +0000
+Message-ID: <467579.r3537232097@nixpkgs.nixlore.dev>
+In-Reply-To: <467579@nixpkgs.nixlore.dev>
+References: <467579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467635/commits/af62d2a76ee5319e4895a7968485f6a2c4adda23
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467579#pullrequestreview-3537232097
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/praat/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/pr/praat/package.nix b/pkgs/by-name/pr/praat/package.nix
-index 5c46bd5bc2d7..f5cec0dd132c 100644
---- a/pkgs/by-name/pr/praat/package.nix
-+++ b/pkgs/by-name/pr/praat/package.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.fon.hum.uva.nl/praat/";
-     changelog = "https://github.com/praat/praat.github.io/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Plus; # Has some 3rd-party code in it though
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ pancaek ];
-     platforms = lib.platforms.linux;
-   };
- })
+I'd be against this. Julia 1.12 only came out a couple months ago. I believe 1.11 is still widely used. As 1.11 costs us very little maintenance burden, I'd vote to keep it around for at least several months more so that users who want to run against the latest Nixpkgs won't be forced to abruptly upgrade their projects. 
+
+FWIW, official Julia sources do not use the term "EOL" and I'm less inclined to trust unofficial sources like `endoflife.date`. That site says that 1.11 became "EOL" at exactly the same moment that 1.12 was released! That doesn't make sense as a way for packagers to decide when to drop a widely used package.
+
+Furthermore, the Julia release process [blog post](https://julialang.org/blog/2019/08/release-process/) specifically lists using a no longer actively supported version as a valid thing to do for a "very low risk tolerance" user:
+
+> **Very low risk tolerance**: "I’m extremely risk averse. I never upgrade Julia (or anything) except for critical bug fixes and security issues. I run a version of Julia that’s no longer actively supported, but it’s the last release of a former LTS branch so has a double-digit patch number and has been really thoroughly debugged.
+
+I'd suggest to revisit this after some time passes or if some security vulnerability comes along that upstream isn't planning to patch.
