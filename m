@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: 20.2.3 -> 20.3
-Date: Wed, 03 Dec 2025 13:27:54 +0000
-Message-ID: <467488.patch.89a608b53eb0@nixpkgs.nixlore.dev>
-In-Reply-To: <467488@nixpkgs.nixlore.dev>
-References: <467488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jjui: 0.9.6 -> 0.9.7
+Date: Wed, 03 Dec 2025 13:29:42 +0000
+Message-ID: <467446.c3606867467@nixpkgs.nixlore.dev>
+In-Reply-To: <467446@nixpkgs.nixlore.dev>
+References: <467446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467488/commits/89a608b53eb08972ee51545c12c0798d9e2f4ef9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467446#issuecomment-3606867467
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/davinci-resolve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Adda0 wants to merge this PR.
 
-diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index 976d4ce7cdb9..0745cf933138 100644
---- a/pkgs/by-name/da/davinci-resolve/package.nix
-+++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -34,7 +34,7 @@ let
-   davinci = (
-     stdenv.mkDerivation rec {
-       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
--      version = "20.2.3";
-+      version = "20.3";
- 
-       nativeBuildInputs = [
-         appimageTools.appimage-exec
-@@ -56,9 +56,9 @@ let
-             outputHashAlgo = "sha256";
-             outputHash =
-               if studioVariant then
--                "sha256-5wt5bPJez3FiRzJrC8pzbfqa6BrYMsJJptXBC+ZwzlE="
-+                "sha256-NaWnlFna/NaYNb4aaO++598mlpMsPFGL6nlXREBSAlI="
-               else
--                "sha256-puw87PuynP2P5VfoJ+7aQATal07orQICPwx2oNgj1eQ=";
-+                "sha256-hVliyg6BBkY83INF7ZbO8myXX+FjC4RwgipfOH5cFAs=";
- 
-             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Adda0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
