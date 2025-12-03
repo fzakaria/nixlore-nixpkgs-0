@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] runme: 3.16.1 -> 3.16.4
-Date: Wed, 03 Dec 2025 10:07:55 +0000
-Message-ID: <463354.c3606051300@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 10:27:15 +0000
+Message-ID: <463354.c3606138807@nixpkgs.nixlore.dev>
 In-Reply-To: <463354@nixpkgs.nixlore.dev>
 References: <463354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463354#issuecomment-3606051300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463354#issuecomment-3606138807
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
