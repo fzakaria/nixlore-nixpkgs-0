@@ -1,39 +1,17 @@
-From: "aleksana" <me@aleksana.moe>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sums: 0.15 -> 0.16
-Date: Wed, 03 Dec 2025 10:16:25 +0000
-Message-ID: <467428.patch.b8af33db95a9@nixpkgs.nixlore.dev>
-In-Reply-To: <467428@nixpkgs.nixlore.dev>
-References: <467428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-ext-alternative-startup: init at 0-unstable-2024-11-24; cosmic-ext-extra-sessions: init at 0-unstable-2025-04-02
+Date: Wed, 03 Dec 2025 10:17:59 +0000
+Message-ID: <467290.c3606097012@nixpkgs.nixlore.dev>
+In-Reply-To: <467290@nixpkgs.nixlore.dev>
+References: <467290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467428/commits/b8af33db95a9476e0408c3f28a8511f46ddee88a
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290#issuecomment-3606097012
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sums/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm not sure how to go about implementing Sway at this time, but I also don't consider it to be a blocker.
 
-diff --git a/pkgs/by-name/su/sums/package.nix b/pkgs/by-name/su/sums/package.nix
-index 27a59480c0aa..93e4761f049a 100644
---- a/pkgs/by-name/su/sums/package.nix
-+++ b/pkgs/by-name/su/sums/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sums";
--  version = "0.15";
-+  version = "0.16";
- 
-   src = fetchFromGitLab {
-     owner = "leesonwai";
-     repo = "sums";
--    rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-L+ND18cqXAi0qqt1lECQlx2cBX9HrhAXNFxHFl9wjU8=";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-X+AMUH8nJli0Um1bH0gDGLnfHGknqea3DZxH+tdTEr8=";
-   };
- 
-   nativeBuildInputs = [
+Will test the Miracle session then mark this PR as ready to review.
