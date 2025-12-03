@@ -1,45 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.6.3 -> 2.0.0
-Date: Wed, 03 Dec 2025 19:25:25 +0000
-Message-ID: <467565.c3608483076@nixpkgs.nixlore.dev>
-In-Reply-To: <467565@nixpkgs.nixlore.dev>
-References: <467565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nginxMainline: 1.29.2 -> 1.29.3
+Date: Wed, 03 Dec 2025 19:25:38 +0000
+Message-ID: <467570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467565#issuecomment-3608483076
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #456554.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 467565`
-Commit: `21b48a0a0e15c448c00c9995ad6a206bc1bff756`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.codesnap-nvim
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.codesnap-nvim
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.codesnap-nvim
-
->error: hash mismatch in fixed-output derivation '/nix/store/8w3yih19vqkm0mgkbkanasfxvnsmarh0-codesnap-lib-2.0.0-vendor-staging.drv':
-┃          specified: sha256-tg4BO4tPzHhJTowL7RiAuBo4i440FehpGmnz9stTxfI=
-┃             got:    sha256-tV0Mi+SgdVWkY0fSQ3ZfQnHa8mM8f/49Zy8iv94qBjA=
+GitHub: https://github.com/NixOS/nixpkgs/pull/467570
+base-commit: fd5362438af41da3bf6bfeec2e941f251fc00496
