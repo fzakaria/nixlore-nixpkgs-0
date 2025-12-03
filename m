@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
-Date: Wed, 03 Dec 2025 13:22:31 +0000
-Message-ID: <450865.rc2585097868@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 21:21:17 +0000
+Message-ID: <450865.rc2586646081@nixpkgs.nixlore.dev>
 In-Reply-To: <450865.rc2584662626@nixpkgs.nixlore.dev>
 References: <450865@nixpkgs.nixlore.dev> <450865.rc2584662626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450865#discussion_r2585097868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450865#discussion_r2586646081
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +  ++ lib.optional withPAM pam
 > +  ++ lib.optional stdenv.hostPlatform.isStatic audit;
 
-My impression when merging was that it was necessary with a newer SSH version. If this isn't true (and @booxter can confirm) may be a good idea to get rid of it.
+It's not necessary (and I figured out what's going on). OpenSSH's libaudit support (which also requires libcap_ng to work) is a separate feature from the builtin sys/audit.h API, which OpenSSH uses by default. I don't think this should be tied to the static build either since it's extra attack surface and the static build problem was more a PAM related issue.
+
+Drafted fix is in #467604.
