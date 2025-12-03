@@ -1,53 +1,63 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.warp-lang: 1.10.0 -> 1.10.1
-Date: Wed, 03 Dec 2025 10:11:47 +0000
-Message-ID: <467427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.warp-lang: 1.10.0 -> 1.10.1
+Date: Wed, 03 Dec 2025 10:11:48 +0000
+Message-ID: <467427.patch.e74ec9c365ae@nixpkgs.nixlore.dev>
+In-Reply-To: <467427@nixpkgs.nixlore.dev>
+References: <467427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467427/commits/e74ec9c365ae39e9ecc38ee50baad5402750f85a
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/warp-lang/default.nix       | 6 +++---
+ .../development/python-modules/warp-lang/dynamic-link.patch | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467427
-base-commit: 3a86a8f267ba8a7294d1b8eafe6f68dfa9be3840
+diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
+index ca97757e3ff3..e4daa99ba064 100644
+--- a/pkgs/development/python-modules/warp-lang/default.nix
++++ b/pkgs/development/python-modules/warp-lang/default.nix
+@@ -7,7 +7,7 @@
+   fetchFromGitHub,
+   jax,
+   lib,
+-  llvmPackages, # TODO: use llvm 21 in 1.10, see python-packages.nix
++  llvmPackages,
+   numpy,
+   pkgsBuildHost,
+   python,
+@@ -39,7 +39,7 @@ let
+   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else args.stdenv;
+   stdenv = throw "Use effectiveStdenv instead of stdenv directly, as it may be replaced by cudaPackages.backendStdenv";
+ 
+-  version = "1.10.0";
++  version = "1.10.1";
+ 
+   libmathdx = callPackage ./libmathdx.nix { };
+ in
+@@ -59,7 +59,7 @@ buildPythonPackage {
+     owner = "NVIDIA";
+     repo = "warp";
+     tag = "v${version}";
+-    hash = "sha256-9OEyYdVq+/SzxHfNT+sa/YeBKklaUfpKUiJZuiuzxhQ=";
++    hash = "sha256-knVkMlD3zNvayc7WBBFjbx1bwY4S+u+STiA7odm+8UQ=";
+   };
+ 
+   patches = lib.optionals standaloneSupport [
+diff --git a/pkgs/development/python-modules/warp-lang/dynamic-link.patch b/pkgs/development/python-modules/warp-lang/dynamic-link.patch
+index 70a65c3d5fba..61a13f23983a 100644
+--- a/pkgs/development/python-modules/warp-lang/dynamic-link.patch
++++ b/pkgs/development/python-modules/warp-lang/dynamic-link.patch
+@@ -13,7 +13,7 @@ index 1aa8631a..2304ce1f 100644
+ -        else:
+ -            # obtain Clang and LLVM libraries from packman
+ -            fetch_prebuilt_libraries(arch)
+--            libpath = os.path.join(base_path, f"_build/host-deps/llvm-project/release-{arch}/lib")
++-            libpath = os.path.join(base_path, "_build", "host-deps", "llvm-project", f"release-{arch}", "lib")
+ -
+ -        libs = []
+ -
