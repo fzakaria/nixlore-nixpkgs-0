@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] db{53,60,63,}: fix build against gcc 15
-Date: Mon, 01 Dec 2025 21:20:04 +0000
-Message-ID: <442648.closed.1764624004@nixpkgs.nixlore.dev>
-In-Reply-To: <442648@nixpkgs.nixlore.dev>
-References: <442648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/chrony: do not require CAP_SYS_TIME when not controlling system clock
+Date: Wed, 03 Dec 2025 01:14:23 +0000
+Message-ID: <443011.merged.1764724463@nixpkgs.nixlore.dev>
+In-Reply-To: <443011@nixpkgs.nixlore.dev>
+References: <443011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442648
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3c38eca0432d31fdd5bf2d501e8c60cb174ab48c.
