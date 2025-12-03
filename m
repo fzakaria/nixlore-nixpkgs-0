@@ -1,15 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: remove setup-hook
-Date: Wed, 03 Dec 2025 01:03:28 +0000
-Message-ID: <445856.closed.1764723808@nixpkgs.nixlore.dev>
-In-Reply-To: <445856@nixpkgs.nixlore.dev>
-References: <445856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: fix building with gcc-15
+Date: Wed, 03 Dec 2025 14:47:30 +0000
+Message-ID: <445865.r3535427207@nixpkgs.nixlore.dev>
+In-Reply-To: <445865@nixpkgs.nixlore.dev>
+References: <445865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445856
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445865#pullrequestreview-3535427207
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
