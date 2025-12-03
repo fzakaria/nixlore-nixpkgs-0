@@ -1,58 +1,33 @@
-From: "emhamm" <emhamm@users.noreply.github.com>
+From: "Marian Hammer" <marian.hammer@meetwise.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/modules/udev/hwdbBin: fix creation of hwdb.bin when no hwdb files...
-Date: Wed, 03 Dec 2025 11:40:52 +0000
-Message-ID: <467459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules/udev/hwdbBin: fix creation of hwdb.bin when no hwdb files are supplied
+Date: Wed, 03 Dec 2025 11:40:53 +0000
+Message-ID: <467459.patch.36c48f589f08@nixpkgs.nixlore.dev>
+In-Reply-To: <467459@nixpkgs.nixlore.dev>
+References: <467459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467459/commits/36c48f589f08890d5bcb45558d503963c99c611f
 X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… are supplied
-
-If systemd-hwdb findes no .hwdb files it will skip creating the hwdb.bin database, thus mv errors out.
-This happens for example if systemd is built without hwdb.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+If systemd-hwdb findes no .hwdb files it will skip creating the hwdb.bin database,
+thus mv errors out.
 ---
+ nixos/modules/services/hardware/udev.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467459
-base-commit: 184ca6e55f54c1d947dd12dad3d5df14fae4c125
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 2a76e1a8b26f..d89a121d9633 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -189,6 +189,8 @@ let
+         res="$(${pkgs.buildPackages.systemd}/bin/systemd-hwdb --root=$(pwd) update 2>&1)"
+         echo "$res"
+         [ -z "$(echo "$res" | egrep '^Error')" ]
++        # if no hwdb files where found then no hwdb.bin file will be created and move errors out
++        touch etc/udev/hwdb.bin
+         mv etc/udev/hwdb.bin $out
+       '';
+ 
