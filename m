@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] htb-toolkit: 0-unstable-2025-03-15 -> 0-unstable-2025-08-12
-Date: Wed, 03 Dec 2025 09:47:43 +0000
-Message-ID: <436749.c3605967446@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 18:54:14 +0000
+Message-ID: <436749.merged.1764788054@nixpkgs.nixlore.dev>
 In-Reply-To: <436749@nixpkgs.nixlore.dev>
 References: <436749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436749#issuecomment-3605967446
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436749
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6129
+Merged into master as b2c6b177494a799bae2def54e9c83e82cf08967b.
