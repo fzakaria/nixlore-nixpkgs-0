@@ -1,48 +1,45 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gthumb:_3.12.8.1_=E2=86=92_3.12.8.2?=
-Date: Wed, 03 Dec 2025 15:48:14 +0000
-Message-ID: <467517@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gthumb:_3.12.8.1_=E2=86=92_3.12.8.2?=
+Date: Wed, 03 Dec 2025 15:48:15 +0000
+Message-ID: <467517.patch.975411a3a4db@nixpkgs.nixlore.dev>
+In-Reply-To: <467517@nixpkgs.nixlore.dev>
+References: <467517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467517/commits/975411a3a4dbfd0292e257b786ca080047e1be81
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gthumb/-/compare/3.12.8.1...3.12.8.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467517
-base-commit: 0b8cec1eb2241336971009cdd4af641b930d0d97
+ pkgs/by-name/gt/gthumb/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gthumb/package.nix b/pkgs/by-name/gt/gthumb/package.nix
+index 9e2069a3a996..5ff5312110d2 100644
+--- a/pkgs/by-name/gt/gthumb/package.nix
++++ b/pkgs/by-name/gt/gthumb/package.nix
+@@ -34,11 +34,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gthumb";
+-  version = "3.12.8.1";
++  version = "3.12.8.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gthumb/${lib.versions.majorMinor finalAttrs.version}/gthumb-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-JzYvwRylxYHzFoIjDJUCDlofzd9M/+vnVVeCjGF021s=";
++    sha256 = "sha256-q8V7EQMWXdaRU1eW99vbp2hiF8fQael07Q89gA/oh5Y=";
+   };
+ 
+   strictDeps = true;
+@@ -85,7 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs data/gschemas/make-enums.py \
+       gthumb/make-gthumb-h.py \
+       po/make-potfiles-in.py \
+-      postinstall.py \
+       gthumb/make-authors-tab.py
+   '';
+ 
