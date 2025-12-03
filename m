@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 2.3 -> 2.4
-Date: Wed, 03 Dec 2025 13:58:22 +0000
-Message-ID: <467345.merged.1764770302@nixpkgs.nixlore.dev>
-In-Reply-To: <467345@nixpkgs.nixlore.dev>
-References: <467345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 537.0.0 -> 548.0.0
+Date: Wed, 03 Dec 2025 14:00:24 +0000
+Message-ID: <467440.merged.1764770424@nixpkgs.nixlore.dev>
+In-Reply-To: <467440@nixpkgs.nixlore.dev>
+References: <467440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467345
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467440
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20019a320311c2a477e73ebe2caef209647009bd.
+Merged into master as b64010430cf3df6c287272de985b76ee1d2a79f5.
