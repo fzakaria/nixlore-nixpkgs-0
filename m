@@ -1,10 +1,12 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] peering-manager: 1.9.7 -> 1.10.1, use django 5.2
-Date: Wed, 03 Dec 2025 09:28:35 +0000
-Message-ID: <467416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] peering-manager: 1.9.7 -> 1.10.1, use django 5.2
+Date: Wed, 03 Dec 2025 09:28:36 +0000
+Message-ID: <467416.patch.47e7f1efe837@nixpkgs.nixlore.dev>
+In-Reply-To: <467416@nixpkgs.nixlore.dev>
+References: <467416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467416/commits/47e7f1efe837972c38ee13fc4c86cd32e8d6d6c3
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,67 @@ Changelog: https://github.com/peering-manager/peering-manager/releases/tag/v1.10
 Diff: https://github.com/peering-manager/peering-manager/compare/v1.9.7...v1.10.1
 
 peering-manager 1.9.x should use django 5.1, peering-manager 1.10.x should use django 5.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pe/peering-manager/package.nix | 22 ++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467416
-base-commit: c494c3142135861f511611a0b0d3b93f22125b0c
+diff --git a/pkgs/by-name/pe/peering-manager/package.nix b/pkgs/by-name/pe/peering-manager/package.nix
+index 47236b92abb3..16832617ce0a 100644
+--- a/pkgs/by-name/pe/peering-manager/package.nix
++++ b/pkgs/by-name/pe/peering-manager/package.nix
+@@ -7,21 +7,28 @@
+   plugins ? ps: [ ],
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++let
++  python = python3.override {
++    packageOverrides = final: prev: {
++      django = prev.django_5_2;
++    };
++  };
++in
++python.pkgs.buildPythonApplication rec {
+   pname = "peering-manager";
+-  version = "1.9.7";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "peering-manager";
+     repo = "peering-manager";
+     tag = "v${version}";
+-    sha256 = "sha256-lxelWtiMO6w8Tt7zK/NDdmc3PaKlGibKjSfhD+tGrCU=";
++    sha256 = "sha256-ByECaQ6NW1Su+k/j/bcKJqFf7bStdWZxOZn95GJEqBg=";
+   };
+ 
+   format = "other";
+ 
+   propagatedBuildInputs =
+-    with python3.pkgs;
++    with python.pkgs;
+     [
+       django
+       django-debug-toolbar
+@@ -46,9 +53,10 @@ python3.pkgs.buildPythonApplication rec {
+       pyyaml
+       requests
+       social-auth-app-django
++      pytz
+       tzdata
+     ]
+-    ++ plugins python3.pkgs;
++    ++ plugins python.pkgs;
+ 
+   buildPhase = ''
+     runHook preBuild
+@@ -70,8 +78,8 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   passthru = {
+     # PYTHONPATH of all dependencies used by the package
+-    python = python3;
+-    pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
++    inherit python;
++    pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
+ 
+     tests = {
+       inherit (nixosTests) peering-manager;
