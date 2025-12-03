@@ -1,27 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.63.0 -> 0.64.0
-Date: Wed, 03 Dec 2025 11:22:26 +0000
-Message-ID: <467412.c3606389243@nixpkgs.nixlore.dev>
-In-Reply-To: <467412@nixpkgs.nixlore.dev>
-References: <467412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fenics-ffcx: 0.10.1 -> 0.10.1.post0
+Date: Wed, 03 Dec 2025 11:23:02 +0000
+Message-ID: <467439.r3534591696@nixpkgs.nixlore.dev>
+In-Reply-To: <467439@nixpkgs.nixlore.dev>
+References: <467439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467412#issuecomment-3606389243
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467439#pullrequestreview-3534591696
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467412`
-Commit: `b24b12d3151ff97283aa324e6fbbcbb4abba1d9a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex
+Reviewed-by: qbisi <qbisi@users.noreply.github.com>
