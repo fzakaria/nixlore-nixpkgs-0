@@ -1,15 +1,15 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook-desktop: 25.11.11 -> 25.12.1
-Date: Wed, 03 Dec 2025 17:40:23 +0000
-Message-ID: <467182.c3608030526@nixpkgs.nixlore.dev>
-In-Reply-To: <467182@nixpkgs.nixlore.dev>
-References: <467182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: 1.6.6 -> 1.7.1
+Date: Wed, 03 Dec 2025 17:41:18 +0000
+Message-ID: <467534.merged.1764783678@nixpkgs.nixlore.dev>
+In-Reply-To: <467534@nixpkgs.nixlore.dev>
+References: <467534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467182#issuecomment-3608030526
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 683b32bbfe1c4abc9d7e293aa9624123c52582b5.
