@@ -1,34 +1,28 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: 4.76.1 -> 4.77.0
-Date: Wed, 03 Dec 2025 07:27:41 +0000
-Message-ID: <467341.r3533566689@nixpkgs.nixlore.dev>
-In-Reply-To: <467341@nixpkgs.nixlore.dev>
-References: <467341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tageditor: 3.9.8 -> 3.9.9
+Date: Wed, 03 Dec 2025 07:31:08 +0000
+Message-ID: <467243.c3605463468@nixpkgs.nixlore.dev>
+In-Reply-To: <467243@nixpkgs.nixlore.dev>
+References: <467243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467341#pullrequestreview-3533566689
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467243#issuecomment-3605463468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@matthiasbeyer wants to merge this PR.
 
-Looks good.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467341`
-Commit: `81ea8a5dbdd8d2a16b21e8367426b17600867429`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fleet
-- fleetctl
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
