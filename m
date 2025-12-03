@@ -1,42 +1,15 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "Gleydar" <Gleydar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rumdl: disable checkPhase on Darwin
-Date: Wed, 03 Dec 2025 14:52:22 +0000
-Message-ID: <467504.patch.2dabcc33904f@nixpkgs.nixlore.dev>
-In-Reply-To: <467504@nixpkgs.nixlore.dev>
-References: <467504@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacsPackages.org
+Date: Wed, 03 Dec 2025 14:52:41 +0000
+Message-ID: <467491.c3607245601@nixpkgs.nixlore.dev>
+In-Reply-To: <467491@nixpkgs.nixlore.dev>
+References: <467491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467504/commits/2dabcc33904fc15466f821622d8b66c4703805fa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467491#issuecomment-3607245601
+X-GitHub-Login: Gleydar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad235608c9c6c48669514ae9f31348de43d2337c)
----
- pkgs/by-name/ru/rumdl/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index ed72f591f187..833c994a5ff1 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  stdenvNoCC,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -23,7 +24,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--bin=rumdl"
-   ];
- 
--  __darwinAllowLocalNetworking = true; # required for LSP tests
-+  # Non-specific tests often fail on Darwin (especially aarch64-darwin),
-+  # on both Hydra and GitHub-hosted runners, even with __darwinAllowLocalNetworking enabled.
-+  doCheck = !stdenvNoCC.hostPlatform.isDarwin;
- 
-   useNextest = true;
- 
+Ah, my mistake! Thanks a ton for your help! I'll comment on this issue if needed, but I think that you are completely right :D
