@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: 2025.10.07 -> 2025.12.01
-Date: Wed, 03 Dec 2025 18:08:36 +0000
-Message-ID: <466957.merged.1764785316@nixpkgs.nixlore.dev>
-In-Reply-To: <466957@nixpkgs.nixlore.dev>
-References: <466957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/incus: support bzip2, lz4 and zstd compression formats
+Date: Wed, 03 Dec 2025 18:56:35 +0000
+Message-ID: <466666.r3536468278@nixpkgs.nixlore.dev>
+In-Reply-To: <466666@nixpkgs.nixlore.dev>
+References: <466666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466957
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466666#pullrequestreview-3536468278
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d07d06b0c778f63c70b2e3685dee30603926f2d2.
+Approved.
+
+built tests for incus and incus-lts on aarch64-linux
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
