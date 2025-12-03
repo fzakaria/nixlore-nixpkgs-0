@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rocq-prover.vsrocq: 2.3.2 -> 2.3.4
-Date: Wed, 03 Dec 2025 20:59:40 +0000
-Message-ID: <467514.merged.1764795580@nixpkgs.nixlore.dev>
-In-Reply-To: <467514@nixpkgs.nixlore.dev>
-References: <467514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.meilisearch: 0.38.0 -> 0.39.0
+Date: Wed, 03 Dec 2025 21:03:16 +0000
+Message-ID: <467453.merged.1764795796@nixpkgs.nixlore.dev>
+In-Reply-To: <467453@nixpkgs.nixlore.dev>
+References: <467453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467453
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebc94f855ef25347c314258c10393a92794e7ab9.
+Merged into master as 2b4549a45b494d2f7af83e0d1b3d64923f2ba3e5.
