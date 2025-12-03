@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.svgpathtools: 1.7.1 -> 1.7.2
-Date: Wed, 03 Dec 2025 20:51:05 +0000
-Message-ID: <467587.merged.1764795065@nixpkgs.nixlore.dev>
-In-Reply-To: <467587@nixpkgs.nixlore.dev>
-References: <467587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mprisence: 1.2.14 -> 1.3.1
+Date: Wed, 03 Dec 2025 20:51:17 +0000
+Message-ID: <467595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467587
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467595
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b2263785c1cfa176d07f0a8eb6fe619afe52cae.
+Bot-based backport to `release-25.11`, triggered by a label in #467578.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467595
+base-commit: 65a10e89a08a590d42b4432a5c453e95c4d3def3
