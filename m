@@ -1,40 +1,33 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "7karni" <7karni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.94.0 -> 1.95.0
-Date: Wed, 03 Dec 2025 23:45:54 +0000
-Message-ID: <467647.patch.9dc359d77c51@nixpkgs.nixlore.dev>
-In-Reply-To: <467647@nixpkgs.nixlore.dev>
-References: <467647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunvox: 2.1.3 -> 2.1.4, additional desktop entries
+Date: Wed, 03 Dec 2025 23:52:33 +0000
+Message-ID: <467641.c3609316292@nixpkgs.nixlore.dev>
+In-Reply-To: <467641@nixpkgs.nixlore.dev>
+References: <467641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467647/commits/9dc359d77c51cc3f100cfcc96ec9a406cf4aa143
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467641#issuecomment-3609316292
+X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index b6a34452060e..0ba70bd28f7a 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.94.0";
-+  version = "1.95.0";
-   pyproject = false;
- 
-   src = fetchFromGitea {
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-oSeUJ1uODLlUcX6avUoVvkt+3LwSu4DpDEQRooHFjys=";
-+    hash = "sha256-R0zCigJJCx43Q4D0+DAq5dTBaKyrkdWVCt/Giyvsu9Q=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467641`
+Commit: `d232b16ea2c1c6803e14158c3edfeb4072139de9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sunvox
+
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sunvox
