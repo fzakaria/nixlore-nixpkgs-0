@@ -1,27 +1,140 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dms-shell, dsearch, dgop, dms-greeter: init packages and NixOS modules
-Date: Wed, 03 Dec 2025 21:36:27 +0000
-Message-ID: <467407.rc2586689676@nixpkgs.nixlore.dev>
-In-Reply-To: <467407.patch.b744e5ab0bb2@nixpkgs.nixlore.dev>
-References: <467407@nixpkgs.nixlore.dev> <467407.patch.b744e5ab0bb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.billiard: 4.2.3 -> 4.2.4
+Date: Wed, 03 Dec 2025 21:38:15 +0000
+Message-ID: <467195.c3608949743@nixpkgs.nixlore.dev>
+In-Reply-To: <467195@nixpkgs.nixlore.dev>
+References: <467195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467407#discussion_r2586689676
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467195#issuecomment-3608949743
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
-> @@ -0,0 +1,262 @@
-> [...]
-> +      createHome = true;
-> +      group = "dms-greeter";
-> +      extraGroups = [ "video" ];
-> +    };
-> +
-> +    security.pam.services.dms-greeter = { };
-> +
-> +    hardware.graphics.enable = true;
+### `x86_64-linux`
 
-should this also be mkDefault?
+  :white_check_mark: 122 packages built:
+
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python313Packages.dvc.dist)
+- froide (python313Packages.froide)
+- froide-govplan
+- froide-govplan.dist
+- froide.dist (python313Packages.froide.dist)
+- glitchtip
+- lasuite-docs
+- lasuite-docs.dist
+- lasuite-meet
+- lasuite-meet.dist
+- mediagoblin
+- mediagoblin.dist
+- paperless-ngx
+- paperless-ngx.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python312Packages.billiard
+- python312Packages.billiard.dist
+- python312Packages.celery
+- python312Packages.celery-batches
+- python312Packages.celery-batches.dist
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-lasuite
+- python312Packages.django-lasuite.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvc.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.opentelemetry-instrumentation-celery
+- python312Packages.opentelemetry-instrumentation-celery.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.tenant-schemas-celery
+- python312Packages.tenant-schemas-celery.dist
+- python313Packages.billiard
+- python313Packages.billiard.dist
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-batches.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.celery-singleton
+- python313Packages.celery-singleton.dist
+- python313Packages.celery.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-celery-results
+- python313Packages.django-celery-results.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-google-analytics-app
+- python313Packages.django-google-analytics-app.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.django-lasuite
+- python313Packages.django-lasuite.dist
+- python313Packages.django-raster
+- python313Packages.django-raster.dist
+- python313Packages.djmail
+- python313Packages.djmail.dist
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-hdfs.dist
+- python313Packages.dvc-task
+- python313Packages.dvc-task.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+- python313Packages.flower
+- python313Packages.flower.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.opentelemetry-instrumentation-celery.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.tenant-schemas-celery
+- python313Packages.tenant-schemas-celery.dist
+- swh
+- weblate
+- weblate.dist
+- weblate.static
