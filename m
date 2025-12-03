@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2025-11-18 -> 2.20220925.4.0a-unstable-2025-11-27
-Date: Wed, 03 Dec 2025 12:25:04 +0000
-Message-ID: <466185.merged.1764764704@nixpkgs.nixlore.dev>
-In-Reply-To: <466185@nixpkgs.nixlore.dev>
-References: <466185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gbinder-python: 1.1.2 -> 1.3.0, waydroid: 1.5.4 -> 1.6.0, nixos/waydroid: fix systemd service
+Date: Wed, 03 Dec 2025 13:22:57 +0000
+Message-ID: <466506.rc2585099418@nixpkgs.nixlore.dev>
+In-Reply-To: <466506.patch.ff19330fdb2d@nixpkgs.nixlore.dev>
+References: <466506@nixpkgs.nixlore.dev> <466506.patch.ff19330fdb2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466185
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466506#discussion_r2585099418
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9091c6d87b58e74454aae72aab5517c1b605fbc.
+> diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
+
+```suggestion
+] ++ （lib.optionals withNftables [ "USE_NFTABLES=1" ]);
+```
