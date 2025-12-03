@@ -1,42 +1,21 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] ansifilter: remove unused lua & boost buildInputs
-Date: Wed, 03 Dec 2025 09:50:05 +0000
-Message-ID: <467425.patch.dde11588da01@nixpkgs.nixlore.dev>
-In-Reply-To: <467425@nixpkgs.nixlore.dev>
-References: <467425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] treewide: mark failing packages as broken
+Date: Wed, 03 Dec 2025 09:52:25 +0000
+Message-ID: <467426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467425/commits/dde11588da01c05d08c3d751befce65a5c084f20
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansifilter/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #451447.
 
-diff --git a/pkgs/by-name/an/ansifilter/package.nix b/pkgs/by-name/an/ansifilter/package.nix
-index 11a138863a79..4e8ad58e7b43 100644
---- a/pkgs/by-name/an/ansifilter/package.nix
-+++ b/pkgs/by-name/an/ansifilter/package.nix
-@@ -3,8 +3,6 @@
-   stdenv,
-   fetchFromGitLab,
-   pkg-config,
--  boost,
--  lua,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -21,10 +19,6 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     pkg-config
-   ];
--  buildInputs = [
--    boost
--    lua
--  ];
- 
-   postPatch = ''
-     # avoid timestamp non-determinism with '-n'
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467426
+base-commit: c7cbbfa3c48c272066556c80d006bdf822eaf3a7
