@@ -1,32 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blurgyy" <blurgyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-gtr: init at 2.0.0
-Date: Wed, 03 Dec 2025 01:18:45 +0000
-Message-ID: <466343.rc2583304150@nixpkgs.nixlore.dev>
-In-Reply-To: <466343.patch.1db9db732696@nixpkgs.nixlore.dev>
-References: <466343@nixpkgs.nixlore.dev> <466343.patch.1db9db732696@nixpkgs.nixlore.dev>
+Subject: Re: opencode: markdown is rendered as plain text
+Date: Wed, 03 Dec 2025 03:22:56 +0000
+Message-ID: <466468.c3604876785@nixpkgs.nixlore.dev>
+In-Reply-To: <466468@nixpkgs.nixlore.dev>
+References: <466468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466343#discussion_r2583304150
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466468#issuecomment-3604876785
+X-GitHub-Login: blurgyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-gtr/package.nix b/pkgs/by-name/gi/git-gtr/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    cp -r lib $out/lib/git-gtr/
-> +    cp -r adapters $out/lib/git-gtr/
-> +
-> +    # Install gtr script with patched GTR_DIR
-> +    mkdir -p $out/bin
-> +    substitute bin/gtr $out/bin/gtr \
-> +      --replace-fail ': "''${GTR_DIR:=$(resolve_script_dir)}"' ": \"\''${GTR_DIR:=$out/lib/git-gtr}\""
-> +    chmod +x $out/bin/gtr
-
-```suggestion
-    mkdir -p $out/bin
-    substituteInPlace bin/gtr \
-      --replace-fail ': "''${GTR_DIR:=$(resolve_script_dir)}"' ": \"\''${GTR_DIR:=$out/lib/git-gtr}\""
-    install bin/gtr -t $out/bin/
-```
+Saw this comment https://github.com/NixOS/nixpkgs/pull/466816#issuecomment-3601987284 and tested. Result shows `github:numtide/nix-ai-tools/0ac3b770f44c7ebf146cf6c4ed24e668cd46c66c#opencode` has proper markdown rendering, although it is newer (v1.0.128) vs current nixos-unstable-small's opencode (v1.0.126). Looks like it's a good alternative package source.
