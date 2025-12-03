@@ -1,56 +1,23 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.14 -> 0.9.15
-Date: Wed, 03 Dec 2025 19:46:50 +0000
-Message-ID: <467554.c3608562069@nixpkgs.nixlore.dev>
-In-Reply-To: <467554@nixpkgs.nixlore.dev>
-References: <467554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
+Date: Wed, 03 Dec 2025 19:48:01 +0000
+Message-ID: <467550.rc2586405557@nixpkgs.nixlore.dev>
+In-Reply-To: <467550.patch.75bdc641bc38@nixpkgs.nixlore.dev>
+References: <467550@nixpkgs.nixlore.dev> <467550.patch.75bdc641bc38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467554#issuecomment-3608562069
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#discussion_r2586405557
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3032,6 +3032,13 @@ with haskellLib;
+>      })
+>    ] (doJailbreak super.http2-client);
+>  
+> +  # Needs tls >= 2.1.10
+> +  http2-tls = super.http2-tls.override { tls = self.tls_2_1_12; };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467554`
-Commit: `b3c0c6b0e4d73e871c7ff0ce40b836f67e4bb6d6`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 30 packages built:
-
-- anki
-- anki.doc
-- anki.lib
-- anki.man
-- fromager
-- fromager.dist
-- gcovr
-- gcovr.dist
-- hatch
-- hatch.dist
-- ki
-- ki.dist
-- mnemosyne
-- mnemosyne.dist
-- prefect (python312Packages.prefect, python313Packages.prefect)
-- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
-- prek
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python312Packages.nox
-- python312Packages.nox.dist
-- python312Packages.uv
-- python312Packages.uv.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-- python313Packages.nox
-- python313Packages.nox.dist
-- python313Packages.uv
-- python313Packages.uv.dist
-- uv
+We should add some kind of warning here, so that we catch this when it's not needed anymore. I think the most likely thing to happen is that we update stackage and the right `tls` is already included - so we should throw a warning once `self.tls`'s version >= 2.1.10?
