@@ -1,19 +1,30 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chhoto-url: 6.5.1 -> 6.5.2
-Date: Wed, 03 Dec 2025 08:02:56 +0000
-Message-ID: <467394.r3533676153@nixpkgs.nixlore.dev>
-In-Reply-To: <467394@nixpkgs.nixlore.dev>
-References: <467394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokey: 0.1.3 -> 0.2.0
+Date: Wed, 03 Dec 2025 08:03:38 +0000
+Message-ID: <467206.r3533678247@nixpkgs.nixlore.dev>
+In-Reply-To: <467206@nixpkgs.nixlore.dev>
+References: <467206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467394#pullrequestreview-3533676153
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467206#pullrequestreview-3533678247
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+LGTM 👍 
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+```console
+> ./gokey-x86_64-linux/bin/gokey -p foo -r example.com
+_Rj0Mv=x9L
+
+> ./gokey-x86_64-linux/bin/gokey -p foo -r example.com
+_Rj0Mv=x9L
+
+> ./gokey-x86_64-linux/bin/gokey -p bar -r example.com
+Hp\3NdqEE(
+```
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
