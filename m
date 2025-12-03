@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 25.11.11 -> 25.12.1
-Date: Wed, 03 Dec 2025 17:57:05 +0000
-Message-ID: <467181.merged.1764784625@nixpkgs.nixlore.dev>
-In-Reply-To: <467181@nixpkgs.nixlore.dev>
-References: <467181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentencepiece: mark as bad on Darwin
+Date: Wed, 03 Dec 2025 17:57:19 +0000
+Message-ID: <467335.merged.1764784639@nixpkgs.nixlore.dev>
+In-Reply-To: <467335@nixpkgs.nixlore.dev>
+References: <467335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467181
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467335
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 169b8dbe414e32f5c34e8879f268e9d65cbf5d07.
+Merged into master as c03df3305463ad165b275ac56e5cb184364fabc6.
