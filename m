@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "derethil" <derethil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 0.14.0 -> 0.14.1
-Date: Wed, 03 Dec 2025 17:19:56 +0000
-Message-ID: <467536.r3536140082@nixpkgs.nixlore.dev>
-In-Reply-To: <467536@nixpkgs.nixlore.dev>
-References: <467536@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sonarlint-ls
+Date: Wed, 03 Dec 2025 17:21:43 +0000
+Message-ID: <467353.c3607951694@nixpkgs.nixlore.dev>
+In-Reply-To: <467353@nixpkgs.nixlore.dev>
+References: <467353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467536#pullrequestreview-3536140082
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467353#issuecomment-3607951694
+X-GitHub-Login: derethil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you, I had checked nixos-unstable but not nixpkgs-unstable.
 
-Diff LGTM !
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Closing the issue then :)
