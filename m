@@ -1,28 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gleydar" <Gleydar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: disable checkPhase on Darwin
-Date: Wed, 03 Dec 2025 14:46:05 +0000
-Message-ID: <467391.c3607216672@nixpkgs.nixlore.dev>
-In-Reply-To: <467391@nixpkgs.nixlore.dev>
-References: <467391@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacsPackages.org
+Date: Wed, 03 Dec 2025 14:46:11 +0000
+Message-ID: <467491.c3607217072@nixpkgs.nixlore.dev>
+In-Reply-To: <467491@nixpkgs.nixlore.dev>
+References: <467491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467391#issuecomment-3607216672
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467491#issuecomment-3607217072
+X-GitHub-Login: Gleydar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Very strange - I thought I traced the build failure to the right package, but it could very well be that this is because of `emacsPackages.org-pdftools`. 
+Do you know by heart if packages can specify dependencies with different versions? My nixpkgs version is definitely up to date
