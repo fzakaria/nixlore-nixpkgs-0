@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipython: 9.5.0 -> 9.7.0
-Date: Tue, 02 Dec 2025 23:34:06 +0000
-Message-ID: <466975.merged.1764718446@nixpkgs.nixlore.dev>
-In-Reply-To: <466975@nixpkgs.nixlore.dev>
-References: <466975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gst-python: fix installCheckPhase
+Date: Wed, 03 Dec 2025 01:06:38 +0000
+Message-ID: <466937.c3604595985@nixpkgs.nixlore.dev>
+In-Reply-To: <466937@nixpkgs.nixlore.dev>
+References: <466937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466975
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466937#issuecomment-3604595985
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b1a0b265cc02dbfaf95951729a54607959aa2ff4.
+> > print verbose messages (to enable debugging)
+> 
+> Why should we do so on Hydra though?
+
+The errors on Hydra are thoroughly opaque (see example above) so I was thinking about future debugging. Easy enough to change if you prefer.
