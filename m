@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] jabref: 5.13 -> 6.0-alpha.3
-Date: Wed, 03 Dec 2025 15:00:59 +0000
-Message-ID: <464916.c3607282823@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 15:06:27 +0000
+Message-ID: <464916.merged.1764774387@nixpkgs.nixlore.dev>
 In-Reply-To: <464916@nixpkgs.nixlore.dev>
 References: <464916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464916#issuecomment-3607282823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464916
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linsui wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: linsui is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: linsui is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into release-25.11 as 5e3c86098da3d8c3bc6bcd36f7aee02f39850f3b.
