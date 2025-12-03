@@ -1,27 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
-Date: Wed, 03 Dec 2025 14:56:07 +0000
-Message-ID: <464965.rc2585449889@nixpkgs.nixlore.dev>
-In-Reply-To: <464965.rc2572960044@nixpkgs.nixlore.dev>
-References: <464965@nixpkgs.nixlore.dev> <464965.rc2572960044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jabref: 5.13 -> 6.0-alpha.3
+Date: Wed, 03 Dec 2025 15:00:59 +0000
+Message-ID: <464916.c3607282823@nixpkgs.nixlore.dev>
+In-Reply-To: <464916@nixpkgs.nixlore.dev>
+References: <464916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#discussion_r2585449889
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464916#issuecomment-3607282823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-> @@ -306,19 +331,26 @@ stdenv.mkDerivation rec {
-> [...]
->        patchelf --replace-needed libjpeg.so.8 libjpeg.so $fname
->      done
-> +
-> +    # 25.08.0+ bundles webkit2gtk 4.0
-> +    find $out/opt/citrix-icaclient/usr/lib -name "libwebkit2gtk-4.0.so.*" | while read -r fname; do
-> +      # lib needs libjpeg.so.8, but nixpkgs provides libjpeg.so.9
-> +      patchelf --replace-needed libjpeg.so.8 libjpeg.so $fname
-> +    done
+@linsui wants to merge this PR.
 
-`wfica` still worked for me the same way it did before.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: linsui is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: linsui is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
