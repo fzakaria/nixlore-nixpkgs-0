@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevia: init at 0.51.0
-Date: Wed, 03 Dec 2025 01:55:50 +0000
-Message-ID: <466897.c3604698500@nixpkgs.nixlore.dev>
-In-Reply-To: <466897@nixpkgs.nixlore.dev>
-References: <466897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyjwkest: remove 'future' dependency to fix build
+Date: Wed, 03 Dec 2025 02:25:18 +0000
+Message-ID: <466877.merged.1764728718@nixpkgs.nixlore.dev>
+In-Reply-To: <466877@nixpkgs.nixlore.dev>
+References: <466877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466897#issuecomment-3604698500
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466877
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the xml schemas aren't being installed into $out/share/glib-2.0 like they should be, which leads to a crash, https://src.fedoraproject.org/rpms/stevia/blob/rawhide/f/stevia.spec#_87 looks like it contains some more info that could help packaging
+Merged into master as 7d60564f34aa7d563704e95043c86724e3ae48fd.
