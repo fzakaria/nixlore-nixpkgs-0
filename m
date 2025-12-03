@@ -1,42 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.mitogen: 0.3.34 -> 0.3.35
-Date: Wed, 03 Dec 2025 11:27:57 +0000
-Message-ID: <467452.patch.9eac30ef7af7@nixpkgs.nixlore.dev>
-In-Reply-To: <467452@nixpkgs.nixlore.dev>
-References: <467452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.meilisearch: 0.38.0 -> 0.39.0
+Date: Wed, 03 Dec 2025 11:28:13 +0000
+Message-ID: <467453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467452/commits/9eac30ef7af795b85700008db182e5abc12dab38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467453
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitogen-hq/mitogen/compare/v0.3.34...v0.3.35
+Diff: https://github.com/meilisearch/meilisearch-python/compare/v0.38.0...v0.39.0
 
-Changelog: https://github.com/mitogen-hq/mitogen/blob/v0.3.35/docs/changelog.rst
+Changelog: https://github.com/meilisearch/meilisearch-python/releases/tag/v0.39.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/mitogen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index c62832bd0989..1af088fc8ded 100644
---- a/pkgs/development/python-modules/mitogen/default.nix
-+++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "mitogen";
--  version = "0.3.34";
-+  version = "0.3.35";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mitogen-hq";
-     repo = "mitogen";
-     tag = "v${version}";
--    hash = "sha256-0g3wPpim7Il6eQ/R8C3DoKy5kRqHBdTlNden3cWNvks=";
-+    hash = "sha256-1GJRomtIrm9Dudc8mTATc7CM7VFTHjF5X2IfW4AV/ms=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467453
+base-commit: 81e104ec9b141d9b9fe533ed2b330fe44d2b3ad2
