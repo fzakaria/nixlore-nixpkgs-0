@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 142.0.7444.175 -> 143.0.7499.40
-Date: Wed, 03 Dec 2025 12:01:36 +0000
-Message-ID: <467443.c3606527440@nixpkgs.nixlore.dev>
-In-Reply-To: <467443@nixpkgs.nixlore.dev>
-References: <467443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: Only test package on x86_64-linux
+Date: Wed, 03 Dec 2025 12:01:48 +0000
+Message-ID: <467235.c3606528117@nixpkgs.nixlore.dev>
+In-Reply-To: <467235@nixpkgs.nixlore.dev>
+References: <467235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467443#issuecomment-3606527440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467235#issuecomment-3606528117
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #467463
+@Aleksanaa would you mind if we merged this PR ?
+
+This doesnt make the work of maintaining multiple packages if we have to remember small details like this. On every update we have to stop and consider , is this really breaking or not ?
+
+I would like to merge this and we can re enable the tests at a later point in time when this is fixed. We are not waiting on anything, but this will reduce our cognitive load in trying to figure our if the failure is genuine or not.
