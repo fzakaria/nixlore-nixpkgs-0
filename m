@@ -1,15 +1,27 @@
-From: "cezdro" <cezdro@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: easyeffects: crashes when it opens file picker
-Date: Wed, 03 Dec 2025 11:21:01 +0000
-Message-ID: <467263.c3606384420@nixpkgs.nixlore.dev>
-In-Reply-To: <467263@nixpkgs.nixlore.dev>
-References: <467263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.63.0 -> 0.64.0
+Date: Wed, 03 Dec 2025 11:22:26 +0000
+Message-ID: <467412.c3606389243@nixpkgs.nixlore.dev>
+In-Reply-To: <467412@nixpkgs.nixlore.dev>
+References: <467412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467263#issuecomment-3606384420
-X-GitHub-Login: cezdro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467412#issuecomment-3606389243
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a similar problem with Zen Browser after replacing `wrapGAppsHook` with `wrapGAppsHook4` instead of `wrapGAppsHook3`. Maybe despite switching to Qt, EasyEffects still requires that hook?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467412`
+Commit: `b24b12d3151ff97283aa324e6fbbcbb4abba1d9a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
