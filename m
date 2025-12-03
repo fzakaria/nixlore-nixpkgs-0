@@ -1,16 +1,25 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 537.0.0 -> 548.0.0
-Date: Wed, 03 Dec 2025 16:19:41 +0000
-Message-ID: <467440.c3607674149@nixpkgs.nixlore.dev>
-In-Reply-To: <467440@nixpkgs.nixlore.dev>
-References: <467440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.yesod-csp: 0.2.7.0 -> 0.2.7.1
+Date: Wed, 03 Dec 2025 16:21:36 +0000
+Message-ID: <467509.rc2585793150@nixpkgs.nixlore.dev>
+In-Reply-To: <467509.rc2585615185@nixpkgs.nixlore.dev>
+References: <467509@nixpkgs.nixlore.dev> <467509.rc2585615185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467440#issuecomment-3607674149
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467509#discussion_r2585793150
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcusramberg Should I close this issue: https://github.com/NixOS/nixpkgs/issues/467438 ?
-Or maybe you want me to change it as a bug on the update.sh script ?
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -751687,8 +751687,8 @@ self: {
+>      }:
+>      mkDerivation {
+>        pname = "yesod-csp";
+> -      version = "0.2.7.0";
+> -      sha256 = "0862yma4yyxgwyvlh4c142l6fm2gjdh00p21vxzfkmf5d0bddjc1";
+> +      version = "0.2.7.1";
+> +      sha256 = "0m85kyh0nfn1c8cjrzanvikg1ihw5q15b8yic4b87chaw1za69dn";
+
+Alright. Thank you!
