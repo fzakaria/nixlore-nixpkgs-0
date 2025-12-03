@@ -1,19 +1,17 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] nixos/ifstate: fix initrd tests
-Date: Wed, 03 Dec 2025 08:24:32 +0000
-Message-ID: <467295.r3533744543@nixpkgs.nixlore.dev>
-In-Reply-To: <467295@nixpkgs.nixlore.dev>
-References: <467295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: fix build with gcc15
+Date: Wed, 03 Dec 2025 08:24:49 +0000
+Message-ID: <467386.r3533745497@nixpkgs.nixlore.dev>
+In-Reply-To: <467386@nixpkgs.nixlore.dev>
+References: <467386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467295#pullrequestreview-3533744543
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467386#pullrequestreview-3533745497
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-all tests are building again for stable too
-
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
