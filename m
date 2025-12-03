@@ -1,15 +1,31 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stevia: init at 0.51.0
-Date: Wed, 03 Dec 2025 20:45:05 +0000
-Message-ID: <467590.r3536859713@nixpkgs.nixlore.dev>
-In-Reply-To: <467590@nixpkgs.nixlore.dev>
-References: <467590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.2.14 -> 1.3.1
+Date: Wed, 03 Dec 2025 20:45:49 +0000
+Message-ID: <467578.c3608772637@nixpkgs.nixlore.dev>
+In-Reply-To: <467578@nixpkgs.nixlore.dev>
+References: <467578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467590#pullrequestreview-3536859713
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467578#issuecomment-3608772637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stevia already includes a desktop item. It should suffice to just put stevia in environment.systemPackages without oskItem.
+@ToasterUwU wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
