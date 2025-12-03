@@ -1,21 +1,18 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/waydroid: waydroid fails to start on latest nixpkgs unstable
-Date: Wed, 03 Dec 2025 00:46:53 +0000
-Message-ID: <459520.c3604546481@nixpkgs.nixlore.dev>
-In-Reply-To: <459520@nixpkgs.nixlore.dev>
-References: <459520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cudaPackages.buildRedist: automatically remove runpath entries for stubs
+Date: Wed, 03 Dec 2025 01:13:37 +0000
+Message-ID: <459416.c3604613264@nixpkgs.nixlore.dev>
+In-Reply-To: <459416@nixpkgs.nixlore.dev>
+References: <459416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459520#issuecomment-3604546481
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459416#issuecomment-3604613264
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It turns out to be an upstream issue that waydroid requires the 53 port. 🤦
+@SuperSandro2000 there are a few ways to make that happen:
 
-Glad you found the issue, and thanks for the links; Do you think we can mention this within the module somewhere? Perhaps an assertion that port 53 would not be used by any other process is possible?
-
-> I can't reproduce the nft problem anymore.
-
-So my PR makes sense then? Is it an acceptable way to solve the waydroid module breaking by default on the latest kernel?
+1. Remove `patchelf` as a dependency from `arrayUtilities.getRunpathEntries`, which will break its usage in any environment which does not provide `patchelf`.
+2. Ensure all CUDA redists which have stubs have a `stubs` output and do not propagate them by default. This would ensure that the dependency on the stub removal hook is only pulled in when the stubs are explicitly requested. I may have to do that for an unrelated thing.
