@@ -1,42 +1,23 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qwen-code: 0.2.3 -> 0.3.0
-Date: Wed, 03 Dec 2025 09:11:23 +0000
-Message-ID: <467413.patch.3add70f18588@nixpkgs.nixlore.dev>
-In-Reply-To: <467413@nixpkgs.nixlore.dev>
-References: <467413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geoserver: 2.27.2 -> 2.28.1
+Date: Wed, 03 Dec 2025 09:11:35 +0000
+Message-ID: <467409.rc2584250940@nixpkgs.nixlore.dev>
+In-Reply-To: <467409.patch.60c783c04b09@nixpkgs.nixlore.dev>
+References: <467409@nixpkgs.nixlore.dev> <467409.patch.60c783c04b09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467413/commits/3add70f18588c60f6bc136b006d4e83a9891df7e
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467409#discussion_r2584250940
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qw/qwen-code/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ge/geoserver/extensions.nix b/pkgs/by-name/ge/geoserver/extensions.nix
+> @@ -21,7 +21,7 @@ let
+>        inherit buildInputs version;
+>  
+>        src = fetchzip {
+> -        url = "mirror://sourceforge/geoserver/GeoServer/${version}/extensions/geoserver-${version}-${name}-plugin.zip";
+> +        url = "https://sourceforge.net/projects/geoserver/files/GeoServer/${version}/extensions/geoserver-${version}-${name}-plugin.zip";
 
-diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-index eb2806e34b2d..0ea919ff1d63 100644
---- a/pkgs/by-name/qw/qwen-code/package.nix
-+++ b/pkgs/by-name/qw/qwen-code/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "qwen-code";
--  version = "0.2.3";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "QwenLM";
-     repo = "qwen-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RMnsT+5X8LhtuGVNG5Dfgamj+oWCZNgNbyJn78HH3gI=";
-+    hash = "sha256-VUI7Br3k3g87tQW1AEccTTojOKNO0HA4jwA7PvYrlN8=";
-   };
- 
--  npmDepsHash = "sha256-qVQ6akW6OhBCnOc5f0Tej9YzvRjNfhxonovLydv9Jvc=";
-+  npmDepsHash = "sha256-Fv3Tca0LlVwpKOoDyG8wiojn0pip8IH79lxqxISd8O0=";
- 
-   nativeBuildInputs = [
-     jq
+Ideally, this could be reverted next time.
