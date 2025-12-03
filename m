@@ -1,38 +1,21 @@
-From: "Dietrich Daroch" <Dietrich@Daroch.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] v4l2loopback: 0.15.1 -> 0.15.3
-Date: Wed, 03 Dec 2025 19:35:12 +0000
-Message-ID: <467572.patch.2320bd96f0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <467572@nixpkgs.nixlore.dev>
-References: <467572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beets: revert "make ffmpeg overridable"
+Date: Wed, 03 Dec 2025 19:35:19 +0000
+Message-ID: <467573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467572/commits/2320bd96f0d96524a5271216b7bbff0817f02df8
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467573
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/v4l2loopback/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR reverts NixOS/nixpkgs#467015, here's why:
 
-diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
-index 5f15dcbaf049..418efb57d438 100644
---- a/pkgs/os-specific/linux/v4l2loopback/default.nix
-+++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "v4l2loopback";
--  version = "0.15.1";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "umlaeute";
-     repo = "v4l2loopback";
-     tag = "v${version}";
--    hash = "sha256-uokj0MB6bw4I8q5dVmSO9XMDvh4T7YODBoCCHvEf4v4=";
-+    hash = "sha256-KXJgsEJJTr4TG4Ww5HlF42v2F1J+AsHwrllUP1n/7g8=";
-   };
- 
-   hardeningDisable = [
+`ffmpeg` is not the only top-level package that is used in `beets`' expression. Overriding `beets` is documented in `python-packages/beets/default.nix`, and in general should be done by overriding `python3.pkgs.beets` and not top-level `beets`. Treating `ffmpeg` specially in the top-level expression is odd and inconsistent with the others. See discussion at:
+
+- https://github.com/NixOS/nixpkgs/pull/454559
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467573
+base-commit: d4ee79d20fb77dbe1d52a01fec082eb518af1c57
