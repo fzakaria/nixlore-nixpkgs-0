@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: make BPF support optional
-Date: Wed, 03 Dec 2025 14:46:04 +0000
-Message-ID: <467296.c3607216594@nixpkgs.nixlore.dev>
-In-Reply-To: <467296@nixpkgs.nixlore.dev>
-References: <467296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: disable checkPhase on Darwin
+Date: Wed, 03 Dec 2025 14:46:05 +0000
+Message-ID: <467391.c3607216672@nixpkgs.nixlore.dev>
+In-Reply-To: <467391@nixpkgs.nixlore.dev>
+References: <467391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467296#issuecomment-3607216594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467391#issuecomment-3607216672
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Yarny0 wants to merge this PR.
+@kachick wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -20,9 +20,9 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by a committer.
   - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Yarny0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Yarny0 is a maintainer of all touched packages.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
