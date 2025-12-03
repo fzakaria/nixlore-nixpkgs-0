@@ -1,21 +1,88 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nixos/ollama: add `syncModels` to remove models not defined in `loadModels`
-Date: Wed, 03 Dec 2025 17:35:26 +0000
-Message-ID: <467539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/ollama: switch `loadModels` script to use `parallel --tag`
+Date: Wed, 03 Dec 2025 17:35:27 +0000
+Message-ID: <467539.patch.cef971ef9481@nixpkgs.nixlore.dev>
+In-Reply-To: <467539@nixpkgs.nixlore.dev>
+References: <467539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467539/commits/cef971ef94814503593862fae8d116c1cfe457cc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #463358.
+This should theoretically be (slightly) faster, and will prepend the
+relevant argument/model before every stdout/stderr message, allowing easy
+identification of which model is causing an error (eg due to a typo).
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 73ca95cb55c0af05e81a1749718969fbc64b62ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467539
-base-commit: dbe961700d81145482d035efde41d419056f4027
+ nixos/modules/services/misc/ollama.nix | 46 ++++++++++++--------------
+ 1 file changed, 22 insertions(+), 24 deletions(-)
+
+diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+index 9880da94e5c2..93704c90a48d 100644
+--- a/nixos/modules/services/misc/ollama.nix
++++ b/nixos/modules/services/misc/ollama.nix
+@@ -154,7 +154,15 @@ in
+       };
+       loadModels = lib.mkOption {
+         type = types.listOf types.str;
++        apply = builtins.filter (model: model != "");
+         default = [ ];
++        example = [
++          "dolphin3"
++          "gemma3"
++          "gemma3:27b"
++          "deepseek-r1:latest"
++          "deepseek-r1:1.5b"
++        ];
+         description = ''
+           Download these models using `ollama pull` as soon as `ollama.service` has started.
+ 
+@@ -289,30 +297,20 @@ in
+         RestartSteps = "10";
+       };
+ 
+-      script = ''
+-        total=${toString (builtins.length cfg.loadModels)}
+-        failed=0
+-
+-        for model in ${lib.escapeShellArgs cfg.loadModels}; do
+-          '${lib.getExe ollamaPackage}' pull "$model" &
+-        done
+-
+-        for job in $(jobs -p); do
+-          set +e
+-          wait $job
+-          exit_code=$?
+-          set -e
+-
+-          if [ $exit_code != 0 ]; then
+-            failed=$((failed + 1))
+-          fi
+-        done
+-
+-        if [ $failed != 0 ]; then
+-          echo "error: $failed out of $total attempted model downloads failed" >&2
+-          exit 1
+-        fi
+-      '';
++      script =
++        let
++          binaryInputs = lib.mapAttrs (_: lib.getExe) {
++            ollama = ollamaPackage;
++            parallel = pkgs.parallel;
++          };
++          inherit (binaryInputs)
++            ollama
++            parallel
++            ;
++        in
++        ''
++          '${parallel}' --tag '${ollama}' pull ::: ${lib.escapeShellArgs cfg.loadModels}
++        '';
+     };
+ 
+     networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.port ]; };
