@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: 6.12 -> 6.13
-Date: Thu, 04 Dec 2025 15:32:57 +0000
-Message-ID: <467668.c3612826832@nixpkgs.nixlore.dev>
-In-Reply-To: <467668@nixpkgs.nixlore.dev>
-References: <467668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] element-{web,desktop}: 1.12.3 -> 1.12.6
+Date: Thu, 04 Dec 2025 15:34:02 +0000
+Message-ID: <467855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467668#issuecomment-3612826832
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-25.11`, triggered by a label in #465374.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2677
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467855
+base-commit: 10fa0f24db0783708d49ad61af951e3c695ae3ea
