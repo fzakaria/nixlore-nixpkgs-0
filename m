@@ -1,40 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] nixos/pretalx: update documentation links
-Date: Thu, 04 Dec 2025 00:57:21 +0000
-Message-ID: <467672.patch.1be5718bbd7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nixos/pretalx: deduplicate packages
+Date: Thu, 04 Dec 2025 00:57:22 +0000
+Message-ID: <467672.patch.ba38feebb212@nixpkgs.nixlore.dev>
 In-Reply-To: <467672@nixpkgs.nixlore.dev>
 References: <467672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/1be5718bbd7adef1313e9727765b23c40ff2ac9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/ba38feebb212a99e5392aa9304d9ffc263fdaa00
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Reference only the final package throughout to not cause multiple pretalx
+builds.
 ---
- nixos/modules/services/web-apps/pretalx.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/pretalx.nix | 26 ++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
-index f7eaf8d788a9..e54a003f4877 100644
+index e54a003f4877..6ab037efb114 100644
 --- a/nixos/modules/services/web-apps/pretalx.nix
 +++ b/nixos/modules/services/web-apps/pretalx.nix
-@@ -299,7 +299,7 @@ in
-   };
+@@ -12,9 +12,7 @@ let
  
-   config = lib.mkIf cfg.enable {
--    # https://docs.pretalx.org/administrator/installation.html
-+    # https://docs.pretalx.org/administrator/installation/
+   configFile = format.generate "pretalx.cfg" cfg.settings;
  
-     environment.systemPackages = [
-       (pkgs.writeScriptBin "pretalx-manage" ''
-@@ -331,7 +331,7 @@ in
-         recommendedTlsSettings = lib.mkDefault true;
-         upstreams.pretalx.servers."unix:/run/pretalx/pretalx.sock" = { };
-         virtualHosts.${cfg.nginx.domain} = {
--          # https://docs.pretalx.org/administrator/installation.html#step-7-ssl
-+          # https://docs.pretalx.org/administrator/installation/#step-8-reverse-proxy
-           extraConfig = ''
-             more_set_headers "Referrer-Policy: same-origin";
-             more_set_headers "X-Content-Type-Options: nosniff";
+-  finalPackage = cfg.package.override {
+-    inherit (cfg) plugins;
+-  };
++  inherit (cfg) finalPackage;
+ 
+   pythonEnv = finalPackage.python.buildEnv.override {
+     extraLibs =
+@@ -41,6 +39,22 @@ in
+ 
+     package = lib.mkPackageOption pkgs "pretalx" { };
+ 
++    finalPackage = lib.mkOption {
++      type = lib.types.package;
++      default = cfg.package.override {
++        inherit (cfg) plugins;
++      };
++      defaultText = ''
++        config.services.package.override {
++          inherit (config.services.pretalx) plugins;
++        }
++      '';
++      readOnly = true;
++      description = ''
++        The effective pretalx package used. This is the base package with the selected plugins applied.
++      '';
++    };
++
+     group = lib.mkOption {
+       type = lib.types.str;
+       default = "pretalx";
+@@ -220,8 +234,8 @@ in
+             };
+             static = lib.mkOption {
+               type = lib.types.path;
+-              default = "${cfg.package.static}/";
+-              defaultText = lib.literalExpression "\${config.services.pretalx.package}.static}/";
++              default = "${finalPackage.static}/";
++              defaultText = "\${config.services.pretalx.finalPackage.static}/";
+               readOnly = true;
+               description = ''
+                 Path to the directory that contains static files.
+@@ -442,7 +456,7 @@ in
+           preStart =
+             let
+               versionString = lib.concatStringsSep "\n" (
+-                [ "pretalx-${cfg.package.version}" ]
++                [ "pretalx-${cfg.finalPackage.version}" ]
+                 ++ map (plugin: "${plugin.pname}-${plugin.version}") cfg.plugins
+               );
+             in
