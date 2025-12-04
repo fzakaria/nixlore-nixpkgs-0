@@ -1,35 +1,27 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/xpadneo: fails to build xpadneo drv
-Date: Thu, 04 Dec 2025 10:15:40 +0000
-Message-ID: <467164.c3611315109@nixpkgs.nixlore.dev>
-In-Reply-To: <467164@nixpkgs.nixlore.dev>
-References: <467164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vnote: 3.19.2-unstable-2025-10-12 -> 3.20.1
+Date: Thu, 04 Dec 2025 10:20:56 +0000
+Message-ID: <467108.rc2588420927@nixpkgs.nixlore.dev>
+In-Reply-To: <467108.patch.3a99512bc122@nixpkgs.nixlore.dev>
+References: <467108@nixpkgs.nixlore.dev> <467108.patch.3a99512bc122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467164#issuecomment-3611315109
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467108#discussion_r2588420927
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the overlay as workaround, until fixed:
-```nix
-_:
-_final: prev: {
-  linuxPackages_6_18 = prev.linuxPackages_6_18.extend(_lfinal: lprev: {
-    xpadneo = lprev.xpadneo.overrideAttrs(old: {
-      patches = (old.patches or []) ++ [
-        (prev.fetchpatch {
-          url = "https://github.com/orderedstereographic/xpadneo/commit/233e1768fff838b70b9e942c4a5eee60e57c54d4.patch";
-          hash = "sha256-HL+SdL9kv3gBOdtsSyh49fwYgMCTyNkrFrT+Ig0ns7E=";
-          stripLen = 2;
-        })
-      ];
-    });
-  });
-}
+> diff --git a/pkgs/by-name/vn/vnote/package.nix b/pkgs/by-name/vn/vnote/package.nix
+> @@ -8,14 +8,14 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "vnote";
+> -  version = "3.19.2-unstable-2025-10-12";
+> +  version = "3.20.1-unstable-2025-12-02";
+
+```suggestion
+  version = "3.20.1";
 ```
 
-The developer sad, that he will release version 0.10 in a view days (https://github.com/atar-axis/xpadneo/issues/562#issuecomment-3596481540).
-
-The patch is from this open PR: https://github.com/atar-axis/xpadneo/pull/566
+the version is stable
