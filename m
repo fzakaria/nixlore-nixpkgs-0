@@ -1,17 +1,15 @@
-From: "freshprince" <freshprince@users.noreply.github.com>
+From: "nusendra" <nusendra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] element-{web,desktop}: 1.12.3 -> 1.12.6
-Date: Thu, 04 Dec 2025 08:39:48 +0000
-Message-ID: <465374.r3538747184@nixpkgs.nixlore.dev>
-In-Reply-To: <465374@nixpkgs.nixlore.dev>
-References: <465374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmdman: init at 0.1.0
+Date: Thu, 04 Dec 2025 11:28:14 +0000
+Message-ID: <465505.c3611690235@nixpkgs.nixlore.dev>
+In-Reply-To: <465505@nixpkgs.nixlore.dev>
+References: <465505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465374#pullrequestreview-3538747184
-X-GitHub-Login: freshprince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465505#issuecomment-3611690235
+X-GitHub-Login: nusendra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: freshprince <freshprince@users.noreply.github.com>
+Thanks @chillcicada I will upload this package to NUR instead
