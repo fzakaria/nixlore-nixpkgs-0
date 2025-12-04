@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD: FreeCAD 1.0.2 crashes when opening any file dialog
-Date: Thu, 04 Dec 2025 12:41:00 +0000
-Message-ID: <467783.reopened.1764852060@nixpkgs.nixlore.dev>
-In-Reply-To: <467783@nixpkgs.nixlore.dev>
-References: <467783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.52.1 -> 0.52.2
+Date: Thu, 04 Dec 2025 12:42:46 +0000
+Message-ID: <467721.r3539834406@nixpkgs.nixlore.dev>
+In-Reply-To: <467721@nixpkgs.nixlore.dev>
+References: <467721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467783
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467721#pullrequestreview-3539834406
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
