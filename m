@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Check/Owners workflow failed with "Error: Unhandled error: HttpError: Bad credentials"
-Date: Thu, 04 Dec 2025 20:44:27 +0000
-Message-ID: <467901.c3614254607@nixpkgs.nixlore.dev>
-In-Reply-To: <467901@nixpkgs.nixlore.dev>
-References: <467901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pdal: 2.9.2 -> 2.9.3
+Date: Thu, 04 Dec 2025 20:46:38 +0000
+Message-ID: <467921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467901#issuecomment-3614254607
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unclear whether a 401 Bad Credentials error is actually retry-able in itself - it could also be that the token the job received was wrong or whatever.
+Bot-based backport to `release-25.11`, triggered by a label in #467401.
 
-The error appeared in the [checkout action](https://github.com/NixOS/nixpkgs/blob/master/.github/actions/checkout/action.yml). This action uses `actions/github-script`, which can take the `retries` option we use elsewhere. However, 401 errors are excluded by default.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I don't think we can fix all transient GitHub errors, unfortunately, so I'm tempted to close this was won't fix.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467921
+base-commit: 77e2319b4114312eeeebfbc72bed0ae7fccfb112
