@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] libpng: 1.6.51 -> 1.6.52 (CVE-2025-66293)
-Date: Thu, 04 Dec 2025 13:35:31 +0000
-Message-ID: <467790.c3612302113@nixpkgs.nixlore.dev>
-In-Reply-To: <467790@nixpkgs.nixlore.dev>
-References: <467790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-25.11] pretalx: 2025.2.0 -> 2025.2.1
+Date: Thu, 04 Dec 2025 13:36:49 +0000
+Message-ID: <467674.rc2589119267@nixpkgs.nixlore.dev>
+In-Reply-To: <467674.patch.06a028d88c9d@nixpkgs.nixlore.dev>
+References: <467674@nixpkgs.nixlore.dev> <467674.patch.06a028d88c9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467790#issuecomment-3612302113
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467674#discussion_r2589119267
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's stage this early, as it's even a stdenv rebuild on darwin.
+> diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+> @@ -220,8 +234,8 @@ in
+>              };
+>              static = lib.mkOption {
+>                type = lib.types.path;
+> -              default = "${cfg.package.static}/";
+> -              defaultText = lib.literalExpression "\${config.services.pretalx.package}.static}/";
+> +              default = "${finalPackage.static}/";
+
+Shouldn't this be cfg.finalPackage?
