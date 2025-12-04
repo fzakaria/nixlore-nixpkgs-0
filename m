@@ -1,27 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
-Date: Wed, 03 Dec 2025 16:24:12 +0000
-Message-ID: <447752.rc2585802163@nixpkgs.nixlore.dev>
-In-Reply-To: <447752.rc2553863615@nixpkgs.nixlore.dev>
-References: <447752@nixpkgs.nixlore.dev> <447752.rc2553863615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bcrypt: 4.3.0 -> 5.0.0, adopt
+Date: Thu, 04 Dec 2025 06:06:01 +0000
+Message-ID: <447841.rc2587699509@nixpkgs.nixlore.dev>
+In-Reply-To: <447841.patch.1bbe4fe35d6b@nixpkgs.nixlore.dev>
+References: <447841@nixpkgs.nixlore.dev> <447841.patch.1bbe4fe35d6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2585802163
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447841#discussion_r2587699509
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-> @@ -42,6 +46,26 @@ rec {
+> diff --git a/pkgs/development/python-modules/bcrypt/default.nix b/pkgs/development/python-modules/bcrypt/default.nix
+> @@ -39,20 +36,20 @@ buildPythonPackage rec {
 > [...]
-> +    linux-kernel = {
-> +      name = "powerpc64";
-> +
-> +      baseConfig = "ppc64_defconfig";
-> +      target = "vmlinux";
-> +      autoModules = true;
-> +      # avoid driver/FS trouble arising from unusual page size
-> +      extraConfig = ''
+> +    hash = "sha256-hYMJlwxnXA0ZOJiyZ8rDp9govVcc1SGkDfqUVngnUPQ=";
+>    };
+>  
+> -  nativeBuildInputs = [
+> +  build-system = [
+>      setuptools
+> -    setuptoolsRustBuildHook
+> +    setuptools-rust
 
-Ah, you meant *just* the `extraConfig` part?
+This broke cross. The hook is needed to setup cross correctly
