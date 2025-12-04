@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sums: 0.15 -> 0.16
-Date: Thu, 04 Dec 2025 16:07:09 +0000
-Message-ID: <467428.c3612988332@nixpkgs.nixlore.dev>
-In-Reply-To: <467428@nixpkgs.nixlore.dev>
-References: <467428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-11-01 -> 2025-12-04
+Date: Thu, 04 Dec 2025 16:10:53 +0000
+Message-ID: <467472.merged.1764864653@nixpkgs.nixlore.dev>
+In-Reply-To: <467472@nixpkgs.nixlore.dev>
+References: <467472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467428#issuecomment-3612988332
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467472
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467863
+Merged into master as 51cebdf985f2fe3ae78c35e1ec812c6db9b3b3a4.
