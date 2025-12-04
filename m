@@ -1,20 +1,23 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 0.14.0 -> 0.14.1
-Date: Thu, 04 Dec 2025 08:07:48 +0000
-Message-ID: <467536.c3610784900@nixpkgs.nixlore.dev>
-In-Reply-To: <467536@nixpkgs.nixlore.dev>
-References: <467536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.regex: 2025.9.18 -> 2025.11.3
+Date: Thu, 04 Dec 2025 08:15:01 +0000
+Message-ID: <467470.c3610807130@nixpkgs.nixlore.dev>
+In-Reply-To: <467470@nixpkgs.nixlore.dev>
+References: <467470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467536#issuecomment-3610784900
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467470#issuecomment-3610807130
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it fetching data during the build? How come nixpkgs-review had no issue ?
+> Thanks for making the change. When would I want to target which upstream branch? On my previous pr I tried targeting unstable just for the nixpkgs-ci bot to instructed me to target master instead.
 
-Fetching data during build is ok, cargo vendor is a fixed-output derivation.
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions
 
-@IanHollow looking at the logs it seems the problem is on your end with github not working 🤣 Nothing we can do.
-Try again later 🤷🏻‍♀️
+unstable is just for the CI to mark where on the master branch it has built 
+
+> And it's indeed rebuilding a lot of packages, tired running `nixpkgs-review` but that killed my build machine 😅
+
+Same, haha. There are some flags you can set to limit the parallelism of the nix daemon https://nix.dev/manual/nix/2.24/advanced-topics/cores-vs-jobs
