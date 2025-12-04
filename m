@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmrs-gui: init at 1.5.1
-Date: Thu, 04 Dec 2025 03:18:03 +0000
-Message-ID: <467311.r3537789206@nixpkgs.nixlore.dev>
-In-Reply-To: <467311@nixpkgs.nixlore.dev>
-References: <467311@nixpkgs.nixlore.dev>
+Subject: Re: easyeffects: crashes when it opens file picker
+Date: Thu, 04 Dec 2025 03:23:16 +0000
+Message-ID: <467263.c3609885468@nixpkgs.nixlore.dev>
+In-Reply-To: <467263@nixpkgs.nixlore.dev>
+References: <467263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467311#pullrequestreview-3537789206
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467263#issuecomment-3609885468
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be `nmrs: init at 0.1.1-beta`.
+> Yes, it wants `wrapGAppsNoGuiHook`
+
+Why is that, it's a GUI app right? Or is that implying that no GTK _gui_ libs are needed?
+
+EDIT: nvm, saw the above PR 467642 is merged.
