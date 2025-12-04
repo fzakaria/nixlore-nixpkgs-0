@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: 2.9.2 -> 2.9.3
-Date: Thu, 04 Dec 2025 20:46:39 +0000
-Message-ID: <467401.c3614261025@nixpkgs.nixlore.dev>
-In-Reply-To: <467401@nixpkgs.nixlore.dev>
-References: <467401@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.melange:_6.0.0_=E2=86=92_6.0.1?=
+Date: Thu, 04 Dec 2025 20:57:06 +0000
+Message-ID: <467385.rc2590553047@nixpkgs.nixlore.dev>
+In-Reply-To: <467385.rc2590264364@nixpkgs.nixlore.dev>
+References: <467385@nixpkgs.nixlore.dev> <467385.rc2590264364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467401#issuecomment-3614261025
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467385#discussion_r2590553047
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467921
+> diff --git a/pkgs/development/tools/ocaml/melange/default.nix b/pkgs/development/tools/ocaml/melange/default.nix
+> @@ -23,13 +23,13 @@ let
+>    versionHash =
+>      if lib.versionAtLeast ocaml.version "5.4" then
+>        {
+> -        version = "6.0.0-54";
+> -        hash = "sha256-689OK37ObYhopfcaJ3AmkScGC4lCu3ZOTEM6N+Npvzs=";
+> +        version = "6.0.1-54";
+> +        hash = "sha256-e1/RIsFsKeAbc2wgQf1Hhta+nyAXIuEP7uatXrU9cLs=";
+
+Indeed, fixed. Thanks.
