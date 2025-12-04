@@ -1,17 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adw-bluetooth: init at 1.0.0
-Date: Thu, 04 Dec 2025 00:37:27 +0000
-Message-ID: <467511.r3537427601@nixpkgs.nixlore.dev>
-In-Reply-To: <467511@nixpkgs.nixlore.dev>
-References: <467511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.anki-connect: 25.9.6.0 -> 25.11.9.0
+Date: Thu, 04 Dec 2025 00:39:34 +0000
+Message-ID: <467143.c3609414657@nixpkgs.nixlore.dev>
+In-Reply-To: <467143@nixpkgs.nixlore.dev>
+References: <467143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467511#pullrequestreview-3537427601
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467143#issuecomment-3609414657
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@JuneStepp wants to merge this PR.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: JuneStepp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JuneStepp is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
