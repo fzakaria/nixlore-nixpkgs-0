@@ -1,59 +1,58 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyprland: 2.4.7 -> 2.5.0
-Date: Thu, 04 Dec 2025 11:47:12 +0000
-Message-ID: <467810.patch.90e27e0da17c@nixpkgs.nixlore.dev>
-In-Reply-To: <467810@nixpkgs.nixlore.dev>
-References: <467810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/headscale: dns split & extra_records options
+Date: Thu, 04 Dec 2025 11:48:34 +0000
+Message-ID: <467811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467810/commits/90e27e0da17c55184b832c6c5a863a5eba972735
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467811
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyprland/package.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+Add documented options to `services.headscale.settings.dns` that exist in upstream valid headscale configurations, but were not documented with examples in the NixOS module:
 
-diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-index 2a7762fded35..27699d68bda7 100644
---- a/pkgs/by-name/py/pyprland/package.nix
-+++ b/pkgs/by-name/py/pyprland/package.nix
-@@ -1,14 +1,13 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   python3Packages,
-   nix-update-script,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pyprland";
--  version = "2.4.7";
-+  version = "2.5.0";
-   format = "pyproject";
- 
-   disabled = python3Packages.pythonOlder "3.10";
-@@ -17,19 +16,9 @@ python3Packages.buildPythonApplication rec {
-     owner = "hyprland-community";
-     repo = "pyprland";
-     tag = version;
--    hash = "sha256-rtAw6tdZY0BKb6Qjk/LHYYMB9nCPzkmw95wdjhJ191s=";
-+    hash = "sha256-k/7Z5QGRIpGZjPeO1Em3wYcX27nxR0V2UeKZaPwAM40=";
-   };
- 
--  patches = [
--    # Remove this patch from versions higher than 2.4.7-17.
--    # Fixes integration with pyprland 0.52.0+.
--    (fetchpatch {
--      url = "https://github.com/hyprland-community/pyprland/commit/21c0479a52df41f15bb798e28f67daab8b1ad0e3.patch";
--      hash = "sha256-QwEGdraSZmz9goCBTKQLArqQse1TP8b188uiIISshWc=";
--      includes = [ "pyprland/plugins/pyprland.py" ];
--    })
--  ];
--
-   nativeBuildInputs = with python3Packages; [ poetry-core ];
- 
-   propagatedBuildInputs = with python3Packages; [ aiofiles ];
+- `split` - for split DNS configuration (see https://github.com/juanfont/headscale/blob/eb788cd007119472b99787c8c3af6d6204e8b834/config-example.yaml#L296)
+- `extra_records` - for extra DNS records (see https://github.com/juanfont/headscale/blob/eb788cd007119472b99787c8c3af6d6204e8b834/config-example.yaml#L313)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467811
+base-commit: 66174960cf08dfe5a7ab7938a64eb56126f17945
