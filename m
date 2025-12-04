@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v4l2loopback: Add update script and update to latest version (0.15.3). Fixes Linux 6.18 build.
-Date: Thu, 04 Dec 2025 04:29:30 +0000
-Message-ID: <467572.merged.1764822570@nixpkgs.nixlore.dev>
-In-Reply-To: <467572@nixpkgs.nixlore.dev>
-References: <467572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_ocamlPackages.ocaml=5Fpcre?= =?utf-8?q?:_8.0.4_=E2=86=92_8.0.5?=
+Date: Thu, 04 Dec 2025 04:31:22 +0000
+Message-ID: <467722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467572
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e79aba966f09e9fba29fbf5651bf75a88d4efff.
+Bot-based backport to `release-25.11`, triggered by a label in #465689.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467722
+base-commit: 2c5758e6c883e83dae49c2d4b2c07678119d89e0
