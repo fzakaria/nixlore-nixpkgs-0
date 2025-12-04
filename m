@@ -1,53 +1,63 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: add profile option
-Date: Thu, 04 Dec 2025 19:51:22 +0000
-Message-ID: <467908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: add profile option
+Date: Thu, 04 Dec 2025 19:51:23 +0000
+Message-ID: <467908.patch.d57e9c1cfab2@nixpkgs.nixlore.dev>
+In-Reply-To: <467908@nixpkgs.nixlore.dev>
+References: <467908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467908/commits/d57e9c1cfab219d43f1616a78503337cd9dde664
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/security/acme/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467908
-base-commit: 9e1a1cde41200b33d09de994f5694eaf9753af17
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index 952637d471c3..c03dd38ce472 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -211,7 +211,8 @@ let
+           ${toString acmeServer} ${toString data.dnsProvider}
+           ${toString data.ocspMustStaple} ${data.keyType}
+         ''
+-        + (lib.optionalString (data.csr != null) (" - " + data.csr));
++        + lib.optionalString (data.csr != null) " - ${data.csr}"
++        + lib.optionalString (data.profile != null) " - ${data.profile}";
+       certDir = mkHash hashData;
+       # TODO remove domainHash usage entirely. Waiting on go-acme/lego#1532
+       domainHash = mkHash "${lib.concatStringsSep " " extraDomains} ${data.domain}";
+@@ -284,6 +285,7 @@ let
+         commonOpts
+         ++ [ "run" ]
+         ++ lib.optionals data.ocspMustStaple [ "--must-staple" ]
++        ++ lib.optionals (data.profile != null) [ "--profile=${data.profile}" ]
+         ++ data.extraLegoRunFlags
+       );
+       renewOpts = lib.escapeShellArgs (
+@@ -293,6 +295,7 @@ let
+           "--no-random-sleep"
+         ]
+         ++ lib.optionals data.ocspMustStaple [ "--must-staple" ]
++        ++ lib.optionals (data.profile != null) [ "--profile=${data.profile}" ]
+         ++ data.extraLegoRenewFlags
+       );
+ 
+@@ -799,6 +802,14 @@ let
+           '';
+         };
+ 
++        profile = lib.mkOption {
++          type = lib.types.nullOr lib.types.str;
++          inherit (defaultAndText "profile" null) default defaultText;
++          description = ''
++            The certificate profile to choose if the CA offers multiple profiles.
++          '';
++        };
++
+         extraLegoFlags = lib.mkOption {
+           type = lib.types.listOf lib.types.str;
+           inherit (defaultAndText "extraLegoFlags" [ ]) default defaultText;
