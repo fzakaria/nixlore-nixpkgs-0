@@ -1,57 +1,61 @@
-From: "jennydaman" <jennydaman@users.noreply.github.com>
+From: "Jennings Zhang" <dev@sl.jennin.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprshell: 4.7.2 -> 4.8.1
-Date: Thu, 04 Dec 2025 01:25:35 +0000
-Message-ID: <467679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprshell: 4.7.2 -> 4.8.1
+Date: Thu, 04 Dec 2025 01:25:36 +0000
+Message-ID: <467679.patch.3d8f5d9b59a4@nixpkgs.nixlore.dev>
+In-Reply-To: <467679@nixpkgs.nixlore.dev>
+References: <467679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467679/commits/3d8f5d9b59a4b2a2c0778b59bc23abaffe71c1d8
 X-GitHub-Login: jennydaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update hyprshell to version 4.8.1.
-
-Note: dependency on `libadwaita` was added in https://github.com/H3rmt/hyprshell/pull/365, which caused update-bot to fail. This patch aligns the nix code of nixpkgs to match what is present in the upstream repo.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hy/hyprshell/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467679
-base-commit: 7f726316dd578c76671707453b3833d8c719dd5e
+diff --git a/pkgs/by-name/hy/hyprshell/package.nix b/pkgs/by-name/hy/hyprshell/package.nix
+index 6b305826956f..12ad67d1497b 100644
+--- a/pkgs/by-name/hy/hyprshell/package.nix
++++ b/pkgs/by-name/hy/hyprshell/package.nix
+@@ -4,25 +4,25 @@
+   fetchFromGitHub,
+   pkg-config,
+   wrapGAppsHook4,
+-  gtk4,
+   gtk4-layer-shell,
+   hyprland,
+   gcc,
+   pixman,
++  libadwaita,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hyprshell";
+-  version = "4.7.2";
++  version = "4.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "H3rmt";
+     repo = "hyprshell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6WC7vcPdtKR4iw5VHF88i/NQ+EBfvGxex8AvJONnG5w=";
++    hash = "sha256-NsFOXepWzgbopnoqwg8EekDLbj01jr8vjaEz/F3QFKU=";
+   };
+ 
+-  cargoHash = "sha256-g23W5cgGxWNyJ4uew2x12vgF5Bvaid1+phV2fxyHbas=";
++  cargoHash = "sha256-/4mC1cgQKOSOME8WT61hggyHPALj0knVPtGZTa7lO1w=";
+ 
+   nativeBuildInputs = [
+     wrapGAppsHook4
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    gtk4
++    libadwaita
+     gtk4-layer-shell
+   ];
+ 
