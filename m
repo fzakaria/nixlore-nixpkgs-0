@@ -1,15 +1,19 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mktoc: init at 4.0.0
-Date: Thu, 04 Dec 2025 12:50:19 +0000
-Message-ID: <467797.merged.1764852619@nixpkgs.nixlore.dev>
-In-Reply-To: <467797@nixpkgs.nixlore.dev>
-References: <467797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocm-runtime: fix build with gcc15
+Date: Thu, 04 Dec 2025 12:53:22 +0000
+Message-ID: <467795.r3539880569@nixpkgs.nixlore.dev>
+In-Reply-To: <467795@nixpkgs.nixlore.dev>
+References: <467795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467797
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467795#pullrequestreview-3539880569
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85262743a565c729896ec0b31447290cb93e18bf.
+Approved.
+
+Sounds good to me, thanks!
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
