@@ -1,21 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chn" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ctranslate2: disable CPU dispatching when micro architecture is set
-Date: Thu, 04 Dec 2025 15:00:25 +0000
-Message-ID: <467843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ctranslate2: disable CPU dispatching when micro architecture is set
+Date: Thu, 04 Dec 2025 15:00:26 +0000
+Message-ID: <467843.patch.35a47a2411f7@nixpkgs.nixlore.dev>
+In-Reply-To: <467843@nixpkgs.nixlore.dev>
+References: <467843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467843/commits/35a47a2411f78657d96c23ade554a83cf0cf6439
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #461165.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ceb36eb09bbbae0363fbb0df300f0d9b8c92e489)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467843
-base-commit: 9c77636d04de21f3b1f76a902c886dc237027100
+ pkgs/by-name/ct/ctranslate2/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
+index f97a6e1e4658..e98c1b789195 100644
+--- a/pkgs/by-name/ct/ctranslate2/package.nix
++++ b/pkgs/by-name/ct/ctranslate2/package.nix
+@@ -72,6 +72,9 @@ stdenv'.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (lib.cmakeBool "WITH_ACCELERATE" true)
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.gcc.arch or null != null) [
++    (lib.cmakeBool "ENABLE_CPU_DISPATCH" false)
+   ];
+ 
+   buildInputs =
