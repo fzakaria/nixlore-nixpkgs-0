@@ -1,15 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: 2.9.2 -> 2.9.3
-Date: Thu, 04 Dec 2025 11:02:39 +0000
-Message-ID: <467401.merged.1764846159@nixpkgs.nixlore.dev>
-In-Reply-To: <467401@nixpkgs.nixlore.dev>
-References: <467401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnet: modernize & make bashless
+Date: Thu, 04 Dec 2025 11:06:12 +0000
+Message-ID: <467210.r3539408350@nixpkgs.nixlore.dev>
+In-Reply-To: <467210@nixpkgs.nixlore.dev>
+References: <467210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467401
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467210#pullrequestreview-3539408350
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5690fc8e8c0429ae6f480913ba8a5f884d641e6d.
+Approved.
+
+LGTM
+
+Reviewed-by: thillux <thillux@users.noreply.github.com>
