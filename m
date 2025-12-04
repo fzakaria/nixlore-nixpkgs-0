@@ -1,12 +1,12 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shopify-cli: build from source
-Date: Thu, 04 Dec 2025 23:27:52 +0000
-Message-ID: <463880.rc2590929694@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 23:27:54 +0000
+Message-ID: <463880.rc2590929770@nixpkgs.nixlore.dev>
 In-Reply-To: <463880.rc2590684365@nixpkgs.nixlore.dev>
 References: <463880@nixpkgs.nixlore.dev> <463880.rc2590684365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463880#discussion_r2590929694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463880#discussion_r2590929770
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
