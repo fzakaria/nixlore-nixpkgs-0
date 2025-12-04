@@ -1,42 +1,15 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: 2.4.65 -> 2.4.66
-Date: Thu, 04 Dec 2025 16:54:32 +0000
-Message-ID: <467875.patch.edaa6c4e9221@nixpkgs.nixlore.dev>
-In-Reply-To: <467875@nixpkgs.nixlore.dev>
-References: <467875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaidan: 0.13.0 -> 0.13.0-unstable-2025-12-03
+Date: Thu, 04 Dec 2025 16:57:18 +0000
+Message-ID: <467794.c3613239545@nixpkgs.nixlore.dev>
+In-Reply-To: <467794@nixpkgs.nixlore.dev>
+References: <467794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467875/commits/edaa6c4e9221613459e17069aba0d4a3292ee0dd
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467794#issuecomment-3613239545
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes
-- CVE-2025-55753
-- CVE-2025-58098
-- CVE-2025-59775
-- CVE-2025-65082
-- CVE-2025-66200
----
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 829c39b33a6d..e8cb9ed3c53b 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apache-httpd";
--  version = "2.4.65";
-+  version = "2.4.66";
- 
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    hash = "sha256-WLi+l9mUDsF/dlbAxrn0G2GKrEaLiUtTQUjjKWxTuLM=";
-+    hash = "sha256-lNf/K0Ksu4KOhwuinky61I5VinnGI601luQRbvz+olo=";
-   };
- 
-   patches = [
+@NixOS/nixpkgs-merge-bot merge
