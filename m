@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] apptainer: 1.4.4 -> 1.4.5; singularity: 4.3.4 -> 4.3.5
-Date: Thu, 04 Dec 2025 07:21:47 +0000
-Message-ID: <467719.merged.1764832907@nixpkgs.nixlore.dev>
-In-Reply-To: <467719@nixpkgs.nixlore.dev>
-References: <467719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: 8.4.1 -> 8.6.0
+Date: Thu, 04 Dec 2025 07:22:01 +0000
+Message-ID: <467664.merged.1764832921@nixpkgs.nixlore.dev>
+In-Reply-To: <467664@nixpkgs.nixlore.dev>
+References: <467664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467719
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467664
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 66e5bb39454adbf66ff0f9f479de67e83b7dde67.
+Merged into master as f65acc5ba41b28ddcfe23a94ab6ce8616364bab4.
