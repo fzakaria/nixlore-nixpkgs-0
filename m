@@ -1,62 +1,15 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scx.full: 1.0.18 -> 1.0.19
-Date: Thu, 04 Dec 2025 02:10:33 +0000
-Message-ID: <467692.patch.c1b04b67866c@nixpkgs.nixlore.dev>
-In-Reply-To: <467692@nixpkgs.nixlore.dev>
-References: <467692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ascii-draw: 1.2.0 -> 1.3.0
+Date: Thu, 04 Dec 2025 02:11:12 +0000
+Message-ID: <467656.merged.1764814272@nixpkgs.nixlore.dev>
+In-Reply-To: <467656@nixpkgs.nixlore.dev>
+References: <467656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467692/commits/c1b04b67866cc210fcacf880bd84c63eba9589d5
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467656
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index ef6e4badf064..0aef6baf61ae 100644
---- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -11,19 +11,27 @@
-   libseccomp,
-   nix-update-script,
-   nixosTests,
-+  fetchpatch,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "scx_rustscheds";
--  version = "1.0.18";
-+  version = "1.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "sched-ext";
-     repo = "scx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RkTY7gDcKbkNUKl7NJDX3Ac/I+dRG1Gj8rRHynbbxUU=";
-+    hash = "sha256-bOldw2Sob5aANmVzw6VwCgJ4+VzEsohKUxOxntow7VY=";
-   };
- 
--  cargoHash = "sha256-tuZhqDT1xMP+Pufwz6SBt44qNzHuGzcU9QmVNIg2zS0=";
-+  cargoHash = "sha256-ik05X+5jIdxtXYhN6fb1URW8TKKzgFuevi5+Wm2j15Y=";
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/sched-ext/scx/pull/3127.patch";
-+      hash = "sha256-HpGJR3eBZKE+VsqGivjJp1n7JIORhZUxG87AsP1WWi0=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -59,6 +67,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=cpumask"
-     "--skip=topology"
-     "--skip=proc_data::tests::test_thread_operations"
-+    "--skip=json::tests::test_with_resources"
-+    "--skip=json::tests::test_with_dir"
-   ];
- 
-   passthru.tests.basic = nixosTests.scx;
+Merged into master as 6a96d31cd587f4617854b2f5b9933810351e68ab.
