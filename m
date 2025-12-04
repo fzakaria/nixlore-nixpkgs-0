@@ -1,39 +1,42 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fblog: add nix-update-script
-Date: Thu, 04 Dec 2025 18:27:37 +0000
-Message-ID: <467889.patch.4cf69551d0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fblog: 4.16.0 -> 4.17.0
+Date: Thu, 04 Dec 2025 18:27:38 +0000
+Message-ID: <467889.patch.e12c748a45b2@nixpkgs.nixlore.dev>
 In-Reply-To: <467889@nixpkgs.nixlore.dev>
 References: <467889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467889/commits/4cf69551d0a90759c4530a64079641954a05d0c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467889/commits/e12c748a45b2f9e39c545f711bb7ea69a1ff8181
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fb/fblog/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/fb/fblog/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fb/fblog/package.nix b/pkgs/by-name/fb/fblog/package.nix
-index b553c25d43c7..b4e3d9b335b5 100644
+index b4e3d9b335b5..9b316df28f77 100644
 --- a/pkgs/by-name/fb/fblog/package.nix
 +++ b/pkgs/by-name/fb/fblog/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   versionCheckHook,
-+  nix-update-script,
- }:
+@@ -8,16 +8,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -22,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+   pname = "fblog";
+-  version = "4.16.0";
++  version = "4.17.0";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Small command-line JSON log viewer";
-     mainProgram = "fblog";
+   src = fetchFromGitHub {
+     owner = "brocode";
+     repo = "fblog";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-SWwk7qNe2R1aBYGBFqltUZjeOvr4jG1P7/CPIAfHCc8=";
++    hash = "sha256-SDOYW9CpC7E62nVnZL04Kx9ckVEZyvcMolJCfKDqdMk=";
+   };
+ 
+-  cargoHash = "sha256-du9FXuUNqQm1AMqcCFqeso5OPrPCxzTVl5e7kR0rpwc=";
++  cargoHash = "sha256-Pn8HsBz+5OHz4jF6xmORLQSLYClTHpaJXWiS5sPyV2w=";
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
