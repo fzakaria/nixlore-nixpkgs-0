@@ -1,37 +1,39 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "tgulacsi" <tgulacsi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/virtualisation/podman: fix negated logic
-Date: Thu, 04 Dec 2025 20:32:07 +0000
-Message-ID: <467918.patch.2d293c04dbf0@nixpkgs.nixlore.dev>
-In-Reply-To: <467918@nixpkgs.nixlore.dev>
-References: <467918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp: compile with SDL3
+Date: Thu, 04 Dec 2025 20:32:09 +0000
+Message-ID: <467919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467918/commits/2d293c04dbf01072867bb4540bc00a72c66fd5eb
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467919
+X-GitHub-Login: tgulacsi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- !stdenv.buildPlatform.canExecute stdenv.hostPlatform is incorrect.
+With SDL2, sdl-freerdp prints the following warning: "As replacement there is a SDL3 based client available." "If you are interested in keeping %s alive get in touch with the developers"
 
-- Example: buildPlatform = x86_64, hostPlatform = aarch64, x86_64 cannot
-  execute (without emulation) aarch64 so this results in !false, which
-  is true. This means that the optional string is inserted and x86_64
-  will try to run aarch64 docker.
+This very small change is just changes the used library from SDL2 to sdl3.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
 ---
- nixos/modules/virtualisation/podman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-index df5d3e27acfb..21a0e083d871 100644
---- a/nixos/modules/virtualisation/podman/default.nix
-+++ b/nixos/modules/virtualisation/podman/default.nix
-@@ -35,7 +35,7 @@ let
-             ln -s $f $man/share/man/man1/$basename
-           done
-         ''
--        + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+        + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-           export HOME=$(mktemp -d) # work around `docker <cmd>`
-           installShellCompletion --cmd docker \
-             --bash <($out/bin/docker completion bash) \
+GitHub: https://github.com/NixOS/nixpkgs/pull/467919
+base-commit: e019ef2611fa67e169327177e113c274e924d22d
