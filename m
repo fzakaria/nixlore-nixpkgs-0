@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tiledb: fix build with gcc15
-Date: Thu, 04 Dec 2025 02:47:54 +0000
-Message-ID: <467396.closed.1764816474@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 02:47:55 +0000
+Message-ID: <467396.reopened.1764816475@nixpkgs.nixlore.dev>
 In-Reply-To: <467396@nixpkgs.nixlore.dev>
 References: <467396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
