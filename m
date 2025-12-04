@@ -1,85 +1,83 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/29] lomiri-qt6.biometryd: init at 0.4.0
-Date: Thu, 04 Dec 2025 00:36:58 +0000
-Message-ID: <467662.patch.4a456d9796ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/29] lomiri-qt6.lomiri-url-dispatcher: init at 0.1.4
+Date: Thu, 04 Dec 2025 00:36:59 +0000
+Message-ID: <467662.patch.061f89bb5fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <467662@nixpkgs.nixlore.dev>
 References: <467662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/4a456d9796ff06ce8bf72f2c68400fa913655750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/061f89bb5fc0bae38c59b581456bbd2c8eb1b3b4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix                  |  2 +-
- .../lomiri/services/biometryd/default.nix         | 15 +++++++++++++--
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ pkgs/desktops/lomiri/default.nix                   |  2 +-
+ .../services/lomiri-url-dispatcher/default.nix     | 14 +++++++++++---
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index 032c15476d72..2b2d4cd6a6ea 100644
+index 2b2d4cd6a6ea..f008c66c4332 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -44,6 +44,7 @@ let
-       lomiri-ui-toolkit = callPackage ./qml/lomiri-ui-toolkit { };
- 
-       #### Services
-+      biometryd = callPackage ./services/biometryd { };
-       lomiri-content-hub = callPackage ./services/lomiri-content-hub {
+@@ -53,6 +53,7 @@ let
          # Check for working qdoc: not found
          withDocumentation = !useQt6;
-@@ -88,7 +89,6 @@ let
-       qqc2-suru-style = callPackage ./qml/qqc2-suru-style { };
- 
-       #### Services
--      biometryd = callPackage ./services/biometryd { };
-       hfd-service = callPackage ./services/hfd-service { };
-       lomiri-history-service = callPackage ./services/lomiri-history-service { };
-       lomiri-indicator-datetime = ayatana-indicator-datetime.override { enableLomiriFeatures = true; };
-diff --git a/pkgs/desktops/lomiri/services/biometryd/default.nix b/pkgs/desktops/lomiri/services/biometryd/default.nix
-index 40fcd228444e..cff11cdafc6d 100644
---- a/pkgs/desktops/lomiri/services/biometryd/default.nix
-+++ b/pkgs/desktops/lomiri/services/biometryd/default.nix
-@@ -23,6 +23,11 @@
-   validatePkgConfig,
+       };
++      lomiri-url-dispatcher = callPackage ./services/lomiri-url-dispatcher { };
+     }
+     // lib.optionalAttrs (!useQt6) {
+       #### Core Apps
+@@ -96,7 +97,6 @@ let
+       lomiri-polkit-agent = callPackage ./services/lomiri-polkit-agent { };
+       lomiri-telephony-service = callPackage ./services/lomiri-telephony-service { };
+       lomiri-thumbnailer = callPackage ./services/lomiri-thumbnailer { };
+-      lomiri-url-dispatcher = callPackage ./services/lomiri-url-dispatcher { };
+       mediascanner2 = callPackage ./services/mediascanner2 { };
+     };
+ in
+diff --git a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
+index d28de698e310..d9a7435ec4ee 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
+@@ -28,6 +28,9 @@
+   wrapQtAppsHook,
  }:
  
 +let
 +  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
-+  listToQtVar = suffix: lib.makeSearchPathOutput "bin" suffix;
-+  qtQmlPaths = listToQtVar qtbase.qtQmlPrefix [ qtdeclarative ];
 +in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "biometryd";
-   version = "0.4.0";
-@@ -60,6 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace data/biometryd.pc.in \
-       --replace-fail 'libdir=''${exec_prefix}' 'libdir=''${prefix}' \
-       --replace-fail 'includedir=''${exec_prefix}' 'includedir=''${prefix}' \
-+
-+    # Suffix our QML2_IMPORT_PATH
-+    substituteInPlace tests/CMakeLists.txt \
-+      --replace-fail \
-+        'QML2_IMPORT_PATH=''${CMAKE_BINARY_DIR}/src/biometry/qml;' \
-+        'QML2_IMPORT_PATH=''${CMAKE_BINARY_DIR}/src/biometry/qml:${qtQmlPaths};'
-   ''
-   + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
-     sed -i -e '/add_subdirectory(tests)/d' CMakeLists.txt
-@@ -96,14 +107,14 @@ stdenv.mkDerivation (finalAttrs: {
-   dontWrapQtApps = true;
+   pname = "lomiri-url-dispatcher";
+   version = "0.1.4";
+@@ -93,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libapparmor
+     lomiri-app-launch
+     lomiri-ui-toolkit
+-    qtdeclarative
+     sqlite
+     systemd
+     libxkbcommon
+@@ -128,13 +130,19 @@ stdenv.mkDerivation (finalAttrs: {
  
-   cmakeFlags = [
--    (lib.cmakeBool "ENABLE_QT6" (lib.strings.versionAtLeast qtbase.version "6"))
-+    (lib.cmakeBool "ENABLE_QT6" withQt6)
-     (lib.cmakeBool "ENABLE_WERROR" true)
-     (lib.cmakeBool "WITH_HYBRIS" false)
-   ];
+     wrapProgram $out/bin/lomiri-url-dispatcher-dump \
+       --prefix PATH : ${lib.makeBinPath [ sqlite ]}
+-
++  ''
++  # https://gitlab.com/ubports/development/core/lomiri-url-dispatcher/-/work_items/13
++  + lib.optionalString withQt6 ''
++    rm $out/bin/lomiri-url-dispatcher-gui
++    rm -r $out/share/lomiri-url-dispatcher/gui
++  ''
++  + lib.optionalString (!withQt6) ''
+     mkdir -p $out/share/icons/hicolor/scalable/apps
+     ln -s $out/share/lomiri-url-dispatcher/gui/lomiri-url-dispatcher-gui.svg $out/share/icons/hicolor/scalable/apps/
  
-   preBuild = ''
-     # Generating plugins.qmltypes (also used in checkPhase?)
--    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
-+    export QT_PLUGIN_PATH=${listToQtVar qtbase.qtPluginPrefix [ qtbase ]}
+     # Calls qmlscene from PATH, needs Qt plugins & QML components
+     qtWrapperArgs+=(
+-      --prefix PATH : ${lib.makeBinPath [ qtdeclarative.dev ]}
++      --prefix PATH : ${lib.makeBinPath [ (if withQt6 then qtdeclarative.out else qtdeclarative.dev) ]}
+     )
+     wrapQtApp $out/bin/lomiri-url-dispatcher-gui
    '';
- 
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
