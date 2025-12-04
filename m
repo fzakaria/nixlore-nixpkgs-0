@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux/common-config: enable KEXEC_HANDOVER
-Date: Thu, 04 Dec 2025 15:34:30 +0000
-Message-ID: <467731.reopened.1764862470@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 15:34:53 +0000
+Message-ID: <467731.c3612835414@nixpkgs.nixlore.dev>
 In-Reply-To: <467731@nixpkgs.nixlore.dev>
 References: <467731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467731#issuecomment-3612835414
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@k900 ok should be good now
