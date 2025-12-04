@@ -1,15 +1,16 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slipshow: 0.6.0 -> 0.7.0
-Date: Thu, 04 Dec 2025 09:56:38 +0000
-Message-ID: <466844.merged.1764842198@nixpkgs.nixlore.dev>
-In-Reply-To: <466844@nixpkgs.nixlore.dev>
-References: <466844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.6 -> 26.4.7
+Date: Thu, 04 Dec 2025 10:47:11 +0000
+Message-ID: <466969.c3611470067@nixpkgs.nixlore.dev>
+In-Reply-To: <466969@nixpkgs.nixlore.dev>
+References: <466969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466844
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466969#issuecomment-3611470067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4ee79d20fb77dbe1d52a01fec082eb518af1c57.
+Successfully created backport PR for `release-25.05`:
+- #467801
