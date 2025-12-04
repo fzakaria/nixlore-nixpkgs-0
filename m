@@ -1,17 +1,25 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.opam-file-format:_2.1.6_=E2=86=92?= =?utf-8?q?_2.2.0?=
-Date: Thu, 04 Dec 2025 18:34:16 +0000
-Message-ID: <465888.r3541509032@nixpkgs.nixlore.dev>
-In-Reply-To: <465888@nixpkgs.nixlore.dev>
-References: <465888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
+Date: Thu, 04 Dec 2025 19:24:05 +0000
+Message-ID: <465906.rc2590295571@nixpkgs.nixlore.dev>
+In-Reply-To: <465906.patch.133f4cd7dad3@nixpkgs.nixlore.dev>
+References: <465906@nixpkgs.nixlore.dev> <465906.patch.133f4cd7dad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465888#pullrequestreview-3541509032
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2590295571
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
+> @@ -35,6 +35,9 @@ let
+>    };
+>  
+>    userbornConfigJson = pkgs.writeText "userborn.json" (builtins.toJSON userbornConfig);
+> +  userbornStaticFiles =
+> +    pkgs.runCommand "static userborn" { }
 
-Reviewed-by: redianthus <redianthus@users.noreply.github.com>
+```suggestion
+    pkgs.runCommand "static-userborn" { }
+```
