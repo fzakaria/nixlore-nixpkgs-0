@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: crashes in libgallium on aarch64-linux
-Date: Thu, 04 Dec 2025 14:14:08 +0000
-Message-ID: <466417.closed.1764857648@nixpkgs.nixlore.dev>
-In-Reply-To: <466417@nixpkgs.nixlore.dev>
-References: <466417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pulseaudio: add tcp.{port,openFirewall} options
+Date: Thu, 04 Dec 2025 14:50:03 +0000
+Message-ID: <466504.c3612623271@nixpkgs.nixlore.dev>
+In-Reply-To: <466504@nixpkgs.nixlore.dev>
+References: <466504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466417
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466504#issuecomment-3612623271
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'd like to merge this in ~20 hours if there's no objection.
