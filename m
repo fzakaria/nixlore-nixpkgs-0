@@ -1,96 +1,99 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] lomiri-qt6.lomiri-download-manager: init at 0.3.0
-Date: Thu, 04 Dec 2025 00:36:48 +0000
-Message-ID: <467662.patch.5c123a480dac@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] lomiri-qt6.gsettings-qt: init at 1.1.1
+Date: Thu, 04 Dec 2025 00:36:49 +0000
+Message-ID: <467662.patch.858ef0c2aec9@nixpkgs.nixlore.dev>
 In-Reply-To: <467662@nixpkgs.nixlore.dev>
 References: <467662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/5c123a480dacaa833ae777b17f5d3fdcd1d5438a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/858ef0c2aec941b4a26f1f11e2638a1004b4960a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix                    |  7 ++++++-
- .../services/lomiri-download-manager/default.nix    | 13 ++++++++++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+ pkgs/desktops/lomiri/default.nix                 |  2 +-
+ .../lomiri/development/gsettings-qt/default.nix  | 16 ++++++++++++++--
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index b1ab1a8b68e5..dc4950a8dd9e 100644
+index dc4950a8dd9e..592d91c03889 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -34,6 +34,12 @@ let
-       };
-       lomiri-ui-extras = callPackage ./qml/lomiri-ui-extras { };
-       lomiri-ui-toolkit = callPackage ./qml/lomiri-ui-toolkit { };
-+
-+      #### Services
-+      lomiri-download-manager = callPackage ./services/lomiri-download-manager {
-+        # Check for working qdoc: not found
-+        withDocumentation = !useQt6;
-+      };
-     }
-     // lib.optionalAttrs (!useQt6) {
-       #### Core Apps
-@@ -76,7 +82,6 @@ let
-       biometryd = callPackage ./services/biometryd { };
-       lomiri-content-hub = callPackage ./services/lomiri-content-hub { };
-       hfd-service = callPackage ./services/hfd-service { };
--      lomiri-download-manager = callPackage ./services/lomiri-download-manager { };
-       lomiri-history-service = callPackage ./services/lomiri-history-service { };
-       lomiri-indicator-datetime = ayatana-indicator-datetime.override { enableLomiriFeatures = true; };
-       lomiri-indicator-network = callPackage ./services/lomiri-indicator-network { };
-diff --git a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
-index cd2dc035498a..7d73afde6502 100644
---- a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
-@@ -21,12 +21,16 @@
-   python3,
+@@ -25,6 +25,7 @@ let
+       #### Development tools / libraries
+       cmake-extras = callPackage ./development/cmake-extras { };
+       deviceinfo = callPackage ./development/deviceinfo { };
++      gsettings-qt = callPackage ./development/gsettings-qt { };
+       lomiri-api = callPackage ./development/lomiri-api { };
+ 
+       #### QML / QML-related
+@@ -65,7 +66,6 @@ let
+       #### Development tools / libraries
+       geonames = callPackage ./development/geonames { };
+       gmenuharness = callPackage ./development/gmenuharness { };
+-      gsettings-qt = callPackage ./development/gsettings-qt { };
+       libusermetrics = callPackage ./development/libusermetrics { };
+       lomiri-app-launch = callPackage ./development/lomiri-app-launch { };
+       qtmir = callPackage ./development/qtmir { };
+diff --git a/pkgs/desktops/lomiri/development/gsettings-qt/default.nix b/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
+index 285af24eedec..8a6f97977ff5 100644
+--- a/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
++++ b/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
+@@ -7,11 +7,15 @@
+   cmake,
+   cmake-extras,
+   glib,
++  libglvnd,
+   pkg-config,
    qtbase,
    qtdeclarative,
-+  qtscxml,
-   qttools,
-   validatePkgConfig,
-   wrapQtAppsHook,
-   xvfb-run,
  }:
  
 +let
 +  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
 +in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-download-manager";
-   version = "0.3.0";
-@@ -72,6 +76,9 @@ stdenv.mkDerivation (finalAttrs: {
-     validatePkgConfig
-     wrapQtAppsHook
-   ]
-+  ++ lib.optionals withQt6 [
-+    qtscxml
+   pname = "gsettings-qt";
+   version = "1.1.1";
+@@ -39,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     cmake-extras
+     glib
 +  ]
-   ++ lib.optionals withDocumentation [
-     doxygen
-     graphviz
-@@ -98,9 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
-   checkInputs = [ gtest ];
++  ++ lib.optionals withQt6 [
++    libglvnd
+   ];
+ 
+   # Library
+@@ -60,6 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + ''
+       substituteInPlace GSettings/CMakeLists.txt \
+         --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/qml" '${placeholder "out"}/${qtbase.qtQmlPrefix}'
++    ''
++    # Need QtQuick.Window in QML2_IMPORT_PATH
++    + ''
++      substituteInPlace tests/CMakeLists.txt \
++        --replace-fail 'QML2_IMPORT_PATH=' 'QML2_IMPORT_PATH=${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}:'
+     '';
+ 
+   preBuild =
+@@ -69,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
  
    cmakeFlags = [
 -    (lib.cmakeBool "ENABLE_QT6" (lib.strings.versionAtLeast qtbase.version "6"))
 +    (lib.cmakeBool "ENABLE_QT6" withQt6)
-     (lib.cmakeBool "ENABLE_DOC" withDocumentation)
--    (lib.cmakeBool "ENABLE_WERROR" true)
-+    (lib.cmakeBool "ENABLE_WERROR" (!withQt6))
+     (lib.cmakeBool "ENABLE_WERROR" true)
    ];
  
-   makeTargets = [ "all" ] ++ lib.optionals withDocumentation [ "doc" ];
-@@ -129,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl3Only;
+@@ -96,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
      teams = [ lib.teams.lomiri ];
      platforms = lib.platforms.linux;
--    pkgConfigModules = [
-+    pkgConfigModules = map (pc: pc + lib.optionalString withQt6 "-qt6") [
-       "ldm-common"
-       "lomiri-download-manager-client"
-       "lomiri-download-manager-common"
+     pkgConfigModules = [
+-      "gsettings-qt"
++      "gsettings-qt${lib.optionalString withQt6 "6"}"
+     ];
+   };
+ })
