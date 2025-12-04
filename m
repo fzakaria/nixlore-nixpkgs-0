@@ -1,17 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "parsedmarc: 8.18.6 -> 6.18.7"
-Date: Thu, 04 Dec 2025 21:23:50 +0000
-Message-ID: <467864.r3542156872@nixpkgs.nixlore.dev>
-In-Reply-To: <467864@nixpkgs.nixlore.dev>
-References: <467864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.full: 1.0.18 -> 1.0.19
+Date: Thu, 04 Dec 2025 21:23:54 +0000
+Message-ID: <467692.c3614384692@nixpkgs.nixlore.dev>
+In-Reply-To: <467692@nixpkgs.nixlore.dev>
+References: <467692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467864#pullrequestreview-3542156872
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467692#issuecomment-3614384692
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467692`
+Commit: `c1b04b67866cc210fcacf880bd84c63eba9589d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- scx.cscheds
+- scx.full
+- scx.rustscheds
