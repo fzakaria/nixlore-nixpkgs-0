@@ -1,56 +1,35 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "Philip Johansson" <philip@phlipphlop.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] baikal: 0.10.1 -> 0.11.1
-Date: Thu, 04 Dec 2025 19:50:19 +0000
-Message-ID: <467907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add flyingpeakock
+Date: Thu, 04 Dec 2025 19:50:20 +0000
+Message-ID: <467907.patch.7f5b886847e6@nixpkgs.nixlore.dev>
+In-Reply-To: <467907@nixpkgs.nixlore.dev>
+References: <467907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467907/commits/7f5b886847e65f6ca2bf9f1505911b6cc0442327
 X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update baikal from 0.10.1 to 0.11.1
-Rebuilt composer.lock
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467907
-base-commit: 4a263add629863f8db1d6efd46c06c89f0ffd1b2
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc3c26d1e773..cd1b31eae903 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8810,6 +8810,12 @@
+     githubId = 74379;
+     name = "Florian Pester";
+   };
++  flyingpeakock = {
++    email = "nix@phlipphlop.me";
++    github = "flyingpeakock";
++    githubId = 21244519;
++    name = "Philip Johansson";
++  };
+   fmhoeger = {
+     email = "fmhoeger@mirsem.org";
+     name = "fmhoeger";
