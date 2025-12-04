@@ -1,21 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hostname-debian: domainname returns "(none)"
-Date: Thu, 04 Dec 2025 16:12:11 +0000
-Message-ID: <467857.c3613012946@nixpkgs.nixlore.dev>
-In-Reply-To: <467857@nixpkgs.nixlore.dev>
-References: <467857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] golangci-lint: 2.6.2 -> 2.7.1
+Date: Thu, 04 Dec 2025 16:17:38 +0000
+Message-ID: <467628.r3540832956@nixpkgs.nixlore.dev>
+In-Reply-To: <467628@nixpkgs.nixlore.dev>
+References: <467628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467857#issuecomment-3613012946
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467628#pullrequestreview-3540832956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dominname` is the same as `ypdomainname` and both state:
+Approved.
 
-> This command can read or set the hostname or the NIS domainname.
-
-I'm not sure what you need a NIS domain name for in 2025.
-
-There is another issue that is about allowing the hostname to be a fqdn, see https://github.com/NixOS/nixpkgs/pull/465155
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
