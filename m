@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-12-01
-Date: Thu, 04 Dec 2025 09:46:34 +0000
-Message-ID: <467420.c3611151958@nixpkgs.nixlore.dev>
-In-Reply-To: <467420@nixpkgs.nixlore.dev>
-References: <467420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ersatztv: 25.8.0 -> 25.9.0
+Date: Thu, 04 Dec 2025 10:05:43 +0000
+Message-ID: <467302.c3611262574@nixpkgs.nixlore.dev>
+In-Reply-To: <467302@nixpkgs.nixlore.dev>
+References: <467302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467420#issuecomment-3611151958
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467302#issuecomment-3611262574
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467789
+I have been using the new version in my deployment since before opening the PR and it's been fine.
+I just executed `nix-build . -A nixosTests.ersatztv` and it passed.
