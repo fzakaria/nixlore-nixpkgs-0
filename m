@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.44.2 -> 1.44.3
-Date: Thu, 04 Dec 2025 09:15:54 +0000
-Message-ID: <467605.merged.1764839754@nixpkgs.nixlore.dev>
-In-Reply-To: <467605@nixpkgs.nixlore.dev>
-References: <467605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: add versionConfigScript to disable auto update
+Date: Thu, 04 Dec 2025 09:16:32 +0000
+Message-ID: <467729.c3611034850@nixpkgs.nixlore.dev>
+In-Reply-To: <467729@nixpkgs.nixlore.dev>
+References: <467729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467605
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467729#issuecomment-3611034850
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9716d7c268ae9c4d354823c3ee6cbf3d6afe97e3.
+Since the script just barely works and other distributions have no further work, I tend to set it disabled by default.
