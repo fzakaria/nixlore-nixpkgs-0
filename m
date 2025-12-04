@@ -1,31 +1,19 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duti: add meta.mainProgram
-Date: Thu, 04 Dec 2025 03:10:08 +0000
-Message-ID: <467711.patch.eb7c6c4a4fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <467711@nixpkgs.nixlore.dev>
-References: <467711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: updated libxml2 to libxml2_13, for reapack compatibility
+Date: Thu, 04 Dec 2025 03:10:56 +0000
+Message-ID: <467677.c3609853075@nixpkgs.nixlore.dev>
+In-Reply-To: <467677@nixpkgs.nixlore.dev>
+References: <467677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467711/commits/eb7c6c4a4fe159dfa92b64fc4fa15b6a4e4cb9be
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467677#issuecomment-3609853075
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/by-name/du/duti/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Hi, I'm the maintainer for our reapack package, looks like the `dlopen() failed` error only occurs with the prebuilt versions from the reapack website.
 
-diff --git a/pkgs/by-name/du/duti/package.nix b/pkgs/by-name/du/duti/package.nix
-index 4258eaf6303b..769adfbfcbd7 100644
---- a/pkgs/by-name/du/duti/package.nix
-+++ b/pkgs/by-name/du/duti/package.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation {
-       a Microsoft Word document has a UTI of com.microsoft.word.doc. Using duti, the
-       user can change which application acts as the default handler for a given UTI.
-     '';
-+    mainProgram = "duti";
-     maintainers = with maintainers; [
-       n-hass
-     ];
+I'm using 25.11 stable on x86_64 linux and the reapack from my package `reaper-reapack-extension` still seems to function, I haven't had any issues with it yet, at least. Since we only use prebuilt reapack sources for darwin, and the reaper package doesn't pull in libxml2 for the darwin build, I *think* we should be safe as far as users of the nix-packaged reapack. (do let me know if this isn't the case, but https://github.com/cfillion/reapack/issues/94#issuecomment-2867643099 leads me to believe this is true as well)
+
+I'm just thinking out loud here but I wonder if we'd be better off just waiting for a fix on the upstream side to support updated libxml2, pending timing. (I'm not sure what the maintainers of the reaper package think of that)
