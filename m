@@ -1,24 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: pycharm/idea unified builds; deprecate writerside & aqua
-Date: Thu, 04 Dec 2025 14:04:57 +0000
-Message-ID: <466331.c3612424734@nixpkgs.nixlore.dev>
-In-Reply-To: <466331@nixpkgs.nixlore.dev>
-References: <466331@nixpkgs.nixlore.dev>
+Subject: Re: firefox: crashes in libgallium on aarch64-linux
+Date: Thu, 04 Dec 2025 14:12:10 +0000
+Message-ID: <466417.c3612457957@nixpkgs.nixlore.dev>
+In-Reply-To: <466417@nixpkgs.nixlore.dev>
+References: <466417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466331#issuecomment-3612424734
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466417#issuecomment-3612457957
+X-GitHub-Login: sanderhollaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to split like this now:
-- All deprecations (this PR)
-- All src updates and src build fixes
-- (The follow up PR later to clear TODOs and remove things for 26.05)
+Not a single crash since. I'm confident the upgrade to mesa 25.3.1 fixes firefox crashes on aarch64.
 
-I rebased and removed all updates from this PR. Will do src-updates in a follow-up then when 2025.3 is released and we can do bin updates using #463570.
-
-All changes previously on this PR can be found here for reference for the future src PR (mostly a reminder for me :) ): https://github.com/theCapypara/nixpkgs/tree/jetbrains-oss-bak
-
-From my point of view this is ready to be reviewed & merged. I'd like some opinions on the backport-ability.
+Thank you for your very fast actions @K900  🤗 And thanks for creating this issue @kuruczgy 😊
