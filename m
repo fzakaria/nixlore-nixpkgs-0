@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n2: 0-unstable-2025-03-14 -> 0-unstable-2025-11-10
-Date: Thu, 04 Dec 2025 16:34:05 +0000
-Message-ID: <465999.c3613121162@nixpkgs.nixlore.dev>
-In-Reply-To: <465999@nixpkgs.nixlore.dev>
-References: <465999@nixpkgs.nixlore.dev>
+Subject: Re: The restic backup module should better scope the `forget` command
+Date: Thu, 04 Dec 2025 17:00:45 +0000
+Message-ID: <465973.c3613257734@nixpkgs.nixlore.dev>
+In-Reply-To: <465973@nixpkgs.nixlore.dev>
+References: <465973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465999#issuecomment-3613121162
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465973#issuecomment-3613257734
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-december/1711/36
+Seems to make sense here, I don't see why this shouldn't work. In your case, the `--host` option wouldn't matter as these are two backups on the same host anyway, right?
