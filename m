@@ -1,26 +1,27 @@
-From: "kylemanna" <kylemanna@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netdata: 2.8.0 -> 2.8.4
-Date: Thu, 04 Dec 2025 05:04:54 +0000
-Message-ID: <463836.c3610162403@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 07:31:08 +0000
+Message-ID: <463836.r3538532139@nixpkgs.nixlore.dev>
 In-Reply-To: <463836@nixpkgs.nixlore.dev>
 References: <463836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463836#issuecomment-3610162403
-X-GitHub-Login: kylemanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463836#pullrequestreview-3538532139
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran in to the bug caused by #446721 with `systemd-cat-native` not being found spamming my logs:
+Approved.
 
-```log
-Dec 04 04:33:23 tiny netdata[52436]: /nix/store/94ii2iy850hfmn7jhby1lkmb8i5n87n1-netdata-2.8.0/libexec/netdata/plugins.d/cgroup-name.sh: line 75: systemd-cat-native: command not found
+Tested with 
 ```
-Tested with overrides:
-```nix
-withCloudUi = true;
-withIpmi = false;
+netdataCloud.override {
+    withNdsudo = true;
+    withIpmi = false;
+};
 ```
 
-**This PR fixes it**
+Also this update fixes https://github.com/netdata/netdata/issues/21343 for me.
+
+Reviewed-by: pedorich-n <pedorich-n@users.noreply.github.com>
