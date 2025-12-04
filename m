@@ -1,19 +1,19 @@
-From: "masrlinu" <masrlinu@users.noreply.github.com>
+From: "szkiba" <szkiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: 1.2.8 -> 1.2.9
-Date: Thu, 04 Dec 2025 14:34:59 +0000
-Message-ID: <467819.r3540344325@nixpkgs.nixlore.dev>
-In-Reply-To: <467819@nixpkgs.nixlore.dev>
-References: <467819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xk6: 1.2.6 -> 1.3.0
+Date: Thu, 04 Dec 2025 14:35:53 +0000
+Message-ID: <467815.r3540348263@nixpkgs.nixlore.dev>
+In-Reply-To: <467815@nixpkgs.nixlore.dev>
+References: <467815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467819#pullrequestreview-3540344325
-X-GitHub-Login: masrlinu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467815#pullrequestreview-3540348263
+X-GitHub-Login: szkiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The app works!
+LGTM
 
-Reviewed-by: masrlinu <masrlinu@users.noreply.github.com>
+Reviewed-by: szkiba <szkiba@users.noreply.github.com>
