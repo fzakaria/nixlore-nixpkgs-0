@@ -1,48 +1,21 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ivpn*: 3.14.34 -> 3.15.0
-Date: Thu, 04 Dec 2025 23:29:09 +0000
-Message-ID: <467943.c3614726556@nixpkgs.nixlore.dev>
-In-Reply-To: <467943@nixpkgs.nixlore.dev>
-References: <467943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix nix-env eval in cross
+Date: Thu, 04 Dec 2025 23:45:21 +0000
+Message-ID: <467887.c3614757077@nixpkgs.nixlore.dev>
+In-Reply-To: <467887@nixpkgs.nixlore.dev>
+References: <467887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467943#issuecomment-3614726556
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467887#issuecomment-3614757077
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is now enough to do:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```
+nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f . -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --argstr crossSystem x86_64-cygwin --arg config '{ allowBroken = true; allowUnfree = true; checkMeta = true; }'
+```
 
-Command: `nixpkgs-review pr 467943`
-Commit: [`d9fcc6f2ee726f908900cdc36927627727d96838`](https://github.com/NixOS/nixpkgs/commit/d9fcc6f2ee726f908900cdc36927627727d96838) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9fcc6f2ee726f908900cdc36927627727d96838..pull/467943/head))
-Merge: [`c9d4c4201c31c26c609d3d258cf77b681c3b91f4`](https://github.com/NixOS/nixpkgs/commit/c9d4c4201c31c26c609d3d258cf77b681c3b91f4)
-
-Logs: https://github.com/blenderfreaky/nixpkgs-review-gha/actions/runs/19947170425
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ivpn
-- ivpn-service
-- ivpn-ui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ivpn
-- ivpn-service
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+for both x86_64-cygwin and aarch64-linux.
