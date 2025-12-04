@@ -1,39 +1,52 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] easyeffects: 8.0.5 -> 8.0.6
-Date: Thu, 04 Dec 2025 02:38:59 +0000
-Message-ID: <467700.patch.10b27a90b1c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] easyeffects: add wrapGAppsNoGuiHook
+Date: Thu, 04 Dec 2025 02:39:00 +0000
+Message-ID: <467700.patch.68c06c873e71@nixpkgs.nixlore.dev>
 In-Reply-To: <467700@nixpkgs.nixlore.dev>
 References: <467700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467700/commits/10b27a90b1c20a15558ba20beba2d67b333120bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467700/commits/68c06c873e712f7fe67cf7ad9945a2398e793968
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fbe043d2c84b842d5073bb8ebb65b5ca1a016bfb)
+(cherry picked from commit f9a5d8e86e3496dc4dfe9c604abf3757b6447702)
 ---
- pkgs/by-name/ea/easyeffects/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ea/easyeffects/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
-index f2159494594b..1a6ff1d46b00 100644
+index 1a6ff1d46b00..ebd59cc7ca31 100644
 --- a/pkgs/by-name/ea/easyeffects/package.nix
 +++ b/pkgs/by-name/ea/easyeffects/package.nix
-@@ -61,13 +61,13 @@ in
+@@ -36,6 +36,7 @@
+   webrtc-audio-processing,
+   zam-plugins,
+   zita-convolver,
++  wrapGAppsNoGuiHook,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "easyeffects";
--  version = "8.0.5";
-+  version = "8.0.6";
+ let
+@@ -78,9 +79,12 @@ stdenv.mkDerivation rec {
+     intltool
+     ninja
+     pkg-config
++    wrapGAppsNoGuiHook
+     wrapQtAppsHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "wwmm";
-     repo = "easyeffects";
-     tag = "v${version}";
--    hash = "sha256-LBF8P512XeawlSgOz6AV03Q3ZGTwn+Gnqwh0xU0WEz4=";
-+    hash = "sha256-5UPwCdpFU1SiD9nlQd99lAK7QdC9jcizj5X3BhBYJ4U=";
-   };
- 
-   patches = [ ./qmlmodule-fix.patch ];
++  dontWrapGApps = true;
++
+   buildInputs = [
+     appstream-qt
+     breeze
+@@ -135,6 +139,7 @@ stdenv.mkDerivation rec {
+     in
+     ''
+       qtWrapperArgs+=(
++        "''${gappsWrapperArgs[@]}"
+         --set LV2_PATH "${lib.makeSearchPath "lib/lv2" lv2Plugins}"
+         --set LADSPA_PATH "${lib.makeSearchPath "lib/ladspa" ladspaPlugins}"
+       )
