@@ -1,21 +1,17 @@
-From: "ostrolucky" <ostrolucky@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PHP: libxml is acting differently from upstream since PHP 8.4.14
-Date: Thu, 04 Dec 2025 17:58:56 +0000
-Message-ID: <467537.c3613593998@nixpkgs.nixlore.dev>
-In-Reply-To: <467537@nixpkgs.nixlore.dev>
-References: <467537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnet: modernize & make bashless
+Date: Thu, 04 Dec 2025 17:59:03 +0000
+Message-ID: <467210.c3613594676@nixpkgs.nixlore.dev>
+In-Reply-To: <467210@nixpkgs.nixlore.dev>
+References: <467210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467537#issuecomment-3613593998
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467210#issuecomment-3613594676
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need machine, you can use docker to reproduce that like showed in og post, anyways here you go
-```
-> podman run docker.io/library/php:8.4.15-cli -i | grep libxml
-libxml Version => 2.9.14
-libxml
-libxml2 Version => 2.9.14
-```
+> error: cycle detected in build of '/nix/store/5ix3v8p27vfpv2j87q92wj5295ai0ha1-libnet-1.3.drv' in the references of output 'dev' from output 'out'
+
+@SuperSandro2000 thank you, fixed now
