@@ -1,17 +1,36 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-11-26 -> 1.21.1-unstable-2025-12-03
-Date: Thu, 04 Dec 2025 04:55:47 +0000
-Message-ID: <467727.r3538079319@nixpkgs.nixlore.dev>
-In-Reply-To: <467727@nixpkgs.nixlore.dev>
-References: <467727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anyrun-provider: init at 25.12.0; anyrun: 25.9.3 -> 25.12.0
+Date: Thu, 04 Dec 2025 04:58:56 +0000
+Message-ID: <467720.c3610141844@nixpkgs.nixlore.dev>
+In-Reply-To: <467720@nixpkgs.nixlore.dev>
+References: <467720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467727#pullrequestreview-3538079319
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467720#issuecomment-3610141844
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467720`
+Commit: `fabd163d2976d655134d5b7da5e4dfcab686c0f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- anyrun
+- anyrun-provider
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- anyrun
+- anyrun-provider
