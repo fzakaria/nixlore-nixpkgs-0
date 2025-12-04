@@ -1,50 +1,61 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] lomiri-qt6.lomiri-api: init at 0.3.0
-Date: Thu, 04 Dec 2025 00:36:46 +0000
-Message-ID: <467662.patch.7ac36d720072@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] lomiri-qt6.lomiri-action-api: init at 1.2.1
+Date: Thu, 04 Dec 2025 00:36:47 +0000
+Message-ID: <467662.patch.db3a44c51fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <467662@nixpkgs.nixlore.dev>
 References: <467662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/7ac36d7200728c69dca55dc6d273edf1bb207ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/db3a44c51fa22134a19f6b0735ddb9b752b2c980
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix              |  2 +-
- .../lomiri/development/lomiri-api/default.nix | 28 +++++++++++++------
- 2 files changed, 21 insertions(+), 9 deletions(-)
+ pkgs/desktops/lomiri/default.nix              |  5 +++-
+ .../lomiri/qml/lomiri-action-api/default.nix  | 29 +++++++++++++++----
+ 2 files changed, 28 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index 693fa37f758b..73a1559fbf32 100644
+index 73a1559fbf32..b1ab1a8b68e5 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -25,6 +25,7 @@ let
-       #### Development tools / libraries
-       cmake-extras = callPackage ./development/cmake-extras { };
-       deviceinfo = callPackage ./development/deviceinfo { };
-+      lomiri-api = callPackage ./development/lomiri-api { };
+@@ -28,6 +28,10 @@ let
+       lomiri-api = callPackage ./development/lomiri-api { };
  
        #### QML / QML-related
++      lomiri-action-api = callPackage ./qml/lomiri-action-api {
++        # The dependency target "qmldoc" of target "doc" does not exist.
++        withDocumentation = !useQt6;
++      };
        lomiri-ui-extras = callPackage ./qml/lomiri-ui-extras { };
-@@ -56,7 +57,6 @@ let
-       gmenuharness = callPackage ./development/gmenuharness { };
-       gsettings-qt = callPackage ./development/gsettings-qt { };
-       libusermetrics = callPackage ./development/libusermetrics { };
--      lomiri-api = callPackage ./development/lomiri-api { };
-       lomiri-app-launch = callPackage ./development/lomiri-app-launch { };
-       qtmir = callPackage ./development/qtmir { };
-       trust-store = callPackage ./development/trust-store { };
-diff --git a/pkgs/desktops/lomiri/development/lomiri-api/default.nix b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-index 903e8da48645..3fa57e8c820c 100644
---- a/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-+++ b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-@@ -17,8 +17,12 @@
-   python3,
-   qtbase,
+       lomiri-ui-toolkit = callPackage ./qml/lomiri-ui-toolkit { };
+     }
+@@ -63,7 +67,6 @@ let
+       u1db-qt = callPackage ./development/u1db-qt { };
+ 
+       #### QML / QML-related
+-      lomiri-action-api = callPackage ./qml/lomiri-action-api { };
+       lomiri-notifications = callPackage ./qml/lomiri-notifications { };
+       lomiri-push-qml = callPackage ./qml/lomiri-push-qml { };
+       lomiri-settings-components = callPackage ./qml/lomiri-settings-components { };
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix b/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
+index 97005ae77345..e327a297e33a 100644
+--- a/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
++++ b/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
++  fetchpatch,
+   gitUpdater,
+   testers,
+   cmake,
+@@ -13,8 +14,12 @@
    qtdeclarative,
+   qttools,
+   validatePkgConfig,
 +  withDocumentation ? true,
  }:
  
@@ -52,9 +63,20 @@ index 903e8da48645..3fa57e8c820c 100644
 +  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
 +in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-api";
-   version = "0.3.0";
-@@ -33,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-action-api";
+   version = "1.2.1";
+@@ -26,9 +31,19 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-pwHvbiUvkAi7/XgpNfgrqcp3znFKSXlAAacB2XsHQkg=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "0001-lomiri-action-api-fix-qt6-unit-tests.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-action-api/-/commit/8fadb3d75938403aca2dc0e9392370c0d9b45c3e.patch";
++      hash = "sha256-qqgFgw2YY6cPEbzGKI7r4fk/CgR9NRe1ZY2HUsKLNlo=";
++    })
++  ];
++
    outputs = [
      "out"
      "dev"
@@ -63,55 +85,41 @@ index 903e8da48645..3fa57e8c820c 100644
      "doc"
    ];
  
-@@ -53,10 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -46,11 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
  
    nativeBuildInputs = [
      cmake
 -    doxygen
--    graphviz
      pkg-config
      qtdeclarative
+-    qttools # qdoc
+     validatePkgConfig
 +  ]
 +  ++ lib.optionals withDocumentation [
 +    doxygen
-+    graphviz
++    qttools # qdoc
    ];
  
    buildInputs = [
-@@ -76,7 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
-   dontWrapQtApps = true;
+@@ -64,9 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
    cmakeFlags = [
 -    (lib.cmakeBool "ENABLE_QT6" (lib.strings.versionAtLeast qtbase.version "6"))
 +    (lib.cmakeBool "ENABLE_QT6" withQt6)
-+    (lib.cmakeBool "NO_TESTS" (!finalAttrs.finalPackage.doCheck))
+     (lib.cmakeBool "ENABLE_TESTING" finalAttrs.finalPackage.doCheck)
+-    (lib.cmakeBool "GENERATE_DOCUMENTATION" true)
++    (lib.cmakeBool "GENERATE_DOCUMENTATION" withDocumentation)
+     # Use vendored libhud2, TODO package libhud2 separately?
+     (lib.cmakeBool "use_libhud2" false)
    ];
- 
-   env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-@@ -95,7 +104,10 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    # https://gitlab.com/ubports/development/core/lomiri-api/-/issues/5
-+    tests = lib.optionalAttrs (!withQt6) {
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    };
-     updateScript = gitUpdater { };
-   };
- 
-@@ -113,10 +125,10 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -92,6 +109,8 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl3Only;
+     teams = [ lib.teams.lomiri ];
      platforms = lib.platforms.linux;
-     pkgConfigModules = [
-       "liblomiri-api"
--      "lomiri-shell-api"
--      "lomiri-shell-application"
--      "lomiri-shell-launcher"
--      "lomiri-shell-notifications"
-+      "lomiri-shell-api${lib.optionalString withQt6 "-qt6"}"
-+      "lomiri-shell-application${lib.optionalString withQt6 "-qt6"}"
-+      "lomiri-shell-launcher${lib.optionalString withQt6 "-qt6"}"
-+      "lomiri-shell-notifications${lib.optionalString withQt6 "-qt6"}"
-     ];
+-    pkgConfigModules = [ "lomiri-action-qt-1" ];
++    pkgConfigModules = [
++      "lomiri-action-qt${lib.optionalString withQt6 "6"}-1"
++    ];
    };
  })
