@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: v4l2loopback with testing kernel
-Date: Thu, 04 Dec 2025 01:08:19 +0000
-Message-ID: <453831.c3609466975@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 04:29:31 +0000
+Message-ID: <453831.closed.1764822571@nixpkgs.nixlore.dev>
 In-Reply-To: <453831@nixpkgs.nixlore.dev>
 References: <453831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453831#issuecomment-3609466975
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453831
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally failing on hydra as well: https://hydra.nixos.org/build/315366829
+Closed.
