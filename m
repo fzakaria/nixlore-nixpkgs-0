@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.48 -> 2.0.49
-Date: Thu, 04 Dec 2025 14:05:30 +0000
-Message-ID: <467718.merged.1764857130@nixpkgs.nixlore.dev>
-In-Reply-To: <467718@nixpkgs.nixlore.dev>
-References: <467718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable KEXEC_HANDOVER
+Date: Thu, 04 Dec 2025 14:12:49 +0000
+Message-ID: <467731.c3612460857@nixpkgs.nixlore.dev>
+In-Reply-To: <467731@nixpkgs.nixlore.dev>
+References: <467731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467718
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467731#issuecomment-3612460857
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 152586a6a98226db20aab6e6e1c9a37c535acfbc.
+It was showing one commit on top of staging-nixos on my end. Might be github being stupid.
