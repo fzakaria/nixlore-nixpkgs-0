@@ -1,64 +1,48 @@
-From: "zivarah" <zivarah@users.noreply.github.com>
+From: "Brian Lyles" <brianmlyles@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git: 2.51.2 -> 2.52.0
-Date: Thu, 04 Dec 2025 05:10:50 +0000
-Message-ID: <467732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zivarah
+Date: Thu, 04 Dec 2025 05:10:51 +0000
+Message-ID: <467732.patch.b8a9596cd32b@nixpkgs.nixlore.dev>
+In-Reply-To: <467732@nixpkgs.nixlore.dev>
+References: <467732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467732/commits/b8a9596cd32b58ae5d277641b78a01e9588dec0d
 X-GitHub-Login: zivarah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update git to 2.52.0.
-
-Release notes: https://git.kernel.org/pub/scm/git/git.git/tree/Documentation/RelNotes/2.52.0.adoc?h=v2.52.0
-Diff: https://github.com/git/git/compare/v2.51.2...v2.52.0
-
-A patch is needed to address one newly-failing test. The patch is pulled from a submission to the upstream mailing list that has not yet been commented on or accepted, but trivially addresses the failure in nixpkgs by updating the test itself.
-
-Additionally, add myself as a maintainer for the git package.
-
-Closes #465178.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                      | 6 ++++++
+ pkgs/applications/version-management/git/default.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467732
-base-commit: 470b9e097db6cd4758c6fc7a1323edf82e020af3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 06c637723ef4..9a6416f3c1aa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29233,6 +29233,12 @@
+     email = "rasmus@liaskar.net";
+     githubId = 152716976;
+   };
++  zivarah = {
++    name = "Brian Lyles";
++    github = "zivarah";
++    email = "brianmlyles@gmail.com";
++    githubId = 1123282;
++  };
+   zlepper = {
+     name = "Rasmus Hansen";
+     github = "zlepper";
+diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
+index 5ca46db3dcf9..b8017f1247dd 100644
+--- a/pkgs/applications/version-management/git/default.nix
++++ b/pkgs/applications/version-management/git/default.nix
+@@ -565,6 +565,7 @@ stdenv.mkDerivation (finalAttrs: {
+       kashw2
+       me-and
+       philiptaron
++      zivarah
+     ];
+     mainProgram = "git";
+   };
