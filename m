@@ -1,37 +1,34 @@
 From: "Dmitry Shachnev" <mitya57@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add mitya57
-Date: Thu, 04 Dec 2025 16:43:33 +0000
-Message-ID: <467868.patch.cd1b50be3b10@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libpostal: add mitya57 as maintainer
+Date: Thu, 04 Dec 2025 16:43:34 +0000
+Message-ID: <467868.patch.1e4f6e1aabcc@nixpkgs.nixlore.dev>
 In-Reply-To: <467868@nixpkgs.nixlore.dev>
 References: <467868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467868/commits/cd1b50be3b10e50b10f659261fcb96c157190833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467868/commits/1e4f6e1aabccdba01d98d6dc15903312d52ee8bf
 X-GitHub-Login: mitya57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/li/libpostal/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cb9598a0b4de..74333cf2c739 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19871,6 +19871,14 @@
-     githubId = 24192522;
-     name = "MithicSpirit";
+diff --git a/pkgs/by-name/li/libpostal/package.nix b/pkgs/by-name/li/libpostal/package.nix
+index 5b89c8564d7d..af396b9a738c 100644
+--- a/pkgs/by-name/li/libpostal/package.nix
++++ b/pkgs/by-name/li/libpostal/package.nix
+@@ -61,7 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "C library for parsing/normalizing street addresses around the world. Powered by statistical NLP and open geo data";
+     homepage = "https://github.com/openvenues/libpostal";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.Thra11 ];
++    maintainers = with lib.maintainers; [
++      Thra11
++      mitya57
++    ];
+     mainProgram = "libpostal_data";
+     platforms = lib.platforms.unix;
    };
-+  mitya57 = {
-+    name = "Dmitry Shachnev";
-+    email = "mitya57@gmail.com";
-+    github = "mitya57";
-+    githubId = 1381584;
-+    matrix = "@mitya57:ubuntu.com";
-+    keys = [ { fingerprint = "F242 99FF 1BBC 9018 B906  A4CB 6026 936D 2F1C 8AE0"; } ];
-+  };
-   miyu = {
-     email = "miyu@allthingslinux.org";
-     github = "fndov";
