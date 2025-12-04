@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
-Date: Thu, 04 Dec 2025 19:38:15 +0000
-Message-ID: <465906.r3541714009@nixpkgs.nixlore.dev>
-In-Reply-To: <465906@nixpkgs.nixlore.dev>
-References: <465906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
+Date: Thu, 04 Dec 2025 20:11:49 +0000
+Message-ID: <465963.c3614149052@nixpkgs.nixlore.dev>
+In-Reply-To: <465963@nixpkgs.nixlore.dev>
+References: <465963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#pullrequestreview-3541714009
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963#issuecomment-3614149052
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add test for this. Otherwise it's very hard to maintain long-term.
+You might also want to package https://github.com/45Drives/tools and add it to `cockpitPath`. It's an optional dependency but from what I understand will provide more complete output by using their `lsdev` script instead of `lsblk` from `util-linux`. It can be done in a followup PR after this one is merged since cockpit-zfs works without it.
