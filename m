@@ -1,17 +1,29 @@
-From: "tails618" <tails618@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spectacle: copy does not work in selection mode
-Date: Wed, 03 Dec 2025 23:02:35 +0000
-Message-ID: <458748.c3609201349@nixpkgs.nixlore.dev>
-In-Reply-To: <458748@nixpkgs.nixlore.dev>
-References: <458748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microhs: init at 0.14.21.0
+Date: Thu, 04 Dec 2025 19:37:46 +0000
+Message-ID: <458599.rc2590334931@nixpkgs.nixlore.dev>
+In-Reply-To: <458599.patch.5d3f02782f21@nixpkgs.nixlore.dev>
+References: <458599@nixpkgs.nixlore.dev> <458599.patch.5d3f02782f21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458748#issuecomment-3609201349
-X-GitHub-Login: tails618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458599#discussion_r2590334931
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also been experiencing this, although inconsistently. I feel like in my case, it always works if I accept and then hit copy (or do enter -> ctrl+c), but it only sometimes works if I hit copy without accepting.
+> diff --git a/pkgs/by-name/mi/microhs/package.nix b/pkgs/by-name/mi/microhs/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  # The MicroCabal that is installed by `make install` is pregenerated, does not respect MCABAL above, and so is not useable
+> +  postInstall = "rm $out/bin/mcabal";
+> +
+> +  passthru.tests = {
+> +    hello-world = callPackage ./test-hello-world.nix { microhs = finalAttrs.finalPackage; };
+> +  };
+> +
+> +  meta = {
 
-@jemand771 I'm not able to hit copy multiple times, because the spectacle overlay goes away as soon as you do one of the actions.
+Given that this is "built" from generated code that has equivalent properties to bytecode, could you set the appropriate `sourceProvenance`?
+
+It'd also be great if the description mentioned the purpose/difference of this package.
