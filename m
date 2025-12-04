@@ -1,15 +1,21 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-markdownlint: 0-unstable-2025-11-15 -> 0-unstable-2025-12-01
-Date: Thu, 04 Dec 2025 02:38:01 +0000
-Message-ID: <467684.merged.1764815881@nixpkgs.nixlore.dev>
-In-Reply-To: <467684@nixpkgs.nixlore.dev>
-References: <467684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sdrangel: fix build against QT 6.10
+Date: Thu, 04 Dec 2025 02:38:37 +0000
+Message-ID: <467699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467684
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f67b7f74f846bfc3d534ffd89c5d42525c694c65.
+Bot-based backport to `release-25.11`, triggered by a label in #467542.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467699
+base-commit: 046194de6ecfe3790669f44ccaad4fcdcd8d5eaf
