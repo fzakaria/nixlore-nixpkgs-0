@@ -1,24 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kup: remove top level to keep only kdePackages.kup
-Date: Thu, 04 Dec 2025 15:21:00 +0000
-Message-ID: <467798.rc2589506082@nixpkgs.nixlore.dev>
-In-Reply-To: <467798.patch.796453e2ba60@nixpkgs.nixlore.dev>
-References: <467798@nixpkgs.nixlore.dev> <467798.patch.796453e2ba60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.setuptools-rust: fix cross build for all `setuptools-rust` based packages
+Date: Thu, 04 Dec 2025 15:22:16 +0000
+Message-ID: <467817.rc2589511922@nixpkgs.nixlore.dev>
+In-Reply-To: <467817.patch.e65630386777@nixpkgs.nixlore.dev>
+References: <467817@nixpkgs.nixlore.dev> <467817.patch.e65630386777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467798#discussion_r2589506082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467817#discussion_r2589511922
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -790,6 +790,7 @@ mapAliases {
->    kube3d = throw "'kube3d' has been renamed to/replaced by 'k3d'"; # Converted to throw 2025-10-27
->    kubei = throw "'kubei' has been renamed to/replaced by 'kubeclarity'"; # Converted to throw 2025-10-27
->    kubo-migrator-all-fs-repo-migrations = throw "'kubo-migrator-all-fs-repo-migrations' has been renamed to/replaced by 'kubo-fs-repo-migrations'"; # Converted to throw 2025-10-27
-> +  kup = throw "Please use `kdePackages.kup` instead";
+> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+> @@ -442,19 +442,9 @@ in
+> [...]
+> -        cargoLinkerVar = stdenv.hostPlatform.rust.cargoEnvVarTarget;
+> -        targetLinker = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+> -      };
+> -    } ./setuptools-rust-hook.sh
+> -  ) { };
+> +  # kept for backward compatibility only
+> +  # hook now lives in setuptools-rust and is automatically propagated
+> +  setuptoolsRustBuildHook = setuptools-rust;
 
-```suggestion
-  kup = throw "The QT5 version of kup has been removed, please use `kdePackages.kup` that uses qt6 instead."; # Added 2025-12-04
-```
+Should we warn here?
