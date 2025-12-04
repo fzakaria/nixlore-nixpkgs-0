@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btop: colour theme resets when older btop is deleted
-Date: Thu, 04 Dec 2025 13:18:01 +0000
-Message-ID: <460344.c3612223714@nixpkgs.nixlore.dev>
-In-Reply-To: <460344@nixpkgs.nixlore.dev>
-References: <460344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow.airflow-frontend: migrate from mkYarnPackage
+Date: Thu, 04 Dec 2025 20:11:40 +0000
+Message-ID: <460498.r3541905207@nixpkgs.nixlore.dev>
+In-Reply-To: <460498@nixpkgs.nixlore.dev>
+References: <460498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460344#issuecomment-3612223714
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460498#pullrequestreview-3541905207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave it a try: https://github.com/aristocratos/btop/pull/1390
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
