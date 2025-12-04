@@ -1,29 +1,28 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
-Date: Thu, 04 Dec 2025 18:56:17 +0000
-Message-ID: <467858.rc2590215001@nixpkgs.nixlore.dev>
-In-Reply-To: <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
-References: <467858@nixpkgs.nixlore.dev> <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-11-20 -> 0-unstable-2025-11-28
+Date: Thu, 04 Dec 2025 18:56:39 +0000
+Message-ID: <467752.c3613881289@nixpkgs.nixlore.dev>
+In-Reply-To: <467752@nixpkgs.nixlore.dev>
+References: <467752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#discussion_r2590215001
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467752#issuecomment-3613881289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/frama-c/default.nix b/pkgs/development/ocaml-modules/frama-c/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  yaml,
-> +  yojson,
-> +  zarith,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "ocaml${ocaml.version}-frama-c";
-> +  inherit (framac) version;
+@phanirithvij wants to merge this PR.
 
-```suggestion
-  inherit (framac) version meta;
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
