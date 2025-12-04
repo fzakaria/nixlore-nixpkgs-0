@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: 2.51.2 -> 2.52.0
-Date: Thu, 04 Dec 2025 16:40:43 +0000
-Message-ID: <467732.c3613155610@nixpkgs.nixlore.dev>
-In-Reply-To: <467732@nixpkgs.nixlore.dev>
-References: <467732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signaturepdf: 1.9.1 -> 1.9.2
+Date: Thu, 04 Dec 2025 16:42:08 +0000
+Message-ID: <467560.merged.1764866528@nixpkgs.nixlore.dev>
+In-Reply-To: <467560@nixpkgs.nixlore.dev>
+References: <467560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467732#issuecomment-3613155610
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467560
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this PR! Mind [rebasing it on staging](https://github.com/nixos/nixpkgs/blob/staging/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging), as it has over 40,000 rebuilds?
+Merged into master as f5e0737909b88a2d0b4d797ae3cc06704e80f287.
