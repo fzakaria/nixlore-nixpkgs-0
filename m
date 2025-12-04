@@ -1,78 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixos/pretalx: deduplicate packages
-Date: Thu, 04 Dec 2025 00:57:22 +0000
-Message-ID: <467672.patch.ba38feebb212@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pretalx: 2025.2.0 -> 2025.2.1
+Date: Thu, 04 Dec 2025 00:57:23 +0000
+Message-ID: <467672.patch.0fa6228f7900@nixpkgs.nixlore.dev>
 In-Reply-To: <467672@nixpkgs.nixlore.dev>
 References: <467672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/ba38feebb212a99e5392aa9304d9ffc263fdaa00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/0fa6228f790058318c794a5ec975a98ee02db35c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference only the final package throughout to not cause multiple pretalx
-builds.
+https://docs.pretalx.org/changelog/#2025.2.1
 ---
- nixos/modules/services/web-apps/pretalx.nix | 26 ++++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ pkgs/by-name/pr/pretalx/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
-index e54a003f4877..6ab037efb114 100644
---- a/nixos/modules/services/web-apps/pretalx.nix
-+++ b/nixos/modules/services/web-apps/pretalx.nix
-@@ -12,9 +12,7 @@ let
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index 57bdc356cf63..b78e67a40d51 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -24,26 +24,16 @@ let
+         };
+         build-system = with final; [ uv-build ];
+       });
+-
+-      django-tables2 = prev.django-tables2.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.7.0";
+-        src = fetchFromGitHub {
+-          owner = "jieter";
+-          repo = "django-tables2";
+-          tag = "v${version}";
+-          hash = "sha256-Cb8XhCLqhc2Dx/5uAHnN9zTVL6/1+WekC4qTloBurzM=";
+-        };
+-      });
+     };
+   };
  
-   configFile = format.generate "pretalx.cfg" cfg.settings;
+-  version = "2025.2.0";
++  version = "2025.2.1";
  
--  finalPackage = cfg.package.override {
--    inherit (cfg) plugins;
--  };
-+  inherit (cfg) finalPackage;
+   src = fetchFromGitHub {
+     owner = "pretalx";
+     repo = "pretalx";
+     tag = "v${version}";
+-    hash = "sha256-em5bPKKlT3qUAv4zGGjOkjDPY7U8vbuqMZ8NQXwZg4k=";
++    hash = "sha256-zjRtAy9Tpu5dGbpEteg+TMLgrYKSzK0wrGLQImubx7I=";
+   };
  
-   pythonEnv = finalPackage.python.buildEnv.override {
-     extraLibs =
-@@ -41,6 +39,22 @@ in
- 
-     package = lib.mkPackageOption pkgs "pretalx" { };
- 
-+    finalPackage = lib.mkOption {
-+      type = lib.types.package;
-+      default = cfg.package.override {
-+        inherit (cfg) plugins;
-+      };
-+      defaultText = ''
-+        config.services.package.override {
-+          inherit (config.services.pretalx) plugins;
-+        }
-+      '';
-+      readOnly = true;
-+      description = ''
-+        The effective pretalx package used. This is the base package with the selected plugins applied.
-+      '';
-+    };
-+
-     group = lib.mkOption {
-       type = lib.types.str;
-       default = "pretalx";
-@@ -220,8 +234,8 @@ in
-             };
-             static = lib.mkOption {
-               type = lib.types.path;
--              default = "${cfg.package.static}/";
--              defaultText = lib.literalExpression "\${config.services.pretalx.package}.static}/";
-+              default = "${finalPackage.static}/";
-+              defaultText = "\${config.services.pretalx.finalPackage.static}/";
-               readOnly = true;
-               description = ''
-                 Path to the directory that contains static files.
-@@ -442,7 +456,7 @@ in
-           preStart =
-             let
-               versionString = lib.concatStringsSep "\n" (
--                [ "pretalx-${cfg.package.version}" ]
-+                [ "pretalx-${cfg.finalPackage.version}" ]
-                 ++ map (plugin: "${plugin.pname}-${plugin.version}") cfg.plugins
-               );
-             in
+   meta = {
