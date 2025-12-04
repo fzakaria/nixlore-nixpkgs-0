@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: fix build against QT 6.10
-Date: Thu, 04 Dec 2025 02:38:38 +0000
-Message-ID: <467542.c3609779202@nixpkgs.nixlore.dev>
-In-Reply-To: <467542@nixpkgs.nixlore.dev>
-References: <467542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyprland: add patch that fixes integration with hyprland
+Date: Thu, 04 Dec 2025 02:38:52 +0000
+Message-ID: <467477.merged.1764815932@nixpkgs.nixlore.dev>
+In-Reply-To: <467477@nixpkgs.nixlore.dev>
+References: <467477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467542#issuecomment-3609779202
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467477
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467699
+Merged into release-25.11 as ea50c49688fb04f6d2c54af2584a03fd3616ce1c.
