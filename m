@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TheButlah" <TheButlah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: python3Packages.pycparser 2.22 -> 2.23
-Date: Wed, 03 Dec 2025 20:03:10 +0000
-Message-ID: <447462.closed.1764792190@nixpkgs.nixlore.dev>
-In-Reply-To: <447462@nixpkgs.nixlore.dev>
-References: <447462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oscgoesbrrr: init at 1.42.0
+Date: Thu, 04 Dec 2025 01:51:03 +0000
+Message-ID: <447061.c3609616035@nixpkgs.nixlore.dev>
+In-Reply-To: <447061@nixpkgs.nixlore.dev>
+References: <447061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447462
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447061#issuecomment-3609616035
+X-GitHub-Login: TheButlah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't think anyone else is coming...
