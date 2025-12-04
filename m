@@ -1,67 +1,29 @@
-From: "Dietrich Daroch" <Dietrich@Daroch.me>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Justfile: init Justfile with common operations
-Date: Thu, 04 Dec 2025 06:07:21 +0000
-Message-ID: <467740.patch.5f74000a1497@nixpkgs.nixlore.dev>
-In-Reply-To: <467740@nixpkgs.nixlore.dev>
-References: <467740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: add versionConfigScript to disable auto update
+Date: Thu, 04 Dec 2025 06:12:43 +0000
+Message-ID: <467729.rc2587711769@nixpkgs.nixlore.dev>
+In-Reply-To: <467729.rc2587664041@nixpkgs.nixlore.dev>
+References: <467729@nixpkgs.nixlore.dev> <467729.rc2587664041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467740/commits/5f74000a14974c99da855d252aee83d3e394b0eb
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467729#discussion_r2587711769
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- Justfile | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 Justfile
+> diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
+> @@ -121,41 +123,96 @@ else
+> [...]
+> +            ]
+> +          }" \
+> +          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
+> +          --add-flags ${lib.escapeShellArg commandLineArgs} \
+> +          "''${gappsWrapperArgs[@]}" ${lib.optionalString disableAutoUpdate ''
+> +            \
+> +            --set INTERNAL_VERSION "$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' $out/opt/QQ/resources/app/package.json)" \
+> +            --run '${versionConfigScript} || exit'
 
-diff --git a/Justfile b/Justfile
-new file mode 100644
-index 000000000000..219673989970
---- /dev/null
-+++ b/Justfile
-@@ -0,0 +1,42 @@
-+# Format
-+#
-+# Formats all files
-+fmt:
-+	nix fmt
-+
-+# Build {{PACKAGE}}
-+#
-+# Builds a package
-+build PACKAGE:
-+	nix-build \
-+	  --verbose \
-+	  --attr {{PACKAGE}}
-+
-+
-+# Update {{PACKAGE}}
-+#
-+# Requires it defining its own UpdateScript
-+# - https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts
-+#
-+# Updates a package
-+update PACKAGE:
-+	nix-shell maintainers/scripts/update.nix \
-+	  --argstr skip-prompt true \
-+	  --argstr package {{PACKAGE}}
-+
-+# Update and Commit {{PACKAGE}}
-+#
-+# Requires it defining its own UpdateScript
-+# - https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts
-+#
-+# Updates a package and creates its update commit
-+update_and_commit PACKAGE:
-+	nix-shell maintainers/scripts/update.nix \
-+	  --argstr commit true \
-+	  --argstr skip-prompt true \
-+	  --argstr package {{PACKAGE}}
-+
-+# Review a nixpkgs Pull Request
-+pull_request_review PR:
-+	nixpkgs-review pr {{PR}}
-+
+This is to prevent script failure, such as cases where INTERNAL_VERSION is not retrieved or the config.json unreadable. It usually won't happen.
+
+The script is designed to always match the version config with the version of the installed QQ. If a mismatch occurs, like baseVersion doesn't match the installed QQ version or the buildId is wrong or baseVersion is not equal to curVersion, for the first two, QQ will forcibly create a new config.json (i.e. the autoupdate is enabled), for the last one, if the baseVersion is equal to the qq version, the script will fix the curVersion (i.e. the autoupdate is successfully disabled), otherwise, it will also cause qq forcibly creating a new config.json. In other cases, the config file will not be updated by QQ.
