@@ -1,30 +1,26 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
-Date: Thu, 04 Dec 2025 18:57:48 +0000
-Message-ID: <467858.rc2590219009@nixpkgs.nixlore.dev>
-In-Reply-To: <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
-References: <467858@nixpkgs.nixlore.dev> <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
+Subject: Merge bot: allow package maintainers to merge valid reverts of commits in the master branch
+Date: Thu, 04 Dec 2025 18:58:04 +0000
+Message-ID: <467895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#discussion_r2590219009
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467895
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/frama-c/default.nix b/pkgs/development/ocaml-modules/frama-c/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    ocamlgraph
-> +    ppx_deriving
-> +    yaml
-> +    yojson
-> +    zarith
-> +  ];
-> +
-> +  installPhase = ''
+## Motivation
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-```
+If a commit touches a package and just that package, and the maintainer later discovers something wrong with the commit that's resolved by reverting the commit, it seems reasonable that this change shouldn't require a committer to merge it manually.
+
+## Maintainer Ping
+
+@NixOS/nixpkgs-ci 
+
+---
+
+:+1: to prioritize issue boilerplate here
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/467895
