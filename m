@@ -1,23 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker: nvidia container runtime (--gpus all) broken on NixOS 25.11 and master
-Date: Thu, 04 Dec 2025 13:15:43 +0000
-Message-ID: <467809.c3612211955@nixpkgs.nixlore.dev>
-In-Reply-To: <467809@nixpkgs.nixlore.dev>
-References: <467809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l-utils: enable BPF support in cross builds
+Date: Thu, 04 Dec 2025 13:17:53 +0000
+Message-ID: <467632.merged.1764854273@nixpkgs.nixlore.dev>
+In-Reply-To: <467632@nixpkgs.nixlore.dev>
+References: <467632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467809#issuecomment-3612211955
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467632
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the new report @talyz. This helps a lot in keeping the conversation focused.
-
-The nvidia-container-toolkit crash does not make it easy, I have to double check that it's not related to NixOS in any way, and report it upstream.
-
-Can you try to set `hardware.nvidia.open = false;`? Does that change anything?
-
-Can you set `hardware.nvidia-container-toolkit.enable = true;` and check if `docker run -it --rm --device=nvidia.com/gpu=all nvcr.io/nvidia/tensorflow:25.02-tf2-py3 nvidia-smi` works for you?
-
-Lastly, I understand you are running rootful docker (`--gpus` only works in this mode), but just to rule out everything.
+Merged into staging as 888645a23d1c0646e91efc1aac29b93cea8d9a10.
