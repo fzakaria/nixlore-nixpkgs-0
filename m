@@ -1,47 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-efi: 4.0.2 -> 4.0.4
-Date: Thu, 04 Dec 2025 20:14:56 +0000
-Message-ID: <467914.patch.00d74851c1c2@nixpkgs.nixlore.dev>
-In-Reply-To: <467914@nixpkgs.nixlore.dev>
-References: <467914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocm-runtime: fix build with gcc15
+Date: Thu, 04 Dec 2025 20:19:43 +0000
+Message-ID: <467795.c3614173655@nixpkgs.nixlore.dev>
+In-Reply-To: <467795@nixpkgs.nixlore.dev>
+References: <467795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467914/commits/00d74851c1c2f3f0aa64d66841f2f657f976bb2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467795#issuecomment-3614173655
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnu-efi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnu-efi/package.nix b/pkgs/by-name/gn/gnu-efi/package.nix
-index 2100fc8343c8..0da38c8061a7 100644
---- a/pkgs/by-name/gn/gnu-efi/package.nix
-+++ b/pkgs/by-name/gn/gnu-efi/package.nix
-@@ -14,13 +14,13 @@ assert lib.assertMsg stdenv.hostPlatform.isEfi "gnu-efi may only be built for EF
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnu-efi";
--  version = "4.0.2";
-+  version = "4.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "ncroxon";
-     repo = "gnu-efi";
-     tag = finalAttrs.version;
--    hash = "sha256-oIj0aNY4xU5OcO69TTjh5FcWzzkFd6jbenwzVvTXjqo=";
-+    hash = "sha256-d0ndzFxhpxa6tqX9211y3mI4OFg7JZUvuCzGiPuhEAo=";
-   };
- 
-   buildInputs = [ pciutils ];
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = with lib.licenses; [
-       # This is a mess, upstream is aware.
-       # The source for these is Fedora's SPDX identifier for this package.
--      # Fedora also has gpl2Only here, but 4.0.2 doesn't have gpl2Only code.
-+      # Fedora also has gpl2Only here, but 4.0.4 doesn't have gpl2Only code.
-       # However, both upstream and Fedora seems to have missed
-       # bsdAxisNoDisclaimerUnmodified and MIT.
-       bsd2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467795 --package rocmPackages.rocm-runtime --package rocmPackages.clr`
+Commit: `083d516ae413527dfe385c0b21d51a52a6ad78f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- rocmPackages.clr
+- rocmPackages.clr.debug (rocmPackages.clr.debug.debug, rocmPackages.clr.debug.icd)
+- rocmPackages.clr.icd (rocmPackages.clr.icd.debug, rocmPackages.clr.icd.icd)
+- rocmPackages.rocm-runtime
+- rocmPackages.rocm-runtime.debug (rocmPackages.rocm-runtime.debug.debug)
