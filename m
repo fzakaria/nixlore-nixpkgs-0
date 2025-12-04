@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dracula-icon-theme: 0-unstable-2024-05-26 -> 0-unstable-2025-08-2
-Date: Thu, 04 Dec 2025 08:51:32 +0000
-Message-ID: <467430.rc2588115238@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 08:51:38 +0000
+Message-ID: <467430.rc2588115539@nixpkgs.nixlore.dev>
 In-Reply-To: <467430.patch.a81273828ce3@nixpkgs.nixlore.dev>
 References: <467430@nixpkgs.nixlore.dev> <467430.patch.a81273828ce3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467430#discussion_r2588115238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467430#discussion_r2588115539
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    rev    = "de2a8edd94608ba0ac4dcf5a187af0ffaa511ebc";
 > +    sha256 = "sha256-JUjC6oalD7teSzzdMqLTXn7eJTZQbPP/oDeLBC7bG6E=";
 
-Please use the format of nixfmt
+```suggestion
+    owner  = "m4thewz";
+    repo   = "dracula-icons";
+    rev    = "de2a8edd94608ba0ac4dcf5a187af0ffaa511ebc";
+    hash = "sha256-JUjC6oalD7teSzzdMqLTXn7eJTZQbPP/oDeLBC7bG6E=";
+```
