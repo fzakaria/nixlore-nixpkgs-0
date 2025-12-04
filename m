@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ivpn-service: 3.14.34 -> 3.15.0
-Date: Thu, 04 Dec 2025 13:59:57 +0000
-Message-ID: <467834.patch.def5eb263150@nixpkgs.nixlore.dev>
-In-Reply-To: <467834@nixpkgs.nixlore.dev>
-References: <467834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anyrun-provider: init at 25.12.0; anyrun: 25.9.3 -> 25.12.0
+Date: Thu, 04 Dec 2025 14:04:48 +0000
+Message-ID: <467720.merged.1764857088@nixpkgs.nixlore.dev>
+In-Reply-To: <467720@nixpkgs.nixlore.dev>
+References: <467720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467834/commits/def5eb263150180c445970cafa8d79d2e6e70694
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467720
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ivpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/ivpn/default.nix b/pkgs/tools/networking/ivpn/default.nix
-index 39299da1a681..7062967d0ad0 100644
---- a/pkgs/tools/networking/ivpn/default.nix
-+++ b/pkgs/tools/networking/ivpn/default.nix
-@@ -22,7 +22,7 @@ builtins.mapAttrs
-       attrs
-       // rec {
-         inherit pname;
--        version = "3.14.34";
-+        version = "3.15.0";
- 
-         buildInputs = [
-           wirelesstools
-@@ -32,7 +32,7 @@ builtins.mapAttrs
-           owner = "ivpn";
-           repo = "desktop-app";
-           tag = "v${version}";
--          hash = "sha256-Q96G5mJahJnXxpqJ8IF0oFie7l0Nd1p8drHH9NSpwEw=";
-+          hash = "sha256-Y+oW/2WDkH/YydR+xSzEHPdCNKTmmsV4yEsju+OmDYE=";
-         };
- 
-         proxyVendor = true; # .c file
+Merged into master as 68831ec11422d888a414cb149229357625ad34cd.
