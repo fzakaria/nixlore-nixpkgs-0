@@ -1,35 +1,45 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd-sima: migrate to by-name
-Date: Thu, 04 Dec 2025 00:05:17 +0000
-Message-ID: <467652.r3537379217@nixpkgs.nixlore.dev>
-In-Reply-To: <467652@nixpkgs.nixlore.dev>
-References: <467652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httpraqt: migrate to by-name
+Date: Thu, 04 Dec 2025 00:05:35 +0000
+Message-ID: <467648.c3609343820@nixpkgs.nixlore.dev>
+In-Reply-To: <467648@nixpkgs.nixlore.dev>
+References: <467648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467652#pullrequestreview-3537379217
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467648#issuecomment-3609343820
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+## `nixpkgs-review` result
 
-This PR migrates the `mpd-sima` package from the traditional package location to the `pkgs/by-name` directory structure, following Nixpkgs' modern organization conventions. It also includes a Python migration script to help automate similar migrations for other `toPythonApplication` packages in the future.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- Moves mpd-sima to the by-name directory structure
-- Updates package dependencies to use modern Python packaging conventions (`dependencies` instead of `propagatedBuildInputs`)
-- Adds an update script using `nix-update-script`
+Command: `nixpkgs-review pr 467648`
+Commit: [`dd1b0219c8a9c66d725010e6c39183466ba8562d`](https://github.com/NixOS/nixpkgs/commit/dd1b0219c8a9c66d725010e6c39183466ba8562d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd1b0219c8a9c66d725010e6c39183466ba8562d..pull/467648/head))
+Merge: [`2a0b4da225eb451e587121457a98370d72a2982b`](https://github.com/NixOS/nixpkgs/commit/2a0b4da225eb451e587121457a98370d72a2982b)
 
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| `pkgs/top-level/all-packages.nix` | Removes the mpd-sima entry since by-name packages are auto-discovered |
-| `pkgs/by-name/mp/mpd-sima/package.nix` | Migrates package structure to modern Python conventions with dependencies attribute and adds update script |
-| `migrate.py` | Adds utility script for automating future toPythonApplication migrations to by-name structure |
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/19912766963
 
 ---
+### `x86_64-linux`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 1 package built:
+
+- httraqt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- httraqt
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
