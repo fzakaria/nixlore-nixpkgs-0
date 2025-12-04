@@ -1,15 +1,17 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mktoc: init at 4.0.0
-Date: Thu, 04 Dec 2025 11:54:49 +0000
-Message-ID: <467797.c3611830765@nixpkgs.nixlore.dev>
-In-Reply-To: <467797@nixpkgs.nixlore.dev>
-References: <467797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gz-cmake: 4.2.0 -> 5.0.0, gz-utils: 3.1.1 -> 4.0.0
+Date: Thu, 04 Dec 2025 11:58:41 +0000
+Message-ID: <467775.c3611849896@nixpkgs.nixlore.dev>
+In-Reply-To: <467775@nixpkgs.nixlore.dev>
+References: <467775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467797#issuecomment-3611830765
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467775#issuecomment-3611849896
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message of the `maintainers`-Commit is fine. The problem is the commit message for the package. According to the conventions, it should be `mktoc: init at 4.0.0` and this should also be the title of the PR. And please squash the commits of the package into one commit with this commit message.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6132
