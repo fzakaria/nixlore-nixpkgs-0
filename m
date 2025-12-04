@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emhamm" <emhamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab: change actionmailer arguments to fix sendmail
-Date: Thu, 04 Dec 2025 09:09:08 +0000
-Message-ID: <465655.rc2588169691@nixpkgs.nixlore.dev>
-In-Reply-To: <465655.patch.c05c4ad3ecfd@nixpkgs.nixlore.dev>
-References: <465655@nixpkgs.nixlore.dev> <465655.patch.c05c4ad3ecfd@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 09:30:13 +0000
+Message-ID: <465655.rc2588237661@nixpkgs.nixlore.dev>
+In-Reply-To: <465655.rc2588169691@nixpkgs.nixlore.dev>
+References: <465655@nixpkgs.nixlore.dev> <465655.rc2588169691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465655#discussion_r2588169691
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465655#discussion_r2588237661
+X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,6 @@ Content-Transfer-Encoding: 8bit
 >  +  config.action_mailer.sendmail_settings = {
 >  +    location: '/run/wrappers/bin/sendmail',
 
-Can we just get `sendmail` from PATH?
+I searched through nixpkgs and this seems to be way its done everywhere if one just wants to use systems sendmail.
+
+On my browsing I spotted this is also needed to be updated in the nix-options example.
