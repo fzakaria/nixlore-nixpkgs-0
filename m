@@ -1,21 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix nix-env eval in cross
-Date: Thu, 04 Dec 2025 23:45:21 +0000
-Message-ID: <467887.c3614757077@nixpkgs.nixlore.dev>
-In-Reply-To: <467887@nixpkgs.nixlore.dev>
-References: <467887@nixpkgs.nixlore.dev>
+Subject: Re: r2modman: hide "update available" banner
+Date: Thu, 04 Dec 2025 23:48:50 +0000
+Message-ID: <467682.c3614763537@nixpkgs.nixlore.dev>
+In-Reply-To: <467682@nixpkgs.nixlore.dev>
+References: <467682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467887#issuecomment-3614757077
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467682#issuecomment-3614763537
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now enough to do:
+It looks like it only gets called in there, for now at least. It might be kind of fragile to patch out the whole function in case the function gets changed, but looks like we could also just do:
 
+```patch
+onMounted(async () => {
+    router = getCurrentInstance()!.proxy.$router;
+    launchParametersModel.value = settings.value.getContext().gameSpecific.launchParameters;
+-   isManagerUpdateAvailable();
+})
 ```
-nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f . -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --argstr crossSystem x86_64-cygwin --arg config '{ allowBroken = true; allowUnfree = true; checkMeta = true; }'
-```
-
-for both x86_64-cygwin and aarch64-linux.
+so it never gets updated from the default false value. I'm not sure if that's better than the html way though
