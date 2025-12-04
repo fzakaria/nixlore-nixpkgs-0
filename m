@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pretalx: 2025.2.0 -> 2025.2.1
-Date: Thu, 04 Dec 2025 01:07:44 +0000
-Message-ID: <467672.merged.1764810464@nixpkgs.nixlore.dev>
-In-Reply-To: <467672@nixpkgs.nixlore.dev>
-References: <467672@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [Backport release-25.11] pretalx: 2025.2.0 -> 2025.2.1
+Date: Thu, 04 Dec 2025 01:08:19 +0000
+Message-ID: <467674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a18f8bfee1274809086f8333bff42ae800376205.
+Bot-based backport to `release-25.11`, triggered by a label in #467672.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467674
+base-commit: 73fa44946ce0053bd6f230659824d8fe62f15c99
