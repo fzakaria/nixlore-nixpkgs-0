@@ -1,15 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncer: 0.0.10 -> 0.0.11
-Date: Thu, 04 Dec 2025 13:28:57 +0000
-Message-ID: <467787.merged.1764854937@nixpkgs.nixlore.dev>
-In-Reply-To: <467787@nixpkgs.nixlore.dev>
-References: <467787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.17.3-2 -> 1.17.4-1
+Date: Thu, 04 Dec 2025 13:29:53 +0000
+Message-ID: <467746.c3612274994@nixpkgs.nixlore.dev>
+In-Reply-To: <467746@nixpkgs.nixlore.dev>
+References: <467746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467787
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467746#issuecomment-3612274994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a4b875aef660bbd148e86b92cffea2a360c3275.
+@kashw2 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
