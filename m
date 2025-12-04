@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] koboldcpp: 1.102.2 -> 1.103
-Date: Thu, 04 Dec 2025 21:35:33 +0000
-Message-ID: <467881.merged.1764884133@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 21:36:04 +0000
+Message-ID: <467881.c3614422583@nixpkgs.nixlore.dev>
 In-Reply-To: <467881@nixpkgs.nixlore.dev>
 References: <467881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467881#issuecomment-3614422583
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8132d0aed93e2aead35acc55d209c1a981d534b0.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-467881-to-release-25.11 origin/release-25.11
+cd .worktree/backport-467881-to-release-25.11
+git switch --create backport-467881-to-release-25.11
+git cherry-pick -x 961aea88b7e77b3abd90333ca901cdeb3c5e7947
+```
