@@ -1,17 +1,48 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin-desktop: 0.2.4 -> 0.2.5
-Date: Thu, 04 Dec 2025 19:49:40 +0000
-Message-ID: <467850.c3614070736@nixpkgs.nixlore.dev>
-In-Reply-To: <467850@nixpkgs.nixlore.dev>
-References: <467850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.oil-lsp-diagnostics-nvim: init at 2025-01-22
+Date: Thu, 04 Dec 2025 19:50:05 +0000
+Message-ID: <467877.c3614072044@nixpkgs.nixlore.dev>
+In-Reply-To: <467877@nixpkgs.nixlore.dev>
+References: <467877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467850#issuecomment-3614070736
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467877#issuecomment-3614072044
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I didn't see your comment in the alerts.
+## `nixpkgs-review` result
 
-I've been testing on Linux and CAN on MacOS. The MacBook I have is with my employer and I'm limited to what I can install/do on my machine. Let me give the next run through a try if you beat me to new releases :) which you continue to do hahah. > @randoneering For future reference, are you building/testing on Darwin or x86_64-linux?  So that I know whether I need to run the CI build for Darwin as well to test building on Darwin.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467877 --package vimPlugins.oil-lsp-diagnostics-nvim`
+Commit: `6b91c6993749ccd0f77b0f0fed1f33faca52cbfd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oil-lsp-diagnostics-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oil-lsp-diagnostics-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oil-lsp-diagnostics-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oil-lsp-diagnostics-nvim
