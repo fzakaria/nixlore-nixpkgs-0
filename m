@@ -1,21 +1,15 @@
-From: "kris3713" <kris3713@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi: 0.59.0 -> 0.60.0
-Date: Thu, 04 Dec 2025 23:24:27 +0000
-Message-ID: <467513.c3614717602@nixpkgs.nixlore.dev>
-In-Reply-To: <467513@nixpkgs.nixlore.dev>
-References: <467513@nixpkgs.nixlore.dev>
+Subject: Re: PHP: libxml is acting differently from upstream since PHP 8.4.14
+Date: Thu, 04 Dec 2025 23:49:41 +0000
+Message-ID: <467537.c3614765075@nixpkgs.nixlore.dev>
+In-Reply-To: <467537@nixpkgs.nixlore.dev>
+References: <467537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467513#issuecomment-3614717602
-X-GitHub-Login: kris3713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467537#issuecomment-3614765075
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, just a question for the nixpkg maintainers, and not to be rude:
-
-Why does it take at least two days for the maintainers to check PRs like this one.
-
-EDIT: Oh now I understand, I guess it has something to do with these checks not running.
-
-https://github.com/user-attachments/assets/13ae4c13-f711-456a-835a-97e597ce460f
+Very well! Thank you for helping to troubleshoot this. I've created issue https://gitlab.gnome.org/GNOME/libxml2/-/issues/1021. I think we can close this one here.
