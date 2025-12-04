@@ -1,52 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] pretalx: 2025.2.0 -> 2025.2.1
-Date: Thu, 04 Dec 2025 00:57:23 +0000
-Message-ID: <467672.patch.0fa6228f7900@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] pretalx.plugins.youtube: 2.3.0 -> 2.5.0
+Date: Thu, 04 Dec 2025 00:57:24 +0000
+Message-ID: <467672.patch.19d18fc08918@nixpkgs.nixlore.dev>
 In-Reply-To: <467672@nixpkgs.nixlore.dev>
 References: <467672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/0fa6228f790058318c794a5ec975a98ee02db35c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/19d18fc08918282e3303c36647f4e513c62ebbaa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.pretalx.org/changelog/#2025.2.1
+https://github.com/pretalx/pretalx-youtube/compare/v2.3.0...v2.5.0
 ---
- pkgs/by-name/pr/pretalx/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/by-name/pr/pretalx/plugins/youtube.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 57bdc356cf63..b78e67a40d51 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -24,26 +24,16 @@ let
-         };
-         build-system = with final; [ uv-build ];
-       });
--
--      django-tables2 = prev.django-tables2.overridePythonAttrs (oldAttrs: rec {
--        version = "2.7.0";
--        src = fetchFromGitHub {
--          owner = "jieter";
--          repo = "django-tables2";
--          tag = "v${version}";
--          hash = "sha256-Cb8XhCLqhc2Dx/5uAHnN9zTVL6/1+WekC4qTloBurzM=";
--        };
--      });
-     };
-   };
+diff --git a/pkgs/by-name/pr/pretalx/plugins/youtube.nix b/pkgs/by-name/pr/pretalx/plugins/youtube.nix
+index b2b89acbd6a9..2620c5e80a4b 100644
+--- a/pkgs/by-name/pr/pretalx/plugins/youtube.nix
++++ b/pkgs/by-name/pr/pretalx/plugins/youtube.nix
+@@ -7,14 +7,14 @@
  
--  version = "2025.2.0";
-+  version = "2025.2.1";
+ buildPythonPackage rec {
+   pname = "pretalx-youtube";
+-  version = "2.3.0";
++  version = "2.5.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretalx";
-     repo = "pretalx";
-     tag = "v${version}";
--    hash = "sha256-em5bPKKlT3qUAv4zGGjOkjDPY7U8vbuqMZ8NQXwZg4k=";
-+    hash = "sha256-zjRtAy9Tpu5dGbpEteg+TMLgrYKSzK0wrGLQImubx7I=";
+     repo = "pretalx-youtube";
+     rev = "v${version}";
+-    hash = "sha256-5vQPFW0qABKQjFUvjMrtmIGEpMzLLbAOBA4GFqqBNw0=";
++    hash = "sha256-vOgzYxF3MHzzcUb8TMLRSyuRc6RHcxvCWxAFRFAf1Cs=";
    };
  
-   meta = {
+   build-system = [ setuptools ];
