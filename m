@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "galenhuntington" <galenhuntington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.82 -> 0.2.83
-Date: Thu, 04 Dec 2025 07:41:20 +0000
-Message-ID: <467630.merged.1764834080@nixpkgs.nixlore.dev>
-In-Reply-To: <467630@nixpkgs.nixlore.dev>
-References: <467630@nixpkgs.nixlore.dev>
+Subject: Re: stack: Built against deprecated `rio-0.1.23.0` (which has a serious bug), and fails
+Date: Thu, 04 Dec 2025 07:41:44 +0000
+Message-ID: <467614.c3610711123@nixpkgs.nixlore.dev>
+In-Reply-To: <467614@nixpkgs.nixlore.dev>
+References: <467614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467630
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467614#issuecomment-3610711123
+X-GitHub-Login: galenhuntington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8975974865efe9f3bd3e5b745feaa16f05bbb8a.
+This would be fixed by #466258 (which upgrades `rio` to a non-broken version), which is still a draft.  Perhaps there is a way to get this backported into 25.11, or even just the `rio` upgrade.  As of now, Stack is completely unusable (at least for me) in stable nixpkgs.
