@@ -1,273 +1,52 @@
 From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libguestfs-appliance-nixos: init at 1.56.2
-Date: Thu, 04 Dec 2025 23:50:51 +0000
-Message-ID: <467947.patch.e577d2c4bee4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libguestfs-with-appliance: use nixos-based instead of upstream fedora appliance
+Date: Thu, 04 Dec 2025 23:50:52 +0000
+Message-ID: <467947.patch.0a2cf97b86ab@nixpkgs.nixlore.dev>
 In-Reply-To: <467947@nixpkgs.nixlore.dev>
 References: <467947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467947/commits/e577d2c4bee49f0aaf570aa9dfde6d5fa31903be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467947/commits/0a2cf97b86ab01663cf0abf2a804aa9c4f992dde
 X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../li/libguestfs-appliance-nixos/package.nix | 248 ++++++++++++++++++
- 1 file changed, 248 insertions(+)
- create mode 100644 pkgs/by-name/li/libguestfs-appliance-nixos/package.nix
+ pkgs/by-name/li/libguestfs-with-appliance/package.nix | 4 ++--
+ pkgs/by-name/li/libguestfs/package.nix                | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix b/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix
-new file mode 100644
-index 000000000000..b641f583c358
---- /dev/null
-+++ b/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix
-@@ -0,0 +1,248 @@
-+{
-+  lib,
-+  writeTextFile,
-+  writeScript,
-+  supermin,
-+  fetchpatch,
-+  fakeroot,
-+  stdenvNoCC,
-+  buildEnv,
-+  runCommand,
-+  closureInfo,
-+  buildFHSEnv,
-+
-+  linux,
-+  libguestfs,
-+
-+  bash,
-+  coreutils,
-+  gnugrep,
-+  util-linux,
-+  kmod,
-+  file,
-+  xz,
-+  zstd,
-+  ntfs3g,
-+  fuse3,
-+  fuse,
-+  gnutar,
-+  gnused,
-+  mdadm,
-+  findutils,
-+  iproute2,
-+  cdrkit,
-+  gptfdisk,
-+  mtools,
-+  parted,
-+  gawk,
-+  cpio,
-+  bzip2,
-+  acl,
-+  attr,
-+  lvm2,
-+  dosfstools,
-+  e2fsprogs,
-+  exfatprogs,
-+  xfsprogs,
-+  btrfs-progs,
-+  lzop,
-+  procps,
-+  lsof,
-+  libxml2,
-+  binutils,
-+  diffutils,
-+  iputils,
-+  curl,
-+  dhcpcd,
-+  eudev,
-+  fakeNss,
-+  dockerTools,
-+
-+  superminExtraArgs ? "--verbose",
-+  appliancePackages ? [
-+    libguestfs.guestfsd
-+    bash
-+    coreutils
-+    gnugrep
-+    util-linux
-+    iputils
-+    curl
-+    dhcpcd
-+    kmod
-+    file
-+    xz
-+    zstd
-+    ntfs3g
-+    fuse3
-+    fuse
-+    gnutar
-+    gnused
-+    mdadm
-+    findutils
-+    iproute2
-+    cdrkit
-+    gptfdisk
-+    mtools
-+    parted
-+    gawk
-+    cpio
-+    bzip2
-+    acl
-+    attr
-+    lvm2
-+    dosfstools
-+    e2fsprogs
-+    exfatprogs
-+    xfsprogs
-+    btrfs-progs
-+    lzop
-+    procps
-+    lsof
-+    libxml2
-+    binutils
-+    diffutils
-+    eudev
-+    fakeNss
-+    dockerTools.caCertificates
-+  ],
-+  extraAppliancePackages ? [ ],
-+}:
-+let
-+  stub-pacman = writeTextFile {
-+    name = "stub-pacman";
-+    text = ''
-+      #!/bin/sh
-+      exit 0
-+    '';
-+    executable = true;
-+    destination = "/bin/pacman";
-+  };
-+  supermin2 = supermin.overrideAttrs (previousAttrs: {
-+    buildInputs = previousAttrs.buildInputs ++ [
-+      stub-pacman
-+      fakeroot
-+    ];
-+  });
-+
-+  appliancePackageEnv = buildEnv {
-+    name = "appliance-nixosEnv";
-+    paths = appliancePackages ++ extraAppliancePackages;
-+  };
-+
-+  applianceInit =
-+    runCommand "init"
-+      {
-+        nativeBuildInputs = [ gnutar ];
-+      }
-+      ''
-+        tar -xOf ${libguestfs.src} --wildcards '*/appliance/init' > $out
-+        chmod +x $out
-+      '';
-+
-+  applianceRootfsLayout = runCommand "appliance-rootfs-layout" { } ''
-+    mkdir -p $out/{dev,proc,sys,tmp}
-+
-+    pushd $out
-+      # avoid supermin quirk where it would follow FHS bin symlink chain
-+      ln -s .${appliancePackageEnv}/bin ./bin
-+      ln -s .${appliancePackageEnv}/bin ./sbin
-+    popd
-+
-+    cp ${applianceInit} $out/init
-+
-+    # must re-create /lib symlink chain 1:1 like they are inside the FHSEnv
-+    mkdir -p $out/usr/lib64/
-+    ln -sr $out/usr/lib64/ $out/usr/lib
-+    ln -sr $out/usr/lib $out/lib
-+
-+    mkdir -p $out/var/lib/
-+    mkdir -p $out/var/run/
-+    mkdir -p $out/run
-+    mkdir -p $out/etc/udev
-+
-+    cp -rL ${appliancePackageEnv}/etc/. $out/etc/
-+    rmdir $out/etc/udev/rules.d
-+    ln -s ../../${eudev}/var/lib/udev/rules.d $out/etc/udev/rules.d
-+  '';
-+
-+  applianceRootfsTarball = runCommand "appliance-rootfs-tarball.tar.gz" { } ''
-+    ${fakeroot}/bin/fakeroot tar -czvf $out -C ${applianceRootfsLayout}/ .
-+  '';
-+
-+  applianceSuperminInputs =
-+    runCommand "appliance-supermin-inputs"
-+      {
-+        nativeBuildInputs = [
-+          findutils
-+          gnutar
-+        ];
-+      }
-+      ''
-+        mkdir -p $out
-+        export closureInfo=${closureInfo { rootPaths = [ appliancePackageEnv ]; }}
-+        echo "Processing closure from: $closureInfo"
-+
-+        echo "Generating hostfiles list..."
-+        xargs -I % find % -type f < $closureInfo/store-paths > $out/hostfiles
-+
-+        echo "Generating symlinks list..."
-+        xargs -I % find % -type l < $closureInfo/store-paths > ./symlinks.list
-+        echo "Packing symlinks into tarball..."
-+        tar -czf $out/symlinks.tar.gz --no-recursion -T ./symlinks.list
-+      '';
-+
-+  applianceFHS = (
-+    buildFHSEnv {
-+      name = "appliance-fhs-builder";
-+      targetPkgs = p: [
-+        (writeTextFile {
-+          name = "arch-release";
-+          text = "";
-+          destination = "/etc/arch-release";
-+        })
-+        stub-pacman
-+        supermin2
-+        p.fakeroot
-+        p.cpio
-+        p.gnutar
-+      ];
-+      runScript = writeScript "build_appliance.sh" ''
-+        mkdir input
-+        export SUPERMIN_KERNEL=${linux}/bzImage
-+        export SUPERMIN_MODULES=${linux.modules}/lib/modules/${linux.version}/
-+
-+        ln -s ${applianceRootfsTarball} ./input/base.tar.gz
-+        ln -s ${applianceSuperminInputs}/hostfiles ./input/hostfiles
-+        ln -s ${applianceSuperminInputs}/symlinks.tar.gz ./input/symlinks.tar.gz
-+
-+        fakeroot supermin --build ${superminExtraArgs} input/ -f ext2 -o ./build/
-+      '';
-+    }
-+  );
-+in
-+stdenvNoCC.mkDerivation {
-+  name = "libguestfs-appliance-nixos";
-+  version = libguestfs.version;
-+
-+  phases = [
-+    "buildPhase"
-+    "installPhase"
-+  ];
-+
-+  buildPhase = ''
-+    ${applianceFHS}/bin/${applianceFHS.name}
-+  '';
-+
-+  installPhase = ''
-+    mv ./build/ $out
-+    echo "NixOS based appliance" > $out/README.fixed
-+  '';
-+
-+  meta = {
-+    description = "A fixed appliance for libguestfs to use, built from NixOS";
-+    platforms = lib.platforms.linux;
-+    hydraPlatforms = [ ];
-+    maintainers = with lib.maintainers; [ lukts30 ];
-+    license = lib.licenses.free;
-+  };
-+}
+diff --git a/pkgs/by-name/li/libguestfs-with-appliance/package.nix b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
+index 255177a193ba..8a03397a961c 100644
+--- a/pkgs/by-name/li/libguestfs-with-appliance/package.nix
++++ b/pkgs/by-name/li/libguestfs-with-appliance/package.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+   libguestfs,
+-  libguestfs-appliance,
++  libguestfs-appliance-nixos,
+ }:
+ 
+ let
+-  appliance = libguestfs-appliance;
++  appliance = libguestfs-appliance-nixos;
+   # check explicit forward compatibility declaration:
+   # then do not warn if older appliance if known to work fine with newer libguestfs
+   libguestfsCompatible =
+diff --git a/pkgs/by-name/li/libguestfs/package.nix b/pkgs/by-name/li/libguestfs/package.nix
+index 3639c982d35f..5b9ca7320a18 100644
+--- a/pkgs/by-name/li/libguestfs/package.nix
++++ b/pkgs/by-name/li/libguestfs/package.nix
+@@ -169,7 +169,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     ${qemu}/bin/qemu-img create -f qcow2 disk1.img 10G
+ 
+-    $out/bin/guestfish <<'EOF'
++    # set `LIBGUESTFS_DEBUG` and `LIBGUESTFS_TRACE` to debug any
++    # potential issues caused by updates/changes to/in the appliance
++    LIBGUESTFS_DEBUG=1 LIBGUESTFS_TRACE=1 $out/bin/guestfish <<'EOF'
+     add-drive disk1.img
+     run
+     list-filesystems
