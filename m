@@ -1,57 +1,169 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qq: add versionConfigScript to disable auto update
-Date: Thu, 04 Dec 2025 05:02:35 +0000
-Message-ID: <467729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qq: add versionConfigScript to disable auto update
+Date: Thu, 04 Dec 2025 05:02:36 +0000
+Message-ID: <467729.patch.82fae80081c5@nixpkgs.nixlore.dev>
+In-Reply-To: <467729@nixpkgs.nixlore.dev>
+References: <467729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467729/commits/82fae80081c50ed1fd78e3d3c9cb879160ccdebb
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-refer to https://github.com/NixOS/nixpkgs/issues/467454#issuecomment-3609676376
-
-it just works.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qq/qq/package.nix | 132 ++++++++++++++++++++++++---------
+ 1 file changed, 95 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467729
-base-commit: c90979e68d0dcda24a7e366e4ad1021320048c74
+diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
+index b96313a53e87..5677c6e288c4 100644
+--- a/pkgs/by-name/qq/qq/package.nix
++++ b/pkgs/by-name/qq/qq/package.nix
+@@ -24,9 +24,11 @@
+   vips,
+   at-spi2-core,
+   autoPatchelfHook,
++  writeShellScript,
+   makeShellWrapper,
+   wrapGAppsHook3,
+   commandLineArgs ? "",
++  disableAutoUpdate ? true,
+ }:
+ 
+ let
+@@ -121,41 +123,97 @@ else
+       libkrb5
+     ];
+ 
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/bin
+-      cp -r opt $out/opt
+-      cp -r usr/share $out/share
+-      substituteInPlace $out/share/applications/qq.desktop \
+-        --replace-fail "/opt/QQ/qq" "$out/bin/qq" \
+-        --replace-fail "/usr/share" "$out/share"
+-      makeShellWrapper $out/opt/QQ/qq $out/bin/qq \
+-        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+-        --prefix LD_PRELOAD : "${lib.makeLibraryPath [ libssh2 ]}/libssh2.so.1" \
+-        --prefix LD_LIBRARY_PATH : "${
+-          lib.makeLibraryPath [
+-            libGL
+-            libuuid
+-          ]
+-        }" \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
+-        --add-flags ${lib.escapeShellArg commandLineArgs} \
+-        "''${gappsWrapperArgs[@]}"
+-
+-      # Remove bundled libraries
+-      rm -r $out/opt/QQ/resources/app/sharp-lib
+-
+-      # https://aur.archlinux.org/cgit/aur.git/commit/?h=linuxqq&id=f7644776ee62fa20e5eb30d0b1ba832513c77793
+-      rm -r $out/opt/QQ/resources/app/libssh2.so.1
+-
+-      # https://github.com/microcai/gentoo-zh/commit/06ad5e702327adfe5604c276635ae8a373f7d29e
+-      ln -s ${libayatana-appindicator}/lib/libayatana-appindicator3.so \
+-        $out/opt/QQ/libappindicator3.so
+-
+-      ln -s ${libnotify}/lib/libnotify.so \
+-        $out/opt/QQ/libnotify.so
+-
+-      runHook postInstall
+-    '';
++    installPhase =
++      let
++        versionConfigScript = writeShellScript "qq-version-config.sh" ''
++          set -e
++
++          if [[ -z "$INTERNAL_VERSION" ]]; then
++            echo "INTERNAL_VERSION is not set, skipping version config management"
++            exit 0
++          fi
++
++          CONFIG_PATH="$HOME/.config/QQ/versions/config.json"
++          CONFIG_DIR="$(dirname "$CONFIG_PATH")"
++
++          if [[ ! -f "$CONFIG_PATH" ]]; then
++            if [[ ! -d "$CONFIG_DIR" ]]; then
++              echo "Creating QQ version config directory at $CONFIG_DIR"
++              mkdir -p "$CONFIG_DIR"
++            fi
++          else
++            baseVersion=$(sed -n 's/.*"baseVersion"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$CONFIG_PATH")
++            currentVersion=$(sed -n 's/.*"curVersion"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$CONFIG_PATH")
++
++            # Here we assert that the buildId is the same as baseVersion's buildId and skip checking it separately
++            if [[ "$baseVersion" == "$INTERNAL_VERSION" && "$currentVersion" == "$INTERNAL_VERSION" ]]; then
++              echo "Version config file already up to date"
++
++              if [[ -w "$CONFIG_PATH" ]]; then
++                echo "Making existing version config file read-only"
++                chmod u-w "$CONFIG_PATH"
++              fi
++
++              exit 0
++            fi
++
++            if [[ ! -w "$CONFIG_PATH" ]]; then
++              echo "Making existing version config file writable temporarily"
++              chmod u+w "$CONFIG_PATH"
++            fi
++          fi
++
++          cat > "$CONFIG_PATH" << EOF
++          {
++            "_comment": "This file is managed by the qq-version-config.sh to disable auto updates, do not edit it manually. Set the `disableAutoUpdate` option to false to disable this behavior.",
++            "baseVersion": "$INTERNAL_VERSION",
++            "curVersion": "$INTERNAL_VERSION",
++            "buildId": "''${INTERNAL_VERSION##*-}"
++          }
++          EOF
++
++          chmod u-w "$CONFIG_PATH"
++        '';
++      in
++      ''
++        runHook preInstall
++
++        mkdir -p $out/bin
++        cp -r opt $out/opt
++        cp -r usr/share $out/share
++        substituteInPlace $out/share/applications/qq.desktop \
++          --replace-fail "/opt/QQ/qq" "$out/bin/qq" \
++          --replace-fail "/usr/share" "$out/share"
++        makeShellWrapper $out/opt/QQ/qq $out/bin/qq \
++          --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
++          --prefix LD_PRELOAD : "${lib.makeLibraryPath [ libssh2 ]}/libssh2.so.1" \
++          --prefix LD_LIBRARY_PATH : "${
++            lib.makeLibraryPath [
++              libGL
++              libuuid
++            ]
++          }" \
++          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
++          --add-flags ${lib.escapeShellArg commandLineArgs} \
++          "''${gappsWrapperArgs[@]}" ${lib.optionalString disableAutoUpdate ''
++            \
++            --set INTERNAL_VERSION "$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' $out/opt/QQ/resources/app/package.json)" \
++            --run '${versionConfigScript} || true'
++          ''}
++
++        # Remove bundled libraries
++        rm -r $out/opt/QQ/resources/app/sharp-lib
++
++        # https://aur.archlinux.org/cgit/aur.git/commit/?h=linuxqq&id=f7644776ee62fa20e5eb30d0b1ba832513c77793
++        rm -r $out/opt/QQ/resources/app/libssh2.so.1
++
++        # https://github.com/microcai/gentoo-zh/commit/06ad5e702327adfe5604c276635ae8a373f7d29e
++        ln -s ${libayatana-appindicator}/lib/libayatana-appindicator3.so \
++          $out/opt/QQ/libappindicator3.so
++
++        ln -s ${libnotify}/lib/libnotify.so \
++          $out/opt/QQ/libnotify.so
++
++        runHook postInstall
++      '';
+   }
