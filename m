@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "komar007" <komar007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.1 -> 4.0.2
-Date: Thu, 04 Dec 2025 16:06:42 +0000
-Message-ID: <465313.closed.1764864402@nixpkgs.nixlore.dev>
-In-Reply-To: <465313@nixpkgs.nixlore.dev>
-References: <465313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protols: fix well-known types/imports support
+Date: Thu, 04 Dec 2025 17:32:49 +0000
+Message-ID: <465302.reopened.1764869569@nixpkgs.nixlore.dev>
+In-Reply-To: <465302@nixpkgs.nixlore.dev>
+References: <465302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465313
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465302
+X-GitHub-Login: komar007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
