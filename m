@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge bot: allow package maintainers to merge valid reverts of commits in the master branch
-Date: Thu, 04 Dec 2025 20:38:36 +0000
-Message-ID: <467895.c3614234382@nixpkgs.nixlore.dev>
-In-Reply-To: <467895@nixpkgs.nixlore.dev>
-References: <467895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: compile with SDL3
+Date: Thu, 04 Dec 2025 20:39:08 +0000
+Message-ID: <467919.rc2590504935@nixpkgs.nixlore.dev>
+In-Reply-To: <467919.patch.d5c3076e4fcc@nixpkgs.nixlore.dev>
+References: <467919@nixpkgs.nixlore.dev> <467919.patch.d5c3076e4fcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467895#issuecomment-3614234382
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467919#discussion_r2590504935
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> shouldn't there be a proper @NixOS/nixpkgs-merge-bot-maintainers team I can ping
+> diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
+> @@ -1,4 +1,4 @@
+> -{
+> +with import <nixpkgs> { };  {
 
-The merge-bot is maintained by the CI team, which is documented here: https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#approving-merge-bot-changes
+This line should be removed
