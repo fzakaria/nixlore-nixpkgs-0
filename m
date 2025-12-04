@@ -1,45 +1,28 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: 0.34.3 -> 0.35.0
-Date: Thu, 04 Dec 2025 12:54:29 +0000
-Message-ID: <467816.c3612122578@nixpkgs.nixlore.dev>
-In-Reply-To: <467816@nixpkgs.nixlore.dev>
-References: <467816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: 3.0.1 -> 3.0.2
+Date: Thu, 04 Dec 2025 12:54:55 +0000
+Message-ID: <467820.r3539888958@nixpkgs.nixlore.dev>
+In-Reply-To: <467820@nixpkgs.nixlore.dev>
+References: <467820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467816#issuecomment-3612122578
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467820#pullrequestreview-3539888958
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 467816`
-Commit: [`25c7ba0529c82cd0a8806655fe3a125d80796397`](https://github.com/NixOS/nixpkgs/commit/25c7ba0529c82cd0a8806655fe3a125d80796397) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25c7ba0529c82cd0a8806655fe3a125d80796397..pull/467816/head))
-Merge: [`8d3d55b5d57dcab6aa3261ea5aa87c575a49f2da`](https://github.com/NixOS/nixpkgs/commit/8d3d55b5d57dcab6aa3261ea5aa87c575a49f2da)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/19929453063
+Command: `nixpkgs-review pr 467820 --additional-package umami.tests`
+Commit: `8ddf3aed64baa994f898da9cb3393739cf9d1bb3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- oxidized
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oxidized
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- umami
+- umami.tests.umami
