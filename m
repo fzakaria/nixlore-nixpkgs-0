@@ -1,15 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
-Date: Wed, 03 Dec 2025 21:13:37 +0000
-Message-ID: <465963.reopened.1764796417@nixpkgs.nixlore.dev>
-In-Reply-To: <465963@nixpkgs.nixlore.dev>
-References: <465963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualbox-guest: Allow using in-tree kernel modules
+Date: Thu, 04 Dec 2025 05:02:48 +0000
+Message-ID: <466002.r3538102726@nixpkgs.nixlore.dev>
+In-Reply-To: <466002@nixpkgs.nixlore.dev>
+References: <466002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466002#pullrequestreview-3538102726
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: FriedrichAltheide <FriedrichAltheide@users.noreply.github.com>
