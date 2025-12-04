@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terramate: 0.15.0 -> 0.15.1
-Date: Thu, 04 Dec 2025 12:58:15 +0000
-Message-ID: <467823.patch.077202971ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <467823@nixpkgs.nixlore.dev>
-References: <467823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.52.1 -> 0.52.2
+Date: Thu, 04 Dec 2025 12:59:22 +0000
+Message-ID: <467721.c3612142029@nixpkgs.nixlore.dev>
+In-Reply-To: <467721@nixpkgs.nixlore.dev>
+References: <467721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467823/commits/077202971ac651af705cb6b7245837cb93536b90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467721#issuecomment-3612142029
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terramate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/user-attachments/assets/cf5454d1-05fe-4d59-bbd7-e68c41479723
 
-diff --git a/pkgs/by-name/te/terramate/package.nix b/pkgs/by-name/te/terramate/package.nix
-index a4e99d7ef418..7dcb7d00327f 100644
---- a/pkgs/by-name/te/terramate/package.nix
-+++ b/pkgs/by-name/te/terramate/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "terramate";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "terramate-io";
-     repo = "terramate";
-     rev = "v${version}";
--    hash = "sha256-JI5NwohnSFogOgzk7PJplFhXNnhfrkOk6U/7bWPtGVk=";
-+    hash = "sha256-ntWgobBBYaBORwEg3kODH9II5ydsEi3ckTDdb65eO18=";
-   };
- 
-   vendorHash = "sha256-o2MNmJmYMq2mQBLslOtRyRH9euEhcJyIhohJ3CKp6kg=";
+@fufexan how come `hyprctl version` shows unknown now? even though we have been perfectly doing this all this time?
+
+(this issue was the root cause of https://github.com/NixOS/nixpkgs/issues/466040)
