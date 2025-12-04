@@ -1,41 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] pretalx.plugins.media-ccc-de: 1.4.1 -> 1.6.0
-Date: Thu, 04 Dec 2025 01:08:29 +0000
-Message-ID: <467674.patch.e575c0d6e103@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] pretalx: fix typo in schedule-editor pname
+Date: Thu, 04 Dec 2025 01:08:30 +0000
+Message-ID: <467674.patch.5e32864bcf2b@nixpkgs.nixlore.dev>
 In-Reply-To: <467674@nixpkgs.nixlore.dev>
 References: <467674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467674/commits/e575c0d6e1038e5cf211a9d4991092280c1c23a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467674/commits/5e32864bcf2b345770438486e44418833b97a5bc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretalx/pretalx-media-ccc-de/compare/v1.4.1...v1.6.0
-(cherry picked from commit bc0d7b905bcea8b3718ab1a137da43a9d1105adb)
+(cherry picked from commit 37a27de2ddba31540359c2a7dfb1718ae8fd298b)
 ---
- pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/pretalx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix b/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
-index ce8225a2d3d7..1a3fd290702c 100644
---- a/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
-+++ b/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pretalx-media-ccc-de";
--  version = "1.4.1";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pretalx";
-     repo = "pretalx-media-ccc-de";
-     rev = "v${version}";
--    hash = "sha256-76hxS9cYvaRcToD8ooW0Fnp36+7n17j3UR1VD9v2zR8=";
-+    hash = "sha256-QyX/hmDom2QHiaTH0EFg2jxzochQaFQ4AOQ2vM6yofU=";
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index d47ddd8126fc..0c6079196e68 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -48,7 +48,7 @@ let
    };
  
-   build-system = [ setuptools ];
+   pretix-schedule-editor = buildNpmPackage {
+-    pname = "pretalx-schedule-editorc";
++    pname = "pretalx-schedule-editor";
+     inherit version src;
+ 
+     sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
