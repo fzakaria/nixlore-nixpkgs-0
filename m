@@ -1,15 +1,17 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The restic backup module should better scope the `forget` command
-Date: Thu, 04 Dec 2025 17:00:45 +0000
-Message-ID: <465973.c3613257734@nixpkgs.nixlore.dev>
-In-Reply-To: <465973@nixpkgs.nixlore.dev>
-References: <465973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
+Date: Thu, 04 Dec 2025 17:04:29 +0000
+Message-ID: <465963.r3541071491@nixpkgs.nixlore.dev>
+In-Reply-To: <465963@nixpkgs.nixlore.dev>
+References: <465963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465973#issuecomment-3613257734
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963#pullrequestreview-3541071491
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to make sense here, I don't see why this shouldn't work. In your case, the `--host` option wouldn't matter as these are two backups on the same host anyway, right?
+Approved.
+
+Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
