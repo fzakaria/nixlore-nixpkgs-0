@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualbox-guest: Allow using in-tree kernel modules
-Date: Thu, 04 Dec 2025 17:47:33 +0000
-Message-ID: <466002.c3613531909@nixpkgs.nixlore.dev>
-In-Reply-To: <466002@nixpkgs.nixlore.dev>
-References: <466002@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.opam-file-format:_2.1.6_=E2=86=92?= =?utf-8?q?_2.2.0?=
+Date: Thu, 04 Dec 2025 18:34:16 +0000
+Message-ID: <465888.r3541509032@nixpkgs.nixlore.dev>
+In-Reply-To: <465888@nixpkgs.nixlore.dev>
+References: <465888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466002#issuecomment-3613531909
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465888#pullrequestreview-3541509032
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #467883
+Approved.
+
+Reviewed-by: redianthus <redianthus@users.noreply.github.com>
