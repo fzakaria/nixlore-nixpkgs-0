@@ -1,54 +1,72 @@
 From: "Luke Bailey" <baileylu@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib.literalExpression: add example and properly describe function arg
-Date: Thu, 04 Dec 2025 17:08:45 +0000
-Message-ID: <467878.patch.4d2e351d55c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib.literalCode: init
+Date: Thu, 04 Dec 2025 17:08:46 +0000
+Message-ID: <467878.patch.56cee4ffd370@nixpkgs.nixlore.dev>
 In-Reply-To: <467878@nixpkgs.nixlore.dev>
 References: <467878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467878/commits/4d2e351d55c47863fd4fadafb46f63a56472faaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467878/commits/56cee4ffd37062d7598c36d064287ba86b2facd1
 X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/options.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ lib/options.nix | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index a36fc2220d21..42f451bd8674 100644
+index 42f451bd8674..e6b51fb0603e 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -672,11 +672,30 @@ rec {
-     is necessary for complex values, e.g. functions, or values that depend on
-     other values or packages.
+@@ -707,6 +707,49 @@ rec {
+         inherit text;
+       };
  
++  /**
++    For use in the `defaultText` and `example` option attributes. Causes the
++    given string to be rendered verbatim in the documentation as a code
++    block with the language bassed on the provided input tag.
++
++    If you wish to render Nix code, please see `literalExpression`.
++
 +    # Examples
 +    :::{.example}
-+    ## `literalExpression` usage example
++    ## `literalCode` usage example
 +
 +    ```nix
-+    llvmPackages = mkOption {
++    myPythonScript = mkOption {
 +      type = types.str;
 +      description = ''
-+        Version of llvm packages to use for
-+        this module
++        Example python script used by a module
 +      '';
-+      example = literalExpression ''
-+        llvmPackages = pkgs.llvmPackages_20;
++      example = literalCode "python" ''
++        print("Hello world!")
 +      '';
 +    };
 +    ```
 +
 +    :::
 +
-     # Inputs
- 
-     `text`
- 
--    : 1\. Function argument
++    # Inputs
++
++    `languageTag`
++
++    : The language tag to use when producing the code block (i.e. `js`, `rs`, etc).
++
++    `text`
++
 +    : The text to render as a Nix expression
-   */
-   literalExpression =
-     text:
++  */
++  literalCode =
++    languageTag: text:
++    lib.literalMD ''
++      ```${languageTag}
++      ${text}
++      ```
++    '';
++
+   /**
+     For use in the `defaultText` and `example` option attributes. Causes the
+     given MD text to be inserted verbatim in the documentation, for when
