@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shopify-cli: build from source
-Date: Thu, 04 Dec 2025 20:13:27 +0000
-Message-ID: <463880.rc2590434375@nixpkgs.nixlore.dev>
-In-Reply-To: <463880.patch.d1d2ecbfe4e0@nixpkgs.nixlore.dev>
-References: <463880@nixpkgs.nixlore.dev> <463880.patch.d1d2ecbfe4e0@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 20:14:22 +0000
+Message-ID: <463880.rc2590436477@nixpkgs.nixlore.dev>
+In-Reply-To: <463880.rc2590433061@nixpkgs.nixlore.dev>
+References: <463880@nixpkgs.nixlore.dev> <463880.rc2590433061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463880#discussion_r2590434375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463880#discussion_r2590436477
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sh/shopify-cli/package.nix b/pkgs/by-name/sh/shopify-cli/package.nix
 > @@ -1,31 +1,79 @@
 > [...]
+> +    makeBinaryWrapper
+> +  ];
 > +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
+> +  # workaround for https://github.com/nrwl/nx/issues/22445
+> +  buildPhase = ''
+> +    runHook preBuild
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
->    meta = {
-> -    platforms = lib.platforms.all;
+> +    faketty pnpm run bundle-for-release --disableRemoteCache=true --nxBail=true --outputStyle=static
 
-We probably want to keep unix to build it on hydra for darwin.
+It wants a TTY, piping to cat will not work. I have tried and it has failed.
