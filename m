@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8.1-unstable-2025-11-16 -> 1.8.1-unstable-2025-11-30
-Date: Thu, 04 Dec 2025 18:56:41 +0000
-Message-ID: <467770.c3613881401@nixpkgs.nixlore.dev>
-In-Reply-To: <467770@nixpkgs.nixlore.dev>
-References: <467770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
+Date: Thu, 04 Dec 2025 18:56:44 +0000
+Message-ID: <467858.rc2590216223@nixpkgs.nixlore.dev>
+In-Reply-To: <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
+References: <467858@nixpkgs.nixlore.dev> <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467770#issuecomment-3613881401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#discussion_r2590216223
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 wants to merge this PR.
+> diff --git a/pkgs/development/ocaml-modules/frama-c/default.nix b/pkgs/development/ocaml-modules/frama-c/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    mkdir -p $OCAMLFIND_DESTDIR
+> +    for p in ${framac}/lib/*
+> +    do
+> +        ln -s $p $OCAMLFIND_DESTDIR/
+> +    done
+> +  '';
+> +
+> +  meta = framac.meta;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Pandapip1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Pandapip1 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+```
