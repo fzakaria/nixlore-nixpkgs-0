@@ -1,125 +1,96 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/29] lomiri-qt6.lomiri-action-api: init at 1.2.1
-Date: Thu, 04 Dec 2025 00:36:47 +0000
-Message-ID: <467662.patch.db3a44c51fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/29] lomiri-qt6.lomiri-download-manager: init at 0.3.0
+Date: Thu, 04 Dec 2025 00:36:48 +0000
+Message-ID: <467662.patch.5c123a480dac@nixpkgs.nixlore.dev>
 In-Reply-To: <467662@nixpkgs.nixlore.dev>
 References: <467662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/db3a44c51fa22134a19f6b0735ddb9b752b2c980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662/commits/5c123a480dacaa833ae777b17f5d3fdcd1d5438a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix              |  5 +++-
- .../lomiri/qml/lomiri-action-api/default.nix  | 29 +++++++++++++++----
- 2 files changed, 28 insertions(+), 6 deletions(-)
+ pkgs/desktops/lomiri/default.nix                    |  7 ++++++-
+ .../services/lomiri-download-manager/default.nix    | 13 ++++++++++---
+ 2 files changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index 73a1559fbf32..b1ab1a8b68e5 100644
+index b1ab1a8b68e5..dc4950a8dd9e 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -28,6 +28,10 @@ let
-       lomiri-api = callPackage ./development/lomiri-api { };
- 
-       #### QML / QML-related
-+      lomiri-action-api = callPackage ./qml/lomiri-action-api {
-+        # The dependency target "qmldoc" of target "doc" does not exist.
-+        withDocumentation = !useQt6;
-+      };
+@@ -34,6 +34,12 @@ let
+       };
        lomiri-ui-extras = callPackage ./qml/lomiri-ui-extras { };
        lomiri-ui-toolkit = callPackage ./qml/lomiri-ui-toolkit { };
++
++      #### Services
++      lomiri-download-manager = callPackage ./services/lomiri-download-manager {
++        # Check for working qdoc: not found
++        withDocumentation = !useQt6;
++      };
      }
-@@ -63,7 +67,6 @@ let
-       u1db-qt = callPackage ./development/u1db-qt { };
- 
-       #### QML / QML-related
--      lomiri-action-api = callPackage ./qml/lomiri-action-api { };
-       lomiri-notifications = callPackage ./qml/lomiri-notifications { };
-       lomiri-push-qml = callPackage ./qml/lomiri-push-qml { };
-       lomiri-settings-components = callPackage ./qml/lomiri-settings-components { };
-diff --git a/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix b/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
-index 97005ae77345..e327a297e33a 100644
---- a/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
-+++ b/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
-+  fetchpatch,
-   gitUpdater,
-   testers,
-   cmake,
-@@ -13,8 +14,12 @@
+     // lib.optionalAttrs (!useQt6) {
+       #### Core Apps
+@@ -76,7 +82,6 @@ let
+       biometryd = callPackage ./services/biometryd { };
+       lomiri-content-hub = callPackage ./services/lomiri-content-hub { };
+       hfd-service = callPackage ./services/hfd-service { };
+-      lomiri-download-manager = callPackage ./services/lomiri-download-manager { };
+       lomiri-history-service = callPackage ./services/lomiri-history-service { };
+       lomiri-indicator-datetime = ayatana-indicator-datetime.override { enableLomiriFeatures = true; };
+       lomiri-indicator-network = callPackage ./services/lomiri-indicator-network { };
+diff --git a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
+index cd2dc035498a..7d73afde6502 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
+@@ -21,12 +21,16 @@
+   python3,
+   qtbase,
    qtdeclarative,
++  qtscxml,
    qttools,
    validatePkgConfig,
-+  withDocumentation ? true,
+   wrapQtAppsHook,
+   xvfb-run,
  }:
  
 +let
 +  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
 +in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-action-api";
-   version = "1.2.1";
-@@ -26,9 +31,19 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-pwHvbiUvkAi7/XgpNfgrqcp3znFKSXlAAacB2XsHQkg=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "0001-lomiri-action-api-fix-qt6-unit-tests.patch";
-+      url = "https://gitlab.com/ubports/development/core/lomiri-action-api/-/commit/8fadb3d75938403aca2dc0e9392370c0d9b45c3e.patch";
-+      hash = "sha256-qqgFgw2YY6cPEbzGKI7r4fk/CgR9NRe1ZY2HUsKLNlo=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
-+  ]
-+  ++ lib.optionals withDocumentation [
-     "doc"
-   ];
- 
-@@ -46,11 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
--    doxygen
-     pkg-config
-     qtdeclarative
--    qttools # qdoc
+   pname = "lomiri-download-manager";
+   version = "0.3.0";
+@@ -72,6 +76,9 @@ stdenv.mkDerivation (finalAttrs: {
      validatePkgConfig
+     wrapQtAppsHook
+   ]
++  ++ lib.optionals withQt6 [
++    qtscxml
 +  ]
-+  ++ lib.optionals withDocumentation [
-+    doxygen
-+    qttools # qdoc
-   ];
- 
-   buildInputs = [
-@@ -64,9 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   ++ lib.optionals withDocumentation [
+     doxygen
+     graphviz
+@@ -98,9 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
+   checkInputs = [ gtest ];
  
    cmakeFlags = [
 -    (lib.cmakeBool "ENABLE_QT6" (lib.strings.versionAtLeast qtbase.version "6"))
 +    (lib.cmakeBool "ENABLE_QT6" withQt6)
-     (lib.cmakeBool "ENABLE_TESTING" finalAttrs.finalPackage.doCheck)
--    (lib.cmakeBool "GENERATE_DOCUMENTATION" true)
-+    (lib.cmakeBool "GENERATE_DOCUMENTATION" withDocumentation)
-     # Use vendored libhud2, TODO package libhud2 separately?
-     (lib.cmakeBool "use_libhud2" false)
+     (lib.cmakeBool "ENABLE_DOC" withDocumentation)
+-    (lib.cmakeBool "ENABLE_WERROR" true)
++    (lib.cmakeBool "ENABLE_WERROR" (!withQt6))
    ];
-@@ -92,6 +109,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeTargets = [ "all" ] ++ lib.optionals withDocumentation [ "doc" ];
+@@ -129,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
      license = lib.licenses.lgpl3Only;
      teams = [ lib.teams.lomiri ];
      platforms = lib.platforms.linux;
--    pkgConfigModules = [ "lomiri-action-qt-1" ];
-+    pkgConfigModules = [
-+      "lomiri-action-qt${lib.optionalString withQt6 "6"}-1"
-+    ];
-   };
- })
+-    pkgConfigModules = [
++    pkgConfigModules = map (pc: pc + lib.optionalString withQt6 "-qt6") [
+       "ldm-common"
+       "lomiri-download-manager-client"
+       "lomiri-download-manager-common"
