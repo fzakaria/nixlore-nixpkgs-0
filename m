@@ -1,15 +1,41 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phosh-mobile-settings: 0.50.0 -> 0.51.0
-Date: Wed, 03 Dec 2025 13:59:15 +0000
-Message-ID: <462871.merged.1764770355@nixpkgs.nixlore.dev>
-In-Reply-To: <462871@nixpkgs.nixlore.dev>
-References: <462871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20251110 -> 20251124
+Date: Thu, 04 Dec 2025 00:48:01 +0000
+Message-ID: <462713.c3609430272@nixpkgs.nixlore.dev>
+In-Reply-To: <462713@nixpkgs.nixlore.dev>
+References: <462713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462871
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462713#issuecomment-3609430272
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fbc3d2b97d4938d4c60453a7044b7258d9d24af.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462713`
+Commit: `90f904c46fb65c9176b14e1e0ea2dc5cf50d754e`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
