@@ -1,19 +1,48 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.29 -> 0.0.1-alpha.31
-Date: Thu, 04 Dec 2025 21:13:16 +0000
-Message-ID: <467553.c3614342657@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 21:35:23 +0000
+Message-ID: <467553.c3614420742@nixpkgs.nixlore.dev>
 In-Reply-To: <467553@nixpkgs.nixlore.dev>
 References: <467553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467553#issuecomment-3614342657
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467553#issuecomment-3614420742
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How, odd, it appears to be this test:
-https://github.com/astral-sh/ruff/blob/fdcb5a7e731c934d2820cef74b60c16a838a9c97/crates/ty/tests/cli/python_environment.rs#L2046
+## `nixpkgs-review` result
 
-which does not do any writes, which contradicts `ExecutableFileBusy`
-https://doc.rust-lang.org/std/io/enum.ErrorKind.html#variant.ExecutableFileBusy
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467553`
+Commit: `239ccbbc0902d8ecafca7a01b660c2709416ab38`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
