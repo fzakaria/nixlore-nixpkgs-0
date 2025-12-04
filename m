@@ -1,130 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] pretalx: fix static output
-Date: Thu, 04 Dec 2025 00:57:20 +0000
-Message-ID: <467672.patch.9c47af3ce15e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] nixos/pretalx: update documentation links
+Date: Thu, 04 Dec 2025 00:57:21 +0000
+Message-ID: <467672.patch.1be5718bbd7a@nixpkgs.nixlore.dev>
 In-Reply-To: <467672@nixpkgs.nixlore.dev>
 References: <467672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/9c47af3ce15e731a99c3368be26e5d332a8150aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467672/commits/1be5718bbd7adef1313e9727765b23c40ff2ac9a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pretalx/package.nix          | 41 +++++++++++---------
- pkgs/by-name/pr/pretalx/rebuild-no-npm.patch | 21 ++++++++++
- 2 files changed, 44 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/by-name/pr/pretalx/rebuild-no-npm.patch
+ nixos/modules/services/web-apps/pretalx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index f74ea8ffd78f..57bdc356cf63 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -57,8 +57,8 @@ let
-     platforms = lib.platforms.linux;
+diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+index f7eaf8d788a9..e54a003f4877 100644
+--- a/nixos/modules/services/web-apps/pretalx.nix
++++ b/nixos/modules/services/web-apps/pretalx.nix
+@@ -299,7 +299,7 @@ in
    };
  
--  frontend = buildNpmPackage {
--    pname = "pretalx-frontend";
-+  pretix-schedule-editor = buildNpmPackage {
-+    pname = "pretalx-schedule-editorc";
-     inherit version src;
+   config = lib.mkIf cfg.enable {
+-    # https://docs.pretalx.org/administrator/installation.html
++    # https://docs.pretalx.org/administrator/installation/
  
-     sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
-@@ -67,6 +67,15 @@ let
- 
-     npmBuildScript = "build";
- 
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp dist/** $out/
-+
-+      runHook postInstall
-+    '';
-+
-     inherit meta;
-   };
- in
-@@ -80,10 +89,11 @@ python.pkgs.buildPythonApplication rec {
-     "static"
-   ];
- 
--  postPatch = ''
--    substituteInPlace src/pretalx/common/management/commands/rebuild.py \
--      --replace 'subprocess.check_call(["npm", "run", "build"], cwd=frontend_dir, env=env)' ""
--  '';
-+  patches = [
-+    # don't run npm during rebuild command, we already use a separate derivation
-+    # to build static assets
-+    ./rebuild-no-npm.patch
-+  ];
- 
-   nativeBuildInputs = [
-     gettext
-@@ -169,8 +179,8 @@ python.pkgs.buildPythonApplication rec {
-   };
- 
-   postBuild = ''
--    rm -r ./src/pretalx/frontend/schedule-editor
--    ln -s ${frontend}/lib/node_modules/@pretalx/schedule-editor ./src/pretalx/frontend/schedule-editor
-+    # link schedule-editor so it can be picked up in staticfiles lookups
-+    ln -s ${pretix-schedule-editor}/** ./src/pretalx/static/
- 
-     # Generate all static files, see https://docs.pretalx.org/administrator/commands.html#python-m-pretalx-rebuild
-     PYTHONPATH=$PYTHONPATH:./src python -m pretalx rebuild
-@@ -180,19 +190,14 @@ python.pkgs.buildPythonApplication rec {
-     mkdir -p $out/bin
-     cp ./src/manage.py $out/bin/pretalx-manage
- 
--    # The processed source files are in the static output, except for fonts, which are duplicated.
--    # See <https://github.com/pretalx/pretalx/issues/1585> for more details.
--    find $out/${python.sitePackages}/pretalx/static \
--      -mindepth 1 \
--      -not -path "$out/${python.sitePackages}/pretalx/static/fonts*" \
--      -delete
--
--    # Copy generated static files into dedicated output
-+    # Copy and merge static files
-     mkdir -p $static
-     cp -r ./src/static.dist/** $static/
-+    cp -r ${pretix-schedule-editor}/** $static/
- 
--    # Copy frontend files
--    ln -s ${frontend}/lib/node_modules/@pretalx/schedule-editor/dist/* $static
-+    # And link them into the package for staticfiles lookups
-+    rm -rf $out/${python.sitePackages}/pretalx/static
-+    ln -s $static/ $out/${python.sitePackages}/pretalx/static
-   '';
- 
-   preCheck = ''
-diff --git a/pkgs/by-name/pr/pretalx/rebuild-no-npm.patch b/pkgs/by-name/pr/pretalx/rebuild-no-npm.patch
-new file mode 100644
-index 000000000000..579a630cda5f
---- /dev/null
-+++ b/pkgs/by-name/pr/pretalx/rebuild-no-npm.patch
-@@ -0,0 +1,21 @@
-+diff --git a/src/pretalx/common/management/commands/rebuild.py b/src/pretalx/common/management/commands/rebuild.py
-+index 45c83aab3..8c8c1e590 100644
-+--- a/src/pretalx/common/management/commands/rebuild.py
-++++ b/src/pretalx/common/management/commands/rebuild.py
-+@@ -45,16 +45,6 @@ def handle(self, *args, **options):
-+         call_command(
-+             "collectstatic", verbosity=silent, interactive=False, clear=options["clear"]
-+         )
-+-        with override_settings(VITE_IGNORE=True):
-+-            frontend_dir = (
-+-                Path(__file__).parent.parent.parent.parent / "frontend/schedule-editor/"
-+-            )
-+-            env = os.environ.copy()
-+-            env["OUT_DIR"] = str(settings.STATIC_ROOT)
-+-            env["BASE_URL"] = settings.STATIC_URL
-+-            if options["npm_install"] or not (frontend_dir / "node_modules").exists():
-+-                subprocess.check_call(["npm", "ci"], cwd=frontend_dir)
-+-            subprocess.check_call(["npm", "run", "build"], cwd=frontend_dir, env=env)
-+ 
-+         # This fails if we don't have db access, which is fine
-+         with suppress(Exception):
+     environment.systemPackages = [
+       (pkgs.writeScriptBin "pretalx-manage" ''
+@@ -331,7 +331,7 @@ in
+         recommendedTlsSettings = lib.mkDefault true;
+         upstreams.pretalx.servers."unix:/run/pretalx/pretalx.sock" = { };
+         virtualHosts.${cfg.nginx.domain} = {
+-          # https://docs.pretalx.org/administrator/installation.html#step-7-ssl
++          # https://docs.pretalx.org/administrator/installation/#step-8-reverse-proxy
+           extraConfig = ''
+             more_set_headers "Referrer-Policy: same-origin";
+             more_set_headers "X-Content-Type-Options: nosniff";
