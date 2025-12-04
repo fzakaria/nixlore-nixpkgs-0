@@ -1,22 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracker: init at 0.1.15
-Date: Thu, 04 Dec 2025 22:39:17 +0000
-Message-ID: <467625.rc2590830304@nixpkgs.nixlore.dev>
-In-Reply-To: <467625.rc2587663402@nixpkgs.nixlore.dev>
-References: <467625@nixpkgs.nixlore.dev> <467625.rc2587663402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.setuptools-rust: fix cross build for all `setuptools-rust` based packages
+Date: Thu, 04 Dec 2025 22:43:20 +0000
+Message-ID: <467817.c3614618843@nixpkgs.nixlore.dev>
+In-Reply-To: <467817@nixpkgs.nixlore.dev>
+References: <467817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467625#discussion_r2590830304
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467817#issuecomment-3614618843
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1580,7 +1580,6 @@ mapAliases {
->    tomcat_connectors = throw "'tomcat_connectors' has been renamed to/replaced by 'apacheHttpdPackages.mod_jk'"; # Converted to throw 2025-10-27
->    tooling-language-server = deputy; # Added 2025-06-22
->    tor-browser-bundle-bin = throw "'tor-browser-bundle-bin' has been renamed to/replaced by 'tor-browser'"; # Converted to throw 2025-10-27
-> -  tracker = throw "'tracker' has been renamed to/replaced by 'tinysparql'"; # Converted to throw 2025-10-27
-
-It's not a particularly urgent package so I can just keep this PR open until it's suitable.
+Commit messages should probably start with `python3Packages.setuptools-rust:`
