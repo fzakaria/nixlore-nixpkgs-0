@@ -1,59 +1,67 @@
-From: "KevinGimbel" <KevinGimbel@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mktoc: init at 4.0.0
-Date: Thu, 04 Dec 2025 10:23:32 +0000
-Message-ID: <467797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaidan: fix compatibility with qt 6.10
+Date: Thu, 04 Dec 2025 10:23:33 +0000
+Message-ID: <467792.c3611354758@nixpkgs.nixlore.dev>
+In-Reply-To: <467792@nixpkgs.nixlore.dev>
+References: <467792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467797
-X-GitHub-Login: KevinGimbel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467792#issuecomment-3611354758
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+## `nixpkgs-review` result
 
-Added a new package, `mktoc` to nixpkgs. The code can be found here [KevinGimbel/mktoc](https://github.com/KevinGimbel/mktoc).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-It's a CLI to generate table of content blocks in Markdown files.
+Command: `nixpkgs-review pr 467792`
+Commit: [`66442e912dbc9d21505e3a94228e22a174371f76`](https://github.com/NixOS/nixpkgs/commit/66442e912dbc9d21505e3a94228e22a174371f76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66442e912dbc9d21505e3a94228e22a174371f76..pull/467792/head))
+Merge: [`bd0ca2f74a62aa3593502e5d5a5c2dbf2f7a897f`](https://github.com/NixOS/nixpkgs/commit/bd0ca2f74a62aa3593502e5d5a5c2dbf2f7a897f)
 
-The last release has been a bit but I plan to work on this tool again, and would like to have it in nixpkgs as I've just switched to using nix and darwin-nix.
+Logs: https://github.com/imincik/nixpkgs-review-gha/actions/runs/19925358610
 
-This is my first time contributing to nixpkgs, if there's anything I could do different or better please let me know! :)
+Download packages from cache:
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-467792-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://imincik-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  imincik-nixpkgs-review-gha.cachix.org-1:vbkvABMrxmQ+ObRDwmF2qaLIEhGHdbF4MwXtOPU8Jmk=
+  ' \
+  /nix/store/5gw9wpghvdprzv1vpwdyya9zrxvshfbl-kaidan-0.13.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-467792-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://imincik-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  imincik-nixpkgs-review-gha.cachix.org-1:vbkvABMrxmQ+ObRDwmF2qaLIEhGHdbF4MwXtOPU8Jmk=
+  ' \
+  /nix/store/14xdsdc9j1si3bxnz501msfdyr44jm8m-kaidan-0.13.0
+```
+---
+### `x86_64-linux`
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+  :white_check_mark: 1 package built:
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+- kaidan
 
 ---
+### `aarch64-linux`
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+  :white_check_mark: 1 package built:
+
+- kaidan
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467797
-base-commit: ea0f7d8df94d2f857d629763809112b74613b8cd
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
