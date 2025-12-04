@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ansible-lint: build_failure: outdated dependency - ansible-compat>=25.8.0 not satisfied by version 25.1.5
-Date: Thu, 04 Dec 2025 10:31:02 +0000
-Message-ID: <460422.closed.1764844262@nixpkgs.nixlore.dev>
-In-Reply-To: <460422@nixpkgs.nixlore.dev>
-References: <460422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qxmpp: 1.11.3 -> 1.12.0
+Date: Thu, 04 Dec 2025 10:34:37 +0000
+Message-ID: <460354.r3539251062@nixpkgs.nixlore.dev>
+In-Reply-To: <460354@nixpkgs.nixlore.dev>
+References: <460354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460422
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460354#pullrequestreview-3539251062
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
