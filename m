@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-xai: 1.0.0 -> 1.1.0
-Date: Thu, 04 Dec 2025 19:15:59 +0000
-Message-ID: <467717.r3541680252@nixpkgs.nixlore.dev>
-In-Reply-To: <467717@nixpkgs.nixlore.dev>
-References: <467717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.goblint-cil: init at 2.0.6
+Date: Thu, 04 Dec 2025 19:16:50 +0000
+Message-ID: <467888.c3613957207@nixpkgs.nixlore.dev>
+In-Reply-To: <467888@nixpkgs.nixlore.dev>
+References: <467888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467717#pullrequestreview-3541680252
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467888#issuecomment-3613957207
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+any reason why we are not following the latest release?
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+https://github.com/goblint/cil/releases/tag/2.0.9
