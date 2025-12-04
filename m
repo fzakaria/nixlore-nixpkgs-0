@@ -1,34 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.29 -> 0.0.1-alpha.31
-Date: Thu, 04 Dec 2025 11:41:54 +0000
-Message-ID: <467553.c3611760957@nixpkgs.nixlore.dev>
-In-Reply-To: <467553@nixpkgs.nixlore.dev>
-References: <467553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
+Date: Thu, 04 Dec 2025 11:49:52 +0000
+Message-ID: <467550.c3611804998@nixpkgs.nixlore.dev>
+In-Reply-To: <467550@nixpkgs.nixlore.dev>
+References: <467550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467553#issuecomment-3611760957
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#issuecomment-3611804998
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> 2\. Added `platforms = lib.platforms.linux` to `http2-tls` since tls_2_1_12 doesn't build on darwin
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467553`
-Commit: `239ccbbc0902d8ecafca7a01b660c2709416ab38`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+Sorry, I still don't understand why we're restricting the platform at all, especially when it's only a *dependency* that's failing to build. That's not how `meta.platforms` is used in Nixpkgs. We should either just ignore that failure or fix `tls` on darwin or mark `tls` as broken on darwin (but we're lacking the infrastructure to the latter in automated fashion for haskell packages, so I'd rather not).
