@@ -1,21 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] easyeffects: 8.0.4 -> 8.0.5
-Date: Thu, 04 Dec 2025 02:16:41 +0000
-Message-ID: <467695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyeffects: 8.0.4 -> 8.0.5
+Date: Thu, 04 Dec 2025 02:16:42 +0000
+Message-ID: <467695.patch.b6a725f6fbd2@nixpkgs.nixlore.dev>
+In-Reply-To: <467695@nixpkgs.nixlore.dev>
+References: <467695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467695/commits/b6a725f6fbd2c7b45612570d78f2438d1378b1db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465214.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 45eda102d6f897e5137792b5bac28c1e30bba480)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467695
-base-commit: 76a53f8fce5735993195a1b6ae95e386f3a3aaf8
+ pkgs/by-name/ea/easyeffects/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
+index 1ab29004708f..f2159494594b 100644
+--- a/pkgs/by-name/ea/easyeffects/package.nix
++++ b/pkgs/by-name/ea/easyeffects/package.nix
+@@ -61,13 +61,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "easyeffects";
+-  version = "8.0.4";
++  version = "8.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "easyeffects";
+     tag = "v${version}";
+-    hash = "sha256-K2oPY38SF8Xkg6uAh1xi8T380EwM7AWKDmLeYU0p2SQ=";
++    hash = "sha256-LBF8P512XeawlSgOz6AV03Q3ZGTwn+Gnqwh0xU0WEz4=";
+   };
+ 
+   patches = [ ./qmlmodule-fix.patch ];
