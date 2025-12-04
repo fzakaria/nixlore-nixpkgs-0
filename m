@@ -1,15 +1,19 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.6.7 -> 1.7.1
-Date: Thu, 04 Dec 2025 15:02:33 +0000
-Message-ID: <467836.c3612682146@nixpkgs.nixlore.dev>
-In-Reply-To: <467836@nixpkgs.nixlore.dev>
-References: <467836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: use cmake build
+Date: Thu, 04 Dec 2025 15:02:43 +0000
+Message-ID: <467837.r3540471173@nixpkgs.nixlore.dev>
+In-Reply-To: <467837@nixpkgs.nixlore.dev>
+References: <467837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467836#issuecomment-3612682146
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467837#pullrequestreview-3540471173
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Goodbye Meson, you will be missed...
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
