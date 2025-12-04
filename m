@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.gnocchiclient: init at 7.2.0
-Date: Thu, 04 Dec 2025 00:12:14 +0000
-Message-ID: <466847.rc2586991248@nixpkgs.nixlore.dev>
-In-Reply-To: <466847.patch.d542a8b0e4ba@nixpkgs.nixlore.dev>
-References: <466847@nixpkgs.nixlore.dev> <466847.patch.d542a8b0e4ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.local-audio-yomichan: 0-unstable-2025-04-26 -> 0-unstable-2025-08-07
+Date: Thu, 04 Dec 2025 00:17:03 +0000
+Message-ID: <467004.c3609367438@nixpkgs.nixlore.dev>
+In-Reply-To: <467004@nixpkgs.nixlore.dev>
+References: <467004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466847#discussion_r2586991248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467004#issuecomment-3609367438
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
-> @@ -84,6 +85,7 @@ buildPythonPackage rec {
->        python-aodhclient
->        python-barbicanclient
->        python-designateclient
-> +      python-gnocchiclient
-
-Not sure if that is what we want as gnocchi seems to be not an official openstack service.
+@NixOS/nixpkgs-merge-bot merge
