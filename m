@@ -1,41 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.28.0 -> 1.28.1
-Date: Thu, 04 Dec 2025 01:43:07 +0000
-Message-ID: <467687.patch.5753320cb476@nixpkgs.nixlore.dev>
-In-Reply-To: <467687@nixpkgs.nixlore.dev>
-References: <467687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 142.0.7444.175-1 -> 143.0.7499.40-1
+Date: Thu, 04 Dec 2025 01:44:40 +0000
+Message-ID: <467681.r3537554495@nixpkgs.nixlore.dev>
+In-Reply-To: <467681@nixpkgs.nixlore.dev>
+References: <467681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467687/commits/5753320cb4765d82c8bfaa37d8edd3a228677471
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467681#pullrequestreview-3537554495
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/istioctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/is/istioctl/package.nix b/pkgs/by-name/is/istioctl/package.nix
-index 73323b9e8595..d8809050d70d 100644
---- a/pkgs/by-name/is/istioctl/package.nix
-+++ b/pkgs/by-name/is/istioctl/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.28.0";
-+  version = "1.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    hash = "sha256-NLARp5Gw04UosyLw3TkEmtvSLKa+tYp4s60UKvcJOgw=";
-+    hash = "sha256-Klew+aFwF4KmOud6GLqZ+H7HyydFGFa7oX79r7/ylGs=";
-   };
--  vendorHash = "sha256-ge9aR3ZYOJaYp0D1UWzzg40nXlwM/Sl1Ep+u1CmdSV8=";
-+  vendorHash = "sha256-Cv7wG8ws/wuMOT1JQFNemfNYxcJrcN0H+srQC2xNbMA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/ki1idgmxc576w75n7mfl49gdrcdv148w-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467681`
+Commit: `47c7a57a23954d93a142d0279f8b3dc5847df4dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
