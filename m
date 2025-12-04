@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovn: 25.09.0 -> 25.09.1
-Date: Thu, 04 Dec 2025 02:05:15 +0000
-Message-ID: <466293.c3609646130@nixpkgs.nixlore.dev>
-In-Reply-To: <466293@nixpkgs.nixlore.dev>
-References: <466293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2025.11.11-5 -> 2025.11.26-5
+Date: Thu, 04 Dec 2025 02:23:30 +0000
+Message-ID: <466502.merged.1764815010@nixpkgs.nixlore.dev>
+In-Reply-To: <466502@nixpkgs.nixlore.dev>
+References: <466502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466293#issuecomment-3609646130
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466502
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter I am not investigating. If you have a chance, please go ahead.
+Merged into master as 1279dd0ac00fd7377eed9e0124f4c50938f52218.
