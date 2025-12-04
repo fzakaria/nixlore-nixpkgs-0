@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
-Date: Wed, 03 Dec 2025 22:53:19 +0000
-Message-ID: <467550.c3609177948@nixpkgs.nixlore.dev>
-In-Reply-To: <467550@nixpkgs.nixlore.dev>
-References: <467550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] htb-toolkit: 0-unstable-2025-03-15 -> 0-unstable-2025-08-12
+Date: Thu, 04 Dec 2025 03:10:34 +0000
+Message-ID: <467555.r3537770707@nixpkgs.nixlore.dev>
+In-Reply-To: <467555@nixpkgs.nixlore.dev>
+References: <467555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#issuecomment-3609177948
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467555#pullrequestreview-3537770707
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added linux as supported platform.
+Approved.
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
