@@ -1,15 +1,18 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "nemonical" <nemonical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-lc: 1.56.0 -> 1.61.0
-Date: Thu, 27 Nov 2025 21:08:21 +0000
-Message-ID: <442548.closed.1764277701@nixpkgs.nixlore.dev>
-In-Reply-To: <442548@nixpkgs.nixlore.dev>
-References: <442548@nixpkgs.nixlore.dev>
+Subject: Re: nixos/freenet: cannot load Sone plugin
+Date: Thu, 04 Dec 2025 16:10:49 +0000
+Message-ID: <442067.c3613005496@nixpkgs.nixlore.dev>
+In-Reply-To: <442067@nixpkgs.nixlore.dev>
+References: <442067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442548
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442067#issuecomment-3613005496
+X-GitHub-Login: nemonical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are you working on this? I feel like you're not and if that's the case, I'd like to know.
+Thanks
+
+P.S. From my very cursory googling, it looks like the problem is with the dependencies being different than what the plugin was compiled against or something. I know basically nothing about the java ecosystem though, so I'm kinda stuck there.
