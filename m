@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.1 -> 4.0.2
 Date: Thu, 04 Dec 2025 16:06:42 +0000
-Message-ID: <465313.c3612986164@nixpkgs.nixlore.dev>
+Message-ID: <465313.closed.1764864402@nixpkgs.nixlore.dev>
 In-Reply-To: <465313@nixpkgs.nixlore.dev>
 References: <465313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465313#issuecomment-3612986164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465313
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#467813
+Closed without merging.
