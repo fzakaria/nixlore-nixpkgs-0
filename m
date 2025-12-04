@@ -1,28 +1,17 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.14.7 -> 0.14.8
-Date: Thu, 04 Dec 2025 21:11:12 +0000
-Message-ID: <467915.c3614335786@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 21:11:17 +0000
+Message-ID: <467915.r3542107836@nixpkgs.nixlore.dev>
 In-Reply-To: <467915@nixpkgs.nixlore.dev>
 References: <467915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467915#issuecomment-3614335786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467915#pullrequestreview-3542107836
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467915 --package ruff --package ruff.tests`
-Commit: `c05e604b8eda061d964e843ea4fa832412c87569`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ruff
-- ruff.tests.nixos-test-driver-busybox
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
