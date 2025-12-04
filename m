@@ -1,55 +1,34 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Patrizio Bekerle" <patrizio@bekerle.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qownnotes: fix tests
-Date: Thu, 04 Dec 2025 12:46:50 +0000
-Message-ID: <467822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qownnotes: fix tests
+Date: Thu, 04 Dec 2025 12:46:51 +0000
+Message-ID: <467822.patch.00b5822d8014@nixpkgs.nixlore.dev>
+In-Reply-To: <467822@nixpkgs.nixlore.dev>
+References: <467822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467822/commits/00b5822d8014d954ceed7fc6a3a28064bfaed1a5
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix tests, because OCR again stopped to detect a string.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Patrizio Bekerle <patrizio@bekerle.com>
 ---
+ nixos/tests/qownnotes.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467822
-base-commit: ea0f7d8df94d2f857d629763809112b74613b8cd
+diff --git a/nixos/tests/qownnotes.nix b/nixos/tests/qownnotes.nix
+index aafdd080be70..28ca9a949090 100644
+--- a/nixos/tests/qownnotes.nix
++++ b/nixos/tests/qownnotes.nix
+@@ -55,8 +55,8 @@
+           machine.wait_for_text("Nextcloud")
+           machine.send_key("ret")
+ 
+-          # OCR can't detect "App metric" anymore, so we will wait for another text
+-          machine.wait_for_text("Open network settings")
++          # OCR can't detect "App metric" or "Open network settings" anymore, so we will wait for another text
++          machine.wait_for_text("usage data")
+           machine.send_key("ret")
+ 
+           # Doesn't work for non-root
