@@ -1,24 +1,23 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: r2modman: hide "update available" banner
-Date: Thu, 04 Dec 2025 23:48:50 +0000
-Message-ID: <467682.c3614763537@nixpkgs.nixlore.dev>
-In-Reply-To: <467682@nixpkgs.nixlore.dev>
-References: <467682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix nix-env eval in cross
+Date: Thu, 04 Dec 2025 23:49:07 +0000
+Message-ID: <467887.rc2590961094@nixpkgs.nixlore.dev>
+In-Reply-To: <467887.patch.d613d20a1303@nixpkgs.nixlore.dev>
+References: <467887@nixpkgs.nixlore.dev> <467887.patch.d613d20a1303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467682#issuecomment-3614763537
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467887#discussion_r2590961094
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it only gets called in there, for now at least. It might be kind of fragile to patch out the whole function in case the function gets changed, but looks like we could also just do:
+> diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
+> @@ -123,7 +123,7 @@ let
+>          UUID4Tiny
+>          XMLSimple
+>          YAML
+> -        (nix.libs.nix-perl-bindings or nix.perl-bindings)
+> +        (nix.libs.nix-perl-bindings or nix.perl-bindings or null)
 
-```patch
-onMounted(async () => {
-    router = getCurrentInstance()!.proxy.$router;
-    launchParametersModel.value = settings.value.getContext().gameSpecific.launchParameters;
--   isManagerUpdateAvailable();
-})
-```
-so it never gets updated from the default false value. I'm not sure if that's better than the html way though
+I don't like this, but making it throw here breaks evaluation.  I haven't really wrapped my head around why that is, when aliases typically throw.  Is it because it's throwing during instantiation and not during the meta check?
