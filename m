@@ -1,27 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Wed, 03 Dec 2025 22:18:12 +0000
-Message-ID: <444137.rc2586793427@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.rc2392991398@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.rc2392991398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.79.3 -> 2.81.10
+Date: Thu, 04 Dec 2025 17:50:12 +0000
+Message-ID: <444337.c3613545383@nixpkgs.nixlore.dev>
+In-Reply-To: <444337@nixpkgs.nixlore.dev>
+References: <444337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2586793427
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444337#issuecomment-3613545383
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/librepods.nix b/nixos/modules/programs/librepods.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +        description = ''
-> +          Whether to configure system to enable librepods.
-> +          To grant access to a user, it must be part of librepods group:
-> +          `users.users.alice.extraGroups = ["librepods"];`
-> +        '';
-> +      };
-> +      package = lib.mkPackageOption pkgs "librepods" { };
-> +      extraPackages = lib.mkOption {
+@mdaniels5757 The current nixpkgs-review-gha logs, say that github cannot find github, because of DNS issues: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/19938265904/job/57169056765#step:6:643
 
-I just saw that I already remove the package option.
+The links you provided, (https://hydra.nixos.org/build/313318701 and https://hydra.nixos.org/build/313318699) are about the current faust version, 2.79.3, as far as I can tell.
