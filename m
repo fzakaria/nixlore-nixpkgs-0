@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocstrings-python: 2.0.0 -> 2.0.1
-Date: Thu, 04 Dec 2025 09:34:38 +0000
-Message-ID: <467759.merged.1764840878@nixpkgs.nixlore.dev>
-In-Reply-To: <467759@nixpkgs.nixlore.dev>
-References: <467759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/niri: move nautilus to dbus package
+Date: Thu, 04 Dec 2025 09:34:55 +0000
+Message-ID: <467785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467759
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467785
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d08d94d6a947554fa9eb924d4b87bea386a37db4.
+Bot-based backport to `release-25.11`, triggered by a label in #467769.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467785
+base-commit: c97c47f2bac4fa59e2cbdeba289686ae615f8ed4
