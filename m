@@ -1,50 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.14.7 -> 0.14.8
-Date: Thu, 04 Dec 2025 21:55:45 +0000
-Message-ID: <467915.c3614481178@nixpkgs.nixlore.dev>
-In-Reply-To: <467915@nixpkgs.nixlore.dev>
-References: <467915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ty: 0.0.1-alpha.28 -> 0.0.1-alpha.29
+Date: Thu, 04 Dec 2025 21:56:24 +0000
+Message-ID: <467934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467915#issuecomment-3614481178
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467934
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #466533.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 467915 --package ruff --package ruff.tests`
-Commit: `c05e604b8eda061d964e843ea4fa832412c87569`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ruff
-- ruff.tests.nixos-test-driver-busybox
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ruff
-- ruff.tests.nixos-test-driver-busybox
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ruff
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ruff
+GitHub: https://github.com/NixOS/nixpkgs/pull/467934
+base-commit: 77e2319b4114312eeeebfbc72bed0ae7fccfb112
