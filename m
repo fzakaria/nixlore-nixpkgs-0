@@ -1,27 +1,27 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libguestfs-appliance-nixos: init
-Date: Thu, 04 Dec 2025 23:52:15 +0000
-Message-ID: <467947.rc2590966584@nixpkgs.nixlore.dev>
-In-Reply-To: <467947.patch.858dfc327299@nixpkgs.nixlore.dev>
-References: <467947@nixpkgs.nixlore.dev> <467947.patch.858dfc327299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-cpp: 2.43.0 -> 2.44.0
+Date: Thu, 04 Dec 2025 23:53:30 +0000
+Message-ID: <467916.c3614771502@nixpkgs.nixlore.dev>
+In-Reply-To: <467916@nixpkgs.nixlore.dev>
+References: <467916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467947#discussion_r2590966584
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467916#issuecomment-3614771502
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix b/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix
-> @@ -0,0 +1,246 @@
-> [...]
-> +  supermin2 = supermin.overrideAttrs (previousAttrs: {
-> +    patches = [
-> +      # Fixes /lib/modules/
-> +      (fetchpatch {
-> +        url = "https://github.com/libguestfs/supermin/commit/8effa5a686037ba3c2f8c97753f398b73cc54881.patch";
-> +        hash = "sha256-urOdAUtjybXrp/6Me/5oHjFTGOxSESplh9E4oJ0c5l4=";
-> +      })
-> +    ];
+## `nixpkgs-review` result
 
-The `fetchpatch` can be removed when https://github.com/NixOS/nixpkgs/pull/466914 gets merged
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467916 --package google-cloud-cpp`
+Commit: `bf7b5d5ccf20c26ba3680be1698ae4177c620782`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-cloud-cpp
