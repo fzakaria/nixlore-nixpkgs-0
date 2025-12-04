@@ -1,88 +1,112 @@
 From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.country-list: init at 1.1.0
-Date: Thu, 04 Dec 2025 06:54:37 +0000
-Message-ID: <467747.patch.c1672895058a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.mypyllant: init at 0.9.8
+Date: Thu, 04 Dec 2025 06:54:38 +0000
+Message-ID: <467747.patch.75c24d4ef07d@nixpkgs.nixlore.dev>
 In-Reply-To: <467747@nixpkgs.nixlore.dev>
 References: <467747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747/commits/c1672895058a84d9f1e7724bf4cef42c1303affe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747/commits/75c24d4ef07def81a288b697221bfbf40bb0c53e
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/country-list/default.nix   | 49 +++++++++++++++++++
+ .../python-modules/mypyllant/default.nix      | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/country-list/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mypyllant/default.nix
 
-diff --git a/pkgs/development/python-modules/country-list/default.nix b/pkgs/development/python-modules/country-list/default.nix
+diff --git a/pkgs/development/python-modules/mypyllant/default.nix b/pkgs/development/python-modules/mypyllant/default.nix
 new file mode 100644
-index 000000000000..8e4ee9ab6d95
+index 000000000000..77f1f0c9980f
 --- /dev/null
-+++ b/pkgs/development/python-modules/country-list/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/mypyllant/default.nix
+@@ -0,0 +1,73 @@
 +{
-+  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  lib,
 +
 +  # build-system
-+  poetry-core,
++  hatch-vcs,
++  hatchling,
++
++  # dependencies
++  aiohttp,
++  pydantic,
 +
 +  # tests
++  aioresponses,
++  country-list,
++  freezegun,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytest-mock,
++  pytest-xdist,
 +  pytestCheckHook,
++  pyyaml,
++  requests,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "country-list";
-+  version = "1.1.0";
++  pname = "mypyllant";
++  version = "0.9.8";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "bulv1ne";
-+    repo = "country_list";
++    owner = "signalkraft";
++    repo = "myPyllant";
 +    tag = "v${version}";
-+    hash = "sha256-jG2AC8c6mgWjHVBX7XW021PLPliLTwEBkN6+HSecfL4=";
-+    fetchSubmodules = true;
++    hash = "sha256-eneAFJ4xRL8EKj8Act/YcW7Gx0B85u0g3LTWPlI/B/0=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = [
++    aiohttp
++    pydantic
 +  ];
 +
 +  nativeCheckInputs = [
++    aioresponses
++    country-list
++    freezegun
++    pytest-asyncio
++    pytest-cov-stub
++    pytest-mock
++    pytest-xdist
 +    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests.py"
++    pyyaml
++    requests
 +  ];
 +
 +  pythonImportsCheck = [
-+    "country_list"
++    "myPyllant"
 +  ];
 +
 +  meta = {
-+    description = "List of all countries with names and ISO 3166-1 codes in all languages";
-+    homepage = "https://github.com/bulv1ne/country_list";
-+    changelog = "https://github.com/bulv1ne/country_list/blob/${src.tag}/CHANGELOG.md";
++    description = "Python library to interact with the API behind the myVAILLANT app";
++    homepage = "https://github.com/signalkraft/myPyllant";
++    changelog = "https://github.com/signalkraft/myPyllant/releases/tag/${src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ urbas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4bbc973724f6..1affacb053db 100644
+index 1affacb053db..8cc15e7f89b4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3136,6 +3136,8 @@ self: super: with self; {
+@@ -10433,6 +10433,8 @@ self: super: with self; {
  
-   cot = callPackage ../development/python-modules/cot { inherit (pkgs) qemu; };
+   mypy-protobuf = callPackage ../development/python-modules/mypy-protobuf { };
  
-+  country-list = callPackage ../development/python-modules/country-list { };
++  mypyllant = callPackage ../development/python-modules/mypyllant { };
 +
-   countryguess = callPackage ../development/python-modules/countryguess { };
+   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
  
-   courlan = callPackage ../development/python-modules/courlan { };
+   mysqlclient = callPackage ../development/python-modules/mysqlclient { };
