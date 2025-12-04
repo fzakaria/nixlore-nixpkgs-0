@@ -1,15 +1,17 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.anki-quizlet-importer-extended: 2025.03.13 -> 2025.09.28
-Date: Thu, 04 Dec 2025 23:06:18 +0000
-Message-ID: <467874.c3614678938@nixpkgs.nixlore.dev>
-In-Reply-To: <467874@nixpkgs.nixlore.dev>
-References: <467874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stevia: init at 0.51.0
+Date: Thu, 04 Dec 2025 23:10:40 +0000
+Message-ID: <467590.c3614688845@nixpkgs.nixlore.dev>
+In-Reply-To: <467590@nixpkgs.nixlore.dev>
+References: <467590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467874#issuecomment-3614678938
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467590#issuecomment-3614688845
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> @ArmelClo Yes, IMO it should be backported, can you just test that 25.11 indeed does not work as expected?
+
+As of 25.11 no, because Gnome was starting Squeekboard automatically but now this feature is removed.
