@@ -1,38 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redumper: 665 -> 666
-Date: Thu, 04 Dec 2025 05:18:10 +0000
-Message-ID: <467733.patch.7f3436f2ef8d@nixpkgs.nixlore.dev>
-In-Reply-To: <467733@nixpkgs.nixlore.dev>
-References: <467733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.52.1 -> 0.52.2
+Date: Thu, 04 Dec 2025 05:24:48 +0000
+Message-ID: <467721.c3610263094@nixpkgs.nixlore.dev>
+In-Reply-To: <467721@nixpkgs.nixlore.dev>
+References: <467721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467733/commits/7f3436f2ef8d1f574135240c32415d93a5ef5ad0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467721#issuecomment-3610263094
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redumper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
-index 0588bf4cd8ba..5fc933afcd26 100644
---- a/pkgs/by-name/re/redumper/package.nix
-+++ b/pkgs/by-name/re/redumper/package.nix
-@@ -9,13 +9,13 @@
- # redumper is using C++ modules, this requires latest C++20 compiler and build tools
- llvmPackages.libcxxStdenv.mkDerivation (finalAttrs: {
-   pname = "redumper";
--  version = "665";
-+  version = "666";
- 
-   src = fetchFromGitHub {
-     owner = "superg";
-     repo = "redumper";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-eKoQuQD2Z2WzcyZNf/MloEoAH8SlwbKihCPON2Sj1NY=";
-+    hash = "sha256-B5c7ISlQhLBsRYcoCG18uLWkeODJUDGoRAd9n8EejNA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467721`
+Commit: `69d2cc5942a70fe00f9796f69e325ca0f3f10444`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+- hyprpanel
+- hyprshade
+- hyprshade.dist
+- hyprshell
+- hyprshot
+- nwg-panel
+- nwg-panel.dist
+- xdg-desktop-portal-hyprland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+- hyprpanel
+- hyprshade
+- hyprshade.dist
+- hyprshell
+- hyprshot
+- nwg-panel
+- nwg-panel.dist
+- xdg-desktop-portal-hyprland
