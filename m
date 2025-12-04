@@ -1,53 +1,19 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.84.141 -> 1.85.111
-Date: Thu, 04 Dec 2025 03:26:27 +0000
-Message-ID: <467716.patch.0a4a94427916@nixpkgs.nixlore.dev>
-In-Reply-To: <467716@nixpkgs.nixlore.dev>
-References: <467716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] singularity: 4.3.3 -> 4.3.4
+Date: Thu, 04 Dec 2025 03:26:36 +0000
+Message-ID: <467702.r3537812766@nixpkgs.nixlore.dev>
+In-Reply-To: <467702@nixpkgs.nixlore.dev>
+References: <467702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467716/commits/0a4a94427916d6f13ccbfc190209154c89d646d9
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467702#pullrequestreview-3537812766
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.app/t/release-channel-1-85-111/646480
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index 4774de09fa63..e9707cb6561a 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.84.141";
-+  version = "1.85.111";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-hB+sy+jeI+c2EE6nty2awmKmNRCldQ98JtjNh9eXVxQ=";
-+      hash = "sha256-qBxlZ4xgjRb2zWrbwd+HKJXWoJxk4OICQtvutoNME00=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-Pp/jZmu6vTMJctVYGUeRZYhzWc2LS9jC4Niz9cPvkoE=";
-+      hash = "sha256-+Lz9Bv2Llc2twk0QzHmozxhsJzdlTKAakY/j2NaF7a0=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-Y/r8rFog2lyqBSBgqI1dIOsHZHTF2W8YckCJPFJ5mzc=";
-+      hash = "sha256-39/nuKXnsslcVhy4i/YN4XEor5csMk2Ej1hsygChjXo=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-GDr1U40jT5nJscmqotluA/Wln/v9UnPVJoy2ViWAy+A=";
-+      hash = "sha256-us6FnZZ980SnGW+1fNSajRgAUxhBQA2dcM+iKb8TWaE=";
-     };
-   };
- 
+The test image runs successfully on x86_64-linux.
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
