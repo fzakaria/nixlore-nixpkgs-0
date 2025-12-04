@@ -1,69 +1,23 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] COSMIC beta 9
-Date: Thu, 04 Dec 2025 06:23:32 +0000
-Message-ID: <467552.c3610502170@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 06:29:05 +0000
+Message-ID: <467552.c3610516367@nixpkgs.nixlore.dev>
 In-Reply-To: <467552@nixpkgs.nixlore.dev>
 References: <467552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467552#issuecomment-3610502170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467552#issuecomment-3610516367
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+$ uname -a
+Linux build01 6.12.60 #1-NixOS SMP PREEMPT_DYNAMIC Mon Dec  1 10:43:41 UTC 2025 x86_64 GNU/Linux
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467552`
-Commit: `357b08f8ad2f235d851dbcfe1ebc1b80c2755cf8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 43 packages built:
-
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-- examine
-- forecast
-- libcosmicAppHook
-- nixpkgs-manual
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
+$ nix build /home/thefossguy/.cache/nixpkgs-review/pr-467552/nixpkgs#nixosTests.{cosmic,cosmic-autologin,cosmic-autologin-noxwayland,cosmic-noxwayland} && realpath result*
+/nix/store/67rjmxaypq6iw80xcgflc29fqnyfzxi4-vm-test-run-cosmic
+/nix/store/hg5lk2bdfs7cvya28qxsksiwnnnds7zi-vm-test-run-cosmic-autologin
+/nix/store/92v90rcx60frhzcj1hkiipw7kn3c28wk-vm-test-run-cosmic-autologin-noxwayland
+/nix/store/apl29nyka3d9gqhx9hlmcsy9qwq5r7hj-vm-test-run-cosmic-noxwayland
