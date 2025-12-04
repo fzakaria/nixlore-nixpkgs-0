@@ -1,58 +1,273 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libguestfs-appliance-nixos: init
-Date: Thu, 04 Dec 2025 23:50:50 +0000
-Message-ID: <467947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libguestfs-appliance-nixos: init at 1.56.2
+Date: Thu, 04 Dec 2025 23:50:51 +0000
+Message-ID: <467947.patch.e577d2c4bee4@nixpkgs.nixlore.dev>
+In-Reply-To: <467947@nixpkgs.nixlore.dev>
+References: <467947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467947/commits/e577d2c4bee49f0aaf570aa9dfde6d5fa31903be
 X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to #381224 and #465581 but unlike the latter does uses the upstream projects image builder `supermin` (with a workaround).
-
-Does not to use NixOS module system and instead presents a mostly FHS compatible environment for `guestfsd`.
-In that regard it is also close in spirit to `pkgs.dockerTools.*` since the appliance will also not run systemd.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../li/libguestfs-appliance-nixos/package.nix | 248 ++++++++++++++++++
+ 1 file changed, 248 insertions(+)
+ create mode 100644 pkgs/by-name/li/libguestfs-appliance-nixos/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467947
-base-commit: cdb8c179814573fc0e72082eff64d55bc20a7217
+diff --git a/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix b/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix
+new file mode 100644
+index 000000000000..b641f583c358
+--- /dev/null
++++ b/pkgs/by-name/li/libguestfs-appliance-nixos/package.nix
+@@ -0,0 +1,248 @@
++{
++  lib,
++  writeTextFile,
++  writeScript,
++  supermin,
++  fetchpatch,
++  fakeroot,
++  stdenvNoCC,
++  buildEnv,
++  runCommand,
++  closureInfo,
++  buildFHSEnv,
++
++  linux,
++  libguestfs,
++
++  bash,
++  coreutils,
++  gnugrep,
++  util-linux,
++  kmod,
++  file,
++  xz,
++  zstd,
++  ntfs3g,
++  fuse3,
++  fuse,
++  gnutar,
++  gnused,
++  mdadm,
++  findutils,
++  iproute2,
++  cdrkit,
++  gptfdisk,
++  mtools,
++  parted,
++  gawk,
++  cpio,
++  bzip2,
++  acl,
++  attr,
++  lvm2,
++  dosfstools,
++  e2fsprogs,
++  exfatprogs,
++  xfsprogs,
++  btrfs-progs,
++  lzop,
++  procps,
++  lsof,
++  libxml2,
++  binutils,
++  diffutils,
++  iputils,
++  curl,
++  dhcpcd,
++  eudev,
++  fakeNss,
++  dockerTools,
++
++  superminExtraArgs ? "--verbose",
++  appliancePackages ? [
++    libguestfs.guestfsd
++    bash
++    coreutils
++    gnugrep
++    util-linux
++    iputils
++    curl
++    dhcpcd
++    kmod
++    file
++    xz
++    zstd
++    ntfs3g
++    fuse3
++    fuse
++    gnutar
++    gnused
++    mdadm
++    findutils
++    iproute2
++    cdrkit
++    gptfdisk
++    mtools
++    parted
++    gawk
++    cpio
++    bzip2
++    acl
++    attr
++    lvm2
++    dosfstools
++    e2fsprogs
++    exfatprogs
++    xfsprogs
++    btrfs-progs
++    lzop
++    procps
++    lsof
++    libxml2
++    binutils
++    diffutils
++    eudev
++    fakeNss
++    dockerTools.caCertificates
++  ],
++  extraAppliancePackages ? [ ],
++}:
++let
++  stub-pacman = writeTextFile {
++    name = "stub-pacman";
++    text = ''
++      #!/bin/sh
++      exit 0
++    '';
++    executable = true;
++    destination = "/bin/pacman";
++  };
++  supermin2 = supermin.overrideAttrs (previousAttrs: {
++    buildInputs = previousAttrs.buildInputs ++ [
++      stub-pacman
++      fakeroot
++    ];
++  });
++
++  appliancePackageEnv = buildEnv {
++    name = "appliance-nixosEnv";
++    paths = appliancePackages ++ extraAppliancePackages;
++  };
++
++  applianceInit =
++    runCommand "init"
++      {
++        nativeBuildInputs = [ gnutar ];
++      }
++      ''
++        tar -xOf ${libguestfs.src} --wildcards '*/appliance/init' > $out
++        chmod +x $out
++      '';
++
++  applianceRootfsLayout = runCommand "appliance-rootfs-layout" { } ''
++    mkdir -p $out/{dev,proc,sys,tmp}
++
++    pushd $out
++      # avoid supermin quirk where it would follow FHS bin symlink chain
++      ln -s .${appliancePackageEnv}/bin ./bin
++      ln -s .${appliancePackageEnv}/bin ./sbin
++    popd
++
++    cp ${applianceInit} $out/init
++
++    # must re-create /lib symlink chain 1:1 like they are inside the FHSEnv
++    mkdir -p $out/usr/lib64/
++    ln -sr $out/usr/lib64/ $out/usr/lib
++    ln -sr $out/usr/lib $out/lib
++
++    mkdir -p $out/var/lib/
++    mkdir -p $out/var/run/
++    mkdir -p $out/run
++    mkdir -p $out/etc/udev
++
++    cp -rL ${appliancePackageEnv}/etc/. $out/etc/
++    rmdir $out/etc/udev/rules.d
++    ln -s ../../${eudev}/var/lib/udev/rules.d $out/etc/udev/rules.d
++  '';
++
++  applianceRootfsTarball = runCommand "appliance-rootfs-tarball.tar.gz" { } ''
++    ${fakeroot}/bin/fakeroot tar -czvf $out -C ${applianceRootfsLayout}/ .
++  '';
++
++  applianceSuperminInputs =
++    runCommand "appliance-supermin-inputs"
++      {
++        nativeBuildInputs = [
++          findutils
++          gnutar
++        ];
++      }
++      ''
++        mkdir -p $out
++        export closureInfo=${closureInfo { rootPaths = [ appliancePackageEnv ]; }}
++        echo "Processing closure from: $closureInfo"
++
++        echo "Generating hostfiles list..."
++        xargs -I % find % -type f < $closureInfo/store-paths > $out/hostfiles
++
++        echo "Generating symlinks list..."
++        xargs -I % find % -type l < $closureInfo/store-paths > ./symlinks.list
++        echo "Packing symlinks into tarball..."
++        tar -czf $out/symlinks.tar.gz --no-recursion -T ./symlinks.list
++      '';
++
++  applianceFHS = (
++    buildFHSEnv {
++      name = "appliance-fhs-builder";
++      targetPkgs = p: [
++        (writeTextFile {
++          name = "arch-release";
++          text = "";
++          destination = "/etc/arch-release";
++        })
++        stub-pacman
++        supermin2
++        p.fakeroot
++        p.cpio
++        p.gnutar
++      ];
++      runScript = writeScript "build_appliance.sh" ''
++        mkdir input
++        export SUPERMIN_KERNEL=${linux}/bzImage
++        export SUPERMIN_MODULES=${linux.modules}/lib/modules/${linux.version}/
++
++        ln -s ${applianceRootfsTarball} ./input/base.tar.gz
++        ln -s ${applianceSuperminInputs}/hostfiles ./input/hostfiles
++        ln -s ${applianceSuperminInputs}/symlinks.tar.gz ./input/symlinks.tar.gz
++
++        fakeroot supermin --build ${superminExtraArgs} input/ -f ext2 -o ./build/
++      '';
++    }
++  );
++in
++stdenvNoCC.mkDerivation {
++  name = "libguestfs-appliance-nixos";
++  version = libguestfs.version;
++
++  phases = [
++    "buildPhase"
++    "installPhase"
++  ];
++
++  buildPhase = ''
++    ${applianceFHS}/bin/${applianceFHS.name}
++  '';
++
++  installPhase = ''
++    mv ./build/ $out
++    echo "NixOS based appliance" > $out/README.fixed
++  '';
++
++  meta = {
++    description = "A fixed appliance for libguestfs to use, built from NixOS";
++    platforms = lib.platforms.linux;
++    hydraPlatforms = [ ];
++    maintainers = with lib.maintainers; [ lukts30 ];
++    license = lib.licenses.free;
++  };
++}
