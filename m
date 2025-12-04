@@ -1,19 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gst-python: fix installCheckPhase
-Date: Thu, 04 Dec 2025 00:17:21 +0000
-Message-ID: <466937.r3537397148@nixpkgs.nixlore.dev>
-In-Reply-To: <466937@nixpkgs.nixlore.dev>
-References: <466937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade-unstable: 3.2.9-unstable-2025-11-24 -> 3.2.9-unstable-2025-12-01
+Date: Thu, 04 Dec 2025 00:19:05 +0000
+Message-ID: <467025.r3537399611@nixpkgs.nixlore.dev>
+In-Reply-To: <467025@nixpkgs.nixlore.dev>
+References: <467025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466937#pullrequestreview-3537397148
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467025#pullrequestreview-3537399611
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
