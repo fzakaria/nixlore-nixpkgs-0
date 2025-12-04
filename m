@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] podman: use `systemdMinimal`, {crun,conmon}: minor cleanup
-Date: Thu, 04 Dec 2025 02:32:02 +0000
-Message-ID: <462533.c3609748118@nixpkgs.nixlore.dev>
-In-Reply-To: <462533@nixpkgs.nixlore.dev>
-References: <462533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaghettikart: 0-unstable-2025-08-07 -> 0.9.9.1-unstable-2025-11-14
+Date: Thu, 04 Dec 2025 03:03:23 +0000
+Message-ID: <462324.c3609832164@nixpkgs.nixlore.dev>
+In-Reply-To: <462324@nixpkgs.nixlore.dev>
+References: <462324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462533#issuecomment-3609748118
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462324#issuecomment-3609832164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I succeeded in running nixpkgs-review before the rebase, but now, it's no longer possible, it's way too time consuming.
+Successfully created backport PR for `release-25.11`:
+- #467709
