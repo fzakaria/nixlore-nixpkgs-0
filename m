@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaidan: 0.13.0 -> 0.13.0-unstable-2025-12-03
-Date: Thu, 04 Dec 2025 16:57:18 +0000
-Message-ID: <467794.c3613239545@nixpkgs.nixlore.dev>
-In-Reply-To: <467794@nixpkgs.nixlore.dev>
-References: <467794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
+Date: Thu, 04 Dec 2025 16:58:57 +0000
+Message-ID: <467858.c3613247814@nixpkgs.nixlore.dev>
+In-Reply-To: <467858@nixpkgs.nixlore.dev>
+References: <467858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467794#issuecomment-3613239545
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#issuecomment-3613247814
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Yes, fixing the `framac` package is certainly the right thing to do, but it’s a longer process.
