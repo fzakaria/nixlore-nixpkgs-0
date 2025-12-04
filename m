@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimir: 3.0.1 -> 3.0.2
-Date: Thu, 04 Dec 2025 14:26:56 +0000
-Message-ID: <467838.patch.378d0f3313be@nixpkgs.nixlore.dev>
-In-Reply-To: <467838@nixpkgs.nixlore.dev>
-References: <467838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-25.11] pretalx: 2025.2.0 -> 2025.2.1
+Date: Thu, 04 Dec 2025 14:32:20 +0000
+Message-ID: <467674.rc2589322968@nixpkgs.nixlore.dev>
+In-Reply-To: <467674.rc2589119267@nixpkgs.nixlore.dev>
+References: <467674@nixpkgs.nixlore.dev> <467674.rc2589119267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467838/commits/378d0f3313be5fb5f9183087ace34885d28f1e60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467674#discussion_r2589322968
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mimir/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+> @@ -220,8 +234,8 @@ in
+>              };
+>              static = lib.mkOption {
+>                type = lib.types.path;
+> -              default = "${cfg.package.static}/";
+> -              defaultText = lib.literalExpression "\${config.services.pretalx.package}.static}/";
+> +              default = "${finalPackage.static}/";
 
-diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
-index ebc6e2bfead3..c2e42872e1aa 100644
---- a/pkgs/by-name/mi/mimir/package.nix
-+++ b/pkgs/by-name/mi/mimir/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "mimir";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     rev = "mimir-${finalAttrs.version}";
-     owner = "grafana";
-     repo = "mimir";
--    hash = "sha256-tYGzU/sn6KLLetDmAyph5u8bCocmfF4ZysTkOCSVf+U=";
-+    hash = "sha256-8dym3E6VinpExE4A+ekbhiQ+Zhwvue6/s1mAhBkwPMU=";
-   };
- 
-   vendorHash = null;
+Yeah, it bloated the pythonEnv expression too much for my taste and nil didn't immediately catch it. That's when I inherited it to toplevel.
