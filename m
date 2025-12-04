@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-25.11] pretalx: 2025.2.0 -> 2025.2.1
-Date: Thu, 04 Dec 2025 14:47:18 +0000
-Message-ID: <467674.merged.1764859638@nixpkgs.nixlore.dev>
-In-Reply-To: <467674@nixpkgs.nixlore.dev>
-References: <467674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaidan: 0.13.0 -> 0.13.0-unstable-2025-12-03
+Date: Thu, 04 Dec 2025 14:49:49 +0000
+Message-ID: <467794.r3540410171@nixpkgs.nixlore.dev>
+In-Reply-To: <467794@nixpkgs.nixlore.dev>
+References: <467794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467674
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467794#pullrequestreview-3540410171
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9c77636d04de21f3b1f76a902c886dc237027100.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
