@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.anki-connect: 25.9.6.0 -> 25.11.9.0
-Date: Thu, 04 Dec 2025 00:44:22 +0000
-Message-ID: <467143.merged.1764809062@nixpkgs.nixlore.dev>
-In-Reply-To: <467143@nixpkgs.nixlore.dev>
-References: <467143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 2.54.0 -> 2.55.0
+Date: Thu, 04 Dec 2025 01:34:02 +0000
+Message-ID: <467226.merged.1764812042@nixpkgs.nixlore.dev>
+In-Reply-To: <467226@nixpkgs.nixlore.dev>
+References: <467226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467143
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467226
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d304d39a71351e8caef0a7f9fdabf2065a6d0601.
+Merged into master as 91e9c6c7a32c33645facf1ad203ab57b3e3bb61b.
