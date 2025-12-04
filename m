@@ -1,80 +1,37 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/virtualisation/podman: fix broken evaluation
-Date: Thu, 04 Dec 2025 20:32:06 +0000
-Message-ID: <467918.patch.4bf849b1f3e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/virtualisation/podman: fix negated logic
+Date: Thu, 04 Dec 2025 20:32:07 +0000
+Message-ID: <467918.patch.2d293c04dbf0@nixpkgs.nixlore.dev>
 In-Reply-To: <467918@nixpkgs.nixlore.dev>
 References: <467918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467918/commits/4bf849b1f3e6a266b618d95cfa6eedae8ac7ae2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467918/commits/2d293c04dbf01072867bb4540bc00a72c66fd5eb
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- The following error occurs when building:
+- !stdenv.buildPlatform.canExecute stdenv.hostPlatform is incorrect.
 
-error: A definition for option `environment.systemPackages."[definition 8-entry 2]"' is not of type `package'. Definition values:
-  - In `/nix/store/dgp9wmspgm6zhl66f0c81rvg3v7wwbsb-source/nixos/modules/virtualisation/podman/default.nix':
-    ''
-      /nix/store/yyspp8pf5fhpx17wb2ndrhdd7y5kqb4g-podman-docker-compat-5.7.0export HOME=$(mktemp -d) # work around `docker <cmd>`
-        installShellCompletion --cmd docker \
-          --bash <($out/bin/docker completion bash) \
-          --zsh <($out/bin/docker completion zsh) \
-
-- This error occurs because the string is being concatenated to the output
-  of the function evaluation of `pkgs.runCommand` instead of being
-  concatenated to the string input of the function.
-
-- Tested locally and the build works again.
+- Example: buildPlatform = x86_64, hostPlatform = aarch64, x86_64 cannot
+  execute (without emulation) aarch64 so this results in !false, which
+  is true. This means that the optional string is inserted and x86_64
+  will try to run aarch64 docker.
 ---
- .../modules/virtualisation/podman/default.nix | 36 ++++++++++---------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+ nixos/modules/virtualisation/podman/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-index 5f01142b4a13..df5d3e27acfb 100644
+index df5d3e27acfb..21a0e083d871 100644
 --- a/nixos/modules/virtualisation/podman/default.nix
 +++ b/nixos/modules/virtualisation/podman/default.nix
-@@ -24,23 +24,25 @@ let
-         inherit (cfg.package) meta;
-         preferLocalBuild = true;
-       }
--      ''
--        mkdir -p $out/bin
--        ln -s ${cfg.package}/bin/podman $out/bin/docker
--
--        mkdir -p $man/share/man/man1
--        for f in ${cfg.package.man}/share/man/man1/*; do
--          basename=$(basename $f | sed s/podman/docker/g)
--          ln -s $f $man/share/man/man1/$basename
--        done
--      ''
--    + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--      export HOME=$(mktemp -d) # work around `docker <cmd>`
--      installShellCompletion --cmd docker \
--        --bash <($out/bin/docker completion bash) \
--        --zsh <($out/bin/docker completion zsh) \
--        --fish <($out/bin/docker completion fish)
--    '';
-+      (
-+        ''
-+          mkdir -p $out/bin
-+          ln -s ${cfg.package}/bin/podman $out/bin/docker
-+
-+          mkdir -p $man/share/man/man1
-+          for f in ${cfg.package.man}/share/man/man1/*; do
-+            basename=$(basename $f | sed s/podman/docker/g)
-+            ln -s $f $man/share/man/man1/$basename
-+          done
-+        ''
-+        + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+          export HOME=$(mktemp -d) # work around `docker <cmd>`
-+          installShellCompletion --cmd docker \
-+            --bash <($out/bin/docker completion bash) \
-+            --zsh <($out/bin/docker completion zsh) \
-+            --fish <($out/bin/docker completion fish)
-+        ''
-+      );
- 
- in
- {
+@@ -35,7 +35,7 @@ let
+             ln -s $f $man/share/man/man1/$basename
+           done
+         ''
+-        + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++        + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+           export HOME=$(mktemp -d) # work around `docker <cmd>`
+           installShellCompletion --cmd docker \
+             --bash <($out/bin/docker completion bash) \
