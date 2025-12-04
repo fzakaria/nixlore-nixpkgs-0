@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtrx: 8.5.3 -> 8.7.0
-Date: Wed, 03 Dec 2025 00:37:21 +0000
-Message-ID: <459951.merged.1764722241@nixpkgs.nixlore.dev>
-In-Reply-To: <459951@nixpkgs.nixlore.dev>
-References: <459951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_21: 21.1.2 -> 21.1.7
+Date: Thu, 04 Dec 2025 02:12:32 +0000
+Message-ID: <459683.c3609679913@nixpkgs.nixlore.dev>
+In-Reply-To: <459683@nixpkgs.nixlore.dev>
+References: <459683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459951
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459683#issuecomment-3609679913
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9980b44a48544ae01409aa4bfaf8b3d45752838a.
+> FYI LLVM 21.1.7 releases in a couple days here - https://discourse.llvm.org/t/llvm-21-1-6-released/88895
+
+updated
