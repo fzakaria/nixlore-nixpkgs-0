@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscalesd: 0.3.0 -> 0.4.0
-Date: Thu, 04 Dec 2025 13:46:30 +0000
-Message-ID: <467010.merged.1764855990@nixpkgs.nixlore.dev>
-In-Reply-To: <467010@nixpkgs.nixlore.dev>
-References: <467010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 25.10.3.100-stable -> 25.11.1.558-stable
+Date: Thu, 04 Dec 2025 14:12:42 +0000
+Message-ID: <466994.c3612460408@nixpkgs.nixlore.dev>
+In-Reply-To: <466994@nixpkgs.nixlore.dev>
+References: <466994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466994#issuecomment-3612460408
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4bcbdebac0a89785a19af1ed3c8827e54934421.
+@misuzu @thevar1able Do we want to backport everything to stable (here meaning `25.11`)? Or just `-lts` bumps?
