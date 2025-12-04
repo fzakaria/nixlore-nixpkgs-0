@@ -1,52 +1,48 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] easyeffects: add wrapGAppsNoGuiHook
-Date: Thu, 04 Dec 2025 02:39:00 +0000
-Message-ID: <467700.patch.68c06c873e71@nixpkgs.nixlore.dev>
-In-Reply-To: <467700@nixpkgs.nixlore.dev>
-References: <467700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams-for-linux: add msteams scheme handler
+Date: Thu, 04 Dec 2025 02:39:28 +0000
+Message-ID: <467701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467700/commits/68c06c873e712f7fe67cf7ad9945a2398e793968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467701
+X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9a5d8e86e3496dc4dfe9c604abf3757b6447702)
----
- pkgs/by-name/ea/easyeffects/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Add handler for `msteams://` links to the desktop entry for `teams-for-linux`. This allows opening meeting links directly in the app.
 
-diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
-index 1a6ff1d46b00..ebd59cc7ca31 100644
---- a/pkgs/by-name/ea/easyeffects/package.nix
-+++ b/pkgs/by-name/ea/easyeffects/package.nix
-@@ -36,6 +36,7 @@
-   webrtc-audio-processing,
-   zam-plugins,
-   zita-convolver,
-+  wrapGAppsNoGuiHook,
- }:
- 
- let
-@@ -78,9 +79,12 @@ stdenv.mkDerivation rec {
-     intltool
-     ninja
-     pkg-config
-+    wrapGAppsNoGuiHook
-     wrapQtAppsHook
-   ];
- 
-+  dontWrapGApps = true;
-+
-   buildInputs = [
-     appstream-qt
-     breeze
-@@ -135,6 +139,7 @@ stdenv.mkDerivation rec {
-     in
-     ''
-       qtWrapperArgs+=(
-+        "''${gappsWrapperArgs[@]}"
-         --set LV2_PATH "${lib.makeSearchPath "lib/lv2" lv2Plugins}"
-         --set LADSPA_PATH "${lib.makeSearchPath "lib/ladspa" ladspaPlugins}"
-       )
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467701
+base-commit: fc4739ffd7353b8bebd38c43d1d7760c013ab563
