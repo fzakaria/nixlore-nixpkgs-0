@@ -1,57 +1,88 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.80.1 -> 7.81.0
-Date: Thu, 04 Dec 2025 14:51:19 +0000
-Message-ID: <467840.patch.e199137f7b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <467840@nixpkgs.nixlore.dev>
-References: <467840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: use cmake build
+Date: Thu, 04 Dec 2025 14:52:10 +0000
+Message-ID: <467837.c3612635194@nixpkgs.nixlore.dev>
+In-Reply-To: <467837@nixpkgs.nixlore.dev>
+References: <467837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467840/commits/e199137f7b1e69b3e303569c27f3f4561071d9af
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467837#issuecomment-3612635194
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 50417fb2f942..7d6063b28799 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -52,13 +52,13 @@ let
-     '';
-   });
- 
--  version = "7.80.1";
-+  version = "7.81.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-q4eRrMXYu1jVi1/gcFrEcwhmwtiEv2JOepyxf0wTPws=";
-+    hash = "sha256-Ulv4/VZxsMAFKsNshVDdWjqGg4FzazvWdXGohwlyKs4=";
-   };
- 
-   sticker-creator = stdenv.mkDerivation (finalAttrs: {
-@@ -134,15 +134,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fetcherVersion = 1;
-     hash =
-       if withAppleEmojis then
--        "sha256-7zw9qmnQt5NYRKI4bLCM5Hg0d/6kVKovy1k8CpZ/1R8="
-+        "sha256-aNef+j0Kw8ERa1KKerGFi1+14U7YEclHThGIjkmQQow="
-       else
--        "sha256-Mya7v0uhjP4GVyD412SMiQ8/YHaq99fDIjGHCJOIWxY=";
-+        "sha256-n5wvPqYCqKGC8ApUJ7K7OSwOHJq1rEivXiowK+HzN8M=";
-   };
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     SIGNAL_ENV = "production";
--    SOURCE_DATE_EPOCH = 1764091164;
-+    SOURCE_DATE_EPOCH = 1764799973;
-   };
- 
-   preBuild = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467837`
+Commit: `e24484cc9ac4353690d67ac44a2dc1904d2e66b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+- hyprpanel
+- hyprshade
+- hyprshade.dist
+- hyprshell
+- hyprshot
+- nwg-panel
+- nwg-panel.dist
+- xdg-desktop-portal-hyprland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+- hyprpanel
+- hyprshade
+- hyprshade.dist
+- hyprshell
+- hyprshot
+- nwg-panel
+- nwg-panel.dist
+- xdg-desktop-portal-hyprland
