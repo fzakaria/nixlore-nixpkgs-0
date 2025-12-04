@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
-Date: Thu, 04 Dec 2025 11:49:52 +0000
-Message-ID: <467550.c3611804998@nixpkgs.nixlore.dev>
-In-Reply-To: <467550@nixpkgs.nixlore.dev>
-References: <467550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC beta 9
+Date: Thu, 04 Dec 2025 14:01:28 +0000
+Message-ID: <467552.r3540194519@nixpkgs.nixlore.dev>
+In-Reply-To: <467552@nixpkgs.nixlore.dev>
+References: <467552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#issuecomment-3611804998
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467552#pullrequestreview-3540194519
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2\. Added `platforms = lib.platforms.linux` to `http2-tls` since tls_2_1_12 doesn't build on darwin
+Approved.
 
-Sorry, I still don't understand why we're restricting the platform at all, especially when it's only a *dependency* that's failing to build. That's not how `meta.platforms` is used in Nixpkgs. We should either just ignore that failure or fix `tls` on darwin or mark `tls` as broken on darwin (but we're lacking the infrastructure to the latter in automated fashion for haskell packages, so I'd rather not).
+Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>
