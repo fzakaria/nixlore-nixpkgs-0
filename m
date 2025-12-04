@@ -1,39 +1,21 @@
-From: "William Brockhus" <pickeringw@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: add msteams scheme handler
-Date: Thu, 04 Dec 2025 02:39:29 +0000
-Message-ID: <467701.patch.6013f9b77126@nixpkgs.nixlore.dev>
-In-Reply-To: <467701@nixpkgs.nixlore.dev>
-References: <467701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] singularity: 4.3.3 -> 4.3.4
+Date: Thu, 04 Dec 2025 02:42:17 +0000
+Message-ID: <467702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467701/commits/6013f9b7712628571e1360dc58e7a31c22558340
-X-GitHub-Login: YodaDaCoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467702
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #452195.
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 6b9657d642c7..b357bbdd77a0 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -106,7 +106,7 @@ buildNpmPackage rec {
-   desktopItems = [
-     (makeDesktopItem {
-       name = "teams-for-linux";
--      exec = "teams-for-linux";
-+      exec = "teams-for-linux %U";
-       icon = "teams-for-linux";
-       desktopName = "Microsoft Teams for Linux";
-       comment = meta.description;
-@@ -115,6 +115,7 @@ buildNpmPackage rec {
-         "InstantMessaging"
-         "Chat"
-       ];
-+      mimeTypes = [ "x-scheme-handler/msteams" ];
-     })
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467702
+base-commit: 552f8e0cae8c2fa1f1e9db50fe8c7016c0103b98
