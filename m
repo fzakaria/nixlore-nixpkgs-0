@@ -1,31 +1,54 @@
 From: "Luke Bailey" <baileylu@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos-render-docs: tag `literalExpression` code blocks with `nix` correctly
-Date: Thu, 04 Dec 2025 17:08:44 +0000
-Message-ID: <467878.patch.7c7abab0c482@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib.literalExpression: add example and properly describe function arg
+Date: Thu, 04 Dec 2025 17:08:45 +0000
+Message-ID: <467878.patch.4d2e351d55c4@nixpkgs.nixlore.dev>
 In-Reply-To: <467878@nixpkgs.nixlore.dev>
 References: <467878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467878/commits/7c7abab0c482a25e5edb4618602f6519b98f638e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467878/commits/4d2e351d55c47863fd4fadafb46f63a56472faaf
 X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nixos-render-docs/src/nixos_render_docs/options.py       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/options.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
-index 75fbeadce1d0..9e337e6b1082 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
-@@ -97,7 +97,7 @@ class BaseConverter(Converter[md.TR], Generic[md.TR]):
-         if lit := option_is(option, key, 'literalMD'):
-             return [ self._render(f"*{key.capitalize()}:*\n{lit['text']}") ]
-         elif lit := option_is(option, key, 'literalExpression'):
--            code = md_make_code(lit['text'])
-+            code = md_make_code(lit['text'], info="nix")
-             return [ self._render(f"*{key.capitalize()}:*\n{code}") ]
-         elif key in option:
-             raise Exception(f"{key} has unrecognized type", option[key])
+diff --git a/lib/options.nix b/lib/options.nix
+index a36fc2220d21..42f451bd8674 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -672,11 +672,30 @@ rec {
+     is necessary for complex values, e.g. functions, or values that depend on
+     other values or packages.
+ 
++    # Examples
++    :::{.example}
++    ## `literalExpression` usage example
++
++    ```nix
++    llvmPackages = mkOption {
++      type = types.str;
++      description = ''
++        Version of llvm packages to use for
++        this module
++      '';
++      example = literalExpression ''
++        llvmPackages = pkgs.llvmPackages_20;
++      '';
++    };
++    ```
++
++    :::
++
+     # Inputs
+ 
+     `text`
+ 
+-    : 1\. Function argument
++    : The text to render as a Nix expression
+   */
+   literalExpression =
+     text:
