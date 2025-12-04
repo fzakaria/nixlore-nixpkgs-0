@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.allure-python-commons: 2.15.3 -> 2.16.0
-Date: Wed, 03 Dec 2025 23:59:59 +0000
-Message-ID: <467651.patch.97ef41fbfc34@nixpkgs.nixlore.dev>
-In-Reply-To: <467651@nixpkgs.nixlore.dev>
-References: <467651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-format: migrate to by-name
+Date: Thu, 04 Dec 2025 00:02:51 +0000
+Message-ID: <467640.c3609337403@nixpkgs.nixlore.dev>
+In-Reply-To: <467640@nixpkgs.nixlore.dev>
+References: <467640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467651/commits/97ef41fbfc344354a43768c2342590f83c6d83e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467640#issuecomment-3609337403
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/allure-python-commons/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/allure-python-commons/default.nix b/pkgs/development/python-modules/allure-python-commons/default.nix
-index 4c842c893d4b..d9b2eb31186c 100644
---- a/pkgs/development/python-modules/allure-python-commons/default.nix
-+++ b/pkgs/development/python-modules/allure-python-commons/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "allure-python-commons";
--  version = "2.15.3";
-+  version = "2.16.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "allure_python_commons";
-     inherit version;
--    hash = "sha256-tCqW1gdvsyPJ5DZF37hMBXT2utCg4AXZJWQBXNFy1WQ=";
-+    hash = "sha256-7NySuv6gdLq5a18sTrMQCCU0AYj1rs5giugOztcJs28=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 467640`
+Commit: [`eff08feb684ab9bf044ffb09aaebe977acfb3341`](https://github.com/NixOS/nixpkgs/commit/eff08feb684ab9bf044ffb09aaebe977acfb3341) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eff08feb684ab9bf044ffb09aaebe977acfb3341..pull/467640/head))
+Merge: [`a049ad21bb90ce5ffd8c226509ccae0a0b36e90d`](https://github.com/NixOS/nixpkgs/commit/a049ad21bb90ce5ffd8c226509ccae0a0b36e90d)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/19912666152
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cmake-format
+- cmake-format.dist
+- cmake-language-server
+- cmake-language-server.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cmake-format
+- cmake-format.dist
+- cmake-language-server
+- cmake-language-server.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- cmake-format
+- cmake-format.dist
+- cmake-language-server
+- cmake-language-server.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- cmake-format
+- cmake-format.dist
+- cmake-language-server
+- cmake-language-server.dist
