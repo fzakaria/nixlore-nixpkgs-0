@@ -1,37 +1,39 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaidan: 0.13.0 -> 0.13.0-unstable-2025-12-03
-Date: Thu, 04 Dec 2025 11:05:34 +0000
-Message-ID: <467794.c3611567931@nixpkgs.nixlore.dev>
-In-Reply-To: <467794@nixpkgs.nixlore.dev>
-References: <467794@nixpkgs.nixlore.dev>
+Subject: Discussion about auto-updating packages
+Date: Thu, 04 Dec 2025 11:14:34 +0000
+Message-ID: <467806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467794#issuecomment-3611567931
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467806
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Following up on #453831 my first thought was this process of adding the auto-update metadata can be automated.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+It's easy to,
+- Search for files in `://pkgs` that don't mention `passthru.updateScript`.
+- Add `passthru.updateScript = nix-update-script { };` right before `meta`.
+- Verify it works by just using the update script and having the hash change.
 
-Command: `nixpkgs-review pr 467794`
-Commit: [`62855685cfd558d981df5ee385e90f519f53bdd8`](https://github.com/NixOS/nixpkgs/commit/62855685cfd558d981df5ee385e90f519f53bdd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62855685cfd558d981df5ee385e90f519f53bdd8..pull/467794/head))
-Merge: [`f9bdcfd6c41debd3e505effda5146ebe1ed17b61`](https://github.com/NixOS/nixpkgs/commit/f9bdcfd6c41debd3e505effda5146ebe1ed17b61)
+However, while this can be scripted or brute-forced by burning glacier-melting tokens, it's also kind of silly that the way forward is adding some default stub everywhere.
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19926135268
+What if `stdenv.mkDerivation`'s  `src` attribute specified how to auto-update it?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kaidan
+Then, sources using `fetchFromGitHub` and their siblings would have a reasonable default update without requiring [`nix-update`](https://github.com/Mic92/nix-update) to be too smart about trying to handle everything.
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+When thinking about a single fetch source it makes no sense to specify an auto-updating mechanism, but in practice we want the source for something to also tell us how to keep it up-to-date. The unnatural case would be to have a source that won't require any updates, and it makes more sense to have to explicitly say so with a non-default opt-out for updates.
 
-- kaidan
+
+I have absolutely no clue what it'd take to make thins change though.
+
+
+### Opinion requested
+
+- @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/467806
