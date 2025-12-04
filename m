@@ -1,15 +1,20 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Tchekda" <Tchekda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.9-unstable-2025-11-24 -> 3.2.9-unstable-2025-12-01
-Date: Thu, 04 Dec 2025 00:19:35 +0000
-Message-ID: <467025.c3609372690@nixpkgs.nixlore.dev>
-In-Reply-To: <467025@nixpkgs.nixlore.dev>
-References: <467025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fritzing: fix strict types
+Date: Thu, 04 Dec 2025 00:29:16 +0000
+Message-ID: <466619.r3537416202@nixpkgs.nixlore.dev>
+In-Reply-To: <466619@nixpkgs.nixlore.dev>
+References: <466619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467025#issuecomment-3609372690
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466619#pullrequestreview-3537416202
+X-GitHub-Login: Tchekda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Works as expected
+Needed to fix 25.11 release stream for fritzing
+
+Reviewed-by: Tchekda <Tchekda@users.noreply.github.com>
