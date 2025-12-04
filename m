@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkbcomp: 1.4.7 -> 1.5.0 (security)
-Date: Thu, 04 Dec 2025 14:19:06 +0000
-Message-ID: <467766.c3612488582@nixpkgs.nixlore.dev>
-In-Reply-To: <467766@nixpkgs.nixlore.dev>
-References: <467766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pretalx: fix typo in schedule-editor pname; nixos/pretalx: use finalPackage consistently
+Date: Thu, 04 Dec 2025 14:20:00 +0000
+Message-ID: <467830.merged.1764858000@nixpkgs.nixlore.dev>
+In-Reply-To: <467830@nixpkgs.nixlore.dev>
+References: <467830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467766#issuecomment-3612488582
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467830
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I don't think so.  This should get backported to `staging-25.11`, too.  And either one or the other should start building within a day or so.
+Merged into master as 0e249da4a8a8f85012dc76fbb7a70d915053f76b.
