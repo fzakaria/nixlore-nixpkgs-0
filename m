@@ -1,19 +1,17 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: crashes in libgallium on aarch64-linux
-Date: Thu, 04 Dec 2025 07:36:40 +0000
-Message-ID: <466417.c3610697591@nixpkgs.nixlore.dev>
-In-Reply-To: <466417@nixpkgs.nixlore.dev>
-References: <466417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gbinder-python: 1.1.2 -> 1.3.0, waydroid: 1.5.4 -> 1.6.0, nixos/waydroid: fix systemd service
+Date: Thu, 04 Dec 2025 07:41:05 +0000
+Message-ID: <466506.r3538560104@nixpkgs.nixlore.dev>
+In-Reply-To: <466506@nixpkgs.nixlore.dev>
+References: <466506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466417#issuecomment-3610697591
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466506#pullrequestreview-3538560104
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would like to add another T14s Snapdragon.
+Approved.
 
-Also: https://docs.mesa3d.org/relnotes/25.3.1.html - 2025-12-03
-
-edit: https://lists.freedesktop.org/archives/mesa-announce/2025-December/000829.html - [ANNOUNCE] mesa 25.3.1
+Reviewed-by: linsui <linsui@users.noreply.github.com>
