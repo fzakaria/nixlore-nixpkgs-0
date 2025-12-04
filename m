@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.6.7 -> 1.7.1
-Date: Thu, 04 Dec 2025 15:14:36 +0000
-Message-ID: <467836.c3612734397@nixpkgs.nixlore.dev>
-In-Reply-To: <467836@nixpkgs.nixlore.dev>
-References: <467836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: use cmake build
+Date: Thu, 04 Dec 2025 15:14:37 +0000
+Message-ID: <467837.rc2589481373@nixpkgs.nixlore.dev>
+In-Reply-To: <467837.patch.eb7fc22ff933@nixpkgs.nixlore.dev>
+References: <467837@nixpkgs.nixlore.dev> <467837.patch.eb7fc22ff933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467836#issuecomment-3612734397
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467837#discussion_r2589481373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xiaoxiangmoe wants to merge this PR.
+> diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+> @@ -126,12 +128,13 @@ customStdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [
+>      hyprwayland-scanner
+>      makeWrapper
+> +    cmake
+> +    # meson + ninja for hyprland-protocols
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I do not understand this comment
