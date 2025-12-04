@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paperless-ngx: 2.19.6 -> 2.20.0
-Date: Thu, 04 Dec 2025 16:12:33 +0000
-Message-ID: <464405.merged.1764864753@nixpkgs.nixlore.dev>
-In-Reply-To: <464405@nixpkgs.nixlore.dev>
-References: <464405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa: don't apply autoPatchelfHook on darwin
+Date: Thu, 04 Dec 2025 22:17:36 +0000
+Message-ID: <464391.c3614542215@nixpkgs.nixlore.dev>
+In-Reply-To: <464391@nixpkgs.nixlore.dev>
+References: <464391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464405
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464391#issuecomment-3614542215
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88e304b5c7edacf5dea0598c10be396b7205128a.
+My bad – must have accidentally reverted to an older commit.
