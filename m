@@ -1,32 +1,64 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "zivarah" <zivarah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: enable KEXEC_HANDOVER
-Date: Thu, 04 Dec 2025 05:09:33 +0000
-Message-ID: <467731.patch.fb1490368bac@nixpkgs.nixlore.dev>
-In-Reply-To: <467731@nixpkgs.nixlore.dev>
-References: <467731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git: 2.51.2 -> 2.52.0
+Date: Thu, 04 Dec 2025 05:10:50 +0000
+Message-ID: <467732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467731/commits/fb1490368bac9296fe9122d98b6b848187523827
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467732
+X-GitHub-Login: zivarah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KEXEC_HANDOVER is a cool new Linux kernel feature that allows for state
-to be preserved across kexec'ed kernels.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+Update git to 2.52.0.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 82432a9773df..5ea3e16a8c55 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1224,6 +1224,7 @@ let
- 
-         KEXEC_FILE = option yes;
-         KEXEC_JUMP = option yes;
-+        KEXEC_HANDOVER = whenAtLeast "6.16" (option yes);
- 
-         PARTITION_ADVANCED = yes; # Needed for LDM_PARTITION
-         # Windows Logical Disk Manager (Dynamic Disk) support
+Release notes: https://git.kernel.org/pub/scm/git/git.git/tree/Documentation/RelNotes/2.52.0.adoc?h=v2.52.0
+Diff: https://github.com/git/git/compare/v2.51.2...v2.52.0
+
+A patch is needed to address one newly-failing test. The patch is pulled from a submission to the upstream mailing list that has not yet been commented on or accepted, but trivially addresses the failure in nixpkgs by updating the test itself.
+
+Additionally, add myself as a maintainer for the git package.
+
+Closes #465178.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467732
+base-commit: 470b9e097db6cd4758c6fc7a1323edf82e020af3
