@@ -1,12 +1,12 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pywal16: fix missing imagemagick dependency
-Date: Thu, 04 Dec 2025 09:00:50 +0000
-Message-ID: <467773.r3538824543@nixpkgs.nixlore.dev>
-In-Reply-To: <467773@nixpkgs.nixlore.dev>
-References: <467773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/niri: move nautilus to dbus package
+Date: Thu, 04 Dec 2025 09:02:04 +0000
+Message-ID: <467769.r3538828997@nixpkgs.nixlore.dev>
+In-Reply-To: <467769@nixpkgs.nixlore.dev>
+References: <467769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467773#pullrequestreview-3538824543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467769#pullrequestreview-3538828997
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
