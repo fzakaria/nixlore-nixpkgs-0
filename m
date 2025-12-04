@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Inarizxc" <Inarizxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rtl88x2bu: unstable-2025-05-29 -> unstable-2025-12-4
-Date: Thu, 04 Dec 2025 23:00:32 +0000
-Message-ID: <467938.r3542486846@nixpkgs.nixlore.dev>
-In-Reply-To: <467938@nixpkgs.nixlore.dev>
-References: <467938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] disktui: init at 1.2.0
+Date: Thu, 04 Dec 2025 23:01:52 +0000
+Message-ID: <467941.c3614669270@nixpkgs.nixlore.dev>
+In-Reply-To: <467941@nixpkgs.nixlore.dev>
+References: <467941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467938#pullrequestreview-3542486846
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467941#issuecomment-3614669270
+X-GitHub-Login: Inarizxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Аs I understand it, I first need to add myself as a maintainer. I did this in my [previous pull request](https://github.com/NixOS/nixpkgs/pull/466250).
