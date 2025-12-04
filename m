@@ -1,17 +1,16 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.meta.release-packagePlatforms: regenerate
-Date: Thu, 04 Dec 2025 21:44:05 +0000
-Message-ID: <466297.c3614447095@nixpkgs.nixlore.dev>
-In-Reply-To: <466297@nixpkgs.nixlore.dev>
-References: <466297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.28 -> 0.0.1-alpha.29
+Date: Thu, 04 Dec 2025 21:56:25 +0000
+Message-ID: <466533.c3614482945@nixpkgs.nixlore.dev>
+In-Reply-To: <466533@nixpkgs.nixlore.dev>
+References: <466533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466297#issuecomment-3614447095
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466533#issuecomment-3614482945
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No applicable reviews submitted by reviewers with write access
-
-It means someone with **write access**, i.e. a nixpkgs committer needs to approve as well/merge this. Approval from one (or more) maintainer should be enough in general, then some committer needs to take it up and merge it.
+Successfully created backport PR for `release-25.11`:
+- #467934
