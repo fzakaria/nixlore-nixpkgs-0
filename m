@@ -1,21 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] sums: 0.15 -> 0.16
-Date: Thu, 04 Dec 2025 16:07:08 +0000
-Message-ID: <467863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sums: 0.15 -> 0.16
+Date: Thu, 04 Dec 2025 16:07:09 +0000
+Message-ID: <467863.patch.e7744952a536@nixpkgs.nixlore.dev>
+In-Reply-To: <467863@nixpkgs.nixlore.dev>
+References: <467863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467863/commits/e7744952a53687b811dd18251d8c2ddeabad86bd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467428.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b8af33db95a9476e0408c3f28a8511f46ddee88a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467863
-base-commit: 5941254a1f807a1ab65915525d3bb016f704a302
+ pkgs/by-name/su/sums/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/sums/package.nix b/pkgs/by-name/su/sums/package.nix
+index 27a59480c0aa..93e4761f049a 100644
+--- a/pkgs/by-name/su/sums/package.nix
++++ b/pkgs/by-name/su/sums/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sums";
+-  version = "0.15";
++  version = "0.16";
+ 
+   src = fetchFromGitLab {
+     owner = "leesonwai";
+     repo = "sums";
+-    rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-L+ND18cqXAi0qqt1lECQlx2cBX9HrhAXNFxHFl9wjU8=";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-X+AMUH8nJli0Um1bH0gDGLnfHGknqea3DZxH+tdTEr8=";
+   };
+ 
+   nativeBuildInputs = [
