@@ -1,15 +1,28 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-cpu: 0.13.0 -> 0.13.1
+Subject: Re: [PATCH 0/1] kaidan: 0.13.0 -> 0.13.0-unstable-2025-12-03
 Date: Thu, 04 Dec 2025 17:02:56 +0000
-Message-ID: <467589.merged.1764867776@nixpkgs.nixlore.dev>
-In-Reply-To: <467589@nixpkgs.nixlore.dev>
-References: <467589@nixpkgs.nixlore.dev>
+Message-ID: <467794.c3613271179@nixpkgs.nixlore.dev>
+In-Reply-To: <467794@nixpkgs.nixlore.dev>
+References: <467794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467589
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467794#issuecomment-3613271179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ace16325513bfea83b47d038669c3d8cbc7dbc0.
+@eljamm wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
