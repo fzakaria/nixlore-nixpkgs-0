@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsite: 0-unstable-2025-11-20 -> 0-unstable-2025-11-28
-Date: Thu, 04 Dec 2025 07:11:06 +0000
-Message-ID: <467752.patch.ebba9c0c382d@nixpkgs.nixlore.dev>
-In-Reply-To: <467752@nixpkgs.nixlore.dev>
-References: <467752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] apptainer: 1.4.4 -> 1.4.5; singularity: 4.3.4 -> 4.3.5
+Date: Thu, 04 Dec 2025 07:14:50 +0000
+Message-ID: <467719.r3538488641@nixpkgs.nixlore.dev>
+In-Reply-To: <467719@nixpkgs.nixlore.dev>
+References: <467719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467752/commits/ebba9c0c382d3a8c144f20ed3ab37544862d4956
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467719#pullrequestreview-3538488641
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pk/pkgsite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
-index 982dca5a53ec..1042e78d1ba4 100644
---- a/pkgs/by-name/pk/pkgsite/package.nix
-+++ b/pkgs/by-name/pk/pkgsite/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "pkgsite";
--  version = "0-unstable-2025-11-20";
-+  version = "0-unstable-2025-11-28";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "pkgsite";
--    rev = "84333735ffe124f7bd904805fd488b93841de49f";
--    hash = "sha256-XYySnVvnNZr1tg46AoYBsmeT5y/StByWcQhnNOdoLJo=";
-+    rev = "d74adeade195e94064b1dc38fd14b93037ad7694";
-+    hash = "sha256-Rlm5XwOLjGYOtg12tlUtkd2+upY2EP7x5dI+Nx2JAF0=";
-   };
- 
-   vendorHash = "sha256-Zv9kyBGLicSJlWD0/wv6ggteA+DttOb18/P5s91tJxE=";
+The test image runs successfully on x86_64-linux.
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
