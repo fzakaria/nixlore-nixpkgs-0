@@ -1,28 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaidan: 0.13.0 -> 0.13.0-unstable-2025-12-03
-Date: Thu, 04 Dec 2025 17:02:56 +0000
-Message-ID: <467794.c3613271179@nixpkgs.nixlore.dev>
-In-Reply-To: <467794@nixpkgs.nixlore.dev>
-References: <467794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
+Date: Thu, 04 Dec 2025 17:03:32 +0000
+Message-ID: <467858.c3613274789@nixpkgs.nixlore.dev>
+In-Reply-To: <467858@nixpkgs.nixlore.dev>
+References: <467858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467794#issuecomment-3613271179
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#issuecomment-3613274789
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+OK, I'll then use one of your patches and try to fix the `framac` package separately. What do you think of my suggestions of having an `ocamlPackages.frama-c` package (in `pkgs/development/ocaml-modules/frama-c/default.nix`) that would be something like:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages.
+```nix
+stdenv.mkDerivation {
+    pname = "ocaml${ocaml.version}-frama-c";
+    inherit (framac) version;
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+    src = null;
+
+    unpackPhase = "true";
+
+    buildInputs = [ findlib ];
+
+    propagatedBuildInputs = [
+      ppx_deriving
+      yaml
+      camlzip
+      menhirLib
+      yojson
+      ocamlgraph
+      zarith
+    ];
+
+    installPhase = ''
+      mkdir -p $OCAMLFIND_DESTDIR
+      for p in ${framac}/lib/*
+      do
+          ln -s $p $OCAMLFIND_DESTDIR/
+      done
+    '';
+
+  };
+```
+
+And then to use this one in `frama-c-lannotate`. I'm thinking about doing so because I actually intend to package other projects that are having the same issue (for instance `luncov`). Should I go this way or duplicate the custom module in each package depending on `frama-c`?
