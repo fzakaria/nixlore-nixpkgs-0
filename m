@@ -1,17 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.52.1 -> 0.52.2
-Date: Thu, 04 Dec 2025 12:42:46 +0000
-Message-ID: <467721.r3539834406@nixpkgs.nixlore.dev>
-In-Reply-To: <467721@nixpkgs.nixlore.dev>
-References: <467721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfaktc: 0.23.6 -> 0.24.0
+Date: Thu, 04 Dec 2025 12:42:49 +0000
+Message-ID: <467689.c3612074881@nixpkgs.nixlore.dev>
+In-Reply-To: <467689@nixpkgs.nixlore.dev>
+References: <467689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467721#pullrequestreview-3539834406
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467689#issuecomment-3612074881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@dstremur wants to merge this PR.
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: dstremur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dstremur is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
