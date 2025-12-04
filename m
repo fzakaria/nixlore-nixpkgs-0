@@ -1,27 +1,32 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] noriskclient-launcher: init at 0.6.14
-Date: Thu, 04 Dec 2025 15:07:39 +0000
-Message-ID: <464650.rc2589454692@nixpkgs.nixlore.dev>
-In-Reply-To: <464650.rc2587029789@nixpkgs.nixlore.dev>
-References: <464650@nixpkgs.nixlore.dev> <464650.rc2587029789@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 15:17:31 +0000
+Message-ID: <464650.c3612749989@nixpkgs.nixlore.dev>
+In-Reply-To: <464650@nixpkgs.nixlore.dev>
+References: <464650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650#discussion_r2589454692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650#issuecomment-3612749989
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noriskclient-launcher/package.nix b/pkgs/by-name/no/noriskclient-launcher/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    glib-networking
-> +    gsettings-desktop-schemas
-> +  ];
-> +
-> +  runtimeDependencies = lib.optionalString stdenv.hostPlatform.isLinux (
+The launcher should at least launch without the wrapper now.
 
-Oh, thank you. I totally missed that 😅
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464650`
+Commit: `7f32e92859afecd0b610cc3eb7bbbdb3cd8f157b`
+
+---
+
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- noriskclient-launcher
+- noriskclient-launcher-unwrapped
