@@ -1,21 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] keycloak: 26.4.6 -> 26.4.7
-Date: Thu, 04 Dec 2025 10:47:25 +0000
-Message-ID: <467802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keycloak: 26.4.6 -> 26.4.7
+Date: Thu, 04 Dec 2025 10:47:26 +0000
+Message-ID: <467802.patch.efc7ecaf9c79@nixpkgs.nixlore.dev>
+In-Reply-To: <467802@nixpkgs.nixlore.dev>
+References: <467802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467802/commits/efc7ecaf9c79f655737104ecabaea761afe81a7b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466969.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b88e974b3aee494564a5b06794266db623ae822c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467802
-base-commit: af6e791c2bd918567b48f65b1873bc44b6d331e6
+ pkgs/by-name/ke/keycloak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
+index c84579d53f5f..29db708044c2 100644
+--- a/pkgs/by-name/ke/keycloak/package.nix
++++ b/pkgs/by-name/ke/keycloak/package.nix
+@@ -24,11 +24,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "keycloak";
+-  version = "26.4.6";
++  version = "26.4.7";
+ 
+   src = fetchzip {
+     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
+-    hash = "sha256-hX8ggj/FLOqo9FfsFrMIi5agnMmOUUlS9K+qzvqxtlE=";
++    hash = "sha256-F214k6kCb+O6LH8bgsImkfPt8XAezuPEBpRS0TUeOy0=";
+   };
+ 
+   nativeBuildInputs = [
