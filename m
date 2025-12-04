@@ -1,54 +1,31 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.52.1 -> 0.52.2
+Subject: [PATCH 2/7] lomiri.gsettings-qt: Drop romildo from meta.maintainers
 Date: Thu, 04 Dec 2025 09:40:36 +0000
-Message-ID: <467721.c3611128032@nixpkgs.nixlore.dev>
-In-Reply-To: <467721@nixpkgs.nixlore.dev>
-References: <467721@nixpkgs.nixlore.dev>
+Message-ID: <467786.patch.dc0c3966d7c8@nixpkgs.nixlore.dev>
+In-Reply-To: <467786@nixpkgs.nixlore.dev>
+References: <467786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467721#issuecomment-3611128032
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467786/commits/dc0c3966d7c8cd938b66457164aef516e047519c
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467721`
-Commit: `69d2cc5942a70fe00f9796f69e325ca0f3f10444`
-
+Maintenance will be taken over by Lomiri team.
 ---
-### `x86_64-linux`
+ pkgs/desktops/lomiri/development/gsettings-qt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  :white_check_mark: 28 packages built:
-
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-darkwindow
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscrolling
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprlandPlugins.xtra-dispatchers
-- hyprpanel
-- hyprshade
-- hyprshade.dist
-- hyprshell
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- xdg-desktop-portal-hyprland
+diff --git a/pkgs/desktops/lomiri/development/gsettings-qt/default.nix b/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
+index 8501c5477cbe..7705ac5e0ba2 100644
+--- a/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
++++ b/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
+@@ -72,6 +72,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.com/ubports/core/gsettings-qt";
+     license = lib.licenses.lgpl3;
+     platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.romildo ];
++    maintainers = [ ];
+   };
+ }
