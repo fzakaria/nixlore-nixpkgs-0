@@ -1,31 +1,32 @@
 From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pretalx: fix typo in schedule-editor pname
-Date: Thu, 04 Dec 2025 13:35:15 +0000
-Message-ID: <467830.patch.37a27de2ddba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pretalx: use finalPackage consistently
+Date: Thu, 04 Dec 2025 13:35:16 +0000
+Message-ID: <467830.patch.90d82015ac2d@nixpkgs.nixlore.dev>
 In-Reply-To: <467830@nixpkgs.nixlore.dev>
 References: <467830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467830/commits/37a27de2ddba31540359c2a7dfb1718ae8fd298b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467830/commits/90d82015ac2daee07d15c5b0dffe2825bf90f89d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit bb84dd09b3c7f1cd260c9c23b837032c722b43fa)
 ---
- pkgs/by-name/pr/pretalx/package.nix | 2 +-
+ nixos/modules/services/web-apps/pretalx.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index b78e67a40d51..d19876d38926 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -48,7 +48,7 @@ let
-   };
- 
-   pretix-schedule-editor = buildNpmPackage {
--    pname = "pretalx-schedule-editorc";
-+    pname = "pretalx-schedule-editor";
-     inherit version src;
- 
-     sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
+diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+index 6ab037efb114..1fae59517aba 100644
+--- a/nixos/modules/services/web-apps/pretalx.nix
++++ b/nixos/modules/services/web-apps/pretalx.nix
+@@ -456,7 +456,7 @@ in
+           preStart =
+             let
+               versionString = lib.concatStringsSep "\n" (
+-                [ "pretalx-${cfg.finalPackage.version}" ]
++                [ "pretalx-${finalPackage.version}" ]
+                 ++ map (plugin: "${plugin.pname}-${plugin.version}") cfg.plugins
+               );
+             in
