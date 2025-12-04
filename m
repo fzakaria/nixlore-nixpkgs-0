@@ -1,37 +1,24 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.17.9 -> 6.17.10
-Date: Thu, 04 Dec 2025 09:46:20 +0000
-Message-ID: <467788.patch.dce3faeabbf8@nixpkgs.nixlore.dev>
-In-Reply-To: <467788@nixpkgs.nixlore.dev>
-References: <467788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpng: 1.6.51 -> 1.6.52 (CVE-2025-66293)
+Date: Thu, 04 Dec 2025 09:46:30 +0000
+Message-ID: <467753.c3611151651@nixpkgs.nixlore.dev>
+In-Reply-To: <467753@nixpkgs.nixlore.dev>
+References: <467753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467788/commits/dce3faeabbf8ef54b1ec16219602eb36984b4344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467753#issuecomment-3611151651
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.17/ChangeLog-6.17.10-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.17.9-xanmod1..6.17.10-xanmod1?from_project_id=51590166
+Backport failed for `staging-25.05`, because it was unable to cherry-pick the commit(s).
 
-(cherry picked from commit e994d58ea78fdebcb82037f175b5351c2190cd58)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 8906b85882a2..fb4ec8f2ba09 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "6.17.9";
--      hash = "sha256-M0M8jEflWgGMSUqQ2oEePISaYR5UIJbGrSmphCTIKYI=";
-+      version = "6.17.10";
-+      hash = "sha256-Y6WsimtxzT6SutR040tUK+fVNnxnACtiyA3DF+iiPVM=";
-     };
-   };
- 
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-25.05
+git worktree add -d .worktree/backport-467753-to-staging-25.05 origin/staging-25.05
+cd .worktree/backport-467753-to-staging-25.05
+git switch --create backport-467753-to-staging-25.05
+git cherry-pick -x b2a4edc3a2b444f93c85cefd2c82e81be4217b3a
+```
