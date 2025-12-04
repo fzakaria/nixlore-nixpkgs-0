@@ -1,15 +1,19 @@
-From: "wlritchi" <wlritchi@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acli: init at 1.3.7
-Date: Thu, 04 Dec 2025 14:13:33 +0000
-Message-ID: <446714.c3612464108@nixpkgs.nixlore.dev>
-In-Reply-To: <446714@nixpkgs.nixlore.dev>
-References: <446714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cockpit-{files,machines,podman}: init packages
+Date: Thu, 04 Dec 2025 18:32:39 +0000
+Message-ID: <447043.c3613770645@nixpkgs.nixlore.dev>
+In-Reply-To: <447043@nixpkgs.nixlore.dev>
+References: <447043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446714#issuecomment-3612464108
-X-GitHub-Login: wlritchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-3613770645
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jira works on macOS with `24714a435e9a228718c4e31cb5016047ba5da45c` 👍
+Updated to the latest versions of all the plugins. Interestingly the libosinfo error message on my test machine changed to the following circular import error:
+
+![Image](https://github.com/user-attachments/assets/d9b1b9d7-b9b5-4ffa-a554-63e52c30c17b)
+
+Which certainly feels like a step forward. And every single other plugin functionality works, it's just the OS list in cockpit-machines that's failing.
