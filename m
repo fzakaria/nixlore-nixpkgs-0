@@ -1,15 +1,25 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamedig: init at 5.3.3-unstable-2026-11-16
-Date: Thu, 04 Dec 2025 20:21:44 +0000
-Message-ID: <467867.r3541935326@nixpkgs.nixlore.dev>
-In-Reply-To: <467867@nixpkgs.nixlore.dev>
-References: <467867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-values-schema-json: init at 2.3.1
+Date: Thu, 04 Dec 2025 20:22:24 +0000
+Message-ID: <467659.rc2590457104@nixpkgs.nixlore.dev>
+In-Reply-To: <467659.patch.bbb65f0656df@nixpkgs.nixlore.dev>
+References: <467659@nixpkgs.nixlore.dev> <467659.patch.bbb65f0656df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467867#pullrequestreview-3541935326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467659#discussion_r2590457104
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-values-schema-json.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-values-schema-json.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  lib,
+> +}:
+> +
+> +buildGoModule rec {
+
+consider using finalAttrs
