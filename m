@@ -1,15 +1,16 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.29.1 -> 0.30.1
-Date: Thu, 04 Dec 2025 03:37:57 +0000
-Message-ID: <461097.merged.1764819477@nixpkgs.nixlore.dev>
-In-Reply-To: <461097@nixpkgs.nixlore.dev>
-References: <461097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: disable CPU dispatching when micro architecture is set
+Date: Thu, 04 Dec 2025 15:00:26 +0000
+Message-ID: <461165.c3612672852@nixpkgs.nixlore.dev>
+In-Reply-To: <461165@nixpkgs.nixlore.dev>
+References: <461165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461097
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461165#issuecomment-3612672852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b74b1de316c6a8060a7fc21cfca48127d6f46f95.
+Successfully created backport PR for `release-25.11`:
+- #467843
