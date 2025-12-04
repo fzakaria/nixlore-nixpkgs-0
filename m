@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki,promtail: 3.5.8 -> 3.6.0
-Date: Thu, 04 Dec 2025 03:24:19 +0000
-Message-ID: <462767.closed.1764818659@nixpkgs.nixlore.dev>
-In-Reply-To: <462767@nixpkgs.nixlore.dev>
-References: <462767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.528.1 -> 2.528.2
+Date: Thu, 04 Dec 2025 17:57:46 +0000
+Message-ID: <462590.r3541341881@nixpkgs.nixlore.dev>
+In-Reply-To: <462590@nixpkgs.nixlore.dev>
+References: <462590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462767
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462590#pullrequestreview-3541341881
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
