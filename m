@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-cpp: 2.38.0 -> 2.43.0, modernize
-Date: Thu, 04 Dec 2025 15:11:44 +0000
-Message-ID: <461974.reopened.1764861104@nixpkgs.nixlore.dev>
-In-Reply-To: <461974@nixpkgs.nixlore.dev>
-References: <461974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-orc: 2.1.2 -> 2.2.1
+Date: Thu, 04 Dec 2025 15:13:35 +0000
+Message-ID: <461975.c3612729922@nixpkgs.nixlore.dev>
+In-Reply-To: <461975@nixpkgs.nixlore.dev>
+References: <461975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461974
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461975#issuecomment-3612729922
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I suppose this should get rebased to drop the commits which were in other PRs.
