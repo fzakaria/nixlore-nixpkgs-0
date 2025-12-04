@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ascii-draw: 1.2.0 -> 1.3.0
-Date: Thu, 04 Dec 2025 00:24:34 +0000
-Message-ID: <467656.patch.485ef4d524f7@nixpkgs.nixlore.dev>
-In-Reply-To: <467656@nixpkgs.nixlore.dev>
-References: <467656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mprisence: 1.2.14 -> 1.3.1
+Date: Thu, 04 Dec 2025 00:27:26 +0000
+Message-ID: <467595.c3609389208@nixpkgs.nixlore.dev>
+In-Reply-To: <467595@nixpkgs.nixlore.dev>
+References: <467595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467656/commits/485ef4d524f7db271267144a9b9a5c8f4192b830
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467595#issuecomment-3609389208
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ascii-draw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/as/ascii-draw/package.nix b/pkgs/by-name/as/ascii-draw/package.nix
-index aa41b8204d54..3583b61e5e93 100644
---- a/pkgs/by-name/as/ascii-draw/package.nix
-+++ b/pkgs/by-name/as/ascii-draw/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ascii-draw";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Nokse22";
-     repo = "ascii-draw";
-     tag = "v${version}";
--    hash = "sha256-M+cRJ6gJBbgWM6HodrYK0MTvqP+AAMjz3B6pJftypEM=";
-+    hash = "sha256-AwcOFqPWPJoZt3spWdl0AlGZ25aEIhP45EO3pjb14hs=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 467595`
+Commit: [`faec4cc01272edc074aaf6346146d378b3782c85`](https://github.com/NixOS/nixpkgs/commit/faec4cc01272edc074aaf6346146d378b3782c85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/faec4cc01272edc074aaf6346146d378b3782c85..pull/467595/head))
+Merge: [`77140141a2814a1ebc8270d3c152d1f53b20ab9d`](https://github.com/NixOS/nixpkgs/commit/77140141a2814a1ebc8270d3c152d1f53b20ab9d)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/19912563600
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
