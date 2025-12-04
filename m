@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycuda: add maintainer and clean up
-Date: Wed, 03 Dec 2025 23:30:21 +0000
-Message-ID: <465047.rc2586928113@nixpkgs.nixlore.dev>
-In-Reply-To: <465047.patch.0d67e240a02a@nixpkgs.nixlore.dev>
-References: <465047@nixpkgs.nixlore.dev> <465047.patch.0d67e240a02a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openutau: 0.1.529 -> 0.1.565
+Date: Thu, 04 Dec 2025 00:22:51 +0000
+Message-ID: <465000.merged.1764807771@nixpkgs.nixlore.dev>
+In-Reply-To: <465000@nixpkgs.nixlore.dev>
+References: <465000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465047#discussion_r2586928113
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465000
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycuda/default.nix b/pkgs/development/python-modules/pycuda/default.nix
-> @@ -1,81 +1,233 @@
-> [...]
-> -                          --boost-lib-dir=${boost}/lib \
-> -                          --no-use-shipped-boost \
-> -                          --boost-python-libname=boost_python${major python.version}${minor python.version} \
-> -                          --cuda-root=${cudatoolkit}
-> -  '';
-> +  build-system = [
-> +    setuptools
-> +    wheel
-
-You should be able to get rid of `wheel`.
+Merged into master as 93d34e0c9ee70fb73f7b477fc33841ed0f7b6392.
