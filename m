@@ -1,12 +1,12 @@
 From: "Aliaksandr" <41731334+qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Update pkgs/by-name/ba/bashInteractiveFHS/package.nix
-Date: Thu, 04 Dec 2025 00:18:15 +0000
-Message-ID: <467654.patch.68897d171408@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Update pkgs/by-name/ba/bashInteractive/package.nix
+Date: Thu, 04 Dec 2025 00:18:16 +0000
+Message-ID: <467654.patch.e28cca8ebfcd@nixpkgs.nixlore.dev>
 In-Reply-To: <467654@nixpkgs.nixlore.dev>
 References: <467654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467654/commits/68897d1714083f81f84d14e2843a2c6a0e20059e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467654/commits/e28cca8ebfcdfecf73bf3ab1d4b9c7f2751525ab
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>
 ---
- pkgs/by-name/ba/bashInteractiveFHS/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/ba/bashInteractive/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bashInteractiveFHS/package.nix b/pkgs/by-name/ba/bashInteractiveFHS/package.nix
-index e0d0308db7db..2c491e12869f 100644
---- a/pkgs/by-name/ba/bashInteractiveFHS/package.nix
-+++ b/pkgs/by-name/ba/bashInteractiveFHS/package.nix
-@@ -1,5 +1,2 @@
- { bashFHS }:
+diff --git a/pkgs/by-name/ba/bashInteractive/package.nix b/pkgs/by-name/ba/bashInteractive/package.nix
+index 2e47bcdcd497..ac5bb24458da 100644
+--- a/pkgs/by-name/ba/bashInteractive/package.nix
++++ b/pkgs/by-name/ba/bashInteractive/package.nix
+@@ -1,6 +1,3 @@
+ { bash }:
 -let
--  bashInteractiveFHS = bashFHS;
+-  # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
+-  bashInteractive = bash;
 -in
--bashInteractiveFHS
-+bashFHS
+-bashInteractive
++# WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
++bash
