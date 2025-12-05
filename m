@@ -1,17 +1,21 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {dgop,dms-shell,dsearch}: switch to finalAttrs
-Date: Fri, 05 Dec 2025 17:26:23 +0000
-Message-ID: <468174.r3545692179@nixpkgs.nixlore.dev>
-In-Reply-To: <468174@nixpkgs.nixlore.dev>
-References: <468174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] grafana-image-renderer: 5.0.10 -> 5.0.11
+Date: Fri, 05 Dec 2025 17:35:13 +0000
+Message-ID: <468177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468174#pullrequestreview-3545692179
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468177
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #466834.
 
-Reviewed-by: LuckShiba <LuckShiba@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468177
+base-commit: d355f89e0014e51c9511298089d7ab55fd6f7056
