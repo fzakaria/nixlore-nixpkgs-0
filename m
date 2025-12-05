@@ -1,46 +1,21 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-admin-etkecc: 0.11.1-etke49 -> 0.11.1-etke50
-Date: Fri, 05 Dec 2025 12:19:00 +0000
-Message-ID: <468077.patch.302ab2285d8c@nixpkgs.nixlore.dev>
-In-Reply-To: <468077@nixpkgs.nixlore.dev>
-References: <468077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.80.1 -> 7.81.0
+Date: Fri, 05 Dec 2025 12:24:19 +0000
+Message-ID: <468078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468077/commits/302ab2285d8c39591d3f64ec4d45b9b1568c4e3d
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke50
-Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke49...v0.11.1-etke50
----
- pkgs/by-name/sy/synapse-admin-etkecc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #467840.
 
-diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-index 57f5d44815c4..8c6b3e6071b0 100644
---- a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-+++ b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "synapse-admin-etkecc";
--  version = "0.11.1-etke49";
-+  version = "0.11.1-etke50";
- 
-   src = fetchFromGitHub {
-     owner = "etkecc";
-     repo = "synapse-admin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PbqO+Y740GWqfh584W6OS4HeQtO6Rkz6lc5IaTjadq0=";
-+    hash = "sha256-460Ma0R1WG9BGB2NgHD7yIz+alcywtuhyHZXH4DPxDA=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-4o6TVbOSDm7btMDd4ItQR+jCFNZGhTXvycqcIh0FQnk=";
-+    hash = "sha256-qpzrOfBInKHFH/uUViLCSIkjc41XUaHOyTs5oejt5NY=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468078
+base-commit: 5941254a1f807a1ab65915525d3bb016f704a302
