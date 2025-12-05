@@ -1,55 +1,17 @@
 From: "adeci" <adeci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] claude-code: 2.0.58 -> 2.0.59
-Date: Fri, 05 Dec 2025 12:39:24 +0000
-Message-ID: <468044.c3616772217@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 12:40:14 +0000
+Message-ID: <468044.r3544606173@nixpkgs.nixlore.dev>
 In-Reply-To: <468044@nixpkgs.nixlore.dev>
 References: <468044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#issuecomment-3616772217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#pullrequestreview-3544606173
 X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 468044`
-Commit: [`9127fcd08d65891f666d1c7de5cf9e0e4a65ce20`](https://github.com/NixOS/nixpkgs/commit/9127fcd08d65891f666d1c7de5cf9e0e4a65ce20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9127fcd08d65891f666d1c7de5cf9e0e4a65ce20..pull/468044/head))
-Merge: [`1965068f09a3633a13f1340102769fbd58ab3ba1`](https://github.com/NixOS/nixpkgs/commit/1965068f09a3633a13f1340102769fbd58ab3ba1)
-
-Logs: https://github.com/adeci/nixpkgs-review-gha/actions/runs/19962977479
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: adeci <adeci@users.noreply.github.com>
