@@ -1,33 +1,34 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-checker: 0.2.8 -> 0.2.10
-Date: Thu, 04 Dec 2025 14:36:57 +0000
-Message-ID: <465752.r3540352851@nixpkgs.nixlore.dev>
-In-Reply-To: <465752@nixpkgs.nixlore.dev>
-References: <465752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opam: 2.4.1 -> 2.5.0
+Date: Fri, 05 Dec 2025 14:06:53 +0000
+Message-ID: <465605.rc2592816295@nixpkgs.nixlore.dev>
+In-Reply-To: <465605.patch.ee68d7c6eeae@nixpkgs.nixlore.dev>
+References: <465605@nixpkgs.nixlore.dev> <465605.patch.ee68d7c6eeae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465752#pullrequestreview-3540352851
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465605#discussion_r2592816295
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/oui/default.nix b/pkgs/development/ocaml-modules/oui/default.nix
+> @@ -15,15 +15,15 @@
+>  
+>  buildDunePackage (finalAttrs: {
+>    pname = "oui";
+> -  version = "0-unstable-2025-10-08";
+> +  version = "0-unstable-2025-12-02";
+>  
+> -  minimalOCamlVersion = "4.10";
+> +  minimalOCamlVersion = "4.11";
 
-I tested this pull request out on NixOS 25.05, and everything seemed to work fine. flake-checker succeeded when I expected it to, and it gave errors when I expected it to.
+Can you please fix the value of `minimalOCamlVersion`?
 
-## `nixpkgs-review` result
+>   not (String.starts_with ~prefix:"/usr/lib/" path)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/OCamlPro/ocaml-universal-installer/blob/202dae889c4850674f7b40ca8d541f98afa2ba0f/src/oui_lib/otool.ml#L19
 
-Command: `nixpkgs-review`
-Commit: `be983ab4b689115c2f64857aae5bd27ff51b4814`
+>     Since 4.13
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flake-checker
-
-Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
+https://ocaml.org/manual/5.3/api/String.html#VALstarts_with
