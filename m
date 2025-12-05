@@ -1,56 +1,59 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/reaction: init
-Date: Fri, 05 Dec 2025 06:28:33 +0000
-Message-ID: <468019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] reaction: add examples to package
+Date: Fri, 05 Dec 2025 06:28:34 +0000
+Message-ID: <468019.patch.2500d0b83c26@nixpkgs.nixlore.dev>
+In-Reply-To: <468019@nixpkgs.nixlore.dev>
+References: <468019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468019/commits/2500d0b83c265c95285bb0eed0d1f0f893a0d99d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue ngi-nix/projects#141
+- link passthru.tests
 
-- [x] copies the upstream nixos module https://framagit.org/ppom/nixos/-/blob/main/modules/common/reaction.nix?ref_type=heads
-- [x] config validation via `system.checks`
-- [x] reaction.service tied to firewall.service, when ~reloading~ restarting
-  - reloading reaction service is unsupported
-  - verified that a reload of firewall.service succeeds
-- [x] nixostest
-  - test runAsRoot, fail2ban equivalent nixostest
-  - firewall reload and restart test
-
-closes https://github.com/ngi-nix/projects/issues/1574
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468019
-base-commit: eaa84f80c8557c6b3ab12200e451ba140fd6664f
+ pkgs/by-name/re/reaction/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
+index 93ccd3182523..1f57cbeb1e87 100644
+--- a/pkgs/by-name/re/reaction/package.nix
++++ b/pkgs/by-name/re/reaction/package.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+-  fetchFromGitLab,
++  nixosTests,
+   rustPlatform,
++  fetchFromGitLab,
+   nix-update-script,
+   installShellFiles,
+ }:
+@@ -19,9 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-Bf9XmlY0IMPY4Convftd0Hv8mQbYoiE8WrkkAeaS6Z8=";
+ 
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   checkFlags = [
+     # Those time-based tests behave poorly in low-resource environments (CI...)
+@@ -41,9 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --bash $releaseDir/reaction.bash \
+       --fish $releaseDir/reaction.fish \
+       --zsh $releaseDir/_reaction
++    mkdir -p $out/share/examples
++    install -Dm444 config/example* config/README.md $out/share/examples
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
++  passthru.tests = { inherit (nixosTests) reaction reaction-firewall; };
+ 
+   meta = {
+     description = "Scan logs and take action: an alternative to fail2ban";
