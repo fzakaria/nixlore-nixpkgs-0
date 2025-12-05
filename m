@@ -1,21 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-25.11] eb-garamond: disable ttfautohint's GUI
-Date: Fri, 05 Dec 2025 16:56:15 +0000
-Message-ID: <468171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eb-garamond: disable ttfautohint's GUI
+Date: Fri, 05 Dec 2025 16:56:16 +0000
+Message-ID: <468171.patch.99a697368892@nixpkgs.nixlore.dev>
+In-Reply-To: <468171@nixpkgs.nixlore.dev>
+References: <468171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468171/commits/99a697368892e5e48a39c2e0a1e2b9c7ac7a411c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #463023.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 68b124821aa9272e7c4f28f8909b26710eae593d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468171
-base-commit: 8e36fe678766cfd99b7c808cfa681e9237d5bd5a
+ pkgs/by-name/eb/eb-garamond/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/eb/eb-garamond/package.nix b/pkgs/by-name/eb/eb-garamond/package.nix
+index e2417fd380b7..e839dbea17c5 100644
+--- a/pkgs/by-name/eb/eb-garamond/package.nix
++++ b/pkgs/by-name/eb/eb-garamond/package.nix
+@@ -3,7 +3,7 @@
+   stdenvNoCC,
+   fetchFromGitHub,
+   python3,
+-  ttfautohint,
++  ttfautohint-nox,
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "eb-garamond";
+@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     (python3.withPackages (p: [ p.fontforge ]))
+-    ttfautohint
++    ttfautohint-nox
+   ];
+ 
+   postPatch = ''
