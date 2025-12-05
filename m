@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 16.4.1 -> 16.5.0
-Date: Fri, 05 Dec 2025 18:21:48 +0000
-Message-ID: <468173.merged.1764958908@nixpkgs.nixlore.dev>
-In-Reply-To: <468173@nixpkgs.nixlore.dev>
-References: <468173@nixpkgs.nixlore.dev>
+Subject: Need `restic` module `extraForget` options
+Date: Fri, 05 Dec 2025 18:24:39 +0000
+Message-ID: <468191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468173
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468191
+X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ee2a2722e5f10c8ab45c9eeacb060015c9632fe.
+This is somewhat related to [this issue](https://github.com/NixOS/nixpkgs/issues/465973#issuecomment-3617934928) in that the precondition is running multiple backups to the same repository.
+
+In order for this to not fail too often due to the repository already being locked by backup 1 when backup 2 also starts operating, I tried setting `--retry-lock 48h` in `extraBackupArgs`. This does reduce failure rates by a lot, but the problem is that I need this option applied to the consecutive `unlock` and `forget` commands as well.
+
+You'd think that you could just add `--retry-lock <time>` to `extraOptions`, but to my surprise, this doesn't seem to work &hyphen; even though `restic --help` lists this as a globally available option.
+
+Unfortunately, I currently see no other way to configure the application of this option so that it would also be inserted after `[unlock|forget]`.
+
+So, I propose adding `extraForgetOptions` or a more general `extraCommandOptions`.
+
+@felipeqq2 @Tert0 @eyJhb @cheriimoya
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468191
