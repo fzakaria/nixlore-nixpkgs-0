@@ -1,56 +1,47 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lomiri.lomiri-ui-toolkit: 1.3.5110 -> 1.3.5901
-Date: Fri, 05 Dec 2025 22:01:37 +0000
-Message-ID: <468236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lomiri.lomiri-ui-toolkit: 1.3.5110 -> 1.3.5900
+Date: Fri, 05 Dec 2025 22:01:38 +0000
+Message-ID: <468236.patch.982b2ae786a4@nixpkgs.nixlore.dev>
+In-Reply-To: <468236@nixpkgs.nixlore.dev>
+References: <468236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468236/commits/982b2ae786a4b86d3b27964966984165fadde837
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-ui-toolkit/-/blob/1.3.5900/ChangeLog
-https://gitlab.com/ubports/development/core/lomiri-ui-toolkit/-/blob/1.3.5901/ChangeLog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468236
-base-commit: 5f12b4e1c35b754eec22971951f4e88711cfe875
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
+index 4866d7aee8db..e688c2ee3106 100644
+--- a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
++++ b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
+@@ -45,13 +45,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-ui-toolkit";
+-  version = "1.3.5110";
++  version = "1.3.5900";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-ui-toolkit";
+     rev = finalAttrs.version;
+-    hash = "sha256-j2Fowwj+ArdfJacqBSWksPk+wXRoTpL/Jrgme2tUSC8=";
++    hash = "sha256-R7yKjProbUTc/mCeKUEPUn/Zr5s6oXkg6ZfdZWHpYqI=";
+   };
+ 
+   outputs = [
+@@ -178,6 +178,8 @@ stdenv.mkDerivation (finalAttrs: {
+     export QT_PLUGIN_PATH=${qtPluginPaths}
+     export XDG_DATA_DIRS=${suru-icon-theme}/share
+ 
++    export UITK_BUILD_ROOT=$PWD
++
+     tests/xvfb.sh make check ''${enableParallelChecking:+-j''${NIX_BUILD_CORES}}
+ 
+     runHook postCheck
