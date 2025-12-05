@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] rust-cbindgen: 0.29.0 -> 0.29.1
-Date: Fri, 05 Dec 2025 12:48:52 +0000
-Message-ID: <467781.closed.1764938932@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 12:48:53 +0000
+Message-ID: <467781.reopened.1764938933@nixpkgs.nixlore.dev>
 In-Reply-To: <467781@nixpkgs.nixlore.dev>
 References: <467781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
