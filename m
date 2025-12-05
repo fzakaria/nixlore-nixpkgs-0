@@ -1,34 +1,28 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sagemaker-mlflow: fix version
-Date: Fri, 05 Dec 2025 09:13:27 +0000
-Message-ID: <468038.r3543766037@nixpkgs.nixlore.dev>
-In-Reply-To: <468038@nixpkgs.nixlore.dev>
-References: <468038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-qbittorrent-exporter: 1.12.1 -> 1.13.0
+Date: Fri, 05 Dec 2025 09:15:13 +0000
+Message-ID: <467983.c3615946687@nixpkgs.nixlore.dev>
+In-Reply-To: <467983@nixpkgs.nixlore.dev>
+References: <467983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468038#pullrequestreview-3543766037
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467983#issuecomment-3615946687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@undefined-landmark wants to merge this PR.
 
-## `nixpkgs-review` result
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: undefined-landmark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: undefined-landmark is a maintainer of all touched packages.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468038`
-Commit: `65c3a72e977cbd917a57a2dcf86ffc65ae785dc1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
