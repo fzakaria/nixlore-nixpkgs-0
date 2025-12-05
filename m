@@ -1,66 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] forgejo-runner: add backward compatibility wrapper
-Date: Fri, 05 Dec 2025 22:36:42 +0000
-Message-ID: <468244.patch.9cb0ab61f4a9@nixpkgs.nixlore.dev>
-In-Reply-To: <468244@nixpkgs.nixlore.dev>
-References: <468244@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.vadimcn.vscode-lldb:_1.11.4_?= =?utf-8?q?=E2=86=92_1.12.0?=
+Date: Fri, 05 Dec 2025 22:39:37 +0000
+Message-ID: <468237.c3618856257@nixpkgs.nixlore.dev>
+In-Reply-To: <468237@nixpkgs.nixlore.dev>
+References: <468237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468244/commits/9cb0ab61f4a9a3d8f0fe4ddf929bb013b9c712b1
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468237#issuecomment-3618856257
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git is now an external requirement
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index c994cc7efa7d..935727f31154 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -6,7 +6,8 @@
-   nixosTests,
-   versionCheckHook,
-   nix-update-script,
--  git,
-+  gitMinimal,
-+  makeWrapper,
- }:
- 
- let
-@@ -59,6 +60,8 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-ReGxoPvW4G6DbFfR2OeeT3tupZkpLpX80zK824oeyVg=";
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   # See upstream Makefile
-   # https://code.forgejo.org/forgejo/runner/src/branch/main/Makefile
-   tags = [
-@@ -76,16 +79,20 @@ buildGoModule rec {
-     "-skip ${lib.concatStringsSep "|" disabledTests}"
-   ];
- 
--  nativeCheckInputs = [ git ];
--
-   postInstall = ''
-     # Fix up go-specific executable naming derived from package name, upstream
-     # also calls it `forgejo-runner`
-     mv $out/bin/runner $out/bin/forgejo-runner
--    # provide old binary name for compatibility
-+
-+    # Provide backward compatbility since v12 removed bundled git
-+    wrapProgram $out/bin/forgejo-runner --suffix PATH : ${lib.makeBinPath [ gitMinimal ]}
-+
-+    # Provide old binary name for compatibility
-     ln -s $out/bin/forgejo-runner $out/bin/act_runner
-   '';
- 
-+  nativeCheckInputs = [ gitMinimal ];
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+sure. It'll take take a while to build it. Anything specifically that you want me to test in vscode? I mostly use this in neovim.
