@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glpk: fix build with gcc15
-Date: Fri, 05 Dec 2025 16:54:58 +0000
-Message-ID: <468113.closed.1764953698@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 16:54:59 +0000
+Message-ID: <468113.reopened.1764953699@nixpkgs.nixlore.dev>
 In-Reply-To: <468113@nixpkgs.nixlore.dev>
 References: <468113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
