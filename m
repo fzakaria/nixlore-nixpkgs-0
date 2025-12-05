@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: 0.8.0 -> 0.8.1
-Date: Fri, 05 Dec 2025 12:20:42 +0000
-Message-ID: <467818.r3544521682@nixpkgs.nixlore.dev>
-In-Reply-To: <467818@nixpkgs.nixlore.dev>
-References: <467818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.58 -> 2.0.59
+Date: Fri, 05 Dec 2025 12:22:03 +0000
+Message-ID: <468044.rc2592505627@nixpkgs.nixlore.dev>
+In-Reply-To: <468044.rc2592257531@nixpkgs.nixlore.dev>
+References: <468044@nixpkgs.nixlore.dev> <468044.rc2592257531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467818#pullrequestreview-3544521682
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#discussion_r2592505627
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -11,14 +11,14 @@ buildNpmPackage (finalAttrs: {
+> [...]
+>    src = fetchzip {
+>      url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
+> -    hash = "sha256-6BLpBNqNR2qrKBcXINqvfl2dgaQA6NmxsEsk1ILqeT8=";
+> +    hash = "sha256-Fl7KpzW8PemrCqQRju8/oWBTZ1Z3cCg0RZ1CAfMQAkY=";
+>    };
+>  
+> -  npmDepsHash = "sha256-XOIuOQUJ0HB86pwuUnrv0B121lO9em9XG1DAK0/L4js=";
+> +  npmDepsHash = "sha256-VaEsT9Iw+iIqWFqOrpZS2O8PRhNOcxwdPHM3SbnhN8s=";
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+The issue is with the extension, not claude-code.
