@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-awscrt: 0.29.0 -> 0.29.2
-Date: Fri, 05 Dec 2025 14:37:31 +0000
-Message-ID: <468026.merged.1764945451@nixpkgs.nixlore.dev>
-In-Reply-To: <468026@nixpkgs.nixlore.dev>
-References: <468026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.168 -> 0.0.169
+Date: Fri, 05 Dec 2025 14:38:19 +0000
+Message-ID: <467964.c3617189228@nixpkgs.nixlore.dev>
+In-Reply-To: <467964@nixpkgs.nixlore.dev>
+References: <467964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467964#issuecomment-3617189228
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f815fade8e8c6fd9554b81c63a2459330ea0ac2.
+Perhaps we can solve with with OWNERS, but I agree that it sucks
