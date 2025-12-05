@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei: 3.5.1 -> 3.6.0
-Date: Fri, 05 Dec 2025 00:47:44 +0000
-Message-ID: <467959.patch.c606d3555462@nixpkgs.nixlore.dev>
-In-Reply-To: <467959@nixpkgs.nixlore.dev>
-References: <467959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ivpn*: 3.14.34 -> 3.15.0
+Date: Fri, 05 Dec 2025 00:50:50 +0000
+Message-ID: <467943.c3614885771@nixpkgs.nixlore.dev>
+In-Reply-To: <467943@nixpkgs.nixlore.dev>
+References: <467943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467959/commits/c606d3555462441c43d6c12d40238a6c033acb6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467943#issuecomment-3614885771
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR adds a bit of code duplication, but now the update bot should work better.
 
-diff --git a/pkgs/by-name/nu/nuclei/package.nix b/pkgs/by-name/nu/nuclei/package.nix
-index eb13bb875a3f..eea365cd5601 100644
---- a/pkgs/by-name/nu/nuclei/package.nix
-+++ b/pkgs/by-name/nu/nuclei/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "3.5.1";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei";
-     tag = "v${version}";
--    hash = "sha256-85gGcNDuARc7sMJcl3yVwuTYG0laQ5/Uk7qxcXFeViQ=";
-+    hash = "sha256-jZInWfXHUuntdEKdaFV46/A7NTcCB77bLYaFSL9w+Os=";
-   };
- 
--  vendorHash = "sha256-VKszu2WNLL2gSkgyAoA80HkYGD6kRdfj5fGLErjL86A=";
-+  vendorHash = "sha256-jw6DhUCFz7dnWX3tMsj2fMX36YA5RwkQlONVQHg37dY=";
- 
-   proxyVendor = true; # hash mismatch between Linux and Darwin
- 
+I wish there was a way to have it update all three packages at once, seeing as they pull from the exact same repo.
