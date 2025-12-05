@@ -1,20 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "ScOut3R" <ScOut3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.37.2 -> 0.37.4
-Date: Fri, 05 Dec 2025 01:13:35 +0000
-Message-ID: <467911.c3614923300@nixpkgs.nixlore.dev>
-In-Reply-To: <467911@nixpkgs.nixlore.dev>
-References: <467911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-values-schema-json: init at 2.3.1
+Date: Fri, 05 Dec 2025 01:19:26 +0000
+Message-ID: <467659.rc2591093961@nixpkgs.nixlore.dev>
+In-Reply-To: <467659.rc2590460232@nixpkgs.nixlore.dev>
+References: <467659@nixpkgs.nixlore.dev> <467659.rc2590460232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467911#issuecomment-3614923300
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467659#discussion_r2591093961
+X-GitHub-Login: ScOut3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick checked with https://github.com/kachick/dprint-plugin-typstyle/blob/9d10b809885e3a5b6b2d490e39883e686ba2e40e/scripts/test-jsonschema.bash#L7
-```console
-> /nix/store/4ldwylgpaz5nk040231rprakmlrh30nr-jsonschema-cli-0.37.4/bin/jsonschema-cli ./result/share/schema.json --instance <(yq --output-format json '.typst' ./tests/all/dprint.json)
-/proc/self/fd/11 - VALID
-```
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-values-schema-json.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-values-schema-json.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  # NOTE: Remove the install and upgrade hooks.
+> +  postPatch = ''
+> +    sed -i '/^hooks:/,+2 d' plugin.yaml
+> +  '';
+> +
+> +  postInstall = ''
+> +    install -dm755 $out/${pname}
+> +    mv $out/bin $out/${pname}/
+
+I hardcoded the package name, but I couldn't find any reference to `InstallBin`. Could you please point me to some documentation?
