@@ -1,28 +1,29 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makejinja: 2.8.1 -> 2.8.2
-Date: Fri, 05 Dec 2025 08:51:09 +0000
-Message-ID: <468035.c3615869834@nixpkgs.nixlore.dev>
-In-Reply-To: <468035@nixpkgs.nixlore.dev>
-References: <468035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicati: 2.1.0.5 -> 2.2.0.1, build from source, add update script
+Date: Fri, 05 Dec 2025 08:51:56 +0000
+Message-ID: <467649.rc2591889708@nixpkgs.nixlore.dev>
+In-Reply-To: <467649.patch.9c3b835d6cee@nixpkgs.nixlore.dev>
+References: <467649@nixpkgs.nixlore.dev> <467649.patch.9c3b835d6cee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468035#issuecomment-3615869834
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467649#discussion_r2591889708
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
+> @@ -76,7 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      ];
+> -    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+> -    platforms = builtins.attrNames _supportedPlatforms;
+> +    platforms = [
+> +      "armv7l-linux"
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468035`
-Commit: `30a828137aac5497a3e5b03049a9a7f0d24223e3`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- makejinja
-- makejinja.dist
+```suggestion
+    # platforms inherited from dotnet-sdk.
+```
