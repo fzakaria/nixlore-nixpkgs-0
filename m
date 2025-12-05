@@ -1,55 +1,36 @@
-From: "sh4k095" <sh4k095@users.noreply.github.com>
+From: "sh4k0" <carlofedep@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmage: 1.4.57 -> 1.4.58
-Date: Fri, 05 Dec 2025 09:38:17 +0000
-Message-ID: <468046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmage: 1.4.57 -> 1.4.58
+Date: Fri, 05 Dec 2025 09:38:18 +0000
+Message-ID: <468046.patch.f03fce40e583@nixpkgs.nixlore.dev>
+In-Reply-To: <468046@nixpkgs.nixlore.dev>
+References: <468046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468046/commits/f03fce40e5830907031203fbeace8c7d188a5c5a
 X-GitHub-Login: sh4k095
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://jaydi85.github.io/xmage-web-news/news.html
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xm/xmage/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468046
-base-commit: 367bce84bd1d46008f81e63e7c2c65767156f95e
+diff --git a/pkgs/by-name/xm/xmage/package.nix b/pkgs/by-name/xm/xmage/package.nix
+index 5dfb04c6b195..a10ea4448674 100644
+--- a/pkgs/by-name/xm/xmage/package.nix
++++ b/pkgs/by-name/xm/xmage/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xmage";
+-  version = "1.4.57-dev_2025-04-19_14-28";
++  version = "1.4.58-dev_2025-10-06_20-40";
+ 
+   src = fetchurl {
+     url = "http://xmage.today/files/mage-full_${finalAttrs.version}.zip";
+-    sha256 = "sha256-EeaUd81fqiPDqHiMP86E9gtdFi545PIBfCgb1i5Z5i0=";
++    sha256 = "sha256-UOtxV+ykDIH+PLjLrC66Rut92IIw2iDHWwvJ2ytmUAs=";
+   };
+ 
+   preferLocalBuild = true;
