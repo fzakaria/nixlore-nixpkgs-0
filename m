@@ -1,15 +1,19 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add an option to select chromium package
-Date: Fri, 05 Dec 2025 18:14:22 +0000
-Message-ID: <467713.c3617991477@nixpkgs.nixlore.dev>
-In-Reply-To: <467713@nixpkgs.nixlore.dev>
-References: <467713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtfis: 0.13.0 -> 0.14.0
+Date: Fri, 05 Dec 2025 18:15:14 +0000
+Message-ID: <467829.r3545855261@nixpkgs.nixlore.dev>
+In-Reply-To: <467829@nixpkgs.nixlore.dev>
+References: <467829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467713#issuecomment-3617991477
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467829#pullrequestreview-3545855261
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@2hexed Perhaps you meant someone else, @emilylange and @networkException are the maintainers and @eclairevoyant a recognized contributor, I'm nobody here
+Approved.
+
+builds on linux x86_64
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
