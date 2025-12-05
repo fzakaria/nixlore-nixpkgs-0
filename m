@@ -1,31 +1,38 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/installation-cd-graphical-calamares-gnome: use sessionVariables for graphic settings
-Date: Fri, 05 Dec 2025 19:56:23 +0000
-Message-ID: <468214.patch.eb2d6dfae3aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/plotinus: use sessionVariables for graphic settings
+Date: Fri, 05 Dec 2025 19:56:24 +0000
+Message-ID: <468214.patch.e7834fd7e504@nixpkgs.nixlore.dev>
 In-Reply-To: <468214@nixpkgs.nixlore.dev>
 References: <468214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468214/commits/eb2d6dfae3aaac1e8a93f8fa97531603bd43d014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468214/commits/e7834fd7e504637db99e01289dccad1cab8e478c
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cd-dvd/installation-cd-graphical-calamares-gnome.nix        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/programs/plotinus.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
-index 86ba8683c54b..08a16ca53c80 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
-@@ -31,7 +31,7 @@
-   };
+diff --git a/nixos/modules/programs/plotinus.nix b/nixos/modules/programs/plotinus.nix
+index 4867b2f963bd..6da1a3a008df 100644
+--- a/nixos/modules/programs/plotinus.nix
++++ b/nixos/modules/programs/plotinus.nix
+@@ -33,9 +33,11 @@ in
+   ###### implementation
  
-   # Fix scaling for calamares on wayland
--  environment.variables = {
-+  environment.sessionVariables = {
-     QT_QPA_PLATFORM = "$([[ $XDG_SESSION_TYPE = \"wayland\" ]] && echo \"wayland\")";
+   config = lib.mkIf cfg.enable {
+-    environment.sessionVariables.XDG_DATA_DIRS = [
+-      "${pkgs.plotinus}/share/gsettings-schemas/${pkgs.plotinus.name}"
+-    ];
+-    environment.variables.GTK3_MODULES = [ "${pkgs.plotinus}/lib/libplotinus.so" ];
++    environment.sessionVariables = {
++      XDG_DATA_DIRS = [
++        "${pkgs.plotinus}/share/gsettings-schemas/${pkgs.plotinus.name}"
++      ];
++      GTK3_MODULES = [ "${pkgs.plotinus}/lib/libplotinus.so" ];
++    };
    };
- 
+ }
