@@ -1,15 +1,21 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcio: 1.8.2 -> 1.8.3
-Date: Fri, 05 Dec 2025 09:02:11 +0000
-Message-ID: <467913.merged.1764925331@nixpkgs.nixlore.dev>
-In-Reply-To: <467913@nixpkgs.nixlore.dev>
-References: <467913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fulcio: 1.8.2 -> 1.8.3
+Date: Fri, 05 Dec 2025 09:02:46 +0000
+Message-ID: <468040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467913
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d5816cdde3b0923390c6e319f78b2a1762311c1.
+Bot-based backport to `release-25.11`, triggered by a label in #467913.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468040
+base-commit: a5e6b177c780fe81b531dddf15ba429ccde52d65
