@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python312Packages.mypy-boto3-ivs-realtime: 1.41.0 -> 1.42.3
-Date: Fri, 05 Dec 2025 14:38:22 +0000
-Message-ID: <468128.patch.ae22b34414bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python312Packages.mypy-boto3-ivschat: 1.41.0 -> 1.42.3
+Date: Fri, 05 Dec 2025 14:38:23 +0000
+Message-ID: <468128.patch.d75cdf9d5c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <468128@nixpkgs.nixlore.dev>
 References: <468128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468128/commits/ae22b34414bb9ab2e4f56475bfef1bb6830127bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468128/commits/d75cdf9d5c9ebea1db2217d659d5320af024c5e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3d41e93f6149..1b13033b47d6 100644
+index 1b13033b47d6..74006dbcfe3d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -701,8 +701,8 @@ in
-       "sha256-TzudGWLWWzTRWZb3585Tkar1iXmt5TtFNox+DJzvhS4=";
- 
-   mypy-boto3-ivs-realtime =
--    buildMypyBoto3Package "ivs-realtime" "1.41.0"
--      "sha256-OMJcu/aYtlUoZwBbrCB1jlzb9GI1s8LfHImFgeZwpLc=";
-+    buildMypyBoto3Package "ivs-realtime" "1.42.3"
-+      "sha256-u9Zed1QIoqnTCNPObXK2YleflsrsDV2AicQxns0WK9A=";
+@@ -705,8 +705,8 @@ in
+       "sha256-u9Zed1QIoqnTCNPObXK2YleflsrsDV2AicQxns0WK9A=";
  
    mypy-boto3-ivschat =
-     buildMypyBoto3Package "ivschat" "1.41.0"
+-    buildMypyBoto3Package "ivschat" "1.41.0"
+-      "sha256-xyAjosHBkjuTTAcJaK0Fs5XH/1FwlXM248H1n/6yfok=";
++    buildMypyBoto3Package "ivschat" "1.42.3"
++      "sha256-eAzIwmz5eZKf2NBGSMw4NopdHqAR5TcF9/0KQqVWr0s=";
+ 
+   mypy-boto3-kafka =
+     buildMypyBoto3Package "kafka" "1.41.0"
