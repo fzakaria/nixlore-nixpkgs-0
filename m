@@ -1,15 +1,15 @@
-From: "Inarizxc" <Inarizxc@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] disktui: init at 1.2.0
-Date: Fri, 05 Dec 2025 12:56:14 +0000
-Message-ID: <467941.c3616832689@nixpkgs.nixlore.dev>
-In-Reply-To: <467941@nixpkgs.nixlore.dev>
-References: <467941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.58 -> 2.0.59
+Date: Fri, 05 Dec 2025 12:59:10 +0000
+Message-ID: <468044.c3616841516@nixpkgs.nixlore.dev>
+In-Reply-To: <468044@nixpkgs.nixlore.dev>
+References: <468044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467941#issuecomment-3616832689
-X-GitHub-Login: Inarizxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#issuecomment-3616841516
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did I do it right?
+@NixOS/nixpkgs-merge-bot merge
