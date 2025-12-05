@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] sums: 0.15 -> 0.16
-Date: Fri, 05 Dec 2025 12:17:50 +0000
-Message-ID: <467863.closed.1764937070@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 12:17:54 +0000
+Message-ID: <467863.reopened.1764937074@nixpkgs.nixlore.dev>
 In-Reply-To: <467863@nixpkgs.nixlore.dev>
 References: <467863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
