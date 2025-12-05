@@ -1,17 +1,30 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duplicati: 2.1.0.5 -> 2.2.0.1, build from source, add update script
-Date: Fri, 05 Dec 2025 09:57:15 +0000
-Message-ID: <467649.r3543953373@nixpkgs.nixlore.dev>
-In-Reply-To: <467649@nixpkgs.nixlore.dev>
-References: <467649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] speedtest-ookla-exporter: init at 1.1.4 + nixos/prometheus-exporters: init speedtest-ookla-exporter
+Date: Fri, 05 Dec 2025 09:58:10 +0000
+Message-ID: <467982.rc2592084406@nixpkgs.nixlore.dev>
+In-Reply-To: <467982@nixpkgs.nixlore.dev>
+References: <467982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467649#pullrequestreview-3543953373
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982#discussion_r2592084406
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  passthru.tests = { inherit (nixosTests.prometheus-exporters) speedtest; };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/caarlos0/speedtest-exporter";
+> +    description = "Exports speedtests as prometheus metrics";
+> +    mainProgram = "speedtest-exporter";
+> +    maintainers = with lib.maintainers; [ emaiax ];
+> +    license = lib.licenses.free;
 
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+the license is Apache
+```suggestion
+    license = lib.licenses.asl20;
+```
