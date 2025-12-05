@@ -1,59 +1,41 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ddclient: fix missing 'password=' config key
-Date: Fri, 05 Dec 2025 10:01:56 +0000
-Message-ID: <468051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ddclient: fix missing 'password=' config key
+Date: Fri, 05 Dec 2025 10:01:57 +0000
+Message-ID: <468051.patch.1af18e36bfdd@nixpkgs.nixlore.dev>
+In-Reply-To: <468051@nixpkgs.nixlore.dev>
+References: <468051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468051/commits/1af18e36bfdd7364e81a2e31e1807b875bcb4202
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `password=` prefix was missing for the `protocol == nsupdate` and `secretsFile != null` cases. As a result, there's a line in the generated config file containing only the path to the secrets file / the `secrets_placeholder`, which `ddclient` interprets as a hostname for which to update a DNS entry, which won't work for obvious reasons.
-
-Despite its name, this option is also used for key files, [see docs](https://ddclient.net/protocols.html#nsupdate).
-
-Disclaimer: I have not tested this with a `secretsFile`, but did test it with `protocol == "nsupdate"`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The `password=` prefix was missing for the `protocol == nsupdate` and
+`secretsFile != null` cases. As a result, there's a line in the
+generated config file containing only the path to the secrets file / the
+`secrets_placeholder`, which `ddclient` interprets as a hostname for
+which to update a DNS entry, which won't work for obvious reasons.
 ---
+ nixos/modules/services/networking/ddclient.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468051
-base-commit: 88769ebda3de495037eda3b6f29484a07b006017
+diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
+index 773387939a7c..826e387383a6 100644
+--- a/nixos/modules/services/networking/ddclient.nix
++++ b/nixos/modules/services/networking/ddclient.nix
+@@ -20,11 +20,11 @@ let
+     ${lib.optionalString (cfg.username != "") "login=${cfg.username}"}
+     ${
+       if cfg.protocol == "nsupdate" then
+-        "/run/${RuntimeDirectory}/ddclient.key"
++        "password=/run/${RuntimeDirectory}/ddclient.key"
+       else if (cfg.passwordFile != null) then
+         "password=@password_placeholder@"
+       else if (cfg.secretsFile != null) then
+-        "@secrets_placeholder@"
++        "password=@secrets_placeholder@"
+       else
+         ""
+     }
