@@ -1,19 +1,22 @@
-From: "Awakened-Redstone" <Awakened-Redstone@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.goland: Xwayland does not work correctly, works in 25.05
-Date: Fri, 05 Dec 2025 17:34:30 +0000
-Message-ID: <467636.c3617836879@nixpkgs.nixlore.dev>
-In-Reply-To: <467636@nixpkgs.nixlore.dev>
-References: <467636@nixpkgs.nixlore.dev>
+Subject: Re: sdrpp: core dump during start
+Date: Fri, 05 Dec 2025 17:35:24 +0000
+Message-ID: <467610.c3617839488@nixpkgs.nixlore.dev>
+In-Reply-To: <467610@nixpkgs.nixlore.dev>
+References: <467610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467636#issuecomment-3617836879
-X-GitHub-Login: Awakened-Redstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467610#issuecomment-3617839488
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am having the same issue on direct X11 with idea-ultimate
-While at 25.05 the cursor theme stayed as expected, but now on 25.11 it resets to the default X11 cursor theme.
-Running it from console doesn't show anything about X11 or the cursor in the logs.
+Sure, thanks again for looking into it. here is the configuration as generated, unmodified.
 
-With the font rendering also looking off, I imagine that Jetbrains did some changes to rendering that ended affecting many things
+I deleted the file that was there and started the application to create a new one, t is attached. 
+As you see, the /home/julia is not in the config file and seems to be added by the app? 
+
+Hardcoding the derivation path (`/nix/store/2r8nlbkwfc2fpc8s129acrjx798igvsg-sdrpp-1.2.1-unstable-2025-10-09`) as you hinted at makes the application start up - some plugins are not found but I don't know if that's expected. 
+
+[config.json](https://github.com/user-attachments/files/23966687/config.json)
