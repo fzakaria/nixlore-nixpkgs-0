@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix cross-build failure by disabling s3-aws-auth
-Date: Fri, 05 Dec 2025 20:12:42 +0000
-Message-ID: <468205.merged.1764965562@nixpkgs.nixlore.dev>
-In-Reply-To: <468205@nixpkgs.nixlore.dev>
-References: <468205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] ocamlPackages: exit useDune2
+Date: Fri, 05 Dec 2025 20:13:21 +0000
+Message-ID: <468217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468205
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38ebccbce6b300a85d59ca9d1fbce655f6dd90f.
+Bot-based backport to `release-25.11`, triggered by a label in #468024.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468217
+base-commit: d355f89e0014e51c9511298089d7ab55fd6f7056
