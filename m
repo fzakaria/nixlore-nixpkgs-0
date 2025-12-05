@@ -1,18 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-vp9: init at 0.3.1
-Date: Fri, 05 Dec 2025 21:50:57 +0000
-Message-ID: <467448.c3618715701@nixpkgs.nixlore.dev>
-In-Reply-To: <467448@nixpkgs.nixlore.dev>
-References: <467448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] netpeek: 0.2.4 -> 0.2.5
+Date: Fri, 05 Dec 2025 21:58:49 +0000
+Message-ID: <467219.c3618732726@nixpkgs.nixlore.dev>
+In-Reply-To: <467219@nixpkgs.nixlore.dev>
+References: <467219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467448#issuecomment-3618715701
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467219#issuecomment-3618732726
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RE: patches: I think as long as you version-gate them, it should be fine to have them in ffmpeg-full as that wouldn't break on newer versions.  
-I haven't had the capacity to maintain ffmpeg this year though, so my opinion does not have any weight.
-
-Implementation-wise, I had the idea of passing them through using a separate output or a passthrough pointing at the relevant file in the src.
+Superseded by #468234
