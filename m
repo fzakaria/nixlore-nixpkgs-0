@@ -1,149 +1,139 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "khartahk" <khartahk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-language-server: 3.15.0 -> 3.16.0
-Date: Fri, 05 Dec 2025 11:37:16 +0000
-Message-ID: <468063.c3616533883@nixpkgs.nixlore.dev>
-In-Reply-To: <468063@nixpkgs.nixlore.dev>
-References: <468063@nixpkgs.nixlore.dev>
+Subject: plex: fails after installing libva
+Date: Fri, 05 Dec 2025 11:40:39 +0000
+Message-ID: <468070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468063#issuecomment-3616533883
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468070
+X-GitHub-Login: khartahk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 468063`
-Commit: [`9d24975f34df01f9fffe9b0b63483d22fec9f3fc`](https://github.com/NixOS/nixpkgs/commit/9d24975f34df01f9fffe9b0b63483d22fec9f3fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d24975f34df01f9fffe9b0b63483d22fec9f3fc..pull/468063/head))
-Merge: [`65810ff9d8976f3da0fac0189804058cfbaef8f4`](https://github.com/NixOS/nixpkgs/commit/65810ff9d8976f3da0fac0189804058cfbaef8f4)
+### Describe the bug
 
-Logs: https://github.com/gepbird/nixpkgs-review-gha/actions/runs/19961384306
+Plex service fails after adding `libva` package under `hardware.graphics.extraPackages = [ libva ];`
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-468063-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
-  ' \
-  /nix/store/qd6173kl6i4rhhbkm8d14xbhdnx8l0p8-lua-language-server-3.16.0 \
-  /nix/store/6fdz9l3b5lakps5akgf3q5pc2yvxfqby-lua5.1-llscheck-0.7.0-1 \
-  /nix/store/vidcsxnqrz3d7kpim5vrfb813cfckzim-lua5.3-llscheck-0.7.0-1 \
-  /nix/store/6nwkxm9ili42bkg28lypdzs4wnlqhg7l-lua5.4-llscheck-0.7.0-1 \
-  /nix/store/pxvka89krvix46v636arj4kdxk7cv6p4-lua5.2-llscheck-0.7.0-1 \
-  /nix/store/d40jqdhv18c2h4kpq612m73n5cnfz4p5-luajit2.1-llscheck-0.7.0-1 \
-  /nix/store/8rg5dzq277p71ghqkniszbsai064chhi-lunarvim-1.4.0 \
-  /nix/store/6c70d43zp80hpcq28846rz2a6kxd9dwc-vscode-extension-sumneko-lua-3.15.0
+### Steps to reproduce
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-468063-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
-  ' \
-  /nix/store/8307alq2dqm1k8ss8w0l28bl9hksr6sv-lua-language-server-3.16.0 \
-  /nix/store/59dr7xcn470lagix0y6sa7d2dxk575ym-lua5.1-llscheck-0.7.0-1 \
-  /nix/store/dxd6sfcpd7jy2bcjdm4ll3gd903js2n3-lua5.3-llscheck-0.7.0-1 \
-  /nix/store/y9xq8r22i5jh3001pna8rwbvvrgzwm25-lua5.4-llscheck-0.7.0-1 \
-  /nix/store/59yjza2r6qr0hv0q3q9k0cnhz1n88w78-lua5.2-llscheck-0.7.0-1 \
-  /nix/store/cqzvndxdal9h6y6vbki3yx0czm36qh8x-luajit2.1-llscheck-0.7.0-1 \
-  /nix/store/0dgannwfs608amnf7vkcsskwlzl2ddfg-lunarvim-1.4.0 \
-  /nix/store/rhmq7kpnl2zknz22f0rfrg8i30j45vi4-vscode-extension-sumneko-lua-3.15.0
+services.plex.enable = true;
+hardware.graphics = lib.mkIf cfg.mediaSupport {
+  enable = true;
+  extraPackages = with pkgs; [
+    intel-media-driver
+    intel-vaapi-driver
+
+    # VA-API
+    libva
+  ];
+};
 ```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-468063-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
-  ' \
-  /nix/store/gn2dqjm6nn626h3xgn0s8vqskwfiaam1-lua-language-server-3.16.0 \
-  /nix/store/p4gs5zfmnx16bvg4mxlafxx4bxqc0a6i-lua5.1-llscheck-0.7.0-1 \
-  /nix/store/4icgpxpf9izxwf6s6lzbvzlmrfrp94gj-lua5.3-llscheck-0.7.0-1 \
-  /nix/store/lj8rh04yv8n99b8wbdhmppq07w4vyp5r-lua5.4-llscheck-0.7.0-1 \
-  /nix/store/hghnl4lyh1cgy4sb1n89ybmh0vzij2wk-luajit2.1-llscheck-0.7.0-1 \
-  /nix/store/a3jf8gpdkjs9ajhncrgw8nr9pynca50n-lua5.2-llscheck-0.7.0-1 \
-  /nix/store/mdc3yqgdiv09wvx5z77qliwh7fkv6cr6-lunarvim-1.4.0 \
-  /nix/store/nb848nw0snh7953s45anz7cm3s89649g-vscode-extension-sumneko-lua-3.15.0
+### Expected behaviour
+
+Plex should run and have acess to intel cpu quick sync
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+dec 05 12:16:20 nixos systemd[1]: Starting Plex Media Server...
+dec 05 12:16:20 nixos systemd[1]: Started Plex Media Server.
+dec 05 12:16:20 nixos plexmediaserver[29697]: Error relocating /run/opengl-driver/lib/libva.so.2: __isoc23_sscanf: symbol not found
+dec 05 12:16:20 nixos systemd[1]: plex.service: Main process exited, code=exited, status=127/n/a
+dec 05 12:16:20 nixos systemd[1]: plex.service: Failed with result 'exit-code'.
+dec 05 12:16:21 nixos systemd[1]: plex.service: Scheduled restart job, restart counter is at 5.
+dec 05 12:16:21 nixos systemd[1]: plex.service: Start request repeated too quickly.
+dec 05 12:16:21 nixos systemd[1]: plex.service: Failed with result 'exit-code'.
+dec 05 12:16:21 nixos systemd[1]: Failed to start Plex Media Server.
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-468063-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
-  ' \
-  /nix/store/xd11ngfnrz561jmidbl12jjxx3avrsv6-lua-language-server-3.16.0 \
-  /nix/store/7apkjwx0fdmfkzd3207p0p9m92rdfans-lua5.1-llscheck-0.7.0-1 \
-  /nix/store/jn1nk8m3i6pj17ji7z29x4n2kfbg6wgk-lua5.3-llscheck-0.7.0-1 \
-  /nix/store/n7s9xnhdpfh1vqni471a57k4zl5fm50m-lua5.4-llscheck-0.7.0-1 \
-  /nix/store/kqdnn2r8rgspkz762b4qwmdi3xfw6s78-luajit2.1-llscheck-0.7.0-1 \
-  /nix/store/wczmbs82d4ysax6iv87niw00ll1bvp2h-lua5.2-llscheck-0.7.0-1 \
-  /nix/store/c0a77w0fkixjrwaja9d9ka7n10c7pbrj-lunarvim-1.4.0 \
-  /nix/store/0id2a10zz142wp50z7yk30j2833yvwgn-vscode-extension-sumneko-lua-3.15.0
+### Additional context
+
+OS is still on 25.05 but plex and libva are both on 25.11.
+Also tried 25.05 and unstable for those two packages but got the same error.
+I guess the issue is with the libva library (version 2.22.0).
+
+Tried to us libva 2.21.0 by cloning the nixos-25.05 repo and setting
+`pkgs/development/libraries/libva/default.nix`
 ```
----
-### `x86_64-linux`
+version = "2.21.0";
 
-  :white_check_mark: 8 packages built:
+src = fetchFromGitHub {
+  owner = "intel";
+  repo = "libva";
+  rev = finalAttrs.version;
+  sha256 = "sha256-X9H5nxbYFSMfxZMxs3iWwCgdrJ2FTVWW7tlgQek3WIg";
+};
+```
+and running: `nixos-rebuild switch --flake .#MYSERVER --override-input nixpkgs /path/to/github/NixOS/nixpkgs`
 
-- lua-language-server
-- lua51Packages.llscheck
-- luaPackages.llscheck (lua52Packages.llscheck)
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+but got the following error:
+```
+error: builder for '/nix/store/6bcdqp0gklhn98g35ygn67gid4hkgzzw-vpl-gpu-rt-25.2.1.drv' failed with exit code 2;
+       last 25 log lines:
+       >                  from /build/source/_studio/shared/umc/core/umc/src/umc_va_base.cpp:22:
+       > /build/source/_studio/shared/include/mfxvideo++int.h:87:62: error: 'VAProfileVVCMain10' was not declared in this scope; did you mean 'VAProfileHEVCMain10'?
+       >    87 | DEFINE_GUID_VA(DXVA_Intel_ModeVVC_VLD,                       VAProfileVVCMain10,   VAEntrypointVLD);
+       >       |                                                              ^~~~~~~~~~~~~~~~~~
+       > /build/source/_studio/shared/include/mfxvideo++int.h:48:32: note: in definition of macro 'DEFINE_GUID_VA'
+       >    48 |     static const GUID name = { profile, entrypoint >> 16, entrypoint & 0xffff, {} }
+       >       |                                ^~~~~~~
+       > make[2]: *** [_studio/shared/umc/core/umc/CMakeFiles/umc.dir/build.make:124: _studio/shared/umc/core/umc/CMakeFiles/umc.dir/src/umc_va_base.cpp.o] Error 1
+       > make[2]: *** Waiting for unfinished jobs....
+       > make[2]: Leaving directory '/build/source/build'
+       > [ 21%] Built target asc_avx2
+       > make[2]: Leaving directory '/build/source/build'
+       > make[1]: *** [CMakeFiles/Makefile2:844: _studio/shared/umc/core/umc/CMakeFiles/umc.dir/all] Error 2
+       > make[1]: *** Waiting for unfinished jobs....
+       > [ 22%] Linking CXX static library ../../../__lib/Release/libvpp_hw_avx2.a
+       > cd /build/source/build/_studio/mfx_lib/vpp && /nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake -P CMakeFiles/vpp_hw_avx2.dir/cmake_clean_target.cmake
+       > cd /build/source/build/_studio/mfx_lib/vpp && /nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake -E cmake_link_script CMakeFiles/vpp_hw_avx2.dir/link.txt --verbose=1
+       > /nix/store/kks0nbx2riwry5qsx0qr87qr0lswmhzi-gcc-wrapper-14.3.0/bin/ar qc ../../../__lib/Release/libvpp_hw_avx2.a CMakeFiles/vpp_hw_avx2.dir/src/mfx_perc_enc_vpp_avx2.cpp.o
+       > /nix/store/kks0nbx2riwry5qsx0qr87qr0lswmhzi-gcc-wrapper-14.3.0/bin/ranlib ../../../__lib/Release/libvpp_hw_avx2.a
+       > make[2]: Leaving directory '/build/source/build'
+       > [ 22%] Built target vpp_hw_avx2
+       > make[2]: Leaving directory '/build/source/build'
+       > [ 22%] Built target asc_sse4
+       > make[1]: Leaving directory '/build/source/build'
+       > make: *** [Makefile:139: all] Error 2
+       For full logs, run:
+```
+### System metadata
 
----
-### `aarch64-linux`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.59, NixOS, 25.05 (Warbler), 25.05.20251128.9a7b80b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/3b3zkj8cxpakmh6k4papb0hl3pq2pj4y-source`
 
-  :white_check_mark: 8 packages built:
+### Notify maintainers
 
-- lua-language-server
-- lua51Packages.llscheck
-- luaPackages.llscheck (lua52Packages.llscheck)
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+plex: @badmutex @Forkk @LnL7 @pjones @thoughtpolice @MayNiklas
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- luaPackages.llscheck (lua52Packages.llscheck)
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+libva: @SuperSandro2000
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 8 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- lua-language-server
-- lua51Packages.llscheck
-- luaPackages.llscheck (lua52Packages.llscheck)
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468070
