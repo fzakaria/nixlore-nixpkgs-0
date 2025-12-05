@@ -1,15 +1,15 @@
-From: "benalleng" <benalleng@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] cargo-llvm-cov: fix checkPhase using a writable $HOME
-Date: Fri, 05 Dec 2025 15:07:53 +0000
-Message-ID: <468002.c3617298474@nixpkgs.nixlore.dev>
-In-Reply-To: <468002@nixpkgs.nixlore.dev>
-References: <468002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 3.6.2 -> 3.6.3
+Date: Fri, 05 Dec 2025 15:09:04 +0000
+Message-ID: <467990.merged.1764947344@nixpkgs.nixlore.dev>
+In-Reply-To: <467990@nixpkgs.nixlore.dev>
+References: <467990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468002#issuecomment-3617298474
-X-GitHub-Login: benalleng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467990
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh whoops sorry I misunderstood the contribution guidelines :sweat:
+Merged into master as a672be65651c80d3f592a89b3945466584a22069.
