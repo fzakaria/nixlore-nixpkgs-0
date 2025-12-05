@@ -1,19 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: btop: colour theme resets when older btop is deleted
-Date: Fri, 05 Dec 2025 14:17:32 +0000
-Message-ID: <460344.c3617106922@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 14:21:14 +0000
+Message-ID: <460344.c3617122227@nixpkgs.nixlore.dev>
 In-Reply-To: <460344@nixpkgs.nixlore.dev>
 References: <460344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460344#issuecomment-3617106922
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460344#issuecomment-3617122227
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This other recent PR can at least be used if you manage your btop configuration within your config: [aristocratos/btop#1357](https://github.com/aristocratos/btop/pull/1357)
-> 
-> But then you would have to patch btop to not overwrite the config, right? (Easy patch to remove the `Config::set` line, but still.)
+> I think you _can_ configure themes by name if they are in the (user) theme dir, that's at least described in [aristocratos/btop#443 (comment)](https://github.com/aristocratos/btop/issues/443#issuecomment-1274012592).
 
-I've had btop managed through home manager for ages, never had it mess with my config file.
+Not what I was discussing. I assumed that the program will try to overwrite your config - and you'd have to stop that - but btop seems to handle it fine (not overwriting).
+
+Your patch for only writing the theme name works on its face, but has some issues, I'll review [the PR](https://github.com/aristocratos/btop/pull/1390) directly.
