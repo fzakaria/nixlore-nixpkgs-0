@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "savalet" <savalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] wayland-protocols: Disable tests in ppc64
-Date: Fri, 05 Dec 2025 11:13:15 +0000
-Message-ID: <468058.merged.1764933195@nixpkgs.nixlore.dev>
-In-Reply-To: <468058@nixpkgs.nixlore.dev>
-References: <468058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] scom: 1.2.2 -> 1.2.3
+Date: Fri, 05 Dec 2025 11:14:50 +0000
+Message-ID: <468060.r3544275582@nixpkgs.nixlore.dev>
+In-Reply-To: <468060@nixpkgs.nixlore.dev>
+References: <468060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468058
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468060#pullrequestreview-3544275582
+X-GitHub-Login: savalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e99571b3302c7e55dfabbf7081f5bfe94a9cca17.
+Approved.
+
+Reviewed-by: savalet <savalet@users.noreply.github.com>
