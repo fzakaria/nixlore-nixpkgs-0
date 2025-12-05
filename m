@@ -1,19 +1,25 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.meta.release-packagePlatforms: regenerate
-Date: Thu, 04 Dec 2025 21:59:52 +0000
-Message-ID: <466297.c3614492479@nixpkgs.nixlore.dev>
-In-Reply-To: <466297@nixpkgs.nixlore.dev>
-References: <466297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upterm: 0.15.3 -> 0.20.0
+Date: Fri, 05 Dec 2025 00:10:59 +0000
+Message-ID: <466260.rc2590996443@nixpkgs.nixlore.dev>
+In-Reply-To: <466260.rc2580982613@nixpkgs.nixlore.dev>
+References: <466260@nixpkgs.nixlore.dev> <466260.rc2580982613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466297#issuecomment-3614492479
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466260#discussion_r2590996443
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > No applicable reviews submitted by reviewers with write access
-> 
-> It means someone with **write access**, i.e. a nixpkgs committer needs to approve as well/merge this. Approval from one (or more) maintainer should be enough in general, then some committer needs to take it up and merge it.
+> diff --git a/pkgs/by-name/up/upterm/package.nix b/pkgs/by-name/up/upterm/package.nix
+> @@ -30,8 +30,14 @@ buildGoModule rec {
+>      # force go to build for build arch rather than host arch during cross-compiling
+>      CGO_ENABLED=0 GOOS= GOARCH= go run cmd/gendoc/main.go
+>      installManPage etc/man/man*/*
+> -    installShellCompletion --bash --name upterm.bash etc/completion/upterm.bash_completion.sh
+> -    installShellCompletion --zsh --name _upterm etc/completion/upterm.zsh_completion
+> +    # Workaround: upterm wants to write an empty log file to $HOME/.local/state/upterm/upterm.log which is not allowed
+> +    export HOME=/tmp
 
-Do you have a suggestion who to ask, who has write access?  I see you 4 are listed as maintainers of several rocm packages, but that does not appear to be enough for GitHub?
+Thank you very much!
