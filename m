@@ -1,84 +1,28 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2025.1029.1 -> 2025.1205.0
-Date: Fri, 05 Dec 2025 16:19:38 +0000
-Message-ID: <468161.patch.998727fec6e1@nixpkgs.nixlore.dev>
-In-Reply-To: <468161@nixpkgs.nixlore.dev>
-References: <468161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.12.36 -> 1.12.39
+Date: Fri, 05 Dec 2025 16:20:41 +0000
+Message-ID: <468131.c3617565109@nixpkgs.nixlore.dev>
+In-Reply-To: <468131@nixpkgs.nixlore.dev>
+References: <468131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468161/commits/998727fec6e1756aedbd9500704871db3b703a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468131#issuecomment-3617565109
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 73ab31041be55b75f7cb8e9071144f23ad77186e)
----
- pkgs/by-name/os/osu-lazer/deps.json   | 16 ++++++++--------
- pkgs/by-name/os/osu-lazer/package.nix |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+@xiaoxiangmoe wants to merge this PR.
 
-diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
-index 712ff49146d1..3a5a075997cb 100644
---- a/pkgs/by-name/os/osu-lazer/deps.json
-+++ b/pkgs/by-name/os/osu-lazer/deps.json
-@@ -626,8 +626,8 @@
-   },
-   {
-     "pname": "ppy.osu.Framework",
--    "version": "2025.1028.0",
--    "hash": "sha256-np5O4DOajO/UB2ihWUYYo81q+he4HWG1AAtn/P5rFgw="
-+    "version": "2025.1205.1",
-+    "hash": "sha256-TDu/mXylhCJ0kgU4rZutVzHDjJ+t6okGuxMqcsTc1ck="
-   },
-   {
-     "pname": "ppy.osu.Framework.NativeLibs",
-@@ -636,13 +636,13 @@
-   },
-   {
-     "pname": "ppy.osu.Framework.SourceGeneration",
--    "version": "2024.1128.0",
--    "hash": "sha256-7ovye7QXFeFr68IxmwIAWA9Fgm686NTYVTUXGQWtKPM="
-+    "version": "2025.1121.1",
-+    "hash": "sha256-B4uPnJYYtQiuqAEDRbCtW4jJboPE0sRVSfle8eZGYn4="
-   },
-   {
-     "pname": "ppy.osu.Game.Resources",
--    "version": "2025.1006.0",
--    "hash": "sha256-ZHwi8l8JVu+wTEtAkgoLSFmt8z8vVJIIsTR29gRbrCA="
-+    "version": "2025.1125.0",
-+    "hash": "sha256-jJHpti142HgEBFhTDl5iThM05mQypVEF0J7JIVskVQ0="
-   },
-   {
-     "pname": "ppy.osuTK.NS20",
-@@ -656,8 +656,8 @@
-   },
-   {
-     "pname": "ppy.SDL3-CS",
--    "version": "2025.920.0",
--    "hash": "sha256-gNy0f95tR3hXkagzLH/mngGSsDA7UqIMKYyTf00nsCI="
-+    "version": "2025.1205.0",
-+    "hash": "sha256-Mu5kn/yC7afo3+Nz755UzspUmOOEKtZ6/N4ENCzshtM="
-   },
-   {
-     "pname": "ppy.Veldrid",
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 523924e1cd2a..1b4e9a3cc35d 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -22,13 +22,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2025.1029.1";
-+  version = "2025.1205.0";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = "${version}-lazer";
--    hash = "sha256-zIeeZVyI//uTZDH3i7FyuKRDDRcVRaT/43/4F5/Lamw=";
-+    hash = "sha256-pdAQAjfh667PxqtU3VXl9wkSqpteEDpykUQbr9SfVQk=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
