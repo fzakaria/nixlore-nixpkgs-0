@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amneziawg-go: 0.2.15 -> 0.2.16
-Date: Fri, 05 Dec 2025 21:13:07 +0000
-Message-ID: <467944.merged.1764969187@nixpkgs.nixlore.dev>
-In-Reply-To: <467944@nixpkgs.nixlore.dev>
-References: <467944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.93.11 -> 0.93.12
+Date: Fri, 05 Dec 2025 21:15:11 +0000
+Message-ID: <467948.r3546468659@nixpkgs.nixlore.dev>
+In-Reply-To: <467948@nixpkgs.nixlore.dev>
+References: <467948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467948#pullrequestreview-3546468659
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c00300529285e04a0ae4fd7ce593df48fd416e61.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
