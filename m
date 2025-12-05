@@ -1,15 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sdrpp: core dump during start
-Date: Fri, 05 Dec 2025 14:20:42 +0000
-Message-ID: <467610.c3617119398@nixpkgs.nixlore.dev>
-In-Reply-To: <467610@nixpkgs.nixlore.dev>
-References: <467610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.8.1 -> 11.8.2
+Date: Fri, 05 Dec 2025 14:29:36 +0000
+Message-ID: <467995.c3617154843@nixpkgs.nixlore.dev>
+In-Reply-To: <467995@nixpkgs.nixlore.dev>
+References: <467995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467610#issuecomment-3617119398
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467995#issuecomment-3617154843
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please attach here the generated config file? And in the meantime you can also try to remove `/home/julia/` from the paths. `@prefix@` will be replaced with the derivation directory at runtime, making it work (at least that was the intent). We got this issue intermittently when testing, but it was not reproducible consistently.
+@NixOS/nixpkgs-merge-bot merge
