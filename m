@@ -1,15 +1,21 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] Revert #467016
-Date: Fri, 05 Dec 2025 05:57:33 +0000
-Message-ID: <468000.merged.1764914253@nixpkgs.nixlore.dev>
-In-Reply-To: <468000@nixpkgs.nixlore.dev>
-References: <468000@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_ocamlPackages.opam-file-fo?= =?utf-8?q?rmat:_2.1.6_=E2=86=92_2.2.0?=
+Date: Fri, 05 Dec 2025 05:59:04 +0000
+Message-ID: <468017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468000
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 81d78d8466135e766764bcdfeced76bda6d3bfe4.
+Bot-based backport to `release-25.11`, triggered by a label in #465888.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468017
+base-commit: bb835c14c21853c531131dcaeddd16b9ffe2d0b3
