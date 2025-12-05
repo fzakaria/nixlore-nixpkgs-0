@@ -1,67 +1,55 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libgdstk,python3Packages.gdstk}: init at 0.9.61
-Date: Fri, 05 Dec 2025 21:41:14 +0000
-Message-ID: <468224.c3618689368@nixpkgs.nixlore.dev>
-In-Reply-To: <468224@nixpkgs.nixlore.dev>
-References: <468224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pretix: unpin bleach
+Date: Fri, 05 Dec 2025 21:41:21 +0000
+Message-ID: <468231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468224#issuecomment-3618689368
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It was broken by https://github.com/NixOS/nixpkgs/pull/464405.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 468224`
-Commit: [`7d21844bdd31c6e51d469756a2b2b27bc986d499`](https://github.com/NixOS/nixpkgs/commit/7d21844bdd31c6e51d469756a2b2b27bc986d499) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d21844bdd31c6e51d469756a2b2b27bc986d499..pull/468224/head))
-Merge: [`77dbb63592e01fb783e7b524147cd794487def2e`](https://github.com/NixOS/nixpkgs/commit/77dbb63592e01fb783e7b524147cd794487def2e)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/19976562252
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- libgdstk
-- python312Packages.gdstk
-- python312Packages.gdstk.dist
-- python313Packages.gdstk
-- python313Packages.gdstk.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- libgdstk
-- python312Packages.gdstk
-- python312Packages.gdstk.dist
-- python313Packages.gdstk
-- python313Packages.gdstk.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- libgdstk
-- python312Packages.gdstk
-- python312Packages.gdstk.dist
-- python313Packages.gdstk
-- python313Packages.gdstk.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 5 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- libgdstk
-- python312Packages.gdstk
-- python312Packages.gdstk.dist
-- python313Packages.gdstk
-- python313Packages.gdstk.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468231
+base-commit: 01f95e2745084ded49f48f40a56f0bf67d416e9f
