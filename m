@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] reaction: fix cross compilation
-Date: Fri, 05 Dec 2025 06:28:36 +0000
-Message-ID: <468019.patch.0edd4f94a55f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] reaction: add versionCheckHook
+Date: Fri, 05 Dec 2025 06:28:37 +0000
+Message-ID: <468019.patch.3e6e83db9a9d@nixpkgs.nixlore.dev>
 In-Reply-To: <468019@nixpkgs.nixlore.dev>
 References: <468019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468019/commits/0edd4f94a55f5cf3ce0f84c97a9101d3c357f3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468019/commits/3e6e83db9a9d8a0907201a7f26370d537ae37c69
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/re/reaction/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/re/reaction/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
-index 2a480eccee7f..3a14ac5a7add 100644
+index 3a14ac5a7add..6302d5ea6b8d 100644
 --- a/pkgs/by-name/re/reaction/package.nix
 +++ b/pkgs/by-name/re/reaction/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
+@@ -4,8 +4,9 @@
    nixosTests,
    rustPlatform,
    fetchFromGitLab,
-@@ -22,6 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+-  nix-update-script,
++  versionCheckHook,
+   installShellFiles,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "reaction";
+@@ -53,6 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -Dm444 config/example* config/README.md $out/share/examples
+   '';
  
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  # cross compiling for linux target
-+  buildInputs =
-+    lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform && stdenv.hostPlatform.isLinux)
-+      [
-+        stdenv.cc.libc
-+        (stdenv.cc.libc.static or null)
-+      ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
 +
-   checkFlags = [
-     # Those time-based tests behave poorly in low-resource environments (CI...)
-     "--skip=daemon::filter::tests"
+   passthru.updateScript = nix-update-script { };
+   passthru.tests = { inherit (nixosTests) reaction reaction-firewall; };
+ 
