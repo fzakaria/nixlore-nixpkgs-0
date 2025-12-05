@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysdl3: 0.9.8b9 -> 0.9.11b0
-Date: Fri, 05 Dec 2025 13:02:49 +0000
-Message-ID: <468092.patch.5fb9a231750b@nixpkgs.nixlore.dev>
-In-Reply-To: <468092@nixpkgs.nixlore.dev>
-References: <468092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libkate: fix source
+Date: Fri, 05 Dec 2025 13:02:58 +0000
+Message-ID: <468093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468092/commits/5fb9a231750bc1390c59f2e1367f2c0030f54b22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468093
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysdl3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes `nix-build -A libkate --option substitute false`.
 
-diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
-index 3df4aab1fd9d..cd1c5427bcfc 100644
---- a/pkgs/development/python-modules/pysdl3/default.nix
-+++ b/pkgs/development/python-modules/pysdl3/default.nix
-@@ -30,7 +30,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "pysdl3";
--  version = "0.9.8b9";
-+  version = "0.9.11b0";
-   pyproject = true;
- 
-   pythonImportsCheck = [ "sdl3" ];
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "Aermoss";
-     repo = "PySDL3";
-     tag = "v${version}";
--    hash = "sha256-TpfMpp8CGb8lYALCWlMtyucxObDg1VYEvBW+mVHN9JM=";
-+    hash = "sha256-lUnQ5YDM6HXarZUSy+x95lStBXDQlvG5JL6hFdHg6z0=";
-   };
- 
-   docfile = fetchurl {
+Also checked via `wget`: `wget https://gitlab.xiph.org//api/v4/projects/xiph%2Fkate/repository/archive.tar.gz?sha=refs%2Ftags%2Fkate-0.4.3` doesn't work, but it does without the extra slash.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468093
+base-commit: c51b522a206163cc223cf24c697bd9e4b07bd107
