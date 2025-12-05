@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 6.0.1 -> 6.1.0
-Date: Fri, 05 Dec 2025 00:35:02 +0000
-Message-ID: <459301.merged.1764894902@nixpkgs.nixlore.dev>
-In-Reply-To: <459301@nixpkgs.nixlore.dev>
-References: <459301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Corretto{11,17,21}: update to latest release & build with Gradle8
+Date: Fri, 05 Dec 2025 12:14:49 +0000
+Message-ID: <459071.c3616647749@nixpkgs.nixlore.dev>
+In-Reply-To: <459071@nixpkgs.nixlore.dev>
+References: <459071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459301
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459071#issuecomment-3616647749
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aacc4ac66c8234d0c3b0b94210c8d2b32c0bdd1.
+@Artturin Do you mind having a look? You reviewed some of my previous work for corretto, too.
