@@ -1,10 +1,12 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-alloy: Add option to use LLD for linking
-Date: Fri, 05 Dec 2025 01:39:22 +0000
-Message-ID: <467969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-alloy: Add option to use LLD for linking
+Date: Fri, 05 Dec 2025 01:39:23 +0000
+Message-ID: <467969.patch.508b781f602f@nixpkgs.nixlore.dev>
+In-Reply-To: <467969@nixpkgs.nixlore.dev>
+References: <467969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467969/commits/508b781f602fcc045b944072f27334607cb25116
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,54 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Use LLD by default on armv7. The BFD linker has issues linking this
 package on that platform.
-
-## Things done
-
-binary is identical
-```
-% (cd $(nix-build -A grafana-alloy)/bin/ && sha256sum alloy >/tmp/alloy.sha256)
-% git checkout HEAD^
-[...]
-% (cd $(nix-build -A grafana-alloy)/bin/ && sha256sum -c /tmp/alloy.sha256)
-alloy: OK
-%
-```
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grafana-alloy/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467969
-base-commit: 9cfae7bb77c5058a4cfa8006d0caf82af8e980dc
+diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+index 75bbce55ca3c..e928bd3b5977 100644
+--- a/pkgs/by-name/gr/grafana-alloy/package.nix
++++ b/pkgs/by-name/gr/grafana-alloy/package.nix
+@@ -13,6 +13,8 @@
+   nix-update-script,
+   installShellFiles,
+   testers,
++  lld,
++  useLLD ? stdenv.hostPlatform.isArmv7,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -34,7 +36,10 @@ buildGoModule (finalAttrs: {
+     yarn
+     nodejs
+     installShellFiles
+-  ];
++  ]
++  ++ lib.optionals useLLD [ lld ];
++
++  env = lib.optionalAttrs useLLD { NIX_CFLAGS_LINK = "-fuse-ld=lld"; };
+ 
+   ldflags =
+     let
