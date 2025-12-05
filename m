@@ -1,15 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jsduck: drop
-Date: Fri, 05 Dec 2025 12:26:50 +0000
-Message-ID: <467742.merged.1764937610@nixpkgs.nixlore.dev>
-In-Reply-To: <467742@nixpkgs.nixlore.dev>
-References: <467742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.58 -> 2.0.59
+Date: Fri, 05 Dec 2025 12:27:01 +0000
+Message-ID: <468044.c3616705127@nixpkgs.nixlore.dev>
+In-Reply-To: <468044@nixpkgs.nixlore.dev>
+References: <468044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467742
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#issuecomment-3616705127
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e50f60e9834733835d5710cef7ae777850f58197.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468044`
+Commit: `9127fcd08d65891f666d1c7de5cf9e0e4a65ce20`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
