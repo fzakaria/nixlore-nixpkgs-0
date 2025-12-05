@@ -1,56 +1,79 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xkbcomp: 1.4.7 -> 1.5.0 (security)
-Date: Fri, 05 Dec 2025 13:59:44 +0000
-Message-ID: <468112.patch.34cc582021fa@nixpkgs.nixlore.dev>
-In-Reply-To: <468112@nixpkgs.nixlore.dev>
-References: <468112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glpk: fix build with gcc15
+Date: Fri, 05 Dec 2025 14:02:48 +0000
+Message-ID: <468113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468112/commits/34cc582021fa5e718b027a59fb333be3f39a713e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468113
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2018-15853 CVE-2018-15859 CVE-2018-15861 CVE-2018-15863
-https://lists.x.org/archives/xorg-announce/2025-December/003644.html
-https://lists.x.org/archives/xorg-announce/2025-December/003645.html
+- add patch from debian replacing `bool` typedef and `true`/`false` defines with `#include <stdbool.h>`:
+https://sources.debian.org/data/main/g/glpk/5.0-2/debian/patches/gcc-15.patch
 
-(cherry picked from commit c845fe82dadc2883c1a858e770293c1936dfc508)
+Upstream issue:
+https://lists.gnu.org/archive/html/bug-glpk/2025-05/msg00000.html (recommends to use `CFLAGS="-ansi"` instead)
+
+Fixes build failure with gcc15:
+```
+In file included from api/minisat1.c:23:
+./minisat/minisat.h:37:13: error: 'bool' cannot be defined via 'typedef'
+   37 | typedef int bool;
+      |             ^~~~
+./minisat/minisat.h:37:13: note: 'bool' is a keyword with '-std=c23' onwards
+./minisat/minisat.h:37:1: warning: useless type name in empty declaration
+   37 | typedef int bool;
+      | ^~~~~~~
+```
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 46a49e3f7d54..c13e999194b3 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2881,11 +2881,11 @@ self: with self; {
-     }:
-     stdenv.mkDerivation (finalAttrs: {
-       pname = "xkbcomp";
--      version = "1.4.7";
-+      version = "1.5.0";
-       builder = ./builder.sh;
-       src = fetchurl {
--        url = "mirror://xorg/individual/app/xkbcomp-1.4.7.tar.xz";
--        sha256 = "0xqzz209m9i43jbyrf2lh4xdbyhzzzn9mis2f2c32kplwla82a0a";
-+        url = "mirror://xorg/individual/app/xkbcomp-1.5.0.tar.xz";
-+        sha256 = "0q3092w42w9wyfr5zf3ymkmzlqr24z6kz6ypkinxnxh7c0k1zhra";
-       };
-       hardeningDisable = [
-         "bindnow"
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 452663e103e4..bd60195497e7 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -11,7 +11,7 @@ mirror://xorg/individual/app/xfd-1.1.4.tar.xz
- mirror://xorg/individual/app/xfs-1.2.2.tar.xz
- mirror://xorg/individual/app/xinit-1.4.4.tar.xz
- mirror://xorg/individual/app/xinput-1.6.4.tar.xz
--mirror://xorg/individual/app/xkbcomp-1.4.7.tar.xz
-+mirror://xorg/individual/app/xkbcomp-1.5.0.tar.xz
- mirror://xorg/individual/app/xkbevd-1.1.6.tar.xz
- mirror://xorg/individual/app/xkbprint-1.0.7.tar.xz
- mirror://xorg/individual/app/xload-1.2.0.tar.xz
+Tested build with:
+```bash
+nix-build --expr 'with import ./. {}; glpk.override { stdenv = gcc15Stdenv; }'
+```
+Part of fixes for gcc15 update:
+https://github.com/NixOS/nixpkgs/pull/440456
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468113
+base-commit: 474f3c5e1cf73fa5c357c230dc39bf769cb0a46c
