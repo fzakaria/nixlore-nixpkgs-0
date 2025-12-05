@@ -1,103 +1,68 @@
 From: "Eduardo Maia" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/prometheus: init speedtest-ookla-exporter
-Date: Fri, 05 Dec 2025 03:03:23 +0000
-Message-ID: <467982.patch.e7f146a62b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/prometheus: add speedtest-ookla-exporter tests
+Date: Fri, 05 Dec 2025 03:03:24 +0000
+Message-ID: <467982.patch.342de7a35ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <467982@nixpkgs.nixlore.dev>
 References: <467982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982/commits/e7f146a62b87d87a766f17c988cd2c72fc079915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982/commits/342de7a35ab30981b9db538eb97c535aa39080b3
 X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduces a new NixOS module for the Prometheus Ookla speedtest exporter, allowing configuration of debug mode and refresh interval. Named `speedtest-ookla` (not `speedtest`) since that option is already taken by an unrelated exporter (podocarp/speedtest_exporter).
+Add tests for the prometheus-speedtest-ookla-exporter, enabling service, debug mode, and refresh interval configuration. Also links the test in the package's passthru.tests for integration with NixOS test infrastructure.
 ---
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/speedtest-ookla.nix  | 64 +++++++++++++++++++
- 2 files changed, 65 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/speedtest-ookla.nix
+ nixos/tests/prometheus-exporters.nix             | 16 ++++++++++++++++
+ .../package.nix                                  |  3 +++
+ 2 files changed, 19 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index b1d7f62b582e..ccb491811619 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -121,6 +121,7 @@ let
-         "smokeping"
-         "snmp"
-         "speedtest"
-+        "speedtest-ookla"
-         "sql"
-         "statsd"
-         "storagebox"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/speedtest-ookla.nix b/nixos/modules/services/monitoring/prometheus/exporters/speedtest-ookla.nix
-new file mode 100644
-index 000000000000..9c2faccd86b1
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/speedtest-ookla.nix
-@@ -0,0 +1,64 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}:
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 990dc02a5ab8..afeade92ce60 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1750,6 +1750,22 @@ let
+         '';
+       };
+ 
++    speedtest-ookla =
++      { ... }:
++      {
++        exporterConfig = {
++          enable = true;
++          debug = true;
++          refreshInterval = "1h";
++        };
 +
-+let
-+  inherit (lib)
-+    concatStringsSep
-+    makeBinPath
-+    mkOption
-+    optionalString
-+    types
-+    ;
++        exporterTest = ''
++          wait_for_unit("prometheus-speedtest-ookla-exporter.service")
++          wait_for_open_port(9876)
++          succeed("curl -sSf http://localhost:9876")
++        '';
++      };
 +
-+  cfg = config.services.prometheus.exporters.speedtest-ookla;
-+in
-+{
-+  port = 9876;
+     storagebox =
+       { ... }:
+       {
+diff --git a/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix b/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix
+index f1ec901d60fa..37e2659d695f 100644
+--- a/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix
+@@ -2,6 +2,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   lib,
++  nixosTests,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "speedtest-ookla-exporter";
+@@ -26,6 +27,8 @@ buildGoModule (finalAttrs: {
+     "-X main.version=${finalAttrs.version}"
+   ];
+ 
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) speedtest-ookla; };
 +
-+  extraOpts = with types; {
-+    debug = mkOption {
-+      type = bool;
-+      default = false;
-+      description = ''
-+        Print debug information.
-+      '';
-+    };
-+
-+    refreshInterval = mkOption {
-+      type = str;
-+      default = "30m";
-+      example = "1h";
-+      description = ''
-+        Refresh interval for the speedtest. It will cache the results for the given duration.
-+      '';
-+    };
-+  };
-+
-+  serviceOpts = {
-+    serviceConfig = {
-+      StateDirectoryMode = "0750";
-+      StateDirectory = "prometheus-speedtest-ookla-exporter";
-+      WorkingDirectory = "/var/lib/prometheus-speedtest-ookla-exporter";
-+
-+      Environment = [
-+        "PATH=${makeBinPath [ pkgs.ookla-speedtest ]}:$PATH"
-+        "HOME=/var/lib/prometheus-speedtest-ookla-exporter"
-+      ];
-+
-+      ExecStart = concatStringsSep " " (
-+        [
-+          "${pkgs.prometheus-speedtest-ookla-exporter}/bin/speedtest-exporter"
-+          "--bind ${cfg.listenAddress}:${toString cfg.port}"
-+          "--refresh.interval ${cfg.refreshInterval}"
-+          (optionalString cfg.debug "--debug")
-+        ]
-+        ++ cfg.extraFlags
-+      );
-+    };
-+  };
-+}
+   meta = {
+     homepage = "https://github.com/caarlos0/speedtest-exporter";
+     description = "Exports speedtests as prometheus metrics";
