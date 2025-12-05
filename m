@@ -1,23 +1,27 @@
 From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib.strings: init escapePythonBytes
-Date: Fri, 05 Dec 2025 14:43:50 +0000
-Message-ID: <458502.c3617209115@nixpkgs.nixlore.dev>
-In-Reply-To: <458502@nixpkgs.nixlore.dev>
-References: <458502@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 14:44:07 +0000
+Message-ID: <458502.rc2592936226@nixpkgs.nixlore.dev>
+In-Reply-To: <458502.rc2516097137@nixpkgs.nixlore.dev>
+References: <458502@nixpkgs.nixlore.dev> <458502.rc2516097137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458502#issuecomment-3617209115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458502#discussion_r2592936226
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed a new version of this pull request with the following changes:
+> diff --git a/lib/byte-to-hex-table/default.nix b/lib/byte-to-hex-table/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  # Generate a two-digit hex string from a number (0-255).
+> +  toHex =
+> +    n:
+> +    let
+> +      high = n / 16;
+> +      low = n - (high * 16);
+> +    in
+> +    builtins.elemAt hexDigits high + builtins.elemAt hexDigits low;
 
-- I realized that there was a significant problem with the way that `escapePythonBytes` worked so I added a new commit that’s named “lib.strings.escapePythonBytes: avoid many unnecessary escape sequences”. That commit explains what the problem was and fixes it.
-
-- In `lib/strings.nix`, I replaced `builtins.unsafeDiscardStringContext` with `unsafeDiscardStringContext`. This change makes the code in `lib/strings.nix` more consistent. All of the other places in `lib/strings.nix` that called that function wrote `unsafeDiscardStringContext` instead of `builtins.unsafeDiscardStringContext`.
-
-- Similarly, I replaced `lib.strings.addContextFrom` with `addContextFrom` in that same file. This change makes the code in `lib/strings.nix` more consistent. All of the other places in `lib/strings.nix` that called that function wrote `addContextFrom` instead of `lib.strings.addContextFrom`.
-
-- I incorporated some of the feedback from some of the review comments into this pull request.
+I just pushed a new version of this pull request that uses `lib.trivial.toHexString`. The new version of this pull request also renames the `toHex` function to `toTwoDigitHexString` in order to highlight the difference between that function and `lib.trivial.toHexString`. That being said, I wasn’t able to find a place to use `lib.trivial.fromHexString`. What did you have in mind for `lib.trivial.fromHexString`?
