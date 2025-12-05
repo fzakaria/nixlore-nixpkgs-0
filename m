@@ -1,17 +1,15 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firebase-tools: 14.26.0 -> 14.27.0
-Date: Fri, 05 Dec 2025 17:52:16 +0000
-Message-ID: <468023.r3545777029@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 17:52:32 +0000
+Message-ID: <468023.c3617902037@nixpkgs.nixlore.dev>
 In-Reply-To: <468023@nixpkgs.nixlore.dev>
 References: <468023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468023#pullrequestreview-3545777029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468023#issuecomment-3617902037
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
