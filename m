@@ -1,19 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-confinement: Fix with template units
-Date: Thu, 04 Dec 2025 21:46:02 +0000
-Message-ID: <464709.r3542227781@nixpkgs.nixlore.dev>
-In-Reply-To: <464709@nixpkgs.nixlore.dev>
-References: <464709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
+Date: Fri, 05 Dec 2025 00:15:01 +0000
+Message-ID: <464965.c3614818816@nixpkgs.nixlore.dev>
+In-Reply-To: <464965@nixpkgs.nixlore.dev>
+References: <464965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464709#pullrequestreview-3542227781
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3614818816
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Impressive testing infra =)
-
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+On COSMIC, `wfica` works for me, but scaling is off. Might work better with GNOME. `selfservice` does not work of course, due to missing webkit stuff.
