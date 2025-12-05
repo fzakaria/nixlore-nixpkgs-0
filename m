@@ -1,19 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtfis: 0.13.0 -> 0.14.0
-Date: Fri, 05 Dec 2025 18:15:14 +0000
-Message-ID: <467829.r3545855261@nixpkgs.nixlore.dev>
-In-Reply-To: <467829@nixpkgs.nixlore.dev>
-References: <467829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: fix missing 'password=' config key
+Date: Fri, 05 Dec 2025 18:26:17 +0000
+Message-ID: <468051.r3545896990@nixpkgs.nixlore.dev>
+In-Reply-To: <468051@nixpkgs.nixlore.dev>
+References: <468051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467829#pullrequestreview-3545855261
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468051#pullrequestreview-3545896990
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-builds on linux x86_64
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
