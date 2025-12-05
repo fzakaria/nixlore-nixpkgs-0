@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: mark failing packages as broken
-Date: Fri, 05 Dec 2025 16:03:18 +0000
-Message-ID: <451447.rc2593186127@nixpkgs.nixlore.dev>
-In-Reply-To: <451447.patch.1d6417784e14@nixpkgs.nixlore.dev>
-References: <451447@nixpkgs.nixlore.dev> <451447.patch.1d6417784e14@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 22:10:34 +0000
+Message-ID: <451447.rc2594114114@nixpkgs.nixlore.dev>
+In-Reply-To: <451447.rc2593186127@nixpkgs.nixlore.dev>
+References: <451447@nixpkgs.nixlore.dev> <451447.rc2593186127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#discussion_r2593186127
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451447#discussion_r2594114114
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      meta = {
 > +      # Marked broken 2025-11-28 because it has failed on Hydra for at least one year.
 
-This broke eval of everything on cygwin.  master already had a fix for this by limiting the platform to cygwin.  I'd like to remove the broken flag in #468157.
+Noted; looks like 9dd0669e491ee8ce9064ab94a8301b189eabf075 post-dates my PR, which would explain why I missed it :).
