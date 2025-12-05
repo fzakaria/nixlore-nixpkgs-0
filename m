@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] caesium-image-compressor: init at 2.8.5
-Date: Fri, 05 Dec 2025 07:15:54 +0000
-Message-ID: <429347.c3615593178@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 07:34:57 +0000
+Message-ID: <429347.c3615642951@nixpkgs.nixlore.dev>
 In-Reply-To: <429347@nixpkgs.nixlore.dev>
 References: <429347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429347#issuecomment-3615593178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429347#issuecomment-3615642951
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,84 +17,26 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 429347`
-Commit: [`8eabcf2a17d3726ec1fc3c196026345fdb1d85ec`](https://github.com/NixOS/nixpkgs/commit/8eabcf2a17d3726ec1fc3c196026345fdb1d85ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8eabcf2a17d3726ec1fc3c196026345fdb1d85ec..pull/429347/head))
-Merge: [`d5394fd575b407645fad1b495e68386904e15909`](https://github.com/NixOS/nixpkgs/commit/d5394fd575b407645fad1b495e68386904e15909)
+Commit: [`2d69c7882c54af551280ad412dafe6cba7fe9ca5`](https://github.com/NixOS/nixpkgs/commit/2d69c7882c54af551280ad412dafe6cba7fe9ca5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d69c7882c54af551280ad412dafe6cba7fe9ca5..pull/429347/head))
+Merge: [`dea1c3033de688fe875ac4f41d687046785142b0`](https://github.com/NixOS/nixpkgs/commit/dea1c3033de688fe875ac4f41d687046785142b0)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19955233296
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/19955728327
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
 - caesium-image-compressor
-
-  :white_check_mark: 1 package built:
-
 - libcaesium
-
----
-
-Error logs: `x86_64-linux`
-
-caesium-image-compressor
-<pre>  125 |     QElapsedTimer compressionTimer;
-      |     ^~~~~~~~~~~~~
-      |     QBasicTimer
-cc1plus: note: unrecognized command-line option &#x27;-Wno-deprecated-register&#x27; may have been intended to silence earlier diagnostics
-make[2]: *** [CMakeFiles/caesium_image_compressor.dir/build.make:1598: CMakeFiles/caesium_image_compressor.dir/caesium_image_compressor_autogen/mocs_compilation.cpp.o] Error 1
-/build/source/src/MainWindow.cpp: In member function &#x27;void MainWindow::startCompression(bool)&#x27;:
-/build/source/src/MainWindow.cpp:671:5: error: &#x27;compressionTimer&#x27; was not declared in this scope; did you mean &#x27;compressionWatcher&#x27;?
-  671 |     compressionTimer.start();
-      |     ^~~~~~~~~~~~~~~~
-      |     compressionWatcher
-/build/source/src/MainWindow.cpp: In member function &#x27;void MainWindow::compressionFinished()&#x27;:
-/build/source/src/MainWindow.cpp:815:38: error: &#x27;compressionTimer&#x27; was not declared in this scope; did you mean &#x27;compressionWatcher&#x27;?
-  815 |     compressionSummary.elapsedTime = compressionTimer.isValid() ? compressionTimer.elapsed() : 0;
-      |                                      ^~~~~~~~~~~~~~~~
-      |                                      compressionWatcher
-At global scope:
-cc1plus: note: unrecognized command-line option &#x27;-Wno-deprecated-register&#x27; may have been intended to silence earlier diagnostics
-make[2]: *** [CMakeFiles/caesium_image_compressor.dir/build.make:1626: CMakeFiles/caesium_image_compressor.dir/src/MainWindow.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:114: CMakeFiles/caesium_image_compressor.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
 - caesium-image-compressor
-
-  :white_check_mark: 1 package built:
-
 - libcaesium
-
----
-
-Error logs: `aarch64-linux`
-
-caesium-image-compressor
-<pre>make[2]: *** Waiting for unfinished jobs....
-At global scope:
-cc1plus: note: unrecognized command-line option &#x27;-Wno-deprecated-register&#x27; may have been intended to silence earlier diagnostics
-cc1plus: note: unrecognized command-line option &#x27;-Wno-deprecated-register&#x27; may have been intended to silence earlier diagnostics
-make[2]: *** [CMakeFiles/caesium_image_compressor.dir/build.make:1598: CMakeFiles/caesium_image_compressor.dir/caesium_image_compressor_autogen/mocs_compilation.cpp.o] Error 1
-/build/source/src/MainWindow.cpp: In member function &#x27;void MainWindow::startCompression(bool)&#x27;:
-/build/source/src/MainWindow.cpp:671:5: error: &#x27;compressionTimer&#x27; was not declared in this scope; did you mean &#x27;compressionWatcher&#x27;?
-  671 |     compressionTimer.start();
-      |     ^~~~~~~~~~~~~~~~
-      |     compressionWatcher
-/build/source/src/MainWindow.cpp: In member function &#x27;void MainWindow::compressionFinished()&#x27;:
-/build/source/src/MainWindow.cpp:815:38: error: &#x27;compressionTimer&#x27; was not declared in this scope; did you mean &#x27;compressionWatcher&#x27;?
-  815 |     compressionSummary.elapsedTime = compressionTimer.isValid() ? compressionTimer.elapsed() : 0;
-      |                                      ^~~~~~~~~~~~~~~~
-      |                                      compressionWatcher
-At global scope:
-cc1plus: note: unrecognized command-line option &#x27;-Wno-deprecated-register&#x27; may have been intended to silence earlier diagnostics
-make[2]: *** [CMakeFiles/caesium_image_compressor.dir/build.make:1626: CMakeFiles/caesium_image_compressor.dir/src/MainWindow.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:114: CMakeFiles/caesium_image_compressor.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
 
 ---
 ### `x86_64-darwin` (sandbox = true)
@@ -112,26 +54,26 @@ make: *** [Makefile:136: all] Error 2</pre>
 Error logs: `x86_64-darwin`
 
 caesium-image-compressor
-<pre>      |                                    ^                              ~~~~~~~~~~~~~~~~~~
-/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:212:36: note: candidate function not viable: no known conversion from &#x27;void (QComboBox::*)(int)&#x27; to &#x27;const QMetaMethod&#x27; for 2nd argument
-  212 |     static QMetaObject::Connection connect(const QObject *sender, const QMetaMethod &amp;signal,
-      |                                    ^                              ~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:408:41: note: candidate function not viable: no known conversion from &#x27;MainWindow&#x27; to &#x27;const QObject&#x27; for object argument
-  408 | inline QMetaObject::Connection QObject::connect(const QObject *asender, const char *asignal,
-      |                                         ^
-/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:230:9: note: candidate template ignored: substitution failure [with Func1 = void (QComboBox::*)(int), Func2 = void (MainWindow::*)(int) const]: no type named &#x27;ContextType&#x27; in &#x27;QtPrivate::ContextTypeForFunctor&lt;void (MainWindow::*)(int) const&gt;&#x27;
-  230 |         connect(const typename QtPrivate::FunctionPointer&lt;Func1&gt;::Object *sender, Func1 signal,
-      |         ^
-  231 |                 const typename QtPrivate::ContextTypeForFunctor&lt;Func2&gt;::ContextType *context, Func2 &amp;&amp;slot,
-      |                                                                         ~~~~~~~~~~~
-/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:279:9: note: candidate function template not viable: requires 3 arguments, but 4 were provided
-  279 |         connect(const typename QtPrivate::FunctionPointer&lt;Func1&gt;::Object *sender, Func1 signal, Func2 &amp;&amp;slot)
-      |         ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
-make[2]: *** [CMakeFiles/caesium_image_compressor.dir/build.make:1644: CMakeFiles/caesium_image_compressor.dir/src/MainWindow.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:114: CMakeFiles/caesium_image_compressor.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
+<pre>ld: warning: dylib (/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtConcurrent.framework/Versions/A/QtConcurrent) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtWidgets.framework/Versions/A/QtWidgets) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtNetwork.framework/Versions/A/QtNetwork) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/7jjfhlr8yn3skjlw8dwmb41zn5qpsz5v-qtsvg-6.10.1/lib/QtSvg.framework/Versions/A/QtSvg) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtGui.framework/Versions/A/QtGui) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/f3llnzcw5j6mhx3iq23y1z3b1siwd0rs-qtbase-6.10.1/lib/QtCore.framework/Versions/A/QtCore) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/21zibrlasg9w62r32mfgmx7cq8cv71jl-gettext-0.25.1/lib/libintl.dylib) was built for newer macOS version (14.0) than being linked (11.0)
+[100%] Built target caesium_image_compressor
+Install the project...
+-- Install configuration: &quot;Release&quot;
+-- Installing: /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5/bin/Caesium Image Compressor
+Running phase: qtOwnPathsHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qtOwnPathsHook&quot; }
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+wrapping Qt applications in /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5/bin /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5/sbin /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5/libexec /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5/Applications
+wrapping /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5/bin/Caesium Image Compressor
+checking for references to /nix/build/nix-14351-510297731/ in /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5...
+patching script interpreter paths in /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5
+stripping (with command strip and flags -S) in  /nix/store/hrydfp57ki8h50xhacp1h2di7acdab7p-caesium-image-compressor-2.8.5/bin</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = true)
@@ -149,23 +91,23 @@ make: *** [Makefile:136: all] Error 2</pre>
 Error logs: `aarch64-darwin`
 
 caesium-image-compressor
-<pre>      |                                    ^                              ~~~~~~~~~~~~~~~~~~
-/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:212:36: note: candidate function not viable: no known conversion from &#x27;void (QComboBox::*)(int)&#x27; to &#x27;const QMetaMethod&#x27; for 2nd argument
-  212 |     static QMetaObject::Connection connect(const QObject *sender, const QMetaMethod &amp;signal,
-      |                                    ^                              ~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:408:41: note: candidate function not viable: no known conversion from &#x27;MainWindow&#x27; to &#x27;const QObject&#x27; for object argument
-  408 | inline QMetaObject::Connection QObject::connect(const QObject *asender, const char *asignal,
-      |                                         ^
-/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:230:9: note: candidate template ignored: substitution failure [with Func1 = void (QComboBox::*)(int), Func2 = void (MainWindow::*)(int) const]: no type named &#x27;ContextType&#x27; in &#x27;QtPrivate::ContextTypeForFunctor&lt;void (MainWindow::*)(int) const&gt;&#x27;
-  230 |         connect(const typename QtPrivate::FunctionPointer&lt;Func1&gt;::Object *sender, Func1 signal,
-      |         ^
-  231 |                 const typename QtPrivate::ContextTypeForFunctor&lt;Func2&gt;::ContextType *context, Func2 &amp;&amp;slot,
-      |                                                                         ~~~~~~~~~~~
-/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtCore.framework/Headers/qobject.h:279:9: note: candidate function template not viable: requires 3 arguments, but 4 were provided
-  279 |         connect(const typename QtPrivate::FunctionPointer&lt;Func1&gt;::Object *sender, Func1 signal, Func2 &amp;&amp;slot)
-      |         ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
-make[2]: *** [CMakeFiles/caesium_image_compressor.dir/build.make:1644: CMakeFiles/caesium_image_compressor.dir/src/MainWindow.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:114: CMakeFiles/caesium_image_compressor.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
+<pre>ld: warning: dylib (/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtConcurrent.framework/Versions/A/QtConcurrent) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/nds3y32yx9q9rswfdb79xz37w3hsh855-qtsvg-6.10.1/lib/QtSvg.framework/Versions/A/QtSvg) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtWidgets.framework/Versions/A/QtWidgets) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtNetwork.framework/Versions/A/QtNetwork) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtGui.framework/Versions/A/QtGui) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/s3y5vpdhz5mk313jpsbl8nq7vgfr2yip-qtbase-6.10.1/lib/QtCore.framework/Versions/A/QtCore) was built for newer macOS version (13.0) than being linked (11.0)
+ld: warning: dylib (/nix/store/69pxcqvnlmdwmd8v2x0nld0iw354nc11-gettext-0.25.1/lib/libintl.dylib) was built for newer macOS version (14.0) than being linked (11.0)
+[100%] Built target caesium_image_compressor
+Install the project...
+-- Install configuration: &quot;Release&quot;
+-- Installing: /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5/bin/Caesium Image Compressor
+Running phase: qtOwnPathsHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qtOwnPathsHook&quot; }
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+wrapping Qt applications in /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5/bin /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5/sbin /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5/libexec /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5/Applications
+wrapping /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5/bin/Caesium Image Compressor
+checking for references to /nix/build/nix-7645-2526831595/ in /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5...
+patching script interpreter paths in /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5
+stripping (with command strip and flags -S) in  /nix/store/d84jidg2zlpsqfp7ynlv45qa5nhlrisz-caesium-image-compressor-2.8.5/bin</pre>
