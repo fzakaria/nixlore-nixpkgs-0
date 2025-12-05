@@ -1,19 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevpn: 2.9.10 -> 2.9.11
-Date: Fri, 05 Dec 2025 15:04:36 +0000
-Message-ID: <468082.r3545156234@nixpkgs.nixlore.dev>
-In-Reply-To: <468082@nixpkgs.nixlore.dev>
-References: <468082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] esphome: 2025.11.2 -> 2025.11.4
+Date: Fri, 05 Dec 2025 15:07:05 +0000
+Message-ID: <468136.merged.1764947225@nixpkgs.nixlore.dev>
+In-Reply-To: <468136@nixpkgs.nixlore.dev>
+References: <468136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468082#pullrequestreview-3545156234
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468136
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds on x86_64 linux
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+Merged into release-25.11 as d588937ba9a245543cd6ea3a86a63e32cdde8324.
