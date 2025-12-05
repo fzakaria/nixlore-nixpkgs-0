@@ -1,40 +1,15 @@
-From: "ProxyVT" <tikit.us@outlook.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] usbmuxd: 1.1.1+date=2023-05-05 -> 1.1.1+date=2025-12-06
-Date: Fri, 05 Dec 2025 12:18:41 +0000
-Message-ID: <468076.patch.6c49efdbdc39@nixpkgs.nixlore.dev>
-In-Reply-To: <468076@nixpkgs.nixlore.dev>
-References: <468076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/sshd: add generateHostKeys setting
+Date: Fri, 05 Dec 2025 12:18:57 +0000
+Message-ID: <468069.c3616660045@nixpkgs.nixlore.dev>
+In-Reply-To: <468069@nixpkgs.nixlore.dev>
+References: <468069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468076/commits/6c49efdbdc39e9c5cd5fbc7f43df184660e91ed6
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468069#issuecomment-3616660045
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libimobiledevice/usbmuxd/compare/01c94c7...3ded00c
----
- pkgs/by-name/us/usbmuxd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/us/usbmuxd/package.nix b/pkgs/by-name/us/usbmuxd/package.nix
-index e9d9d019415f..285df3350856 100644
---- a/pkgs/by-name/us/usbmuxd/package.nix
-+++ b/pkgs/by-name/us/usbmuxd/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "usbmuxd";
--  version = "1.1.1+date=2023-05-05";
-+  version = "1.1.1+date=2025-12-06";
- 
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "usbmuxd";
--    rev = "01c94c77f59404924f1c46d99c4e5e0c7817281b";
--    hash = "sha256-WqbobkzlJ9g5fb9S2QPi3qdpCLx3pxtNlT7qDI63Zp4=";
-+    rev = "3ded00c9985a5108cfc7591a309f9a23d57a8cba";
-+    hash = "sha256-0ZxEdU6LAUT0XfRk/PnRGl+r2ofttpffI8MiQljukVA=";
-   };
- 
-   nativeBuildInputs = [
+@ofborg test openssh
