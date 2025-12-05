@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker_29: init at 29.1.2
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cargo-binstall: 1.16.2 -> 1.16.3
 Date: Fri, 05 Dec 2025 23:30:52 +0000
-Message-ID: <468198.c3618956468@nixpkgs.nixlore.dev>
-In-Reply-To: <468198@nixpkgs.nixlore.dev>
-References: <468198@nixpkgs.nixlore.dev>
+Message-ID: <468253.merged.1764977452@nixpkgs.nixlore.dev>
+In-Reply-To: <468253@nixpkgs.nixlore.dev>
+References: <468253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468198#issuecomment-3618956468
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add 29 and alias docker_28 to use docker_29 in this one
-
-I'm thinking more of leaving docker_28 as it currently is and add a new entry for docker_29 with the changes here. (so initializing the new major version)
+Merged into release-25.11 as ac8b676df8ee04d172dd73038b8765f5ed25a931.
