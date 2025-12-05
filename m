@@ -1,30 +1,67 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "adeci" <adeci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] speedtest-ookla-exporter: init at 1.1.4 + nixos/prometheus-exporters: init speedtest-ookla-exporter
-Date: Fri, 05 Dec 2025 09:58:10 +0000
-Message-ID: <467982.rc2592084406@nixpkgs.nixlore.dev>
-In-Reply-To: <467982@nixpkgs.nixlore.dev>
-References: <467982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.58 -> 2.0.59
+Date: Fri, 05 Dec 2025 09:58:45 +0000
+Message-ID: <468044.c3616113392@nixpkgs.nixlore.dev>
+In-Reply-To: <468044@nixpkgs.nixlore.dev>
+References: <468044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982#discussion_r2592084406
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#issuecomment-3616113392
+X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  passthru.tests = { inherit (nixosTests.prometheus-exporters) speedtest; };
-> +
-> +  meta = {
-> +    homepage = "https://github.com/caarlos0/speedtest-exporter";
-> +    description = "Exports speedtests as prometheus metrics";
-> +    mainProgram = "speedtest-exporter";
-> +    maintainers = with lib.maintainers; [ emaiax ];
-> +    license = lib.licenses.free;
+## `nixpkgs-review` result
 
-the license is Apache
-```suggestion
-    license = lib.licenses.asl20;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468044`
+Commit: [`437dc3e1a28867bbc255cf51d01daf87f89ae27c`](https://github.com/NixOS/nixpkgs/commit/437dc3e1a28867bbc255cf51d01daf87f89ae27c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/437dc3e1a28867bbc255cf51d01daf87f89ae27c..pull/468044/head))
+Merge: [`08cc09fe8a1d3f06a274b5c851c59a2d3b3f6690`](https://github.com/NixOS/nixpkgs/commit/08cc09fe8a1d3f06a274b5c851c59a2d3b3f6690)
+
+Logs: https://github.com/adeci/nixpkgs-review-gha/actions/runs/19959035807
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code
