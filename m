@@ -1,39 +1,60 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "altano" <altano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pretalx: 2025.2.1 -> 2025.2.2
-Date: Fri, 05 Dec 2025 23:37:36 +0000
-Message-ID: <468260.patch.3d675be4b8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <468260@nixpkgs.nixlore.dev>
-References: <468260@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nebula_1.9.7_=E2=86=92_1.10.0?=
+Date: Fri, 05 Dec 2025 23:39:44 +0000
+Message-ID: <468261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468260/commits/3d675be4b8c9a6ab214b848425dd9d0694c87f83
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468261
+X-GitHub-Login: altano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.pretalx.org/changelog/#2025.2.2
----
- pkgs/by-name/pr/pretalx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index d19876d38926..16422945d960 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -27,13 +27,13 @@ let
-     };
-   };
- 
--  version = "2025.2.1";
-+  version = "2025.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "pretalx";
-     repo = "pretalx";
-     tag = "v${version}";
--    hash = "sha256-zjRtAy9Tpu5dGbpEteg+TMLgrYKSzK0wrGLQImubx7I=";
-+    hash = "sha256-2qru52/ZALBAdRh0I+3VimVsiRl71YZgbSUD/LdoA/0=";
-   };
- 
-   meta = {
+- Unstable (26.05)
+
+### Package name
+
+nebula
+
+### Upstream version
+
+1.10.0
+
+### Nixpkgs version
+
+1.9.7
+
+### Changelog
+
+https://github.com/slackhq/nebula/releases/tag/v1.10.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Br1ght0ne @numinit 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468261
