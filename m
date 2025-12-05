@@ -1,28 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.58 -> 2.0.59
-Date: Fri, 05 Dec 2025 12:27:01 +0000
-Message-ID: <468044.c3616705127@nixpkgs.nixlore.dev>
-In-Reply-To: <468044@nixpkgs.nixlore.dev>
-References: <468044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-fireworks: 1.0.0 -> 1.1.0
+Date: Fri, 05 Dec 2025 12:27:27 +0000
+Message-ID: <467706.merged.1764937647@nixpkgs.nixlore.dev>
+In-Reply-To: <467706@nixpkgs.nixlore.dev>
+References: <467706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#issuecomment-3616705127
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467706
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468044`
-Commit: `9127fcd08d65891f666d1c7de5cf9e0e4a65ce20`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Merged into master as 0b98eaa8036ea3e071bcdbcd1416612cd859571e.
