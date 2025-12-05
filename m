@@ -1,53 +1,91 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zlib: fix cygwin build
-Date: Fri, 05 Dec 2025 19:45:12 +0000
-Message-ID: <468210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib: fix cygwin build
+Date: Fri, 05 Dec 2025 19:45:13 +0000
+Message-ID: <468210.patch.3cb108ca9cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <468210@nixpkgs.nixlore.dev>
+References: <468210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468210/commits/3cb108ca9cb41ec253af2a3e31bcd0e343cf669d
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/zlib/default.nix | 31 ++++++++++++++-------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468210
-base-commit: 38560a062410804b95d6e503be60917da7bfda70
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index c0aafbb9fbc1..66c782e212e0 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -43,12 +43,17 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-mpOyt9/ax3zrpaVYpYDnRmfdb+3kWFuR7vtg8Dty3yM=";
+     };
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace configure \
+-      --replace '/usr/bin/libtool' '${stdenv.cc.targetPrefix}ar' \
+-      --replace 'AR="libtool"' 'AR="${stdenv.cc.targetPrefix}ar"' \
+-      --replace 'ARFLAGS="-o"' 'ARFLAGS="-r"'
+-  '';
++  postPatch =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace configure \
++        --replace '/usr/bin/libtool' '${stdenv.cc.targetPrefix}ar' \
++        --replace 'AR="libtool"' 'AR="${stdenv.cc.targetPrefix}ar"' \
++        --replace 'ARFLAGS="-o"' 'ARFLAGS="-r"'
++    ''
++    + lib.optionalString stdenv.hostPlatform.isCygwin ''
++      substituteInPlace win32/zlib.def \
++        --replace-fail 'gzopen_w' ""
++    '';
+ 
+   strictDeps = true;
+   outputs = [
+@@ -59,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   setOutputFlags = false;
+   outputDoc = "dev"; # single tiny man3 page
+ 
+-  dontConfigure = stdenv.hostPlatform.isMinGW;
++  dontConfigure = (stdenv.hostPlatform.isMinGW || stdenv.hostPlatform.isCygwin);
+ 
+   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+     export CHOST=${stdenv.hostPlatform.config}
+@@ -112,7 +117,9 @@ stdenv.mkDerivation (finalAttrs: {
+     lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
+       # As zlib takes part in the stdenv building, we don't want references
+       # to the bootstrap-tools libgcc (as uses to happen on arm/mips)
+-      NIX_CFLAGS_COMPILE = "-static-libgcc";
++      NIX_CFLAGS_COMPILE = toString (
++        [ "-static-libgcc" ] ++ lib.optional stdenv.hostPlatform.isCygwin "-DHAVE_UNISTD_H"
++      );
+     }
+     // lib.optionalAttrs (stdenv.hostPlatform.linker == "lld") {
+       # lld 16 enables --no-undefined-version by default
+@@ -126,7 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
+   dontStrip = stdenv.hostPlatform != stdenv.buildPlatform && static;
+   configurePlatforms = [ ];
+ 
+-  installFlags = lib.optionals stdenv.hostPlatform.isMinGW [
++  installFlags = lib.optionals (stdenv.hostPlatform.isMinGW || stdenv.hostPlatform.isCygwin) [
+     "BINARY_PATH=$(out)/bin"
+     "INCLUDE_PATH=$(dev)/include"
+     "LIBRARY_PATH=$(out)/lib"
+@@ -138,10 +145,14 @@ stdenv.mkDerivation (finalAttrs: {
+   makeFlags = [
+     "PREFIX=${stdenv.cc.targetPrefix}"
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isMinGW [
++  ++ lib.optionals (stdenv.hostPlatform.isMinGW || stdenv.hostPlatform.isCygwin) [
+     "-f"
+     "win32/Makefile.gcc"
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isCygwin [
++    "SHAREDLIB=cygz.dll"
++    "IMPLIB=libz.dll.a"
++  ]
+   ++ lib.optionals shared [
+     # Note that as of writing (zlib 1.2.11), this flag only has an effect
+     # for Windows as it is specific to `win32/Makefile.gcc`.
