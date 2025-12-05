@@ -1,24 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpeek: 0.2.5 -> 0.2.6
-Date: Fri, 05 Dec 2025 21:49:48 +0000
-Message-ID: <467896.c3618713241@nixpkgs.nixlore.dev>
-In-Reply-To: <467896@nixpkgs.nixlore.dev>
-References: <467896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composer-require-checker: 4.18.0 -> 4.19.0
+Date: Fri, 05 Dec 2025 21:52:56 +0000
+Message-ID: <467854.c3618719810@nixpkgs.nixlore.dev>
+In-Reply-To: <467854@nixpkgs.nixlore.dev>
+References: <467854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467896#issuecomment-3618713241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467854#issuecomment-3618719810
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+@patka-123 wants to merge this PR.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-467896-to-release-25.11 origin/release-25.11
-cd .worktree/backport-467896-to-release-25.11
-git switch --create backport-467896-to-release-25.11
-git cherry-pick -x 2fc4cccf6f9ad07335a5e330eb4ea321a699fead
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
