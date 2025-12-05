@@ -1,20 +1,19 @@
-From: "chrispouliot" <chrispouliot@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: amdgpu regression causing freezes, fix available upstream
-Date: Fri, 05 Dec 2025 02:11:01 +0000
-Message-ID: <466945.c3615025231@nixpkgs.nixlore.dev>
-In-Reply-To: <466945@nixpkgs.nixlore.dev>
-References: <466945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] cargo-*: start maintaining and migrate to `finalAttrs`
+Date: Fri, 05 Dec 2025 02:19:28 +0000
+Message-ID: <466878.r3542868288@nixpkgs.nixlore.dev>
+In-Reply-To: <466878@nixpkgs.nixlore.dev>
+References: <466878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466945#issuecomment-3615025231
-X-GitHub-Login: chrispouliot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466878#pullrequestreview-3542868288
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this is the same issue I was reporting in the drm repo [here](https://gitlab.freedesktop.org/drm/amd/-/issues/4493)
-I could only see "page_flip timeout" in the logs but it sounds identical to my experience. Complete freezing of the entire system until I reboot, both on a 9070 XT and an 890M iGPU.
+Approved.
 
-Do I need to update anything specifically on NixOS for when a new amdgpu firmware comes out, or is that handled normally? I am on stable 25.11 currently.
+Diff looks good to me, as does the nixpkgs-review. The packages that I wouldn't expect to have rebuilds based on the diff don't, and the ones that I would do.
 
-My logs only seem to have a page_flip timeout so perhaps its a separate issue with the screen / DE freezing.
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
