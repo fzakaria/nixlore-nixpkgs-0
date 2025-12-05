@@ -1,40 +1,21 @@
-From: "Lorenzo Bertini" <106469113+bertini97@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyterlab-server: 2.27.3 -> 2.28.0
-Date: Fri, 05 Dec 2025 13:59:24 +0000
-Message-ID: <468111.patch.999f092bbdc1@nixpkgs.nixlore.dev>
-In-Reply-To: <468111@nixpkgs.nixlore.dev>
-References: <468111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] xorg.xkbcomp: 1.4.7 -> 1.5.0 (security)
+Date: Fri, 05 Dec 2025 13:59:43 +0000
+Message-ID: <468112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468111/commits/999f092bbdc1bfc60c48f3b1ff4678ae10ba49b4
-X-GitHub-Login: bertini97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #467766.
 
-diff --git a/pkgs/development/python-modules/jupyterlab-server/default.nix b/pkgs/development/python-modules/jupyterlab-server/default.nix
-index f21a7add8327..1d229c637587 100644
---- a/pkgs/development/python-modules/jupyterlab-server/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-server/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab-server";
--  version = "2.27.3";
-+  version = "2.28.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "jupyterlab_server";
-     inherit version;
--    hash = "sha256-6zbKylnnRHGYjwriXHeUVhC4h/d3JVqiH4Bl3vnlHtQ=";
-+    hash = "sha256-NbqoGJixX5NXPi3spQ0RrArkB+u2iCmdOlITJlAzcSw=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468112
+base-commit: ec729f8a3a5ed57b9cab7e91aedc0fdd4207c0ac
