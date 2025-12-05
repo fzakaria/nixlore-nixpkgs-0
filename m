@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsite: 0-unstable-2025-11-20 -> 0-unstable-2025-11-28
-Date: Fri, 05 Dec 2025 03:34:04 +0000
-Message-ID: <467991.patch.9a39a517baf3@nixpkgs.nixlore.dev>
-In-Reply-To: <467991@nixpkgs.nixlore.dev>
-References: <467991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] pkgsite: 0-unstable-2025-11-06 -> 0-unstable-2025-11-28
+Date: Fri, 05 Dec 2025 03:34:37 +0000
+Message-ID: <467992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467991/commits/9a39a517baf3a8fcdc9097f59674114edbbe06db
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467992
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ebba9c0c382d3a8c144f20ed3ab37544862d4956)
----
- pkgs/by-name/pk/pkgsite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport to release-25.05.
 
-diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
-index 982dca5a53ec..1042e78d1ba4 100644
---- a/pkgs/by-name/pk/pkgsite/package.nix
-+++ b/pkgs/by-name/pk/pkgsite/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule {
-   pname = "pkgsite";
--  version = "0-unstable-2025-11-20";
-+  version = "0-unstable-2025-11-28";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "pkgsite";
--    rev = "84333735ffe124f7bd904805fd488b93841de49f";
--    hash = "sha256-XYySnVvnNZr1tg46AoYBsmeT5y/StByWcQhnNOdoLJo=";
-+    rev = "d74adeade195e94064b1dc38fd14b93037ad7694";
-+    hash = "sha256-Rlm5XwOLjGYOtg12tlUtkd2+upY2EP7x5dI+Nx2JAF0=";
-   };
- 
-   vendorHash = "sha256-Zv9kyBGLicSJlWD0/wv6ggteA+DttOb18/P5s91tJxE=";
+Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2025-12-05T02%3A06%3A44Z#changes-acceptable-for-releases).
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467992
+base-commit: 1b7ea08ddae53cf517e15ed38f74bc8d9827ecdb
