@@ -1,15 +1,24 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/stdenv/darwin: llvmPackages overrideScope rebuild avoidance cleanup
-Date: Thu, 04 Dec 2025 23:12:56 +0000
-Message-ID: <456086.closed.1764889976@nixpkgs.nixlore.dev>
-In-Reply-To: <456086@nixpkgs.nixlore.dev>
-References: <456086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.1 -> 2.32.2
+Date: Fri, 05 Dec 2025 19:00:30 +0000
+Message-ID: <456306.c3618165845@nixpkgs.nixlore.dev>
+In-Reply-To: <456306@nixpkgs.nixlore.dev>
+References: <456306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456086
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456306#issuecomment-3618165845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-456306-to-release-25.11 origin/release-25.11
+cd .worktree/backport-456306-to-release-25.11
+git switch --create backport-456306-to-release-25.11
+git cherry-pick -x b85e84075341fbff7f043ca8f10bbe8d1b9573f3
+```
