@@ -1,15 +1,17 @@
-From: "KevinGimbel" <KevinGimbel@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mktoc: init at 4.0.0
-Date: Fri, 05 Dec 2025 06:04:24 +0000
-Message-ID: <467797.c3615441985@nixpkgs.nixlore.dev>
-In-Reply-To: <467797@nixpkgs.nixlore.dev>
-References: <467797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyghmi: 1.6.7 -> 1.6.8
+Date: Fri, 05 Dec 2025 06:06:44 +0000
+Message-ID: <468015.r3543249450@nixpkgs.nixlore.dev>
+In-Reply-To: <468015@nixpkgs.nixlore.dev>
+References: <468015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467797#issuecomment-3615441985
-X-GitHub-Login: KevinGimbel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468015#pullrequestreview-3543249450
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is needed for the package to be available via nixpkgs and findable on search.nixos.org?
+Approved.
+
+Reviewed-by: codgician <codgician@users.noreply.github.com>
