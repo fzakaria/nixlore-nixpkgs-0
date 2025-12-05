@@ -1,17 +1,48 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: 1.9.7 -> 1.10.0
-Date: Fri, 05 Dec 2025 18:41:39 +0000
-Message-ID: <467931.c3618089863@nixpkgs.nixlore.dev>
-In-Reply-To: <467931@nixpkgs.nixlore.dev>
-References: <467931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.27.1 -> 4.28.2
+Date: Fri, 05 Dec 2025 18:43:45 +0000
+Message-ID: <468036.c3618099972@nixpkgs.nixlore.dev>
+In-Reply-To: <468036@nixpkgs.nixlore.dev>
+References: <468036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467931#issuecomment-3618089863
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468036#issuecomment-3618099972
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, if it's not breaking (i.e. if the tests pass) we should backport, too.
+## `nixpkgs-review` result
 
-I'll give this a check soon. 😀
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468036`
+Commit: `e9137146777e98fc2d8dbf1fcad5a4cdc73a3a82`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
