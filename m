@@ -1,15 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "x0ba" <x0ba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
-Date: Wed, 03 Dec 2025 19:41:15 +0000
-Message-ID: <426306.c3608537018@nixpkgs.nixlore.dev>
-In-Reply-To: <426306@nixpkgs.nixlore.dev>
-References: <426306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ia-writer-quattro: unstable-2023-06-16 -> 0-unstable-2023-06-16
+Date: Fri, 05 Dec 2025 20:15:37 +0000
+Message-ID: <426314.r3546288444@nixpkgs.nixlore.dev>
+In-Reply-To: <426314@nixpkgs.nixlore.dev>
+References: <426314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3608537018
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426314#pullrequestreview-3546288444
+X-GitHub-Login: x0ba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also in favor of removal, as someone who's been a bit of a stickler for the PR template in the past (sorry!). I think people know to upvote things when they like them.
+Approved.
+
+Reviewed-by: x0ba <x0ba@users.noreply.github.com>
