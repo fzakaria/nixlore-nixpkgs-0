@@ -1,47 +1,48 @@
 From: "Harry Peach" <harrypeach1999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] docker: remove docker_28 due to eol
-Date: Fri, 05 Dec 2025 19:03:56 +0000
-Message-ID: <468198.patch.27f009dfb76a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] docker: remove references to docker_28
+Date: Fri, 05 Dec 2025 19:03:57 +0000
+Message-ID: <468198.patch.a6054f551641@nixpkgs.nixlore.dev>
 In-Reply-To: <468198@nixpkgs.nixlore.dev>
 References: <468198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468198/commits/27f009dfb76a10a4362507ab27b80721f8035604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468198/commits/a6054f551641193b50a7c7d825816659dff44f7b
 X-GitHub-Login: HarryPeach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/docker/default.nix          | 18 ------------------
- 1 file changed, 18 deletions(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 7d28ae8a7646..e0f76f528fe5 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -431,24 +431,6 @@ in
-       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
-     };
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6b1ffb6a7324..d12df1970c93 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -513,6 +513,7 @@ mapAliases {
+   docker-sync = throw "'docker-sync' has been removed because it was broken and unmaintained"; # Added 2025-08-26
+   docker_26 = throw "'docker_26' has been removed because it has been unmaintained since February 2025. Use docker_28 or newer instead."; # Added 2025-06-21
+   docker_27 = throw "'docker_27' has been removed because it has been unmaintained since May 2025. Use docker_28 or newer instead."; # Added 2025-06-15
++  docker_28 = throw "'docker_28' has been removed because it has been unmaintained since November 2025. Use docker_29 or newer instead."; # Added 2025-12-05
+   dockerfile-language-server-nodejs = warnAlias "'dockerfile-language-server-nodejs' has been renamed to 'dockerfile-language-server'" dockerfile-language-server; # Added 2025-09-12
+   dolphin-emu-beta = throw "'dolphin-emu-beta' has been renamed to/replaced by 'dolphin-emu'"; # Converted to throw 2025-10-27
+   dontRecurseIntoAttrs = warnAlias "dontRecurseIntoAttrs has been removed from pkgs, use `lib.dontRecurseIntoAttrs` instead" lib.dontRecurseIntoAttrs; # Added 2025-10-30
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f75f8cc15b98..803268b3072f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10743,10 +10743,10 @@ with pkgs;
  
--  docker_28 =
--    let
--      version = "28.5.1";
--    in
--    callPackage dockerGen {
--      inherit version;
--      cliRev = "v${version}";
--      cliHash = "sha256-iT5FLzX8Pg07V0Uo+07gy3ChP/WgLTPs/vtxnFVmCG8=";
--      mobyRev = "v${version}";
--      mobyHash = "sha256-IlkEK4UeQjZsojbahzLy/rP3WqJUWXG9nthmBSEj10M=";
--      runcRev = "v1.3.0";
--      runcHash = "sha256-oXoDio3l23Z6UyAhb9oDMo1O4TLBbFyLh9sRWXnfLVY=";
--      containerdRev = "v1.7.28";
--      containerdHash = "sha256-vz7RFJkFkMk2gp7bIMx1kbkDFUMS9s0iH0VoyD9A21s=";
--      tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
--      tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
--    };
--
-   docker_29 =
-     let
-       version = "29.1.2";
+   inherit (callPackage ../applications/virtualization/docker { })
+     docker_25
+-    docker_28
++    docker_29
+     ;
+ 
+-  docker = docker_28;
++  docker = docker_29;
+   docker-client = docker.override { clientOnly = true; };
+ 
+   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
