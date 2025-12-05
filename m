@@ -1,58 +1,15 @@
-From: "emaiax" <emaiax@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] speedtest-ookla-exporter: init at 1.1.4 + nixos/prometheus-exporters: init speedtest-ookla-exporter
-Date: Fri, 05 Dec 2025 10:54:13 +0000
-Message-ID: <467982.c3616358490@nixpkgs.nixlore.dev>
-In-Reply-To: <467982@nixpkgs.nixlore.dev>
-References: <467982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: Disable tests in ppc64
+Date: Fri, 05 Dec 2025 10:54:38 +0000
+Message-ID: <467849.merged.1764932078@nixpkgs.nixlore.dev>
+In-Reply-To: <467849@nixpkgs.nixlore.dev>
+References: <467849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982#issuecomment-3616358490
-X-GitHub-Login: emaiax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467849
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467982`
-Commit: `c358fb23c709d9e46c319b779a7c27f18140a8ab`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- prometheus-speedtest-exporter
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- prometheus-speedtest-exporter
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-speedtest-exporter
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-speedtest-exporter
+Merged into master as 06817be72892c139d60af21fd9bbf86c7bf9c747.
