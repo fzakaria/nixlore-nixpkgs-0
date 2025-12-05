@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amneziawg-go: 0.2.15 -> 0.2.16
-Date: Fri, 05 Dec 2025 21:08:05 +0000
-Message-ID: <467944.r3546452282@nixpkgs.nixlore.dev>
-In-Reply-To: <467944@nixpkgs.nixlore.dev>
-References: <467944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: 9.0.19 -> 9.0.20
+Date: Fri, 05 Dec 2025 21:08:46 +0000
+Message-ID: <467972.merged.1764968926@nixpkgs.nixlore.dev>
+In-Reply-To: <467972@nixpkgs.nixlore.dev>
+References: <467972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467944#pullrequestreview-3546452282
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467972
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d78d78a1af18c454c5e433c89a4fb0f865d73666.
