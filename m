@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 9.0.19 -> 9.0.20
-Date: Fri, 05 Dec 2025 21:08:46 +0000
-Message-ID: <467972.merged.1764968926@nixpkgs.nixlore.dev>
-In-Reply-To: <467972@nixpkgs.nixlore.dev>
-References: <467972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htgettoken: 2.4 -> 2.5
+Date: Fri, 05 Dec 2025 21:12:17 +0000
+Message-ID: <468034.merged.1764969137@nixpkgs.nixlore.dev>
+In-Reply-To: <468034@nixpkgs.nixlore.dev>
+References: <468034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467972
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468034
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d78d78a1af18c454c5e433c89a4fb0f865d73666.
+Merged into master as e994a593bf9ba3c979778bc92e70b4490ec283db.
