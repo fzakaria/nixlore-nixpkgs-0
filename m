@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mindustry: 152.2 -> 153, fix `buildPhase`
-Date: Fri, 05 Dec 2025 12:47:59 +0000
-Message-ID: <467556.c3616806834@nixpkgs.nixlore.dev>
-In-Reply-To: <467556@nixpkgs.nixlore.dev>
-References: <467556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] rust-cbindgen: 0.29.0 -> 0.29.1
+Date: Fri, 05 Dec 2025 12:48:52 +0000
+Message-ID: <467781.closed.1764938932@nixpkgs.nixlore.dev>
+In-Reply-To: <467781@nixpkgs.nixlore.dev>
+References: <467781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467556#issuecomment-3616806834
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467781
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe it doesn't like sandbox, lemme try again
+Closed without merging.
