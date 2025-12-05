@@ -1,17 +1,36 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.strings: init escapePythonBytes
-Date: Fri, 05 Dec 2025 14:47:29 +0000
-Message-ID: <458502.rc2592946726@nixpkgs.nixlore.dev>
-In-Reply-To: <458502.rc2516149214@nixpkgs.nixlore.dev>
-References: <458502@nixpkgs.nixlore.dev> <458502.rc2516149214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.morse-driver: init at 1.16.4
+Date: Fri, 05 Dec 2025 15:47:48 +0000
+Message-ID: <458358.c3617450471@nixpkgs.nixlore.dev>
+In-Reply-To: <458358@nixpkgs.nixlore.dev>
+References: <458358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458502#discussion_r2592946726
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458358#issuecomment-3617450471
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/byte-to-hex-table/default.nix b/lib/byte-to-hex-table/default.nix
+## `nixpkgs-review` result
 
-I incorporated some your other feedback into this pull request so this pull request now does more things using `lib` instead of `builtins`. After doing that, I got rid of the `lib/byte-to-hex-table` directory. I moved all of the code that was in `lib/byte-to-hex-table/default.nix` into `lib/strings.nix`. I moved `lib/byte-to-hex-table/all-bytes-except-null.bin` to `lib/all-bytes-except-null.bin`. How do you think the code looks now?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 458358`
+Commit: `94fc1eb10861996e6e5f15c57eb993c9292cb596`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- linuxKernel.packages.linux_6_1.morse-driver
+- linuxKernel.packages.linux_6_6.morse-driver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- linuxKernel.packages.linux_6_1.morse-driver
+- linuxKernel.packages.linux_6_6.morse-driver
