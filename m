@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libedit: fix cygwin build
-Date: Fri, 05 Dec 2025 19:49:25 +0000
-Message-ID: <468201.c3618365680@nixpkgs.nixlore.dev>
-In-Reply-To: <468201@nixpkgs.nixlore.dev>
-References: <468201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: add isPE
+Date: Fri, 05 Dec 2025 19:49:59 +0000
+Message-ID: <468181.c3618367289@nixpkgs.nixlore.dev>
+In-Reply-To: <468181@nixpkgs.nixlore.dev>
+References: <468181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468201#issuecomment-3618365680
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468181#issuecomment-3618367289
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, these are all based on an ancestor.  I didn't pick an exact one, but I was already working off master from a couple of days ago, and that's old enough.
+Not it might be good to bike-shed the name, but I am leaving that to others, we have a long time before 26.05.
