@@ -1,17 +1,15 @@
-From: "Inarizxc" <Inarizxc@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] disktui: init at 1.2.0
-Date: Fri, 05 Dec 2025 05:11:44 +0000
-Message-ID: <467941.c3615334654@nixpkgs.nixlore.dev>
-In-Reply-To: <467941@nixpkgs.nixlore.dev>
-References: <467941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zls: 0.15.0 -> 0.15.1
+Date: Fri, 05 Dec 2025 05:12:17 +0000
+Message-ID: <467999.merged.1764911537@nixpkgs.nixlore.dev>
+In-Reply-To: <467999@nixpkgs.nixlore.dev>
+References: <467999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467941#issuecomment-3615334654
-X-GitHub-Login: Inarizxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467999
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Obviously make it precede the package addition
-
-Should I do this using `git rebase`?
+Merged into master as 6c7531b2a8b3dffef848e7ca8de94e1fb9f3b59b.
