@@ -1,48 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.168 -> 0.0.169
-Date: Fri, 05 Dec 2025 01:11:57 +0000
-Message-ID: <467964.patch.3d1b37eb7ba6@nixpkgs.nixlore.dev>
-In-Reply-To: <467964@nixpkgs.nixlore.dev>
-References: <467964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.37.2 -> 0.37.4
+Date: Fri, 05 Dec 2025 01:13:35 +0000
+Message-ID: <467911.c3614923300@nixpkgs.nixlore.dev>
+In-Reply-To: <467911@nixpkgs.nixlore.dev>
+References: <467911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467964/commits/3d1b37eb7ba6bed2126b3c515b89042bf338f33f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467911#issuecomment-3614923300
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/discord/sources.json          | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
-index 32ac01db0514..d85123e24952 100644
---- a/pkgs/applications/networking/instant-messengers/discord/sources.json
-+++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
-@@ -10,9 +10,9 @@
-     "version": "0.0.93"
-   },
-   "linux-ptb": {
--    "hash": "sha256-uz3QNIDzmB/4aLNRNgB1wzpNJlc8ous8aUvcqGaHE7c=",
--    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.168/discord-ptb-0.0.168.tar.gz",
--    "version": "0.0.168"
-+    "hash": "sha256-IK02ro+c2fzsu7vMf/zl0cFxA2jmf7NCv3M2XJ5/EMs=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.169/discord-ptb-0.0.169.tar.gz",
-+    "version": "0.0.169"
-   },
-   "linux-stable": {
-     "hash": "sha256-PN1E8GjVopEPGW9ISb0y1Lo7nnj30CXylW0nTR1Pc6U=",
-@@ -30,9 +30,9 @@
-     "version": "0.0.105"
-   },
-   "osx-ptb": {
--    "hash": "sha256-Yk9q4GageNb/Tt+R1SGwWnJBRrjG4QIO6qYLjhak460=",
--    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.200/DiscordPTB.dmg",
--    "version": "0.0.200"
-+    "hash": "sha256-WWWeVzutLK8s1/asR95fMx6CuqM4Q/XFalMNWrBZbrc=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.201/DiscordPTB.dmg",
-+    "version": "0.0.201"
-   },
-   "osx-stable": {
-     "hash": "sha256-k4S9UyO2GLmT/nnR1BUcUVjhFvxjGeQv2tbuZzEh8Ro=",
+Quick checked with https://github.com/kachick/dprint-plugin-typstyle/blob/9d10b809885e3a5b6b2d490e39883e686ba2e40e/scripts/test-jsonschema.bash#L7
+```console
+> /nix/store/4ldwylgpaz5nk040231rprakmlrh30nr-jsonschema-cli-0.37.4/bin/jsonschema-cli ./result/share/schema.json --instance <(yq --output-format json '.typst' ./tests/all/dprint.json)
+/proc/self/fd/11 - VALID
+```
+@NixOS/nixpkgs-merge-bot merge
