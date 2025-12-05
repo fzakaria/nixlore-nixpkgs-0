@@ -1,17 +1,28 @@
-From: "jyap808" <jyap808@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD: FreeCAD 1.0.2 crashes when opening any file dialog
-Date: Fri, 05 Dec 2025 01:59:53 +0000
-Message-ID: <467783.c3615007154@nixpkgs.nixlore.dev>
-In-Reply-To: <467783@nixpkgs.nixlore.dev>
-References: <467783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.57 -> 1.8.58
+Date: Fri, 05 Dec 2025 02:00:27 +0000
+Message-ID: <467939.c3615008116@nixpkgs.nixlore.dev>
+In-Reply-To: <467939@nixpkgs.nixlore.dev>
+References: <467939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467783#issuecomment-3615007154
-X-GitHub-Login: jyap808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467939#issuecomment-3615008116
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, yeah it looks like some other packages have implemented the fix at the package level.
+@Vonfry wants to merge this PR.
 
-I'll give it a test.. at some point.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Vonfry is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
