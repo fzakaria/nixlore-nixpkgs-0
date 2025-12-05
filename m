@@ -1,57 +1,53 @@
-From: "trazfr" <trazfr@users.noreply.github.com>
+From: "Alexandre Blazart" <alexandre@blazart.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dnscrypt-proxy: add setting resolveLocalQueries
-Date: Fri, 05 Dec 2025 22:06:55 +0000
-Message-ID: <468239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dnscrypt-proxy: add setting resolveLocalQueries
+Date: Fri, 05 Dec 2025 22:06:56 +0000
+Message-ID: <468239.patch.cded70c4d3f8@nixpkgs.nixlore.dev>
+In-Reply-To: <468239@nixpkgs.nixlore.dev>
+References: <468239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468239/commits/cded70c4d3f89cf5c98cb39f3ef5eb792cefe591
 X-GitHub-Login: trazfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabling dnscrypt-proxy has the side effect of setting the nameserver to 127.0.0.1 by default. To avoid this, we must explicitely set `networking.nameservers = [ ]`.
+Enabling dnscrypt-proxy has the side effect of setting the nameserver to 127.0.0.1 by default.
+To avoid this, we must explicitely set `networking.nameservers = [ ]`.
 
 This PR makes this behaviour configurable using the same setting than `dnsmasq`.
 
-## Things done
+dnscrypt-proxy: apply suggested fixes
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+Applied suggestion from ferris-qq to keep lib.mkDefault
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: ferris-qq <186204649+ferris-qq@users.noreply.github.com>
 ---
+ nixos/modules/services/networking/dnscrypt-proxy.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468239
-base-commit: 622cbe41f86d99c3d12d3ba694b5c8595ced4882
+diff --git a/nixos/modules/services/networking/dnscrypt-proxy.nix b/nixos/modules/services/networking/dnscrypt-proxy.nix
+index 5f9acc6d025c..910446abb087 100644
+--- a/nixos/modules/services/networking/dnscrypt-proxy.nix
++++ b/nixos/modules/services/networking/dnscrypt-proxy.nix
+@@ -79,11 +79,19 @@ in
+           '';
+       defaultText = lib.literalMD "TOML file generated from {option}`services.dnscrypt-proxy.settings`";
+     };
++
++    resolveLocalQueries = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = ''
++        Whether to default {option}`networking.nameservers` to 127.0.0.1; a value set there takes precedence.
++      '';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+ 
+-    networking.nameservers = lib.mkDefault [ "127.0.0.1" ];
++    networking.nameservers = lib.mkIf cfg.resolveLocalQueries (lib.mkDefault [ "127.0.0.1" ]);
+ 
+     systemd.services.dnscrypt-proxy = {
+       description = "DNSCrypt-proxy client";
