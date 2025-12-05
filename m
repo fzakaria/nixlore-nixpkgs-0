@@ -1,15 +1,17 @@
-From: "skaphi" <skaphi@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-initrd: add systemd.*.services.path to initrd store
-Date: Thu, 04 Dec 2025 21:42:20 +0000
-Message-ID: <462515.c3614440696@nixpkgs.nixlore.dev>
-In-Reply-To: <462515@nixpkgs.nixlore.dev>
-References: <462515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] podman: use `systemdMinimal`, {crun,conmon}: minor cleanup
+Date: Fri, 05 Dec 2025 00:41:59 +0000
+Message-ID: <462533.r3542677242@nixpkgs.nixlore.dev>
+In-Reply-To: <462533@nixpkgs.nixlore.dev>
+References: <462533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462515#issuecomment-3614440696
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462533#pullrequestreview-3542677242
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco Can you let me know if I am on the right track with this PR?
+Approved.
+
+Reviewed-by: booxter <booxter@users.noreply.github.com>
