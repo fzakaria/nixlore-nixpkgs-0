@@ -1,55 +1,46 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages_latest.xpadneo: fix build
-Date: Fri, 05 Dec 2025 05:08:10 +0000
-Message-ID: <468006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages_latest.xpadneo: fix build
+Date: Fri, 05 Dec 2025 05:08:11 +0000
+Message-ID: <468006.patch.ff1567f01ef1@nixpkgs.nixlore.dev>
+In-Reply-To: <468006@nixpkgs.nixlore.dev>
+References: <468006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468006/commits/ff1567f01ef1a41d2a558571d9eac83d7c99f7fb
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #467164
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/xpadneo/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468006
-base-commit: 815ff90da1ce5742c9b04a0ce0c0eba8e33fdeed
+diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
+index 70f1ef00cad7..b0d7f2526533 100644
+--- a/pkgs/os-specific/linux/xpadneo/default.nix
++++ b/pkgs/os-specific/linux/xpadneo/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   kernel,
+   kernelModuleMakeFlags,
+   bluez,
+@@ -20,6 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-evmjQrQPHe8F+6w12bnUv6P4QKGkm63cmP1HEv6equw=";
+   };
+ 
++  patches = [
++    # Remove deprecated ida_simple_xx() usage
++    (fetchpatch {
++      url = "https://github.com/orderedstereographic/xpadneo/commit/233e1768fff838b70b9e942c4a5eee60e57c54d4.patch";
++      hash = "sha256-HL+SdL9kv3gBOdtsSyh49fwYgMCTyNkrFrT+Ig0ns7E=";
++      stripLen = 2;
++    })
++  ];
++
+   setSourceRoot = ''
+     export sourceRoot=$(pwd)/${finalAttrs.src.name}/hid-xpadneo/src
+   '';
