@@ -1,61 +1,66 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "agustinmista" <agustinmista@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swap: resolve shellcheck warnings
-Date: Fri, 05 Dec 2025 22:05:17 +0000
-Message-ID: <466869.c3618750460@nixpkgs.nixlore.dev>
-In-Reply-To: <466869@nixpkgs.nixlore.dev>
-References: <466869@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.forge: incompatible with gnome 49 in 25.11
+Date: Fri, 05 Dec 2025 22:08:24 +0000
+Message-ID: <466772.c3618771200@nixpkgs.nixlore.dev>
+In-Reply-To: <466772@nixpkgs.nixlore.dev>
+References: <466772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466869#issuecomment-3618750460
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466772#issuecomment-3618771200
+X-GitHub-Login: agustinmista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Facing the same issue. Note that forcing the extension via:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```nix
+dconf.settings."org/gnome/shell".disable-extension-version-validation = true
+```
 
-Command: `nixpkgs-review pr 466869 -p nixosTests.swap-file-btrfs -p nixosTests.swap-partition -p nixosTests.swap-random-encryption -p nixosTests.swapspace`
-Commit: [`0b4d78e5be4ff48aff2db10e0fa9a2da013da3ba`](https://github.com/NixOS/nixpkgs/commit/0b4d78e5be4ff48aff2db10e0fa9a2da013da3ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b4d78e5be4ff48aff2db10e0fa9a2da013da3ba..pull/466869/head))
-Merge: [`c0ae239887d467c6c13d132a90fdb8471c452c32`](https://github.com/NixOS/nixpkgs/commit/c0ae239887d467c6c13d132a90fdb8471c452c32)
+Allows it to be enabled despite being unsupported in GNOME 49 but, unfortunately, it's looking really borked and barely functional on my system😢
 
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/19977058507
+EDIT: the following derivation fetches the latest version directly from GitHub, which contains some fixes for GNOME 49. I found this one to work much better than the one currently in nixpkgs (which is fetched from the GNOME extensions repository). Hope it helps until a new version compatible with GNOME 49 is officially released 😃 
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.swap-file-btrfs
-- nixosTests.swap-partition
-- nixosTests.swap-random-encryption
-- nixosTests.swapspace
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- nixosTests.swap-file-btrfs
-- nixosTests.swap-partition
-- nixosTests.swap-random-encryption
-- nixosTests.swapspace
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- nixosTests.swap-file-btrfs
-- nixosTests.swap-partition
-- nixosTests.swap-random-encryption
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- nixosTests.swap-file-btrfs
-- nixosTests.swap-partition
-- nixosTests.swap-random-encryption
+```nix
+{
+  pkgs,
+  stdenv,
+  fetchFromGitHub,
+  ...
+}:
+let
+  uuid = "forge@jmmaranan.com";
+  pname = "forge";
+  version = 49;
+  src = fetchFromGitHub {
+    owner = "forge-ext";
+    repo = "forge";
+    rev = "701e7587e88fd51cc10e0f2fc5124ac61c82cf1c";
+    sha256 = "sha256-yKBH4Hv4b0CUVubsfs8a8fg3nIuogvGp5DJT/HjBcns=";
+  };
+in
+stdenv.mkDerivation {
+  inherit src;
+  pname = "gnome-shell-extension-${pname}";
+  version = toString version;
+  nativeBuildInputs = [ pkgs.buildPackages.glib ];
+  buildPhase = ''
+    runHook preBuild
+    if [ -d schemas ]; then
+      glib-compile-schemas --strict schemas
+    fi
+    runHook postBuild
+  '';
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/share/gnome-shell/extensions/
+    cp -r -T . $out/share/gnome-shell/extensions/${uuid}
+    # The makefile autogenerates a lib/prefs/metadata.js with a list of
+    # developers. We can just hardcode an empty one to avoid that step.
+    echo "export const developers = []" > \
+      $out/share/gnome-shell/extensions/${uuid}/lib/prefs/metadata.js
+    runHook postInstall
+  '';
+}
+```
