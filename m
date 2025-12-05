@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: 3.6.2 -> 3.6.3
-Date: Fri, 05 Dec 2025 03:33:09 +0000
-Message-ID: <467990.patch.f62c98411819@nixpkgs.nixlore.dev>
-In-Reply-To: <467990@nixpkgs.nixlore.dev>
-References: <467990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pkgsite: 0-unstable-2025-11-20 -> 0-unstable-2025-11-28
+Date: Fri, 05 Dec 2025 03:34:03 +0000
+Message-ID: <467991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467990/commits/f62c98411819d633476ff9e1acf1f8de52fe2081
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qutebrowser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #467752.
 
-diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index 5dbda57817f2..fd4cc63cc78c 100644
---- a/pkgs/by-name/qu/qutebrowser/package.nix
-+++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -35,7 +35,7 @@ let
-       stripRoot = false;
-     };
- 
--  version = "3.6.2";
-+  version = "3.6.3";
- in
- 
- python3.pkgs.buildPythonApplication {
-@@ -45,7 +45,7 @@ python3.pkgs.buildPythonApplication {
- 
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/qutebrowser-${version}.tar.gz";
--    hash = "sha256-GfSkVluSwcCAvLPlW49QLmyWblTrnW9Qgqne0Qy8JJM=";
-+    hash = "sha256-bb4oieYevWMAOuQLMZ4egfMG6SToMWxnla5IhAIcL68=";
-   };
- 
-   # Needs tox
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/467991
+base-commit: 9cf79b5735b34d25bb8ee55c90356e72696e7cb3
