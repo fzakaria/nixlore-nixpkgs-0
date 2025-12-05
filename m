@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.1 -> 2.32.2
-Date: Fri, 05 Dec 2025 19:00:30 +0000
-Message-ID: <456306.c3618165845@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 19:00:52 +0000
+Message-ID: <456306.c3618167827@nixpkgs.nixlore.dev>
 In-Reply-To: <456306@nixpkgs.nixlore.dev>
 References: <456306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456306#issuecomment-3618165845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456306#issuecomment-3618167827
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
