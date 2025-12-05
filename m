@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix cross-build failure by disabling s3-aws-auth
-Date: Fri, 05 Dec 2025 20:01:28 +0000
-Message-ID: <468205.c3618402394@nixpkgs.nixlore.dev>
-In-Reply-To: <468205@nixpkgs.nixlore.dev>
-References: <468205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: remove unix define on cygwin
+Date: Fri, 05 Dec 2025 20:02:39 +0000
+Message-ID: <468215.r3546253784@nixpkgs.nixlore.dev>
+In-Reply-To: <468215@nixpkgs.nixlore.dev>
+References: <468215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468205#issuecomment-3618402394
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468215#pullrequestreview-3546253784
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you send the same diff to upstream Nix?
+Approved.
 
-There was already something like this upstream, so I tried to match it as closely as possible, while keeping the versioning support.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
