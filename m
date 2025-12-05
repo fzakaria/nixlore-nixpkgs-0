@@ -1,31 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
-Date: Fri, 05 Dec 2025 16:57:56 +0000
-Message-ID: <467550.rc2593347841@nixpkgs.nixlore.dev>
-In-Reply-To: <467550.rc2588583127@nixpkgs.nixlore.dev>
-References: <467550@nixpkgs.nixlore.dev> <467550.rc2588583127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC beta 9
+Date: Fri, 05 Dec 2025 19:42:12 +0000
+Message-ID: <467552.c3618325114@nixpkgs.nixlore.dev>
+In-Reply-To: <467552@nixpkgs.nixlore.dev>
+References: <467552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#discussion_r2593347841
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467552#issuecomment-3618325114
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3032,6 +3032,19 @@ with haskellLib;
-> [...]
->  
-> +  # Needs tls >= 2.1.10
-> +  http2-tls = super.http2-tls.override { tls = self.tls_2_1_12; };
-> +
-> +  # Relax http2 version bound (5.3.9 -> 5.3.10)
-> +  # Tests fail with duplicate IsLabel instance error
-> +  # Doesn't compile on darwin
-> +  grapesy =
+> @brianmcgillion's comment reminds me if we should revert [d2c6221](https://github.com/NixOS/nixpkgs/commit/d2c62217d3748a3ff8ac8d6c9281cb05f92ae641). Haven't tested it yet but from the posted comment, it looks like that should be a safe operation.
 
-This is still unaddressed. `grapesy` is still marked as broken, so when I try to build it, eval fails.
-
-Did you run `regenerate-hackage-packages.sh` without the `--fast` option to get to transitive broken packages, too?
-
-If you did, then maybe there is another dependency of it still marked as broken.
+not yet, the [fix](https://nixpkgs-tracker.ocfox.me/?pr=464707) didn't reach master yet
