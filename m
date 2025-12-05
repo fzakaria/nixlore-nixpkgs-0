@@ -1,17 +1,16 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protols: fix well-known types/imports support
-Date: Fri, 05 Dec 2025 10:23:52 +0000
-Message-ID: <465302.r3544069328@nixpkgs.nixlore.dev>
-In-Reply-To: <465302@nixpkgs.nixlore.dev>
-References: <465302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity: 1.11.5 -> 1.11.9
+Date: Fri, 05 Dec 2025 12:11:22 +0000
+Message-ID: <465357.c3616636991@nixpkgs.nixlore.dev>
+In-Reply-To: <465357@nixpkgs.nixlore.dev>
+References: <465357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465302#pullrequestreview-3544069328
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465357#issuecomment-3616636991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #468075
