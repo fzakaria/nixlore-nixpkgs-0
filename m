@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credhub-cli: 2.9.51 -> 2.9.52
-Date: Fri, 05 Dec 2025 21:18:58 +0000
-Message-ID: <467960.r3546478115@nixpkgs.nixlore.dev>
-In-Reply-To: <467960@nixpkgs.nixlore.dev>
-References: <467960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.93.11 -> 0.93.12
+Date: Fri, 05 Dec 2025 21:20:33 +0000
+Message-ID: <467948.merged.1764969633@nixpkgs.nixlore.dev>
+In-Reply-To: <467948@nixpkgs.nixlore.dev>
+References: <467948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467960#pullrequestreview-3546478115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467948
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as adbe9b68a63ff7bea2c87bf05341c08cdfe72a2f.
