@@ -1,30 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
-Date: Fri, 05 Dec 2025 07:57:09 +0000
-Message-ID: <467858.rc2591747435@nixpkgs.nixlore.dev>
-In-Reply-To: <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
-References: <467858@nixpkgs.nixlore.dev> <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jsonschema-cli: 0.37.2 -> 0.37.4
+Date: Fri, 05 Dec 2025 08:06:06 +0000
+Message-ID: <467977.c3615726269@nixpkgs.nixlore.dev>
+In-Reply-To: <467977@nixpkgs.nixlore.dev>
+References: <467977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#discussion_r2591747435
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467977#issuecomment-3615726269
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/frama-c/default.nix b/pkgs/development/ocaml-modules/frama-c/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  zarith,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "ocaml${ocaml.version}-frama-c";
-> +  inherit (framac) version meta;
-> +
-> +  src = null;
+Retrying.
 
-```suggestion
-```
-
-This is not needed.
+@NixOS/nixpkgs-merge-bot merge
