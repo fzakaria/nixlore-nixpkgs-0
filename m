@@ -1,83 +1,50 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2025.1029.1 -> 2025.1205.0
-Date: Fri, 05 Dec 2025 14:34:33 +0000
-Message-ID: <468126.patch.73ab31041be5@nixpkgs.nixlore.dev>
-In-Reply-To: <468126@nixpkgs.nixlore.dev>
-References: <468126@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.50.2_=E2=86=92_2.50.3?=
+Date: Fri, 05 Dec 2025 14:35:06 +0000
+Message-ID: <468127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468126/commits/73ab31041be55b75f7cb8e9071144f23ad77186e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468127
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer/deps.json   | 16 ++++++++--------
- pkgs/by-name/os/osu-lazer/package.nix |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+https://webkitgtk.org/2025/12/04/webkitgtk2.50.3-released.html
+https://webkitgtk.org/security/WSA-2025-0009.html
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.2...webkitgtk-2.50.3
 
-diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
-index 712ff49146d1..3a5a075997cb 100644
---- a/pkgs/by-name/os/osu-lazer/deps.json
-+++ b/pkgs/by-name/os/osu-lazer/deps.json
-@@ -626,8 +626,8 @@
-   },
-   {
-     "pname": "ppy.osu.Framework",
--    "version": "2025.1028.0",
--    "hash": "sha256-np5O4DOajO/UB2ihWUYYo81q+he4HWG1AAtn/P5rFgw="
-+    "version": "2025.1205.1",
-+    "hash": "sha256-TDu/mXylhCJ0kgU4rZutVzHDjJ+t6okGuxMqcsTc1ck="
-   },
-   {
-     "pname": "ppy.osu.Framework.NativeLibs",
-@@ -636,13 +636,13 @@
-   },
-   {
-     "pname": "ppy.osu.Framework.SourceGeneration",
--    "version": "2024.1128.0",
--    "hash": "sha256-7ovye7QXFeFr68IxmwIAWA9Fgm686NTYVTUXGQWtKPM="
-+    "version": "2025.1121.1",
-+    "hash": "sha256-B4uPnJYYtQiuqAEDRbCtW4jJboPE0sRVSfle8eZGYn4="
-   },
-   {
-     "pname": "ppy.osu.Game.Resources",
--    "version": "2025.1006.0",
--    "hash": "sha256-ZHwi8l8JVu+wTEtAkgoLSFmt8z8vVJIIsTR29gRbrCA="
-+    "version": "2025.1125.0",
-+    "hash": "sha256-jJHpti142HgEBFhTDl5iThM05mQypVEF0J7JIVskVQ0="
-   },
-   {
-     "pname": "ppy.osuTK.NS20",
-@@ -656,8 +656,8 @@
-   },
-   {
-     "pname": "ppy.SDL3-CS",
--    "version": "2025.920.0",
--    "hash": "sha256-gNy0f95tR3hXkagzLH/mngGSsDA7UqIMKYyTf00nsCI="
-+    "version": "2025.1205.0",
-+    "hash": "sha256-Mu5kn/yC7afo3+Nz755UzspUmOOEKtZ6/N4ENCzshtM="
-   },
-   {
-     "pname": "ppy.Veldrid",
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 523924e1cd2a..1b4e9a3cc35d 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -22,13 +22,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2025.1029.1";
-+  version = "2025.1205.0";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = "${version}-lazer";
--    hash = "sha256-zIeeZVyI//uTZDH3i7FyuKRDDRcVRaT/43/4F5/Lamw=";
-+    hash = "sha256-pdAQAjfh667PxqtU3VXl9wkSqpteEDpykUQbr9SfVQk=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468127
+base-commit: 44ac20273df09e0ea9a85d3776df059cf0c871d9
