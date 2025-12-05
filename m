@@ -1,25 +1,32 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.netsage-sankey-panel: init at 1.1.4
-Date: Fri, 05 Dec 2025 13:58:19 +0000
-Message-ID: <467213.rc2592789177@nixpkgs.nixlore.dev>
-In-Reply-To: <467213.rc2590469823@nixpkgs.nixlore.dev>
-References: <467213@nixpkgs.nixlore.dev> <467213.rc2590469823@nixpkgs.nixlore.dev>
+Subject: Re: easyeffects: crashes when it opens file picker
+Date: Fri, 05 Dec 2025 14:37:34 +0000
+Message-ID: <467263.c3617186736@nixpkgs.nixlore.dev>
+In-Reply-To: <467263@nixpkgs.nixlore.dev>
+References: <467263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467213#discussion_r2592789177
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467263#issuecomment-3617186736
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix
-> @@ -0,0 +1,13 @@
-> +{ grafanaPlugin, lib }:
-> +
-> +grafanaPlugin {
-> +  pname = "netsage-sankey-panel";
-> +  version = "1.1.4";
-> +  zipHash = "sha256-z5Np45xdv3zXww+uvmMlN/brRgwT9yCjl+pNpWH7Ky4=";
-> +  meta = with lib; {
+Did not fix :(
 
-fixed :)
+```
+(easyeffects:4358): GLib-GIO-ERROR **: 16:35:39.583: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+fish: Job 1, 'easyeffects' terminated by signal SIGTRAP (Trace or breakpoint trap)
+~ took 4s
+$ easyeffects --version
+easyeffects 8.0.6
+```
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.0, NixOS, 25.11 (Xantusia), 25.11.20251204.c97c47f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/hv1dx0bah4m1mw2asfrg29wl17by9ngd-source`
+```
