@@ -1,15 +1,22 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glpk: fix build with gcc15
-Date: Fri, 05 Dec 2025 20:12:11 +0000
-Message-ID: <468113.c3618434922@nixpkgs.nixlore.dev>
-In-Reply-To: <468113@nixpkgs.nixlore.dev>
-References: <468113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editline: fix cygwin build
+Date: Fri, 05 Dec 2025 20:12:39 +0000
+Message-ID: <468180.rc2593857044@nixpkgs.nixlore.dev>
+In-Reply-To: <468180.rc2593463579@nixpkgs.nixlore.dev>
+References: <468180@nixpkgs.nixlore.dev> <468180.rc2593463579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468113#issuecomment-3618434922
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468180#discussion_r2593857044
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ghpzin I've edited your commit to use `fetchDebianPatch` instead, and I've verified that the patch hash didn't change. Let me know if you're OK with the change and I'll merge it.
+> diff --git a/pkgs/by-name/ed/editline/package.nix b/pkgs/by-name/ed/editline/package.nix
+> @@ -37,6 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    propagatedBuildInputs = lib.optional enableTermcap ncurses;
+>  
+> +  makeFlags = lib.optionals (stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin) [
+
+I'll wait for it to get to staging and then update this
