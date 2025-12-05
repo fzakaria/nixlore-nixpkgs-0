@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: set gl_cv_clean_version_stddef=yes on cygwin
-Date: Fri, 05 Dec 2025 20:54:52 +0000
-Message-ID: <468206.c3618575087@nixpkgs.nixlore.dev>
-In-Reply-To: <468206@nixpkgs.nixlore.dev>
-References: <468206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix cygwin build
+Date: Fri, 05 Dec 2025 20:55:03 +0000
+Message-ID: <468144.merged.1764968103@nixpkgs.nixlore.dev>
+In-Reply-To: <468144@nixpkgs.nixlore.dev>
+References: <468144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468206#issuecomment-3618575087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468144
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps in `mkDerivation` itself.
+Merged into master as 5c256c99c04c4a7b0501a0b3586c15f1cea51b65.
