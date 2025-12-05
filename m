@@ -1,17 +1,17 @@
-From: "Daste745" <Daste745@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prisma, prisma-engines: 6.18.0 -> 7.0.1
-Date: Fri, 05 Dec 2025 11:43:24 +0000
-Message-ID: <467188.c3616551664@nixpkgs.nixlore.dev>
-In-Reply-To: <467188@nixpkgs.nixlore.dev>
-References: <467188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvs: build with openssh
+Date: Fri, 05 Dec 2025 11:48:18 +0000
+Message-ID: <467408.c3616566225@nixpkgs.nixlore.dev>
+In-Reply-To: <467408@nixpkgs.nixlore.dev>
+References: <467408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467188#issuecomment-3616551664
-X-GitHub-Login: Daste745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467408#issuecomment-3616566225
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [...] and introduce `prisma` as a package pointing at `prisma_6`
+> other modern distributions (Ubuntu for example) specify something like `--with-rsh=/usr/bin/ssh` when configuring cvs
 
-I think it should be the other way around. `prisma` should be an alias for the latest version, and `prisma_6` should be used in places where they didn't yet migrate to prisma 7. I think that's also what @aqrln meant in the prev. reply.
+Do you have a link for this? That'll make it easier to have confidence this'll work.
