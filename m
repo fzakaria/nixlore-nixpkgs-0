@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa: don't apply autoPatchelfHook on darwin
-Date: Fri, 05 Dec 2025 10:01:08 +0000
-Message-ID: <464391.c3616130195@nixpkgs.nixlore.dev>
-In-Reply-To: <464391@nixpkgs.nixlore.dev>
-References: <464391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet: make excalidraw and secureDomain usable independently of each other
+Date: Fri, 05 Dec 2025 10:29:24 +0000
+Message-ID: <464111.c3616254246@nixpkgs.nixlore.dev>
+In-Reply-To: <464111@nixpkgs.nixlore.dev>
+References: <464111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464391#issuecomment-3616130195
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464111#issuecomment-3616254246
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks OK at a glance.  On aarch64-darwin it still evals as broken (some dependency perhaps), but it builds if forced.   EDIT: I forgot to explicitly write that on x86_64-darwin it evals OK.
+Dear maintainers of jitsi-meet @novmar @ryantm @Lassulus @yayayayaka , would anyone of you care to have a look, please? Thank you so much in advance!
