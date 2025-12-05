@@ -1,55 +1,43 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] img2pdf: replace gitea src with github
-Date: Fri, 05 Dec 2025 23:45:22 +0000
-Message-ID: <468264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] img2pdf: replace gitea src with github
+Date: Fri, 05 Dec 2025 23:45:23 +0000
+Message-ID: <468264.patch.592e7c5b2254@nixpkgs.nixlore.dev>
+In-Reply-To: <468264@nixpkgs.nixlore.dev>
+References: <468264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468264/commits/592e7c5b22543691bc7c99722d2c4aa72f7b8dbb
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-AFAICT [the source](https://gitlab.mister-muffin.de/josch/img2pdf/releases/tag/0.6.1) is a [500](https://gitlab.mister-muffin.de/josch/img2pdf/archive/0.6.1.tar.gz). There is a mirror on github with a working download, so I changed the source to point to that.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/img2pdf/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468264
-base-commit: 8d92ef4bd89dd2ff818c48d3d6ddbcd42a8c6fb3
+diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
+index 29b055ba916a..f6cbbb13c2de 100644
+--- a/pkgs/development/python-modules/img2pdf/default.nix
++++ b/pkgs/development/python-modules/img2pdf/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   pkgs,
+   buildPythonPackage,
+-  fetchFromGitea,
++  fetchFromGitHub,
+   replaceVars,
+   colord,
+   setuptools,
+@@ -25,8 +25,9 @@ buildPythonPackage rec {
+   version = "0.6.1";
+   pyproject = true;
+ 
+-  src = fetchFromGitea {
+-    domain = "gitlab.mister-muffin.de";
++  # gitlab.mister-muffin.de produces a 500 error on 0.6.1
++  # when upgrading, switch src attribute back to gitlab if fixed.
++  src = fetchFromGitHub {
+     owner = "josch";
+     repo = "img2pdf";
+     tag = version;
