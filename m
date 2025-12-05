@@ -1,12 +1,12 @@
 From: "tonybanters" <tonybanters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] oxwm: init at 0.9.0
-Date: Fri, 05 Dec 2025 06:27:59 +0000
-Message-ID: <467382.rc2591559497@nixpkgs.nixlore.dev>
-In-Reply-To: <467382.rc2590463147@nixpkgs.nixlore.dev>
-References: <467382@nixpkgs.nixlore.dev> <467382.rc2590463147@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 06:29:50 +0000
+Message-ID: <467382.rc2591563764@nixpkgs.nixlore.dev>
+In-Reply-To: <467382.rc2590463796@nixpkgs.nixlore.dev>
+References: <467382@nixpkgs.nixlore.dev> <467382.rc2590463796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467382#discussion_r2591559497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467382#discussion_r2591563764
 X-GitHub-Login: tonybanters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ox/oxwm/package.nix b/pkgs/by-name/ox/oxwm/package.nix
 > @@ -0,0 +1,51 @@
 > [...]
-> +    xorg.libX11
-> +    xorg.libXft
-> +    xorg.libXrender
-> +    freetype
-> +    fontconfig
-> +  ];
+> +  postInstall = ''
+> +    install -Dm644 resources/oxwm.desktop -t $out/share/xsessions
+> +    install -Dm644 resources/oxwm.1 -t $out/share/man/man1
+> +    install -Dm644 templates/oxwm.lua -t $out/share/oxwm
+> +  '';
 > +
-> +  doCheck = false;
+> +  passthru.providedSessions = [ "oxwm" ];
+> +
 
-Updated with comment to explain why tests are disabled.
+added versionCheckHook
