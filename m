@@ -1,51 +1,56 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfspeedtest: 2.0.0 -> 2.0.1
-Date: Fri, 05 Dec 2025 09:54:28 +0000
-Message-ID: <468031.c3616094586@nixpkgs.nixlore.dev>
-In-Reply-To: <468031@nixpkgs.nixlore.dev>
-References: <468031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 3.7.2 -> 3.8.0
+Date: Fri, 05 Dec 2025 09:55:15 +0000
+Message-ID: <468042.c3616097249@nixpkgs.nixlore.dev>
+In-Reply-To: <468042@nixpkgs.nixlore.dev>
+References: <468042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468031#issuecomment-3616094586
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468042#issuecomment-3616097249
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 468031`
-Commit: [`601e7f44ecb088811bbac458005c21be5c920b7e`](https://github.com/NixOS/nixpkgs/commit/601e7f44ecb088811bbac458005c21be5c920b7e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/601e7f44ecb088811bbac458005c21be5c920b7e..pull/468031/head))
-Merge: [`65653461a675342ed576e6fc21ffea390a167898`](https://github.com/NixOS/nixpkgs/commit/65653461a675342ed576e6fc21ffea390a167898)
-
-Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/19958911579
+Command: `nixpkgs-review pr 468042`
+Commit: `8a63a5fc8d2714be65c3d6833a39b76b0670e738`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- cfspeedtest
+- prometheus
+- prometheus.cli
+- prometheus.doc
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- cfspeedtest
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cfspeedtest
+- prometheus
+- prometheus.cli
+- prometheus.doc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- cfspeedtest
+- prometheus
+- prometheus.cli
+- prometheus.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- prometheus
+- prometheus.cli
+- prometheus.doc
