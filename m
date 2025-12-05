@@ -1,25 +1,28 @@
-From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need `restic` module `extraForget` options
-Date: Fri, 05 Dec 2025 18:39:35 +0000
-Message-ID: <468191.c3618080416@nixpkgs.nixlore.dev>
-In-Reply-To: <468191@nixpkgs.nixlore.dev>
-References: <468191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-ls: 0.17.0 -> 0.18.0
+Date: Fri, 05 Dec 2025 18:39:41 +0000
+Message-ID: <468149.c3618080852@nixpkgs.nixlore.dev>
+In-Reply-To: <468149@nixpkgs.nixlore.dev>
+References: <468149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468191#issuecomment-3618080416
-X-GitHub-Login: MatthiasvB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468149#issuecomment-3618080852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked further into it. The reason that `extraOptions` doesn't work is probably because it prepends `-o ` to each option listed. So I will try to work around this by simply hacking it like this
+@mrcjkb wants to merge this PR.
 
-```nix
-            extraOptions = [
-              "sftp.command='ssh restic@${backupHost} -i ${config.age.secrets.resticSsh.path} -s sftp' --retry-lock 48h"
-              # Reduce failures due to concurrent operations on single repository
-              # Fix: When this option is added as below, `-o` is prepended, which makes it not work. So we smuggle it in
-              # together with the sftp command from above
-              # "--retry-lock=48h"
-            ];
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrcjkb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
