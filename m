@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: 2.39.2 -> 2.44.0
-Date: Fri, 05 Dec 2025 07:31:05 +0000
-Message-ID: <463090.c3615633297@nixpkgs.nixlore.dev>
-In-Reply-To: <463090@nixpkgs.nixlore.dev>
-References: <463090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: backport upstream fix for reproducible builds
+Date: Fri, 05 Dec 2025 13:40:58 +0000
+Message-ID: <463382.rc2592734399@nixpkgs.nixlore.dev>
+In-Reply-To: <463382.rc2588454156@nixpkgs.nixlore.dev>
+References: <463382@nixpkgs.nixlore.dev> <463382.rc2588454156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463090#issuecomment-3615633297
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463382#discussion_r2592734399
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sascha8a wants to merge this PR.
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -310,6 +310,13 @@ effectiveStdenv.mkDerivation {
+> [...]
+>      })
+> +    # Backport upstream fix for reproducible builds
+> +    # https://github.com/opencv/opencv/pull/27962
+> +    (fetchpatch {
+> +      name = "support-reproducible-builds.patch";
+> +      url = "https://github.com/opencv/opencv/commit/7224bced8bff9d16d5e869d44f90f95ad8fdfe25.patch";
+> +      hash = "sha256-5HH516lqGwB1dXOe1LO7laphAKRoZyK85q4jKXwq/c8=";
+> +    })
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Sascha8a is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: Sascha8a is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+I can confirm that I am getting the same hash thunze did.
