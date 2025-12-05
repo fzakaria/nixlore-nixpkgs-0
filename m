@@ -1,57 +1,55 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-icons: 0-unstable-2024-04-10 -> 0-unstable-2025-06-28, fixes hash mismatch
-Date: Fri, 05 Dec 2025 13:50:43 +0000
-Message-ID: <468106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-icons: 0-unstable-2024-04-10 -> 0-unstable-2025-06-28
+Date: Fri, 05 Dec 2025 13:50:44 +0000
+Message-ID: <468106.patch.060be667b06a@nixpkgs.nixlore.dev>
+In-Reply-To: <468106@nixpkgs.nixlore.dev>
+References: <468106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468106/commits/060be667b06a40f9382b0a258f5ed44749b56373
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also fixes a hash mismatch in the source.
-
-Encountered with `nixpkgs.config.fetchedSourceNameDefault = "versioned";`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ni/nixos-icons/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468106
-base-commit: 6f63a036cb084865df052b30d6b25eb3b76d7935
+diff --git a/pkgs/by-name/ni/nixos-icons/package.nix b/pkgs/by-name/ni/nixos-icons/package.nix
+index 8a9ed3d40a84..66522596a6ef 100644
+--- a/pkgs/by-name/ni/nixos-icons/package.nix
++++ b/pkgs/by-name/ni/nixos-icons/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nixos-icons";
+-  version = "0-unstable-2024-04-10";
++  version = "0-unstable-2025-06-28";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "nixos-artwork";
+-    rev = "f84c13adae08e860a7c3f76ab3a9bef916d276cc";
+-    hash = "sha256-lO/2dLGK2f9pzLHudRIs4PUcGUliy7kfyt9r4CbhbVg=";
++    rev = "9d2cdedd73d64a068214482902adea3d02783ba8";
++    hash = "sha256-//4BiRF1W5W2rEbw6MupiyDOjvcveqGtYjJ1mZfck9U=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/icons";
+@@ -30,11 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Icons of the Nix logo, in Freedesktop Icon Directory Layout";
+     homepage = "https://github.com/NixOS/nixos-artwork";
+-    license = licenses.cc-by-40;
++    license = lib.licenses.cc-by-40;
+     maintainers = [ ];
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+ })
