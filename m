@@ -1,21 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theunpleasantowl" <theunpleasantowl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] retroarch: add wrapGAppsHook3
-Date: Fri, 05 Dec 2025 13:56:48 +0000
-Message-ID: <468109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarch: add wrapGAppsHook3
+Date: Fri, 05 Dec 2025 13:56:49 +0000
+Message-ID: <468109.patch.5aa0bd07e2b5@nixpkgs.nixlore.dev>
+In-Reply-To: <468109@nixpkgs.nixlore.dev>
+References: <468109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468109/commits/5aa0bd07e2b5a187802e13431a9940e5df4fc8b2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465127.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 77d4a8c5beb288040110b5aed574be3bd46384c2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468109
-base-commit: 50f5b73f202bce03da77915f421c11089ede5cbc
+ pkgs/by-name/re/retroarch-bare/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/re/retroarch-bare/package.nix b/pkgs/by-name/re/retroarch-bare/package.nix
+index 266ac84cbdf9..1209e04aaf7d 100644
+--- a/pkgs/by-name/re/retroarch-bare/package.nix
++++ b/pkgs/by-name/re/retroarch-bare/package.nix
+@@ -36,6 +36,7 @@
+   vulkan-loader,
+   wayland,
+   wayland-scanner,
++  wrapGAppsHook3,
+   zlib,
+   # wrapper deps
+   libretro,
+@@ -70,6 +71,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config
+     qt6.wrapQtAppsHook
++    wrapGAppsHook3
+   ]
+   ++ lib.optional withWayland wayland
+   ++ lib.optional (runtimeLibs != [ ]) makeBinaryWrapper;
