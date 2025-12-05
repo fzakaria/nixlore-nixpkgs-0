@@ -1,56 +1,54 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "Mirko Lenz" <mirko@mirkolenz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makejinja: 2.8.1 -> 2.8.2
-Date: Fri, 05 Dec 2025 08:40:28 +0000
-Message-ID: <468035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makejinja: 2.8.1 -> 2.8.2
+Date: Fri, 05 Dec 2025 08:40:29 +0000
+Message-ID: <468035.patch.30a828137aac@nixpkgs.nixlore.dev>
+In-Reply-To: <468035@nixpkgs.nixlore.dev>
+References: <468035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468035/commits/30a828137aac5497a3e5b03049a9a7f0d24223e3
 X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: <https://github.com/mirkolenz/makejinja/releases/tag/v2.8.2>
-- Updated dependencies and build-backend to match upstream changes.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/mirkolenz/makejinja/releases/tag/v2.8.2
 ---
+ pkgs/by-name/ma/makejinja/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468035
-base-commit: 42e29df35be6ef54091d3a3b4e97056ce0a98ce8
+diff --git a/pkgs/by-name/ma/makejinja/package.nix b/pkgs/by-name/ma/makejinja/package.nix
+index 94ef333a4ddb..22064b74b2ab 100644
+--- a/pkgs/by-name/ma/makejinja/package.nix
++++ b/pkgs/by-name/ma/makejinja/package.nix
+@@ -6,26 +6,26 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "makejinja";
+-  version = "2.8.1";
++  version = "2.8.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mirkolenz";
+     repo = "makejinja";
+     tag = "v${version}";
+-    hash = "sha256-vK5MJb4n3/NmkohpJ1shEexvjHlEAfwZJWy2oL+rzRk=";
++    hash = "sha256-TH4pgohh6yIgsPtsHnYSUr17Apk8C02KD+8sNO5GOf8=";
+   };
+ 
+-  build-system = with python3Packages; [ setuptools ];
++  build-system = with python3Packages; [ uv-build ];
+ 
+   dependencies =
+     with python3Packages;
+     [
++      frozendict
+       jinja2
+       pyyaml
+       rich-click
+       typed-settings
+-      immutables
+     ]
+     ++ typed-settings.optional-dependencies.attrs
+     ++ typed-settings.optional-dependencies.cattrs
