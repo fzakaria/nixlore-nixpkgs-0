@@ -1,58 +1,58 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: =?utf-8?q?Luka_Bla=C5=A1kovi=C4=87?= <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zerofs 0.19.2 -> 0.20.0
-Date: Fri, 05 Dec 2025 08:13:08 +0000
-Message-ID: <468032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zerofs 0.19.2 -> 0.20.0
+Date: Fri, 05 Dec 2025 08:13:09 +0000
+Message-ID: <468032.patch.51b317e08eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <468032@nixpkgs.nixlore.dev>
+References: <468032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468032/commits/51b317e08eaf66ba76620fd87586d8bc369bc6e0
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Barre/ZeroFS/releases/tag/v0.19.3
-https://github.com/Barre/ZeroFS/releases/tag/v0.20.0
-
-Cmake is now required because tarpc was replaced with tonic.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ze/zerofs/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468032
-base-commit: 0f7f894560fc3c1822f4cef0e6e8e304f8b693e8
+diff --git a/pkgs/by-name/ze/zerofs/package.nix b/pkgs/by-name/ze/zerofs/package.nix
+index 2c4092d65dc8..2361cd1a2b31 100644
+--- a/pkgs/by-name/ze/zerofs/package.nix
++++ b/pkgs/by-name/ze/zerofs/package.nix
+@@ -1,27 +1,30 @@
+ {
+   stdenv,
+   lib,
+-  rustPlatform,
++  cmake,
+   fetchFromGitHub,
++  nix-update-script,
+   rust-jemalloc-sys,
++  rustPlatform,
+   versionCheckHook,
+-  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zerofs";
+-  version = "0.19.2";
++  version = "0.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Barre";
+     repo = "ZeroFS";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-okknSZXs82mfVgiKp5Gb+DuYogZ+g7hluF1ua+IAw8A=";
++    hash = "sha256-8iPHIUESModoNFk8XEWjHZOGBOPxhOGM9gHaljWyqZg=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/zerofs";
+ 
+-  cargoHash = "sha256-vhiI/t6WF+QZhkUpL893nQvvbRzgQkmXD7tuSeMAFyE=";
++  cargoHash = "sha256-JZerQne+jW6xjH13dQe3g1dD07BP3j+1DSF+a/SgGXc=";
++
++  nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [ rust-jemalloc-sys ];
+ 
