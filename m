@@ -1,58 +1,76 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.80.1 -> 7.81.0
-Date: Fri, 05 Dec 2025 14:44:51 +0000
-Message-ID: <468133.patch.89a38a63c94b@nixpkgs.nixlore.dev>
-In-Reply-To: <468133@nixpkgs.nixlore.dev>
-References: <468133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] synapse-admin-etkecc: 0.11.1-etke49 -> 0.11.1-etke50
+Date: Fri, 05 Dec 2025 14:44:58 +0000
+Message-ID: <468125.c3617213012@nixpkgs.nixlore.dev>
+In-Reply-To: <468125@nixpkgs.nixlore.dev>
+References: <468125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468133/commits/89a38a63c94b433a3d9d0a54b75c77c5617ba557
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468125#issuecomment-3617213012
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e199137f7b1e69b3e303569c27f3f4561071d9af)
----
- pkgs/by-name/si/signal-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index af6436aa977a..6539670e2aef 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -50,13 +50,13 @@ let
-     '';
-   });
- 
--  version = "7.80.1";
-+  version = "7.81.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-q4eRrMXYu1jVi1/gcFrEcwhmwtiEv2JOepyxf0wTPws=";
-+    hash = "sha256-Ulv4/VZxsMAFKsNshVDdWjqGg4FzazvWdXGohwlyKs4=";
-   };
- 
-   sticker-creator = stdenv.mkDerivation (finalAttrs: {
-@@ -132,15 +132,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fetcherVersion = 1;
-     hash =
-       if withAppleEmojis then
--        "sha256-7zw9qmnQt5NYRKI4bLCM5Hg0d/6kVKovy1k8CpZ/1R8="
-+        "sha256-aNef+j0Kw8ERa1KKerGFi1+14U7YEclHThGIjkmQQow="
-       else
--        "sha256-Mya7v0uhjP4GVyD412SMiQ8/YHaq99fDIjGHCJOIWxY=";
-+        "sha256-n5wvPqYCqKGC8ApUJ7K7OSwOHJq1rEivXiowK+HzN8M=";
-   };
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     SIGNAL_ENV = "production";
--    SOURCE_DATE_EPOCH = 1764091164;
-+    SOURCE_DATE_EPOCH = 1764799973;
-   };
- 
-   preBuild = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468125`
+Commit: [`8103e2e40ce55b41b07114552d6ad08943215865`](https://github.com/NixOS/nixpkgs/commit/8103e2e40ce55b41b07114552d6ad08943215865) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8103e2e40ce55b41b07114552d6ad08943215865..pull/468125/head))
+Merge: [`862bc0839d62726f0ad99198ca892f5fa6320096`](https://github.com/NixOS/nixpkgs/commit/862bc0839d62726f0ad99198ca892f5fa6320096)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/19966279886
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-468125-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/4gcbj8y7fr2p55ygm02j89r1v4qdm6zq-synapse-admin-etkecc-0.11.1-etke50
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-468125-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/mn41dbhva524jv3nn8achnw3k3hv0wwr-synapse-admin-etkecc-0.11.1-etke50
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-468125-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/43ayw1b4snk0aj439awiv5qdnrkbskgc-synapse-admin-etkecc-0.11.1-etke50
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- synapse-admin-etkecc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- synapse-admin-etkecc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- synapse-admin-etkecc
