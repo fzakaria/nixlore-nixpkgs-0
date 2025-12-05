@@ -1,27 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.58 -> 2.0.59
-Date: Fri, 05 Dec 2025 13:04:46 +0000
-Message-ID: <468044.c3616858483@nixpkgs.nixlore.dev>
-In-Reply-To: <468044@nixpkgs.nixlore.dev>
-References: <468044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mindustry: 152.2 -> 153, fix `buildPhase`
+Date: Fri, 05 Dec 2025 13:04:58 +0000
+Message-ID: <467556.c3616859112@nixpkgs.nixlore.dev>
+In-Reply-To: <467556@nixpkgs.nixlore.dev>
+References: <467556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468044#issuecomment-3616858483
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467556#issuecomment-3616859112
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markus1189 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: markus1189 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 467556`
+Commit: [`76df57e4a6bba3c1db25799d07a24c58dd704c47`](https://github.com/NixOS/nixpkgs/commit/76df57e4a6bba3c1db25799d07a24c58dd704c47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76df57e4a6bba3c1db25799d07a24c58dd704c47..pull/467556/head))
+Merge: [`2c44ec050941a07940f8a8982645a6401a995ac2`](https://github.com/NixOS/nixpkgs/commit/2c44ec050941a07940f8a8982645a6401a995ac2)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19963444343
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mindustry-server
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mindustry-server
