@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fna3d: 25.11 -> 25.12
-Date: Fri, 05 Dec 2025 02:00:31 +0000
-Message-ID: <467950.c3615008226@nixpkgs.nixlore.dev>
-In-Reply-To: <467950@nixpkgs.nixlore.dev>
-References: <467950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bytesize: 2.11 -> 2.12
+Date: Fri, 05 Dec 2025 02:00:32 +0000
+Message-ID: <467965.c3615008249@nixpkgs.nixlore.dev>
+In-Reply-To: <467965@nixpkgs.nixlore.dev>
+References: <467965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467950#issuecomment-3615008226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467965#issuecomment-3615008249
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrtnvgr wants to merge this PR.
+@PlasmaPower wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mrtnvgr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mrtnvgr is a maintainer of all touched packages.
+- :white_check_mark: PlasmaPower is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: PlasmaPower is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
