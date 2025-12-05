@@ -1,15 +1,19 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/anubis: default values for BIND and METRICS_BIND fail the module's own assertions
-Date: Fri, 05 Dec 2025 05:16:38 +0000
-Message-ID: <464783.c3615342861@nixpkgs.nixlore.dev>
-In-Reply-To: <464783@nixpkgs.nixlore.dev>
-References: <464783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
+Date: Fri, 05 Dec 2025 08:49:39 +0000
+Message-ID: <464965.c3615865183@nixpkgs.nixlore.dev>
+In-Reply-To: <464965@nixpkgs.nixlore.dev>
+References: <464965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464783#issuecomment-3615342861
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3615865183
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I use anubis and I also ran into this issue. Maybe we can include why this decision is made so people can understand the root cause without having to search in nixpkgs?
+> On COSMIC, `wfica` works for me, but scaling is off.
+
+On sway, I need to make sure to *not* have the window as fullscreen, otherwise scaling is off. I didn't extensively try, but I think scaling works once I resize the window (for example by going fullscreen and back or so).
+
+This was already the case for earlier versions, though.
