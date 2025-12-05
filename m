@@ -1,21 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] jsonschema-cli: 0.37.2 -> 0.37.4
-Date: Fri, 05 Dec 2025 02:06:44 +0000
-Message-ID: <467977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsonschema-cli: 0.37.2 -> 0.37.4
+Date: Fri, 05 Dec 2025 02:06:45 +0000
+Message-ID: <467977.patch.242165df1790@nixpkgs.nixlore.dev>
+In-Reply-To: <467977@nixpkgs.nixlore.dev>
+References: <467977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467977/commits/242165df17903aeb65d792e8981495ee1a9fd487
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467911.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3a1c634cb0e6a9d8b13184d55ce686a645634e4f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/467977
-base-commit: 9cf79b5735b34d25bb8ee55c90356e72696e7cb3
+ pkgs/by-name/js/jsonschema-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
+index 698a3533364b..a1482a5d5826 100644
+--- a/pkgs/by-name/js/jsonschema-cli/package.nix
++++ b/pkgs/by-name/js/jsonschema-cli/package.nix
+@@ -8,15 +8,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jsonschema-cli";
+-  version = "0.37.2";
++  version = "0.37.4";
+ 
+   src = fetchCrate {
+     pname = "jsonschema-cli";
+     inherit (finalAttrs) version;
+-    hash = "sha256-d/l43flElIooDs/daz7kNVumY7WophO3RwnxMsUGXzc=";
++    hash = "sha256-qmxl4DzctXnDGeqZukMiurFoLt982ngDIo0Cum4kkcQ=";
+   };
+ 
+-  cargoHash = "sha256-8fiAzUsYvWNjNhurvh6U2BXiQsBpTzsTo5DstK2MSB4=";
++  cargoHash = "sha256-t2lRBVPk9bkvRsCxMNi30F3dkwr6angEGfD34UuH+EY=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
