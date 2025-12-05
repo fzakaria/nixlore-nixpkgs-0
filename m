@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.8.1 -> 11.8.2
-Date: Fri, 05 Dec 2025 14:36:09 +0000
-Message-ID: <467995.c3617181927@nixpkgs.nixlore.dev>
-In-Reply-To: <467995@nixpkgs.nixlore.dev>
-References: <467995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.evohome-async: 1.0.5 -> 1.0.6
+Date: Fri, 05 Dec 2025 14:37:31 +0000
+Message-ID: <467967.merged.1764945451@nixpkgs.nixlore.dev>
+In-Reply-To: <467967@nixpkgs.nixlore.dev>
+References: <467967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467995#issuecomment-3617181927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdombroski wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cdombroski is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as ddd2477e0fbb1e5f12890365b8ba64556548af7f.
