@@ -1,17 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: updated libxml2 to libxml2_13, for reapack compatibility
-Date: Fri, 05 Dec 2025 18:28:58 +0000
-Message-ID: <467677.r3545906300@nixpkgs.nixlore.dev>
-In-Reply-To: <467677@nixpkgs.nixlore.dev>
-References: <467677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: 1.9.7 -> 1.10.0
+Date: Fri, 05 Dec 2025 18:41:39 +0000
+Message-ID: <467931.c3618089863@nixpkgs.nixlore.dev>
+In-Reply-To: <467931@nixpkgs.nixlore.dev>
+References: <467931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467677#pullrequestreview-3545906300
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467931#issuecomment-3618089863
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, if it's not breaking (i.e. if the tests pass) we should backport, too.
 
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+I'll give this a check soon. 😀
