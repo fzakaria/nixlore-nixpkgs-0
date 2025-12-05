@@ -1,15 +1,15 @@
-From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The restic backup module should better scope the `forget` command
-Date: Fri, 05 Dec 2025 18:01:58 +0000
-Message-ID: <465973.c3617934928@nixpkgs.nixlore.dev>
-In-Reply-To: <465973@nixpkgs.nixlore.dev>
-References: <465973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodiPackages.sendtokodi: add deno to the kodi `PATH`
+Date: Fri, 05 Dec 2025 21:04:35 +0000
+Message-ID: <466014.c3618599172@nixpkgs.nixlore.dev>
+In-Reply-To: <466014@nixpkgs.nixlore.dev>
+References: <466014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465973#issuecomment-3617934928
-X-GitHub-Login: MatthiasvB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466014#issuecomment-3618599172
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, in my case it doesn't matter but we should probably not assume that this is always the case
+Closing (at least for now) in favor of https://github.com/NixOS/nixpkgs/pull/466381.
