@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-awesome-nav: 3.2.0 -> 3.3.0
-Date: Fri, 05 Dec 2025 14:39:55 +0000
-Message-ID: <468129.patch.be7ddda22f85@nixpkgs.nixlore.dev>
-In-Reply-To: <468129@nixpkgs.nixlore.dev>
-References: <468129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.javaProperties: fix cross-compilation
+Date: Fri, 05 Dec 2025 14:40:01 +0000
+Message-ID: <468123.c3617195280@nixpkgs.nixlore.dev>
+In-Reply-To: <468123@nixpkgs.nixlore.dev>
+References: <468123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468129/commits/be7ddda22f8578f06dea36556b14943c378804ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468123#issuecomment-3617195280
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mkdocs-awesome-nav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix b/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix
-index 88523d744a7e..715ee093c246 100644
---- a/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-awesome-nav/default.nix
-@@ -16,14 +16,14 @@
- }:
- buildPythonPackage rec {
-   pname = "mkdocs-awesome-nav";
--  version = "3.2.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lukasgeiter";
-     repo = "mkdocs-awesome-nav";
-     tag = "v${version}";
--    hash = "sha256-JeVOJl26ooAZ2xbmyOqSKRa/5Dbu5BXov3ZS6sXgnnU=";
-+    hash = "sha256-guv+c4QwaATYEZ6XcWVZaOcZ7U9oLsW+RdWBtB1Xrnc=";
-   };
- 
-   build-system = [ flit-core ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468123`
+Commit: [`01a259a65d9939c9cea08b7867e9f3807c591b4b`](https://github.com/NixOS/nixpkgs/commit/01a259a65d9939c9cea08b7867e9f3807c591b4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01a259a65d9939c9cea08b7867e9f3807c591b4b..pull/468123/head))
+Merge: [`669ae0d7187971ccd33ff8f07278dfe36e3f50b1`](https://github.com/NixOS/nixpkgs/commit/669ae0d7187971ccd33ff8f07278dfe36e3f50b1)
+
+Logs: https://github.com/FlashOnFire/nixpkgs-review-gha/actions/runs/19966061427
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
