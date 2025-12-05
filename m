@@ -1,53 +1,74 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "James Ward" <james@jamesward.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kiro: 0.6.0 -> 0.7.21
-Date: Fri, 05 Dec 2025 16:49:31 +0000
-Message-ID: <468169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kiro: 0.6.0 -> 0.7.21
+Date: Fri, 05 Dec 2025 16:49:32 +0000
+Message-ID: <468169.patch.a024258b893b@nixpkgs.nixlore.dev>
+In-Reply-To: <468169@nixpkgs.nixlore.dev>
+References: <468169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468169/commits/a024258b893b6e7d3ebf5650814d0eabc52e12f9
 X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ki/kiro/package.nix  |  7 +++++--
+ pkgs/by-name/ki/kiro/sources.json | 12 ++++++------
+ pkgs/by-name/ki/kiro/update.sh    |  0
+ 3 files changed, 11 insertions(+), 8 deletions(-)
+ mode change 100644 => 100755 pkgs/by-name/ki/kiro/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468169
-base-commit: 33849bdfbe445a4455d05c6dff70cb359988b864
+diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
+index a10537b2708f..5a0ae78c2e51 100644
+--- a/pkgs/by-name/ki/kiro/package.nix
++++ b/pkgs/by-name/ki/kiro/package.nix
+@@ -15,7 +15,7 @@ in
+   inherit useVSCodeRipgrep;
+   commandLineArgs = extraCommandLineArgs;
+ 
+-  version = "0.6.0";
++  version = "0.7.21";
+   pname = "kiro";
+ 
+   # You can find the current VSCode version in the About dialog:
+@@ -43,7 +43,10 @@ in
+     homepage = "https://kiro.dev";
+     license = lib.licenses.amazonsl;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ vuks ];
++    maintainers = with lib.maintainers; [
++      vuks
++      jamesward
++    ];
+     platforms = [
+       "x86_64-linux"
+       "x86_64-darwin"
+diff --git a/pkgs/by-name/ki/kiro/sources.json b/pkgs/by-name/ki/kiro/sources.json
+index 9fbe867aca8d..ac91bc6ab4df 100644
+--- a/pkgs/by-name/ki/kiro/sources.json
++++ b/pkgs/by-name/ki/kiro/sources.json
+@@ -1,14 +1,14 @@
+ {
+   "x86_64-linux": {
+-    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/0.6.0/tar/kiro-ide-0.6.0-stable-linux-x64.tar.gz",
+-    "hash": "sha256-FOMfF/rJIzBnAqR5dxUlcDaMV2I/7dWMqU2UtMvJZIo="
++    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/0.7.21/tar/kiro-ide-0.7.21-stable-linux-x64.tar.gz",
++    "hash": "sha256-mCNcuGutI7i8oENKjpYTHXndFH6g9bWI5ZgrgEHqK44="
+   },
+   "x86_64-darwin": {
+-    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/0.6.0/kiro-ide-0.6.0-stable-darwin-x64.dmg",
+-    "hash": "sha256-3Bf5a+9yw4WyCy1ADn64YomkjH4Qr7wGPO0kMVd8ZzM="
++    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/0.7.21/kiro-ide-0.7.21-stable-darwin-x64.dmg",
++    "hash": "sha256-uqO4MU5lzyNRPkFZxk2NeTrs9eyTWi2b8qpcf4/ZFds="
+   },
+   "aarch64-darwin": {
+-    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/0.6.0/kiro-ide-0.6.0-stable-darwin-arm64.dmg",
+-    "hash": "sha256-H5AEQgvG1JtBUVUaQp2cYLkpxOgaZdblVUWLCo0HweU="
++    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/0.7.21/kiro-ide-0.7.21-stable-darwin-arm64.dmg",
++    "hash": "sha256-3OhxVIBlgrS6y0xq4yU5VFCCgJXOT6is8gq+0D7dTME="
+   }
+ }
+diff --git a/pkgs/by-name/ki/kiro/update.sh b/pkgs/by-name/ki/kiro/update.sh
+old mode 100644
+new mode 100755
