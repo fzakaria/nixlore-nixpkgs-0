@@ -1,17 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glpk: fix build with gcc15
-Date: Fri, 05 Dec 2025 22:12:26 +0000
-Message-ID: <468113.r3546604102@nixpkgs.nixlore.dev>
-In-Reply-To: <468113@nixpkgs.nixlore.dev>
-References: <468113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reolink-aio: 0.17.0 -> 0.17.1
+Date: Fri, 05 Dec 2025 22:12:27 +0000
+Message-ID: <468172.merged.1764972747@nixpkgs.nixlore.dev>
+In-Reply-To: <468172@nixpkgs.nixlore.dev>
+References: <468172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468113#pullrequestreview-3546604102
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468172
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: collares <collares@users.noreply.github.com>
+Merged into master as 532e97e8e43cb66283ed20e28ccb81e56ccbe3fb.
