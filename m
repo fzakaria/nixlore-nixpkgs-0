@@ -1,15 +1,16 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.528.1 -> 2.528.2
-Date: Thu, 04 Dec 2025 18:26:00 +0000
-Message-ID: <462590.c3613737033@nixpkgs.nixlore.dev>
-In-Reply-To: <462590@nixpkgs.nixlore.dev>
-References: <462590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eb-garamond: disable ttfautohint's GUI
+Date: Fri, 05 Dec 2025 16:56:16 +0000
+Message-ID: <463023.c3617715190@nixpkgs.nixlore.dev>
+In-Reply-To: <463023@nixpkgs.nixlore.dev>
+References: <463023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462590#issuecomment-3613737033
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463023#issuecomment-3617715190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@earldouglas @NeQuissimus could one of you trigger the merge bot again? I'm not a maintainer of this package.
+Successfully created backport PR for `staging-25.11`:
+- #468171
