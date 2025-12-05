@@ -1,53 +1,249 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {avogadro2,avogadrolibs,molequeue}: migrate to by-name
-Date: Fri, 05 Dec 2025 03:11:04 +0000
-Message-ID: <467984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] avogadrolibs: migrate to by-name
+Date: Fri, 05 Dec 2025 03:11:05 +0000
+Message-ID: <467984.patch.defff9f32746@nixpkgs.nixlore.dev>
+In-Reply-To: <467984@nixpkgs.nixlore.dev>
+References: <467984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467984/commits/defff9f32746ad847b0a170c13637d13a1fc600a
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/av/avogadrolibs/package.nix      | 101 ++++++++++++++++++
+ .../chemistry/avogadrolibs/default.nix        | 101 ------------------
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 101 insertions(+), 103 deletions(-)
+ create mode 100644 pkgs/by-name/av/avogadrolibs/package.nix
+ delete mode 100644 pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/467984
-base-commit: 7a71a0ca0a418514c8cd63e4f8ceb9d18cdae6ec
+diff --git a/pkgs/by-name/av/avogadrolibs/package.nix b/pkgs/by-name/av/avogadrolibs/package.nix
+new file mode 100644
+index 000000000000..476fa6e19eff
+--- /dev/null
++++ b/pkgs/by-name/av/avogadrolibs/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  zlib,
++  eigen,
++  libGL,
++  spglib,
++  mmtf-cpp,
++  glew,
++  python3,
++  libarchive,
++  libmsym,
++  jkqtplotter,
++  qt6,
++}:
++
++let
++  pythonWP = python3.withPackages (
++    p: with p; [
++      openbabel
++      numpy
++    ]
++  );
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "avogadrolibs";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "OpenChemistry";
++    repo = "avogadrolibs";
++    tag = finalAttrs.version;
++    hash = "sha256-Un1TSXFucCFmHq8DoWQS7RaNgtXiD2JcXGueavugU64=";
++  };
++
++  postUnpack =
++    let
++      # Pure data repositories
++      moleculesRepo = fetchFromGitHub {
++        owner = "OpenChemistry";
++        repo = "molecules";
++        tag = finalAttrs.version;
++        hash = "sha256-hMLf0gYYnQpjSGKcPy4tihNbmpRR7UxnXF/hyhforgI=";
++      };
++      crystalsRepo = fetchFromGitHub {
++        owner = "OpenChemistry";
++        repo = "crystals";
++        tag = finalAttrs.version;
++        hash = "sha256-WhzFldaOt/wJy1kk+ypOkw1OYFT3hqD7j5qGdq9g+IY=";
++      };
++      fragmentsRepo = fetchFromGitHub {
++        owner = "OpenChemistry";
++        repo = "fragments";
++        tag = finalAttrs.version;
++        hash = "sha256-OLLcQX3a9j9rEJtBziEU4fCZB2DiDDzql2mr2KfSp70=";
++      };
++    in
++    ''
++      cp -r ${moleculesRepo} molecules
++      cp -r ${crystalsRepo} crystals
++      cp -r ${fragmentsRepo} fragments
++    '';
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++    pythonWP
++  ];
++
++  buildInputs = [
++    eigen
++    zlib
++    libGL
++    spglib
++    mmtf-cpp
++    glew
++    libarchive
++    libmsym
++    jkqtplotter
++    qt6.qttools
++  ];
++
++  # Fix the broken CMake files to use the correct paths
++  postInstall = ''
++    substituteInPlace $out/lib/cmake/avogadrolibs/AvogadroLibsConfig.cmake \
++      --replace "$out/" ""
++
++    substituteInPlace $out/lib/cmake/avogadrolibs/AvogadroLibsTargets.cmake \
++      --replace "_IMPORT_PREFIX}/$out" "_IMPORT_PREFIX}/"
++  '';
++
++  meta = {
++    description = "Molecule editor and visualizer";
++    maintainers = with lib.maintainers; [ sheepforce ];
++    homepage = "https://github.com/OpenChemistry/avogadrolibs";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Only;
++  };
++})
+diff --git a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix b/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
+deleted file mode 100644
+index 476fa6e19eff..000000000000
+--- a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
++++ /dev/null
+@@ -1,101 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  zlib,
+-  eigen,
+-  libGL,
+-  spglib,
+-  mmtf-cpp,
+-  glew,
+-  python3,
+-  libarchive,
+-  libmsym,
+-  jkqtplotter,
+-  qt6,
+-}:
+-
+-let
+-  pythonWP = python3.withPackages (
+-    p: with p; [
+-      openbabel
+-      numpy
+-    ]
+-  );
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "avogadrolibs";
+-  version = "2.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "OpenChemistry";
+-    repo = "avogadrolibs";
+-    tag = finalAttrs.version;
+-    hash = "sha256-Un1TSXFucCFmHq8DoWQS7RaNgtXiD2JcXGueavugU64=";
+-  };
+-
+-  postUnpack =
+-    let
+-      # Pure data repositories
+-      moleculesRepo = fetchFromGitHub {
+-        owner = "OpenChemistry";
+-        repo = "molecules";
+-        tag = finalAttrs.version;
+-        hash = "sha256-hMLf0gYYnQpjSGKcPy4tihNbmpRR7UxnXF/hyhforgI=";
+-      };
+-      crystalsRepo = fetchFromGitHub {
+-        owner = "OpenChemistry";
+-        repo = "crystals";
+-        tag = finalAttrs.version;
+-        hash = "sha256-WhzFldaOt/wJy1kk+ypOkw1OYFT3hqD7j5qGdq9g+IY=";
+-      };
+-      fragmentsRepo = fetchFromGitHub {
+-        owner = "OpenChemistry";
+-        repo = "fragments";
+-        tag = finalAttrs.version;
+-        hash = "sha256-OLLcQX3a9j9rEJtBziEU4fCZB2DiDDzql2mr2KfSp70=";
+-      };
+-    in
+-    ''
+-      cp -r ${moleculesRepo} molecules
+-      cp -r ${crystalsRepo} crystals
+-      cp -r ${fragmentsRepo} fragments
+-    '';
+-
+-  nativeBuildInputs = [
+-    cmake
+-    qt6.wrapQtAppsHook
+-    pythonWP
+-  ];
+-
+-  buildInputs = [
+-    eigen
+-    zlib
+-    libGL
+-    spglib
+-    mmtf-cpp
+-    glew
+-    libarchive
+-    libmsym
+-    jkqtplotter
+-    qt6.qttools
+-  ];
+-
+-  # Fix the broken CMake files to use the correct paths
+-  postInstall = ''
+-    substituteInPlace $out/lib/cmake/avogadrolibs/AvogadroLibsConfig.cmake \
+-      --replace "$out/" ""
+-
+-    substituteInPlace $out/lib/cmake/avogadrolibs/AvogadroLibsTargets.cmake \
+-      --replace "_IMPORT_PREFIX}/$out" "_IMPORT_PREFIX}/"
+-  '';
+-
+-  meta = {
+-    description = "Molecule editor and visualizer";
+-    maintainers = with lib.maintainers; [ sheepforce ];
+-    homepage = "https://github.com/OpenChemistry/avogadrolibs";
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.gpl2Only;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aacd720403d5..128c06d12fd9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11404,8 +11404,6 @@ with pkgs;
+ 
+   ### SCIENCE/CHEMISTY
+ 
+-  avogadrolibs = callPackage ../development/libraries/science/chemistry/avogadrolibs { };
+-
+   molequeue = libsForQt5.callPackage ../development/libraries/science/chemistry/molequeue { };
+ 
+   avogadro2 = callPackage ../applications/science/chemistry/avogadro2 { };
