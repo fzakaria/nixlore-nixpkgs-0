@@ -1,29 +1,68 @@
 From: "hfxbse" <hfxbse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/facter: add Intel IPU6 camera support
-Date: Fri, 05 Dec 2025 13:26:41 +0000
-Message-ID: <466808.rc2592693478@nixpkgs.nixlore.dev>
-In-Reply-To: <466808.patch.a7af30e32e2a@nixpkgs.nixlore.dev>
-References: <466808@nixpkgs.nixlore.dev> <466808.patch.a7af30e32e2a@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 13:46:03 +0000
+Message-ID: <466808.r3544769213@nixpkgs.nixlore.dev>
+In-Reply-To: <466808@nixpkgs.nixlore.dev>
+References: <466808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466808#discussion_r2592693478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466808#pullrequestreview-3544769213
 X-GitHub-Login: hfxbse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/camera/ipu6.nix b/nixos/modules/hardware/facter/camera/ipu6.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +      isKernel6_16 = config.boot.kernelPackages.kernel.version == "6.16";
-> +      inherit (detected.camera) ipu6;
-> +    in
-> +    lib.optional (isKernel6_16 && ipu6.enable) ''
-> +      A regression bug can occur when combining ipu6 with kernel version 6.16.
-> +      This will most likely prevent your system from properely suspending or shutting down.
-> +      For more information see: https://github.com/intel/ipu6-drivers/issues/372
-> +    '';
+Looks fine, but somehow I am unable to rebuild the system configuration when removing the external modules and [switching to the pull request branch as Nixpkgs input URL](https://github.com/hfxbse/nixos-config/blob/a6e5959269c69a2afa3d06d722aec844134ad48d/flake.nix#L5) like so
+```nix
+inputs = {
+  nixpkgs.url = "github:Mic92/nixpkgs?ref=facter-camera";
+  ...
+};
+```
+```
+building the system configuration...
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
 
-Turns out https://github.com/intel/ipu6-drivers/issues/372 was an separate issue. This issue is actually tracked in https://github.com/intel/ipu6-drivers/issues/381. Also, the issue persists in newer Kernel versions, so it should be >=6.16.
+       … while evaluating derivation 'nixos-system-ice-skate-26.05.20251201.cb6d783'
+         whose name attribute is located at /nix/store/bmc6yp84i66la5q62siw6bdlf69mg9dy-source/pkgs/stdenv/generic/make-derivation.nix:541:13
 
-Not sure if this should be adjusted in the scope of this pull request, I just wanted to keep it here for the record.
+       … while evaluating attribute 'buildCommand' of derivation 'nixos-system-ice-skate-26.05.20251201.cb6d783'
+         at /nix/store/bmc6yp84i66la5q62siw6bdlf69mg9dy-source/nixos/modules/system/activation/top-level.nix:69:7:
+           68|       passAsFile = [ "extraDependencies" ];
+           69|       buildCommand = systemBuilder;
+             |       ^
+           70|
+
+       … while evaluating the option `system.systemBuilderCommands':
+
+       … while evaluating definitions from `/nix/store/bmc6yp84i66la5q62siw6bdlf69mg9dy-source/nixos/modules/system/boot/kernel.nix':
+
+       … while evaluating the option `boot.initrd.systemd.storePaths."[definition 3-entry 37]".source':
+
+       … while evaluating definitions from `/nix/store/bmc6yp84i66la5q62siw6bdlf69mg9dy-source/nixos/modules/system/boot/systemd/initrd.nix':
+
+       … while evaluating the option `boot.initrd.systemd.contents."/etc/modules-load.d/nixos.conf".source':
+
+       … while evaluating definitions from `/nix/store/bmc6yp84i66la5q62siw6bdlf69mg9dy-source/nixos/modules/system/boot/systemd/initrd.nix':
+
+       … while evaluating the option `boot.initrd.systemd.contents."/etc/modules-load.d/nixos.conf".text':
+
+       … while evaluating definitions from `/nix/store/bmc6yp84i66la5q62siw6bdlf69mg9dy-source/nixos/modules/system/boot/systemd/initrd.nix':
+
+       … while evaluating the option `boot.initrd.kernelModules':
+
+       … while evaluating definitions from `/nix/store/bmc6yp84i66la5q62siw6bdlf69mg9dy-source/nixos/modules/hardware/facter/graphics':
+
+       … while evaluating the option `hardware.facter.detected.boot.graphics.kernelModules':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: expected a string but found a list: [ "i915" ]
+```
+I believe this is not caused by this PR directly? Did I misunderstand something on how to test this PR? I also reran `nixos-facter` to generate a new report to be sure but this issue persists. Other hosts configuration result in a similar error but with a different kernel module name inside the list. All config and and report file are in [my repository](https://github.com/hfxbse/nixos-config/tree/facter-upstream).
