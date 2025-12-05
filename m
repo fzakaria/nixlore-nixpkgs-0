@@ -1,16 +1,17 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
-Date: Fri, 05 Dec 2025 13:43:51 +0000
-Message-ID: <464965.c3616985049@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 13:46:26 +0000
+Message-ID: <464965.c3616993407@nixpkgs.nixlore.dev>
 In-Reply-To: <464965@nixpkgs.nixlore.dev>
 References: <464965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3616985049
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3616993407
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3616682759
-Has hyprland caught up with wayland in terms of functionality?
+> [#464965 (comment)](https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3616682759) Has hyprland caught up with wayland in terms of functionality?
+
+for citrix workspace it works fine, i've had no problems with other versions
