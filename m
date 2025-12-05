@@ -1,48 +1,51 @@
-From: "Lorenzo Bertini" <106469113+bertini97@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jupyterlab: 4.4.5 -> 4.5.0
-Date: Fri, 05 Dec 2025 13:52:39 +0000
-Message-ID: <468107.patch.aa6777cb3587@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.notebook: 7.4.4 -> 7.5.0
+Date: Fri, 05 Dec 2025 13:52:40 +0000
+Message-ID: <468107.patch.f25aaddd9266@nixpkgs.nixlore.dev>
 In-Reply-To: <468107@nixpkgs.nixlore.dev>
 References: <468107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468107/commits/aa6777cb35873a18f201ec6d155dadd43e54a9b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468107/commits/f25aaddd926677065eb2893834072a18f5ab031b
 X-GitHub-Login: bertini97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/jupyter/notebook/compare/v7.4.4...v7.5.0
+
+Changelog: https://github.com/jupyter/notebook/releases/tag/v7.5.0
 ---
- pkgs/development/python-modules/jupyterlab/default.nix | 6 +++---
+ pkgs/development/python-modules/notebook/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-index 5a95b9481025..d4c5d57c6518 100644
---- a/pkgs/development/python-modules/jupyterlab/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+index 2235147911ae..7f71dc146e44 100644
+--- a/pkgs/development/python-modules/notebook/default.nix
++++ b/pkgs/development/python-modules/notebook/default.nix
+@@ -27,14 +27,14 @@
  
  buildPythonPackage rec {
-   pname = "jupyterlab";
--  version = "4.4.5";
-+  version = "4.5.0";
+   pname = "notebook";
+-  version = "7.4.4";
++  version = "7.5.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jupyterlab";
-     repo = "jupyterlab";
+     owner = "jupyter";
+     repo = "notebook";
      tag = "v${version}";
--    hash = "sha256-Joc8gtUJS8J2SLJqBV3f4bzmOje1grdgIMUkcwl9K44=";
-+    hash = "sha256-3vKz79/19F4kZeTjHSChgwAsM8quzIVBmjiRekA/8vo=";
+-    hash = "sha256-bj4iQvm0TGBiCu9drJ8QFXsedzm/cEjevNQS6UsasNs=";
++    hash = "sha256-EKfe3uqIwb+kKmSuU7aIinNj1nkRaBvg3liV6RiR3xc=";
    };
  
-   nativeBuildInputs = [
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   postPatch = ''
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+ 
    offlineCache = yarn-berry_3.fetchYarnBerryDeps {
-     inherit src;
-     sourceRoot = "${src.name}/jupyterlab/staging";
--    hash = "sha256-EwR1gVrEy7QV8DnJBPx1AlbWY10FFngpLXdAIKn1HI0=";
-+    hash = "sha256-3Gvbsi/oi8lTRrCYut126zsksjSSWmfJCoRxDmjne1E=";
+     inherit src missingHashes;
+-    hash = "sha256-nRaWzr5Q904KojfK0mPgLX9be82axb8Aab0SJULE7RU=";
++    hash = "sha256-ILDTRK5NJ33T30YRTT3/g1mIE2sI8spGPwMsWyQ5UTc=";
    };
  
-   preBuild = ''
+   build-system = [
