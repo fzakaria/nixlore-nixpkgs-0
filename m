@@ -1,15 +1,17 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Thu, 04 Dec 2025 16:01:14 +0000
-Message-ID: <452275.c3612962305@nixpkgs.nixlore.dev>
-In-Reply-To: <452275@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.linkedLists: init
+Date: Fri, 05 Dec 2025 14:13:52 +0000
+Message-ID: <452088.r3544950760@nixpkgs.nixlore.dev>
+In-Reply-To: <452088@nixpkgs.nixlore.dev>
+References: <452088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#issuecomment-3612962305
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452088#pullrequestreview-3544950760
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 What do you think? Is it mergeable now?
+Changes requested.
+
+Discussed with @roberth in a call, should have a practical application of this as motivation
