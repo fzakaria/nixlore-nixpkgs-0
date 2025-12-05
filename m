@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-classic: 1.0.0-unstable-2025-11-11 -> langchain-core==1.1.1
-Date: Fri, 05 Dec 2025 22:16:11 +0000
-Message-ID: <468232.closed.1764972971@nixpkgs.nixlore.dev>
-In-Reply-To: <468232@nixpkgs.nixlore.dev>
-References: <468232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.16.2 -> 1.16.3
+Date: Fri, 05 Dec 2025 22:16:37 +0000
+Message-ID: <468213.c3618803929@nixpkgs.nixlore.dev>
+In-Reply-To: <468213@nixpkgs.nixlore.dev>
+References: <468213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468232
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468213#issuecomment-3618803929
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested on x86_64-linux
