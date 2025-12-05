@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: fix cross-build
-Date: Fri, 05 Dec 2025 03:16:20 +0000
-Message-ID: <467142.r3542937285@nixpkgs.nixlore.dev>
-In-Reply-To: <467142@nixpkgs.nixlore.dev>
-References: <467142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Pantheon updates 2025-12-03
+Date: Fri, 05 Dec 2025 05:34:33 +0000
+Message-ID: <467512.r3543173145@nixpkgs.nixlore.dev>
+In-Reply-To: <467512@nixpkgs.nixlore.dev>
+References: <467512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467142#pullrequestreview-3542937285
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467512#pullrequestreview-3543173145
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i didn't try running the result, but `pkgsCross.aarch64-multiplatform.prometheus` _looks_ correct, and the non-cross compiled `prometheus` is bit-for-bit unchanged. LGTM, especially if you consider the code suggestions 👍
+Approved.
+
+Reviewed-by: amz-x <amz-x@users.noreply.github.com>
