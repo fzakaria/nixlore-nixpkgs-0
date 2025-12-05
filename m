@@ -1,15 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.vadimcn.vscode-lldb:_1.11.4_?= =?utf-8?q?=E2=86=92_1.12.0?=
-Date: Fri, 05 Dec 2025 22:39:37 +0000
-Message-ID: <468237.c3618856257@nixpkgs.nixlore.dev>
-In-Reply-To: <468237@nixpkgs.nixlore.dev>
-References: <468237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sourcegraph.amp: 0.0.1764403772 -> 0.0.1764950983
+Date: Fri, 05 Dec 2025 22:40:26 +0000
+Message-ID: <468228.merged.1764974426@nixpkgs.nixlore.dev>
+In-Reply-To: <468228@nixpkgs.nixlore.dev>
+References: <468228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468237#issuecomment-3618856257
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468228
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure. It'll take take a while to build it. Anything specifically that you want me to test in vscode? I mostly use this in neovim.
+Merged into master as 7fb759ab33b0b59cb536bed9772cc194ae6fd1fc.
