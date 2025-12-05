@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trustymail: 1.2.0 -> 1.2.1
-Date: Fri, 05 Dec 2025 13:37:32 +0000
-Message-ID: <468104.patch.832e582d97d5@nixpkgs.nixlore.dev>
-In-Reply-To: <468104@nixpkgs.nixlore.dev>
-References: <468104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.18.4 -> 0.19.3
+Date: Fri, 05 Dec 2025 13:42:26 +0000
+Message-ID: <468089.c3616980463@nixpkgs.nixlore.dev>
+In-Reply-To: <468089@nixpkgs.nixlore.dev>
+References: <468089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468104/commits/832e582d97d534e33a9eaccebde992ff0dac8125
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468089#issuecomment-3616980463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trustymail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@taranarmo wants to merge this PR.
 
-diff --git a/pkgs/by-name/tr/trustymail/package.nix b/pkgs/by-name/tr/trustymail/package.nix
-index 7bf821b7025e..68b670ba5935 100644
---- a/pkgs/by-name/tr/trustymail/package.nix
-+++ b/pkgs/by-name/tr/trustymail/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "trustymail";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cisagov";
-     repo = "trustymail";
-     tag = "v${version}";
--    hash = "sha256-EA8RomXREDAHZIuq8x+t6w7V1ErUOuuo0TUyaxIgdR8=";
-+    hash = "sha256-NF89Am/sG3Ruaws2SUofrbLoEiKdYpgPuXIAKjst9hk=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: taranarmo is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
