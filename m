@@ -1,55 +1,91 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuradioPackages.gr-difi: init at 0-unstable-2025-08-16
-Date: Fri, 05 Dec 2025 05:27:34 +0000
-Message-ID: <468013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradioPackages.gr-difi: init at 0-unstable-2025-08-16
+Date: Fri, 05 Dec 2025 05:27:35 +0000
+Message-ID: <468013.patch.02d1a5335f10@nixpkgs.nixlore.dev>
+In-Reply-To: <468013@nixpkgs.nixlore.dev>
+References: <468013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468013/commits/02d1a5335f10ef44ed0fcba841e3e49dfbd1d645
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This adds the out-of-tree module for DIFI support in gnuradio.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../gnuradio-modules/gr-difi/default.nix      | 53 +++++++++++++++++++
+ pkgs/top-level/gnuradio-packages.nix          |  1 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/gnuradio-modules/gr-difi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468013
-base-commit: 81254902695e7d69672a5cea64ef0d5ebf16cfeb
+diff --git a/pkgs/development/gnuradio-modules/gr-difi/default.nix b/pkgs/development/gnuradio-modules/gr-difi/default.nix
+new file mode 100644
+index 000000000000..2c6835de897b
+--- /dev/null
++++ b/pkgs/development/gnuradio-modules/gr-difi/default.nix
+@@ -0,0 +1,53 @@
++{
++  boost,
++  cmake,
++  fetchFromGitHub,
++  gmp,
++  gnuradio,
++  lib,
++  mkDerivation,
++  pkg-config,
++  python,
++  spdlog,
++  unstableGitUpdater,
++}:
++
++mkDerivation {
++  pname = "gr-difi";
++  version = "0-unstable-2025-08-16";
++
++  src = fetchFromGitHub {
++    owner = "DIFI-Consortium";
++    repo = "gr-difi";
++    rev = "330dd7f245f840903d034603850222a08c5a7c66";
++    hash = "sha256-zztnTaeYEWw9OAvgvy99aoj5UiJ/dOKQQWF+7Lfp59A=";
++  };
++
++  buildInputs = [
++    boost
++    gmp
++    gnuradio
++    spdlog
++  ]
++  ++ lib.optionals (gnuradio.hasFeature "python-support") [
++    python.pkgs.pybind11
++    python.pkgs.numpy
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  passthru.updateScript = unstableGitUpdater {
++    hardcodeZeroVersion = true;
++  };
++
++  meta = {
++    description = "GNU Radio Digital Intermediate Frequency Interoperability (DIFI) Out of Tree Module";
++    homepage = "https://github.com/DIFI-Consortium/gr-difi";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.jmbaur ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/gnuradio-packages.nix b/pkgs/top-level/gnuradio-packages.nix
+index 52216f915f27..ab5d648064aa 100644
+--- a/pkgs/top-level/gnuradio-packages.nix
++++ b/pkgs/top-level/gnuradio-packages.nix
+@@ -49,5 +49,6 @@ lib.makeScope newScope (
+ 
+     fosphor = callPackage ../development/gnuradio-modules/fosphor/default.nix { };
+ 
++    gr-difi = callPackage ../development/gnuradio-modules/gr-difi/default.nix { };
+   }
+ )
