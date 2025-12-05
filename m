@@ -1,22 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editline: fix cygwin build
-Date: Fri, 05 Dec 2025 19:49:21 +0000
-Message-ID: <468180.rc2593806600@nixpkgs.nixlore.dev>
-In-Reply-To: <468180.rc2593463579@nixpkgs.nixlore.dev>
-References: <468180@nixpkgs.nixlore.dev> <468180.rc2593463579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libedit: fix cygwin build
+Date: Fri, 05 Dec 2025 19:49:25 +0000
+Message-ID: <468201.c3618365680@nixpkgs.nixlore.dev>
+In-Reply-To: <468201@nixpkgs.nixlore.dev>
+References: <468201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468180#discussion_r2593806600
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468201#issuecomment-3618365680
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/editline/package.nix b/pkgs/by-name/ed/editline/package.nix
-> @@ -37,6 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    propagatedBuildInputs = lib.optional enableTermcap ncurses;
->  
-> +  makeFlags = lib.optionals (stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin) [
-
-I approved that one, so feel free to do it.
+Yeah, these are all based on an ancestor.  I didn't pick an exact one, but I was already working off master from a couple of days ago, and that's old enough.
