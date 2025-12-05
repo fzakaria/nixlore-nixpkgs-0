@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313: 3.13.9 -> 3.13.10; python314: 3.14.0 -> 3.14.1
-Date: Fri, 05 Dec 2025 18:33:59 +0000
-Message-ID: <467410.c3618058019@nixpkgs.nixlore.dev>
-In-Reply-To: <467410@nixpkgs.nixlore.dev>
-References: <467410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] victoria{logs,metrics,traces}: Run tests from passthru for victoriametrics stacks
+Date: Fri, 05 Dec 2025 19:26:40 +0000
+Message-ID: <467252.c3618270250@nixpkgs.nixlore.dev>
+In-Reply-To: <467252@nixpkgs.nixlore.dev>
+References: <467252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467410#issuecomment-3618058019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467252#issuecomment-3618270250
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #468194
+Should now be changed, thx for the input :slightly_smiling_face:
