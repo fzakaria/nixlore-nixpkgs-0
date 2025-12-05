@@ -1,19 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vunnel: 0.43.0 -> 0.44.0
-Date: Fri, 05 Dec 2025 14:35:21 +0000
-Message-ID: <467980.r3545042626@nixpkgs.nixlore.dev>
-In-Reply-To: <467980@nixpkgs.nixlore.dev>
-References: <467980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.8.1 -> 11.8.2
+Date: Fri, 05 Dec 2025 14:36:09 +0000
+Message-ID: <467995.c3617181927@nixpkgs.nixlore.dev>
+In-Reply-To: <467995@nixpkgs.nixlore.dev>
+References: <467995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467980#pullrequestreview-3545042626
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467995#issuecomment-3617181927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@cdombroski wants to merge this PR.
 
-Change looks good to me.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cdombroski is a maintainer of all touched packages.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
