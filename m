@@ -1,28 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-java-format: 1.32.0 -> 1.33.0
-Date: Fri, 05 Dec 2025 16:05:33 +0000
-Message-ID: <468114.c3617512591@nixpkgs.nixlore.dev>
-In-Reply-To: <468114@nixpkgs.nixlore.dev>
-References: <468114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.1029.1 -> 2025.1205.0
+Date: Fri, 05 Dec 2025 16:07:02 +0000
+Message-ID: <468126.c3617518066@nixpkgs.nixlore.dev>
+In-Reply-To: <468126@nixpkgs.nixlore.dev>
+References: <468126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468114#issuecomment-3617512591
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468126#issuecomment-3617518066
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emptyflask wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :x: emptyflask is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: emptyflask is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 468126`
+Commit: [`73ab31041be55b75f7cb8e9071144f23ad77186e`](https://github.com/NixOS/nixpkgs/commit/73ab31041be55b75f7cb8e9071144f23ad77186e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73ab31041be55b75f7cb8e9071144f23ad77186e..pull/468126/head))
+Merge: [`024f5afbf25596c759fc3965ca5a826b686a538a`](https://github.com/NixOS/nixpkgs/commit/024f5afbf25596c759fc3965ca5a826b686a538a)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/19968478947
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin
