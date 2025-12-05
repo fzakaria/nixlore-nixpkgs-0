@@ -1,17 +1,25 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: fix cygwin build
-Date: Fri, 05 Dec 2025 20:26:27 +0000
-Message-ID: <468210.c3618492579@nixpkgs.nixlore.dev>
-In-Reply-To: <468210@nixpkgs.nixlore.dev>
-References: <468210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix cygwin build
+Date: Fri, 05 Dec 2025 20:26:35 +0000
+Message-ID: <468144.rc2593901294@nixpkgs.nixlore.dev>
+In-Reply-To: <468144.patch.8c7629b824ae@nixpkgs.nixlore.dev>
+References: <468144@nixpkgs.nixlore.dev> <468144.patch.8c7629b824ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468210#issuecomment-3618492579
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468144#discussion_r2593901294
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suspect you will want to use the Unix build system for Cygwin?
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -63,7 +65,9 @@ let
+>          inherit hash;
+>        };
+>  
+> -      inherit patches;
+> +      patches =
+> +        # https://cygwin.com/cgit/cygwin-packages/openssl/plain/openssl-3.0.18-skip-dllmain-detach.patch?id=219272d762128451822755e80a61db5557428598
+> +        patches ++ lib.optional stdenv.hostPlatform.isCygwin ./openssl-3.0.18-skip-dllmain-detach.patch;
 
-What I meant was that this package built _before_ this PR, but the PR makes it output the right things.
+if it was `inherit patches`, then I think this patch should just be added to the invocations of `common`?
