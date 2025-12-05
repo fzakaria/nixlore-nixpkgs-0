@@ -1,53 +1,118 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xyce: 7.9 -> 7.10
-Date: Fri, 05 Dec 2025 13:58:23 +0000
-Message-ID: <468110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xyce: 7.9 -> 7.10
+Date: Fri, 05 Dec 2025 13:58:24 +0000
+Message-ID: <468110.patch.12140ab330d1@nixpkgs.nixlore.dev>
+In-Reply-To: <468110@nixpkgs.nixlore.dev>
+References: <468110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468110/commits/12140ab330d1ec572d88450af09540599779953f
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xy/xyce/package.nix | 35 ++++++++++++--------------------
+ 1 file changed, 13 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468110
-base-commit: b165db247068f3cd0a1d4df0189f8824f59b8279
+diff --git a/pkgs/by-name/xy/xyce/package.nix b/pkgs/by-name/xy/xyce/package.nix
+index 56fa6243fdeb..b8eba42a7ccf 100644
+--- a/pkgs/by-name/xy/xyce/package.nix
++++ b/pkgs/by-name/xy/xyce/package.nix
+@@ -3,10 +3,9 @@
+   fetchFromGitHub,
+   fetchgit,
+   lib,
+-  autoconf,
+-  automake,
+   bison,
+   blas,
++  cmake,
+   flex,
+   fftw,
+   gfortran,
+@@ -31,21 +30,23 @@
+ assert withMPI -> trilinos.withMPI;
+ 
+ let
+-  version = "7.9.0";
++  version = "7.10.0";
+ 
+   # using fetchurl or fetchFromGitHub doesn't include the manuals
+   # due to .gitattributes files
+   xyce_src = fetchgit {
++    name = "Xyce";
+     url = "https://github.com/Xyce/Xyce.git";
+     rev = "Release-${version}";
+-    sha256 = "sha256-m8tHQYBs0hjepTDswrDJFRCPY941Ew98gYRPuQMdKZA=";
++    hash = "sha256-8cvglBCykZVQk3BD7VE3riXfJ0PAEBwsoloqUsrMlBc=";
+   };
+ 
+   regression_src = fetchFromGitHub {
++    name = "Xyce_Regression";
+     owner = "Xyce";
+     repo = "Xyce_Regression";
+     rev = "Release-${version}";
+-    sha256 = "sha256-7Jvt2LUw2C201pMp9CHnhOwMzxU7imfrRKCb3wu3Okk=";
++    hash = "sha256-aA/4UpzSb+EeJ1RVkVwSKiNh7BDcLHxNDnKXZmnCBmI=";
+   };
+ in
+ 
+@@ -60,27 +61,15 @@ stdenv.mkDerivation rec {
+ 
+   sourceRoot = xyce_src.name;
+ 
+-  preConfigure = "./bootstrap";
+-
+-  configureFlags = [
+-    "CXXFLAGS=-O3"
+-    "--enable-xyce-shareable"
+-    "--enable-shared"
+-    "--enable-stokhos"
+-    "--enable-amesos2"
+-  ]
+-  ++ lib.optionals withMPI [
+-    "--enable-mpi"
+-    "CXX=mpicxx"
+-    "CC=mpicc"
+-    "F77=mpif77"
++  cmakeFlags = lib.optionals withMPI [
++    "-DCMAKE_C_COMPILER=mpicc"
++    "-DCMAKE_CXX_COMPILER=mpicxx"
+   ];
+ 
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [
+-    autoconf
+-    automake
++    cmake
+     gfortran
+     libtool_2
+   ]
+@@ -145,7 +134,7 @@ stdenv.mkDerivation rec {
+   checkPhase = ''
+     XYCE_BINARY="$(pwd)/src/Xyce"
+     EXECSTRING="${lib.optionalString withMPI "mpirun -np 2 "}$XYCE_BINARY"
+-    TEST_ROOT="$(pwd)/../${regression_src.name}"
++    TEST_ROOT="$(pwd)/../../${regression_src.name}"
+ 
+     # Honor the TMP variable
+     sed -i -E 's|/tmp|\$TMP|' $TEST_ROOT/TestScripts/suggestXyceTagList.sh
+@@ -171,6 +160,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = lib.optionalString enableDocs ''
++    pushd ../../${xyce_src.name}
+     local docFiles=("doc/Users_Guide/Xyce_UG"
+       "doc/Reference_Guide/Xyce_RG"
+       "doc/Release_Notes/Release_Notes_${lib.versions.majorMinor version}/Release_Notes_${lib.versions.majorMinor version}")
+@@ -192,6 +182,7 @@ stdenv.mkDerivation rec {
+       install -t $doc/share/doc/${pname}-${version}/ $(basename $d.pdf)
+       popd
+     done
++    popd
+   '';
+ 
+   meta = with lib; {
