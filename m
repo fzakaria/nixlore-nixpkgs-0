@@ -1,25 +1,28 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "masrlinu" <masrlinu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix nix-env eval in cross
-Date: Fri, 05 Dec 2025 19:06:59 +0000
-Message-ID: <467887.rc2593693248@nixpkgs.nixlore.dev>
-In-Reply-To: <467887.patch.d613d20a1303@nixpkgs.nixlore.dev>
-References: <467887@nixpkgs.nixlore.dev> <467887.patch.d613d20a1303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apx: add update script
+Date: Fri, 05 Dec 2025 19:11:59 +0000
+Message-ID: <467851.rc2593705053@nixpkgs.nixlore.dev>
+In-Reply-To: <467851.rc2592495048@nixpkgs.nixlore.dev>
+References: <467851@nixpkgs.nixlore.dev> <467851.rc2592495048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467887#discussion_r2593693248
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467851#discussion_r2593705053
+X-GitHub-Login: masrlinu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-> @@ -10,20 +10,21 @@
->  
->  let
->    # early enough not to rebuild gcc but late enough to have patchelf
-> -  earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages;
-> +  earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages or pkgs;
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -76,6 +80,26 @@ buildGoModule rec {
+> [...]
+> +    LATEST_CONFIG=$(curl -s https://api.github.com/repos/Vanilla-OS/vanilla-apx-configs/releases/latest | jq -r .tag_name | sed 's/^v//')
+> +
+> +    echo "Updating versionConfig to $LATEST_CONFIG..."
+> +    update-source-version apx "$LATEST_CONFIG" --version-key=versionConfig --source-key=configsSrc
+> +
+> +    echo "Updating main apx package..."
+> +    nix-update apx
+> +  '';
 
-Cc: @Artturin because you added these originally.  I don't feel great about doing this, but I'm not sure how else to make it eval in general.
-
-This part fails with `--argstr system x86_64-cygwin` because it currently uses the native stdenv.
+The difference is that this package relies on a secondary source (configsSrc from vanilla-apx-configs) which has its own independent versioning (versionConfig).
+The standard nix-update-script would only update the main src and version. This custom script ensures that versionConfig is also updated to the latest release of vanilla-apx-configs before running the main update.
