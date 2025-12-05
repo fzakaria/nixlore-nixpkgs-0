@@ -1,30 +1,51 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] virtiofsd: Add changelog
-Date: Fri, 05 Dec 2025 14:19:25 +0000
-Message-ID: <468117.patch.d1841f8cca8b@nixpkgs.nixlore.dev>
-In-Reply-To: <468117@nixpkgs.nixlore.dev>
-References: <468117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop-bin: 7.80.0 -> 7.83.0
+Date: Fri, 05 Dec 2025 14:21:15 +0000
+Message-ID: <468115.c3617122371@nixpkgs.nixlore.dev>
+In-Reply-To: <468115@nixpkgs.nixlore.dev>
+References: <468115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468117/commits/d1841f8cca8b276d9c49af551b08ca7e8ee37be6
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468115#issuecomment-3617122371
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virtiofsd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result for [#468115](https://github.com/NixOS/nixpkgs/pull/468115)
 
-diff --git a/pkgs/by-name/vi/virtiofsd/package.nix b/pkgs/by-name/vi/virtiofsd/package.nix
-index 06f33d624c67..a9bf7b47ca1e 100644
---- a/pkgs/by-name/vi/virtiofsd/package.nix
-+++ b/pkgs/by-name/vi/virtiofsd/package.nix
-@@ -46,6 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = with lib; {
-     homepage = "https://gitlab.com/virtio-fs/virtiofsd";
-+    changelog = "https://gitlab.com/virtio-fs/virtiofsd/-/releases/v${finalAttrs.version}";
-     description = "vhost-user virtio-fs device backend written in Rust";
-     maintainers = with maintainers; [
-       qyliss
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468115`
+Commit: [`52351be9ea3bd1e387c37bfde9add5349726034f`](https://github.com/NixOS/nixpkgs/commit/52351be9ea3bd1e387c37bfde9add5349726034f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52351be9ea3bd1e387c37bfde9add5349726034f..pull/468115/head))
+Merge: [`c8d5dc962efaf2b93196b45d7963dcb807656d4c`](https://github.com/NixOS/nixpkgs/commit/c8d5dc962efaf2b93196b45d7963dcb807656d4c)
+
+Logs: https://github.com/Gliczy/nixpkgs-review-gha/actions/runs/19965458916
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
