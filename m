@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cross: Add 64-bit big-endian POWER
-Date: Mon, 01 Dec 2025 14:59:42 +0000
-Message-ID: <443234.c3597025543@nixpkgs.nixlore.dev>
-In-Reply-To: <443234@nixpkgs.nixlore.dev>
-References: <443234@nixpkgs.nixlore.dev>
+Subject: Re: flashinfer: jit broken
+Date: Fri, 05 Dec 2025 03:23:40 +0000
+Message-ID: <443227.c3615151817@nixpkgs.nixlore.dev>
+In-Reply-To: <443227@nixpkgs.nixlore.dev>
+References: <443227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443234#issuecomment-3597025543
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443227#issuecomment-3615151817
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, anything against merging this? You asked for opinions on this in the `#cross-compiling:nixos.org` Matrix channel awhile ago, but I don't think anything ever came out of that.
+I found a workaround:  set LIBRARY_PATH (not LD_LIBRARY_PATH) to the location of libcudart.so .  I think it can be solved by adding a wrapper.  I'm testing out an override for that now
