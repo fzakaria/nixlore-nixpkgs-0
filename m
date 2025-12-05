@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "komar007" <komar007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch: add wrapGAppsHook3
-Date: Fri, 05 Dec 2025 13:56:49 +0000
-Message-ID: <465127.c3617031708@nixpkgs.nixlore.dev>
-In-Reply-To: <465127@nixpkgs.nixlore.dev>
-References: <465127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protols: fix well-known types/imports support
+Date: Fri, 05 Dec 2025 15:07:48 +0000
+Message-ID: <465302.rc2593011767@nixpkgs.nixlore.dev>
+In-Reply-To: <465302.rc2592545234@nixpkgs.nixlore.dev>
+References: <465302@nixpkgs.nixlore.dev> <465302.rc2592545234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465127#issuecomment-3617031708
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465302#discussion_r2593011767
+X-GitHub-Login: komar007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468109
+> diff --git a/pkgs/by-name/pr/protols/package.nix b/pkgs/by-name/pr/protols/package.nix
+> @@ -17,6 +18,8 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoHash = "sha256-q3GMizdBupQSMVCuRqLjuw0Mof1q3UYOdUBugmrTDMU=";
+>  
+> +  FALLBACK_INCLUDE_PATH = "${pkgs.protobuf}/include";
+
+I guess I didn't know how dependencies work:)
