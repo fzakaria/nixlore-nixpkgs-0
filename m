@@ -1,23 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: use cmake build
-Date: Fri, 05 Dec 2025 03:38:40 +0000
-Message-ID: <467837.rc2591297397@nixpkgs.nixlore.dev>
-In-Reply-To: <467837.rc2589481373@nixpkgs.nixlore.dev>
-References: <467837@nixpkgs.nixlore.dev> <467837.rc2589481373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pkgsite: 0-unstable-2025-11-20 -> 0-unstable-2025-11-28
+Date: Fri, 05 Dec 2025 03:38:44 +0000
+Message-ID: <467991.r3542980124@nixpkgs.nixlore.dev>
+In-Reply-To: <467991@nixpkgs.nixlore.dev>
+References: <467991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467837#discussion_r2591297397
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467991#pullrequestreview-3542980124
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-> @@ -126,12 +128,13 @@ customStdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->      hyprwayland-scanner
->      makeWrapper
-> +    cmake
-> +    # meson + ninja for hyprland-protocols
+Approved.
 
-Can we move that to CMAKE as well?
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
