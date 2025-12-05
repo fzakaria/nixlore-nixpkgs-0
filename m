@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cygwin.w32api: unset meta.broken
-Date: Fri, 05 Dec 2025 20:40:01 +0000
-Message-ID: <468157.merged.1764967201@nixpkgs.nixlore.dev>
-In-Reply-To: <468157@nixpkgs.nixlore.dev>
-References: <468157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2025-11-25 -> 0-unstable-2025-12-05
+Date: Fri, 05 Dec 2025 20:43:08 +0000
+Message-ID: <468222.c3618546795@nixpkgs.nixlore.dev>
+In-Reply-To: <468222@nixpkgs.nixlore.dev>
+References: <468222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468157
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468222#issuecomment-3618546795
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 481900d67e5f2ec3df033b60066ab4f5567c2442.
+Note to self:
+
+Add support for `cosmic-reader` to the existing COSMIC test so that package upgrades easier to determine.
