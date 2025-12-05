@@ -1,28 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hstspreload: 2025.1.1 -> 2025.12.3
-Date: Fri, 05 Dec 2025 22:04:37 +0000
-Message-ID: <468170.rc2594100554@nixpkgs.nixlore.dev>
-In-Reply-To: <468170.patch.133505370fb7@nixpkgs.nixlore.dev>
-References: <468170@nixpkgs.nixlore.dev> <468170.patch.133505370fb7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.vadimcn.vscode-lldb:_1.11.4_?= =?utf-8?q?=E2=86=92_1.12.0?=
+Date: Fri, 05 Dec 2025 22:04:57 +0000
+Message-ID: <468237.c3618749335@nixpkgs.nixlore.dev>
+In-Reply-To: <468237@nixpkgs.nixlore.dev>
+References: <468237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468170#discussion_r2594100554
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468237#issuecomment-3618749335
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
-> @@ -8,7 +8,7 @@
->  
->  buildPythonPackage rec {
->    pname = "hstspreload";
-> -  version = "2025.1.1";
-> +  version = "2025.12.3";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.6";
-
-```suggestion
-  disabled = pythonOlder "3.9";
-```
+@zspher could you test this? I'm not a user of VSCode anymore, can't verify work-ness of the updated package.
