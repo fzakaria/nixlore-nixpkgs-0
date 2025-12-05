@@ -1,51 +1,20 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "chrispouliot" <chrispouliot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] budget-tracker-tui: init at v1.2.0
-Date: Fri, 05 Dec 2025 02:04:24 +0000
-Message-ID: <466690.c3615014405@nixpkgs.nixlore.dev>
-In-Reply-To: <466690@nixpkgs.nixlore.dev>
-References: <466690@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: amdgpu regression causing freezes, fix available upstream
+Date: Fri, 05 Dec 2025 02:11:01 +0000
+Message-ID: <466945.c3615025231@nixpkgs.nixlore.dev>
+In-Reply-To: <466945@nixpkgs.nixlore.dev>
+References: <466945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466690#issuecomment-3615014405
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466945#issuecomment-3615025231
+X-GitHub-Login: chrispouliot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I wonder if this is the same issue I was reporting in the drm repo [here](https://gitlab.freedesktop.org/drm/amd/-/issues/4493)
+I could only see "page_flip timeout" in the logs but it sounds identical to my experience. Complete freezing of the entire system until I reboot, both on a 9070 XT and an 890M iGPU.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Do I need to update anything specifically on NixOS for when a new amdgpu firmware comes out, or is that handled normally? I am on stable 25.11 currently.
 
-Command: `nixpkgs-review pr 466690`
-Commit: [`cb7e9ead6e1e4f23a5d9b268ebacf51ce16e3122`](https://github.com/NixOS/nixpkgs/commit/cb7e9ead6e1e4f23a5d9b268ebacf51ce16e3122) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb7e9ead6e1e4f23a5d9b268ebacf51ce16e3122..pull/466690/head))
-Merge: [`0c5d0045b9136b75a0e9a4023d69d7497ed01cbf`](https://github.com/NixOS/nixpkgs/commit/0c5d0045b9136b75a0e9a4023d69d7497ed01cbf)
-
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/19950016618
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- budget-tracker-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- budget-tracker-tui
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- budget-tracker-tui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- budget-tracker-tui
+My logs only seem to have a page_flip timeout so perhaps its a separate issue with the screen / DE freezing.
