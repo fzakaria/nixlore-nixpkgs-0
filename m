@@ -1,55 +1,96 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] forgejo-runner: 11.3.1 -> 12.2.0
-Date: Fri, 05 Dec 2025 22:36:40 +0000
-Message-ID: <468244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] forgejo-runner: 11.3.1 -> 12.2.0
+Date: Fri, 05 Dec 2025 22:36:41 +0000
+Message-ID: <468244.patch.c3211c84244b@nixpkgs.nixlore.dev>
+In-Reply-To: <468244@nixpkgs.nixlore.dev>
+References: <468244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468244/commits/c3211c84244bb17e9cd6388dd6b50554a5f73684
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump forgejo-runner from v11.3.1 to v12.1.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin (broken)
-  - [ ] aarch64-darwin (broken)
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+- https://code.forgejo.org/forgejo/runner/releases/tag/v12.0.0
+- https://code.forgejo.org/forgejo/runner/releases/tag/v12.0.1
+- https://code.forgejo.org/forgejo/runner/releases/tag/v12.1.0
+- https://code.forgejo.org/forgejo/runner/releases/tag/v12.1.1
+- https://code.forgejo.org/forgejo/runner/releases/tag/v12.1.2
+- https://code.forgejo.org/forgejo/runner/releases/tag/v12.2.0
 ---
+ pkgs/by-name/fo/forgejo-runner/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468244
-base-commit: b75a1a8d957b13a5fe36dd3375729fd244b70b29
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index ca4b73b1cc57..c994cc7efa7d 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -6,6 +6,7 @@
+   nixosTests,
+   versionCheckHook,
+   nix-update-script,
++  git,
+ }:
+ 
+ let
+@@ -17,7 +18,7 @@ let
+     # The following tests were introduced in 9.x with the inclusion of act
+     # the pkgs/by-name/ac/act/package.nix just sets doCheck = false;
+ 
+-    # Requires running docker install
++    # Requires running Docker daemon
+     "TestDocker"
+     "TestJobExecutor"
+     "TestRunner"
+@@ -29,7 +30,7 @@ let
+     # Reaches out to different websites
+     "TestFindGitRemoteURL"
+     "TestGitFindRef"
+-    "TestGitCloneExecutor"
++    "TestClone"
+     "TestCloneIfRequired"
+     "TestActionCache"
+     "TestRunContext_GetGitHubContext"
+@@ -46,17 +47,17 @@ let
+ in
+ buildGoModule rec {
+   pname = "forgejo-runner";
+-  version = "11.3.1";
++  version = "12.2.0";
+ 
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-jvHnTCkRvYaejeCiPpr18ldEmxcAkrEIaOLVVBY11eg=";
++    hash = "sha256-UzBRIa+mhynJDYHzssApMPyLeHdFVSAZ6SZtPbtJpB4=";
+   };
+ 
+-  vendorHash = "sha256-7Ybh5qzkqT3CvGtRXiPkc5ShTYGlyvckTxg4EFagM/c=";
++  vendorHash = "sha256-ReGxoPvW4G6DbFfR2OeeT3tupZkpLpX80zK824oeyVg=";
+ 
+   # See upstream Makefile
+   # https://code.forgejo.org/forgejo/runner/src/branch/main/Makefile
+@@ -68,15 +69,17 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X code.forgejo.org/forgejo/runner/v11/internal/pkg/ver.version=${src.rev}"
++    "-X code.forgejo.org/forgejo/runner/v12/internal/pkg/ver.version=${src.rev}"
+   ];
+ 
+   checkFlags = [
+     "-skip ${lib.concatStringsSep "|" disabledTests}"
+   ];
+ 
++  nativeCheckInputs = [ git ];
++
+   postInstall = ''
+-    # fix up go-specific executable naming derived from package name, upstream
++    # Fix up go-specific executable naming derived from package name, upstream
+     # also calls it `forgejo-runner`
+     mv $out/bin/runner $out/bin/forgejo-runner
+     # provide old binary name for compatibility
