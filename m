@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bash: fix cygwin build
-Date: Fri, 05 Dec 2025 18:46:03 +0000
-Message-ID: <468186.closed.1764960363@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 18:46:04 +0000
+Message-ID: <468186.reopened.1764960364@nixpkgs.nixlore.dev>
 In-Reply-To: <468186@nixpkgs.nixlore.dev>
 References: <468186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
