@@ -1,17 +1,27 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] disktui: init at 1.2.0
-Date: Fri, 05 Dec 2025 01:54:23 +0000
-Message-ID: <467941.c3614994065@nixpkgs.nixlore.dev>
-In-Reply-To: <467941@nixpkgs.nixlore.dev>
-References: <467941@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 01:56:04 +0000
+Message-ID: <467941.rc2591156316@nixpkgs.nixlore.dev>
+In-Reply-To: <467941.patch.49ffc74465e7@nixpkgs.nixlore.dev>
+References: <467941@nixpkgs.nixlore.dev> <467941.patch.49ffc74465e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467941#issuecomment-3614994065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467941#discussion_r2591156316
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Аs I understand it, I first need to add myself as a maintainer. I did this in my [previous pull request](https://github.com/NixOS/nixpkgs/pull/466250).
+> diff --git a/pkgs/by-name/di/disktui/package.nix b/pkgs/by-name/di/disktui/package.nix
+> @@ -0,0 +1,23 @@
+> +{
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  lib,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
-do it here too, just for the sake of evaluation, and remove it from after the other one is merged (of from there, if this one is merged first)
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+allows for deeper propagation of overridden attrs
