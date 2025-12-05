@@ -2,14 +2,14 @@ From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] copyparty-most: 1.19.20 -> 1.19.21
 Date: Fri, 05 Dec 2025 12:21:50 +0000
-Message-ID: <467329.c3616673833@nixpkgs.nixlore.dev>
+Message-ID: <467329.closed.1764937310@nixpkgs.nixlore.dev>
 In-Reply-To: <467329@nixpkgs.nixlore.dev>
 References: <467329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467329#issuecomment-3616673833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467329
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/467658
+Closed without merging.
