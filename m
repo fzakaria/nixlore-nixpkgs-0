@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] eslint: 9.20.0 -> 9.39.1
-Date: Fri, 05 Dec 2025 03:36:35 +0000
-Message-ID: <465969.c3615171602@nixpkgs.nixlore.dev>
-In-Reply-To: <465969@nixpkgs.nixlore.dev>
-References: <465969@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.opam-file-format:_2.1.6_=E2=86=92?= =?utf-8?q?_2.2.0?=
+Date: Fri, 05 Dec 2025 05:58:30 +0000
+Message-ID: <465888.merged.1764914310@nixpkgs.nixlore.dev>
+In-Reply-To: <465888@nixpkgs.nixlore.dev>
+References: <465888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465969#issuecomment-3615171602
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465888
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny would you like to take another look at this?
+Merged into master as e019ef2611fa67e169327177e113c274e924d22d.
