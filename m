@@ -1,12 +1,12 @@
 From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 403 -> 404
-Date: Fri, 05 Dec 2025 11:16:37 +0000
-Message-ID: <466746.r3544287326@nixpkgs.nixlore.dev>
-In-Reply-To: <466746@nixpkgs.nixlore.dev>
-References: <466746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 6.17.0 -> 6.18.0
+Date: Fri, 05 Dec 2025 11:17:23 +0000
+Message-ID: <467039.r3544290106@nixpkgs.nixlore.dev>
+In-Reply-To: <467039@nixpkgs.nixlore.dev>
+References: <467039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466746#pullrequestreview-3544287326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467039#pullrequestreview-3544290106
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,7 +33,10 @@ Everything below tested on `x86_64-linux`, after cherry-picking the commit onto 
 More:
 
 - [x] license still matches upstream
-- [x] `xterm.tests` build/pass
-- [x] quick test: xterm works fine, respects color settings in `.Xresources`
+- [x] `iproute2.tests` (= `pkgsStatic.iproute2`) builds/passes
+- [x] `pkgsMusl.iproute2` builds
+- [x] `pkgs.iproute2`: `ip addr`, `ip link`, `ip route` work as expected
+- [x] `pkgsMusl.iproute2`: `ip addr`, `ip link`, `ip route` work as expected
+- [x] `pkgsStatic.iproute2`: `ip addr`, `ip link`, `ip route` work as expected
 
 Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
