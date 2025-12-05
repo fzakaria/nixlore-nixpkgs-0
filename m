@@ -1,27 +1,15 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "jmastr" <jmastr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprproxlock: init at 0.1.1
-Date: Thu, 04 Dec 2025 23:39:59 +0000
-Message-ID: <464260.rc2590947832@nixpkgs.nixlore.dev>
-In-Reply-To: <464260.patch.1ccac2805fa1@nixpkgs.nixlore.dev>
-References: <464260@nixpkgs.nixlore.dev> <464260.patch.1ccac2805fa1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cronopete: init at 4.18.0
+Date: Fri, 05 Dec 2025 08:21:09 +0000
+Message-ID: <464297.c3615770347@nixpkgs.nixlore.dev>
+In-Reply-To: <464297@nixpkgs.nixlore.dev>
+References: <464297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464260#discussion_r2590947832
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464297#issuecomment-3615770347
+X-GitHub-Login: jmastr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprproxlock/package.nix b/pkgs/by-name/hy/hyprproxlock/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A proximity-based daemon for Hyprland that triggers screen locking and unlocking through hyprlock based on Bluetooth device proximity.";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ shymega ];
-> +    platforms = lib.platforms.linux;
-
-buildRustPackage will set available platforms
+@ethancedwards8 i did the changes you requested. anything else?
