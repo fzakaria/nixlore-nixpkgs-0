@@ -1,16 +1,17 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: writers.{writePyPy3,writePyPy3Bin,writePython3,writePython3Bin}: Support type checking
-Date: Fri, 05 Dec 2025 12:44:35 +0000
-Message-ID: <468086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: 2.3.3 -> 2.4.0
+Date: Fri, 05 Dec 2025 12:45:15 +0000
+Message-ID: <468081.r3544630540@nixpkgs.nixlore.dev>
+In-Reply-To: <468081@nixpkgs.nixlore.dev>
+References: <468081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468086
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468081#pullrequestreview-3544630540
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you create a Python script using `pkgs.writers.writePyPy3`, `pkgs.writers.writePyPy3Bin`, `pkgs.writers.writePython3` or `pkgs.writers.writePython3Bin`, [the script will be linted using Flake8](https://github.com/NixOS/nixpkgs/blob/0b98eaa8036ea3e071bcdbcd1416612cd859571e/pkgs/build-support/writers/scripts.nix#L1154-L1157). It would be nice if there was an option to type check the script using [mypy](https://www.mypy-lang.org).
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/468086
+Reviewed-by: otavio <otavio@users.noreply.github.com>
