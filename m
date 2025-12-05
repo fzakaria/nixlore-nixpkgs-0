@@ -1,20 +1,24 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glpk: fix build with gcc15
-Date: Fri, 05 Dec 2025 14:02:48 +0000
-Message-ID: <468113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glpk: fix build with gcc15
+Date: Fri, 05 Dec 2025 14:02:49 +0000
+Message-ID: <468113.patch.a0a5a11236cf@nixpkgs.nixlore.dev>
+In-Reply-To: <468113@nixpkgs.nixlore.dev>
+References: <468113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468113/commits/a0a5a11236cfb7aa3779ddc81c9657d2b950ca40
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patch from debian replacing `bool` typedef and `true`/`false` defines with `#include <stdbool.h>`:
+- add patch from debian replacing `bool` typedef and `true`/`false`
+defines with `#include <stdbool.h>`:
 https://sources.debian.org/data/main/g/glpk/5.0-2/debian/patches/gcc-15.patch
 
 Upstream issue:
-https://lists.gnu.org/archive/html/bug-glpk/2025-05/msg00000.html (recommends to use `CFLAGS="-ansi"` instead)
+https://lists.gnu.org/archive/html/bug-glpk/2025-05/msg00000.html
+(recommends to use `CFLAGS="-ansi"` instead)
 
 Fixes build failure with gcc15:
 ```
@@ -28,52 +32,33 @@ In file included from api/minisat1.c:23:
       | ^~~~~~~
 ```
 ---
+ pkgs/by-name/gl/glpk/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Tested build with:
-```bash
-nix-build --expr 'with import ./. {}; glpk.override { stdenv = gcc15Stdenv; }'
-```
-Part of fixes for gcc15 update:
-https://github.com/NixOS/nixpkgs/pull/440456
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468113
-base-commit: 474f3c5e1cf73fa5c357c230dc39bf769cb0a46c
+diff --git a/pkgs/by-name/gl/glpk/package.nix b/pkgs/by-name/gl/glpk/package.nix
+index ab7cae435b80..7a2d8532d6d9 100644
+--- a/pkgs/by-name/gl/glpk/package.nix
++++ b/pkgs/by-name/gl/glpk/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   fetchpatch,
++  fetchDebianPatch,
+   libmysqlclient,
+   # Excerpt from glpk's INSTALL file:
+   # This feature allows the exact simplex solver to use the GNU MP
+@@ -51,6 +52,14 @@ stdenv.mkDerivation rec {
+       url = "https://raw.githubusercontent.com/sagemath/sage/d3c1f607e32f964bf0cab877a63767c86fd00266/build/pkgs/glpk/patches/error_recovery.patch";
+       sha256 = "sha256-2hNtUEoGTFt3JgUvLH3tPWnz+DZcXNhjXzS+/V89toA=";
+     })
++
++    # Fix build with gcc15
++    (fetchDebianPatch {
++      inherit pname version;
++      debianRevision = "2";
++      patch = "gcc-15.patch";
++      hash = "sha256-wuWPYqJKIKJAJaeJXW7lhvapu8Fd3zHjLAv7Ve7q8Qw=";
++    })
+   ];
+ 
+   postPatch =
