@@ -1,68 +1,31 @@
 From: "Eduardo Maia" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/prometheus: add speedtest-ookla-exporter tests
-Date: Fri, 05 Dec 2025 03:03:24 +0000
-Message-ID: <467982.patch.342de7a35ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/prometheus: release note for speedtest-ookla-exporter
+Date: Fri, 05 Dec 2025 03:03:25 +0000
+Message-ID: <467982.patch.1e22e7b6d923@nixpkgs.nixlore.dev>
 In-Reply-To: <467982@nixpkgs.nixlore.dev>
 References: <467982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982/commits/342de7a35ab30981b9db538eb97c535aa39080b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982/commits/1e22e7b6d92343a0cfae37c46051bff44e835e7b
 X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add tests for the prometheus-speedtest-ookla-exporter, enabling service, debug mode, and refresh interval configuration. Also links the test in the package's passthru.tests for integration with NixOS test infrastructure.
 ---
- nixos/tests/prometheus-exporters.nix             | 16 ++++++++++++++++
- .../package.nix                                  |  3 +++
- 2 files changed, 19 insertions(+)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 990dc02a5ab8..afeade92ce60 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -1750,6 +1750,22 @@ let
-         '';
-       };
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 57de71d88285..8403d7db155f 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -32,6 +32,8 @@
  
-+    speedtest-ookla =
-+      { ... }:
-+      {
-+        exporterConfig = {
-+          enable = true;
-+          debug = true;
-+          refreshInterval = "1h";
-+        };
-+
-+        exporterTest = ''
-+          wait_for_unit("prometheus-speedtest-ookla-exporter.service")
-+          wait_for_open_port(9876)
-+          succeed("curl -sSf http://localhost:9876")
-+        '';
-+      };
-+
-     storagebox =
-       { ... }:
-       {
-diff --git a/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix b/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix
-index f1ec901d60fa..37e2659d695f 100644
---- a/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-speedtest-ookla-exporter/package.nix
-@@ -2,6 +2,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   lib,
-+  nixosTests,
- }:
- buildGoModule (finalAttrs: {
-   pname = "speedtest-ookla-exporter";
-@@ -26,6 +27,8 @@ buildGoModule (finalAttrs: {
-     "-X main.version=${finalAttrs.version}"
-   ];
+ - [mail-tlsa-check-exporter](https://github.com/ietf-tools/mail-tlsa-check-exporter), validates SMTP / IMAP server certificates against a TLSA record as a Prometheus exporter. Available as [services.prometheus.exporters.mail-tlsa-check](#opt-services.prometheus.exporters.mail-tlsa-check.enable).
  
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) speedtest-ookla; };
++- [speedtest-exporter](https://github.com/caarlos0/speedtest-exporter), exports Ookla speedtest results as a Prometheus exporter. Available as [services.prometheus.exporters.speedtest-ookla](#opt-services.prometheus.exporters.speedtest-ookla.enable).
 +
-   meta = {
-     homepage = "https://github.com/caarlos0/speedtest-exporter";
-     description = "Exports speedtests as prometheus metrics";
+ - [CastSponsorSkip](https://github.com/gabe565/CastSponsorSkip/), skips YouTube sponsorships (and sometimes ads) on all local Google Cast devices.
+ 
+ - [Stump](https://www.stumpapp.dev/), a free and open source comics, manga and digital book server with OPDS support. Available as [services.stump](#opt-services.stump.enable).
