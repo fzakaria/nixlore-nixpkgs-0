@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lowdown: fix cygwin build
-Date: Fri, 05 Dec 2025 19:46:30 +0000
-Message-ID: <468178.rc2593800741@nixpkgs.nixlore.dev>
-In-Reply-To: <468178.patch.f6214bf7ce4c@nixpkgs.nixlore.dev>
-References: <468178@nixpkgs.nixlore.dev> <468178.patch.f6214bf7ce4c@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2025 19:46:54 +0000
+Message-ID: <468178.rc2593801629@nixpkgs.nixlore.dev>
+In-Reply-To: <468178.rc2593800741@nixpkgs.nixlore.dev>
+References: <468178@nixpkgs.nixlore.dev> <468178.rc2593800741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468178#discussion_r2593800741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468178#discussion_r2593801629
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/kristapsdz/lowdown/pull/171
 > +  patches = lib.optional stdenv.hostPlatform.isCygwin ./fix-cygwin-build.patch;
 
-```suggestion
-  patches = [
-    # https://github.com/kristapsdz/lowdown/pull/171
-    ./fix-cygwin-build.patch
-  ];
-```
+patches are supposed to be unconditional, and we're going to `staging` anyways.
