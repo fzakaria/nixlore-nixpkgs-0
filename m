@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnet: modernize & make bashless
-Date: Fri, 05 Dec 2025 02:43:29 +0000
-Message-ID: <467210.merged.1764902609@nixpkgs.nixlore.dev>
-In-Reply-To: <467210@nixpkgs.nixlore.dev>
-References: <467210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: fix cross-build
+Date: Fri, 05 Dec 2025 03:07:27 +0000
+Message-ID: <467142.rc2591256164@nixpkgs.nixlore.dev>
+In-Reply-To: <467142.patch.4efbf5545968@nixpkgs.nixlore.dev>
+References: <467142@nixpkgs.nixlore.dev> <467142.patch.4efbf5545968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467142#discussion_r2591256164
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7905606cfa51a1815787377b9cb04291e87ebcb4.
+> diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
+> @@ -62,42 +63,67 @@ buildGoModule (finalAttrs: {
+> [...]
+>    '';
+>  
+> -  preBuild = ''
+> -    if [[ -d vendor ]]; then GOARCH= make -o assets assets-compress plugins; fi
+> -  '';
+> +  preBuild =
+> +    let
+> +      buildHostGenerated = buildPackages.buildGoModule {
+
+could you extract `buildHostGenerated` into an attribute within `prometheus.passthru` or even just the toplevel `prometheus` derivation?
+
+for example one can `nix-build -A prometheus.webUiStatic`; it would be nice for `nix-build -A prometheus.buildHostGenerated` to also be possible (handy when debugging/testing/reviewing).
