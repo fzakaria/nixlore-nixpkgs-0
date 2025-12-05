@@ -1,55 +1,40 @@
-From: "bertini97" <bertini97@users.noreply.github.com>
+From: "Lorenzo Bertini" <106469113+bertini97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jupyterlab-server: 2.27.3 -> 2.28.0
-Date: Fri, 05 Dec 2025 13:59:23 +0000
-Message-ID: <468111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jupyterlab-server: 2.27.3 -> 2.28.0
+Date: Fri, 05 Dec 2025 13:59:24 +0000
+Message-ID: <468111.patch.999f092bbdc1@nixpkgs.nixlore.dev>
+In-Reply-To: <468111@nixpkgs.nixlore.dev>
+References: <468111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468111/commits/999f092bbdc1bfc60c48f3b1ff4678ae10ba49b4
 X-GitHub-Login: bertini97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release changelog](https://github.com/jupyterlab/jupyterlab_server/releases/tag/v2.28.0)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/jupyterlab-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468111
-base-commit: 6f63a036cb084865df052b30d6b25eb3b76d7935
+diff --git a/pkgs/development/python-modules/jupyterlab-server/default.nix b/pkgs/development/python-modules/jupyterlab-server/default.nix
+index f21a7add8327..1d229c637587 100644
+--- a/pkgs/development/python-modules/jupyterlab-server/default.nix
++++ b/pkgs/development/python-modules/jupyterlab-server/default.nix
+@@ -22,7 +22,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "jupyterlab-server";
+-  version = "2.27.3";
++  version = "2.28.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "jupyterlab_server";
+     inherit version;
+-    hash = "sha256-6zbKylnnRHGYjwriXHeUVhC4h/d3JVqiH4Bl3vnlHtQ=";
++    hash = "sha256-NbqoGJixX5NXPi3spQ0RrArkB+u2iCmdOlITJlAzcSw=";
+   };
+ 
+   postPatch = ''
