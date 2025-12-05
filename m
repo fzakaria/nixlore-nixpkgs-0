@@ -1,50 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.aggdraw: add changelog to meta
-Date: Fri, 05 Dec 2025 22:13:16 +0000
-Message-ID: <468242.patch.e85208b935e1@nixpkgs.nixlore.dev>
-In-Reply-To: <468242@nixpkgs.nixlore.dev>
-References: <468242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyixapi: 0.2.6 -> 0.2.7
+Date: Fri, 05 Dec 2025 22:13:32 +0000
+Message-ID: <468196.rc2594118621@nixpkgs.nixlore.dev>
+In-Reply-To: <468196.patch.a1875a968d4e@nixpkgs.nixlore.dev>
+References: <468196@nixpkgs.nixlore.dev> <468196.patch.a1875a968d4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468242/commits/e85208b935e19da47ba48c978168343803d15f07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468196#discussion_r2594118621
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aggdraw/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyixapi/default.nix b/pkgs/development/python-modules/pyixapi/default.nix
+> @@ -11,7 +11,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pyixapi";
+> -  version = "0.2.6";
+> +  version = "0.2.7";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
 
-diff --git a/pkgs/development/python-modules/aggdraw/default.nix b/pkgs/development/python-modules/aggdraw/default.nix
-index 0bf6cfbe6458..7e637fa6c461 100644
---- a/pkgs/development/python-modules/aggdraw/default.nix
-+++ b/pkgs/development/python-modules/aggdraw/default.nix
-@@ -15,16 +15,16 @@
- buildPythonPackage rec {
-   pname = "aggdraw";
-   version = "1.4.1";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytroll";
-     repo = "aggdraw";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-rBasRGdlM6/NsUd8+KsgHoZMsWhAhneSWjTeZ/QQZZ8=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     packaging
-     setuptools
-     pkgconfig
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "High quality drawing interface for PIL";
-     homepage = "https://github.com/pytroll/aggdraw";
-+    changelog = "https://github.com/pytroll/aggdraw/blob/${src.tag}CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ onny ];
-   };
+```suggestion
+  disabled = pythonOlder "3.10";
+```
