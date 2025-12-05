@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libphonenumber: 9.0.19 -> 9.0.20
-Date: Fri, 05 Dec 2025 01:54:02 +0000
-Message-ID: <467972.patch.384417f54a83@nixpkgs.nixlore.dev>
-In-Reply-To: <467972@nixpkgs.nixlore.dev>
-References: <467972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] disktui: init at 1.2.0
+Date: Fri, 05 Dec 2025 01:54:23 +0000
+Message-ID: <467941.c3614994065@nixpkgs.nixlore.dev>
+In-Reply-To: <467941@nixpkgs.nixlore.dev>
+References: <467941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467972/commits/384417f54a8328d4ca52cc274af3f5505c4480f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467941#issuecomment-3614994065
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libphonenumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Аs I understand it, I first need to add myself as a maintainer. I did this in my [previous pull request](https://github.com/NixOS/nixpkgs/pull/466250).
 
-diff --git a/pkgs/by-name/li/libphonenumber/package.nix b/pkgs/by-name/li/libphonenumber/package.nix
-index dfd54c06efad..c1742c1c3bf1 100644
---- a/pkgs/by-name/li/libphonenumber/package.nix
-+++ b/pkgs/by-name/li/libphonenumber/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libphonenumber";
--  version = "9.0.19";
-+  version = "9.0.20";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "libphonenumber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mAf4jgI8aum/XbO8OKOoLCMWxwUMee5erDocxV8/TMA=";
-+    hash = "sha256-naIlf09phlgFS4GqNSLLqzQwM3DGp3bBu3cFinrUYFA=";
-   };
- 
-   patches = [
+do it here too, just for the sake of evaluation, and remove it from after the other one is merged (of from there, if this one is merged first)
