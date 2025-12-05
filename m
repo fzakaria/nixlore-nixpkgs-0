@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-rs: 0.14.2 -> 0.14.4
-Date: Fri, 05 Dec 2025 22:25:40 +0000
-Message-ID: <467598.merged.1764973540@nixpkgs.nixlore.dev>
-In-Reply-To: <467598@nixpkgs.nixlore.dev>
-References: <467598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssdfs-utils: 4.64 -> 4.65
+Date: Fri, 05 Dec 2025 22:29:29 +0000
+Message-ID: <468043.merged.1764973769@nixpkgs.nixlore.dev>
+In-Reply-To: <468043@nixpkgs.nixlore.dev>
+References: <468043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467598
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468043
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca3351b4bb203b11e8bc85ea1d3a62eefd40467a.
+Merged into master as 0ee76c6fde0b72315a8fd0c1f0ec1536fce78942.
