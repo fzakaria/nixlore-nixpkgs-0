@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "benalleng" <benalleng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mktoc: init at 4.0.0
-Date: Fri, 05 Dec 2025 15:01:16 +0000
-Message-ID: <467797.c3617272957@nixpkgs.nixlore.dev>
-In-Reply-To: <467797@nixpkgs.nixlore.dev>
-References: <467797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cargo-llvm-cov: fix checkPhase using a writable $HOME
+Date: Fri, 05 Dec 2025 15:04:17 +0000
+Message-ID: <468002.c3617285228@nixpkgs.nixlore.dev>
+In-Reply-To: <468002@nixpkgs.nixlore.dev>
+References: <468002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467797#issuecomment-3617272957
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468002#issuecomment-3617285228
+X-GitHub-Login: benalleng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468142
+@NixOS/nixpkgs-merge-bot merge
