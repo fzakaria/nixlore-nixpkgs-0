@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lk-jwt-service: 0.3.0 -> 0.4.0
-Date: Fri, 05 Dec 2025 16:37:05 +0000
-Message-ID: <468165.patch.6cd95939d03e@nixpkgs.nixlore.dev>
-In-Reply-To: <468165@nixpkgs.nixlore.dev>
-References: <468165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] osu-lazer{,-bin}: 2025.1029.1 -> 2025.1205.0
+Date: Fri, 05 Dec 2025 16:37:19 +0000
+Message-ID: <468161.merged.1764952639@nixpkgs.nixlore.dev>
+In-Reply-To: <468161@nixpkgs.nixlore.dev>
+References: <468161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468165/commits/6cd95939d03e20e62467617be14f5a6d69e9fea5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468161
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lk/lk-jwt-service/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/lk/lk-jwt-service/package.nix b/pkgs/by-name/lk/lk-jwt-service/package.nix
-index 8fa50132fd8e..7e61f3a6deb3 100644
---- a/pkgs/by-name/lk/lk-jwt-service/package.nix
-+++ b/pkgs/by-name/lk/lk-jwt-service/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lk-jwt-service";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "lk-jwt-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fA33LZkozPTng47kunXWkfUExVbMZsiL8Dtkm1hLV6U=";
-+    hash = "sha256-Qb+6DzaObeNjV+XVXLR6GkgtodIVTqTxC4G4Ef2xFrE=";
-   };
- 
--  vendorHash = "sha256-0A9pd+PAsGs4KS2BnCxc7PAaUAV3Z+XKNqSrmYvxNeM=";
-+  vendorHash = "sha256-GJKSvdv41rRSCGVAgUDxHdXoxRj/h+eDktjRJ3O5QFE=";
- 
-   passthru.tests = nixosTests.lk-jwt-service;
- 
+Merged into release-25.11 as 1461c2ffc203b3cecdaedf827e469661864644b0.
