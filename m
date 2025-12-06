@@ -1,21 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "YanWQ-monad" <YanWQmonad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] smokeping: add LWPProtocolHttps dependency
-Date: Sat, 06 Dec 2025 13:43:55 +0000
-Message-ID: <468424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smokeping: add LWPProtocolHttps dependency
+Date: Sat, 06 Dec 2025 13:43:56 +0000
+Message-ID: <468424.patch.b571ec834d5d@nixpkgs.nixlore.dev>
+In-Reply-To: <468424@nixpkgs.nixlore.dev>
+References: <468424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468424/commits/b571ec834d5d5859219edd3c2aada0904eb809de
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466910.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3df986e45e2171fe645d6dc76bb266252fdc262e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468424
-base-commit: ee2decc257cdb879b3113f2de0989ed771805c61
+ pkgs/by-name/sm/smokeping/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/sm/smokeping/package.nix b/pkgs/by-name/sm/smokeping/package.nix
+index cc17ecae7ac6..d5156d3f696b 100644
+--- a/pkgs/by-name/sm/smokeping/package.nix
++++ b/pkgs/by-name/sm/smokeping/package.nix
+@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
+     NetOpenSSH
+     NetSNMP
+     LWP
++    LWPProtocolHttps
+     IOTty
+     fping
+     NetDNS
