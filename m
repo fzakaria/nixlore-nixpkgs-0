@@ -1,31 +1,27 @@
-From: "YanWQ-monad" <YanWQmonad@gmail.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smokeping: add LWPProtocolHttps dependency
-Date: Sat, 06 Dec 2025 13:43:56 +0000
-Message-ID: <468424.patch.b571ec834d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <468424@nixpkgs.nixlore.dev>
-References: <468424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coppwr: 1.7.0 -> 1.7.1
+Date: Sat, 06 Dec 2025 13:44:05 +0000
+Message-ID: <468420.c3620412684@nixpkgs.nixlore.dev>
+In-Reply-To: <468420@nixpkgs.nixlore.dev>
+References: <468420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468424/commits/b571ec834d5d5859219edd3c2aada0904eb809de
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468420#issuecomment-3620412684
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3df986e45e2171fe645d6dc76bb266252fdc262e)
----
- pkgs/by-name/sm/smokeping/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sm/smokeping/package.nix b/pkgs/by-name/sm/smokeping/package.nix
-index cc17ecae7ac6..d5156d3f696b 100644
---- a/pkgs/by-name/sm/smokeping/package.nix
-+++ b/pkgs/by-name/sm/smokeping/package.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     NetOpenSSH
-     NetSNMP
-     LWP
-+    LWPProtocolHttps
-     IOTty
-     fping
-     NetDNS
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468420`
+Commit: `422961fe2dafc7023548e7d0728e86450898a8c2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coppwr
