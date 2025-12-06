@@ -1,21 +1,19 @@
-From: "poschi3" <poschi3@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parsedmarc: 8.18.6 -> 6.18.7
-Date: Thu, 04 Dec 2025 13:43:53 +0000
-Message-ID: <440926.c3612336247@nixpkgs.nixlore.dev>
-In-Reply-To: <440926@nixpkgs.nixlore.dev>
-References: <440926@nixpkgs.nixlore.dev>
+Subject: Re: bambu-studio: crash when login to bambu lab cloud
+Date: Sat, 06 Dec 2025 16:45:31 +0000
+Message-ID: <440951.c3620680864@nixpkgs.nixlore.dev>
+In-Reply-To: <440951@nixpkgs.nixlore.dev>
+References: <440951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440926#issuecomment-3612336247
-X-GitHub-Login: poschi3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440951#issuecomment-3620680864
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @NickCao and @talyz I'm not sure if this is correct. The major version decreased from 8 to 6. In the repository there is no **6**.18.7 (but a tag for **8**.18.7). The link to the changelog in the PR description leads to a "404 - page not found" error.
+> I am also using the appimage one, however i encountered that the appimage demands en_GB locale to be set and i was unable to change it by setting any of the locale envvars in profile. the following snippet worked for me (after logout/login)
 
-After 8.18.6 there are tags for 8.18.7, 8.19.0 and 8.19.1. The current version is 9.0.2. I also noticed that not [every tag](https://github.com/domainaware/parsedmarc/tags) also have a [release](https://github.com/domainaware/parsedmarc/releases).
+I too ran into this issue launching the app image (updated to the latest version at time of writing). It happens if you first run the (current) nixpkgs version and then try to launch the appimage.
 
-In the [diff between 8.18.6 and 8.18.7](https://github.com/domainaware/parsedmarc/compare/8.18.6...8.18.7) I can see some commits mentioning **6**.18.7:
-* https://github.com/domainaware/parsedmarc/commit/9f339e11f59b93f03f9a078f91e8b89ada25d3fc
-* https://github.com/domainaware/parsedmarc/commit/4b3d32c5a638de721e17ff28ae9435d96660c021
+Turns out `~/.config/BambuStudio/BambuStudio.conf` contained a `language` key set to `en` in my case - which is interpreted as `en_GB`. Either change it to `en_US` or delete all of `~/.config/BambuStudio` to fix it.
