@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restish: 0.21.0 -> 0.21.1
-Date: Sat, 06 Dec 2025 16:27:28 +0000
-Message-ID: <468018.r3547878026@nixpkgs.nixlore.dev>
-In-Reply-To: <468018@nixpkgs.nixlore.dev>
-References: <468018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zgrab2: 0.2.0 -> 1.0.0
+Date: Sat, 06 Dec 2025 16:27:43 +0000
+Message-ID: <467981.r3547878114@nixpkgs.nixlore.dev>
+In-Reply-To: <467981@nixpkgs.nixlore.dev>
+References: <467981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468018#pullrequestreview-3547878026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467981#pullrequestreview-3547878114
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
