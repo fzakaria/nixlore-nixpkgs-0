@@ -1,54 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qutebrowser: 3.6.1 -> 3.6.2
-Date: Sat, 06 Dec 2025 13:52:30 +0000
-Message-ID: <468426.patch.674fa1385978@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qutebrowser: fix loading libwayland-client
+Date: Sat, 06 Dec 2025 13:52:31 +0000
+Message-ID: <468426.patch.bf3da23f39f9@nixpkgs.nixlore.dev>
 In-Reply-To: <468426@nixpkgs.nixlore.dev>
 References: <468426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468426/commits/674fa13859780d67cb6db99ba94de8383f636ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468426/commits/bf3da23f39f91bfa20718f8ca39a489e95899535
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/qutebrowser/qutebrowser/compare/v3.6.1...v3.6.2
+Previously `qutebrowser --version` resulted in
 
-Changelog: https://github.com/qutebrowser/qutebrowser/blob/v3.6.2/doc/changelog.asciidoc
-(cherry picked from commit c2567773ede31c5cfc057bb83b8e91f3a4436ae7)
+    Qt Platform: wayland (Error: wayland-client library not found)
+
+(cherry picked from commit 8f75ca3dcc7fb16ae6b2ff7849fb2b6e0b8ba484)
 ---
- pkgs/by-name/qu/qutebrowser/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/qu/qutebrowser/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index 9d364f64eba3..0757bd74a18a 100644
+index 0757bd74a18a..5dbda57817f2 100644
 --- a/pkgs/by-name/qu/qutebrowser/package.nix
 +++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -26,15 +26,15 @@ let
-   isQt6 = lib.versions.major qt6Packages.qtbase.version == "6";
-   pdfjs =
-     let
--      version = "5.4.296";
-+      version = "5.4.394";
-     in
-     fetchzip {
-       url = "https://github.com/mozilla/pdf.js/releases/download/v${version}/pdfjs-${version}-dist.zip";
--      hash = "sha256-UQ7sYOh7s95mfzH2ZbfDyEvUZiXr7MI3u0WY8WNHWv4=";
-+      hash = "sha256-KMpSwF5MmoWdNoIUd4ZOwbJZZmjkid8wUoFKw7XjQFA=";
-       stripRoot = false;
-     };
+@@ -15,6 +15,7 @@
+   pipewireSupport ? stdenv.hostPlatform.isLinux,
+   pipewire,
+   qt6Packages,
++  wayland,
+   enableWideVine ? false,
+   widevine-cdm,
+   # can cause issues on some graphics chips
+@@ -104,6 +105,11 @@ python3.pkgs.buildPythonApplication {
+   ''
+   + lib.optionalString withPdfReader ''
+     sed -i "s,/usr/share/pdf.js,${pdfjs},g" qutebrowser/browser/pdfjs.py
++  ''
++  + lib.optionalString (lib.meta.availableOn stdenv.hostPlatform wayland) ''
++    substituteInPlace qutebrowser/misc/wmname.py \
++      --replace-fail '_load_library("wayland-client")' \
++                     'ctypes.CDLL("${lib.getLib wayland}/lib/libwayland-client${stdenv.hostPlatform.extensions.sharedLibrary}")'
+   '';
  
--  version = "3.6.1";
-+  version = "3.6.2";
- in
- 
- python3.pkgs.buildPythonApplication {
-@@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication {
- 
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/qutebrowser-${version}.tar.gz";
--    hash = "sha256-9b31UPJzmsGCXmCAIb+8XMEjKnvFIEO0MozWluHYbZA=";
-+    hash = "sha256-GfSkVluSwcCAvLPlW49QLmyWblTrnW9Qgqne0Qy8JJM=";
-   };
- 
-   # Needs tox
+   installPhase = ''
