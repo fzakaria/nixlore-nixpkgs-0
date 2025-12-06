@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.siphashc: 2.6 -> 2.7
-Date: Sat, 06 Dec 2025 20:33:09 +0000
-Message-ID: <459524.merged.1765053189@nixpkgs.nixlore.dev>
-In-Reply-To: <459524@nixpkgs.nixlore.dev>
-References: <459524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gfsubsets: 2024.9.25 -> 2025.11.4
+Date: Sat, 06 Dec 2025 21:10:30 +0000
+Message-ID: <459246.r3548295467@nixpkgs.nixlore.dev>
+In-Reply-To: <459246@nixpkgs.nixlore.dev>
+References: <459246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459524
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459246#pullrequestreview-3548295467
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c72d5d7765022323817e35a5326c107f1140fdf.
+Approved.
+
+Reviewed-by: danc86 <danc86@users.noreply.github.com>
