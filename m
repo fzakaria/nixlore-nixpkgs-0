@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: fix missing libraries
-Date: Sat, 06 Dec 2025 19:01:13 +0000
-Message-ID: <466201.c3620954624@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 19:01:20 +0000
+Message-ID: <466201.c3620955136@nixpkgs.nixlore.dev>
 In-Reply-To: <466201@nixpkgs.nixlore.dev>
 References: <466201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466201#issuecomment-3620954624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466201#issuecomment-3620955136
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
