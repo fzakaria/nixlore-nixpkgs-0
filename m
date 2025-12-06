@@ -1,33 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_5_10: 5.10.246 -> 5.10.247
-Date: Sat, 06 Dec 2025 21:59:00 +0000
-Message-ID: <468543.patch.c3ae36deb3d3@nixpkgs.nixlore.dev>
-In-Reply-To: <468543@nixpkgs.nixlore.dev>
-References: <468543@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
+Date: Sat, 06 Dec 2025 22:00:26 +0000
+Message-ID: <468536.merged.1765058426@nixpkgs.nixlore.dev>
+In-Reply-To: <468536@nixpkgs.nixlore.dev>
+References: <468536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468543/commits/c3ae36deb3d3a5969b9d13ec26136d2495ba1fb7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 0fcbfa2e1147..1d10800b97de 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.246",
--        "hash": "sha256:0xd8r8qqgxh3zhqkl4a5plmgsycxrffhpc9q2rwhkp6jd717cszb",
-+        "version": "5.10.247",
-+        "hash": "sha256:037yv5lryfanpfbk3z60yfsx14nskgf386b6cfkbzn7wl5xvij3h",
-         "lts": true
-     },
-     "6.6": {
+Merged into master as cf41a7770dad389a72911b927a192c5e2256a549.
