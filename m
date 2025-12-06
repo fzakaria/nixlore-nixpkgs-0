@@ -1,63 +1,55 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kresd, nixos/knot-resolver: fix assertion format
-Date: Sat, 06 Dec 2025 08:24:43 +0000
-Message-ID: <468361.patch.09aa6e1f3b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <468361@nixpkgs.nixlore.dev>
-References: <468361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matchbox-server: fix package version
+Date: Sat, 06 Dec 2025 08:25:02 +0000
+Message-ID: <468362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468361/commits/09aa6e1f3b2b856cd9c00eba13f5133c890ed0de
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468362
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These bad assertions were added in PR #463467
----
- nixos/modules/services/networking/knot-resolver.nix | 11 +++++++++--
- nixos/modules/services/networking/kresd.nix         | 10 ++++++++--
- 2 files changed, 17 insertions(+), 4 deletions(-)
+should be 0 rebuild
 
-diff --git a/nixos/modules/services/networking/knot-resolver.nix b/nixos/modules/services/networking/knot-resolver.nix
-index f669aa3db383..9ae940182a30 100644
---- a/nixos/modules/services/networking/knot-resolver.nix
-+++ b/nixos/modules/services/networking/knot-resolver.nix
-@@ -112,8 +112,15 @@ in
-     };
-     users.groups.knot-resolver = { };
-     networking.resolvconf.useLocalResolver = lib.mkDefault true;
--    assertions = lib.optionals (lib.versions.major cfg.package.version == 5) [
--      "services.knot-resolver only works with knot-resolver 6 or later. Please use services.kresd for knot-resolver 5."
-+
-+    assertions = [
-+      {
-+        assertion = lib.versionAtLeast cfg.package.version "6.0.0";
-+        message = ''
-+          services.knot-resolver only works with knot-resolver 6 or later.
-+          Please use services.kresd for knot-resolver 5.
-+        '';
-+      }
-     ];
- 
-     environment = {
-diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-index 88f6526d19d7..0dc8050c2e29 100644
---- a/nixos/modules/services/networking/kresd.nix
-+++ b/nixos/modules/services/networking/kresd.nix
-@@ -135,8 +135,14 @@ in
- 
-   ###### implementation
-   config = lib.mkIf cfg.enable {
--    assertions = lib.optionals (lib.versions.major cfg.package.version > 5) [
--      "services.kresd only works with knot-resolver 5. Please use services.knot-resolver for knot-resolver 6 and newer."
-+    assertions = [
-+      {
-+        assertion = lib.versionOlder cfg.package.version "6.0.0";
-+        message = ''
-+          services.kresd only works with knot-resolver 5.
-+          Please use services.knot-resolver for knot-resolver 6 and newer.
-+        '';
-+      }
-     ];
-     environment = {
-       etc."knot-resolver/kresd.conf".source = configFile; # not required
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468362
+base-commit: f2d9651e6b3cd897157c3102ec10ad31001756a2
