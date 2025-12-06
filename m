@@ -1,45 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.django_4: 4.2.26 -> 4.2.27
-Date: Sat, 06 Dec 2025 00:07:05 +0000
-Message-ID: <468267.patch.8546224f6a0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] [Backport staging-25.11] imagemagick: 7.1.2-8 -> 7.1.2-9 (#467014)
+Date: Sat, 06 Dec 2025 00:07:06 +0000
+Message-ID: <468267.patch.a13b56f2bde8@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/8546224f6a0fc08b1520567a8c94735ae2ab470f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/a13b56f2bde87b12eb5c9f6535f48de94e53023c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/4.2/releases/4.2.27/
-https://www.djangoproject.com/weblog/2025/dec/02/security-releases/
-
-Fixes: CVE-2025-13372, CVE-2025-64460
-(cherry picked from commit 7e7c0d819ac08b6b35bb9f222f45e0fb8522e00c)
----
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 570ee2e03b8b..f087dea4d186 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -45,7 +45,7 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "4.2.26";
-+  version = "4.2.27";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2NkkQcsY+BDvLGtvjYfGwgAK2S6LDbbcl7CwbwuF5a0=";
-+    hash = "sha256-vdY85Ib2knRFLPmZZ6ojiD5R9diuvpVut1+nOVXSp0Y=";
-   };
- 
-   patches = [
+[nixlore: commit a13b56f2bde87b12eb5c9f6535f48de94e53023c is a merge and has no patch of its own.]
