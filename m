@@ -1,168 +1,141 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] maia-icon-theme: move to by-name/
-Date: Sat, 06 Dec 2025 02:25:34 +0000
-Message-ID: <468303.patch.a8dd36b2f6c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] gruvbox-dark-icons-gtk: move to by-name/
+Date: Sat, 06 Dec 2025 02:25:35 +0000
+Message-ID: <468303.patch.d11d3431df6c@nixpkgs.nixlore.dev>
 In-Reply-To: <468303@nixpkgs.nixlore.dev>
 References: <468303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/a8dd36b2f6c9dfd3ba04fbb2ec07edfbbc5d3795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/d11d3431df6c4e2e42207d40320becd73109f8dd
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maia-icon-theme/package.nix | 60 ++++++++++++++++++++
- pkgs/data/icons/maia-icon-theme/default.nix | 61 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 60 insertions(+), 63 deletions(-)
- create mode 100644 pkgs/by-name/ma/maia-icon-theme/package.nix
- delete mode 100644 pkgs/data/icons/maia-icon-theme/default.nix
+ .../gr/gruvbox-dark-icons-gtk/package.nix     | 46 +++++++++++++++++++
+ .../icons/gruvbox-dark-icons-gtk/default.nix  | 46 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 46 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/gr/gruvbox-dark-icons-gtk/package.nix
+ delete mode 100644 pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
 
-diff --git a/pkgs/by-name/ma/maia-icon-theme/package.nix b/pkgs/by-name/ma/maia-icon-theme/package.nix
+diff --git a/pkgs/by-name/gr/gruvbox-dark-icons-gtk/package.nix b/pkgs/by-name/gr/gruvbox-dark-icons-gtk/package.nix
 new file mode 100644
-index 000000000000..818a8cf9f167
+index 000000000000..1095643dbd14
 --- /dev/null
-+++ b/pkgs/by-name/ma/maia-icon-theme/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/gr/gruvbox-dark-icons-gtk/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  cmake,
-+  extra-cmake-modules,
++  stdenvNoCC,
++  fetchFromGitHub,
 +  gtk3,
++  gnome-icon-theme,
 +  hicolor-icon-theme,
 +  libsForQt5,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "maia-icon-theme";
-+  version = "2018-02-24";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "gruvbox-dark-icons-gtk";
++  version = "1.0.0";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.manjaro.org";
-+    group = "artwork";
-+    owner = "themes";
-+    repo = "maia";
-+    rev = "b61312cc80cb9d12b0d8a55b3e61668eb6b77d2d";
-+    sha256 = "1g98snlh96z4sqw9sfd7fxgamh45pcj3lh1kcmng7mirvrcn2pam";
++  src = fetchFromGitHub {
++    owner = "jmattheis";
++    repo = "gruvbox-dark-icons-gtk";
++    rev = "v${finalAttrs.version}";
++    sha256 = "1fks2rrrb62ybzn8gqan5swcgksrb579vk37bx4xpwkc552dz2z2";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    gtk3
-+    libsForQt5.plasma-framework
-+    libsForQt5.kwindowsystem
-+  ];
++  nativeBuildInputs = [ gtk3 ];
 +
 +  propagatedBuildInputs = [
++    libsForQt5.breeze-icons
++    gnome-icon-theme
 +    hicolor-icon-theme
 +  ];
 +
++  installPhase = ''
++    mkdir -p $out/share/icons/oomox-gruvbox-dark
++    rm README.md
++    cp -r * $out/share/icons/oomox-gruvbox-dark
++    gtk-update-icon-cache $out/share/icons/oomox-gruvbox-dark
++  '';
++
 +  dontDropIconThemeCache = true;
 +
-+  dontWrapQtApps = true;
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.0.0 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
-+    substituteInPlace {icons,icons-dark}/CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-+  postInstall = ''
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache $theme
-+    done
-+  '';
-+
 +  meta = {
-+    description = "Icons based on Breeze and Super Flat Remix";
-+    homepage = "https://gitlab.manjaro.org/artwork/themes/maia";
-+    license = lib.licenses.lgpl3;
-+    platforms = lib.platforms.all;
++    description = "Gruvbox icons for GTK based desktop environments";
++    homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ nomisiv ];
 +  };
-+}
-diff --git a/pkgs/data/icons/maia-icon-theme/default.nix b/pkgs/data/icons/maia-icon-theme/default.nix
++})
+diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
 deleted file mode 100644
-index 2d087781d1ba..000000000000
---- a/pkgs/data/icons/maia-icon-theme/default.nix
+index f0cd2ed87c5f..000000000000
+--- a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchFromGitLab,
--  cmake,
--  extra-cmake-modules,
+-  stdenvNoCC,
+-  fetchFromGitHub,
 -  gtk3,
--  plasma-framework,
--  kwindowsystem,
+-  breeze-icons,
+-  gnome-icon-theme,
 -  hicolor-icon-theme,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "maia-icon-theme";
--  version = "2018-02-24";
+-stdenvNoCC.mkDerivation rec {
+-  pname = "gruvbox-dark-icons-gtk";
+-  version = "1.0.0";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.manjaro.org";
--    group = "artwork";
--    owner = "themes";
--    repo = "maia";
--    rev = "b61312cc80cb9d12b0d8a55b3e61668eb6b77d2d";
--    sha256 = "1g98snlh96z4sqw9sfd7fxgamh45pcj3lh1kcmng7mirvrcn2pam";
+-  src = fetchFromGitHub {
+-    owner = "jmattheis";
+-    repo = "gruvbox-dark-icons-gtk";
+-    rev = "v${version}";
+-    sha256 = "1fks2rrrb62ybzn8gqan5swcgksrb579vk37bx4xpwkc552dz2z2";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    extra-cmake-modules
--    gtk3
--    plasma-framework
--    kwindowsystem
--  ];
+-  nativeBuildInputs = [ gtk3 ];
 -
 -  propagatedBuildInputs = [
+-    breeze-icons
+-    gnome-icon-theme
 -    hicolor-icon-theme
 -  ];
 -
+-  installPhase = ''
+-    mkdir -p $out/share/icons/oomox-gruvbox-dark
+-    rm README.md
+-    cp -r * $out/share/icons/oomox-gruvbox-dark
+-    gtk-update-icon-cache $out/share/icons/oomox-gruvbox-dark
+-  '';
+-
 -  dontDropIconThemeCache = true;
 -
--  dontWrapQtApps = true;
--
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.0.0 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
--    substituteInPlace {icons,icons-dark}/CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
--  '';
--
--  postInstall = ''
--    for theme in $out/share/icons/*; do
--      gtk-update-icon-cache $theme
--    done
--  '';
--
 -  meta = with lib; {
--    description = "Icons based on Breeze and Super Flat Remix";
--    homepage = "https://gitlab.manjaro.org/artwork/themes/maia";
--    license = licenses.lgpl3;
--    platforms = platforms.all;
+-    description = "Gruvbox icons for GTK based desktop environments";
+-    homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.nomisiv ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12e579569a43..9e253086941a 100644
+index 9e253086941a..3fceac5dfd79 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10406,8 +10406,6 @@ with pkgs;
-   # lohit-fonts.kashmiri lohit-fonts.konkani lohit-fonts.maithili lohit-fonts.sindhi
-   lohit-fonts = recurseIntoAttrs (callPackages ../data/fonts/lohit-fonts { });
+@@ -10368,10 +10368,6 @@ with pkgs;
+     gruppled-white-lite-cursors
+     ;
  
--  maia-icon-theme = libsForQt5.callPackage ../data/icons/maia-icon-theme { };
+-  gruvbox-dark-icons-gtk = callPackage ../data/icons/gruvbox-dark-icons-gtk {
+-    inherit (plasma5Packages) breeze-icons;
+-  };
 -
-   marwaita-icons = callPackage ../by-name/ma/marwaita-icons/package.nix {
-     inherit (kdePackages) breeze-icons;
-   };
+   iosevka-comfy = recurseIntoAttrs (callPackages ../data/fonts/iosevka/comfy.nix { });
+ 
+   /**
