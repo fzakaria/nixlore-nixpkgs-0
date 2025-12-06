@@ -1,193 +1,180 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] qogir-kde: move to by-name/
-Date: Sat, 06 Dec 2025 02:25:40 +0000
-Message-ID: <468303.patch.320b40b9d47d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] elegant-sddm: move to by-name/
+Date: Sat, 06 Dec 2025 02:25:41 +0000
+Message-ID: <468303.patch.36ed9f62508a@nixpkgs.nixlore.dev>
 In-Reply-To: <468303@nixpkgs.nixlore.dev>
 References: <468303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/320b40b9d47d74a796f796f0056fd2254bc2d59a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/36ed9f62508a07a74491dde83470ac181f3011e5
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qo/qogir-kde/package.nix  | 73 ++++++++++++++++++++++++++
- pkgs/data/themes/qogir-kde/default.nix | 73 --------------------------
- pkgs/top-level/all-packages.nix        |  2 -
- 3 files changed, 73 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/qo/qogir-kde/package.nix
- delete mode 100644 pkgs/data/themes/qogir-kde/default.nix
+ pkgs/by-name/el/elegant-sddm/package.nix  | 66 ++++++++++++++++++++++
+ pkgs/data/themes/elegant-sddm/default.nix | 67 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 66 insertions(+), 69 deletions(-)
+ create mode 100644 pkgs/by-name/el/elegant-sddm/package.nix
+ delete mode 100644 pkgs/data/themes/elegant-sddm/default.nix
 
-diff --git a/pkgs/by-name/qo/qogir-kde/package.nix b/pkgs/by-name/qo/qogir-kde/package.nix
+diff --git a/pkgs/by-name/el/elegant-sddm/package.nix b/pkgs/by-name/el/elegant-sddm/package.nix
 new file mode 100644
-index 000000000000..51779fb4346e
+index 000000000000..dc5ac6d4638e
 --- /dev/null
-+++ b/pkgs/by-name/qo/qogir-kde/package.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/by-name/el/elegant-sddm/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
++  formats,
 +  stdenvNoCC,
 +  fetchFromGitHub,
-+  unstableGitUpdater,
++  libsForQt5,
++  /*
++    An example of how you can override the background with a NixOS wallpaper
++    *
++    *  environment.systemPackages = [
++    *    (pkgs.elegant-sddm.override {
++    *      themeConfig.General = {
++             background = "${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}";
++    *      };
++    *    })
++    *  ];
++  */
++  themeConfig ? null,
 +}:
 +
-+# NOTE:
-+#
-+# In order to use the qogir sddm theme, the packages
-+# kdePackages.plasma-desktop and kdePackages.qtsvg should be added to
-+# the option services.displayManager.sddm.extraPackages of the sddm
-+# module:
-+#
-+# environment.systemPackages = with pkgs; [
-+#   qogir-kde
-+# ];
-+#
-+# services.displayManager.sddm = {
-+#     enable = true;
-+#     package = pkgs.kdePackages.sddm;
-+#     theme = "Qogir";
-+#     extraPackages = with pkgs; [
-+#       kdePackages.plasma-desktop
-+#       kdePackages.qtsvg
-+#     ];
-+# };
++let
++  user-cfg = (formats.ini { }).generate "theme.conf.user" themeConfig;
++in
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "qogir-kde";
-+  version = "0-unstable-2024-12-21";
++  pname = "elegant-sddm";
++  version = "unstable-2024-02-08";
 +
 +  src = fetchFromGitHub {
-+    owner = "vinceliuice";
-+    repo = "qogir-kde";
-+    rev = "31e7bbf94e905ef40d262d2bc6063156df252470";
-+    hash = "sha256-zgXwYmpD31vs2Gyg21m0MdOkwqzSn6V21Kva+nvNeVI=";
++    owner = "surajmandalcell";
++    repo = "Elegant-sddm";
++    rev = "3102e880f46a1b72c929d13cd0a3fb64f973952a";
++    hash = "sha256-yn0fTYsdZZSOcaYlPCn8BUIWeFIKcTI1oioTWqjYunQ=";
 +  };
 +
-+  postPatch = ''
-+    patchShebangs install.sh
-+
-+    substituteInPlace install.sh \
-+      --replace '$HOME/.local' $out \
-+      --replace '$HOME/.config' $out/share
-+
-+    substituteInPlace sddm/*/Main.qml \
-+      --replace /usr $out
-+  '';
++  dontWrapQtApps = true;
++  propagatedBuildInputs = [
++    libsForQt5.qtgraphicaleffects
++  ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/share/plasma/plasmoids
-+
-+    name= HOME="$TMPDIR" ./install.sh --dest $out/share/themes
-+
-+    mkdir -p $out/share/sddm/themes
-+    cp -a sddm/Qogir $out/share/sddm/themes/
-+
++    mkdir -p "$out/share/sddm/themes"
++    cp -r Elegant/ "$out/share/sddm/themes/Elegant"
++  ''
++  + (lib.optionalString (lib.isAttrs themeConfig) ''
++    ln -sf ${user-cfg} $out/share/sddm/themes/Elegant/theme.conf.user
++  '')
++  + ''
 +    runHook postInstall
 +  '';
 +
-+  passthru.updateScript = unstableGitUpdater { };
++  postFixup = ''
++    mkdir -p $out/nix-support
++
++    echo ${libsForQt5.qtgraphicaleffects} >> $out/nix-support/propagated-user-env-packages
++  '';
 +
 +  meta = {
-+    description = "Flat Design theme for KDE Plasma desktop";
-+    homepage = "https://github.com/vinceliuice/Qogir-kde";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.romildo ];
++    description = "Sleek and stylish SDDM theme crafted in QML";
++    homepage = "https://github.com/surajmandalcell/Elegant-sddm";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
-diff --git a/pkgs/data/themes/qogir-kde/default.nix b/pkgs/data/themes/qogir-kde/default.nix
+diff --git a/pkgs/data/themes/elegant-sddm/default.nix b/pkgs/data/themes/elegant-sddm/default.nix
 deleted file mode 100644
-index 51779fb4346e..000000000000
---- a/pkgs/data/themes/qogir-kde/default.nix
+index 56545c77c843..000000000000
+--- a/pkgs/data/themes/elegant-sddm/default.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
+@@ -1,67 +0,0 @@
 -{
 -  lib,
+-  formats,
 -  stdenvNoCC,
 -  fetchFromGitHub,
--  unstableGitUpdater,
+-  qtgraphicaleffects,
+-  /*
+-    An example of how you can override the background with a NixOS wallpaper
+-    *
+-    *  environment.systemPackages = [
+-    *    (pkgs.elegant-sddm.override {
+-    *      themeConfig.General = {
+-             background = "${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}";
+-    *      };
+-    *    })
+-    *  ];
+-  */
+-  themeConfig ? null,
 -}:
 -
--# NOTE:
--#
--# In order to use the qogir sddm theme, the packages
--# kdePackages.plasma-desktop and kdePackages.qtsvg should be added to
--# the option services.displayManager.sddm.extraPackages of the sddm
--# module:
--#
--# environment.systemPackages = with pkgs; [
--#   qogir-kde
--# ];
--#
--# services.displayManager.sddm = {
--#     enable = true;
--#     package = pkgs.kdePackages.sddm;
--#     theme = "Qogir";
--#     extraPackages = with pkgs; [
--#       kdePackages.plasma-desktop
--#       kdePackages.qtsvg
--#     ];
--# };
+-let
+-  user-cfg = (formats.ini { }).generate "theme.conf.user" themeConfig;
+-in
 -
 -stdenvNoCC.mkDerivation {
--  pname = "qogir-kde";
--  version = "0-unstable-2024-12-21";
+-  pname = "elegant-sddm";
+-  version = "unstable-2024-02-08";
 -
 -  src = fetchFromGitHub {
--    owner = "vinceliuice";
--    repo = "qogir-kde";
--    rev = "31e7bbf94e905ef40d262d2bc6063156df252470";
--    hash = "sha256-zgXwYmpD31vs2Gyg21m0MdOkwqzSn6V21Kva+nvNeVI=";
+-    owner = "surajmandalcell";
+-    repo = "Elegant-sddm";
+-    rev = "3102e880f46a1b72c929d13cd0a3fb64f973952a";
+-    hash = "sha256-yn0fTYsdZZSOcaYlPCn8BUIWeFIKcTI1oioTWqjYunQ=";
 -  };
 -
--  postPatch = ''
--    patchShebangs install.sh
+-  propagatedBuildInputs = [
+-    qtgraphicaleffects
+-  ];
 -
--    substituteInPlace install.sh \
--      --replace '$HOME/.local' $out \
--      --replace '$HOME/.config' $out/share
--
--    substituteInPlace sddm/*/Main.qml \
--      --replace /usr $out
--  '';
+-  dontWrapQtApps = true;
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/share/plasma/plasmoids
--
--    name= HOME="$TMPDIR" ./install.sh --dest $out/share/themes
--
--    mkdir -p $out/share/sddm/themes
--    cp -a sddm/Qogir $out/share/sddm/themes/
--
+-    mkdir -p "$out/share/sddm/themes"
+-    cp -r Elegant/ "$out/share/sddm/themes/Elegant"
+-  ''
+-  + (lib.optionalString (lib.isAttrs themeConfig) ''
+-    ln -sf ${user-cfg} $out/share/sddm/themes/Elegant/theme.conf.user
+-  '')
+-  + ''
 -    runHook postInstall
 -  '';
 -
--  passthru.updateScript = unstableGitUpdater { };
+-  postFixup = ''
+-    mkdir -p $out/nix-support
 -
--  meta = {
--    description = "Flat Design theme for KDE Plasma desktop";
--    homepage = "https://github.com/vinceliuice/Qogir-kde";
--    license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.all;
--    maintainers = [ lib.maintainers.romildo ];
+-    echo ${qtgraphicaleffects} >> $out/nix-support/propagated-user-env-packages
+-  '';
+-
+-  meta = with lib; {
+-    description = "Sleek and stylish SDDM theme crafted in QML";
+-    homepage = "https://github.com/surajmandalcell/Elegant-sddm";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ GaetanLepage ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61edfb3e85b1..2418debd980b 100644
+index 2418debd980b..73691b798745 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10436,8 +10436,6 @@ with pkgs;
+@@ -9817,8 +9817,6 @@ with pkgs;
  
-   polychromatic = qt6Packages.callPackage ../applications/misc/polychromatic { };
+   libuuid = if stdenv.hostPlatform.isLinux then util-linuxMinimal else null;
  
--  qogir-kde = libsForQt5.callPackage ../data/themes/qogir-kde { };
+-  elegant-sddm = libsForQt5.callPackage ../data/themes/elegant-sddm { };
 -
-   ricochet-refresh = callPackage ../by-name/ri/ricochet-refresh/package.nix {
-     protobuf = protobuf_21; # https://github.com/blueprint-freespeech/ricochet-refresh/issues/178
-   };
+   error-inject = recurseIntoAttrs (callPackages ../os-specific/linux/error-inject { });
+ 
+   ffado = callPackage ../os-specific/linux/ffado { };
