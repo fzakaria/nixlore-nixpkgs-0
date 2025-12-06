@@ -1,15 +1,21 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.219.0 -> 2.221.0
-Date: Sat, 06 Dec 2025 10:07:01 +0000
-Message-ID: <468184.c3619839661@nixpkgs.nixlore.dev>
-In-Reply-To: <468184@nixpkgs.nixlore.dev>
-References: <468184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nixos/virtualisation/podman: fix broken evaluation
+Date: Sat, 06 Dec 2025 10:09:29 +0000
+Message-ID: <468373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468184#issuecomment-3619839661
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #467918.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468373
+base-commit: f208ed4022999e4b7f6f00b2c8ecffe3f902892c
