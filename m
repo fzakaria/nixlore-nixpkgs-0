@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.eve: 2.2.3 -> 2.2.4
-Date: Sat, 06 Dec 2025 07:14:40 +0000
-Message-ID: <468348.patch.76f439074cab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.eve: modernize
+Date: Sat, 06 Dec 2025 07:14:41 +0000
+Message-ID: <468348.patch.2108e161d131@nixpkgs.nixlore.dev>
 In-Reply-To: <468348@nixpkgs.nixlore.dev>
 References: <468348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468348/commits/76f439074cabbac7235be87d88e2a8e03b222c64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468348/commits/2108e161d131a4cbf3bb2f14278ed6a231359ba0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/eve/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/eve/default.nix b/pkgs/development/python-modules/eve/default.nix
-index 87b76bc6a068..e3655990aa0a 100644
+index e3655990aa0a..8e1157597db2 100644
 --- a/pkgs/development/python-modules/eve/default.nix
 +++ b/pkgs/development/python-modules/eve/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "eve";
--  version = "2.2.3";
-+  version = "2.2.4";
+@@ -6,7 +6,6 @@
+   fetchFromGitHub,
+   flask,
+   pymongo,
+-  pythonOlder,
+   setuptools,
+   simplejson,
+ }:
+@@ -16,8 +15,6 @@ buildPythonPackage rec {
+   version = "2.2.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "pyeve";
      repo = "eve";
-     tag = "v${version}";
--    hash = "sha256-SnypLhUGAw3e0KQ2CjP6NHTIypMJdN18zzzYAG14m7Y=";
-+    hash = "sha256-58PYwDzeQMmCLdqJfxp153+/AYNzO4JNzs7llyr7GJc=";
-   };
+@@ -29,7 +26,7 @@ buildPythonPackage rec {
  
-   pythonRelaxDeps = [ "events" ];
+   build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     cerberus
+     events
+     flask
+@@ -45,7 +42,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Open source Python REST API framework designed for human beings";
+     homepage = "https://python-eve.org/";
+-    changelog = "https://github.com/pyeve/eve/blob/v${version}/CHANGES.rst";
++    changelog = "https://github.com/pyeve/eve/blob/${src.tag}/CHANGES.rst";
+     license = licenses.bsd3;
+     maintainers = [ ];
+   };
