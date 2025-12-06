@@ -1,15 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smfh: adopt by upstream team
-Date: Sat, 06 Dec 2025 10:58:56 +0000
-Message-ID: <468360.c3619920097@nixpkgs.nixlore.dev>
-In-Reply-To: <468360@nixpkgs.nixlore.dev>
-References: <468360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netperf: fix build with gcc15
+Date: Sat, 06 Dec 2025 11:05:35 +0000
+Message-ID: <468375.r3547407620@nixpkgs.nixlore.dev>
+In-Reply-To: <468375@nixpkgs.nixlore.dev>
+References: <468375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468360#issuecomment-3619920097
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468375#pullrequestreview-3547407620
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant can you remove me as a maintainer? The creator already maintains it anyways.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
