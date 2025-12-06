@@ -1,15 +1,17 @@
-From: "panicrune" <panicrune@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/radicale: allow setting the user on service.radicale
-Date: Sat, 06 Dec 2025 10:01:38 +0000
-Message-ID: <468049.c3619834422@nixpkgs.nixlore.dev>
-In-Reply-To: <468049@nixpkgs.nixlore.dev>
-References: <468049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {avogadro2,avogadrolibs,molequeue}: migrate to by-name
+Date: Sat, 06 Dec 2025 10:01:42 +0000
+Message-ID: <467984.r3547345644@nixpkgs.nixlore.dev>
+In-Reply-To: <467984@nixpkgs.nixlore.dev>
+References: <467984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468049#issuecomment-3619834422
-X-GitHub-Login: panicrune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467984#pullrequestreview-3547345644
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda (sry if this is a double ping, i was a bit unsure whether the auto notifications work for module maintainer like they do for since thats a thing thats somewhat mentioned in the readme)
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
