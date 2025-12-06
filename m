@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-escpr2: 1.2.35 -> 1.2.36, add update script
-Date: Sat, 06 Dec 2025 16:16:35 +0000
-Message-ID: <462985.c3620645387@nixpkgs.nixlore.dev>
-In-Reply-To: <462985@nixpkgs.nixlore.dev>
-References: <462985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torcheval: 0.0.7 -> 0.0.6
+Date: Sat, 06 Dec 2025 21:21:00 +0000
+Message-ID: <462801.closed.1765056060@nixpkgs.nixlore.dev>
+In-Reply-To: <462801@nixpkgs.nixlore.dev>
+References: <462801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462985#issuecomment-3620645387
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462801
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468462
+Closed without merging.
