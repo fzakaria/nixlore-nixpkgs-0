@@ -1,21 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Manuel_V=C3=B6gele?= <manuel.voegele@rub.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/nextcloud: Fix invalid variable name in nextcloud-config.php
-Date: Sat, 06 Dec 2025 14:00:30 +0000
-Message-ID: <468432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: Fix invalid variable name in nextcloud-config.php
+Date: Sat, 06 Dec 2025 14:00:31 +0000
+Message-ID: <468432.patch.85a8efe9fe7a@nixpkgs.nixlore.dev>
+In-Reply-To: <468432@nixpkgs.nixlore.dev>
+References: <468432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468432/commits/85a8efe9fe7a655f347ebe0aa00f337ae6cc8014
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465660.
+The variable $file does not exist in nix_read_secret_and_decode_json_file.
+This PR updates the code to use the parameter $credential_name instead.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 15d2df41caad12c31bb187cd93e7be8df512e10b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468432
-base-commit: 955f197dcaf6f08e5efca68e08317d0a92688012
+ nixos/modules/services/web-apps/nextcloud.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index f5ffd2c46a81..6e50d5e517a1 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -264,7 +264,7 @@ let
+           $decoded = json_decode(nix_read_secret($credential_name), true);
+ 
+           if (json_last_error() !== JSON_ERROR_NONE) {
+-            error_log(sprintf("Cannot decode %s, because: %s", $file, json_last_error_msg()));
++            error_log(sprintf("Cannot decode %s, because: %s", $credential_name, json_last_error_msg()));
+             exit(1);
+           }
+ 
