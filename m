@@ -1,28 +1,27 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.0.59 -> 2.0.61
-Date: Sat, 06 Dec 2025 19:37:56 +0000
-Message-ID: <468505.c3621032802@nixpkgs.nixlore.dev>
-In-Reply-To: <468505@nixpkgs.nixlore.dev>
-References: <468505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Sat, 06 Dec 2025 19:39:43 +0000
+Message-ID: <468378.rc2595372902@nixpkgs.nixlore.dev>
+In-Reply-To: <468378.patch.dbdb37908f53@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev> <468378.patch.dbdb37908f53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468505#issuecomment-3621032802
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2595372902
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/lib/licenses/operators.nix b/lib/licenses/operators.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    ```
+> +    OR :: AttrSet -> AttrSet -> AttrSet
+> +    ```
+> +
+> +    # Arguments
+> +
+> +    - [base] Possible license to chose from
+> +    - [mod] Other possible license to chose from
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468505`
-Commit: `19864175635088fe39fad19e021597e2d470e240`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Nit: I'd prefer a more descriptive name be used for this parameter and attribute name
