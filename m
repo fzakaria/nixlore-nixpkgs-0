@@ -1,51 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] llvm: make use of compound licenses
-Date: Sat, 06 Dec 2025 10:41:19 +0000
-Message-ID: <468378.patch.baf97485d9bf@nixpkgs.nixlore.dev>
-In-Reply-To: <468378@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metaflow: 2.19.12 -> 2.19.13
+Date: Sat, 06 Dec 2025 10:41:40 +0000
+Message-ID: <468287.merged.1765017700@nixpkgs.nixlore.dev>
+In-Reply-To: <468287@nixpkgs.nixlore.dev>
+References: <468287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378/commits/baf97485d9bfd2255839b5b7d67ca2ce69979383
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468287
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/common-let.nix       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/common/common-let.nix b/pkgs/development/compilers/llvm/common/common-let.nix
-index 84fd098ff3fa..d8b636feac5d 100644
---- a/pkgs/development/compilers/llvm/common/common-let.nix
-+++ b/pkgs/development/compilers/llvm/common/common-let.nix
-@@ -12,19 +12,19 @@ rec {
-   llvm_meta = {
-     license =
-       with lib.licenses;
--      [ ncsa ]
--      ++
--        # Contributions after June 1st, 2024 are only licensed under asl20 and
--        # llvm-exception: https://github.com/llvm/llvm-project/pull/92394
--        lib.optionals (lib.versionAtLeast release_version "19") [
--          asl20
--          llvm-exception
--        ];
-+      # Contributions after June 1st, 2024 are only licensed under asl20 and
-+      # llvm-exception: https://github.com/llvm/llvm-project/pull/92394
-+      if lib.versionAtLeast release_version "19" then
-+        AND [
-+          ncsa
-+          (WITH asl20 llvm-exception)
-+        ]
-+      else
-+        ncsa;
-     teams = [
-       lib.teams.llvm
-       lib.teams.security-review
-     ];
--
-     # See llvm/cmake/config-ix.cmake.
-     platforms =
-       lib.platforms.aarch64
+Merged into master as 19f0d5048010b5a1c9e6d85e75b3108193c291a9.
