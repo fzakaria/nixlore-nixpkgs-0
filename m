@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.hvac: 2.3.0 -> 2.4.0
-Date: Sat, 06 Dec 2025 08:57:05 +0000
-Message-ID: <457662.c3619769218@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 16:35:16 +0000
+Message-ID: <457662.c3620668349@nixpkgs.nixlore.dev>
 In-Reply-To: <457662@nixpkgs.nixlore.dev>
 References: <457662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457662#issuecomment-3619769218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457662#issuecomment-3620668349
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,19 +22,7 @@ Commit: `dedb91b85af26defff9f74a76a7a3cb7a09f2620`
 ---
 ### `x86_64-linux`
 
-  :x: 9 packages failed to build:
-
-- python313Packages.swh-export
-- python313Packages.swh-export.dist
-- python313Packages.swh-journal
-- python313Packages.swh-journal.dist
-- python313Packages.swh-scheduler
-- python313Packages.swh-scheduler.dist
-- python313Packages.swh-storage
-- python313Packages.swh-storage.dist
-- swh
-
-  :white_check_mark: 144 packages built:
+  :white_check_mark: 153 packages built:
 
 - ansible-doctor
 - ansible-doctor.dist
@@ -175,34 +163,17 @@ Commit: `dedb91b85af26defff9f74a76a7a3cb7a09f2620`
 - python313Packages.opentelemetry-instrumentation-celery.dist
 - python313Packages.pytest-celery
 - python313Packages.pytest-celery.dist
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
 - python313Packages.tenant-schemas-celery
 - python313Packages.tenant-schemas-celery.dist
+- swh
 - weblate
 - weblate.dist
 - weblate.static
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.swh-journal
-<pre>        # Retrieve messages
-        consumed_messages = consume_messages(consumer, kafka_prefix, expected_messages)
-
-        releases = dict(consumed_messages[&quot;release&quot;])
-&gt;       assert releases[removed_release_key] is None
-E       AssertionError: assert {&#x27;author&#x27;: {&#x27;email&#x27;: b&#x27;&#x27;, &#x27;fullname&#x27;: b&#x27;foo&#x27;, &#x27;name&#x27;: b&#x27;foo&#x27;}, &#x27;date&#x27;: {&#x27;offset_bytes&#x27;: b&#x27;+0200&#x27;, &#x27;timestamp&#x27;: {&#x27;micro...&#x27;: 1234567890}}, &#x27;id&#x27;: b&#x27;\x80Y\xdcN\x17\xfc\xd0\xe5\x1c\xa3\xbc\xd6\xb8\x0fEw\xd2\x81\xfd\x08&#x27;, &#x27;message&#x27;: b&#x27;foo&#x27;, ...} is None
-
-swh/journal/tests/test_kafka_writer.py:266: AssertionError
----------------------------- Captured stderr setup -----------------------------
-%5|1765010229.053|MOCK|rdkafka#producer-104| [thrd:app]: Mock cluster enabled: original bootstrap.servers and security.protocol ignored and replaced with 127.0.0.1:35667
-=============================== warnings summary ===============================
-../../nix/store/1amh23481gd0d8604d5mlxj3fiba3sg3-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1474
-  /nix/store/1amh23481gd0d8604d5mlxj3fiba3sg3-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1474: PytestConfigWarning: Unknown config option: asyncio_mode
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED swh/journal/tests/test_kafka_writer.py::test_kafka_writer_delete - AssertionError: assert {&#x27;author&#x27;: {&#x27;email&#x27;: b&#x27;&#x27;, &#x27;fullname&#x27;: b&#x27;foo&#x27;, &#x27;name&#x27;: b&#x27;foo&#x27;}, &#x27;date&#x27;: {&#x27;offset_bytes&#x27;: b&#x27;+0200&#x27;, &#x27;timestamp&#x27;: {&#x27;micro...&#x27;: 1234567890}}, &#x27;id&#x27;: b&#x27;\x80Y\xdcN\x17\xfc\xd0\xe5\x1c\xa3\xbc\xd6\xb8\x0fEw\xd2\x81\xfd\x08&#x27;, &#x27;message&#x27;: b&#x27;foo&#x27;, ...} is None
-============= 1 failed, 60 passed, 1 warning in 242.20s (0:04:02) ==============</pre>
