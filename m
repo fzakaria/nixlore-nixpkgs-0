@@ -1,17 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.mypyllant: init at 0.9.9
-Date: Sat, 06 Dec 2025 19:15:51 +0000
-Message-ID: <467747.r3548119300@nixpkgs.nixlore.dev>
-In-Reply-To: <467747@nixpkgs.nixlore.dev>
-References: <467747@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-llvm-cov
+Date: Sat, 06 Dec 2025 19:42:59 +0000
+Message-ID: <467882.closed.1765050179@nixpkgs.nixlore.dev>
+In-Reply-To: <467882@nixpkgs.nixlore.dev>
+References: <467882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747#pullrequestreview-3548119300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467882
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Some comments apply to multiple files.
+Closed.
