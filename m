@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] grafana-loki,promtail: 3.5.8 -> 3.6.2
-Date: Fri, 05 Dec 2025 22:58:07 +0000
-Message-ID: <467232.merged.1764975487@nixpkgs.nixlore.dev>
-In-Reply-To: <467232@nixpkgs.nixlore.dev>
-References: <467232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ao3downloader: 2025.6.1 -> 2025.11.0
+Date: Sat, 06 Dec 2025 03:09:39 +0000
+Message-ID: <467193.r3547060160@nixpkgs.nixlore.dev>
+In-Reply-To: <467193@nixpkgs.nixlore.dev>
+References: <467193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467232
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467193#pullrequestreview-3547060160
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2465cd990893f56322ee5a278f39ac01a676e27d.
+Approved.
+
+Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
