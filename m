@@ -1,15 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numr: init at 0.1.7
-Date: Sat, 06 Dec 2025 13:21:04 +0000
-Message-ID: <466514.merged.1765027264@nixpkgs.nixlore.dev>
-In-Reply-To: <466514@nixpkgs.nixlore.dev>
-References: <466514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babeldoc: init at 0.5.22
+Date: Sat, 06 Dec 2025 13:48:49 +0000
+Message-ID: <466475.rc2594882496@nixpkgs.nixlore.dev>
+In-Reply-To: <466475.patch.f68c665bfbad@nixpkgs.nixlore.dev>
+References: <466475@nixpkgs.nixlore.dev> <466475.patch.f68c665bfbad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466514
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466475#discussion_r2594882496
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ddae7fbebda3acced81133229086d056756ea3e.
+> diff --git a/pkgs/by-name/ba/babeldoc/package.nix b/pkgs/by-name/ba/babeldoc/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    python3Packages.pytestCheckHook
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = "--version";
+> +  versionCheckKeepEnvironment = "HOME";
+> +
+> +  meta = {
+> +    description = "PDF scientific paper translation and bilingual comparison library.";
+
+```suggestion
+    description = "PDF scientific paper translation and bilingual comparison library";
+```
