@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix daemon crash on macOS 26 Beta
-Date: Sat, 06 Dec 2025 11:28:19 +0000
-Message-ID: <468168.c3619972360@nixpkgs.nixlore.dev>
-In-Reply-To: <468168@nixpkgs.nixlore.dev>
-References: <468168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sharkiq: 1.4.3 -> 1.5.0
+Date: Sat, 06 Dec 2025 11:28:28 +0000
+Message-ID: <468367.merged.1765020508@nixpkgs.nixlore.dev>
+In-Reply-To: <468367@nixpkgs.nixlore.dev>
+References: <468367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468168#issuecomment-3619972360
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468367
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure this is about Nixpkgs and not Nix itself?
+Merged into master as 62f6741ea2fcd0ad884565a8d713580fbf25c9c6.
