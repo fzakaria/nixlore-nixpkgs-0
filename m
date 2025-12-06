@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add security.run0 module
-Date: Sat, 06 Dec 2025 03:55:32 +0000
-Message-ID: <468166.rc2594489232@nixpkgs.nixlore.dev>
-In-Reply-To: <468166.patch.9a417f873cd3@nixpkgs.nixlore.dev>
-References: <468166@nixpkgs.nixlore.dev> <468166.patch.9a417f873cd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "libcosmicAppHook: use RUSTFLAGS instead of platform specific flags"
+Date: Sat, 06 Dec 2025 03:56:56 +0000
+Message-ID: <468250.merged.1764993416@nixpkgs.nixlore.dev>
+In-Reply-To: <468250@nixpkgs.nixlore.dev>
+References: <468250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468166#discussion_r2594489232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468250
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +      default = true;
-> +      description = ''
-> +        Whether users of the `wheel` group must
-> +        provide a password to run commands as super user via {command}`run0`.
-> +      '';
-> +    };
-> +
-> +    enableSudoAlias = lib.mkEnableOption "make {command}`sudo` an alias to {command}`run0`.";
-
-Just found our old friend @LordGrimmauld has a solution for this: https://github.com/LordGrimmauld/run0-sudo-shim
+Merged into staging as 6c27d980a90ebf85900f6513995401127c7f9333.
