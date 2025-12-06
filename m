@@ -1,105 +1,133 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] haskell.packages.ghc948.crypton-x509-store: pin to 1.6.11
-Date: Sat, 06 Dec 2025 00:06:33 +0000
-Message-ID: <468267.patch.e77db9339cd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] haskellPackages.cabal2nix-unstable: 2025-11-11 -> 2025-11-20
+Date: Sat, 06 Dec 2025 00:06:34 +0000
+Message-ID: <468267.patch.aad821e16116@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/e77db9339cd042217e05f41ecc044ea5b95daa0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/aad821e1611687a82ab2fe50ccbce8a067d585aa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d884d12701ec15225fd32de761c94167103b764c)
----
- .../configuration-ghc-9.4.x.nix               |  3 ++
- .../configuration-hackage2nix/main.yaml       |  1 +
- .../haskell-modules/hackage-packages.nix      | 47 +++++++++++++++++++
- 3 files changed, 51 insertions(+)
+Also run Nix based test cases of the language-nix test suite.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index fe58bea65f88..4c9eb935a7b2 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -96,6 +96,9 @@ self: super: {
-     ++ drv.testFlags or [ ];
-   }) (doJailbreak super.hpack);
+(cherry picked from commit 5a86e3d6ba68a05c8b8365933006c3cf07cb5704)
+---
+ .../haskell-modules/cabal2nix-unstable/cabal2nix.nix |  6 +++---
+ .../cabal2nix-unstable/distribution-nixpkgs.nix      |  6 +++---
+ .../cabal2nix-unstable/hackage-db.nix                |  6 +++---
+ .../cabal2nix-unstable/language-nix.nix              |  8 +++++---
+ .../haskell-modules/configuration-nix.nix            | 12 ++++++++++++
+ 5 files changed, 26 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
+index dc82033beeef..79a33626af3f 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
+@@ -35,10 +35,10 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "2.20.1-unstable-2025-11-11";
++  version = "2.20.1-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
+   isLibrary = true;
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
+index 00afd0bb28c4..aab109281ebf 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
+@@ -18,10 +18,10 @@
+ }:
+ mkDerivation {
+   pname = "distribution-nixpkgs";
+-  version = "1.7.1.1-unstable-2025-11-11";
++  version = "1.7.1.1-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/distribution-nixpkgs; echo source root reset to $sourceRoot";
+   enableSeparateDataOutput = true;
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
+index 2ad97d7259df..f99b95e475c4 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
+@@ -17,10 +17,10 @@
+ }:
+ mkDerivation {
+   pname = "hackage-db";
+-  version = "2.1.3-unstable-2025-11-11";
++  version = "2.1.3-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/hackage-db; echo source root reset to $sourceRoot";
+   isLibrary = true;
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
+index d0e04dc856ab..2c863d4df1b7 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
+@@ -9,14 +9,15 @@
+   lib,
+   parsec-class,
+   pretty,
++  process,
+   QuickCheck,
+ }:
+ mkDerivation {
+   pname = "language-nix";
+-  version = "2.3.0-unstable-2025-11-11";
++  version = "2.3.0-unstable-2025-11-20";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/a152152295a9fa6698583e84a2b8c7eee1446296.tar.gz";
+-    sha256 = "1jpgzyc360g5snvc5ji6wqfvbsc7siwxvhrwafzzfg762niq0c49";
++    url = "https://github.com/NixOS/cabal2nix/archive/be62a6c198c6fd082cd5660170fa23a709d92c8e.tar.gz";
++    sha256 = "15bfhl0ypnnpgglxc7smppqi3w8w04zi97gh65kk1p6drlg29f47";
+   };
+   postUnpack = "sourceRoot+=/language-nix; echo source root reset to $sourceRoot";
+   libraryHaskellDepends = [
+@@ -33,6 +34,7 @@ mkDerivation {
+     lens
+     parsec-class
+     pretty
++    process
+     QuickCheck
+   ];
+   homepage = "https://github.com/NixOS/cabal2nix/tree/master/language-nix#readme";
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 24d363c906f0..556601dcbd63 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1551,6 +1551,18 @@ builtins.intersectAttrs super {
+     };
+   }) (enableSeparateBinOutput super.cabal2nix-unstable);
  
-+  # Later versions require unix >= 2.8 which is tricky to provide with GHC 9.4
-+  crypton-x509-store = doDistribute self.crypton-x509-store_1_6_11;
++  # Cabal doesn't allow us to properly specify the test dependency
++  # on nix-instantiate(1). Even though we're just evaluating pure code,
++  # it absolutely wants to write to disk.
++  language-nix-unstable = overrideCabal (drv: {
++    testDepends = drv.testDepends or [ ] ++ [ pkgs.nix ];
++    preCheck = ''
++      export TMP_NIX_DIR="$(mktemp -d)"
++      export NIX_STORE_DIR="$TMP_NIX_DIR/store"
++      export NIX_STATE_DIR="$TMP_NIX_DIR/state"
++    '';
++  }) super.language-nix-unstable;
 +
-   # 2022-08-01: Tests are broken on ghc 9.2.4: https://github.com/wz1000/HieDb/issues/46
-   hiedb = dontCheck super.hiedb;
+   # test suite needs local redis daemon
+   nri-redis = dontCheck super.nri-redis;
  
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 8fa57f8401d9..33fcd5134f12 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -58,6 +58,7 @@ extra-packages:
-   - Cabal-syntax == 3.12.*
-   - Cabal-syntax == 3.14.*
-   - Cabal-syntax == 3.16.*              # version required for cabal-install and other packages
-+  - crypton-x509-store < 1.6.12         # 2025-11-22: requires unix >= 2.8 which isn't available for GHC < 9.6
-   - extensions == 0.1.0.1               # 2025-09-21: needed for Cabal 3.10 (fourmolo/ormolu with ghc 9.8)
-   - fourmolu == 0.14.0.0                # 2023-11-13: for ghc-lib-parser 9.6 compat
-   - fourmolu == 0.15.0.0                # 2025-09-21: for ghc-lib-parser 9.8 compat
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c7bf6dd5d6b6..bd7fba9d2863 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -171594,6 +171594,53 @@ self: {
-     }
-   ) { };
- 
-+  crypton-x509-store_1_6_11 = callPackage (
-+    {
-+      mkDerivation,
-+      asn1-encoding,
-+      asn1-types,
-+      base,
-+      bytestring,
-+      containers,
-+      crypton,
-+      crypton-x509,
-+      directory,
-+      filepath,
-+      mtl,
-+      pem,
-+      tasty,
-+      tasty-hunit,
-+    }:
-+    mkDerivation {
-+      pname = "crypton-x509-store";
-+      version = "1.6.11";
-+      sha256 = "07vq7f883cm5krqz2kc0qkh9ks54jknrwdqvfqsk91s12b693a83";
-+      libraryHaskellDepends = [
-+        asn1-encoding
-+        asn1-types
-+        base
-+        bytestring
-+        containers
-+        crypton
-+        crypton-x509
-+        directory
-+        filepath
-+        mtl
-+        pem
-+      ];
-+      testHaskellDepends = [
-+        base
-+        bytestring
-+        crypton-x509
-+        tasty
-+        tasty-hunit
-+      ];
-+      description = "X.509 collection accessing and storing methods";
-+      license = lib.licenses.bsd3;
-+      hydraPlatforms = lib.platforms.none;
-+    }
-+  ) { };
-+
-   crypton-x509-store = callPackage (
-     {
-       mkDerivation,
