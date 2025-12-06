@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgpd: 4.0.0 -> 4.1.0
-Date: Sat, 06 Dec 2025 06:32:43 +0000
-Message-ID: <468339.merged.1765002763@nixpkgs.nixlore.dev>
-In-Reply-To: <468339@nixpkgs.nixlore.dev>
-References: <468339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pantheon updates 2025-12-05
+Date: Sat, 06 Dec 2025 06:34:07 +0000
+Message-ID: <468097.merged.1765002847@nixpkgs.nixlore.dev>
+In-Reply-To: <468097@nixpkgs.nixlore.dev>
+References: <468097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468339
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468097
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf8a9e4a679796dd672644da528299285808705.
+Merged into master as a6f02135971b32595d38f969c324e64093d3dc00.
