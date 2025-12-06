@@ -1,48 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-11-28 -> 0.0.27-unstable-2025-12-01
-Date: Sat, 06 Dec 2025 23:17:06 +0000
-Message-ID: <468486.c3621352892@nixpkgs.nixlore.dev>
-In-Reply-To: <468486@nixpkgs.nixlore.dev>
-References: <468486@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rquickshare
+Date: Sat, 06 Dec 2025 23:20:16 +0000
+Message-ID: <468364.c3621355319@nixpkgs.nixlore.dev>
+In-Reply-To: <468364@nixpkgs.nixlore.dev>
+References: <468364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468486#issuecomment-3621352892
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468364#issuecomment-3621355319
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I guess, the maintainers section needs to be updated. It lists "perchun" which is not a valid GitHub user. It probably should be "PerchunPak" I guess.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468486`
-Commit: `551a378b1a3cd18a41510d9b5aa18c7e8754b7c2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
+AFAIK, no rule says it should be a GitHub username
