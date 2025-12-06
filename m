@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] protols: fix well-known types/imports support
-Date: Sat, 06 Dec 2025 09:54:02 +0000
-Message-ID: <468321.merged.1765014842@nixpkgs.nixlore.dev>
-In-Reply-To: <468321@nixpkgs.nixlore.dev>
-References: <468321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaybg: enable support for jxl images
+Date: Sat, 06 Dec 2025 09:55:58 +0000
+Message-ID: <468153.r3547344126@nixpkgs.nixlore.dev>
+In-Reply-To: <468153@nixpkgs.nixlore.dev>
+References: <468153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468153#pullrequestreview-3547344126
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f208ed4022999e4b7f6f00b2c8ecffe3f902892c.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
