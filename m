@@ -1,29 +1,78 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neowall: init at 0.4.2
+Subject: Re: [PATCH 0/2] [Backport release-25.11] borgbackup: 1.4.2 -> 1.4.3
 Date: Sat, 06 Dec 2025 21:40:53 +0000
-Message-ID: <468526.rc2595546775@nixpkgs.nixlore.dev>
-In-Reply-To: <468526.patch.c7d0ac1d83e4@nixpkgs.nixlore.dev>
-References: <468526@nixpkgs.nixlore.dev> <468526.patch.c7d0ac1d83e4@nixpkgs.nixlore.dev>
+Message-ID: <468535.c3621226011@nixpkgs.nixlore.dev>
+In-Reply-To: <468535@nixpkgs.nixlore.dev>
+References: <468535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468526#discussion_r2595546775
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468535#issuecomment-3621226011
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neowall/package.nix b/pkgs/by-name/ne/neowall/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    libglvnd
-> +    wayland
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    wayland-scanner
-> +    gcc
+## `nixpkgs-review` result
 
-```suggestion
-```
-this is included by stdenv
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468535 --additional-package nixosTests.borgbackup`
+Commit: `99d9866454d4cd96465ab630e2a25c93d1fe3372`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.borgbackup
+
+  :white_check_mark: 19 packages built:
+
+- borgbackup
+- borgbackup.dist
+- borgbackup.doc
+- borgbackup.man
+- borgmatic
+- borgmatic.dist
+- deja-dup
+- emborg (python313Packages.emborg)
+- emborg.dist (python313Packages.emborg.dist)
+- pika-backup
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python312Packages.emborg
+- python312Packages.emborg.dist
+- vorta
+- vorta.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.borgbackup
+
+  :white_check_mark: 19 packages built:
+
+- borgbackup
+- borgbackup.dist
+- borgbackup.doc
+- borgbackup.man
+- borgmatic
+- borgmatic.dist
+- deja-dup
+- emborg (python313Packages.emborg)
+- emborg.dist (python313Packages.emborg.dist)
+- pika-backup
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python312Packages.emborg
+- python312Packages.emborg.dist
+- vorta
+- vorta.dist
+- weblate
+- weblate.dist
+- weblate.static
