@@ -1,15 +1,15 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 1.4.9 -> 1.5.84
-Date: Sat, 06 Dec 2025 12:46:29 +0000
-Message-ID: <468269.c3620191803@nixpkgs.nixlore.dev>
-In-Reply-To: <468269@nixpkgs.nixlore.dev>
-References: <468269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-cloud: 0.1.44 -> 0.1.45
+Date: Sat, 06 Dec 2025 12:49:54 +0000
+Message-ID: <468182.merged.1765025394@nixpkgs.nixlore.dev>
+In-Reply-To: <468182@nixpkgs.nixlore.dev>
+References: <468182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468269#issuecomment-3620191803
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468182
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, I understand now that 1.5.84 is a release candidate. I noticed that I included a separate package update here (#468216). Should I keep this pr open for when 1.6 stable comes out (also removing the pastel update I left) or should I close it? Happy to do whichever you prefer.
+Merged into master as 3834a3089a12fb0422b4ef958cfafc80e4bd2d93.
