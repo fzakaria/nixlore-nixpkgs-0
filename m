@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smokeping: add LWPProtocolHttps dependency
-Date: Sat, 06 Dec 2025 13:43:56 +0000
-Message-ID: <466910.c3620412532@nixpkgs.nixlore.dev>
-In-Reply-To: <466910@nixpkgs.nixlore.dev>
-References: <466910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] cargo-*: start maintaining and migrate to `finalAttrs`
+Date: Sat, 06 Dec 2025 13:44:16 +0000
+Message-ID: <466878.merged.1765028656@nixpkgs.nixlore.dev>
+In-Reply-To: <466878@nixpkgs.nixlore.dev>
+References: <466878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466910#issuecomment-3620412532
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466878
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468424
+Merged into master as 00408c3c8a2c9c6400bcf7bc925020b96139437c.
