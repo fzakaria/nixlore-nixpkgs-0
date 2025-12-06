@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelephense: 1.14.4 -> 1.16.1
-Date: Sat, 06 Dec 2025 20:45:53 +0000
-Message-ID: <463918.c3621098696@nixpkgs.nixlore.dev>
-In-Reply-To: <463918@nixpkgs.nixlore.dev>
-References: <463918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.readabilipy: regenerate lockfile
+Date: Sat, 06 Dec 2025 21:03:11 +0000
+Message-ID: <464008.r3548274812@nixpkgs.nixlore.dev>
+In-Reply-To: <464008@nixpkgs.nixlore.dev>
+References: <464008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463918#issuecomment-3621098696
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464008#pullrequestreview-3548274812
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-463918-to-release-25.11 origin/release-25.11
-cd .worktree/backport-463918-to-release-25.11
-git switch --create backport-463918-to-release-25.11
-git cherry-pick -x 5b00d2d6b262ab0353991fa37c182178ff7c95d0
-```
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464008`
+Commit: `3f840605889576d713f0a9d3633bc12577e83820`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python312Packages.iocsearcher)
+- iocsearcher.dist (python312Packages.iocsearcher.dist)
+- python312Packages.readabilipy
+- python312Packages.readabilipy.dist
+- python313Packages.iocsearcher
+- python313Packages.iocsearcher.dist
+- python313Packages.readabilipy
+- python313Packages.readabilipy.dist
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
