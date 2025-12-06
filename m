@@ -1,242 +1,175 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] tango-icon-theme: move to by-name/
-Date: Sat, 06 Dec 2025 02:25:36 +0000
-Message-ID: <468303.patch.94a8c7e9237e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] beauty-line-icon-theme: move to by-name/
+Date: Sat, 06 Dec 2025 02:25:37 +0000
+Message-ID: <468303.patch.86746f410aad@nixpkgs.nixlore.dev>
 In-Reply-To: <468303@nixpkgs.nixlore.dev>
 References: <468303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/94a8c7e9237e711789d7aaf0d598505405f07783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/86746f410aad672602d2e7c581a4f7b41238af45
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tango-icon-theme/package.nix  | 56 +++++++++++++++++++
- .../ta/tango-icon-theme/rsvg-convert.patch    | 34 +++++++++++
- pkgs/data/icons/tango-icon-theme/default.nix  | 53 ------------------
- .../icons/tango-icon-theme/rsvg-convert.patch | 34 -----------
+ .../be/beauty-line-icon-theme/package.nix     | 63 +++++++++++++++++++
+ .../icons/beauty-line-icon-theme/default.nix  | 63 -------------------
  pkgs/top-level/all-packages.nix               |  4 --
- 5 files changed, 90 insertions(+), 91 deletions(-)
- create mode 100644 pkgs/by-name/ta/tango-icon-theme/package.nix
- create mode 100644 pkgs/by-name/ta/tango-icon-theme/rsvg-convert.patch
- delete mode 100644 pkgs/data/icons/tango-icon-theme/default.nix
- delete mode 100644 pkgs/data/icons/tango-icon-theme/rsvg-convert.patch
+ 3 files changed, 63 insertions(+), 67 deletions(-)
+ create mode 100644 pkgs/by-name/be/beauty-line-icon-theme/package.nix
+ delete mode 100644 pkgs/data/icons/beauty-line-icon-theme/default.nix
 
-diff --git a/pkgs/by-name/ta/tango-icon-theme/package.nix b/pkgs/by-name/ta/tango-icon-theme/package.nix
+diff --git a/pkgs/by-name/be/beauty-line-icon-theme/package.nix b/pkgs/by-name/be/beauty-line-icon-theme/package.nix
 new file mode 100644
-index 000000000000..5e41a3f2b697
+index 000000000000..c92199cd7dc0
 --- /dev/null
-+++ b/pkgs/by-name/ta/tango-icon-theme/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/be/beauty-line-icon-theme/package.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  intltool,
-+  pkg-config,
-+  iconnamingutils,
-+  imagemagick,
-+  librsvg,
-+  gtk3, # any version
++  stdenvNoCC,
++  fetchFromGitLab,
++  gtk3,
 +  gnome-icon-theme,
 +  hicolor-icon-theme,
++  mint-x-icons,
++  pantheon,
++  jdupes,
++  libsForQt5,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tango-icon-theme";
-+  version = "0.8.90";
++stdenvNoCC.mkDerivation {
++  pname = "BeautyLine";
++  version = "2.4";
 +
-+  src = fetchurl {
-+    url = "http://tango.freedesktop.org/releases/tango-icon-theme-${finalAttrs.version}.tar.gz";
-+    sha256 = "13n8cpml71w6zfm2jz5fa7r1z18qlzk4gv07r6n1in2p5l1xi63f";
++  src = fetchFromGitLab {
++    owner = "garuda-linux";
++    repo = "themes-and-settings/artwork/beautyline";
++    rev = "0df6f5df71c19496f9a873f8a52fbb5e84e95b12";
++    hash = "sha256-SsYW4H1qam7kQJ3E4/vHJJOv2E4Pdk3itGncWa6YTqw=";
 +  };
 +
-+  patches = [ ./rsvg-convert.patch ];
-+
 +  nativeBuildInputs = [
-+    pkg-config
-+    intltool
++    jdupes
 +    gtk3
 +  ];
-+  buildInputs = [
-+    iconnamingutils
-+    imagemagick
-+    librsvg
-+  ];
++
++  # ubuntu-mono is also required but missing in ubuntu-themes (please add it if it is packaged at some point)
 +  propagatedBuildInputs = [
++    libsForQt5.breeze-icons
 +    gnome-icon-theme
 +    hicolor-icon-theme
++    mint-x-icons
++    pantheon.elementary-icon-theme
 +  ];
-+  # still missing parent icon themes: cristalsvg
 +
 +  dontDropIconThemeCache = true;
 +
-+  configureFlags = [ "--enable-png-creation" ];
++  dontPatchELF = true;
++  dontRewriteSymlinks = true;
 +
-+  postInstall = ''
-+    gtk-update-icon-cache $out/share/icons/Tango
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/icons/BeautyLine
++    cp -r * $out/share/icons/BeautyLine/
++    gtk-update-icon-cache $out/share/icons/BeautyLine
++
++    jdupes --link-soft --recurse $out/share
++
++    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Basic set of icons";
-+    homepage = "https://tango.freedesktop.org/Tango_Icon_Library";
++    description = "BeautyLine icon theme";
++    homepage = "https://www.gnome-look.org/p/1425426/";
 +    platforms = lib.platforms.linux;
 +    license = lib.licenses.publicDomain;
++    maintainers = with lib.maintainers; [ lwb-2021 ];
 +  };
-+})
-diff --git a/pkgs/by-name/ta/tango-icon-theme/rsvg-convert.patch b/pkgs/by-name/ta/tango-icon-theme/rsvg-convert.patch
-new file mode 100644
-index 000000000000..ee3d00ccf3ed
---- /dev/null
-+++ b/pkgs/by-name/ta/tango-icon-theme/rsvg-convert.patch
-@@ -0,0 +1,34 @@
-+Based on https://build.opensuse.org/package/view_file?file=tango-icon-theme-rsvg-2_35_2.patch&package=tango-icon-theme&project=openSUSE%3A12.2&rev=faf71bf8278d5df6ec8a31726e5b8542
-+
-+diff -ru -x '*~' tango-icon-theme-0.8.90/configure tango-icon-theme-0.8.90-new/configure
-+--- tango-icon-theme-0.8.90/configure	2009-02-26 04:08:00.000000000 +0100
-++++ tango-icon-theme-0.8.90-new/configure	2013-08-15 17:54:24.167065399 +0200
-+@@ -6554,7 +6554,7 @@
-+   enable_large_bitmaps=no
-+ fi
-+    if test "x$enable_large_bitmaps" = "xyes"; then
-+-      svgconvert_prog="rsvg"
-++      svgconvert_prog="rsvg-convert"
-+    else
-+       svgconvert_prog="ksvgtopng"
-+    fi
-+diff -ru -x '*~' tango-icon-theme-0.8.90/svg2png.sh.in tango-icon-theme-0.8.90-new/svg2png.sh.in
-+--- tango-icon-theme-0.8.90/svg2png.sh.in	2007-02-16 21:04:29.000000000 +0100
-++++ tango-icon-theme-0.8.90-new/svg2png.sh.in	2013-08-15 17:54:08.275084837 +0200
-+@@ -9,12 +9,14 @@
-+ 
-+ ICONFILE=`basename ${3}`
-+ ICONNAME=`echo ${ICONFILE} | sed -e "s/.svg//"`
-+-if test `basename $SVGCONVERT` = "rsvg"; then
-++if test `basename $SVGCONVERT` = "rsvg-convert"; then
-+     OPTIONS="-w ${1} -h ${1}"
-++    OUTPUT="-o"
-+ else
-+     OPTIONS="${1} ${1}"
-++    OUTPUT=""
-+ fi
-+ 
-+ echo "${SVGCONVERT} ${OPTIONS} ${3} ${2}/${ICONNAME}.png"
-+-${SVGCONVERT} ${OPTIONS} ${3} ${2}/${ICONNAME}.png
-++${SVGCONVERT} ${OPTIONS} ${3} ${OUTPUT} ${2}/${ICONNAME}.png
-+ 
-diff --git a/pkgs/data/icons/tango-icon-theme/default.nix b/pkgs/data/icons/tango-icon-theme/default.nix
++}
+diff --git a/pkgs/data/icons/beauty-line-icon-theme/default.nix b/pkgs/data/icons/beauty-line-icon-theme/default.nix
 deleted file mode 100644
-index 5d9a4883b7ba..000000000000
---- a/pkgs/data/icons/tango-icon-theme/default.nix
+index af4c09e9adff..000000000000
+--- a/pkgs/data/icons/beauty-line-icon-theme/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchurl,
--  intltool,
--  pkg-config,
--  iconnamingutils,
--  imagemagick,
--  librsvg,
--  gtk, # any version
+-  stdenvNoCC,
+-  fetchFromGitLab,
+-  breeze-icons,
+-  gtk3,
 -  gnome-icon-theme,
 -  hicolor-icon-theme,
+-  mint-x-icons,
+-  pantheon,
+-  jdupes,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "tango-icon-theme";
--  version = "0.8.90";
+-stdenvNoCC.mkDerivation rec {
+-  pname = "BeautyLine";
+-  version = "2.4";
 -
--  src = fetchurl {
--    url = "http://tango.freedesktop.org/releases/tango-icon-theme-${version}.tar.gz";
--    sha256 = "13n8cpml71w6zfm2jz5fa7r1z18qlzk4gv07r6n1in2p5l1xi63f";
+-  src = fetchFromGitLab {
+-    owner = "garuda-linux";
+-    repo = "themes-and-settings/artwork/beautyline";
+-    rev = "0df6f5df71c19496f9a873f8a52fbb5e84e95b12";
+-    hash = "sha256-SsYW4H1qam7kQJ3E4/vHJJOv2E4Pdk3itGncWa6YTqw=";
 -  };
 -
--  patches = [ ./rsvg-convert.patch ];
--
 -  nativeBuildInputs = [
--    pkg-config
--    intltool
+-    jdupes
+-    gtk3
 -  ];
--  buildInputs = [
--    iconnamingutils
--    imagemagick
--    librsvg
--  ];
+-
+-  # ubuntu-mono is also required but missing in ubuntu-themes (please add it if it is packaged at some point)
 -  propagatedBuildInputs = [
+-    breeze-icons
 -    gnome-icon-theme
 -    hicolor-icon-theme
+-    mint-x-icons
+-    pantheon.elementary-icon-theme
 -  ];
--  # still missing parent icon themes: cristalsvg
 -
 -  dontDropIconThemeCache = true;
 -
--  configureFlags = [ "--enable-png-creation" ];
+-  dontPatchELF = true;
+-  dontRewriteSymlinks = true;
 -
--  postInstall = '''${gtk.out}/bin/gtk-update-icon-cache' "$out/share/icons/Tango" '';
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/icons/${pname}
+-    cp -r * $out/share/icons/${pname}/
+-    gtk-update-icon-cache $out/share/icons/${pname}
+-
+-    jdupes --link-soft --recurse $out/share
+-
+-    runHook postInstall
+-  '';
 -
 -  meta = with lib; {
--    description = "Basic set of icons";
--    homepage = "https://tango.freedesktop.org/Tango_Icon_Library";
+-    description = "BeautyLine icon theme";
+-    homepage = "https://www.gnome-look.org/p/1425426/";
 -    platforms = platforms.linux;
--    license = licenses.publicDomain;
+-    license = [ licenses.publicDomain ];
+-    maintainers = with maintainers; [ lwb-2021 ];
 -  };
 -}
-diff --git a/pkgs/data/icons/tango-icon-theme/rsvg-convert.patch b/pkgs/data/icons/tango-icon-theme/rsvg-convert.patch
-deleted file mode 100644
-index ee3d00ccf3ed..000000000000
---- a/pkgs/data/icons/tango-icon-theme/rsvg-convert.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--Based on https://build.opensuse.org/package/view_file?file=tango-icon-theme-rsvg-2_35_2.patch&package=tango-icon-theme&project=openSUSE%3A12.2&rev=faf71bf8278d5df6ec8a31726e5b8542
--
--diff -ru -x '*~' tango-icon-theme-0.8.90/configure tango-icon-theme-0.8.90-new/configure
----- tango-icon-theme-0.8.90/configure	2009-02-26 04:08:00.000000000 +0100
--+++ tango-icon-theme-0.8.90-new/configure	2013-08-15 17:54:24.167065399 +0200
--@@ -6554,7 +6554,7 @@
--   enable_large_bitmaps=no
-- fi
--    if test "x$enable_large_bitmaps" = "xyes"; then
---      svgconvert_prog="rsvg"
--+      svgconvert_prog="rsvg-convert"
--    else
--       svgconvert_prog="ksvgtopng"
--    fi
--diff -ru -x '*~' tango-icon-theme-0.8.90/svg2png.sh.in tango-icon-theme-0.8.90-new/svg2png.sh.in
----- tango-icon-theme-0.8.90/svg2png.sh.in	2007-02-16 21:04:29.000000000 +0100
--+++ tango-icon-theme-0.8.90-new/svg2png.sh.in	2013-08-15 17:54:08.275084837 +0200
--@@ -9,12 +9,14 @@
-- 
-- ICONFILE=`basename ${3}`
-- ICONNAME=`echo ${ICONFILE} | sed -e "s/.svg//"`
---if test `basename $SVGCONVERT` = "rsvg"; then
--+if test `basename $SVGCONVERT` = "rsvg-convert"; then
--     OPTIONS="-w ${1} -h ${1}"
--+    OUTPUT="-o"
-- else
--     OPTIONS="${1} ${1}"
--+    OUTPUT=""
-- fi
-- 
-- echo "${SVGCONVERT} ${OPTIONS} ${3} ${2}/${ICONNAME}.png"
---${SVGCONVERT} ${OPTIONS} ${3} ${2}/${ICONNAME}.png
--+${SVGCONVERT} ${OPTIONS} ${3} ${OUTPUT} ${2}/${ICONNAME}.png
-- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3fceac5dfd79..ecfd17534928 100644
+index ecfd17534928..0aec23c18a1f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10491,10 +10491,6 @@ with pkgs;
-   source-han-serif-vf-otf = sourceHanPackages.serif-vf-otf;
-   source-han-serif-vf-ttf = sourceHanPackages.serif-vf-ttf;
+@@ -1707,10 +1707,6 @@ with pkgs;
  
--  tango-icon-theme = callPackage ../data/icons/tango-icon-theme {
--    gtk = res.gtk2;
+   bat-extras = recurseIntoAttrs (lib.makeScope newScope (import ../tools/misc/bat-extras));
+ 
+-  beauty-line-icon-theme = callPackage ../data/icons/beauty-line-icon-theme {
+-    inherit (plasma5Packages) breeze-icons;
 -  };
 -
-   themes = name: callPackage (../data/misc/themes + ("/" + name + ".nix")) { };
+   beautysh = with python3.pkgs; toPythonApplication beautysh;
  
-   tex-gyre = recurseIntoAttrs (callPackages ../data/fonts/tex-gyre { });
+   inherit (callPackages ../misc/logging/beats/7.x.nix { })
