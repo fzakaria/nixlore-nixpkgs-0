@@ -1,21 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.pdfminer-six: 20250506 -> 20251107
-Date: Sat, 06 Dec 2025 20:57:14 +0000
-Message-ID: <468529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pdfminer-six: 20250506 -> 20251107
+Date: Sat, 06 Dec 2025 20:57:15 +0000
+Message-ID: <468529.patch.31ed1fb4d5fb@nixpkgs.nixlore.dev>
+In-Reply-To: <468529@nixpkgs.nixlore.dev>
+References: <468529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468529/commits/31ed1fb4d5fb18b19b45f734ddafecfb7c6b8d2a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #460222.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 0a99ce25da523daf7fcfff3d89108651a115ea4a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468529
-base-commit: 60a511057b110094129bdfb99f343548b59f0aba
+ pkgs/development/python-modules/pdfminer-six/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pdfminer-six/default.nix b/pkgs/development/python-modules/pdfminer-six/default.nix
+index ea2ad1834ccf..653ad14c40df 100644
+--- a/pkgs/development/python-modules/pdfminer-six/default.nix
++++ b/pkgs/development/python-modules/pdfminer-six/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pdfminer-six";
+-  version = "20250506";
++  version = "20251107";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pdfminer";
+     repo = "pdfminer.six";
+     tag = version;
+-    hash = "sha256-BE/HMl/e1KnkSc2jXU5Du5FMF+rCBv5AJ7a88oFrBgM=";
++    hash = "sha256-PuRxiKL1rLpfdabH3cMywkwBoeImu/yNgEhckLzr0Z4=";
+   };
+ 
+   build-system = [
