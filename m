@@ -1,164 +1,193 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] la-capitaine-icon-theme: move to by-name/
-Date: Sat, 06 Dec 2025 02:25:39 +0000
-Message-ID: <468303.patch.4f309491497e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] qogir-kde: move to by-name/
+Date: Sat, 06 Dec 2025 02:25:40 +0000
+Message-ID: <468303.patch.320b40b9d47d@nixpkgs.nixlore.dev>
 In-Reply-To: <468303@nixpkgs.nixlore.dev>
 References: <468303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/4f309491497e28626bef80e11f2dfddfb5a9ecfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/320b40b9d47d74a796f796f0056fd2254bc2d59a
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../la/la-capitaine-icon-theme/package.nix    | 57 +++++++++++++++++++
- .../icons/la-capitaine-icon-theme/default.nix | 57 -------------------
- pkgs/top-level/all-packages.nix               |  5 --
- 3 files changed, 57 insertions(+), 62 deletions(-)
- create mode 100644 pkgs/by-name/la/la-capitaine-icon-theme/package.nix
- delete mode 100644 pkgs/data/icons/la-capitaine-icon-theme/default.nix
+ pkgs/by-name/qo/qogir-kde/package.nix  | 73 ++++++++++++++++++++++++++
+ pkgs/data/themes/qogir-kde/default.nix | 73 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 -
+ 3 files changed, 73 insertions(+), 75 deletions(-)
+ create mode 100644 pkgs/by-name/qo/qogir-kde/package.nix
+ delete mode 100644 pkgs/data/themes/qogir-kde/default.nix
 
-diff --git a/pkgs/by-name/la/la-capitaine-icon-theme/package.nix b/pkgs/by-name/la/la-capitaine-icon-theme/package.nix
+diff --git a/pkgs/by-name/qo/qogir-kde/package.nix b/pkgs/by-name/qo/qogir-kde/package.nix
 new file mode 100644
-index 000000000000..e3dd010f7098
+index 000000000000..51779fb4346e
 --- /dev/null
-+++ b/pkgs/by-name/la/la-capitaine-icon-theme/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/qo/qogir-kde/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
 +  stdenvNoCC,
 +  fetchFromGitHub,
-+  gnome-icon-theme,
-+  hicolor-icon-theme,
-+  pantheon,
-+  libsForQt5,
++  unstableGitUpdater,
 +}:
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "la-capitaine-icon-theme";
-+  version = "0.6.2";
++# NOTE:
++#
++# In order to use the qogir sddm theme, the packages
++# kdePackages.plasma-desktop and kdePackages.qtsvg should be added to
++# the option services.displayManager.sddm.extraPackages of the sddm
++# module:
++#
++# environment.systemPackages = with pkgs; [
++#   qogir-kde
++# ];
++#
++# services.displayManager.sddm = {
++#     enable = true;
++#     package = pkgs.kdePackages.sddm;
++#     theme = "Qogir";
++#     extraPackages = with pkgs; [
++#       kdePackages.plasma-desktop
++#       kdePackages.qtsvg
++#     ];
++# };
++
++stdenvNoCC.mkDerivation {
++  pname = "qogir-kde";
++  version = "0-unstable-2024-12-21";
 +
 +  src = fetchFromGitHub {
-+    owner = "keeferrourke";
-+    repo = "la-capitaine-icon-theme";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+n+GN5sCcWTyAigtgyudliOTulP7ECoOCYdm01trokU=";
++    owner = "vinceliuice";
++    repo = "qogir-kde";
++    rev = "31e7bbf94e905ef40d262d2bc6063156df252470";
++    hash = "sha256-zgXwYmpD31vs2Gyg21m0MdOkwqzSn6V21Kva+nvNeVI=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    libsForQt5.breeze-icons
-+    pantheon.elementary-icon-theme
-+    gnome-icon-theme
-+    hicolor-icon-theme
-+  ];
-+
-+  dontDropIconThemeCache = true;
-+
 +  postPatch = ''
-+    patchShebangs configure
++    patchShebangs install.sh
 +
-+    substituteInPlace configure \
-+      --replace 'DISTRO=$(format "$(lsb_release -si 2>/dev/null)")' 'DISTRO=nixos'
++    substituteInPlace install.sh \
++      --replace '$HOME/.local' $out \
++      --replace '$HOME/.config' $out/share
++
++    substituteInPlace sddm/*/Main.qml \
++      --replace /usr $out
 +  '';
 +
 +  installPhase = ''
 +    runHook preInstall
-+    mkdir -p $out/share/icons/la-capitaine-icon-theme
-+    cp -a * $out/share/icons/la-capitaine-icon-theme
-+    rm $out/share/icons/la-capitaine-icon-theme/{configure,COPYING,LICENSE,*.md}
-+    cp "$out/share/icons/la-capitaine-icon-theme/places/scalable/"distributor-logo-{archlinux,debian,kubuntu}.svg "$out/share/icons/la-capitaine-icon-theme/apps/scalable/"
++
++    mkdir -p $out/share/plasma/plasmoids
++
++    name= HOME="$TMPDIR" ./install.sh --dest $out/share/themes
++
++    mkdir -p $out/share/sddm/themes
++    cp -a sddm/Qogir $out/share/sddm/themes/
++
 +    runHook postInstall
 +  '';
 +
++  passthru.updateScript = unstableGitUpdater { };
++
 +  meta = {
-+    description = "Icon theme inspired by macOS and Google's Material Design";
-+    homepage = "https://github.com/keeferrourke/la-capitaine-icon-theme";
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      mit
-+    ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ romildo ];
++    description = "Flat Design theme for KDE Plasma desktop";
++    homepage = "https://github.com/vinceliuice/Qogir-kde";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.romildo ];
 +  };
-+})
-diff --git a/pkgs/data/icons/la-capitaine-icon-theme/default.nix b/pkgs/data/icons/la-capitaine-icon-theme/default.nix
++}
+diff --git a/pkgs/data/themes/qogir-kde/default.nix b/pkgs/data/themes/qogir-kde/default.nix
 deleted file mode 100644
-index bf0df6858f0c..000000000000
---- a/pkgs/data/icons/la-capitaine-icon-theme/default.nix
+index 51779fb4346e..000000000000
+--- a/pkgs/data/themes/qogir-kde/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
 -  lib,
 -  stdenvNoCC,
 -  fetchFromGitHub,
--  breeze-icons,
--  elementary-icon-theme,
--  gnome-icon-theme,
--  hicolor-icon-theme,
+-  unstableGitUpdater,
 -}:
 -
--stdenvNoCC.mkDerivation rec {
--  pname = "la-capitaine-icon-theme";
--  version = "0.6.2";
+-# NOTE:
+-#
+-# In order to use the qogir sddm theme, the packages
+-# kdePackages.plasma-desktop and kdePackages.qtsvg should be added to
+-# the option services.displayManager.sddm.extraPackages of the sddm
+-# module:
+-#
+-# environment.systemPackages = with pkgs; [
+-#   qogir-kde
+-# ];
+-#
+-# services.displayManager.sddm = {
+-#     enable = true;
+-#     package = pkgs.kdePackages.sddm;
+-#     theme = "Qogir";
+-#     extraPackages = with pkgs; [
+-#       kdePackages.plasma-desktop
+-#       kdePackages.qtsvg
+-#     ];
+-# };
+-
+-stdenvNoCC.mkDerivation {
+-  pname = "qogir-kde";
+-  version = "0-unstable-2024-12-21";
 -
 -  src = fetchFromGitHub {
--    owner = "keeferrourke";
--    repo = "la-capitaine-icon-theme";
--    tag = "v${version}";
--    hash = "sha256-+n+GN5sCcWTyAigtgyudliOTulP7ECoOCYdm01trokU=";
+-    owner = "vinceliuice";
+-    repo = "qogir-kde";
+-    rev = "31e7bbf94e905ef40d262d2bc6063156df252470";
+-    hash = "sha256-zgXwYmpD31vs2Gyg21m0MdOkwqzSn6V21Kva+nvNeVI=";
 -  };
 -
--  propagatedBuildInputs = [
--    breeze-icons
--    elementary-icon-theme
--    gnome-icon-theme
--    hicolor-icon-theme
--  ];
--
--  dontDropIconThemeCache = true;
--
 -  postPatch = ''
--    patchShebangs configure
+-    patchShebangs install.sh
 -
--    substituteInPlace configure \
--      --replace 'DISTRO=$(format "$(lsb_release -si 2>/dev/null)")' 'DISTRO=nixos'
+-    substituteInPlace install.sh \
+-      --replace '$HOME/.local' $out \
+-      --replace '$HOME/.config' $out/share
+-
+-    substituteInPlace sddm/*/Main.qml \
+-      --replace /usr $out
 -  '';
 -
 -  installPhase = ''
 -    runHook preInstall
--    mkdir -p $out/share/icons/$pname
--    cp -a * $out/share/icons/$pname
--    rm $out/share/icons/$pname/{configure,COPYING,LICENSE,*.md}
--    cp "$out/share/icons/$pname/places/scalable/"distributor-logo-{archlinux,debian,kubuntu}.svg "$out/share/icons/$pname/apps/scalable/"
+-
+-    mkdir -p $out/share/plasma/plasmoids
+-
+-    name= HOME="$TMPDIR" ./install.sh --dest $out/share/themes
+-
+-    mkdir -p $out/share/sddm/themes
+-    cp -a sddm/Qogir $out/share/sddm/themes/
+-
 -    runHook postInstall
 -  '';
 -
--  meta = with lib; {
--    description = "Icon theme inspired by macOS and Google's Material Design";
--    homepage = "https://github.com/keeferrourke/la-capitaine-icon-theme";
--    license = with licenses; [
--      gpl3Plus
--      mit
--    ];
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ romildo ];
+-  passthru.updateScript = unstableGitUpdater { };
+-
+-  meta = {
+-    description = "Flat Design theme for KDE Plasma desktop";
+-    homepage = "https://github.com/vinceliuice/Qogir-kde";
+-    license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.all;
+-    maintainers = [ lib.maintainers.romildo ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b757354a103..61edfb3e85b1 100644
+index 61edfb3e85b1..2418debd980b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10377,11 +10377,6 @@ with pkgs;
-     kdePackages.callPackage ../data/themes/kwin-decorations/kde-rounded-corners
-       { };
+@@ -10436,8 +10436,6 @@ with pkgs;
  
--  la-capitaine-icon-theme = callPackage ../data/icons/la-capitaine-icon-theme {
--    inherit (plasma5Packages) breeze-icons;
--    inherit (pantheon) elementary-icon-theme;
--  };
+   polychromatic = qt6Packages.callPackage ../applications/misc/polychromatic { };
+ 
+-  qogir-kde = libsForQt5.callPackage ../data/themes/qogir-kde { };
 -
-   inherit (callPackages ../data/fonts/liberation-fonts { })
-     liberation_ttf_v1
-     liberation_ttf_v2
+   ricochet-refresh = callPackage ../by-name/ri/ricochet-refresh/package.nix {
+     protobuf = protobuf_21; # https://github.com/blueprint-freespeech/ricochet-refresh/issues/178
+   };
