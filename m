@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evince: fix build with gcc15
-Date: Sat, 06 Dec 2025 13:40:30 +0000
-Message-ID: <467386.merged.1765028430@nixpkgs.nixlore.dev>
-In-Reply-To: <467386@nixpkgs.nixlore.dev>
-References: <467386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: fix wlanInterfaces udev rule
+Date: Sat, 06 Dec 2025 13:59:01 +0000
+Message-ID: <467088.c3620429093@nixpkgs.nixlore.dev>
+In-Reply-To: <467088@nixpkgs.nixlore.dev>
+References: <467088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467386
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467088#issuecomment-3620429093
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da4ef7a8711314be8715a4b2575646bc294fe56c.
+I was waiting for some feedback, but I guess it's safe to merge now.
