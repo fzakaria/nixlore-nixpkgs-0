@@ -1,53 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.volkswagencarnet: 5.2.3 -> 5.2.7
-Date: Sat, 06 Dec 2025 16:28:01 +0000
-Message-ID: <468464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.volkswagencarnet: 5.2.2 -> 5.2.7
+Date: Sat, 06 Dec 2025 16:28:02 +0000
+Message-ID: <468464.patch.afcdc3394b74@nixpkgs.nixlore.dev>
+In-Reply-To: <468464@nixpkgs.nixlore.dev>
+References: <468464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468464/commits/afcdc3394b74509e2f41c92ed97efead69fdfed0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/robinostlund/volkswagencarnet/compare/v5.2.2...v5.2.7
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/robinostlund/volkswagencarnet/releases/tag/v5.2.7
 ---
+ pkgs/development/python-modules/volkswagencarnet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468464
-base-commit: feba3849f0e9c29272da2f8e6dd5a55df3617e2c
+diff --git a/pkgs/development/python-modules/volkswagencarnet/default.nix b/pkgs/development/python-modules/volkswagencarnet/default.nix
+index ffce66c26032..a2ddb46b8fcd 100644
+--- a/pkgs/development/python-modules/volkswagencarnet/default.nix
++++ b/pkgs/development/python-modules/volkswagencarnet/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "volkswagencarnet";
+-  version = "5.2.2";
++  version = "5.2.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "robinostlund";
+     repo = "volkswagencarnet";
+     tag = "v${version}";
+-    hash = "sha256-5oVzj4+odmarDlBr7R5HWs9d4UEql/fxiDM9WABU4c8=";
++    hash = "sha256-PHG+gLuAatf9bIMCJ6SEWuZocq+nP6IS9bh20r1n0Do=";
+   };
+ 
+   postPatch = ''
