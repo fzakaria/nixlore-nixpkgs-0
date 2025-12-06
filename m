@@ -1,39 +1,32 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] haskellPackages.text-icu: disable homebrew flag on darwin
-Date: Sat, 06 Dec 2025 00:06:28 +0000
-Message-ID: <468267.patch.3912124f4a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] git-annex: update sha256 for 10.20251029
+Date: Sat, 06 Dec 2025 00:06:29 +0000
+Message-ID: <468267.patch.89d6d084bb99@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/3912124f4a93b34bea29bb68a2b0aface924b75f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/89d6d084bb99578dc263e5a626a7caddc360aace
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default text-icu sets homebrew=true. This can cause a nix build
-of text-icu to accidentally link the homebrew icu. It can also
-cause "doesn't work on my machine" issues when an old homebrew version
-with icu is installed on a mac and is accidentally picked up.
-
-(cherry picked from commit 9d8a1fff7dc251d75c75ca236dbb40b31b7fe230)
+(cherry picked from commit 3e6951eeac20cd5ce59f9e5231f0ae4f59a044e8)
 ---
- pkgs/development/haskell-modules/configuration-darwin.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 7751c7bacf00..9ea2dc2c4b2d 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -398,6 +398,10 @@ self: super:
-       '';
-     }) super.rio;
- 
-+    # Don't use homebrew icu on macOS
-+    # https://github.com/NixOS/nixpkgs/issues/462046
-+    text-icu = disableCabalFlag "homebrew" super.text-icu;
-+
-     # https://github.com/haskell-crypto/cryptonite/issues/360
-     cryptonite = appendPatch ./patches/cryptonite-remove-argon2.patch super.cryptonite;
- 
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 74367ff8ea7e..949cbc977e0b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -601,7 +601,7 @@ with haskellLib;
+           name = "git-annex-${super.git-annex.version}-src";
+           url = "git://git-annex.branchable.com/";
+           rev = "refs/tags/" + super.git-annex.version;
+-          sha256 = "sha256-HkUrc9T8qpGsONIuM7ciKbx4vuJTOLFNxneIPte0wv4=";
++          sha256 = "sha256-hDbwkpu7qpJZmLNe/rF4eOewLrozo/qpCjFEczZv9S4=";
+           # delete android and Android directories which cause issues on
+           # darwin (case insensitive directory). Since we don't need them
+           # during the build process, we can delete it to prevent a hash
