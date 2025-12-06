@@ -1,31 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] Revert "curl: enable c-ares"
-Date: Sat, 06 Dec 2025 00:05:40 +0000
-Message-ID: <468267.patch.011606806d87@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] Merge master into staging-next-25.11
+Date: Sat, 06 Dec 2025 00:05:41 +0000
+Message-ID: <468267.patch.48bba6121bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/011606806d876cdfd69df754de9825e2ef92325d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/48bba6121bb8017d586e3fb8fe1e915661d7a0d6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1af2b4e3f8c17631ec9fb7471f4eb1ab0026535b)
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86d71f4f5547..79974f635f92 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2519,7 +2519,6 @@ with pkgs;
-       pslSupport = true;
-       zstdSupport = true;
-       http3Support = true;
--      c-aresSupport = true;
-     }
-     // lib.optionalAttrs (!stdenv.hostPlatform.isStatic) {
-       brotliSupport = true;
+[nixlore: commit 48bba6121bb8017d586e3fb8fe1e915661d7a0d6 is a merge and has no patch of its own.]
