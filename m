@@ -1,15 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neowall: init at 0.4.2
-Date: Sat, 06 Dec 2025 21:41:52 +0000
-Message-ID: <468526.r3548398973@nixpkgs.nixlore.dev>
-In-Reply-To: <468526@nixpkgs.nixlore.dev>
-References: <468526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Sat, 06 Dec 2025 21:42:17 +0000
+Message-ID: <468378.rc2595550744@nixpkgs.nixlore.dev>
+In-Reply-To: <468378.rc2595362700@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev> <468378.rc2595362700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468526#pullrequestreview-3548398973
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2595550744
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -21,6 +21,7 @@ let
+>          deprecated
+>          redistributable
+>          ;
+> +      type = "simple";
+
+I thought that was `__type`?
