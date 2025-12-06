@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.peft: 0.17.1 -> 0.18.0
-Date: Sat, 06 Dec 2025 15:08:29 +0000
-Message-ID: <466421.merged.1765033709@nixpkgs.nixlore.dev>
-In-Reply-To: <466421@nixpkgs.nixlore.dev>
-References: <466421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plasma6: fix fingerprint unlocking
+Date: Sat, 06 Dec 2025 15:23:33 +0000
+Message-ID: <466094.c3620579354@nixpkgs.nixlore.dev>
+In-Reply-To: <466094@nixpkgs.nixlore.dev>
+References: <466094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466094#issuecomment-3620579354
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cd69c975a499834209c71c273214591b2a26ab7.
+Ughhhh. Yeah. God I hate PAM. Also probably need to do the same for kde-smartcard then...
