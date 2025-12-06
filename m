@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacsPackages.manualPackages: update on 2025-12-06
+Subject: Re: [PATCH 0/1] libretro.atari800: 0-unstable-2024-10-31 -> 0-unstable-2025-12-04
 Date: Sat, 06 Dec 2025 19:01:20 +0000
-Message-ID: <468382.rc2595302439@nixpkgs.nixlore.dev>
-In-Reply-To: <468382.patch.1fe23b03ce4a@nixpkgs.nixlore.dev>
-References: <468382@nixpkgs.nixlore.dev> <468382.patch.1fe23b03ce4a@nixpkgs.nixlore.dev>
+Message-ID: <468406.r3548105191@nixpkgs.nixlore.dev>
+In-Reply-To: <468406@nixpkgs.nixlore.dev>
+References: <468406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468382#discussion_r2595302439
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468406#pullrequestreview-3548105191
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/notdeft-xapian-program.diff b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/notdeft-xapian-program.diff
-> @@ -0,0 +1,23 @@
-> [...]
-> +-	        (locate-library "notdeft-xapian.el")))))
-> +-    (when (and dir (file-directory-p dir))
-> +-      (cl-some (lambda (cand)
-> +-                 (let ((exe (expand-file-name cand dir)))
-> +-                   (when (file-executable-p exe)
-> +-                     exe)))
-> +-               '("notdeft-xapian" "notdeft-xapian.exe"))))
-> ++(defcustom notdeft-xapian-program "notdeft-xapian"
+Approved.
 
-using relative path, as the package will get added to Emacs' `exec-path` anyway
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
