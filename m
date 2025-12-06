@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.atari800: 0-unstable-2024-10-31 -> 0-unstable-2025-12-04
-Date: Sat, 06 Dec 2025 19:01:20 +0000
-Message-ID: <468406.r3548105191@nixpkgs.nixlore.dev>
-In-Reply-To: <468406@nixpkgs.nixlore.dev>
-References: <468406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2025.11.16 -> 2025.12.06
+Date: Sat, 06 Dec 2025 19:01:24 +0000
+Message-ID: <468315.r3548105219@nixpkgs.nixlore.dev>
+In-Reply-To: <468315@nixpkgs.nixlore.dev>
+References: <468315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468406#pullrequestreview-3548105191
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468315#pullrequestreview-3548105219
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Upstream is using dotnet 10 now
