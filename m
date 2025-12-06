@@ -1,17 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] cygwin.w32api: unset meta.broken
-Date: Sat, 06 Dec 2025 00:05:05 +0000
-Message-ID: <468240.r3546762361@nixpkgs.nixlore.dev>
-In-Reply-To: <468240@nixpkgs.nixlore.dev>
-References: <468240@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-25.11 iteration 1 - 2025-12-06
+Date: Sat, 06 Dec 2025 00:05:34 +0000
+Message-ID: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468240#pullrequestreview-3546762361
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+##### Helpful links
 
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/darwin-tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-25.11-small/tested#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-25.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-25.11: none :-) though you might consider https://github.com/NixOS/nixpkgs/pull/457894 a parent iteration
+
+##### Important breakages
+_nothing so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468267
+base-commit: 10bfcd9c4bdd7287bbbcfeee57e5806f168fedc3
