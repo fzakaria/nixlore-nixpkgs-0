@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] victoria{logs,metrics,traces}: Run tests from passthru for victoriametrics stacks
-Date: Sat, 06 Dec 2025 12:38:37 +0000
-Message-ID: <467252.c3620162416@nixpkgs.nixlore.dev>
-In-Reply-To: <467252@nixpkgs.nixlore.dev>
-References: <467252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: fix build with gcc15
+Date: Sat, 06 Dec 2025 13:40:30 +0000
+Message-ID: <467386.merged.1765028430@nixpkgs.nixlore.dev>
+In-Reply-To: <467386@nixpkgs.nixlore.dev>
+References: <467386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467252#issuecomment-3620162416
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467386
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468401
+Merged into master as da4ef7a8711314be8715a4b2575646bc294fe56c.
