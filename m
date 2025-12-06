@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd: fix openmsx hash
-Date: Sat, 06 Dec 2025 11:59:46 +0000
-Message-ID: <468390.patch.4a2ccd2b53c2@nixpkgs.nixlore.dev>
-In-Reply-To: <468390@nixpkgs.nixlore.dev>
-References: <468390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: 2025.12.0 -> 2025.12.1
+Date: Sat, 06 Dec 2025 11:59:49 +0000
+Message-ID: <468272.merged.1765022389@nixpkgs.nixlore.dev>
+In-Reply-To: <468272@nixpkgs.nixlore.dev>
+References: <468272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468390/commits/4a2ccd2b53c20ca0724682a7c10f9a1a98d1bc7b
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468272
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
-index 4a81ab7314be..e260175e7af8 100644
---- a/pkgs/games/openttd/default.nix
-+++ b/pkgs/games/openttd/default.nix
-@@ -50,7 +50,7 @@ let
- 
-   openmsx = fetchzip {
-     url = "https://cdn.openttd.org/openmsx-releases/0.4.2/openmsx-0.4.2-all.zip";
--    hash = "sha256-Cgrg2m+uTODFg39mKgX+hE8atV7v5bVyZd716vSZB8M=";
-+    hash = "sha256-ysNFIvo7iaLN8XoaeZuZQFLpBZlYUDLDg7rH6TabaHY=";
-   };
- 
-   # OpenTTD builds and uses some of its own tools during the build and we need those to be available for cross-compilation.
+Merged into master as 7bc9ef16a5d377e24dd1269b04d768cf9a748f37.
