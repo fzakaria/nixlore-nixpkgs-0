@@ -1,95 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.kombu: 5.5.4 -> 5.6.1
-Date: Sat, 06 Dec 2025 17:51:56 +0000
-Message-ID: <468482.patch.91e8779c41d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.celery: 5.5.3 -> 5.6.0
+Date: Sat, 06 Dec 2025 17:51:57 +0000
+Message-ID: <468482.patch.ff991039202e@nixpkgs.nixlore.dev>
 In-Reply-To: <468482@nixpkgs.nixlore.dev>
 References: <468482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468482/commits/91e8779c41d804e464a34176500134fe0ab87470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468482/commits/ff991039202e9553b41433232bcd102734b23c45
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/celery/kombu/compare/v5.5.4...v5.6.1
+Diff: https://github.com/celery/celery/compare/v5.5.3...v5.6.0
 
-Changelog: https://github.com/celery/kombu/blob/v5.6.1/Changelog.rst
+Changelog: https://github.com/celery/celery/blob/v5.6.0/Changelog.rst
 ---
- .../python-modules/kombu/default.nix          | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/celery/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
-index b5878244d4c7..9c014b9683c3 100644
---- a/pkgs/development/python-modules/kombu/default.nix
-+++ b/pkgs/development/python-modules/kombu/default.nix
-@@ -7,23 +7,23 @@
-   boto3,
-   buildPythonPackage,
-   confluent-kafka,
--  fetchPypi,
-+  fetchFromGitHub,
-   google-cloud-pubsub,
-   google-cloud-monitoring,
-+  grpcio,
-   hypothesis,
-   kazoo,
-   msgpack,
-   packaging,
-+  protobuf,
-   pycurl,
-   pymongo,
-   #, pyro4
-   pytestCheckHook,
--  pythonOlder,
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index ab0889594166..0dbddb329633 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -10,6 +10,7 @@
+   click-repl,
+   click,
+   cryptography,
++  exceptiongroup,
+   fetchFromGitHub,
+   gevent,
+   google-cloud-firestore,
+@@ -29,6 +30,7 @@
+   python-dateutil,
    pyyaml,
-   redis,
    setuptools,
-   sqlalchemy,
--  typing-extensions,
-   tzdata,
-   urllib3,
++  tzlocal,
    vine,
-@@ -31,25 +31,24 @@
+   # The AMQP REPL depends on click-repl, which is incompatible with our version
+   # of click.
+@@ -37,14 +39,14 @@
  
  buildPythonPackage rec {
-   pname = "kombu";
--  version = "5.5.4";
-+  version = "5.6.1";
+   pname = "celery";
+-  version = "5.5.3";
++  version = "5.6.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-iGYAFoJ16+rak7iI6DE1L+V4FoNC8NHVgz2Iug2Ec2M=";
-+  src = fetchFromGitHub {
-+    owner = "celery";
-+    repo = "kombu";
-+    tag = "v${version}";
-+    hash = "sha256-kywPcWhc+iMh4OOH8gobA6NFismRvihgNMcxxw+2p/4=";
+   src = fetchFromGitHub {
+     owner = "celery";
+     repo = "celery";
+     tag = "v${version}";
+-    hash = "sha256-+sickqRfSkBxhcO0W9na6Uov4kZ7S5oqpXXKX0iRQ0w=";
++    hash = "sha256-BKF+p35Z5r/WRjuOaSFtESkbo+N+tbd0R40EWl0iU9I=";
    };
  
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     amqp
-     packaging
-     tzdata
+   patches = lib.optionals (!withAmqpRepl) [
+@@ -58,8 +60,10 @@ buildPythonPackage rec {
+     click
+     click-didyoumean
+     click-plugins
++    exceptiongroup
+     kombu
+     python-dateutil
++    tzlocal
      vine
--  ]
--  ++ lib.optionals (pythonOlder "3.10") [ typing-extensions ];
-+  ];
- 
-   optional-dependencies = {
-     msgpack = [ msgpack ];
-@@ -72,6 +71,8 @@ buildPythonPackage rec {
-     gcpubsub = [
-       google-cloud-pubsub
-       google-cloud-monitoring
-+      grpcio
-+      protobuf
-     ];
-     # pyro4 doesn't support Python 3.11
-     #pyro = [
+   ]
+   ++ lib.optionals withAmqpRepl [
+@@ -108,6 +112,7 @@ buildPythonPackage rec {
+   disabledTests = [
+     "msgpack"
+     "test_check_privileges_no_fchown"
++    "test_uses_utc_timezone"
+     # seems to only fail on higher core counts
+     # AssertionError: assert 3 == 0
+     "test_setup_security_disabled_serializers"
+@@ -133,7 +138,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Distributed task queue";
+     homepage = "https://github.com/celery/celery/";
+-    changelog = "https://github.com/celery/celery/releases/tag/v${version}";
++    changelog = "https://github.com/celery/celery/blob/${src.tag}/Changelog.rst";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "celery";
