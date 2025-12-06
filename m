@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-rom-manager: 2.5.30 -> 2.5.33
-Date: Sat, 06 Dec 2025 02:28:26 +0000
-Message-ID: <468304.patch.099071889fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <468304@nixpkgs.nixlore.dev>
-References: <468304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 2.15.0 -> 2.15.1
+Date: Sat, 06 Dec 2025 02:34:51 +0000
+Message-ID: <468295.c3619345673@nixpkgs.nixlore.dev>
+In-Reply-To: <468295@nixpkgs.nixlore.dev>
+References: <468295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468304/commits/099071889fd4be8301bbc671e8ccd115fc401258
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468295#issuecomment-3619345673
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam-rom-manager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/steam-rom-manager/package.nix b/pkgs/by-name/st/steam-rom-manager/package.nix
-index 8859854f64d0..2cad0592feec 100644
---- a/pkgs/by-name/st/steam-rom-manager/package.nix
-+++ b/pkgs/by-name/st/steam-rom-manager/package.nix
-@@ -6,11 +6,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "steam-rom-manager";
--  version = "2.5.30";
-+  version = "2.5.33";
- 
-   src = fetchurl {
-     url = "https://github.com/SteamGridDB/steam-rom-manager/releases/download/v${version}/Steam-ROM-Manager-${version}.AppImage";
--    sha256 = "sha256-2prpPNgB8EYrswYc98RRrQtHc/s9asbtACRCDyyGQqg=";
-+    sha256 = "sha256-gaE19+z7pOr55b4Ub+ynxtAlFxmF+n3LkY8SDvfgc6o=";
-   };
- 
-   extraInstallCommands =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468295`
+Commit: `819948e8c5719ba3abb862561b9842095d41e249`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bruno
+- bruno-cli
