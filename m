@@ -1,27 +1,45 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libblake3: fix cygwin build
-Date: Sat, 06 Dec 2025 22:31:23 +0000
-Message-ID: <468273.rc2595632062@nixpkgs.nixlore.dev>
-In-Reply-To: <468273.patch.9b2447713a60@nixpkgs.nixlore.dev>
-References: <468273@nixpkgs.nixlore.dev> <468273.patch.9b2447713a60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: init at 0.4.2
+Date: Sat, 06 Dec 2025 22:32:44 +0000
+Message-ID: <468526.c3621305665@nixpkgs.nixlore.dev>
+In-Reply-To: <468526@nixpkgs.nixlore.dev>
+References: <468526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468273#discussion_r2595632062
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468526#issuecomment-3621305665
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-> @@ -40,6 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isCygwin ''
-> +    substituteInPlace \
-> +      blake3_impl.h \
-> +      blake3_dispatch.c \
-> +      --replace-fail 'defined(_WIN32)' '(defined(_WIN32) || defined(__CYGWIN__))'
-> +  '';
+## `nixpkgs-review` result
 
-@silvanshade has helped upstream things to blake3 and tbb before, so we should attempt a PR in parallel,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468526`
+Commit: [`3971278d11f2bd87adcb37c64ae7038ed3bac387`](https://github.com/NixOS/nixpkgs/commit/3971278d11f2bd87adcb37c64ae7038ed3bac387) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3971278d11f2bd87adcb37c64ae7038ed3bac387..pull/468526/head))
+Merge: [`c1320cd4df888bc789bf34bf05a3b2894261dda5`](https://github.com/NixOS/nixpkgs/commit/c1320cd4df888bc789bf34bf05a3b2894261dda5)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/19995069336
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
