@@ -1,39 +1,39 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] emacsPackages.manualPackages.elpaca: 0-unstable-2025-02-16 -> 0-unstable-2025-11-06
-Date: Sat, 06 Dec 2025 11:27:53 +0000
-Message-ID: <468382.patch.899609aff5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] emacsPackages.manualPackages.git-undo: 0-unstable-2022-08-07 -> 0-unstable-2025-09-22
+Date: Sat, 06 Dec 2025 11:27:54 +0000
+Message-ID: <468382.patch.1c03cb6920e6@nixpkgs.nixlore.dev>
 In-Reply-To: <468382@nixpkgs.nixlore.dev>
 References: <468382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468382/commits/899609aff5d86e8556746b8a01e764b708ebdbce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468382/commits/1c03cb6920e67b031b7c93e58b56f6ea2038920f
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/manual-packages/elpaca/default.nix | 6 +++---
+ .../elisp-packages/manual-packages/git-undo/package.nix     | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
-index 478fe166650f..4dd5c321e9bc 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/package.nix
+index b1a490fb2c9b..92462f083407 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/package.nix
+@@ -7,13 +7,13 @@
  
  melpaBuild {
-   pname = "elpaca";
--  version = "0-unstable-2025-02-16";
-+  version = "0-unstable-2025-11-06";
+   pname = "git-undo";
+-  version = "0-unstable-2022-08-07";
++  version = "0-unstable-2025-09-22";
  
    src = fetchFromGitHub {
-     owner = "progfolio";
-     repo = "elpaca";
--    rev = "07b3a653e2411f4d4b5902af1c9b3f159e07bec5";
--    hash = "sha256-+YJX2BJxH3D5u7YC/yJskZu0F4Nlat3ZROe+RCZGq9w=";
-+    rev = "b5ef5f19ac1224853234c9acdac0ec9ea1c440a1";
-+    hash = "sha256-EZ9emYTweRZzMKxZu9nbAaGgE2tInaL7KCKvJ5TaD0g=";
+     owner = "jwiegley";
+     repo = "git-undo-el";
+-    rev = "3d9c95fc40a362eae4b88e20ee21212d234a9ee6";
+-    hash = "sha256-xwVCAdxnIRHrFNWvtlM3u6CShsUiGgl1CiBTsp2x7IM=";
++    rev = "1e94d2dad39ffa168005dee182dde5694416d9c9";
++    hash = "sha256-EppewewNPWVbQN76LVoebtKu+FOFCnWDhDeUognPmAo=";
    };
  
-   nativeBuildInputs = [ git ];
+   passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
