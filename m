@@ -1,17 +1,20 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stringzilla: 4.3.0 -> 4.4.2
-Date: Sat, 06 Dec 2025 17:53:00 +0000
-Message-ID: <468477.r3547999093@nixpkgs.nixlore.dev>
-In-Reply-To: <468477@nixpkgs.nixlore.dev>
-References: <468477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] komikku: 1.95.0 -> 1.96.0
+Date: Sat, 06 Dec 2025 17:53:44 +0000
+Message-ID: <468460.c3620824535@nixpkgs.nixlore.dev>
+In-Reply-To: <468460@nixpkgs.nixlore.dev>
+References: <468460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468477#pullrequestreview-3547999093
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468460#issuecomment-3620824535
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+is this expected ? 
 
-Reviewed-by: aciceri <aciceri@users.noreply.github.com>
+```
+06-12-25 18:52:57 | INFO | komikku.webview | Challenge completion error: failed to load URI https://www.mangakawaii.io/manga/martial-peak
+06-12-25 18:53:08 | INFO | komikku.webview | Challenge completion error: failed to load URI https://ezmanga.org/series
+```
