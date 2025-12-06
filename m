@@ -1,20 +1,15 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libtree: use custom binary for tests to package for darwin too
-Date: Sat, 06 Dec 2025 12:34:33 +0000
-Message-ID: <468399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] grafana-image-renderer: 5.0.10 -> 5.0.11
+Date: Sat, 06 Dec 2025 12:36:59 +0000
+Message-ID: <468177.merged.1765024619@nixpkgs.nixlore.dev>
+In-Reply-To: <468177@nixpkgs.nixlore.dev>
+References: <468177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468399
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468177
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libtree` builds and works on macos (at least in part), but the tests do not. In matrix chat it was suggested to use `clang-unwrapped` with `--target=` to create some `.so` files which could be tested.
-
-I am willing to implement this; I have not yet scheduled the work, though.
-
-Pinging @prusnak @rardiol as maintainers.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/468399
+Merged into release-25.11 as 91778eca4649f1f17675ecd1ae85310438178e16.
