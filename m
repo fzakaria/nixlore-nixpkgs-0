@@ -1,27 +1,36 @@
-From: "MonaMayrhofer" <MonaMayrhofer@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
-Date: Fri, 05 Dec 2025 11:01:20 +0000
-Message-ID: <428369.rc2592279769@nixpkgs.nixlore.dev>
-In-Reply-To: <428369.rc2589800354@nixpkgs.nixlore.dev>
-References: <428369@nixpkgs.nixlore.dev> <428369.rc2589800354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] venator: init at 1.0.4
+Date: Sat, 06 Dec 2025 22:46:59 +0000
+Message-ID: <428403.c3621322693@nixpkgs.nixlore.dev>
+In-Reply-To: <428403@nixpkgs.nixlore.dev>
+References: <428403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#discussion_r2592279769
-X-GitHub-Login: MonaMayrhofer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428403#issuecomment-3621322693
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracy/cpm-dependencies.nix b/pkgs/by-name/tr/tracy/cpm-dependencies.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  # messages like these in the logs:
-> +  # CPM: Adding package zstd@1.5.7 (v1.5.7 to /build/source/cpm_source_cache/zstd/dfd2e0b6e613dcf44911302708e636a8aee527d2)
-> +  #
-> +  # If we pass git into nativeBuildDependencies and disable the no git patch, then the build logs also tell us
-> +  # the repository that CPM tries to download the sources from
-> +  cpmDeps = [
-> +    {
-> +      name = "zstd";
+This is failing to build on linux and Darwin.
 
-As a side note to consider: there will be a separate PR (probably by someone else) to multi-package tracy anyways - that one might also then be a good place to "do it right" and devendor the dependencies...
+https://hydra.nixos.org/eval/1820756?filter=venator&compare=1820690&full=
+```sh
+       > Running phase: buildPhase
+       > Traceback (most recent call last):
+       >   File "/nix/store/v007ac9m8zj5a15s4n3lpdavn5z1vbdw-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 349, in <module>
+       >     main()
+       >     ~~~~^^
+       >   File "/nix/store/v007ac9m8zj5a15s4n3lpdavn5z1vbdw-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 345, in main
+       >     subcommand_func()
+       >     ~~~~~~~~~~~~~~~^^
+       >   File "/nix/store/v007ac9m8zj5a15s4n3lpdavn5z1vbdw-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 336, in <lambda>
+       >     "create-vendor-staging": lambda: create_vendor_staging(lockfile_path=Path(sys.argv[2]), out_dir=Path(sys.argv[3])),
+       >                                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       >   File "/nix/store/v007ac9m8zj5a15s4n3lpdavn5z1vbdw-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 127, in create_vendor_staging
+       >     cargo_lock_toml = load_toml(lockfile_path)
+       >   File "/nix/store/v007ac9m8zj5a15s4n3lpdavn5z1vbdw-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 23, in load_toml
+       >     with open(path, "rb") as f:
+       >          ~~~~^^^^^^^^^^^^
+       > FileNotFoundError: [Errno 2] No such file or directory: 'Cargo.lock'
+```
