@@ -1,31 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-25.11 iteration 1 - 2025-12-06
-Date: Sat, 06 Dec 2025 00:05:34 +0000
-Message-ID: <468267@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python-env: wrap python executable with --resolve-argv0
+Date: Sat, 06 Dec 2025 00:05:35 +0000
+Message-ID: <468267.patch.ba25286d1320@nixpkgs.nixlore.dev>
+In-Reply-To: <468267@nixpkgs.nixlore.dev>
+References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/ba25286d1320f08b7838d7bfc09bf5e9e2802a3f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
+This commit, together with https://github.com/NixOS/nixpkgs/pull/442540,
+changes the way python environments are built:
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/darwin-tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-25.11-small/tested#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-25.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-25.11: none :-) though you might consider https://github.com/NixOS/nixpkgs/pull/457894 a parent iteration
+  * When generating wrappers for python executables, we inherit argv[0]
+    from the wrapper. This causes python to initialize its configuration
+    in the environment with all the correct paths.
+  * We also resolve argv[0] to absolute path when invoking python from
+    PATH. This helps set python's prefix correctly on Darwin.
 
-##### Important breakages
-_nothing so far_
+The end result is that python environments no longer appear to be venvs,
+and behave more like a vanilla python installation. In addition it's
+possible to create a venv using an environment and use packages from
+both the environment and the venv.
 
+(cherry picked from commit abe61db737b8d682dd632fd60ba071757021d4d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468267
-base-commit: 10bfcd9c4bdd7287bbbcfeee57e5806f168fedc3
+ pkgs/development/interpreters/python/wrapper.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+index 55e86a8b9c36..914e4b354c49 100644
+--- a/pkgs/development/interpreters/python/wrapper.nix
++++ b/pkgs/development/interpreters/python/wrapper.nix
+@@ -50,6 +50,7 @@ let
+                 if [ "$prg" = "${python.executable}" ]; then
+                   makeWrapper "${python.interpreter}" "$out/bin/$prg" \
+                     --inherit-argv0 \
++                    --resolve-argv0 \
+                     ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} \
+                     ${lib.concatStringsSep " " makeWrapperArgs}
+                 elif [ "$(readlink "$prg")" = "${python.executable}" ]; then
