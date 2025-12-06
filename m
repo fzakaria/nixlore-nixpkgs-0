@@ -1,29 +1,15 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfsprogs-plus: init at 1.0.0
-Date: Sat, 06 Dec 2025 22:57:55 +0000
-Message-ID: <468548.rc2595643954@nixpkgs.nixlore.dev>
-In-Reply-To: <468548.patch.4c6b7bd1ed70@nixpkgs.nixlore.dev>
-References: <468548@nixpkgs.nixlore.dev> <468548.patch.4c6b7bd1ed70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-pgactivity: 1.7.1 -> 1.8.0
+Date: Sat, 06 Dec 2025 22:59:29 +0000
+Message-ID: <468387.merged.1765061969@nixpkgs.nixlore.dev>
+In-Reply-To: <468387@nixpkgs.nixlore.dev>
+References: <468387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468548#discussion_r2595643954
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nt/ntfsprogs-plus/package.nix b/pkgs/by-name/nt/ntfsprogs-plus/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +stdenv.mkDerivation (final: {
-> +  pname = "ntfsprogs-plus";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ntfsprogs-plus";
-> +    repo = "ntfsprogs-plus";
-> +    tag = final.version;
-
-```suggestion
-    tag = finalAttrs.version;
-```
+Merged into master as 8b66d885e25291780e4c7592fa5cf609be573343.
