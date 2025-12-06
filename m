@@ -1,39 +1,108 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/virtualisation/podman: fix negated logic
-Date: Sat, 06 Dec 2025 10:09:31 +0000
-Message-ID: <468373.patch.02f8b222fcdd@nixpkgs.nixlore.dev>
-In-Reply-To: <468373@nixpkgs.nixlore.dev>
-References: <468373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libqb: 2.0.8 -> 2.0.9, modernize, fixes hash mismatch
+Date: Sat, 06 Dec 2025 10:11:48 +0000
+Message-ID: <468102.c3619847673@nixpkgs.nixlore.dev>
+In-Reply-To: <468102@nixpkgs.nixlore.dev>
+References: <468102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468373/commits/02f8b222fcdd2dfc97d14d7a0b2751579a8e217a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468102#issuecomment-3619847673
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- !stdenv.buildPlatform.canExecute stdenv.hostPlatform is incorrect.
+## `nixpkgs-review` result
 
-- Example: buildPlatform = x86_64, hostPlatform = aarch64, x86_64 cannot
-  execute (without emulation) aarch64 so this results in !false, which
-  is true. This means that the optional string is inserted and x86_64
-  will try to run aarch64 docker.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit 2d293c04dbf01072867bb4540bc00a72c66fd5eb)
+Command: `nixpkgs-review pr 468102`
+Commit: `e765162566c4e46ed81995812bf09daf1a226e20`
+
 ---
- nixos/modules/virtualisation/podman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-index df5d3e27acfb..21a0e083d871 100644
---- a/nixos/modules/virtualisation/podman/default.nix
-+++ b/nixos/modules/virtualisation/podman/default.nix
-@@ -35,7 +35,7 @@ let
-             ln -s $f $man/share/man/man1/$basename
-           done
-         ''
--        + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+        + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-           export HOME=$(mktemp -d) # work around `docker <cmd>`
-           installShellCompletion --cmd docker \
-             --bash <($out/bin/docker completion bash) \
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- haskellPackages.batchd-libvirt
+- haskellPackages.batchd-libvirt.doc
+- haskellPackages.libvirt-hs
+- haskellPackages.libvirt-hs.doc
+- htcondor
+
+  :white_check_mark: 74 packages built:
+
+- appvm
+- collectd
+- corosync
+- corosync-qdevice
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- docker-machine-kvm2
+- drbd
+- fdroidserver
+- fdroidserver.dist
+- gnome-boxes
+- guestfs-tools
+- kronosnet
+- libguestfs (python313Packages.guestfs)
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- libqb
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- mgmt
+- minikube
+- nixpkgs-manual
+- ocamlPackages.ocaml_libvirt
+- ocf-resource-agents
+- pacemaker
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perl540Packages.SysVirt
+- perl540Packages.SysVirt.devdoc
+- podman-bootc
+- prometheus-libvirt-exporter
+- python312Packages.guestfs
+- python312Packages.guestfs.guestfsd
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- python312Packages.xen
+- python312Packages.xen.boot
+- python312Packages.xen.dev
+- python312Packages.xen.doc
+- python312Packages.xen.man
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- xen (python313Packages.xen)
+- xen.boot (python313Packages.xen.boot)
+- xen.dev (python313Packages.xen.dev)
+- xen.doc (python313Packages.xen.doc)
+- xen.man (python313Packages.xen.man)
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_4.ruby-libvirt
+- rubyPackages_3_5.ruby-libvirt
+- usbguard
+- usbguard-notifier
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- xen-guest-agent
