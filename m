@@ -1,175 +1,173 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] beauty-line-icon-theme: move to by-name/
-Date: Sat, 06 Dec 2025 02:25:37 +0000
-Message-ID: <468303.patch.86746f410aad@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] numix-icon-theme: move to by-name/
+Date: Sat, 06 Dec 2025 02:25:38 +0000
+Message-ID: <468303.patch.dbc73e5cded3@nixpkgs.nixlore.dev>
 In-Reply-To: <468303@nixpkgs.nixlore.dev>
 References: <468303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/86746f410aad672602d2e7c581a4f7b41238af45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468303/commits/dbc73e5cded38bc249bca773c0ae85d607039e1c
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../be/beauty-line-icon-theme/package.nix     | 63 +++++++++++++++++++
- .../icons/beauty-line-icon-theme/default.nix  | 63 -------------------
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 63 insertions(+), 67 deletions(-)
- create mode 100644 pkgs/by-name/be/beauty-line-icon-theme/package.nix
- delete mode 100644 pkgs/data/icons/beauty-line-icon-theme/default.nix
+ pkgs/by-name/nu/numix-icon-theme/package.nix | 62 ++++++++++++++++++++
+ pkgs/data/icons/numix-icon-theme/default.nix | 62 --------------------
+ pkgs/top-level/all-packages.nix              |  4 --
+ 3 files changed, 62 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/nu/numix-icon-theme/package.nix
+ delete mode 100644 pkgs/data/icons/numix-icon-theme/default.nix
 
-diff --git a/pkgs/by-name/be/beauty-line-icon-theme/package.nix b/pkgs/by-name/be/beauty-line-icon-theme/package.nix
+diff --git a/pkgs/by-name/nu/numix-icon-theme/package.nix b/pkgs/by-name/nu/numix-icon-theme/package.nix
 new file mode 100644
-index 000000000000..c92199cd7dc0
+index 000000000000..8438f544d88d
 --- /dev/null
-+++ b/pkgs/by-name/be/beauty-line-icon-theme/package.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/nu/numix-icon-theme/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  stdenvNoCC,
-+  fetchFromGitLab,
++  fetchFromGitHub,
 +  gtk3,
++  adwaita-icon-theme,
 +  gnome-icon-theme,
 +  hicolor-icon-theme,
-+  mint-x-icons,
-+  pantheon,
-+  jdupes,
++  gitUpdater,
 +  libsForQt5,
 +}:
 +
-+stdenvNoCC.mkDerivation {
-+  pname = "BeautyLine";
-+  version = "2.4";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "numix-icon-theme";
++  version = "25.10.26";
 +
-+  src = fetchFromGitLab {
-+    owner = "garuda-linux";
-+    repo = "themes-and-settings/artwork/beautyline";
-+    rev = "0df6f5df71c19496f9a873f8a52fbb5e84e95b12";
-+    hash = "sha256-SsYW4H1qam7kQJ3E4/vHJJOv2E4Pdk3itGncWa6YTqw=";
++  src = fetchFromGitHub {
++    owner = "numixproject";
++    repo = "numix-icon-theme";
++    tag = finalAttrs.version;
++    hash = "sha256-YKR4dncq2uuX8CMJj/Zr/0pdl7gLC8VZGvb/HI1+Uwc=";
 +  };
 +
 +  nativeBuildInputs = [
-+    jdupes
 +    gtk3
 +  ];
 +
-+  # ubuntu-mono is also required but missing in ubuntu-themes (please add it if it is packaged at some point)
 +  propagatedBuildInputs = [
++    adwaita-icon-theme
 +    libsForQt5.breeze-icons
 +    gnome-icon-theme
 +    hicolor-icon-theme
-+    mint-x-icons
-+    pantheon.elementary-icon-theme
 +  ];
 +
 +  dontDropIconThemeCache = true;
 +
-+  dontPatchELF = true;
-+  dontRewriteSymlinks = true;
-+
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/share/icons/BeautyLine
-+    cp -r * $out/share/icons/BeautyLine/
-+    gtk-update-icon-cache $out/share/icons/BeautyLine
++    substituteInPlace Numix/index.theme --replace Breeze breeze
 +
-+    jdupes --link-soft --recurse $out/share
++    mkdir -p $out/share/icons
++    cp -a Numix{,-Light} $out/share/icons/
++
++    for theme in $out/share/icons/*; do
++      gtk-update-icon-cache $theme
++    done
 +
 +    runHook postInstall
 +  '';
 +
++  passthru.updateScript = gitUpdater { };
++
 +  meta = {
-+    description = "BeautyLine icon theme";
-+    homepage = "https://www.gnome-look.org/p/1425426/";
++    description = "Numix icon theme";
++    homepage = "https://numixproject.github.io";
++    license = lib.licenses.gpl3Only;
++    # darwin cannot deal with file names differing only in case
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.publicDomain;
-+    maintainers = with lib.maintainers; [ lwb-2021 ];
++    maintainers = with lib.maintainers; [ romildo ];
 +  };
-+}
-diff --git a/pkgs/data/icons/beauty-line-icon-theme/default.nix b/pkgs/data/icons/beauty-line-icon-theme/default.nix
++})
+diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
 deleted file mode 100644
-index af4c09e9adff..000000000000
---- a/pkgs/data/icons/beauty-line-icon-theme/default.nix
+index 907e51a6e5cf..000000000000
+--- a/pkgs/data/icons/numix-icon-theme/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,62 +0,0 @@
 -{
 -  lib,
 -  stdenvNoCC,
--  fetchFromGitLab,
--  breeze-icons,
+-  fetchFromGitHub,
 -  gtk3,
+-  adwaita-icon-theme,
+-  breeze-icons,
 -  gnome-icon-theme,
 -  hicolor-icon-theme,
--  mint-x-icons,
--  pantheon,
--  jdupes,
+-  gitUpdater,
 -}:
 -
 -stdenvNoCC.mkDerivation rec {
--  pname = "BeautyLine";
--  version = "2.4";
+-  pname = "numix-icon-theme";
+-  version = "25.10.26";
 -
--  src = fetchFromGitLab {
--    owner = "garuda-linux";
--    repo = "themes-and-settings/artwork/beautyline";
--    rev = "0df6f5df71c19496f9a873f8a52fbb5e84e95b12";
--    hash = "sha256-SsYW4H1qam7kQJ3E4/vHJJOv2E4Pdk3itGncWa6YTqw=";
+-  src = fetchFromGitHub {
+-    owner = "numixproject";
+-    repo = "numix-icon-theme";
+-    rev = version;
+-    sha256 = "sha256-YKR4dncq2uuX8CMJj/Zr/0pdl7gLC8VZGvb/HI1+Uwc=";
 -  };
 -
 -  nativeBuildInputs = [
--    jdupes
 -    gtk3
 -  ];
 -
--  # ubuntu-mono is also required but missing in ubuntu-themes (please add it if it is packaged at some point)
 -  propagatedBuildInputs = [
+-    adwaita-icon-theme
 -    breeze-icons
 -    gnome-icon-theme
 -    hicolor-icon-theme
--    mint-x-icons
--    pantheon.elementary-icon-theme
 -  ];
 -
 -  dontDropIconThemeCache = true;
 -
--  dontPatchELF = true;
--  dontRewriteSymlinks = true;
--
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/share/icons/${pname}
--    cp -r * $out/share/icons/${pname}/
--    gtk-update-icon-cache $out/share/icons/${pname}
+-    substituteInPlace Numix/index.theme --replace Breeze breeze
 -
--    jdupes --link-soft --recurse $out/share
+-    mkdir -p $out/share/icons
+-    cp -a Numix{,-Light} $out/share/icons/
+-
+-    for theme in $out/share/icons/*; do
+-      gtk-update-icon-cache $theme
+-    done
 -
 -    runHook postInstall
 -  '';
 -
+-  passthru.updateScript = gitUpdater { };
+-
 -  meta = with lib; {
--    description = "BeautyLine icon theme";
--    homepage = "https://www.gnome-look.org/p/1425426/";
+-    description = "Numix icon theme";
+-    homepage = "https://numixproject.github.io";
+-    license = licenses.gpl3Only;
+-    # darwin cannot deal with file names differing only in case
 -    platforms = platforms.linux;
--    license = [ licenses.publicDomain ];
--    maintainers = with maintainers; [ lwb-2021 ];
+-    maintainers = with maintainers; [ romildo ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ecfd17534928..0aec23c18a1f 100644
+index 0aec23c18a1f..5b757354a103 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1707,10 +1707,6 @@ with pkgs;
+@@ -10433,10 +10433,6 @@ with pkgs;
+     stdenv = gccStdenv;
+   };
  
-   bat-extras = recurseIntoAttrs (lib.makeScope newScope (import ../tools/misc/bat-extras));
- 
--  beauty-line-icon-theme = callPackage ../data/icons/beauty-line-icon-theme {
+-  numix-icon-theme = callPackage ../data/icons/numix-icon-theme {
 -    inherit (plasma5Packages) breeze-icons;
 -  };
 -
-   beautysh = with python3.pkgs; toPythonApplication beautysh;
+   openmoji-color = callPackage ../data/fonts/openmoji { fontFormats = [ "glyf_colr_0" ]; };
  
-   inherit (callPackages ../misc/logging/beats/7.x.nix { })
+   openmoji-black = callPackage ../data/fonts/openmoji { fontFormats = [ "glyf" ]; };
