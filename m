@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-11-16 -> 0.2.0-nightly-2025-11-22
-Date: Sat, 06 Dec 2025 21:12:30 +0000
-Message-ID: <464213.c3621147425@nixpkgs.nixlore.dev>
-In-Reply-To: <464213@nixpkgs.nixlore.dev>
-References: <464213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zuban: 0.1.0 -> 0.3.0 and typeshed fix
+Date: Sat, 06 Dec 2025 22:46:25 +0000
+Message-ID: <464530.r3548510969@nixpkgs.nixlore.dev>
+In-Reply-To: <464530@nixpkgs.nixlore.dev>
+References: <464530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464213#issuecomment-3621147425
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464530#pullrequestreview-3548510969
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468533
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 464530`
+Commit: `2a96e60a95a04e0a36358ab5c538d3bdd0961de4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zuban
+
+Reviewed-by: maevii <maevii@users.noreply.github.com>
