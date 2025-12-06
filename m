@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zxcvbn-rs-py: 0.2.0 -> 0.3.0
-Date: Sat, 06 Dec 2025 13:10:15 +0000
-Message-ID: <468207.merged.1765026615@nixpkgs.nixlore.dev>
-In-Reply-To: <468207@nixpkgs.nixlore.dev>
-References: <468207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.5.4 -> 0.5.5
+Date: Sat, 06 Dec 2025 13:11:36 +0000
+Message-ID: <468302.c3620293067@nixpkgs.nixlore.dev>
+In-Reply-To: <468302@nixpkgs.nixlore.dev>
+References: <468302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468207
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468302#issuecomment-3620293067
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3f103fdb307fd1a6ad7e533140aa6a6d1f3d699.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468302`
+Commit: `368c63cee8628acc9f7672ca13b89235432ab1f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- serie
