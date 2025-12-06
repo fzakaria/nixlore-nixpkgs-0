@@ -1,36 +1,23 @@
-From: "c6rg0" <gdrozbik08@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nasm: 2.16.03 -> 3.01
-Date: Sat, 06 Dec 2025 15:26:59 +0000
-Message-ID: <468450.patch.fe036e3548b4@nixpkgs.nixlore.dev>
-In-Reply-To: <468450@nixpkgs.nixlore.dev>
-References: <468450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2: fix hardcoded source path
+Date: Sat, 06 Dec 2025 15:28:37 +0000
+Message-ID: <468444.rc2595026254@nixpkgs.nixlore.dev>
+In-Reply-To: <468444.rc2594978061@nixpkgs.nixlore.dev>
+References: <468444@nixpkgs.nixlore.dev> <468444.rc2594978061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468450/commits/fe036e3548b4b99ba2523a466c1ac828d292b870
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468444#discussion_r2595026254
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nasm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
+> @@ -30,7 +30,7 @@ let
+>      hash = "sha256-aC+GYMaxYKkY9GMaeRx22hQ3xi3kfWpaTLC9ajqOaAA=";
+>    };
+>  
+> -  flux = rustPlatform.buildRustPackage {
+> +  flux = rustPlatform.buildRustPackage (finalAttrs: {
 
-diff --git a/pkgs/by-name/na/nasm/package.nix b/pkgs/by-name/na/nasm/package.nix
-index 03b359c9c9a7..1c9b11ea7378 100644
---- a/pkgs/by-name/na/nasm/package.nix
-+++ b/pkgs/by-name/na/nasm/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nasm";
--  version = "2.16.03";
-+  version = "3.01";
- 
-   src = fetchurl {
-     url = "https://www.nasm.us/pub/nasm/releasebuilds/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-FBKhx2C70F2wJrbA0WV6/9ZjHNCmPN229zzG1KphYUg=";
-+    hash = "sha256-tzJMvobnZ7ZfJvRn7YsSrYDhJOPMuJB2hVyY5Dqe3dQ=";
-   };
- 
-   nativeBuildInputs = [ perl ];
+Yeah, having it as a standalone package would make maintenance much easier. For `flux`, even if it's dropped now, you can't take that name anytime soon. `libflux` would be fine.
