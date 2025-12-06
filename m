@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matchbox-server: fix package version
-Date: Sat, 06 Dec 2025 09:46:12 +0000
-Message-ID: <468362.r3547340893@nixpkgs.nixlore.dev>
-In-Reply-To: <468362@nixpkgs.nixlore.dev>
-References: <468362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.debugpy: make src reproducible
+Date: Sat, 06 Dec 2025 09:48:32 +0000
+Message-ID: <468328.r3547341773@nixpkgs.nixlore.dev>
+In-Reply-To: <468328@nixpkgs.nixlore.dev>
+References: <468328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468362#pullrequestreview-3547340893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468328#pullrequestreview-3547341773
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
