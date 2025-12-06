@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7karni" <7karni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.btrees: 6.2 -> 6.3
-Date: Sat, 06 Dec 2025 21:24:41 +0000
-Message-ID: <463300.merged.1765056281@nixpkgs.nixlore.dev>
-In-Reply-To: <463300@nixpkgs.nixlore.dev>
-References: <463300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 3.16.1 -> 3.16.4
+Date: Sat, 06 Dec 2025 22:22:22 +0000
+Message-ID: <463354.closed.1765059742@nixpkgs.nixlore.dev>
+In-Reply-To: <463354@nixpkgs.nixlore.dev>
+References: <463354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463300
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463354
+X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d408086931eeec6bfbecb2dd72a766d15a09cd7.
+Closed without merging.
