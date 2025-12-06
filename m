@@ -1,17 +1,17 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrcx: 2025.11.16 -> 2025.12.06
-Date: Sat, 06 Dec 2025 19:01:24 +0000
-Message-ID: <468315.r3548105219@nixpkgs.nixlore.dev>
-In-Reply-To: <468315@nixpkgs.nixlore.dev>
-References: <468315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2025-11-27 -> 0-unstable-2025-12-05
+Date: Sat, 06 Dec 2025 19:01:43 +0000
+Message-ID: <468226.r3548106161@nixpkgs.nixlore.dev>
+In-Reply-To: <468226@nixpkgs.nixlore.dev>
+References: <468226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468315#pullrequestreview-3548105219
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468226#pullrequestreview-3548106161
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Upstream is using dotnet 10 now
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
