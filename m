@@ -1,15 +1,27 @@
-From: "ntninja" <ntninja@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] BOINC: Add options to pass custom CLI args and integrate with Podman
-Date: Sat, 06 Dec 2025 15:31:50 +0000
-Message-ID: <467289.c3620588630@nixpkgs.nixlore.dev>
-In-Reply-To: <467289@nixpkgs.nixlore.dev>
-References: <467289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-yml-header: 0.1.4 -> 0.1.5
+Date: Sat, 06 Dec 2025 15:53:13 +0000
+Message-ID: <467525.c3620614815@nixpkgs.nixlore.dev>
+In-Reply-To: <467525@nixpkgs.nixlore.dev>
+References: <467525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467289#issuecomment-3620588630
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467525#issuecomment-3620614815
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi: Do you think it’d be OK to enable Podman by-default? I didn’t include that here, as it is more controversial than just adding the option. But should I propose that for 26.05?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467525`
+Commit: `7c96d75875e5a8d2c8aa353164398b2008d15766`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdbook-yml-header
