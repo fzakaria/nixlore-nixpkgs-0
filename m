@@ -1,99 +1,57 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macism: init at 3.0.10
-Date: Sat, 06 Dec 2025 11:38:25 +0000
-Message-ID: <468384.patch.6599d452af10@nixpkgs.nixlore.dev>
-In-Reply-To: <468384@nixpkgs.nixlore.dev>
-References: <468384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-container-toolkit: invoke `nvidia-container-toolkit-cdi-generator` in non-blocking mode
+Date: Sat, 06 Dec 2025 11:43:32 +0000
+Message-ID: <468385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468384/commits/6599d452af1020ba1b43e9b733d569caeaea103e
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468385
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/macism/package.nix | 74 ++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/ma/macism/package.nix
+When restarting the `nvidia-container-toolkit-cdi-generator` service, do so in a non-blocking way.
 
-diff --git a/pkgs/by-name/ma/macism/package.nix b/pkgs/by-name/ma/macism/package.nix
-new file mode 100644
-index 000000000000..e192d64bc4af
---- /dev/null
-+++ b/pkgs/by-name/ma/macism/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch2,
-+  swift,
-+  versionCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "macism";
-+  version = "3.0.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "laishulu";
-+    repo = "macism";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TNZoVCGbWYZHWL1hgdq9p+RrbsWLtL8FuNpf0OvN+uM=";
-+  };
-+
-+  patches = [
-+    # Fix version check to work with nix build environment
-+    (fetchpatch2 {
-+      name = "fix-version-check";
-+      url = "https://github.com/laishulu/macism/commit/928f6f55e9cdaaf39ae5fe7ce7f803d608c68565.patch?full_index=1";
-+      hash = "sha256-9rh1bxpYMOKNumAthZBNluJbbH5HLI9PfM6hGzxGpjU=";
-+    })
-+  ];
-+
-+  dontConfigure = true;
-+
-+  nativeBuildInputs = [
-+    swift
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp macism $out/bin
-+
-+    mkdir -p $out/Applications
-+    cp -r TemporaryWindow.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Reliable CLI MacOS input source manager";
-+    longDescription = ''
-+      This tool manages macOS input sources from the command line, ideal for
-+      integration with vim and emacs(e.g. sis).
-+
-+      macism's main advantage over other similar tools is that it can reliably
-+      select CJKV(Chinese/Japanese/Korean/Vietnamese) input source, while with
-+      other tools (such as input-source-switcher, im-select from smartim, swim),
-+      when you switch to CJKV input source, you will see that the input source
-+      icon has already changed in the menu bar, but unless you activate other
-+      applications and then switch back, the input source is actually still the
-+      same as before.
-+    '';
-+    homepage = "https://github.com/laishulu/macism";
-+    maintainers = with lib.maintainers; [
-+      yzx9
-+    ];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-+    mainProgram = "macism";
-+  };
-+})
+Refs: https://github.com/NixOS/nixpkgs/issues/463645#issuecomment-3612981776
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468385
+base-commit: d9810c57f6b63c92a3c0db963e64133455a514f2
