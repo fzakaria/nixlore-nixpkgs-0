@@ -1,15 +1,25 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "blhoward2" <blhoward2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.mypyllant: init at 0.9.9
-Date: Sat, 06 Dec 2025 21:47:39 +0000
-Message-ID: <467747.c3621255020@nixpkgs.nixlore.dev>
-In-Reply-To: <467747@nixpkgs.nixlore.dev>
-References: <467747@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD: FreeCAD 1.0.2 crashes when opening any file dialog
+Date: Sat, 06 Dec 2025 22:35:07 +0000
+Message-ID: <467783.c3621306981@nixpkgs.nixlore.dev>
+In-Reply-To: <467783@nixpkgs.nixlore.dev>
+References: <467783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747#issuecomment-3621255020
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467783#issuecomment-3621306981
+X-GitHub-Login: blhoward2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @dotlambda. I hope I addressed all the comments, but please let me know if there's anything I missed.
+I can confirm that this fixes it:
+
+```
+environment.systemPackages = [
+    (pkgs.freecad.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.wrapGAppsHook3 ];
+    }))
+  ];
+```
+
+I suspect that this is the issue in the prior one shared: ```dontWrapGApps = true;```
