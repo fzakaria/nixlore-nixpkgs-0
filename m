@@ -1,21 +1,128 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] field-monitor: init at 49.1
-Date: Sat, 06 Dec 2025 15:19:57 +0000
-Message-ID: <468447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] field-monitor: init at 49.1
+Date: Sat, 06 Dec 2025 15:19:58 +0000
+Message-ID: <468447.patch.4d2ca459a21d@nixpkgs.nixlore.dev>
+In-Reply-To: <468447@nixpkgs.nixlore.dev>
+References: <468447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468447/commits/4d2ca459a21d2adca14f7a9732f71125ad6a5125
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #392984.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit aaacd1509fc4f609da406414cf1d43707dbc7d11)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468447
-base-commit: 3a2a9602c4ab3ee67f8b9c56043305ccc97d6999
+ pkgs/by-name/fi/field-monitor/package.nix | 102 ++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/fi/field-monitor/package.nix
+
+diff --git a/pkgs/by-name/fi/field-monitor/package.nix b/pkgs/by-name/fi/field-monitor/package.nix
+new file mode 100644
+index 000000000000..7cdfcf1421dd
+--- /dev/null
++++ b/pkgs/by-name/fi/field-monitor/package.nix
+@@ -0,0 +1,102 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cargo,
++  meson,
++  ninja,
++  rustPlatform,
++  rustc,
++  pkg-config,
++  glib,
++  gsettings-desktop-schemas,
++  gtk4,
++  libadwaita,
++  libvirt,
++  gst_all_1,
++  desktop-file-utils,
++  appstream,
++  appstream-glib,
++  wrapGAppsHook4,
++  xdg-desktop-portal,
++  blueprint-compiler,
++  libxml2,
++  spice-protocol,
++  spice-gtk,
++  vte-gtk4,
++  gtk-vnc,
++  usbredir,
++  libepoxy,
++  libGL,
++  openssl,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "field-monitor";
++  version = "49.1";
++
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "theCapypara";
++    repo = "field-monitor";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vtRubZwIQRV3ySFwdPgZ1Eyxh32FPsAvissxjrV3JcE=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) src;
++    hash = "sha256-zBCt/ptxAQ3TAzklmjbajQZ4Ou1+xlvH/k74yW34t9g=";
++  };
++
++  mesonBuildType = "release";
++
++  nativeBuildInputs = [
++    appstream
++    appstream-glib
++    blueprint-compiler
++    cargo
++    desktop-file-utils
++    libxml2
++    meson
++    ninja
++    pkg-config
++    rustc
++    rustPlatform.cargoSetupHook
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++    gsettings-desktop-schemas
++    gtk-vnc
++    gtk4
++    libadwaita
++    libepoxy
++    libGL
++    libvirt
++    openssl
++    spice-gtk
++    spice-protocol
++    usbredir
++    vte-gtk4
++    xdg-desktop-portal
++  ]
++  ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++  ]);
++
++  postInstall = ''
++    wrapProgram $out/bin/de.capypara.FieldMonitor --prefix PATH ':' "$out/libexec"
++  '';
++
++  meta = {
++    description = "Viewer for virtual machines and other external screens";
++    homepage = "https://github.com/theCapypara/field-monitor";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ theCapypara ];
++    platforms = lib.platforms.linux;
++    mainProgram = "de.capypara.FieldMonitor";
++  };
++})
