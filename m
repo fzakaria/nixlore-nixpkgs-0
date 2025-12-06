@@ -1,42 +1,59 @@
 From: "c6rg0" <gdrozbik08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pastel: 0.10.0 -> 0.11OC.0
-Date: Sat, 06 Dec 2025 00:12:44 +0000
-Message-ID: <468269.patch.a6cad823d5b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pipewire: 1.4.9 -> 1.5.84
+Date: Sat, 06 Dec 2025 00:12:45 +0000
+Message-ID: <468269.patch.733449702c92@nixpkgs.nixlore.dev>
 In-Reply-To: <468269@nixpkgs.nixlore.dev>
 References: <468269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468269/commits/a6cad823d5b5a6c3863ebae94c206ccb2520b3f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468269/commits/733449702c926ddedc964cc3079af8f310e3ea6a
 X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pastel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/pipewire/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pa/pastel/package.nix b/pkgs/by-name/pa/pastel/package.nix
-index b62666463f8d..2da668d73ac7 100644
---- a/pkgs/by-name/pa/pastel/package.nix
-+++ b/pkgs/by-name/pa/pastel/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index bb889da7ea81..52f4315310a7 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -77,7 +77,7 @@ in
  
- rustPlatform.buildRustPackage rec {
-   pname = "pastel";
--  version = "0.10.0";
-+  version = "0.11.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pipewire";
+-  version = "1.4.9";
++  version = "1.5.84";
  
-   src = fetchFromGitHub {
-     owner = "sharkdp";
-     repo = "pastel";
-     rev = "v${version}";
--    sha256 = "sha256-kr2aLRd143ksVx42ZDO/NILydObinn3AwPCniXVVmY0=";
-+    sha256 = "sha256-ISzZZNh9X91vBbVOpYXnYpO3ztGgIhMJTZmoY2T0FRw=";
+   outputs = [
+     "out"
+@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-380KY17l6scVchZAoSHswTvceYl427e79eU11JQallc=";
++    sha256 = "sha256-+ZIBXFwzETHNflboEBdPlHrg4lLDg0rnrcIpos4Z4a0=";
    };
  
--  cargoHash = "sha256-u+1KDcC2KGqvmOk6k7hOHE16TMvDg92eMOdNMQQszug=";
-+  cargoHash = "sha256-r0QiooMrTqFaXq2Y9wVW45zjtHT7qQ6XTWPRhlLpVQ8=";
- 
-   meta = {
-     description = "Command-line tool to generate, analyze, convert and manipulate colors";
+   patches = [
+@@ -204,7 +204,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "avb" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "v4l2" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "pipewire-v4l2" stdenv.hostPlatform.isLinux)
+-    (lib.mesonEnable "systemd" enableSystemd)
++    (lib.mesonEnable "libsystemd" enableSystemd)
+     (lib.mesonEnable "systemd-system-service" enableSystemd)
+     (lib.mesonEnable "udev" (!enableSystemd && stdenv.hostPlatform.isLinux))
+     (lib.mesonEnable "ffmpeg" true)
+@@ -219,6 +219,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "bluez5-codec-lc3plus" false)
+     (lib.mesonEnable "bluez5-codec-lc3" bluezSupport)
+     (lib.mesonEnable "bluez5-codec-ldac" (bluezSupport && ldacbtSupport))
++    (lib.mesonEnable "bluez5-codec-ldac-dec" false) # Wasn't included previously and was causing mason errors
++    (lib.mesonEnable "bluez5-plc-spandsp" false) # Same as above
++    (lib.mesonEnable "onnxruntime" false) # Same as above
+     (lib.mesonEnable "opus" true)
+     (lib.mesonOption "sysconfdir" "/etc")
+     (lib.mesonEnable "raop" raopSupport)
