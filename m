@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.iocsearcher: 2.4.8 -> 2.5.7
-Date: Sat, 06 Dec 2025 21:07:14 +0000
-Message-ID: <468532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.iocsearcher: 2.4.8 -> 2.5.7
+Date: Sat, 06 Dec 2025 21:07:15 +0000
+Message-ID: <468532.patch.2640712df17c@nixpkgs.nixlore.dev>
+In-Reply-To: <468532@nixpkgs.nixlore.dev>
+References: <468532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468532/commits/2640712df17cc4428c14d2a2ba184f9642e77375
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,39 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/malicialab/iocsearcher/compare/v2.4.8...v2.5.7
 
 Changelog: https://github.com/malicialab/iocsearcher/releases/tag/v2.5.7
-
-closes https://github.com/NixOS/nixpkgs/pull/462463
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/iocsearcher/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468532
-base-commit: ca5b7b0475aaf5b36bb40d88f1fc180a900617c4
+diff --git a/pkgs/development/python-modules/iocsearcher/default.nix b/pkgs/development/python-modules/iocsearcher/default.nix
+index b6cffd906c58..67c18054eedb 100644
+--- a/pkgs/development/python-modules/iocsearcher/default.nix
++++ b/pkgs/development/python-modules/iocsearcher/default.nix
+@@ -15,24 +15,20 @@
+   pdfminer-six,
+   phonenumbers,
+   python-magic,
+-  pythonOlder,
+   readabilipy,
+   setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "iocsearcher";
+-  version = "2.4.8";
++  version = "2.5.7";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "malicialab";
+     repo = "iocsearcher";
+-    # https://github.com/malicialab/iocsearcher/issues/6
+-    rev = "be29cb4090284155b49a358e7fe2d24371b6a981";
+-    hash = "sha256-LMpFK1Z1KaKUCm/X9Sh+Gp9GNKrGWp7N4UjAOVkhmSU=";
++    tag = "v${version}";
++    hash = "sha256-qykPMtdGjys6d1cdP6cM/lmtU5WR/jk9tc9g+8uc31E=";
+   };
+ 
+   build-system = [ setuptools ];
