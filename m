@@ -1,40 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.playwright: don't depend on auditwheel
+Subject: [PATCH 1/1] python3Packages.questo: 0.4.1 -> 0.4.2
 Date: Sat, 06 Dec 2025 22:49:16 +0000
-Message-ID: <468557.patch.e8f609d3c8d3@nixpkgs.nixlore.dev>
-In-Reply-To: <468557@nixpkgs.nixlore.dev>
-References: <468557@nixpkgs.nixlore.dev>
+Message-ID: <468558.patch.2e78d8c8d9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <468558@nixpkgs.nixlore.dev>
+References: <468558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468557/commits/e8f609d3c8d31d21573e58e59f42c572952ddd98
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468558/commits/2e78d8c8d9cd6a6deb5d881fd2f970eb99b84e8d
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/playwright/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/questo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index c232bf96b9e2..cc80d4947502 100644
---- a/pkgs/development/python-modules/playwright/default.nix
-+++ b/pkgs/development/python-modules/playwright/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  auditwheel,
-   buildPythonPackage,
-   gitMinimal,
-   greenlet,
-@@ -67,8 +66,7 @@ buildPythonPackage rec {
-     gitMinimal
-     setuptools-scm
-     setuptools
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ auditwheel ];
-+  ];
+diff --git a/pkgs/development/python-modules/questo/default.nix b/pkgs/development/python-modules/questo/default.nix
+index 3523e94d9223..8f0f536efbf4 100644
+--- a/pkgs/development/python-modules/questo/default.nix
++++ b/pkgs/development/python-modules/questo/default.nix
+@@ -16,14 +16,14 @@
  
-   pythonRelaxDeps = [
-     "greenlet"
+ buildPythonPackage rec {
+   pname = "questo";
+-  version = "0.4.1";
++  version = "0.4.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "petereon";
+     repo = "questo";
+     rev = "v${version}";
+-    hash = "sha256-XCxSH2TSU4YdfyqfLpVSEeDeU1S24C+NezP1IL5qj/4=";
++    hash = "sha256-1T8HRgIW9P5iX1a75Bn9XqiVMCPtL7tdQTpixPbTbv0=";
+   };
+ 
+   build-system = [
