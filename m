@@ -1,15 +1,17 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karate: 1.5.1 -> 1.5.2
-Date: Sat, 06 Dec 2025 12:53:59 +0000
-Message-ID: <466555.merged.1765025639@nixpkgs.nixlore.dev>
-In-Reply-To: <466555@nixpkgs.nixlore.dev>
-References: <466555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vorta: 0.10.3 -> 0.11.0
+Date: Sat, 06 Dec 2025 12:55:02 +0000
+Message-ID: <466546.r3547551076@nixpkgs.nixlore.dev>
+In-Reply-To: <466546@nixpkgs.nixlore.dev>
+References: <466546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466546#pullrequestreview-3547551076
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd1c1c7e108a0bb6d35553c977b33ed7aeb252aa.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
