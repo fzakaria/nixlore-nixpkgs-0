@@ -1,35 +1,15 @@
-From: =?utf-8?q?Manuel_V=C3=B6gele?= <manuel.voegele@rub.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: Fix invalid variable name in nextcloud-config.php
-Date: Sat, 06 Dec 2025 14:00:31 +0000
-Message-ID: <468432.patch.85a8efe9fe7a@nixpkgs.nixlore.dev>
-In-Reply-To: <468432@nixpkgs.nixlore.dev>
-References: <468432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg-gvm: 22.6.11 -> 22.6.12
+Date: Sat, 06 Dec 2025 14:00:43 +0000
+Message-ID: <468324.merged.1765029643@nixpkgs.nixlore.dev>
+In-Reply-To: <468324@nixpkgs.nixlore.dev>
+References: <468324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468432/commits/85a8efe9fe7a655f347ebe0aa00f337ae6cc8014
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468324
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The variable $file does not exist in nix_read_secret_and_decode_json_file.
-This PR updates the code to use the parameter $credential_name instead.
-
-(cherry picked from commit 15d2df41caad12c31bb187cd93e7be8df512e10b)
----
- nixos/modules/services/web-apps/nextcloud.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index f5ffd2c46a81..6e50d5e517a1 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -264,7 +264,7 @@ let
-           $decoded = json_decode(nix_read_secret($credential_name), true);
- 
-           if (json_last_error() !== JSON_ERROR_NONE) {
--            error_log(sprintf("Cannot decode %s, because: %s", $file, json_last_error_msg()));
-+            error_log(sprintf("Cannot decode %s, because: %s", $credential_name, json_last_error_msg()));
-             exit(1);
-           }
- 
+Merged into master as 490e0075456c395e64314a532ed096f5746378dd.
