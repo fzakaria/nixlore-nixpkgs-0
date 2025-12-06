@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2025.11.16 -> 2025.12.06
-Date: Sat, 06 Dec 2025 19:53:40 +0000
-Message-ID: <468511.c3621059926@nixpkgs.nixlore.dev>
-In-Reply-To: <468511@nixpkgs.nixlore.dev>
-References: <468511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-25.11] eb-garamond: disable ttfautohint's GUI
+Date: Sat, 06 Dec 2025 19:58:31 +0000
+Message-ID: <468171.merged.1765051111@nixpkgs.nixlore.dev>
+In-Reply-To: <468171@nixpkgs.nixlore.dev>
+References: <468171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468511#issuecomment-3621059926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468171
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShyAssassin wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: ShyAssassin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ShyAssassin is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into staging-25.11 as 14301eca3223db8284b7b9d5b7e8726ebb0eb42a.
