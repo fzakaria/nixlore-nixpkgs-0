@@ -1,17 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] euphonica: 0.96.4-beta -> 0.98.0:-beta
-Date: Sat, 06 Dec 2025 18:59:36 +0000
-Message-ID: <466520.r3548100812@nixpkgs.nixlore.dev>
-In-Reply-To: <466520@nixpkgs.nixlore.dev>
-References: <466520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: fix missing libraries
+Date: Sat, 06 Dec 2025 19:01:02 +0000
+Message-ID: <466201.c3620954121@nixpkgs.nixlore.dev>
+In-Reply-To: <466201@nixpkgs.nixlore.dev>
+References: <466201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466520#pullrequestreview-3548100812
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466201#issuecomment-3620954121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-466201-to-release-25.05 origin/release-25.05
+cd .worktree/backport-466201-to-release-25.05
+git switch --create backport-466201-to-release-25.05
+git cherry-pick -x 5ee47c1586442cc340cc1d5965759f6bf88940b8
+```
