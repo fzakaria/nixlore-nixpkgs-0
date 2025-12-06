@@ -1,23 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-tools: clangd broken after staging-next 2025-11-02 merge
-Date: Sat, 06 Dec 2025 16:21:25 +0000
-Message-ID: <463367.c3620652317@nixpkgs.nixlore.dev>
-In-Reply-To: <463367@nixpkgs.nixlore.dev>
-References: <463367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wg-ddns: init at 1.3
+Date: Sat, 06 Dec 2025 17:48:55 +0000
+Message-ID: <463375.rc2595199202@nixpkgs.nixlore.dev>
+In-Reply-To: <463375.rc2594487824@nixpkgs.nixlore.dev>
+References: <463375@nixpkgs.nixlore.dev> <463375.rc2594487824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463367#issuecomment-3620652317
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463375#discussion_r2595199202
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't _think_ there is a formal schedule for the progression of staging. The only formal document about staging processes I know of is this old RFC:
+> diff --git a/pkgs/by-name/wg/wg-ddns/package.nix b/pkgs/by-name/wg/wg-ddns/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A lightweight tool that provides DDNS dynamic DNS support for WireGuard";
+> +    homepage = "https://github.com/fernvenue/wg-ddns";
+> +    license = lib.licenses.gpl3Only;
 
-https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md
-
-...which does not define when things merge.
-
-Unfortunately that means it may take a while.
-
-I think [this tool](https://nixpkgs-tracker.ocfox.me/?pr=462747) should be able to track the progress, but as of now it doesn't seem the change has made its way to normal `staging-next`.
+@fernvenue Hi, can you confirm that?
