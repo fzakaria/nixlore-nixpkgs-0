@@ -1,15 +1,17 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.20.0 -> 0.20.2
-Date: Sat, 06 Dec 2025 12:28:27 +0000
-Message-ID: <466625.merged.1765024107@nixpkgs.nixlore.dev>
-In-Reply-To: <466625@nixpkgs.nixlore.dev>
-References: <466625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ripser: 0.6.12 -> 0.6.13
+Date: Sat, 06 Dec 2025 12:32:24 +0000
+Message-ID: <466641.r3547523000@nixpkgs.nixlore.dev>
+In-Reply-To: <466641@nixpkgs.nixlore.dev>
+References: <466641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466641#pullrequestreview-3547523000
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27afbf358f622c1b541a0ded22d7069831cb8fe1.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
