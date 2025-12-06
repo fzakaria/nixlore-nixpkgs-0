@@ -1,39 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
-Date: Sat, 06 Dec 2025 14:43:10 +0000
-Message-ID: <445841.c3620490349@nixpkgs.nixlore.dev>
-In-Reply-To: <445841@nixpkgs.nixlore.dev>
-References: <445841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
+Date: Sat, 06 Dec 2025 16:14:27 +0000
+Message-ID: <445672.rc2595084661@nixpkgs.nixlore.dev>
+In-Reply-To: <445672.rc2581456706@nixpkgs.nixlore.dev>
+References: <445672@nixpkgs.nixlore.dev> <445672.rc2581456706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3620490349
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2595084661
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -342,7 +342,7 @@ let
+>        "*.*.ghc.c.opts += -optc-std=gnu99"
+>      ]
+>      # Inform GHC that we can't load dynamic libraries which forces iserv-proxy to load static libraries.
+> -    ++ lib.optionals targetPlatform.isStatic [
+> +    ++ lib.optionals (targetPlatform.isAndroid || targetPlatform.isStatic) [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> IIRC it made TH work for `pkgsCross.aarch64-android-prebuilt.pkgsStatic` but that config is a strange creature, as stated in the PR description.
 
-Command: `nixpkgs-review pr 445841`
-Commit: [`c2f9adaec4d6447a11dde6b1d5c9086f9f2172b5`](https://github.com/NixOS/nixpkgs/commit/c2f9adaec4d6447a11dde6b1d5c9086f9f2172b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2f9adaec4d6447a11dde6b1d5c9086f9f2172b5..pull/445841/head))
-Merge: [`07d88077a40ad09284db0e97f2319fec566016a0`](https://github.com/NixOS/nixpkgs/commit/07d88077a40ad09284db0e97f2319fec566016a0)
+Yeah these things (pkgsCross + pkgsStatic) don't compose, so that is not a relevant result. See https://github.com/NixOS/nixpkgs/pull/380342 and related PRs.
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/19989846463
+> That happens with any android build that requires the dynamic linker, unless you run it on an android system
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- snowflake-cli
-- snowflake-cli.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- snowflake-cli
-- snowflake-cli.dist
+Right, so this means that iserv-proxy TH will only ever work this way, if we're building with `isStatic = true`. Which in turn means, that we don't need the `isAndroid` condition here anymore, because we already condition on `isStatic`.
