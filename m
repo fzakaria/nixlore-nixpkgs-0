@@ -1,45 +1,54 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libev: add patch to fix build for FreeBSD
-Date: Sat, 06 Dec 2025 23:03:33 +0000
-Message-ID: <468563.patch.12b0f1cb8736@nixpkgs.nixlore.dev>
-In-Reply-To: <468563@nixpkgs.nixlore.dev>
-References: <468563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfido2: update POSIX_C_SOURCE declaration to fix build on FreeBSD
+Date: Sat, 06 Dec 2025 23:05:00 +0000
+Message-ID: <468564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468563/commits/12b0f1cb8736b9040dd6f0da7b0d9e55162eaa45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468564
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libev/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/li/libev/package.nix b/pkgs/by-name/li/libev/package.nix
-index cd26897d382d..86462cc5380f 100644
---- a/pkgs/by-name/li/libev/package.nix
-+++ b/pkgs/by-name/li/libev/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   updateAutotoolsGnuConfigScriptsHook,
-   # Note: -static hasn’t work on darwin
-   static ? with stdenv.hostPlatform; isStatic && !isDarwin,
-@@ -21,6 +22,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1sjs4324is7fp21an4aas2z4dwsvs6z4xwrmp72vwpq1s6wbfzjh";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/21a6f0f5829384117dfc1ed11ad67954562ef7d6/devel/libev/files/patch-ev.c";
-+      hash = "sha256-jaeJuCYM/U2ZNbbyA/7YOKvo0lj7Dc9L3LNJfZwcaw0=";
-+      extraPrefix = "";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
- 
-   configureFlags = lib.optional static "LDFLAGS=-static";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd (cross)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468564
+base-commit: 2c29b957e1e09f82cbf165583151bcb6da16e712
