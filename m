@@ -1,65 +1,65 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readest: 0.9.93 -> 0.9.94
-Date: Sat, 06 Dec 2025 06:28:38 +0000
-Message-ID: <468341.patch.08722e762900@nixpkgs.nixlore.dev>
-In-Reply-To: <468341@nixpkgs.nixlore.dev>
-References: <468341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-parallel: 1.18.1 -> 1.20.0
+Date: Sat, 06 Dec 2025 06:32:13 +0000
+Message-ID: <468342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468341/commits/08722e762900c96d9c116782b3e3ebd364dfeada
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468342
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.94
-Diff: https://github.com/readest/readest/compare/v0.9.93...v0.9.94
----
- pkgs/by-name/re/readest/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Update rust-parallel 1.18.1 -> 1.20.0.
 
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index 0fe9a269199e..795829e94a8f 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -20,13 +20,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.9.93";
-+  version = "0.9.94";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yfj7QVjCCIX41xVzYMoaJPQd2zY/zymo2V2nbNUZpO4=";
-+    hash = "sha256-yDMVkcypw+7zoVAUeVL23agNr8rG3gvNJFbVJW/VNKY=";
-     fetchSubmodules = true;
-   };
- 
-@@ -40,12 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-z7eOiaNXUb2wb014MOGAejZc2fgoMTavhJsNQaygFzc=";
-+    hash = "sha256-Q+kGrf24zKeLyM4JhSXXKtKRGQbwwiHm+aUuHHSyN/U=";
-   };
- 
-   pnpmRoot = "../..";
- 
--  cargoHash = "sha256-nNMD2LnMDz91kI2QniD+zD/Ug9BSVjTIiuxWdz8UxL0=";
-+  cargoHash = "sha256-PbWjDvxbbiiKy1UeJx7cUawGampbL5t/Bhb13tirhGc=";
- 
-   cargoRoot = "../..";
- 
-@@ -85,7 +85,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   preBuild = ''
--    pnpm setup-pdfjs
-+    # set up pdfjs and simplecc
-+    pnpm setup-vendors
-   '';
- 
-   preFixup = ''
+Changelog:
+
+1.19.0 -> 1.20.0: https://github.com/aaronriekenberg/rust-parallel/releases/tag/v1.20.0
+1.18.1 -> 1.19.0: https://github.com/aaronriekenberg/rust-parallel/releases/tag/v1.19.0
+
+skipped new test 'test_keep_order_with_sleep', uses FHS /bin/bash - patching would break reproduceable build AFAICT
+
+nixpkgs-update failing on test trying to update:
+https://nixpkgs-update-logs.nix-community.org/rust-parallel/2025-12-06.log
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468342
+base-commit: 9e31b6e2c44b26e024aa326fe67cee5000ef2e62
