@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cyrtranslit: 1.1.1 -> 1.2.0
-Date: Sat, 06 Dec 2025 23:26:43 +0000
-Message-ID: <463719.merged.1765063603@nixpkgs.nixlore.dev>
-In-Reply-To: <463719@nixpkgs.nixlore.dev>
-References: <463719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cocotb: 2.0.0 -> 2.0.1
+Date: Sat, 06 Dec 2025 23:48:12 +0000
+Message-ID: <463594.merged.1765064892@nixpkgs.nixlore.dev>
+In-Reply-To: <463594@nixpkgs.nixlore.dev>
+References: <463594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463594
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7070a40a7a39050f230ff240b816cf6e7a84ddb0.
+Merged into master as 5a2d27af2c8ffb37b39ab60f0c2337aad85085d5.
