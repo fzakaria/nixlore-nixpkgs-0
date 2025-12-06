@@ -1,107 +1,264 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hedgedoc: 1.10.3 -> 1.10.4
-Date: Sat, 06 Dec 2025 07:52:27 +0000
-Message-ID: <468357.patch.ed53ecb47d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <468357@nixpkgs.nixlore.dev>
-References: <468357@nixpkgs.nixlore.dev>
+Subject: Build failure: nix-store-2.33pre20251107_479b6b73
+Date: Sat, 06 Dec 2025 07:55:04 +0000
+Message-ID: <468358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468357/commits/ed53ecb47d8b300cfa46182aae89fe16c2ffff05
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468358
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hedgedoc/hedgedoc/releases/tag/1.10.4
----
- pkgs/by-name/he/hedgedoc/missing-hashes.json | 51 ++++++++++----------
- pkgs/by-name/he/hedgedoc/package.nix         |  6 +--
- 2 files changed, 29 insertions(+), 28 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/he/hedgedoc/missing-hashes.json b/pkgs/by-name/he/hedgedoc/missing-hashes.json
-index a203ed4e54ca..755c9e97e4a9 100644
---- a/pkgs/by-name/he/hedgedoc/missing-hashes.json
-+++ b/pkgs/by-name/he/hedgedoc/missing-hashes.json
-@@ -1,27 +1,28 @@
- {
--  "@esbuild/aix-ppc64@npm:0.25.2": "3b5ee5599a8446074bd6aad732c5f2833a4b77e8af62cfcdee7508ded661daa054c481c2fa69f5341e65cc8846a2b3f026ffca12934cb24d76df93e4800e2979",
--  "@esbuild/android-arm64@npm:0.25.2": "556d958ea6f33073669a8a41645b0e51cecb2c0788ece8827a8752e666fd178ae28b2f9749b8a968f1e9c66b09dab7933be8d8b53e391ea9eca7bddf3f53b26a",
--  "@esbuild/android-arm@npm:0.25.2": "0ce9f260216520a4d53c2736b60e8e55b8c6569b944555cb7840fbe2ff16278d4e6591aedcbc38b3f69a6d98167367f36bba1d35b41d725e4d68a67f942e2a28",
--  "@esbuild/android-x64@npm:0.25.2": "57d0c438a3bcc25db5aa89c9d9b60827d3ee6d9553234d95a16f52f8a7780778e5e7a9975374e4d37a81e600d2b8f32bd46d5633bb83bcd958ee2f5162d1359b",
--  "@esbuild/darwin-arm64@npm:0.25.2": "e148927428c0c5d69e681ee8d4b47e0bcc5116296c47c41ed44068d686a0568b23dc493dc47b4d103e7b21894fafbaf5c2d64bf2420a5d6b6b22f71bf6c2fb08",
--  "@esbuild/darwin-x64@npm:0.25.2": "2bc37a902d7828f3973d28f486bcf26da13f6f421122348fc510551a4674bc706eb8e6f692ccd3d887523c373580b3228797f2fd73d641b2e106a6d44e3f20c7",
--  "@esbuild/freebsd-arm64@npm:0.25.2": "431ddf98e7c0b7c6a7d1a689454ab449df8eaacca242442153a4f149017d6bd03e16b7fda01e9fe26316d135176d74f5de09e9a21357648c320a3211a1c862a2",
--  "@esbuild/freebsd-x64@npm:0.25.2": "21545ec11969db7ed091819b63c88a9c4490edce8a98d64718f79352a5001927d1d85e6261170562850afdb5a7a2182ccf3d936eab0db615e51188ab6f95789b",
--  "@esbuild/linux-arm64@npm:0.25.2": "332ba0533f2a2bba21dfb3c9130f9a1cef5b420da29f67116e7fbff4cfd12039d06646b4a636952b873b22129a4e5c6ea6ea9b57286949980add7bab5d6684c1",
--  "@esbuild/linux-arm@npm:0.25.2": "a89613faa8ce9f307eea4c2b4ada8cdb56e378716d5250fc163674032bfbdda8b8aacc730c6b5fa05b5e5bff04a9a11dd02934d69b2233ecf0ff58af4ef5bb45",
--  "@esbuild/linux-ia32@npm:0.25.2": "5907824945c067f092bb28807080a2617b5208583ef71b2091d57b6039df182735ba62ee0142e993260d80df3a5b7ae88c0fff28f2e4efd8254dd34de2f4ad95",
--  "@esbuild/linux-loong64@npm:0.25.2": "ed521bfa81db13fc628455fc0feec4e75150ed2248013baaf8fa7d6d278295d3a2b09196c79169b7331e50e6d3abf86ee5773ad28f8d5914bbe4034758a424c2",
--  "@esbuild/linux-mips64el@npm:0.25.2": "9961d5853e7ff048ae2cb3997136f96ca5180dcc483e88e2ae0d34ca8ec097af3cc7d7c8ac6303a3cf2582eadbe905fa97a38dd9b402f82b9e104a0070f04b79",
--  "@esbuild/linux-ppc64@npm:0.25.2": "9ee2360fa976e7c0e16b09fd551fba232e19ede65a326544d16bcae0c399e2937b853eab5649a52589e483c77dbc4ab5e082177ee70e6fd2de53c421314ea458",
--  "@esbuild/linux-riscv64@npm:0.25.2": "e6bff41e76d44a8d6f27a53b2aeb98c771f6215590d411a1b6b682aa41c96cc9ed8baa6d17412d09419b10778dc40ca75b6cfe71dc8e24f1bf5c1e7793e2c560",
--  "@esbuild/linux-s390x@npm:0.25.2": "34ca97c2506f1a1e646bc74f7cfff7bc7990052c3a2ade963c010c6bff6ae6135b9788f7972af2fb47e1a5380b26b8ca1b7a6c3f2bc9eaa7c9e7fdf227e38ab0",
--  "@esbuild/linux-x64@npm:0.25.2": "ac2c60f9dcbf9c55f66aef618b2a3218ddde92aad764aa6645b94b50c8c6242f1f97a0af956759738bca97686918dd71a0cfc82c73eadb0ab921918c9927a627",
--  "@esbuild/netbsd-arm64@npm:0.25.2": "6d820e86cbf10d305520ed7dbf4358bd4d75d333de39c100156dcc5619446916b4d5a1c1e07b838d22f6013aaf57bdd93187f2e97b1357a426e94e91b485e0e1",
--  "@esbuild/netbsd-x64@npm:0.25.2": "89153d1753254cd88f12b9e088a79398dcee11c0a1349a0886b54dd2db0ae2faf64ac0e364494f0cbd64163320cff94f02fc1fe827ff950daa0a27e50ef84a27",
--  "@esbuild/openbsd-arm64@npm:0.25.2": "71ede4e8f1086bece4e6d528b46ee3a493e0d33d749d5ac9050afd5471465badce7f36f1d04c1edddec75fde49e1229adb0f7758bcd508219a7598086b9a3c5c",
--  "@esbuild/openbsd-x64@npm:0.25.2": "95d90426c96d27980340d29c6d83f79ea2a22008041a5366c81820275ce36ba95ad0bf5e89ee199747a5921953587e7dcdc2e5a97368dec4efbcfc83ab5be4ee",
--  "@esbuild/sunos-x64@npm:0.25.2": "da59382e27897f98ee7261651eff1bcf42b1d659b078e500f664ef18137d70298f0bc0a50cf5af2311931e5b0454c6d3756a0ff9e560ab0a754ea56b0f04768c",
--  "@esbuild/win32-arm64@npm:0.25.2": "39f9a30d00a788ef168d7186f366397f7c471f1db3328efc0b9ff0861475f8a4484723b60ab6ab04c3bb27ebcdc8632e4883c28b5fa93b0606dd9f85f7904043",
--  "@esbuild/win32-ia32@npm:0.25.2": "74a7726d21a347faa1debdcd540e77fa5af9f96d5e0d625f2752d24a1616ac0fdea6582a0499935d9d964ee4c7a57ad8f30c6fe355089af2095bd0e41b70ea49",
--  "@esbuild/win32-x64@npm:0.25.2": "1e3f44cc53acaff9d45e2cded9811c750b7eb946f7b76d1fec66b862a89da800f9291269607d7cbb8d7e6068504571904d93a0813692e74fbae1fc321fe46440"
-+  "@esbuild/aix-ppc64@npm:0.25.12": "b2cc7e0cd348bc315907f6ce090ee545d4157a19fc44327ff0262ba9296f0fad19c57dd679b1b526a0a18f34f1971b128e15b41bca794c74a9b2c32238fdd537",
-+  "@esbuild/android-arm64@npm:0.25.12": "f770937988ec42e289277abc03800ccf88902684dbda3013a8ab274bb9eca36d35619a75f0f0510e225bdb4c7cf9a426218c7d2641a98fed74287a52d60d8865",
-+  "@esbuild/android-arm@npm:0.25.12": "7a5d507aa717d85470c595e11f3c03fbf4f0bffdd10d30f49e1a3f14c2553191f156b214eacd6911fa36719faef23c28be7d88ac876ec300995987964ea16e99",
-+  "@esbuild/android-x64@npm:0.25.12": "cd459b0433b0541bae9ffafd274c57529125719a5b78f4ee92aa9f8a1f54b002a18d889bee19084a503c114412269ef4e740d21b4a2de811ec2a076e96b35f48",
-+  "@esbuild/darwin-arm64@npm:0.25.12": "067f4588b9b64c93742c4a8cec35282dd076583006ce8089aae3095fcae5b606a2f60d86caf0527be6009be234178fb83d360af82698e2017a6f9fb9345e084d",
-+  "@esbuild/darwin-x64@npm:0.25.12": "c29947d07adacadcb29092860b69d1b668d9c5abfaf525e2a7f3ece61c3f4e72a95c1c66ad0e80fbf31d01210ae4e8330d4ae6d9c6c9ad2b8aa159eb115f9a8d",
-+  "@esbuild/freebsd-arm64@npm:0.25.12": "c51691aeb04e41c554a59cbb5ab8d917446f352aeec70e3d5a7f25409e9115ff2db930589052df3e7d60f03eff4c298bda89db62f2408d1a49b6a70e69c5d4a0",
-+  "@esbuild/freebsd-x64@npm:0.25.12": "9b84c48176350811690751c34d1513005290641923a161f96cb433cbcbb8c072ecb92cef39ba641f48032071f74c6119e5f081b5788242109426c54f3ef1a01e",
-+  "@esbuild/linux-arm64@npm:0.25.12": "1e9cc29569890f5944e7dbe2e597eb19d76e85fe07aef6253129b16800ccb5b33a79cea17873d7debdf681d34adf77e06ae99742fe06cab095f3db441b741b1e",
-+  "@esbuild/linux-arm@npm:0.25.12": "fcf091d6a51834c9a942ee33b568342990c7fa29d2ff338ce628a41bc415696d09bca7ef502c2b04518973010f73ab3d13e37096030db9c8d393ab29408f104b",
-+  "@esbuild/linux-ia32@npm:0.25.12": "ccd563c3189e5f651b479dd80d3bebd9d5c4747ce7448bb80266c804c3141eb3514b8c70445d77301899c54c1ff8c74614f8423704fde475a5c67efe86713235",
-+  "@esbuild/linux-loong64@npm:0.25.12": "6df2710d99d84006ad8151a9ca26861dbb97524a15e61f56eb1a5a76786865ad03be838fe3d414a72b239262364964528f3136c2965b3c442c7ed85090b145c4",
-+  "@esbuild/linux-mips64el@npm:0.25.12": "883bd8c4afd70b8e372db8a6bdb429d419ae30253a63987ff824994958d8431b6e51ead05e6372b2a233e025ea57f6f65b04ebaff8308e39acf54bfa73a5cae2",
-+  "@esbuild/linux-ppc64@npm:0.25.12": "71f8544a3b99b4c95d49604b66d144e9617ae9925914c1bd5bc6731d15d4e48e7f8e9bffd85835e1c93a88c3537b53f3e99b500e4dd2533af9483055b02f9d38",
-+  "@esbuild/linux-riscv64@npm:0.25.12": "fe8048262c5c6a040c047a9b7ab8547b0e7a32ce50f622ea8dadc3ec22065676efbc9b36896ca96959f77839757319633a2d05af5f2de7b32389a03b80f027f1",
-+  "@esbuild/linux-s390x@npm:0.25.12": "e5c023be1dfd75c915453763f944db8ab3da4f60a00c2b0e6f3b9349bc6c51e5ac5ce928db56e8f316e910213adf2172efd1b37abe070f6cda0c28583d770bab",
-+  "@esbuild/linux-x64@npm:0.25.12": "8b2c7f5e00c40058f5c150df267cd303eae5907822f196902cd8e64af70475e800a7f132ac6388aa2b77b877d6314147e67f3fb67d97c867adccd54a2a6caaf6",
-+  "@esbuild/netbsd-arm64@npm:0.25.12": "19bc5a1295697aa8787929472323494302d117ea1e592f17cfae443525c1e5917a5f77e6582fc1ec9de3a11a9e296bc12749c6b12cde0aab10695b5c25f29f73",
-+  "@esbuild/netbsd-x64@npm:0.25.12": "8eb2ff51aa39b43a021e4b51411789b6299fd0dc38b3896719684333e32fd42ed4508ab67dcc88435631e5333573a4848dbfeec12569de46c2318dcdb39ad3ab",
-+  "@esbuild/openbsd-arm64@npm:0.25.12": "5ff26a012d0d35673bc3800d28f284a62c310801a68c55b2d1ed8a7e09ef7568117fb8ab2d7ec7a6e7d73ce6a9e05150ee07335fc6447ba98658469b9da1cb2e",
-+  "@esbuild/openbsd-x64@npm:0.25.12": "41dce65493548bc0dc411a6175e9fb109a93bbbf370ef444d1459698226ad2a3096ab7edd420c27eb3d15e6bbd0bc79357bd7c0a59c5527ace0fefac181638f8",
-+  "@esbuild/openharmony-arm64@npm:0.25.12": "b3e0502067e760e5b92d3180e20372cbb2dba8267fbb56206d50bdeccd8895feb408020b98c3f17054eea0f1fba365385850cb91d1f79a25dfa3751032278825",
-+  "@esbuild/sunos-x64@npm:0.25.12": "50ed9767e00ff74a1d98d94c5fe6027bc5e9e095a64735d1d0676ec72adc4b15b0095e97f5ac71602f2c5fcdcf3e9f6cfe005315e998d9d3e12ca93a2076b639",
-+  "@esbuild/win32-arm64@npm:0.25.12": "4969d20da28a0c783ada6116724f51a542fad81dab043c4f6f9b7c8f4a68be558f03beb29d75bd550ab6e63f720535ebacb9ce1760099be7a63d4e1ec8351e2b",
-+  "@esbuild/win32-ia32@npm:0.25.12": "60ce7d21c5e01c8b0c8c2c4660ff6d890a32b1acf09f5499f950a86bc5c6da17eee760c6bb7a720a0429f7633bbb38b2db517e444408d8a6ff6fc76157310980",
-+  "@esbuild/win32-x64@npm:0.25.12": "bbdc69d57d85a6b8af85731c0979186aba54eb34c8d1de5eab4aa1d8fd45e3b38b5426c287cedf43228bb0794a741d9b2c55284c7db7d79335bc33dc389e7bb3"
- }
-diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
-index eae02d40d918..b7a9ec779d58 100644
---- a/pkgs/by-name/he/hedgedoc/package.nix
-+++ b/pkgs/by-name/he/hedgedoc/package.nix
-@@ -13,13 +13,13 @@
- }:
- 
- let
--  version = "1.10.3";
-+  version = "1.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "hedgedoc";
-     repo = "hedgedoc";
-     tag = version;
--    hash = "sha256-hXcPcGj+efvRVt3cHQc9KttE0/DOD9Bul6f3cY4ofgs=";
-+    hash = "sha256-ysiHvRMOgVFTFKeMWjshZpIZAOTf+EbBQQm3dDeMB3I=";
-   };
-   missingHashes = ./missing-hashes.json;
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation {
- 
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
-     inherit src missingHashes;
--    hash = "sha256-V7ptquAohv0t5oA+3iTvlQOZoEtY5xWyhSoJP8jwYI8=";
-+    hash = "sha256-jMJXNWvmlweCJu+xs2ucMtB6N+0r1cgP/aGt2zfH4iQ=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.05)
+
+### Steps to reproduce
+
+nix flake update --impure && TMPDIR=/tmp nixos-rebuild switch --flake '/etc/nixos' --impure --verbose -j2 --cores 4 -v -k
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+building '/nix/store/l5j0wn1bf2ww80hil0mlngamrdmanj6m-unit-generate-shutdown-ramfs.service.drv'...
+error: Cannot build '/nix/store/7da77kcb6wjznj811qkdb4rsckvbllwr-nix-store-2.33pre20251107_479b6b73.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/40sbmyffia2j4wgp4wq322v11c72id7k-nix-store-2.33pre20251107_479b6b73-debug
+         /nix/store/8wkxns1kxxyyn0llkij7h309i47l11qm-nix-store-2.33pre20251107_479b6b73-dev
+         /nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73
+       Last 17 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/vyscxr331kk8g5q8cs1spkl4f5bqrchc-source
+       > source root is source/./src/libstore
+       > separate-debug-info: recording checksum of source files for debug support...
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > mesonConfigurePhase flags: --prefix=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73 --libdir=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73/lib --libexecdir=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73/libexec --bindir=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73/bin --sbindir=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73/sbin --includedir=/nix/store/8wkxns1kxxyyn0llkij7h309i47l11qm-nix-store-2.33pre20251107_479b6b73-dev/include --mandir=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73/share/man --infodir=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73/share/info --localedir=/nix/store/zrpw7zq6h0cc01w75hhsyf1nwqc2dlra-nix-store-2.33pre20251107_479b6b73/share/locale -Dauto_features=enabled -Dwrap_mode=nodownload --buildtype=release -Dseccomp-sandboxing=enabled -Dembedded-sandbox-shell=false -Ds3-aws-auth=enabled -Dsandbox-shell=/nix/store/rj4hri5qpi22xqx6sarh4i2js52dmk7l-busybox-1.36.1/bin/busybox -Db_lto=true
+       > The Meson build system
+       > Version: 1.9.1
+       > Source dir: /build/source/src/libstore
+       > Build dir: /build/source/src/libstore/build
+       > Build type: native build
+       >
+       > meson.build:1:0: ERROR: Unknown option: "s3-aws-auth".
+       >
+       > A full log can be found at /build/source/src/libstore/build/meson-logs/meson-log.txt
+       For full logs, run:
+         nix log /nix/store/7da77kcb6wjznj811qkdb4rsckvbllwr-nix-store-2.33pre20251107_479b6b73.drv
+error: Cannot build '/nix/store/z01wwqxjygbj7255v9f906lr8w28k2v9-nix-fetchers-2.33pre20251107_479b6b73.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/1m2yj1p62c40bvf7j70byxdvg8ljnsg0-nix-fetchers-2.33pre20251107_479b6b73
+         /nix/store/8n503ckja2w86xpgmk27kkpr55jz050f-nix-fetchers-2.33pre20251107_479b6b73-dev
+         /nix/store/anbs3rhkzphqbn9xc4ni2g9gmbkmvd00-nix-fetchers-2.33pre20251107_479b6b73-debug
+error: Cannot build '/nix/store/gglls541wp0zh1654r6hn7bslk1myzm4-nix-perl-2.33pre20251107_479b6b73.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/2b6ljr2x8108msglwwvync0lqcwxw2fv-nix-perl-2.33pre20251107_479b6b73
+error: Cannot build '/nix/store/89wyza3izmir1h9l965445f9rdfnby3b-nix-store-c-2.33pre20251107_479b6b73.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/9xvb2scp2smqysmlkrx775jp38yc3jzv-nix-store-c-2.33pre20251107_479b6b73-debug
+         /nix/store/g0q4jv9knzhj088a2qpahw7ila8v3hcg-nix-store-c-2.33pre20251107_479b6b73
+         /nix/store/n4j20pnb8y53wipnhqyh1sslwssp77d9-nix-store-c-2.33pre20251107_479b6b73-dev
+error: Cannot build '/nix/store/2li03ri72k1cpfsyz8d7ca3cszn60mic-nix-expr-2.33pre20251107_479b6b73.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/b36raw5cv4d0mqpryr7i2xjpmqq97gy4-nix-expr-2.33pre20251107_479b6b73-debug
+         /nix/store/bq7vfi6as6508jx91llwb2l1brnlmkkq-nix-expr-2.33pre20251107_479b6b73-dev
+         /nix/store/jxvmxk1zlk9k9hhm10i9n9bjv0wmb3bh-nix-expr-2.33pre20251107_479b6b73
+error: Cannot build '/nix/store/3971malbb3x2i3q6fgm1vyfqhi5js84y-nix-expr-c-2.33pre20251107_479b6b73.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/7242dnij3p9v194fw187p4injakja3jn-nix-expr-c-2.33pre20251107_479b6b73-debug
+         /nix/store/c04rmmd4my9nxhb5dzzms011p471i1xk-nix-expr-c-2.33pre20251107_479b6b73-dev
+         /nix/store/rbrbmr4gmc8hjcdhrfbsgzmjpldggiri-nix-expr-c-2.33pre20251107_479b6b73
+error: Cannot build '/nix/store/iy8j10da65b2px71s1x19hrqgs644x7q-nix-flake-2.33pre20251107_479b6b73.drv'.
+       Reason: 3 dependencies failed.
+       Output paths:
+         /nix/store/jyz6nw0dsvh0q8jnzzkkqwi1i8wg6wgs-nix-flake-2.33pre20251107_479b6b73-debug
+         /nix/store/wx2h50k5nlhqwgmm35s4plb3lxrq03fi-nix-flake-2.33pre20251107_479b6b73
+         /nix/store/xjppdnpdi9nc46ilh5dpj2az60kfj92m-nix-flake-2.33pre20251107_479b6b73-dev
+error: Cannot build '/nix/store/hvyhakw0pn0c1mnxzib69gd4hgg36ia2-nix-main-2.33pre20251107_479b6b73.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/3pgj1n1lapfn0z6zdixbcv3jn2zh3z08-nix-main-2.33pre20251107_479b6b73-dev
+         /nix/store/d7pnfb0z4lf9sjmd0ylcdk3src5zak2f-nix-main-2.33pre20251107_479b6b73-debug
+         /nix/store/jxdbymsx454l7h9in136piwywjzr8cpa-nix-main-2.33pre20251107_479b6b73
+error: Cannot build '/nix/store/iqvkw92770cb0fckv5wx21qcxmx8jibb-nix-cmd-2.33pre20251107_479b6b73.drv'.
+       Reason: 5 dependencies failed.
+       Output paths:
+         /nix/store/4dx30z9vwnfs32qcifp1frvljyb937hq-nix-cmd-2.33pre20251107_479b6b73-dev
+         /nix/store/k3is5by8pfbmilxhvwra6f9vagb5qqq0-nix-cmd-2.33pre20251107_479b6b73
+         /nix/store/xb3q16gdpn8rs8aml125gdas55s8kfpm-nix-cmd-2.33pre20251107_479b6b73-debug
+error: Cannot build '/nix/store/m2kq5bih2xm9hbfil9cq9c3b3s1sq0fa-nix-fetchers-c-2.33pre20251107_479b6b73.drv'.
+       Reason: 3 dependencies failed.
+       Output paths:
+         /nix/store/kb1gg4skg1xmybhp5wpc1ihmfdgrsfyq-nix-fetchers-c-2.33pre20251107_479b6b73-debug
+         /nix/store/mrqgm5shm68p25v8kfwnyyxz124dcvaq-nix-fetchers-c-2.33pre20251107_479b6b73
+         /nix/store/xfbwhw4a2m6y5gq1rf6fc5lr8hcflbx3-nix-fetchers-c-2.33pre20251107_479b6b73-dev
+error: Cannot build '/nix/store/nc053gbx9w50qfsa3f6pp2aq292avvfl-nix-main-c-2.33pre20251107_479b6b73.drv'.
+       Reason: 3 dependencies failed.
+       Output paths:
+         /nix/store/7lmjwjl886vg6v7bp1rfzxkk1wi0cdpi-nix-main-c-2.33pre20251107_479b6b73-dev
+         /nix/store/w10n54qa75cnrdm3fm9j0dba04w4623x-nix-main-c-2.33pre20251107_479b6b73
+         /nix/store/z0vxiyyf8ra6b54770n90l0hcfqw0w6g-nix-main-c-2.33pre20251107_479b6b73-debug
+error: Cannot build '/nix/store/n79gp36zy8jrxrk7n2jni3fxrxxx1hkf-nix-2.33pre20251107_479b6b73.drv'.
+       Reason: 4 dependencies failed.
+       Output paths:
+         /nix/store/nx1hf6686g1xpf5vs0iic97igm82z5vs-nix-2.33pre20251107_479b6b73
+         /nix/store/r96prgv2cb3xsjjrqihb7c6pv80lns9l-nix-2.33pre20251107_479b6b73-debug
+error: Cannot build '/nix/store/1f8islg0h41liwsqmr4spsrakgnkyjpp-nix-flake-c-2.33pre20251107_479b6b73.drv'.
+       Reason: 4 dependencies failed.
+       Output paths:
+         /nix/store/8w4vp3w8c5c6f3rs3xdddgcjp9s1kpib-nix-flake-c-2.33pre20251107_479b6b73-debug
+         /nix/store/k4blsq3vq1xh17zsd1anqf9l8xa94482-nix-flake-c-2.33pre20251107_479b6b73-dev
+         /nix/store/v0c2cjv1pd4w1py4lj26g3ai6xy0vscr-nix-flake-c-2.33pre20251107_479b6b73
+error: Cannot build '/nix/store/pzfrdr9pp049z51n1z1s4k2r94drpman-nix-manual-2.33pre20251107_479b6b73.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/vsrx56k15qwyk3jxxhv38yjkvfnkkimv-nix-manual-2.33pre20251107_479b6b73
+         /nix/store/x4qwi84r6rkh03fw5mmkir3n6y934vdj-nix-manual-2.33pre20251107_479b6b73-man
+error: Cannot build '/nix/store/5gdh41mbpnh65543b0avchdmrvpxkadh-devenv-nix-2.30.4.drv'.
+       Reason: 14 dependencies failed.
+       Output paths:
+         /nix/store/19n29zcaw02vn7xhcbya9cgpcp2bl9ag-devenv-nix-2.30.4-doc
+         /nix/store/id678w1778pakpshw0kbspm7jkaqyg6l-devenv-nix-2.30.4-man
+         /nix/store/py5zzg0kqz2bcrl6x57fh3skxp683g3w-devenv-nix-2.30.4-dev
+         /nix/store/sp8s3dbzzx13ih3w8qm9c1nbj9psqa2h-devenv-nix-2.30.4
+error: Cannot build '/nix/store/i8gihqhijbzqgm511qpa32scm1rvwx87-devenv-1.11.2.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/c5aamkix1zg197hig1gniypirhgskvv3-devenv-1.11.2
+error: Cannot build '/nix/store/7srxb234r5c40ncbkmqdmnyl4m2jypyv-system-path.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/la7chcl5n4v40iz9rv5iz516xh3m3wbb-system-path
+error: Cannot build '/nix/store/5d8mmk2l8mn84z98pfs1p1vjzd40q5h3-X-Restart-Triggers-polkit.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/h3dzja0241z9hihh22vav89r4gd8pham-X-Restart-Triggers-polkit
+error: Cannot build '/nix/store/hqp3kq3wlk8fsjgc6r3fg279swq96bzd-dbus-1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/71d1cxykn9vg1yllnwkbp57n075rqgy1-dbus-1
+error: Cannot build '/nix/store/fg52f16w21hmvl7qslag1ddrrx7ca9d6-unit-accounts-daemon.service.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/2cv1wbhymqffvnb9ng8s1avgpb4kwagk-unit-accounts-daemon.service
+error: Cannot build '/nix/store/2wqh6f1fc9lnznqlzk0iab2yrghmcnd8-X-Restart-Triggers-dbus.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/6q8yxl5rj6gxlwpxqpha0wrh7wqwk3vz-X-Restart-Triggers-dbus
+error: Cannot build '/nix/store/zbpzs9jc8z17m4fpxx6dmh0piqk7xxj9-unit-polkit.service.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/39iljmx7xj5b0r8qbfxpfi7xzf7fp6gj-unit-polkit.service
+error: Cannot build '/nix/store/2ys33sm3frrcnghysm7a53jll17rbq5l-unit-dbus.service.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/lhk2wm1kh6k2vrxylkl4pmzr2bs32sdr-unit-dbus.service
+error: Cannot build '/nix/store/h8a61r1hrncp54byqj7qm49kjj1axmrn-unit-dbus.service.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/bpazp7dncwh0n8vbfxw2d6sdds5l4h7y-unit-dbus.service
+error: Cannot build '/nix/store/wgfmvknasfgrlv3c8ls8zkjb0wmrl6x3-system-units.drv'.
+       Reason: 3 dependencies failed.
+       Output paths:
+         /nix/store/8z56hcd19xssdys7l41jsnimhqbcil8b-system-units
+error: Cannot build '/nix/store/alzffjn8xld9h43hknr2kfwav88wfgq1-user-units.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/176sdjqgjafl4v158f46q8zvqb3kbc6a-user-units
+error: Cannot build '/nix/store/h5gklmxr21rfxp0v6xii6gbjba87vwal-etc.drv'.
+       Reason: 4 dependencies failed.
+       Output paths:
+         /nix/store/6q2kfk8bdnn5sc76fx98j1zmvjlqhlwk-etc
+error: Cannot build '/nix/store/zmh96ixq4vcbb83lqimw0n8908q1p7gr-nixos-system-andrew-26.05.20251206.a6f0213.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/zbimknrckr2mqy5wfvzz3rd3f85vgxys-nixos-system-andrew-26.05.20251206.a6f0213
+Traceback (most recent call last):
+  File "/nix/store/b20vh6rj1n6x0wi44nvadav67wdk9mz8-nixos-rebuild-ng-26.05/lib/python3.13/site-packages/nixos_rebuild/__init__.py", line 352, in main
+    execute(sys.argv)
+    ~~~~~~~^^^^^^^^^^
+  File "/nix/store/b20vh6rj1n6x0wi44nvadav67wdk9mz8-nixos-rebuild-ng-26.05/lib/python3.13/site-packages/nixos_rebuild/__init__.py", line 315, in execute
+    services.build_and_activate_system(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        action=action,
+        ^^^^^^^^^^^^^^
+    ...<6 lines>...
+        grouped_nix_args=grouped_nix_args,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/nix/store/b20vh6rj1n6x0wi44nvadav67wdk9mz8-nixos-rebuild-ng-26.05/lib/python3.13/site-packages/nixos_rebuild/services.py", line 301, in build_and_activate_system
+    path_to_config = _build_system(
+        attr=attr,
+    ...<5 lines>...
+        grouped_nix_args=grouped_nix_args,
+    )
+  File "/nix/store/b20vh6rj1n6x0wi44nvadav67wdk9mz8-nixos-rebuild-ng-26.05/lib/python3.13/site-packages/nixos_rebuild/services.py", line 173, in _build_system
+    path_to_config = nix.build_flake(
+        attr,
+    ...<2 lines>...
+        | grouped_nix_args.flake_build_flags,
+    )
+  File "/nix/store/b20vh6rj1n6x0wi44nvadav67wdk9mz8-nixos-rebuild-ng-26.05/lib/python3.13/site-packages/nixos_rebuild/nix.py", line 87, in build_flake
+    r = run_wrapper(run_args, stdout=PIPE)
+  File "/nix/store/b20vh6rj1n6x0wi44nvadav67wdk9mz8-nixos-rebuild-ng-26.05/lib/python3.13/site-packages/nixos_rebuild/process.py", line 137, in run_wrapper
+    r = subprocess.run(
+        run_args,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['nix', '--extra-experimental-features', 'nix-command flakes', 'build', '--print-out-paths', '/etc/nixos#nixosConfigurations."andrew".config.system.build.toplevel', '--no-link', '-vv', '--max-jobs', '2', '--cores', '4', '--keep-going', '--impure']' returned non-zero exit status 1.
+```
+### Additional context
+
+> meson.build:1:0: ERROR: Unknown option: "s3-aws-auth".
+
+### System metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.10, NixOS, 26.05 (Yarara), 26.05.20251205.88769eb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/aw63zm5cli5r2150nbkb5hd6vvdk42j1-source`
+```
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468358
