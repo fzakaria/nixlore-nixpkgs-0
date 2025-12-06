@@ -1,15 +1,17 @@
-From: "JonnieCache" <JonnieCache@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack: Built against deprecated `rio-0.1.23.0` (which has a serious bug), and fails
-Date: Sat, 06 Dec 2025 13:29:08 +0000
-Message-ID: <467614.c3620372468@nixpkgs.nixlore.dev>
-In-Reply-To: <467614@nixpkgs.nixlore.dev>
-References: <467614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lomiri.gsettings-qt: Migrate from top-level gsettings-qt, 0.2 -> 1.1.0
+Date: Sat, 06 Dec 2025 13:43:14 +0000
+Message-ID: <467786.c3620411677@nixpkgs.nixlore.dev>
+In-Reply-To: <467786@nixpkgs.nixlore.dev>
+References: <467786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467614#issuecomment-3620372468
-X-GitHub-Login: JonnieCache
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467786#issuecomment-3620411677
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's broken on unstable as well, not just 25.11. I set my flake to 25.05 and stack 3.5.1 works, but haskell-language-server doesnt build.
+> @romildo, I've left you in `meta.maintainers` for now. Let me know if you'd prefer to leave the maintenance of this up to the Lomiri team (meaning, me ^^_"_).
+
+You can remove me from `meta.maintainers`. I leave the maintenance of this package up to the Lomiri maintainers.
