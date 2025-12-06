@@ -1,31 +1,44 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] onetbb: remove cygwin from platforms
-Date: Sat, 06 Dec 2025 00:21:58 +0000
-Message-ID: <468273.patch.f64484c10e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libblake3: fix cygwin build
+Date: Sat, 06 Dec 2025 00:21:59 +0000
+Message-ID: <468273.patch.9b2447713a60@nixpkgs.nixlore.dev>
 In-Reply-To: <468273@nixpkgs.nixlore.dev>
 References: <468273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468273/commits/f64484c10e840efb82bb2904d5c810ab2f524f30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468273/commits/9b2447713a60445c2f63ef0d5cb7b9cd16fe99b3
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/onetbb/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libblake3/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
-index f820dc7a80ac..ef4186a873e1 100644
---- a/pkgs/by-name/on/onetbb/package.nix
-+++ b/pkgs/by-name/on/onetbb/package.nix
-@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
-       template-based runtime library can help you harness the latent
-       performance of multi-core processors.
-     '';
--    platforms = lib.platforms.all;
-+    platforms = lib.subtractLists lib.platforms.cygwin lib.platforms.all;
-     maintainers = with lib.maintainers; [
-       silvanshade
-       thoughtpolice
+diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
+index e9aa97718628..6259025537b9 100644
+--- a/pkgs/by-name/li/libblake3/package.nix
++++ b/pkgs/by-name/li/libblake3/package.nix
+@@ -6,7 +6,7 @@
+   fetchpatch,
+   onetbb,
+ 
+-  useTBB ? true,
++  useTBB ? lib.meta.availableOn stdenv.hostPlatform onetbb,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -38,6 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-kidCMGd/i9D9HLLTt7l1DbiU71sFTEyr3Vew4XHUHls=";
+       relative = "c";
+     })
++    # fix cygwin build
++    (fetchpatch {
++      url = "https://github.com/BLAKE3-team/BLAKE3/commit/d62babb7ebb01c8ac4aaa580f4b49071a639195e.patch";
++      hash = "sha256-qO8HsmBIAkR03rqITooyBiQTorUM6JCJLZOrOc2yss8=";
++      relative = "c";
++    })
+   ];
+ 
+   sourceRoot = finalAttrs.src.name + "/c";
