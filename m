@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sasmodels: 1.0.11 -> 1.0.12
-Date: Sat, 06 Dec 2025 19:02:49 +0000
-Message-ID: <468466.merged.1765047769@nixpkgs.nixlore.dev>
-In-Reply-To: <468466@nixpkgs.nixlore.dev>
-References: <468466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.parallel-n64: 0-unstable-2025-08-05 -> 0-unstable-2025-12-04
+Date: Sat, 06 Dec 2025 19:03:03 +0000
+Message-ID: <468098.r3548108595@nixpkgs.nixlore.dev>
+In-Reply-To: <468098@nixpkgs.nixlore.dev>
+References: <468098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468466
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468098#pullrequestreview-3548108595
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc2a1cc70aa3335775c9d85bf73e6c9b4e4d9a4.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
