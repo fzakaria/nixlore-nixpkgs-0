@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peazip: 10.7.0 -> 10.8.0
-Date: Sat, 06 Dec 2025 13:20:12 +0000
-Message-ID: <468415.patch.889f887f90c1@nixpkgs.nixlore.dev>
-In-Reply-To: <468415@nixpkgs.nixlore.dev>
-References: <468415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport staging-25.11] python313: 3.13.10 -> 3.13.11; python314: 3.14.1 -> 3.14.2
+Date: Sat, 06 Dec 2025 13:20:21 +0000
+Message-ID: <468416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468415/commits/889f887f90c113edfa1abda791b02f52e1e4ac2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peazip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #468254.
 
-diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
-index 3c85c4259532..17e66ab4253a 100644
---- a/pkgs/by-name/pe/peazip/package.nix
-+++ b/pkgs/by-name/pe/peazip/package.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "peazip";
--  version = "10.7.0";
-+  version = "10.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "peazip";
-     repo = "peazip";
-     rev = finalAttrs.version;
--    hash = "sha256-JVSr4ztDHjJF+vzhaMSSAWt6PEtxNzfCRBQBlfLA4xs=";
-+    hash = "sha256-A95rFW5kZ+gUbaLkAXRKu8jaBb43ONX+2wZXDWfT2G4=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/peazip-sources";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468416
+base-commit: 874aeb48015f666c7f43785636df373158d6b7c5
