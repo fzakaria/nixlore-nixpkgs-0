@@ -1,60 +1,57 @@
-From: "polyfloyd" <floyd@polyfloyd.net>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-errorlint: Update src upstream
-Date: Sat, 06 Dec 2025 17:42:43 +0000
-Message-ID: <468480.patch.b7a6c757d959@nixpkgs.nixlore.dev>
-In-Reply-To: <468480@nixpkgs.nixlore.dev>
-References: <468480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rquickshare: fix Tauri libraries minor version mismatch
+Date: Sat, 06 Dec 2025 17:46:57 +0000
+Message-ID: <468481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468480/commits/b7a6c757d959d24b57734db7d85cc156f5f7efd2
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468481
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-errorlint/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Fixes #468364
 
-diff --git a/pkgs/by-name/go/go-errorlint/package.nix b/pkgs/by-name/go/go-errorlint/package.nix
-index a369de31d911..732ae6ea64c4 100644
---- a/pkgs/by-name/go/go-errorlint/package.nix
-+++ b/pkgs/by-name/go/go-errorlint/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildGoModule,
--  fetchFromGitHub,
-+  fetchFromGitea,
-   nix-update-script,
- }:
- 
-@@ -9,7 +9,8 @@ buildGoModule rec {
-   pname = "go-errorlint";
-   version = "1.8.0";
- 
--  src = fetchFromGitHub {
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-     owner = "polyfloyd";
-     repo = "go-errorlint";
-     rev = "v${version}";
-@@ -24,12 +25,13 @@ buildGoModule rec {
-   ];
- 
-   passthru.updateScript = nix-update-script { };
--  meta = with lib; {
-+
-+  meta = {
-     description = "Source code linter that can be used to find code that will cause problems with Go's error wrapping scheme";
--    homepage = "https://github.com/polyfloyd/go-errorlint";
--    changelog = "https://github.com/polyfloyd/go-errorlint/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    homepage = "https://codeberg.org/polyfloyd/go-errorlint";
-+    changelog = "https://codeberg.org/polyfloyd/go-errorlint/src/tag/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       meain
-       polyfloyd
-     ];
+In `Cargo.toml`, it specifies 2.2 for Rust creates, but in `package.json`, it specifies 2.0.x, 2.1.x for Node.js packages. This should update Node.js packages to 2.2.x for compatibility.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468481
+base-commit: 300f2d4247f566ea719fba8682e3da057f79c943
