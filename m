@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.118.1 -> 3.119
+Subject: Re: [PATCH 0/1] lazygit: 0.56.0 -> 0.57.0
 Date: Sat, 06 Dec 2025 13:56:25 +0000
-Message-ID: <468099.merged.1765029385@nixpkgs.nixlore.dev>
-In-Reply-To: <468099@nixpkgs.nixlore.dev>
-References: <468099@nixpkgs.nixlore.dev>
+Message-ID: <468412.merged.1765029385@nixpkgs.nixlore.dev>
+In-Reply-To: <468412@nixpkgs.nixlore.dev>
+References: <468412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468099
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468412
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f54c6a067a76fae1d6a90a28995b3553e291283.
+Merged into master as a898d112a5e78c870bfc4ee1b8b4944ead652646.
