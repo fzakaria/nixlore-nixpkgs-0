@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-appconf: 1.1.0 -> 1.2.0
-Date: Fri, 05 Dec 2025 22:03:45 +0000
-Message-ID: <460604.merged.1764972225@nixpkgs.nixlore.dev>
-In-Reply-To: <460604@nixpkgs.nixlore.dev>
-References: <460604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jmeter: fix html generation + install check phase
+Date: Sat, 06 Dec 2025 15:07:29 +0000
+Message-ID: <460981.rc2594990746@nixpkgs.nixlore.dev>
+In-Reply-To: <460981.patch.267b031d77db@nixpkgs.nixlore.dev>
+References: <460981@nixpkgs.nixlore.dev> <460981.patch.267b031d77db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460604
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460981#discussion_r2594990746
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84b9d39a9d928fe6bc3ee3c77760e9a2c8e1f549.
+> diff --git a/pkgs/by-name/jm/jmeter/package.nix b/pkgs/by-name/jm/jmeter/package.nix
+> @@ -20,38 +21,167 @@ stdenv.mkDerivation rec {
+> [...]
+> +      --subst-var-by out $out
+> +    chmod +x $out/bin/jmeter
+> +
+>      substituteInPlace $out/bin/create-rmi-keystore.sh --replace \
+>        "keytool -genkey" \
+>        "${jre}/lib/openjdk/jre/bin/keytool -genkey"
+>  
+> +    # Fix mirror-server.sh classpath: discover actual jar names at build time
+
+I would avoid the variables here to make this a bit shorter
