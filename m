@@ -1,53 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iocsearcher: 2.4.8 -> 2.5.7
-Date: Sat, 06 Dec 2025 21:07:15 +0000
-Message-ID: <468532.patch.2640712df17c@nixpkgs.nixlore.dev>
-In-Reply-To: <468532@nixpkgs.nixlore.dev>
-References: <468532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-talk-desktop: correct hash, set updateScript, use patchelf in argument
+Date: Sat, 06 Dec 2025 21:07:30 +0000
+Message-ID: <468530.c3621129982@nixpkgs.nixlore.dev>
+In-Reply-To: <468530@nixpkgs.nixlore.dev>
+References: <468530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468532/commits/2640712df17cc4428c14d2a2ba184f9642e77375
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468530#issuecomment-3621129982
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/malicialab/iocsearcher/compare/v2.4.8...v2.5.7
+## `nixpkgs-review` result
 
-Changelog: https://github.com/malicialab/iocsearcher/releases/tag/v2.5.7
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468530`
+Commit: [`d3045f5740690cca34d7a16e49a446f9f0412cc7`](https://github.com/NixOS/nixpkgs/commit/d3045f5740690cca34d7a16e49a446f9f0412cc7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3045f5740690cca34d7a16e49a446f9f0412cc7..pull/468530/head))
+Merge: [`32c527307c3a7565f8d6b1e4a2a23265dc3d3261`](https://github.com/NixOS/nixpkgs/commit/32c527307c3a7565f8d6b1e4a2a23265dc3d3261)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19994170916
+
 ---
- .../development/python-modules/iocsearcher/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iocsearcher/default.nix b/pkgs/development/python-modules/iocsearcher/default.nix
-index b6cffd906c58..67c18054eedb 100644
---- a/pkgs/development/python-modules/iocsearcher/default.nix
-+++ b/pkgs/development/python-modules/iocsearcher/default.nix
-@@ -15,24 +15,20 @@
-   pdfminer-six,
-   phonenumbers,
-   python-magic,
--  pythonOlder,
-   readabilipy,
-   setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "iocsearcher";
--  version = "2.4.8";
-+  version = "2.5.7";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "malicialab";
-     repo = "iocsearcher";
--    # https://github.com/malicialab/iocsearcher/issues/6
--    rev = "be29cb4090284155b49a358e7fe2d24371b6a981";
--    hash = "sha256-LMpFK1Z1KaKUCm/X9Sh+Gp9GNKrGWp7N4UjAOVkhmSU=";
-+    tag = "v${version}";
-+    hash = "sha256-qykPMtdGjys6d1cdP6cM/lmtU5WR/jk9tc9g+8uc31E=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- nextcloud-talk-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-talk-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-talk-desktop
