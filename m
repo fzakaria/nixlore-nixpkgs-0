@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: Fix cross compilation to FreeBSD
-Date: Sat, 06 Dec 2025 23:05:57 +0000
-Message-ID: <468555.merged.1765062357@nixpkgs.nixlore.dev>
-In-Reply-To: <468555@nixpkgs.nixlore.dev>
-References: <468555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rcar-flash: init at 0.1.0-unstable-2025-07-18
+Date: Sat, 06 Dec 2025 23:06:30 +0000
+Message-ID: <468494.rc2595648418@nixpkgs.nixlore.dev>
+In-Reply-To: <468494.rc2595645472@nixpkgs.nixlore.dev>
+References: <468494@nixpkgs.nixlore.dev> <468494.rc2595645472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468555
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468494#discussion_r2595648418
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48296749597119bda7595f317d672895153acfd8.
+> diff --git a/pkgs/applications/misc/rcar_flash/default.nix b/pkgs/applications/misc/rcar_flash/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  setuptools,
+> +  pyserial,
+> +  pyyaml,
+> +  pyftdi,
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "rcar_flash";
+
+Done.
