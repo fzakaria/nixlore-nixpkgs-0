@@ -1,15 +1,16 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodiPackages.sendtokodi: Add deno to PATH for YouTube JS challenges
-Date: Sat, 06 Dec 2025 10:37:33 +0000
-Message-ID: <466006.closed.1765017453@nixpkgs.nixlore.dev>
-In-Reply-To: <466006@nixpkgs.nixlore.dev>
-References: <466006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qutebrowser: 3.6.1 -> 3.6.2
+Date: Sat, 06 Dec 2025 13:52:30 +0000
+Message-ID: <465859.c3620420711@nixpkgs.nixlore.dev>
+In-Reply-To: <465859@nixpkgs.nixlore.dev>
+References: <465859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466006
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465859#issuecomment-3620420711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.11`:
+- #468426
