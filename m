@@ -1,47 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qutebrowser: fix loading libwayland-client
-Date: Sat, 06 Dec 2025 13:52:31 +0000
-Message-ID: <468426.patch.bf3da23f39f9@nixpkgs.nixlore.dev>
-In-Reply-To: <468426@nixpkgs.nixlore.dev>
-References: <468426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport staging-25.11] python313: 3.13.9 -> 3.13.10; python314: 3.14.0 -> 3.14.1
+Date: Sat, 06 Dec 2025 13:53:34 +0000
+Message-ID: <468194.c3620421837@nixpkgs.nixlore.dev>
+In-Reply-To: <468194@nixpkgs.nixlore.dev>
+References: <468194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468426/commits/bf3da23f39f91bfa20718f8ca39a489e95899535
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468194#issuecomment-3620421837
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously `qutebrowser --version` resulted in
-
-    Qt Platform: wayland (Error: wayland-client library not found)
-
-(cherry picked from commit 8f75ca3dcc7fb16ae6b2ff7849fb2b6e0b8ba484)
----
- pkgs/by-name/qu/qutebrowser/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
-index 0757bd74a18a..5dbda57817f2 100644
---- a/pkgs/by-name/qu/qutebrowser/package.nix
-+++ b/pkgs/by-name/qu/qutebrowser/package.nix
-@@ -15,6 +15,7 @@
-   pipewireSupport ? stdenv.hostPlatform.isLinux,
-   pipewire,
-   qt6Packages,
-+  wayland,
-   enableWideVine ? false,
-   widevine-cdm,
-   # can cause issues on some graphics chips
-@@ -104,6 +105,11 @@ python3.pkgs.buildPythonApplication {
-   ''
-   + lib.optionalString withPdfReader ''
-     sed -i "s,/usr/share/pdf.js,${pdfjs},g" qutebrowser/browser/pdfjs.py
-+  ''
-+  + lib.optionalString (lib.meta.availableOn stdenv.hostPlatform wayland) ''
-+    substituteInPlace qutebrowser/misc/wmname.py \
-+      --replace-fail '_load_library("wayland-client")' \
-+                     'ctypes.CDLL("${lib.getLib wayland}/lib/libwayland-client${stdenv.hostPlatform.extensions.sharedLibrary}")'
-   '';
- 
-   installPhase = ''
+Nothing very urgent, right?  Because PR #468267
