@@ -1,20 +1,17 @@
-From: "mnixry" <mnixry@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: evdi
-Date: Sat, 06 Dec 2025 20:53:43 +0000
-Message-ID: <467780.c3621108858@nixpkgs.nixlore.dev>
-In-Reply-To: <467780@nixpkgs.nixlore.dev>
-References: <467780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] openutau: 0.1.529 -> 0.1.565
+Date: Sat, 06 Dec 2025 20:55:37 +0000
+Message-ID: <467767.c3621112352@nixpkgs.nixlore.dev>
+In-Reply-To: <467767@nixpkgs.nixlore.dev>
+References: <467767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467780#issuecomment-3621108858
-X-GitHub-Login: mnixry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467767#issuecomment-3621112352
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Same problem here, even the latest kernel (6.18) module fails to build with similar error output
-> Changing to nixpkgs#linuxPackages_6_17 solves the issue. The latest release of evdi was written for linux kernel version 6.17
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@carbonnelleg The git version of `evdi` seems to have added the support of 6.18 kernel that not yet released. 
-
-Workarounds for using latest git version is mentioned above, and I'll create a bump PR once the new version of `evdi` released
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6139
