@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.365 -> 0.0.367
-Date: Sat, 06 Dec 2025 05:39:11 +0000
-Message-ID: <468322.merged.1764999551@nixpkgs.nixlore.dev>
-In-Reply-To: <468322@nixpkgs.nixlore.dev>
-References: <468322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pantheon updates 2025-12-05
+Date: Sat, 06 Dec 2025 05:41:13 +0000
+Message-ID: <468097.r3547197498@nixpkgs.nixlore.dev>
+In-Reply-To: <468097@nixpkgs.nixlore.dev>
+References: <468097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468097#pullrequestreview-3547197498
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e40a5eff5f327fbd1f93365e2d560f9a073ca00b.
+Approved.
+
+Reviewed-by: amz-x <amz-x@users.noreply.github.com>
