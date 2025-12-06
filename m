@@ -1,26 +1,38 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] coqPackages.mkCoqDerivation: treewide modernization of mkCoqDerivation release hash format
-Date: Fri, 05 Dec 2025 20:06:20 +0000
-Message-ID: <444273.r3546262792@nixpkgs.nixlore.dev>
-In-Reply-To: <444273@nixpkgs.nixlore.dev>
-References: <444273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.79.3 -> 2.81.10
+Date: Sat, 06 Dec 2025 00:56:30 +0000
+Message-ID: <444337.c3619089038@nixpkgs.nixlore.dev>
+In-Reply-To: <444337@nixpkgs.nixlore.dev>
+References: <444337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273#pullrequestreview-3546262792
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444337#issuecomment-3619089038
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+It builds on darwin now:
 
-This PR modernizes the hash format specification across Coq package derivations in nixpkgs, transitioning from the `sha256` attribute to the more generic `hash` attribute. The changes support multiple hash formats: SRI format (`sha256-...`), colon-separated format (`sha256:...`), and plain format (converted to colon-separated).
+## `nixpkgs-review` result
 
-**Key Changes:**
-- Systematically replaced `sha256 = ` with `hash = ` across 100+ Coq module files
-- Preserved hash values in their existing formats (SRI, colon-separated, or converted plain to colon-separated)
-- Applied changes consistently using a sed script as documented in the PR description
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444337`
+Commit: `f77a7887c454a4f4744bac7c34bf00e5940d5ce5`
 
 ---
+### `aarch64-darwin`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :fast_forward: 1 package marked as broken and skipped:
+
+- faust2csound
+
+  :white_check_mark: 6 packages built:
+
+- faust
+- faust2firefox
+- faust2jackrust
+- faust2ladspa
+- faust2lv2
+- nixpkgs-manual
