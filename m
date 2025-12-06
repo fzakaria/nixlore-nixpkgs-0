@@ -1,57 +1,32 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailmap: add toastal
-Date: Sat, 06 Dec 2025 03:03:19 +0000
-Message-ID: <468309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailmap: add toastal
+Date: Sat, 06 Dec 2025 03:03:20 +0000
+Message-ID: <468309.patch.ba084396ffb6@nixpkgs.nixlore.dev>
+In-Reply-To: <468309@nixpkgs.nixlore.dev>
+References: <468309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468309/commits/ba084396ffb6cd6fea269bd0e6c17bf7bef4eebf
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .mailmap | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468309
-base-commit: 34b1775f56085aa0fbe83070880fdfa4663c405e
+diff --git a/.mailmap b/.mailmap
+index 78903382ab3c..758853950495 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -26,6 +26,9 @@ Sandro Jäckel <sandro.jaeckel@gmail.com>
+ Sandro Jäckel <sandro.jaeckel@gmail.com> <sandro.jaeckel@sap.com>
+ superherointj <5861043+superherointj@users.noreply.github.com>
+ Tomodachi94 <tomodachi94@protonmail.com> Tomo <68489118+Tomodachi94@users.noreply.github.com>
++toastal <toastal@posteo.net>
++toastal <toastal@posteo.net> <561087+toastal@users.noreply.github.com>
++toastal <toastal@posteo.net> <toastal@protonmail.com>
+ Vladimír Čunát <v@cunat.cz> <vcunat@gmail.com>
+ Vladimír Čunát <v@cunat.cz> <vladimir.cunat@nic.cz>
+ Yifei Sun <ysun@hey.com>
