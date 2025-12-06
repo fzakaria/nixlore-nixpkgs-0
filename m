@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker_29: init at 29.1.2
-Date: Sat, 06 Dec 2025 15:13:00 +0000
-Message-ID: <468198.rc2594995068@nixpkgs.nixlore.dev>
-In-Reply-To: <468198.patch.bf8f683cdc55@nixpkgs.nixlore.dev>
-References: <468198@nixpkgs.nixlore.dev> <468198.patch.bf8f683cdc55@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] field-monitor: init at 49.1
+Date: Sat, 06 Dec 2025 15:19:57 +0000
+Message-ID: <468447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468198#discussion_r2594995068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -190,9 +197,15 @@ let
-> [...]
->  
-> -          postPatch = ''
-> -            patchShebangs hack/make.sh hack/make/ hack/with-go-mod.sh
-> -          '';
-> +          postPatch =
-> +            if mobyV29 then
-> +              ''
-> +                patchShebangs hack/make.sh hack/make/
+Bot-based backport to `release-25.11`, triggered by a label in #392984.
 
-We should just split this into two patchShebang calls where the second is only needed for 29
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468447
+base-commit: 3a2a9602c4ab3ee67f8b9c56043305ccc97d6999
