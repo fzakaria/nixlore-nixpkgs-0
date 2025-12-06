@@ -1,33 +1,23 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-worktree-switcher: 0.2.6 -> 0.2.8
-Date: Sat, 06 Dec 2025 14:39:14 +0000
-Message-ID: <466626.r3547711226@nixpkgs.nixlore.dev>
-In-Reply-To: <466626@nixpkgs.nixlore.dev>
-References: <466626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memos: 0.25.2 -> 0.25.3
+Date: Sat, 06 Dec 2025 14:57:45 +0000
+Message-ID: <466674.rc2594981327@nixpkgs.nixlore.dev>
+In-Reply-To: <466674.rc2594780062@nixpkgs.nixlore.dev>
+References: <466674@nixpkgs.nixlore.dev> <466674.rc2594780062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466626#pullrequestreview-3547711226
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466674#discussion_r2594981327
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
+> @@ -52,7 +52,7 @@ let
+>  
+>      outputHashMode = "recursive";
+>      outputHashAlgo = "sha256";
+> -    outputHash = "sha256-j9jBxhDi1COowOh5sDjOuVJdHf2/RSwZ0cQUD/j2jt0=";
+> +    outputHash = "sha256-im9eVhsJ7sIxdYPugUP5Gi/ugr4I1c8aa3UzuArOxp8=";
 
-Everythings seems to be working.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466626`
-Commit: `c0a10081f41e1b551d1ac9b45d518bfff2755563`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-worktree-switcher
-
-Reviewed-by: jiriks74 <jiriks74@users.noreply.github.com>
+Looks like OfBorg built everything successfully.. does this indicate some non-determinism in the protobuf generation?
