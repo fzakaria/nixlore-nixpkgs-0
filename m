@@ -1,41 +1,44 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] glib: 2.86.1 -> 2.86.2
-Date: Sat, 06 Dec 2025 00:07:00 +0000
-Message-ID: <468267.patch.05417f259844@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] libadwaita: 1.8.1 -> 1.8.2
+Date: Sat, 06 Dec 2025 00:07:01 +0000
+Message-ID: <468267.patch.4e07d789a49c@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/05417f25984445448df1368f8c6a681417b5bc36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/4e07d789a49c4cee59071d394b3574f0bfebefb6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb46e4ab91be58ce30d51ce1155ce9de8d628f6f)
+Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.8.1...1.8.2
+
+Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.8.2/NEWS
+(cherry picked from commit 12742b0b3f1e878e69cee7c924fc776a3e758473)
 ---
- pkgs/by-name/gl/glib/package.nix | 4 ++--
+ pkgs/by-name/li/libadwaita/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-index b217b4a0dbf4..281606682ed3 100644
---- a/pkgs/by-name/gl/glib/package.nix
-+++ b/pkgs/by-name/gl/glib/package.nix
-@@ -74,7 +74,7 @@ in
+diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
+index e29c04dd5b15..0b6aa26cff4c 100644
+--- a/pkgs/by-name/li/libadwaita/package.nix
++++ b/pkgs/by-name/li/libadwaita/package.nix
+@@ -23,7 +23,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
--  version = "2.86.1";
-+  version = "2.86.2";
+   pname = "libadwaita";
+-  version = "1.8.1";
++  version = "1.8.2";
  
    outputs = [
-     "bin"
-@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
--    hash = "sha256-EZ0XCMoCJVbW0pie6QrRuCvZwNFmfgZpRKbQAg4tXlc=";
-+    hash = "sha256-inJOlwhVNX6oEB4ncnICOSoP/VQQqYM2rtVOxZET5hE=";
+     "out"
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "GNOME";
+     repo = "libadwaita";
+     tag = finalAttrs.version;
+-    hash = "sha256-9CcmzwQYZZc6dZAv6x90Od4lrRcYZIejzPgm6S1vz/U=";
++    hash = "sha256-bymC3B5mY4r7oteA6WRViWIyazt0YE6T+P+RHrYifyY=";
    };
  
-   patches =
+   depsBuildBuild = [
