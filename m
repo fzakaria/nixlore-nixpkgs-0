@@ -1,30 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.coloraide: 5.1 -> 6.1
-Date: Sat, 06 Dec 2025 21:11:10 +0000
-Message-ID: <468520.rc2595467726@nixpkgs.nixlore.dev>
-In-Reply-To: <468520.patch.6d48522bc743@nixpkgs.nixlore.dev>
-References: <468520@nixpkgs.nixlore.dev> <468520.patch.6d48522bc743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ruffle: 0.2.0-nightly-2025-11-16 -> 0.2.0-nightly-2025-11-22
+Date: Sat, 06 Dec 2025 21:12:29 +0000
+Message-ID: <468533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468520#discussion_r2595467726
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coloraide/default.nix b/pkgs/development/python-modules/coloraide/default.nix
-> @@ -1,21 +1,24 @@
-> [...]
->    pyproject = true;
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-DfBmpjbb2EgZgfrEkCQNPtkGtANDx8AXErPfVC8rJ1A=";
-> +  src = fetchFromGitHub {
-> +    owner = "facelessuser";
-> +    repo = pname;
+Bot-based backport to `release-25.11`, triggered by a label in #464213.
 
-```suggestion
-    repo = "coloraide";
-```
-https://github.com/NixOS/nixpkgs/issues/277994
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468533
+base-commit: 60a511057b110094129bdfb99f343548b59f0aba
