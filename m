@@ -1,15 +1,17 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kopia: 0.22.2 -> 0.22.3
-Date: Sat, 06 Dec 2025 17:39:09 +0000
-Message-ID: <468461.c3620772906@nixpkgs.nixlore.dev>
-In-Reply-To: <468461@nixpkgs.nixlore.dev>
-References: <468461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openslide: 1.4.2 -> 1.4.3
+Date: Sat, 06 Dec 2025 17:41:38 +0000
+Message-ID: <468296.r3547987541@nixpkgs.nixlore.dev>
+In-Reply-To: <468296@nixpkgs.nixlore.dev>
+References: <468296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468461#issuecomment-3620772906
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468296#pullrequestreview-3547987541
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Approved.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
