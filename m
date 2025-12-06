@@ -1,17 +1,23 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.129.2 -> 1.129.3
-Date: Sat, 06 Dec 2025 05:53:15 +0000
-Message-ID: <468246.r3547217683@nixpkgs.nixlore.dev>
-In-Reply-To: <468246@nixpkgs.nixlore.dev>
-References: <468246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.debugpy: make src reproducible
+Date: Sat, 06 Dec 2025 05:54:08 +0000
+Message-ID: <468328.rc2594585936@nixpkgs.nixlore.dev>
+In-Reply-To: <468328.patch.a2457971717b@nixpkgs.nixlore.dev>
+References: <468328@nixpkgs.nixlore.dev> <468328.patch.a2457971717b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468246#pullrequestreview-3547217683
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468328#discussion_r2594585936
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+> @@ -46,11 +46,6 @@ buildPythonPackage rec {
+>    };
+>  
+>    patches = [
+> -    # Use nixpkgs version instead of versioneer
+> -    (replaceVars ./hardcode-version.patch {
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+No longer necessary since https://github.com/microsoft/debugpy/pull/866
