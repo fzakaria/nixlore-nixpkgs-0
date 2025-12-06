@@ -1,92 +1,63 @@
-From: "whispers" <dawnofmidnight@duck.com>
+From: "c6rg0" <c6rg0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgit2: 1.9.1 -> 1.9.2
-Date: Sat, 06 Dec 2025 15:25:35 +0000
-Message-ID: <468449.patch.6e972acb34df@nixpkgs.nixlore.dev>
-In-Reply-To: <468449@nixpkgs.nixlore.dev>
-References: <468449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nasm: 2.16.03 -> 3.01
+Date: Sat, 06 Dec 2025 15:26:58 +0000
+Message-ID: <468450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468449/commits/6e972acb34df113e392ec2c589c6a4a33a5ed023
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468450
+X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libgit2/libgit2/compare/v1.9.1...v1.9.2
-Release notes: https://github.com/libgit2/libgit2/releases/tag/v1.9.2
+Changelog:
+https://www.nasm.us/docs/3.01/nasmac.html
 
-This includes fixes for two security issues. Nixpkgs vendored a patch
-for one of these in https://github.com/NixOS/nixpkgs/pull/452376, which
-is removed here now that it is in a release.
+## Things done
+
+- Changed the version number from `2.16.03` to `3.01`, and the hashes accordingly,
+- Tested basic functionality:
+`❯ ./result/bin/ndisasm -v`
+"NDISASM version 3.01 compiled on Oct 11 2025",
+`❯ ./result/bin/nasm -v`
+"NASM version 3.01 compiled on Oct 11 2025".
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../fix-ssh-custom-heap-buffer-overflow.patch | 31 -------------------
- pkgs/by-name/li/libgit2/package.nix           |  9 ++----
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/by-name/li/libgit2/fix-ssh-custom-heap-buffer-overflow.patch
 
-diff --git a/pkgs/by-name/li/libgit2/fix-ssh-custom-heap-buffer-overflow.patch b/pkgs/by-name/li/libgit2/fix-ssh-custom-heap-buffer-overflow.patch
-deleted file mode 100644
-index 8c8550a1ce2b..000000000000
---- a/pkgs/by-name/li/libgit2/fix-ssh-custom-heap-buffer-overflow.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--commit 4277cc75bc147d0af6ffddc7db96f48492977968
--Author: bakersdozen123 <taunts_bakers_3r@icloud.com>
--Date:   Sat Oct 11 09:56:48 2025 -0700
--
--    ssh: fix custom ssh heap buffer overflow
--    
--    The `ssh_custom_free()` function calls `strlen()` on the `publickey`
--    field, which stores binary data, not a null-terminated string. This
--    causes a heap buffer overflow when the public key data is not
--    null-terminated or contains embedded null bytes.
--    
--    The `publickey` field stores binary data, as required by the underlying
--    `libssh2_userauth_publickey()` function, which accepts a public key
--    parameter of the type `const unsigned char*`.
--    
--    Use the stored `publickey_len` instead of `strlen()` to determine the
--    correct buffer size.
--
--diff --git a/src/libgit2/transports/credential.c b/src/libgit2/transports/credential.c
--index b47bd63a1..7d0eacecf 100644
----- a/src/libgit2/transports/credential.c
--+++ b/src/libgit2/transports/credential.c
--@@ -161,7 +161,7 @@ static void ssh_custom_free(struct git_credential *cred)
-- 
-- 	if (c->publickey) {
-- 		/* Zero the memory which previously held the publickey */
---		size_t key_len = strlen(c->publickey);
--+		size_t key_len = c->publickey_len;
-- 		git__memzero(c->publickey, key_len);
-- 		git__free(c->publickey);
-- 	}
-diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-index a244a72cfa3d..7a6d5c1ad278 100644
---- a/pkgs/by-name/li/libgit2/package.nix
-+++ b/pkgs/by-name/li/libgit2/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgit2";
--  version = "1.9.1";
-+  version = "1.9.2";
-   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
- 
-   outputs = [
-@@ -36,14 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/xI3v7LNhpgfjv/m+sZwYDhhYvS6kQYxiiiG3+EF8Mw=";
-+    hash = "sha256-TCeEh8DpVoxpF/HkahxM3ONDjawAkIiMo6S7ogG3fLg=";
-   };
- 
--  patches = [
--    # https://github.com/libgit2/libgit2/pull/7146
--    ./fix-ssh-custom-heap-buffer-overflow.patch
--  ];
--
-   cmakeFlags = [
-     "-DREGEX_BACKEND=pcre2"
-     "-DUSE_HTTP_PARSER=llhttp"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468450
+base-commit: c3cf9b36b82f95d6fc0cf8fb2041bf0e68b75f7b
