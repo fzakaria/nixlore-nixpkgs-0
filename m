@@ -1,15 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Sat, 06 Dec 2025 19:27:38 +0000
-Message-ID: <468378.c3621001725@nixpkgs.nixlore.dev>
-In-Reply-To: <468378@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev>
+Subject: Re: freecad-wayland: FreeCAD starts, but no 3D rendering (e.g. the part view remains blank white)
+Date: Sat, 06 Dec 2025 19:29:40 +0000
+Message-ID: <468456.c3621006031@nixpkgs.nixlore.dev>
+In-Reply-To: <468456@nixpkgs.nixlore.dev>
+References: <468456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#issuecomment-3621001725
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468456#issuecomment-3621006031
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/348238/#issuecomment-3024782931 should be quite similar to this in terms of perf impact and I couldn't find any.
+I can not reproduce on another device with an AMD GPU, so it seems to be ~~novideo~~ nvidia related. Unfortunately my config is not publicly available, but the relevant excerpt likely is this:
+
+```nix
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.graphics.enable = true;
+  hardware.graphics.enable32Bit = true;
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    open = false;
+    nvidiaSettings = true;
+  };
+
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_17;
+```
