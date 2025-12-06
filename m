@@ -1,15 +1,16 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] system76-keyboard-configurator: build on darwin
-Date: Sat, 06 Dec 2025 03:08:05 +0000
-Message-ID: <468313.patch.fd0cf47af89a@nixpkgs.nixlore.dev>
-In-Reply-To: <468313@nixpkgs.nixlore.dev>
-References: <468313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.vadimcn.vscode-lldb:_1.11.4_?= =?utf-8?q?=E2=86=92_1.12.0?=
+Date: Sat, 06 Dec 2025 03:08:47 +0000
+Message-ID: <468237.c3619385880@nixpkgs.nixlore.dev>
+In-Reply-To: <468237@nixpkgs.nixlore.dev>
+References: <468237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468313/commits/fd0cf47af89a00e2269ea41120f5d0d394f23ef1
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468237#issuecomment-3619385880
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fd0cf47af89a00e2269ea41120f5d0d394f23ef1 is a merge and has no patch of its own.]
+Seems like it should be fixed for VSCode for now (there's a new utility must be placed at /bin/).
+But I can't reproduce `neovim`'s case. Could you give me a full command causes an error?
