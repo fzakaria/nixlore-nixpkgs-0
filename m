@@ -1,114 +1,105 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] git-annex: remove compat code for GHC < 9.10
-Date: Sat, 06 Dec 2025 00:06:32 +0000
-Message-ID: <468267.patch.039ec96061ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] haskell.packages.ghc948.crypton-x509-store: pin to 1.6.11
+Date: Sat, 06 Dec 2025 00:06:33 +0000
+Message-ID: <468267.patch.e77db9339cd0@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/039ec96061ad1e2acd13ee9c064b42c9b1ecaa4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/e77db9339cd042217e05f41ecc044ea5b95daa0d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was implemented when we were using 9.8 in order to ease the
-transition to 9.10, but we don't really need to be able to build
-git-annex on 9.8 anymore.
-
-(cherry picked from commit 7024499bf8b002a1a5347ccc18cc61e42b8d4332)
+(cherry picked from commit d884d12701ec15225fd32de761c94167103b764c)
 ---
- .../haskell-modules/configuration-common.nix  | 62 +++++++++----------
- pkgs/top-level/release-haskell.nix            |  4 --
- 2 files changed, 28 insertions(+), 38 deletions(-)
+ .../configuration-ghc-9.4.x.nix               |  3 ++
+ .../configuration-hackage2nix/main.yaml       |  1 +
+ .../haskell-modules/hackage-packages.nix      | 47 +++++++++++++++++++
+ 3 files changed, 51 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index aff64750eeeb..106039c8ceff 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -594,42 +594,36 @@ with haskellLib;
-   # but we want e.g. completions as well. See
-   # https://web.archive.org/web/20160724083703/https://git-annex.branchable.com/bugs/bash_completion_file_is_missing_in_the_6.20160527_tarball_on_hackage/
-   # or git-annex @ 3571b077a1244330cc736181ee04b4d258a78476 doc/bugs/bash_completion_file_is_missing*
--  git-annex = lib.pipe super.git-annex (
--    [
--      (overrideCabal (drv: {
--        src = pkgs.fetchgit {
--          name = "git-annex-${super.git-annex.version}-src";
--          url = "git://git-annex.branchable.com/";
--          rev = "refs/tags/" + super.git-annex.version;
--          sha256 = "sha256-hDbwkpu7qpJZmLNe/rF4eOewLrozo/qpCjFEczZv9S4=";
--          # delete android and Android directories which cause issues on
--          # darwin (case insensitive directory). Since we don't need them
--          # during the build process, we can delete it to prevent a hash
--          # mismatch on darwin.
--          postFetch = ''
--            rm -r $out/doc/?ndroid*
--          '';
--        };
-+  git-annex = lib.pipe super.git-annex [
-+    (overrideCabal (drv: {
-+      src = pkgs.fetchgit {
-+        name = "git-annex-${super.git-annex.version}-src";
-+        url = "git://git-annex.branchable.com/";
-+        rev = "refs/tags/" + super.git-annex.version;
-+        sha256 = "sha256-hDbwkpu7qpJZmLNe/rF4eOewLrozo/qpCjFEczZv9S4=";
-+        # delete android and Android directories which cause issues on
-+        # darwin (case insensitive directory). Since we don't need them
-+        # during the build process, we can delete it to prevent a hash
-+        # mismatch on darwin.
-+        postFetch = ''
-+          rm -r $out/doc/?ndroid*
-+        '';
-+      };
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index fe58bea65f88..4c9eb935a7b2 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -96,6 +96,9 @@ self: super: {
+     ++ drv.testFlags or [ ];
+   }) (doJailbreak super.hpack);
  
--        patches = drv.patches or [ ] ++ [
--          # Prevent .desktop files from being installed to $out/usr/share.
--          # TODO(@sternenseemann): submit upstreamable patch resolving this
--          # (this should be possible by also taking PREFIX into account).
--          ./patches/git-annex-no-usr-prefix.patch
--        ];
-+      patches = drv.patches or [ ] ++ [
-+        # Prevent .desktop files from being installed to $out/usr/share.
-+        # TODO(@sternenseemann): submit upstreamable patch resolving this
-+        # (this should be possible by also taking PREFIX into account).
-+        ./patches/git-annex-no-usr-prefix.patch
++  # Later versions require unix >= 2.8 which is tricky to provide with GHC 9.4
++  crypton-x509-store = doDistribute self.crypton-x509-store_1_6_11;
++
+   # 2022-08-01: Tests are broken on ghc 9.2.4: https://github.com/wz1000/HieDb/issues/46
+   hiedb = dontCheck super.hiedb;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 8fa57f8401d9..33fcd5134f12 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -58,6 +58,7 @@ extra-packages:
+   - Cabal-syntax == 3.12.*
+   - Cabal-syntax == 3.14.*
+   - Cabal-syntax == 3.16.*              # version required for cabal-install and other packages
++  - crypton-x509-store < 1.6.12         # 2025-11-22: requires unix >= 2.8 which isn't available for GHC < 9.6
+   - extensions == 0.1.0.1               # 2025-09-21: needed for Cabal 3.10 (fourmolo/ormolu with ghc 9.8)
+   - fourmolu == 0.14.0.0                # 2023-11-13: for ghc-lib-parser 9.6 compat
+   - fourmolu == 0.15.0.0                # 2025-09-21: for ghc-lib-parser 9.8 compat
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index c7bf6dd5d6b6..bd7fba9d2863 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -171594,6 +171594,53 @@ self: {
+     }
+   ) { };
+ 
++  crypton-x509-store_1_6_11 = callPackage (
++    {
++      mkDerivation,
++      asn1-encoding,
++      asn1-types,
++      base,
++      bytestring,
++      containers,
++      crypton,
++      crypton-x509,
++      directory,
++      filepath,
++      mtl,
++      pem,
++      tasty,
++      tasty-hunit,
++    }:
++    mkDerivation {
++      pname = "crypton-x509-store";
++      version = "1.6.11";
++      sha256 = "07vq7f883cm5krqz2kc0qkh9ks54jknrwdqvfqsk91s12b693a83";
++      libraryHaskellDepends = [
++        asn1-encoding
++        asn1-types
++        base
++        bytestring
++        containers
++        crypton
++        crypton-x509
++        directory
++        filepath
++        mtl
++        pem
 +      ];
- 
--        postPatch = ''
--          substituteInPlace Makefile \
--            --replace-fail 'InstallDesktopFile $(PREFIX)/bin/git-annex' \
--                           'InstallDesktopFile git-annex'
--        '';
--      }))
--    ]
--    ++ lib.optionals (lib.versionOlder self.ghc.version "9.10") [
--      (disableCabalFlag "OsPath")
--      (addBuildDepends [ self.filepath-bytestring ])
--    ]
--  );
-+      postPatch = ''
-+        substituteInPlace Makefile \
-+          --replace-fail 'InstallDesktopFile $(PREFIX)/bin/git-annex' \
-+                         'InstallDesktopFile git-annex'
-+      '';
-+    }))
-+  ];
- 
-   # Too strict bounds on servant
-   # Pending a hackage revision: https://github.com/berberman/arch-web/commit/5d08afee5b25e644f9e2e2b95380a5d4f4aa81ea#commitcomment-89230555
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index ef7ec29175cf..2fc2fd113afc 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -547,10 +547,6 @@ let
-       cabal2nix = released;
-       cabal2nix-unstable = released;
-       funcmp = released;
--      git-annex = [
--        # test that -f-OsPath still works correctly
--        compilerNames.ghc984
--      ];
-       haskell-language-server = released;
-       hoogle = released;
-       hlint = lib.subtractLists [
++      testHaskellDepends = [
++        base
++        bytestring
++        crypton-x509
++        tasty
++        tasty-hunit
++      ];
++      description = "X.509 collection accessing and storing methods";
++      license = lib.licenses.bsd3;
++      hydraPlatforms = lib.platforms.none;
++    }
++  ) { };
++
+   crypton-x509-store = callPackage (
+     {
+       mkDerivation,
