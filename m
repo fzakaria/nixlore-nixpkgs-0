@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c3c: 0.7.7 -> 0.7.8
-Date: Sat, 06 Dec 2025 20:53:26 +0000
-Message-ID: <468528.patch.90fb94ecec81@nixpkgs.nixlore.dev>
-In-Reply-To: <468528@nixpkgs.nixlore.dev>
-References: <468528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rcar-flash: init at 0.1.0-unstable-2025-07-18
+Date: Sat, 06 Dec 2025 20:55:25 +0000
+Message-ID: <468494.c3621112079@nixpkgs.nixlore.dev>
+In-Reply-To: <468494@nixpkgs.nixlore.dev>
+References: <468494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468528/commits/90fb94ecec818da6a151ffd7dc999a4ec4052214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468494#issuecomment-3621112079
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c3/c3c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
-index 789dee9314dc..43e2ce68aa5d 100644
---- a/pkgs/by-name/c3/c3c/package.nix
-+++ b/pkgs/by-name/c3/c3c/package.nix
-@@ -19,13 +19,13 @@ in
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
- 
-   pname = "c3c${optionalString debug "-debug"}";
--  version = "0.7.7";
-+  version = "0.7.8";
- 
-   src = fetchFromGitHub {
-     owner = "c3lang";
-     repo = "c3c";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k2XMPA+MCvPJKO3fJn/YLTkcdPFj4Hi4pEYzM4EMNUM=";
-+    hash = "sha256-c3eZ4vczZnTRN87uOxJq605hsqtDN9n+yN5E1gggca0=";
-   };
- 
-   cmakeBuildType = if debug then "Debug" else "Release";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468494`
+Commit: `dcc100c4dc7095aac680e6671b7bc2e1a2ece1f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rcar_flash
+- python312Packages.rcar_flash.dist
+- python313Packages.rcar_flash
+- python313Packages.rcar_flash.dist
