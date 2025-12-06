@@ -1,21 +1,82 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nixos/virtualisation/podman: fix broken evaluation
-Date: Sat, 06 Dec 2025 10:09:29 +0000
-Message-ID: <468373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/virtualisation/podman: fix broken evaluation
+Date: Sat, 06 Dec 2025 10:09:30 +0000
+Message-ID: <468373.patch.ba9b7354aabd@nixpkgs.nixlore.dev>
+In-Reply-To: <468373@nixpkgs.nixlore.dev>
+References: <468373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468373/commits/ba9b7354aabd04fd4d78481ff1c82b779c7829b5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467918.
+- The following error occurs when building:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+error: A definition for option `environment.systemPackages."[definition 8-entry 2]"' is not of type `package'. Definition values:
+  - In `/nix/store/dgp9wmspgm6zhl66f0c81rvg3v7wwbsb-source/nixos/modules/virtualisation/podman/default.nix':
+    ''
+      /nix/store/yyspp8pf5fhpx17wb2ndrhdd7y5kqb4g-podman-docker-compat-5.7.0export HOME=$(mktemp -d) # work around `docker <cmd>`
+        installShellCompletion --cmd docker \
+          --bash <($out/bin/docker completion bash) \
+          --zsh <($out/bin/docker completion zsh) \
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+- This error occurs because the string is being concatenated to the output
+  of the function evaluation of `pkgs.runCommand` instead of being
+  concatenated to the string input of the function.
 
+- Tested locally and the build works again.
+
+(cherry picked from commit 4bf849b1f3e6a266b618d95cfa6eedae8ac7ae2e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468373
-base-commit: f208ed4022999e4b7f6f00b2c8ecffe3f902892c
+ .../modules/virtualisation/podman/default.nix | 36 ++++++++++---------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+index 5f01142b4a13..df5d3e27acfb 100644
+--- a/nixos/modules/virtualisation/podman/default.nix
++++ b/nixos/modules/virtualisation/podman/default.nix
+@@ -24,23 +24,25 @@ let
+         inherit (cfg.package) meta;
+         preferLocalBuild = true;
+       }
+-      ''
+-        mkdir -p $out/bin
+-        ln -s ${cfg.package}/bin/podman $out/bin/docker
+-
+-        mkdir -p $man/share/man/man1
+-        for f in ${cfg.package.man}/share/man/man1/*; do
+-          basename=$(basename $f | sed s/podman/docker/g)
+-          ln -s $f $man/share/man/man1/$basename
+-        done
+-      ''
+-    + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-      export HOME=$(mktemp -d) # work around `docker <cmd>`
+-      installShellCompletion --cmd docker \
+-        --bash <($out/bin/docker completion bash) \
+-        --zsh <($out/bin/docker completion zsh) \
+-        --fish <($out/bin/docker completion fish)
+-    '';
++      (
++        ''
++          mkdir -p $out/bin
++          ln -s ${cfg.package}/bin/podman $out/bin/docker
++
++          mkdir -p $man/share/man/man1
++          for f in ${cfg.package.man}/share/man/man1/*; do
++            basename=$(basename $f | sed s/podman/docker/g)
++            ln -s $f $man/share/man/man1/$basename
++          done
++        ''
++        + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++          export HOME=$(mktemp -d) # work around `docker <cmd>`
++          installShellCompletion --cmd docker \
++            --bash <($out/bin/docker completion bash) \
++            --zsh <($out/bin/docker completion zsh) \
++            --fish <($out/bin/docker completion fish)
++        ''
++      );
+ 
+ in
+ {
