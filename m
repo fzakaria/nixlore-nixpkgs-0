@@ -1,36 +1,31 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] llvmPackages.clang-tools: add support for -cxx-isystem
-Date: Sat, 06 Dec 2025 00:05:39 +0000
-Message-ID: <468267.patch.f006deaedb7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Revert "curl: enable c-ares"
+Date: Sat, 06 Dec 2025 00:05:40 +0000
+Message-ID: <468267.patch.011606806d87@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/f006deaedb7d1bf5bb2649ad6a9ccefa5a155d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/011606806d876cdfd69df754de9825e2ef92325d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary after https://github.com/NixOS/nixpkgs/pull/445095,
-which moved libc++ to -cxx-isystem to improve compatibility with build
-systems that invoke `clang` to compile C++ code.
-
-(cherry picked from commit d46fa2640e3d3f05b4da137be9b4f016cf043c37)
+(cherry picked from commit 1af2b4e3f8c17631ec9fb7471f4eb1ab0026535b)
 ---
- pkgs/development/compilers/llvm/common/clang-tools/wrapper | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-index 1008023fdc0d..2cb84ece693b 100755
---- a/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-+++ b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-@@ -4,7 +4,7 @@ buildcpath() {
-   local path after
-   while (( $# )); do
-     case $1 in
--        -isystem)
-+        -isystem|-cxx-isystem)
-             shift
-             path=$path${path:+':'}$1
-             ;;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86d71f4f5547..79974f635f92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2519,7 +2519,6 @@ with pkgs;
+       pslSupport = true;
+       zstdSupport = true;
+       http3Support = true;
+-      c-aresSupport = true;
+     }
+     // lib.optionalAttrs (!stdenv.hostPlatform.isStatic) {
+       brotliSupport = true;
