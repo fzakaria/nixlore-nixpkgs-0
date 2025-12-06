@@ -1,59 +1,95 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.celery: 5.5.3 -> 5.6.0
-Date: Sat, 06 Dec 2025 17:51:55 +0000
-Message-ID: <468482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.kombu: 5.5.4 -> 5.6.1
+Date: Sat, 06 Dec 2025 17:51:56 +0000
+Message-ID: <468482.patch.91e8779c41d8@nixpkgs.nixlore.dev>
+In-Reply-To: <468482@nixpkgs.nixlore.dev>
+References: <468482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468482/commits/91e8779c41d804e464a34176500134fe0ab87470
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/celery/celery/compare/v5.5.3...v5.6.0
+Diff: https://github.com/celery/kombu/compare/v5.5.4...v5.6.1
 
-Changelog: https://github.com/celery/celery/blob/v5.6.0/Changelog.rst
-
-closes https://github.com/NixOS/nixpkgs/pull/457718
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/celery/kombu/blob/v5.6.1/Changelog.rst
 ---
+ .../python-modules/kombu/default.nix          | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468482
-base-commit: 82c3e3342259a059f59d31f5c46b818166610f81
+diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
+index b5878244d4c7..9c014b9683c3 100644
+--- a/pkgs/development/python-modules/kombu/default.nix
++++ b/pkgs/development/python-modules/kombu/default.nix
+@@ -7,23 +7,23 @@
+   boto3,
+   buildPythonPackage,
+   confluent-kafka,
+-  fetchPypi,
++  fetchFromGitHub,
+   google-cloud-pubsub,
+   google-cloud-monitoring,
++  grpcio,
+   hypothesis,
+   kazoo,
+   msgpack,
+   packaging,
++  protobuf,
+   pycurl,
+   pymongo,
+   #, pyro4
+   pytestCheckHook,
+-  pythonOlder,
+   pyyaml,
+   redis,
+   setuptools,
+   sqlalchemy,
+-  typing-extensions,
+   tzdata,
+   urllib3,
+   vine,
+@@ -31,25 +31,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "kombu";
+-  version = "5.5.4";
++  version = "5.6.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-iGYAFoJ16+rak7iI6DE1L+V4FoNC8NHVgz2Iug2Ec2M=";
++  src = fetchFromGitHub {
++    owner = "celery";
++    repo = "kombu";
++    tag = "v${version}";
++    hash = "sha256-kywPcWhc+iMh4OOH8gobA6NFismRvihgNMcxxw+2p/4=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     amqp
+     packaging
+     tzdata
+     vine
+-  ]
+-  ++ lib.optionals (pythonOlder "3.10") [ typing-extensions ];
++  ];
+ 
+   optional-dependencies = {
+     msgpack = [ msgpack ];
+@@ -72,6 +71,8 @@ buildPythonPackage rec {
+     gcpubsub = [
+       google-cloud-pubsub
+       google-cloud-monitoring
++      grpcio
++      protobuf
+     ];
+     # pyro4 doesn't support Python 3.11
+     #pyro = [
