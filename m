@@ -1,19 +1,23 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: clang-tools: clangd broken after staging-next 2025-11-02 merge
-Date: Sat, 06 Dec 2025 16:18:30 +0000
-Message-ID: <463367.c3620648447@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 16:21:25 +0000
+Message-ID: <463367.c3620652317@nixpkgs.nixlore.dev>
 In-Reply-To: <463367@nixpkgs.nixlore.dev>
 References: <463367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463367#issuecomment-3620648447
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463367#issuecomment-3620652317
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the fix is present in staging-next-25.11:
+I don't _think_ there is a formal schedule for the progression of staging. The only formal document about staging processes I know of is this old RFC:
 
-https://github.com/NixOS/nixpkgs/blob/staging-next-25.11/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md
 
-Not sure why it hasn't been yet merged to nixos-25.11 🤔
+...which does not define when things merge.
+
+Unfortunately that means it may take a while.
+
+I think [this tool](https://nixpkgs-tracker.ocfox.me/?pr=462747) should be able to track the progress, but as of now it doesn't seem the change has made its way to normal `staging-next`.
