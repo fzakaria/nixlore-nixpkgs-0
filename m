@@ -1,37 +1,15 @@
-From: "ryota2357" <noreply@ryota2357.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] happy: fix for justStaticExecutables
-Date: Sat, 06 Dec 2025 00:05:54 +0000
-Message-ID: <468267.patch.071a7053c229@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] [Backport staging-25.11] happy: fix for justStaticExecutables (#463718)
+Date: Sat, 06 Dec 2025 00:05:55 +0000
+Message-ID: <468267.patch.2db559d0ef0c@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/071a7053c22934223b1509680b7104535ff88d59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/2db559d0ef0cd131b1c8041e847499630882a6b0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9eff836f32546c1c5bacd4d5762a9e60d8ca447e)
----
- pkgs/development/haskell-modules/configuration-darwin.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 9569f4b36597..7751c7bacf00 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -377,6 +377,13 @@ self: super:
-         ${old.postInstall or ""}
-       '';
-     }) super.cabal2nix-unstable;
-+    happy = overrideCabal (old: {
-+      postInstall = ''
-+        remove-references-to -t ${lib.getLib self.happy-lib} "''${!outputBin}/bin/happy"
-+
-+        ${old.postInstall or ""}
-+      '';
-+    }) super.happy;
- 
-     # https://github.com/fpco/unliftio/issues/87
-     unliftio = dontCheck super.unliftio;
+[nixlore: commit 2db559d0ef0cd131b1c8041e847499630882a6b0 is a merge and has no patch of its own.]
