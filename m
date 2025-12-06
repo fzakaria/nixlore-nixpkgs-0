@@ -1,57 +1,44 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kopia: 0.22.0 -> 0.22.2
-Date: Sat, 06 Dec 2025 16:12:56 +0000
-Message-ID: <468461.patch.d73ae206625e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kopia: 0.22.2 -> 0.22.3
+Date: Sat, 06 Dec 2025 16:12:57 +0000
+Message-ID: <468461.patch.84c91170cbc7@nixpkgs.nixlore.dev>
 In-Reply-To: <468461@nixpkgs.nixlore.dev>
 References: <468461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468461/commits/d73ae206625e58d35e6f5a2816581b3c9a0c7b1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468461/commits/84c91170cbc7d4b282abac130f30da0431955d71
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kopia/kopia/releases/tag/v0.22.2
-(cherry picked from commit a01032ad99a0fe5f64936b2fa9842d473a2f33ee)
+Changelog: https://github.com/kopia/kopia/releases/tag/v0.22.3
+(cherry picked from commit 3c6c645af3bf940d382a632c6a4da8dabcfd7b1c)
 ---
- pkgs/by-name/ko/kopia/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/ko/kopia/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ko/kopia/package.nix b/pkgs/by-name/ko/kopia/package.nix
-index db70904a2390..89e297077923 100644
+index 89e297077923..f6f26082ed38 100644
 --- a/pkgs/by-name/ko/kopia/package.nix
 +++ b/pkgs/by-name/ko/kopia/package.nix
 @@ -11,16 +11,16 @@
  
  buildGoModule rec {
    pname = "kopia";
--  version = "0.22.0";
-+  version = "0.22.2";
+-  version = "0.22.2";
++  version = "0.22.3";
  
    src = fetchFromGitHub {
      owner = "kopia";
      repo = "kopia";
      tag = "v${version}";
--    hash = "sha256-5ItNevLcZhAsYgxdJd2u62z9NkKyYUojWcRQgk/NTmU=";
-+    hash = "sha256-UtyOMXX6Q0fhlnSMmI5d+0BHGvoWkPZbcm9B6vWG05Y=";
+-    hash = "sha256-UtyOMXX6Q0fhlnSMmI5d+0BHGvoWkPZbcm9B6vWG05Y=";
++    hash = "sha256-5oNam99Mij78snSO6jiGPYzeD68sXEBKM2dGQtTUrww=";
    };
  
--  vendorHash = "sha256-/s5qkhLdFuv2lTdtbZEQqL83C6Pan9K3nwvC8yMbj8o=";
-+  vendorHash = "sha256-zjUkVU9I+Dp21QcOZPT30Ki570vQJPyK4UYSy8PEiZI=";
+-  vendorHash = "sha256-zjUkVU9I+Dp21QcOZPT30Ki570vQJPyK4UYSy8PEiZI=";
++  vendorHash = "sha256-szlCiZOLU0KVWb2YX3Wmicrumn+fNm2AWdPxaJZZT90=";
  
    subPackages = [ "." ];
  
-@@ -31,6 +31,12 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  postPatch = ''
-+    substituteInPlace internal/mount/mount_posix_webdav_helper_linux.go \
-+      --replace-fail "/usr/bin/mount" "mount" \
-+      --replace-fail "/usr/bin/umount" "umount"
-+  '';
-+
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd kopia \
-       --bash <($out/bin/kopia --completion-script-bash) \
