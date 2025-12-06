@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xenia-canary: 0-unstable-2025-11-29 -> 0-unstable-2025-12-05
-Date: Sat, 06 Dec 2025 07:51:01 +0000
-Message-ID: <468356.patch.e957122a3a8c@nixpkgs.nixlore.dev>
-In-Reply-To: <468356@nixpkgs.nixlore.dev>
-References: <468356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hedgedoc: 1.10.3 -> 1.10.4
+Date: Sat, 06 Dec 2025 07:52:26 +0000
+Message-ID: <468357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468356/commits/e957122a3a8cd4888558f548b73151b57558b3c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468357
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xenia-canary/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/hedgedoc/hedgedoc/releases/tag/1.10.4
 
-diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
-index 41db2c1fdde7..dc9aac02798a 100644
---- a/pkgs/by-name/xe/xenia-canary/package.nix
-+++ b/pkgs/by-name/xe/xenia-canary/package.nix
-@@ -19,14 +19,14 @@
- }:
- llvmPackages_20.stdenv.mkDerivation {
-   pname = "xenia-canary";
--  version = "0-unstable-2025-11-29";
-+  version = "0-unstable-2025-12-05";
- 
-   src = fetchFromGitHub {
-     owner = "xenia-canary";
-     repo = "xenia-canary";
-     fetchSubmodules = true;
--    rev = "ce5100cbf384d441f7ccfd0269938616a345722f";
--    hash = "sha256-v2RFsOFbsM14lGo//7Qf25neRfM9mSbC8cJZP1xCsms=";
-+    rev = "0af253e230d189c79714744df1267ab18233dc96";
-+    hash = "sha256-k8nPqoNM+HA0LN9KjAbZL+jM/7AL9iPYNN6z9A+tuoU=";
-   };
- 
-   dontConfigure = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468357
+base-commit: a22b289c52a27938c95c0a2fdff194b4299292e5
