@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sharkiq: 1.4.3 -> 1.5.0
-Date: Sat, 06 Dec 2025 09:07:59 +0000
-Message-ID: <468367.patch.a361964880c9@nixpkgs.nixlore.dev>
-In-Reply-To: <468367@nixpkgs.nixlore.dev>
-References: <468367@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nix-store-2.33pre20251107_479b6b73
+Date: Sat, 06 Dec 2025 09:13:06 +0000
+Message-ID: <468358.c3619794708@nixpkgs.nixlore.dev>
+In-Reply-To: <468358@nixpkgs.nixlore.dev>
+References: <468358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468367/commits/a361964880c9170002f40fe9668580d7512815af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468358#issuecomment-3619794708
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sharkiq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ### Can Hydra reproduce this build failure?
+> 
+> Hydra doesn’t try to build the package.
 
-diff --git a/pkgs/development/python-modules/sharkiq/default.nix b/pkgs/development/python-modules/sharkiq/default.nix
-index 6e73a265f521..94b53d0a06d4 100644
---- a/pkgs/development/python-modules/sharkiq/default.nix
-+++ b/pkgs/development/python-modules/sharkiq/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "sharkiq";
--  version = "1.4.3";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "JeffResc";
-     repo = "sharkiq";
-     tag = "v${version}";
--    hash = "sha256-SZAOV9a3hy3RDIQVA0pzquNS1OxzAsTd1veo2fqjaNU=";
-+    hash = "sha256-8BLPIvx4r5i0q5dPUdwB2KgPfGC6n14RFzWxJXpBD1Y=";
-   };
- 
-   postPatch = ''
+No, `nixVersions.git` builds fine on hydra. https://hydra.nixos.org/build/315367212
+I also built it fine on `master` (f2d9651e6b3cd897157c3102ec10ad31001756a2).
+
+Might need #468205 to reach your branch.
