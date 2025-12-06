@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi: 10.0.156 -> 10.0.161
-Date: Sat, 06 Dec 2025 16:36:03 +0000
-Message-ID: <467502.merged.1765038963@nixpkgs.nixlore.dev>
-In-Reply-To: <467502@nixpkgs.nixlore.dev>
-References: <467502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-vp9: init at 0.3.1
+Date: Sat, 06 Dec 2025 17:05:51 +0000
+Message-ID: <467448.c3620706904@nixpkgs.nixlore.dev>
+In-Reply-To: <467448@nixpkgs.nixlore.dev>
+References: <467448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467448#issuecomment-3620706904
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17a7aa9dcfa41780411a998cb4955b7bd49118a3.
+I would also be really grateful if you would take the effort to upstream the patch to ffmpeg master.
+I was the original author of the https://github.com/OpenVisualCloud/SVT-VP9/issues/139 issue in 2021, its a real coincidence i also happen to use nixos now ^^ 
+
+I think as long as the patch is not upstreamed, i think it would still be beneficial to add the patch manually to the ffmpeg-full package.
+I am also willing to help, if i can help in any way like reviewing, etc
