@@ -1,57 +1,57 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kopia: 0.22.2 -> 0.22.3
-Date: Sat, 06 Dec 2025 16:12:55 +0000
-Message-ID: <468461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kopia: 0.22.0 -> 0.22.2
+Date: Sat, 06 Dec 2025 16:12:56 +0000
+Message-ID: <468461.patch.d73ae206625e@nixpkgs.nixlore.dev>
+In-Reply-To: <468461@nixpkgs.nixlore.dev>
+References: <468461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468461/commits/d73ae206625e58d35e6f5a2816581b3c9a0c7b1f
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a potential data-corruption bug https://github.com/kopia/kopia/issues/5049
-
-Manual backport of #467084 because the bot failed
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/kopia/kopia/releases/tag/v0.22.2
+(cherry picked from commit a01032ad99a0fe5f64936b2fa9842d473a2f33ee)
 ---
+ pkgs/by-name/ko/kopia/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468461
-base-commit: 41b2bdca69c0ae6a7422ef7420e2950dbdfb69c9
+diff --git a/pkgs/by-name/ko/kopia/package.nix b/pkgs/by-name/ko/kopia/package.nix
+index db70904a2390..89e297077923 100644
+--- a/pkgs/by-name/ko/kopia/package.nix
++++ b/pkgs/by-name/ko/kopia/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "kopia";
+-  version = "0.22.0";
++  version = "0.22.2";
+ 
+   src = fetchFromGitHub {
+     owner = "kopia";
+     repo = "kopia";
+     tag = "v${version}";
+-    hash = "sha256-5ItNevLcZhAsYgxdJd2u62z9NkKyYUojWcRQgk/NTmU=";
++    hash = "sha256-UtyOMXX6Q0fhlnSMmI5d+0BHGvoWkPZbcm9B6vWG05Y=";
+   };
+ 
+-  vendorHash = "sha256-/s5qkhLdFuv2lTdtbZEQqL83C6Pan9K3nwvC8yMbj8o=";
++  vendorHash = "sha256-zjUkVU9I+Dp21QcOZPT30Ki570vQJPyK4UYSy8PEiZI=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -31,6 +31,12 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  postPatch = ''
++    substituteInPlace internal/mount/mount_posix_webdav_helper_linux.go \
++      --replace-fail "/usr/bin/mount" "mount" \
++      --replace-fail "/usr/bin/umount" "umount"
++  '';
++
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd kopia \
+       --bash <($out/bin/kopia --completion-script-bash) \
