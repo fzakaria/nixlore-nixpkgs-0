@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.2.2 -> 2.2.3
-Date: Sat, 06 Dec 2025 03:26:58 +0000
-Message-ID: <467618.c3619402011@nixpkgs.nixlore.dev>
-In-Reply-To: <467618@nixpkgs.nixlore.dev>
-References: <467618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apx: add update script
+Date: Sat, 06 Dec 2025 04:01:21 +0000
+Message-ID: <467851.rc2594491168@nixpkgs.nixlore.dev>
+In-Reply-To: <467851.patch.8fe6ac148007@nixpkgs.nixlore.dev>
+References: <467851@nixpkgs.nixlore.dev> <467851.patch.8fe6ac148007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467618#issuecomment-3619402011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467851#discussion_r2594491168
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+> @@ -94,6 +118,7 @@ buildGoModule rec {
+>      maintainers = with lib.maintainers; [
+>        dit7ya
+>        chewblacka
+> +      masrlinu
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-467618-to-release-25.11 origin/release-25.11
-cd .worktree/backport-467618-to-release-25.11
-git switch --create backport-467618-to-release-25.11
-git cherry-pick -x c060930dd40611defd82bf4876fa70d7837dbed9
-```
+Please separate this to a different commit
