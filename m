@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mailsuite: 1.10.0 -> 1.10.1
-Date: Sat, 06 Dec 2025 21:35:19 +0000
-Message-ID: <468539.patch.1c54babfaf15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.mailsuite: remove disabled
+Date: Sat, 06 Dec 2025 21:35:20 +0000
+Message-ID: <468539.patch.b6736a6e5e97@nixpkgs.nixlore.dev>
 In-Reply-To: <468539@nixpkgs.nixlore.dev>
 References: <468539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468539/commits/1c54babfaf15abe2f2a3f110ffa32e6ed4097b2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468539/commits/b6736a6e5e97f9de2dc9b018d5af1e7f339e5886
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mailsuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mailsuite/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
-index 46a9888eccd1..9ff4f489f232 100644
+index 9ff4f489f232..ccdba459a699 100644
 --- a/pkgs/development/python-modules/mailsuite/default.nix
 +++ b/pkgs/development/python-modules/mailsuite/default.nix
-@@ -14,14 +14,14 @@
+@@ -9,7 +9,6 @@
+   imapclient,
+   mail-parser,
+   publicsuffix2,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "mailsuite";
--  version = "1.10.0";
-+  version = "1.10.1";
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "1.10.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
+-  disabled = pythonOlder "3.8";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-xYM4/Ou91WtYwiobE9ihlYGu8ViNTVbSLFGi8Y9yPc4=";
-+    hash = "sha256-+QPGSQQZaUjDmTGhZZoyTGegKV9DBqrgnxdQpEgszrI=";
-   };
- 
-   pythonRelaxDeps = [ "mail-parser" ];
+     hash = "sha256-+QPGSQQZaUjDmTGhZZoyTGegKV9DBqrgnxdQpEgszrI=";
