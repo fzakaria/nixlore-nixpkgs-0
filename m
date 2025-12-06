@@ -1,37 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.10.6 -> 3.10.7
-Date: Sat, 06 Dec 2025 18:38:25 +0000
-Message-ID: <468489.patch.3e92bfe0ff9a@nixpkgs.nixlore.dev>
-In-Reply-To: <468489@nixpkgs.nixlore.dev>
-References: <468489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] smtp4dev: 3.10.3 -> 3.11.0
+Date: Sat, 06 Dec 2025 18:40:02 +0000
+Message-ID: <468488.merged.1765046402@nixpkgs.nixlore.dev>
+In-Reply-To: <468488@nixpkgs.nixlore.dev>
+References: <468488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468489/commits/3e92bfe0ff9a1215a76e4ad097c57c203fcd26ee
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468488
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.postfix.org/announcements/postfix-3.10.7.html
----
- pkgs/by-name/po/postfix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
-index 08a0f53ed9e2..19e95c977bf1 100644
---- a/pkgs/by-name/po/postfix/package.nix
-+++ b/pkgs/by-name/po/postfix/package.nix
-@@ -74,11 +74,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "postfix";
--  version = "3.10.6";
-+  version = "3.10.7";
- 
-   src = fetchurl {
-     url = "https://de.postfix.org/ftpmirror/official/postfix-${version}.tar.gz";
--    hash = "sha256-cbOD9X1Ms2MgG+ijAby6/jBKrb5/OOveQc1blSJIRls=";
-+    hash = "sha256-/NP/cIBq5/CoLntcMB4vT8+mpomi27Oz8bXlIIEVeIo=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-25.11 as 96938e73cf961b1812710410e31b6b37362176b6.
