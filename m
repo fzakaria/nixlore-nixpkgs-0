@@ -1,13 +1,13 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] knot-resolver{,-manager}_6: init at 6.0.16 and nixos/knot-resolver: init
-Date: Sat, 06 Dec 2025 07:19:50 +0000
-Message-ID: <463467.rc2594621445@nixpkgs.nixlore.dev>
-In-Reply-To: <463467.patch.fd66108af069@nixpkgs.nixlore.dev>
-References: <463467@nixpkgs.nixlore.dev> <463467.patch.fd66108af069@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 07:57:32 +0000
+Message-ID: <463467.rc2594639374@nixpkgs.nixlore.dev>
+In-Reply-To: <463467.rc2594621445@nixpkgs.nixlore.dev>
+References: <463467@nixpkgs.nixlore.dev> <463467.rc2594621445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467#discussion_r2594621445
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463467#discussion_r2594639374
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,20 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    config = lib.mkIf cfg.enable {
 > +    assertions = lib.optionals (lib.versions.major cfg.package.version > 5) [
 
-> error: cannot compare an integer with a string
-
-simply enabling kresd fails eval now, e.g.
-```
-$ nix-instantiate --eval  --expr '((import ./. {}).nixos { services.kresd.enable = true; }).config.system.build.toplevel'
-
-error:
-...
-       … while calling the 'lessThan' builtin
-         at /home/colin/nixpkgs/nixos/modules/services/networking/kresd.nix:138:72:
-          137|   config = lib.mkIf cfg.enable {
-          138|     assertions = lib.optionals (lib.versions.major cfg.package.version > 5) [
-             |                                                                        ^
-          139|       "services.kresd only works with knot-resolver 5. Please use services.knot-resolver for knot-resolver 6 and newer."
-
-       error: cannot compare an integer with a string
-```
+Thanks.  Our mistake that we didn't notice nor test this part.  I'd suggest `(lib.versionAtLeast cfg.package.version "6.0.0")` for this condition.
