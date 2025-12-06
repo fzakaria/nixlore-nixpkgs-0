@@ -1,15 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20251128 -> 1.0.2.20251205
-Date: Sat, 06 Dec 2025 23:00:56 +0000
-Message-ID: <468469.merged.1765062056@nixpkgs.nixlore.dev>
-In-Reply-To: <468469@nixpkgs.nixlore.dev>
-References: <468469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rcar-flash: init at 0.1.0-unstable-2025-07-18
+Date: Sat, 06 Dec 2025 23:01:29 +0000
+Message-ID: <468494.rc2595645472@nixpkgs.nixlore.dev>
+In-Reply-To: <468494@nixpkgs.nixlore.dev>
+References: <468494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468494#discussion_r2595645472
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e49765b7930970897537887faff93b748623fa1b.
+> diff --git a/pkgs/applications/misc/rcar_flash/default.nix b/pkgs/applications/misc/rcar_flash/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  setuptools,
+> +  pyserial,
+> +  pyyaml,
+> +  pyftdi,
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "rcar_flash";
+
+Should be normalized according the current [guidelines](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-python-using-python).
+
+```suggestion
+  pname = "rcar-flash";
+```
