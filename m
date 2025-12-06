@@ -1,23 +1,28 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: support cross tests in checkPhase
-Date: Sat, 06 Dec 2025 01:05:30 +0000
-Message-ID: <468007.c3619102068@nixpkgs.nixlore.dev>
-In-Reply-To: <468007@nixpkgs.nixlore.dev>
-References: <468007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tutanota-desktop: 315.251125.0 -> 315.251202.0
+Date: Sat, 06 Dec 2025 01:13:05 +0000
+Message-ID: <467615.c3619110455@nixpkgs.nixlore.dev>
+In-Reply-To: <467615@nixpkgs.nixlore.dev>
+References: <467615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468007#issuecomment-3619102068
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467615#issuecomment-3619110455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It should be possible to test this with the right package as haskell.lib.doCheck pkgsCross.ghcjs.haskellPackages.xxx, right?
+@0xda157 wants to merge this PR.
 
-Not in general. Setting `doCheck` will only enable building the tests (via `enableFeature`) since `doCheck` as a `stdenv.mkDerivation` argument is disabled on cross unless `buildPlatform.canExecute hostPlatform`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: 0xda157 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0xda157 is a maintainer of all touched packages.
 
-See https://github.com/NixOS/nixpkgs/blob/1f1c458c024770576c0efd08b995c4a10549fbe9/pkgs/stdenv/generic/make-derivation.nix#L389
-
-For my own testing I've been calling `checkPhase` on arbitrary cross from inside `buildPhase` or `haddockPhase`. Don't really know a better way to run haskell cross tests by default since nixpkgs disables cross tests by default.
-
-Maybe something can be done via `passthru.tests` ?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
