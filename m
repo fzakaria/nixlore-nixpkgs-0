@@ -1,41 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.volkswagencarnet: 5.2.3 -> 5.2.7
-Date: Sat, 06 Dec 2025 16:28:03 +0000
-Message-ID: <468464.patch.4537e9477b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <468464@nixpkgs.nixlore.dev>
-References: <468464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.twilio: 9.8.7 -> 9.8.8
+Date: Sat, 06 Dec 2025 16:29:20 +0000
+Message-ID: <468137.c3620658966@nixpkgs.nixlore.dev>
+In-Reply-To: <468137@nixpkgs.nixlore.dev>
+References: <468137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468464/commits/4537e9477b7d507bc9deb8a5166d117302498646
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468137#issuecomment-3620658966
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/robinostlund/homeassistant-volkswagencarnet/compare/v5.2.3...v5.2.7
+## `nixpkgs-review` result
 
-Changelog: https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/v5.2.7
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468137`
+Commit: `b779f14d63c82bb2cfb9f87624ebe1a398bb478a`
+
 ---
- .../custom-components/volkswagencarnet/package.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-index 7df1a018feca..e1939a4e3215 100644
---- a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent rec {
-   owner = "robinostlund";
-   domain = "volkswagencarnet";
--  version = "5.2.3";
-+  version = "5.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "robinostlund";
-     repo = "homeassistant-volkswagencarnet";
-     tag = "v${version}";
--    hash = "sha256-cTUQE5b9hxbKA4XZ4XOZaAm5RsMCrQzaK1RPPp9W6hE=";
-+    hash = "sha256-AgIGYAH20QJFLQxOY5jUjd1M/l9dflH48XYIFom3M+E=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 6 packages built:
+
+- authentik
+- home-assistant-component-tests.twilio
+- python312Packages.twilio
+- python312Packages.twilio.dist
+- python313Packages.twilio
+- python313Packages.twilio.dist
