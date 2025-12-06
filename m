@@ -1,45 +1,45 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pypy2 and 3 exception probably wrong
-Date: Sat, 06 Dec 2025 16:09:26 +0000
-Message-ID: <468459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia-ui: 0.22.2 -> 0.22.3
+Date: Sat, 06 Dec 2025 16:10:34 +0000
+Message-ID: <468458.c3620639907@nixpkgs.nixlore.dev>
+In-Reply-To: <468458@nixpkgs.nixlore.dev>
+References: <468458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468459
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468458#issuecomment-3620639907
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This code is likely wrong:
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/blob/dc55488e60c02e9125ea9f42e32235ff55b2f435/pkgs/build-support/writers/scripts.nix#L1202
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-It probably should be
-```nix
-if pythonPackages != pkgs.pypy2Packages && pythonPackages != pkgs.pypy3Packages then
-```
-As checked by this snippet:
-```sh
-❯ nix repl
-Lix 2.94.0
-Type :? for help.
-nix-repl> :l <nixpkgs>
-Added 25401 variables.
+Command: `nixpkgs-review pr 468458`
+Commit: [`290c35eb28955bda3885d75bbbdc4da8c749f1b4`](https://github.com/NixOS/nixpkgs/commit/290c35eb28955bda3885d75bbbdc4da8c749f1b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/290c35eb28955bda3885d75bbbdc4da8c749f1b4..pull/468458/head))
+Merge: [`d36ce9ab51dccbde28f2bfac02aab61adeab911e`](https://github.com/NixOS/nixpkgs/commit/d36ce9ab51dccbde28f2bfac02aab61adeab911e)
 
-nix-repl> "fnord" != pkgs.pypy2Packages || "fnord" != pkgs.pypy3Packages
-true
-
-nix-repl> pkgs.pypy2Packages != pkgs.pypy2Packages || pkgs.pypy2Packages != pkgs.pypy3Packages
-true
-
-nix-repl> pkgs.pypy3Packages != pkgs.pypy2Packages || pkgs.pypy3Packages != pkgs.pypy3Packages  
-true
-```
-To me that means this will never be false, so pypy will always get the same treatment as all other python versions.
-
-Not sure wether the correct conclusion is to remove that if entirely, (so pypy gets treated the same way, as it did for the last year and it seems nobody noticed) or if we should fix the condition.
-
-As I am not an actual user of pypy, it's hard for me to say / test, but since this cam up as part of https://github.com/NixOS/nixpkgs/issues/461884 I did want to report separately to ensure it doesn't get lost in the noise.
+Logs: https://github.com/blenderfreaky/nixpkgs-review-gha/actions/runs/19990897934
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/468459
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kopia-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kopia-ui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
