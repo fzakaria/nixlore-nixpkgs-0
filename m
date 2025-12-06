@@ -1,21 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/mediawiki: add postgres option to createLocally description
-Date: Sat, 06 Dec 2025 13:55:30 +0000
-Message-ID: <468428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mediawiki: add postgres option to createLocally description
+Date: Sat, 06 Dec 2025 13:55:31 +0000
+Message-ID: <468428.patch.4c0fa7a47e74@nixpkgs.nixlore.dev>
+In-Reply-To: <468428@nixpkgs.nixlore.dev>
+References: <468428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468428/commits/4c0fa7a47e749cc62086ef9d7838670ed209446e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466249.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e5a4d419f4cc6a5e1f382986548f357ef143bdb5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468428
-base-commit: ee2decc257cdb879b3113f2de0989ed771805c61
+ nixos/modules/services/web-apps/mediawiki.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index cf5b3b784f60..e2a53aa99b96 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -456,7 +456,7 @@ in
+           defaultText = literalExpression "true";
+           description = ''
+             Create the database and database user locally.
+-            This currently only applies if database type "mysql" is selected.
++            This currently only applies if database type "mysql" or "postgres" is selected.
+           '';
+         };
+       };
