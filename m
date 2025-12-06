@@ -1,32 +1,60 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "wildthyme" <wildthyme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailmap: add toastal
-Date: Sat, 06 Dec 2025 03:03:20 +0000
-Message-ID: <468309.patch.ba084396ffb6@nixpkgs.nixlore.dev>
-In-Reply-To: <468309@nixpkgs.nixlore.dev>
-References: <468309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_dumbpipe_0.27.0_=E2=86=92_0.33.0?=
+Date: Sat, 06 Dec 2025 03:03:22 +0000
+Message-ID: <468310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468309/commits/ba084396ffb6cd6fea269bd0e6c17bf7bef4eebf
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468310
+X-GitHub-Login: wildthyme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .mailmap | 3 +++
- 1 file changed, 3 insertions(+)
+### Nixpkgs version
 
-diff --git a/.mailmap b/.mailmap
-index 78903382ab3c..758853950495 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -26,6 +26,9 @@ Sandro Jäckel <sandro.jaeckel@gmail.com>
- Sandro Jäckel <sandro.jaeckel@gmail.com> <sandro.jaeckel@sap.com>
- superherointj <5861043+superherointj@users.noreply.github.com>
- Tomodachi94 <tomodachi94@protonmail.com> Tomo <68489118+Tomodachi94@users.noreply.github.com>
-+toastal <toastal@posteo.net>
-+toastal <toastal@posteo.net> <561087+toastal@users.noreply.github.com>
-+toastal <toastal@posteo.net> <toastal@protonmail.com>
- Vladimír Čunát <v@cunat.cz> <vcunat@gmail.com>
- Vladimír Čunát <v@cunat.cz> <vladimir.cunat@nic.cz>
- Yifei Sun <ysun@hey.com>
+- Unstable (26.05)
+
+### Package name
+
+dumbpipe
+
+### Upstream version
+
+0.33.0
+
+### Nixpkgs version
+
+0.27.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Includes [change](https://github.com/n0-computer/dumbpipe/pull/86) to make functional [git-annex-p2p-iroh](https://git-annex.branchable.com/tips/peer_to_peer_network_with_iroh/)
+
+### Notify maintainers
+
+@cameronfyfe 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468310
