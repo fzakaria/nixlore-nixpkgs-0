@@ -1,108 +1,28 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libqb: 2.0.8 -> 2.0.9, modernize, fixes hash mismatch
-Date: Sat, 06 Dec 2025 10:11:48 +0000
-Message-ID: <468102.c3619847673@nixpkgs.nixlore.dev>
-In-Reply-To: <468102@nixpkgs.nixlore.dev>
-References: <468102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.219.0 -> 2.221.0
+Date: Sat, 06 Dec 2025 10:13:26 +0000
+Message-ID: <468184.c3619851368@nixpkgs.nixlore.dev>
+In-Reply-To: <468184@nixpkgs.nixlore.dev>
+References: <468184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468102#issuecomment-3619847673
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468184#issuecomment-3619851368
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 468102`
-Commit: `e765162566c4e46ed81995812bf09daf1a226e20`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 5 packages marked as broken and skipped:
-
-- haskellPackages.batchd-libvirt
-- haskellPackages.batchd-libvirt.doc
-- haskellPackages.libvirt-hs
-- haskellPackages.libvirt-hs.doc
-- htcondor
-
-  :white_check_mark: 74 packages built:
-
-- appvm
-- collectd
-- corosync
-- corosync-qdevice
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- docker-machine-kvm2
-- drbd
-- fdroidserver
-- fdroidserver.dist
-- gnome-boxes
-- guestfs-tools
-- kronosnet
-- libguestfs (python313Packages.guestfs)
-- libguestfs-with-appliance
-- libguestfs-with-appliance.guestfsd
-- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
-- libqb
-- librenms
-- libvirt
-- libvirt-dbus
-- libvirt-dbus.man
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- libvmi
-- libvmi.dev
-- libvmi.lib
-- mgmt
-- minikube
-- nixpkgs-manual
-- ocamlPackages.ocaml_libvirt
-- ocf-resource-agents
-- pacemaker
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- perl540Packages.SysVirt
-- perl540Packages.SysVirt.devdoc
-- podman-bootc
-- prometheus-libvirt-exporter
-- python312Packages.guestfs
-- python312Packages.guestfs.guestfsd
-- python312Packages.libvirt
-- python312Packages.libvirt.dist
-- python312Packages.xen
-- python312Packages.xen.boot
-- python312Packages.xen.dev
-- python312Packages.xen.doc
-- python312Packages.xen.man
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
-- xen (python313Packages.xen)
-- xen.boot (python313Packages.xen.boot)
-- xen.dev (python313Packages.xen.dev)
-- xen.doc (python313Packages.xen.doc)
-- xen.man (python313Packages.xen.man)
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_4.ruby-libvirt
-- rubyPackages_3_5.ruby-libvirt
-- usbguard
-- usbguard-notifier
-- vagrant
-- virt-manager
-- virt-top
-- virt-v2v
-- virt-viewer
-- virtnbdbackup
-- virtnbdbackup.dist
-- xen-guest-agent
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
