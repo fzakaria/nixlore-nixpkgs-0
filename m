@@ -1,15 +1,17 @@
-From: "alexyao2015" <alexyao2015@users.noreply.github.com>
+From: "YuanYuYuan" <YuanYuYuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: fix wlanInterfaces udev rule
-Date: Sat, 06 Dec 2025 05:42:23 +0000
-Message-ID: <467088.c3619577015@nixpkgs.nixlore.dev>
-In-Reply-To: <467088@nixpkgs.nixlore.dev>
-References: <467088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: remove the unexpected key bindings
+Date: Sat, 06 Dec 2025 07:29:39 +0000
+Message-ID: <467061.c3619688185@nixpkgs.nixlore.dev>
+In-Reply-To: <467061@nixpkgs.nixlore.dev>
+References: <467061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467088#issuecomment-3619577015
-X-GitHub-Login: alexyao2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467061#issuecomment-3619688185
+X-GitHub-Login: YuanYuYuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does fix the issue for me. If this could be merged, that would be great.
+> Please squash into one commit.
+
+Done :smiley:
