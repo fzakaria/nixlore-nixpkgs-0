@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sacloud_sakuracloud: 2.31.2 -> 2.32.0
-Date: Sat, 06 Dec 2025 22:43:52 +0000
-Message-ID: <468544.merged.1765061032@nixpkgs.nixlore.dev>
-In-Reply-To: <468544@nixpkgs.nixlore.dev>
-References: <468544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-11-28 -> 0.0.27-unstable-2025-12-01
+Date: Sat, 06 Dec 2025 22:44:10 +0000
+Message-ID: <468486.r3548507598@nixpkgs.nixlore.dev>
+In-Reply-To: <468486@nixpkgs.nixlore.dev>
+References: <468486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468544
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468486#pullrequestreview-3548507598
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b784af090f3c26018fc0d0a7439cff0fe4713ffb.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
