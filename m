@@ -1,58 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: 4.22.5 -> 4.22.6
-Date: Sat, 06 Dec 2025 20:01:22 +0000
-Message-ID: <468515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.22.5 -> 4.22.6
+Date: Sat, 06 Dec 2025 20:01:23 +0000
+Message-ID: <468515.patch.f9ec89db4f2e@nixpkgs.nixlore.dev>
+In-Reply-To: <468515@nixpkgs.nixlore.dev>
+References: <468515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468515/commits/f9ec89db4f2ea990d8e350a0fa4077e20cad7c12
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://www.samba.org/samba/history/samba-4.22.6.html
-
-fixes https://github.com/NixOS/nixpkgs/issues/467002
-cc @blackxored
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/samba/4.x.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468515
-base-commit: f20bd6310bf2d57af9e2526a7c8f03839bba61d4
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 4a84ca165693..a9827881bf1f 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -79,11 +79,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "samba";
+-  version = "4.22.5";
++  version = "4.22.6";
+ 
+   src = fetchurl {
+     url = "https://download.samba.org/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-2FZqFdPb/At3fR6Puy7umIoCTKnHhtysZd0QNHMHQA0=";
++    hash = "sha256-jmvrDM6H+zx2OvlMLcIf1HuP0C1Gs8sd6ypy35JZxCU=";
+   };
+ 
+   outputs = [
+@@ -332,6 +332,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     homepage = "https://www.samba.org";
++    changelog = "https://www.samba.org/samba/history/samba-${finalAttrs.version}.html";
+     description = "Standard Windows interoperability suite of programs for Linux and Unix";
+     license = licenses.gpl3;
+     platforms = platforms.unix;
