@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Sat, 06 Dec 2025 23:41:29 +0000
-Message-ID: <468378.rc2595666892@nixpkgs.nixlore.dev>
-In-Reply-To: <468378.rc2595383835@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev> <468378.rc2595383835@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 23:42:14 +0000
+Message-ID: <468378.rc2595667181@nixpkgs.nixlore.dev>
+In-Reply-To: <468378.rc2595435881@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev> <468378.rc2595435881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2595666892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2595667181
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,5 +17,6 @@ Content-Transfer-Encoding: 8bit
 > +{ lib }:
 > +let
 > +  recCheck =
+> +    check: attrs:
 
-Not quite happy about the name, but better than what I had before.
+Yeah, makes sense applied
