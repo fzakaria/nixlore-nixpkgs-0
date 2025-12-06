@@ -1,63 +1,51 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] nixos/knot-resolver: skip config validation when cross-compiling
-Date: Sat, 06 Dec 2025 00:14:06 +0000
-Message-ID: <468271.patch.b094312e262f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] knot-resolver_6: 6.0.17 -> 6.1.0
+Date: Sat, 06 Dec 2025 00:14:07 +0000
+Message-ID: <468271.patch.272d0277e554@nixpkgs.nixlore.dev>
 In-Reply-To: <468271@nixpkgs.nixlore.dev>
 References: <468271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468271/commits/b094312e262fa9f21a4a42cda70b51fa4c26869e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468271/commits/272d0277e554bbffca1cb15dc1bf38d05330d5d9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this module allows for customizing the manager package (which is
-also used for config validation) as opposed to pulling the
-build-platform compatible variant from the package-set, we cannot
-assume this package is capable of being executed on the build
-platform.
-
-(cherry picked from commit d8cb98b5156011db1ceb4773ed4713c91804d4bc)
+https://gitlab.nic.cz/knot/knot-resolver/-/releases/v6.1.0
+(cherry picked from commit 6a0b4e9a27919a8d3c2c357505dcf8f43e61ee3e)
 ---
- .../services/networking/knot-resolver.nix     | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ pkgs/by-name/kn/knot-resolver_6/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/networking/knot-resolver.nix b/nixos/modules/services/networking/knot-resolver.nix
-index 96b39745a02f..9574859293d1 100644
---- a/nixos/modules/services/networking/knot-resolver.nix
-+++ b/nixos/modules/services/networking/knot-resolver.nix
-@@ -7,17 +7,28 @@
- let
-   cfg = config.services.knot-resolver;
-   # pkgs.writers.yaml_1_1.generate with additional kresctl validate
--  configFile =
--    pkgs.runCommandLocal "knot-resolver.yaml"
-+  configFile = pkgs.callPackage (
-+    {
-+      runCommandLocal,
-+      remarshal_0_17,
-+      stdenv,
-+    }:
-+    runCommandLocal "knot-resolver.yaml"
-       {
--        nativeBuildInputs = [ pkgs.remarshal_0_17 ];
-+        nativeBuildInputs = [ remarshal_0_17 ];
-         value = builtins.toJSON cfg.settings;
-         passAsFile = [ "value" ];
-       }
-       ''
-         json2yaml "$valuePath" "$out"
--        ${cfg.managerPackage}/bin/kresctl validate "$out"
--      '';
-+        ${
-+          # We skip validation if the build platform cannot execute # the binary targeting the host platform.
-+          lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+            ${cfg.managerPackage}/bin/kresctl validate "$out"
-+          ''
-+        }
-+      ''
-+  ) { };
- in
- {
-   meta.maintainers = [
+diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
+index 524cc3443580..af8a6fe1736b 100644
+--- a/pkgs/by-name/kn/knot-resolver_6/package.nix
++++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
+@@ -34,11 +34,11 @@ let
+   # TODO: we could cut the `let` short here, but it would de-indent everything.
+   unwrapped = stdenv.mkDerivation (finalAttrs: {
+     pname = "knot-resolver_6";
+-    version = "6.0.17";
++    version = "6.1.0";
+ 
+     src = fetchurl {
+       url = "https://secure.nic.cz/files/knot-resolver/knot-resolver-${finalAttrs.version}.tar.xz";
+-      hash = "sha256-E9RJbvh66y+9OwBX4iEdRYUgUkHlCaDNQ0Hb5ejLXBw=";
++      hash = "sha256-eSHfdQcobZBXS79a5mSopTeAXOQLX6ixX10NM+LEONA=";
+     };
+ 
+     outputs = [
+@@ -48,12 +48,6 @@ let
+     ];
+ 
+     patches = [
+-      (fetchpatch {
+-        name = "test-cache-aarch64-darwin.patch";
+-        url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/d155d0dbe408a3327b39f70e122aea6fb2b86684.diff";
+-        excludes = [ "NEWS" ];
+-        hash = "sha256-3w33v8UfhGdA50BlkfHpQLFxg+5ELk0lp7RzgvkSzK8=";
+-      })
+       # Install-time paths sometimes differ from run-time paths in nixpkgs.
+       ./paths.patch
+     ];
