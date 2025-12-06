@@ -1,27 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtc: Clean-up and fix cross-builds
-Date: Tue, 02 Dec 2025 02:07:36 +0000
-Message-ID: <450055.rc2579344475@nixpkgs.nixlore.dev>
-In-Reply-To: <450055.rc2466983002@nixpkgs.nixlore.dev>
-References: <450055@nixpkgs.nixlore.dev> <450055.rc2466983002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpackelf: init at 2022.11.09
+Date: Sat, 06 Dec 2025 18:40:55 +0000
+Message-ID: <449590.rc2595246829@nixpkgs.nixlore.dev>
+In-Reply-To: <449590.rc2492938922@nixpkgs.nixlore.dev>
+References: <449590@nixpkgs.nixlore.dev> <449590.rc2492938922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450055#discussion_r2579344475
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449590#discussion_r2595246829
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dt/dtc/package.nix b/pkgs/by-name/dt/dtc/package.nix
-> @@ -39,43 +43,46 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/un/unpackelf/package.nix b/pkgs/by-name/un/unpackelf/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
->      pkg-config
-> -    which
->    ]
->    ++ lib.optionals pythonSupport [
-> -    python
-> -    python.pkgs.setuptools-scm
-> +    python3
-> +    setuptools-scm
+> +    install -Dm555 unpackelf -t $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/osm0sis/unpackelf";
+> +    description = "Tool to unpack Sony ELF kernel format image variants";
+> +    license = lib.licenses.free;
 
-Then, how about getting `setuptools-scm` from `python3Packages` as Sandro suggested? It will still get spliced, and the code will be much cleaner.
+I have tried contacting the developer about this and unfortunately they haven't replied to my e-mail.
+
+I have changed the license unfree.
