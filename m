@@ -1,56 +1,70 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lomiri.lomiri-content-hub: 2.1.0 -> 2.2.1
-Date: Sat, 06 Dec 2025 01:40:22 +0000
-Message-ID: <468294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lomiri.lomiri-content-hub: 2.1.0 -> 2.2.0
+Date: Sat, 06 Dec 2025 01:40:23 +0000
+Message-ID: <468294.patch.3e62813dc1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <468294@nixpkgs.nixlore.dev>
+References: <468294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468294/commits/3e62813dc1b937edf4a91a11259d370f70234239
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-content-hub/-/blob/2.2.0/ChangeLog
-https://gitlab.com/ubports/development/core/lomiri-content-hub/-/blob/2.2.1/ChangeLog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/lomiri-content-hub/default.nix       | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468294
-base-commit: a43e0ddb4fe69da3640556727585134c664e953a
+diff --git a/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix b/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
+index 395d1dc0c7eb..b0430b3afe21 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
+   nixosTests,
+   testers,
+@@ -33,13 +32,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-content-hub";
+-  version = "2.1.0";
++  version = "2.2.0";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-content-hub";
+     rev = finalAttrs.version;
+-    hash = "sha256-S/idjDdcRvqZqKmflkYJyQckz4/9k/8JY6eRDACk9Ag=";
++    hash = "sha256-gZ1rj18Si3SeVM5sg6tBJy9kXJVGKXcBbR/zqj2rH1M=";
+   };
+ 
+   outputs = [
+@@ -49,15 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "examples"
+   ];
+ 
+-  patches = [
+-    # Remove when version > 2.1.0
+-    (fetchpatch {
+-      name = "0001-lomiri-content-hub-treewide-Add-missing-LDM-include-dirs.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-content-hub/-/commit/cdd3371714c183d4caf166157082288c022bb98d.patch";
+-      hash = "sha256-Uubd425T+0KxPR9lJW6+ejO2fFzcDwEIpJATSZ9jYD4=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace import/*/Content/CMakeLists.txt \
+       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
+@@ -116,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+     (lib.cmakeBool "ENABLE_DOC" true)
+     (lib.cmakeBool "ENABLE_UBUNTU_COMPAT" true) # in case something still depends on it
++    (lib.cmakeBool "ENABLE_WERROR" true)
+   ];
+ 
+   preBuild =
