@@ -1,40 +1,60 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "wildthyme" <wildthyme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_soupault:_5.2.0_=E2=86=92_5.2.1?=
-Date: Sat, 06 Dec 2025 02:56:10 +0000
-Message-ID: <468307.patch.dd3abf42dce9@nixpkgs.nixlore.dev>
-In-Reply-To: <468307@nixpkgs.nixlore.dev>
-References: <468307@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_git-annex_10.20250929_=E2=86=92_10.20251114?=
+Date: Sat, 06 Dec 2025 03:03:17 +0000
+Message-ID: <468308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468307/commits/dd3abf42dce98b81c7322f212b518b1dbf5ecd1a
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468308
+X-GitHub-Login: wildthyme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soupault/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/so/soupault/package.nix b/pkgs/by-name/so/soupault/package.nix
-index 0a5d332bd0df..67dbfd29f629 100644
---- a/pkgs/by-name/so/soupault/package.nix
-+++ b/pkgs/by-name/so/soupault/package.nix
-@@ -12,7 +12,7 @@
- 
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "soupault";
--  version = "5.2.0";
-+  version = "5.2.1";
- 
-   minimalOCamlVersion = "5.3";
- 
-@@ -21,7 +21,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-       "https://github.com/PataphysicalSociety/soupault/archive/${finalAttrs.version}.tar.gz"
-       "https://codeberg.org/PataphysicalSociety/soupault/archive/${finalAttrs.version}.tar.gz"
-     ];
--    hash = "sha256-BuQ2yQzf6PpK6HUfuHDscgKkOBttCrs0zTh37hMUR6E=";
-+    hash = "sha256-jwVos7KeQ6fBuBWUslFyvrwDuJ3Wgb7pieERm9+b3Zg=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.05)
+
+### Package name
+
+git-annex
+
+### Upstream version
+
+10.20251114
+
+### Nixpkgs version
+
+10.20250929
+
+### Changelog
+
+https://git-annex.branchable.com/news/version_10.20251114/
+
+### Additional context
+
+Makes functional syncing over iroh with [git-annex-p2p-iroh](https://git-annex.branchable.com/tips/peer_to_peer_network_with_iroh/)
+
+### Notify maintainers
+
+@peti 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468308
