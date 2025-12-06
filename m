@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-icons: 0-unstable-2024-04-10 -> 0-unstable-2025-06-28, fixes hash mismatch
-Date: Sat, 06 Dec 2025 10:00:34 +0000
-Message-ID: <468106.c3619833538@nixpkgs.nixlore.dev>
-In-Reply-To: <468106@nixpkgs.nixlore.dev>
-References: <468106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitter: 0-unstable-2025-10-12 -> 0-unstable-2025-12-05
+Date: Sat, 06 Dec 2025 10:04:08 +0000
+Message-ID: <468274.rc2594697228@nixpkgs.nixlore.dev>
+In-Reply-To: <468274.rc2594692258@nixpkgs.nixlore.dev>
+References: <468274@nixpkgs.nixlore.dev> <468274.rc2594692258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468106#issuecomment-3619833538
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468274#discussion_r2594697228
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/marketing-team Do we have to change the source to somewhere else?
+> diff --git a/pkgs/by-name/ni/nitter/package.nix b/pkgs/by-name/ni/nitter/package.nix
+
+Done, thanks!
