@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pdfminer-six: 20250506 -> 20251107
-Date: Sat, 06 Dec 2025 20:57:15 +0000
-Message-ID: <468529.patch.31ed1fb4d5fb@nixpkgs.nixlore.dev>
-In-Reply-To: <468529@nixpkgs.nixlore.dev>
-References: <468529@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: composeAndroidPackages fails to build when platformVersions set to latest
+Date: Sat, 06 Dec 2025 20:57:36 +0000
+Message-ID: <468525.c3621114624@nixpkgs.nixlore.dev>
+In-Reply-To: <468525@nixpkgs.nixlore.dev>
+References: <468525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468529/commits/31ed1fb4d5fb18b19b45f734ddafecfb7c6b8d2a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468525#issuecomment-3621114624
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a99ce25da523daf7fcfff3d89108651a115ea4a)
----
- pkgs/development/python-modules/pdfminer-six/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+More recently, there have also been these:
 
-diff --git a/pkgs/development/python-modules/pdfminer-six/default.nix b/pkgs/development/python-modules/pdfminer-six/default.nix
-index ea2ad1834ccf..653ad14c40df 100644
---- a/pkgs/development/python-modules/pdfminer-six/default.nix
-+++ b/pkgs/development/python-modules/pdfminer-six/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pdfminer-six";
--  version = "20250506";
-+  version = "20251107";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdfminer";
-     repo = "pdfminer.six";
-     tag = version;
--    hash = "sha256-BE/HMl/e1KnkSc2jXU5Du5FMF+rCBv5AJ7a88oFrBgM=";
-+    hash = "sha256-PuRxiKL1rLpfdabH3cMywkwBoeImu/yNgEhckLzr0Z4=";
-   };
- 
-   build-system = [
+```
+"packages"."platforms"."33x": Android SDK Platform 33-ext5
+"packages"."platforms"."34": Android SDK Platform 34
+"packages"."platforms"."34x": Android SDK Platform 34-ext12
+"packages"."platforms"."35": Android SDK Platform 35
+"packages"."platforms"."35x": Android SDK Platform 35-ext15
+"packages"."platforms"."36": Android SDK Platform 36
+"packages"."platforms"."36.1": Android SDK Platform 36.1
+"packages"."platforms"."36x": Android SDK Platform 36-ext19
+```
