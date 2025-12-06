@@ -1,67 +1,150 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3: Fix cross compilation to FreeBSD
-Date: Sat, 06 Dec 2025 22:45:44 +0000
-Message-ID: <468555.patch.5f12790a4c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <468555@nixpkgs.nixlore.dev>
-References: <468555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: 3.3.7 -> 3.4.0
+Date: Sat, 06 Dec 2025 22:46:42 +0000
+Message-ID: <468262.c3621322287@nixpkgs.nixlore.dev>
+In-Reply-To: <468262@nixpkgs.nixlore.dev>
+References: <468262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468555/commits/5f12790a4c3a21aa7be4374ee6a0f401665eb4a4
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468262#issuecomment-3621322287
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- autoreconf needs to be run if we patch configure.ac
-- the patch lines need to be adjusted otherwise it applies wrong
----
- .../interpreters/python/cpython/default.nix        | 14 ++++++++++----
- .../python/cpython/freebsd-cross.patch             |  4 ++--
- 2 files changed, 12 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 2c754ba43fc7..2f5342efd403 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -208,10 +208,16 @@ let
-   nativeBuildInputs = [
-     nukeReferences
-   ]
--  ++ optionals (!stdenv.hostPlatform.isDarwin && !withMinimalDeps) [
--    autoconf-archive # needed for AX_CHECK_COMPILE_FLAG
--    autoreconfHook
--  ]
-+  ++
-+    optionals
-+      (
-+        (!stdenv.hostPlatform.isDarwin && !withMinimalDeps)
-+        || (stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform.isFreeBSD)
-+      )
-+      [
-+        autoconf-archive # needed for AX_CHECK_COMPILE_FLAG
-+        autoreconfHook
-+      ]
-   ++
-     optionals ((!stdenv.hostPlatform.isDarwin || passthru.pythonAtLeast "3.14") && !withMinimalDeps)
-       [
-diff --git a/pkgs/development/interpreters/python/cpython/freebsd-cross.patch b/pkgs/development/interpreters/python/cpython/freebsd-cross.patch
-index 71b45bfead27..9ad1d20899f0 100644
---- a/pkgs/development/interpreters/python/cpython/freebsd-cross.patch
-+++ b/pkgs/development/interpreters/python/cpython/freebsd-cross.patch
-@@ -1,6 +1,6 @@
- --- a/configure.ac	2024-06-07 09:17:50.608162031 -0700
- +++ b/configure.ac	2024-06-07 09:45:59.844518241 -0700
--@@ -554,6 +554,9 @@
-+@@ -339,6 +339,9 @@
-  	*-*-wasi)
-  	    ac_sys_system=WASI
-  	    ;;
-@@ -10,7 +10,7 @@
-  	*)
-  		# for now, limit cross builds to known configurations
-  		MACHDEP="unknown"
--@@ -614,6 +617,9 @@
-+@@ -780,6 +783,9 @@
-  	wasm32-*-* | wasm64-*-*)
-  		_host_cpu=$host_cpu
-  		;;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468262`
+Commit: `98ddaab60edfce1fca658fdb12644a36dce686de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 61 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 57 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
