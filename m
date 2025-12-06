@@ -1,31 +1,55 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: composeAndroidPackages fails to build when platformVersions set to latest
-Date: Sat, 06 Dec 2025 21:01:21 +0000
-Message-ID: <468525.c3621117318@nixpkgs.nixlore.dev>
-In-Reply-To: <468525@nixpkgs.nixlore.dev>
-References: <468525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photoprism: 250707-d28b3101e -> 251130-b3068414c
+Date: Sat, 06 Dec 2025 21:05:34 +0000
+Message-ID: <468531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468525#issuecomment-3621117318
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468531
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing we *could* do is pretend that they don't exist, but this also breaks "latest":
+Update to latest release: https://github.com/photoprism/photoprism/releases/tag/251130-b3068414c
 
-```patch
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-index 33332ea8386d..95a00e40f5e2 100644
---- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
-+++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-@@ -144,7 +144,7 @@ in
+## Things done
 
- let
-   # Resolve all the platform versions.
--  platformVersions' = map coerceInt (parseVersions repo "platforms" platformVersions);
-+  platformVersions' = map coerceIntVersion (parseVersions repo "platforms" platformVersions);
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-   # Determine the Android os identifier from Nix's system identifier
-   os =
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468531
+base-commit: ca5b7b0475aaf5b36bb40d88f1fc180a900617c4
