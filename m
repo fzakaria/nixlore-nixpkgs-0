@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] Merge branch staging-next-25.11 into staging-25.11
-Date: Sat, 06 Dec 2025 00:06:05 +0000
-Message-ID: <468267.patch.4702be0b4a47@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_032/100]_[Backport_staging-25.11]_buildEnv:_relax_constr?= =?utf-8?q?aints_about_readdir_co=E2=80=A6?=
+Date: Sat, 06 Dec 2025 00:06:06 +0000
+Message-ID: <468267.patch.5b1ccdea1732@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/4702be0b4a470c23d653cd620f7d392356bd1cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/5b1ccdea17329c228116095d42a5dd439413bdb4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4702be0b4a470c23d653cd620f7d392356bd1cd7 is a merge and has no patch of its own.]
+[nixlore: commit 5b1ccdea17329c228116095d42a5dd439413bdb4 is a merge and has no patch of its own.]
