@@ -1,17 +1,28 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 2.15.0 -> 2.15.1
-Date: Sat, 06 Dec 2025 02:41:03 +0000
-Message-ID: <468295.r3547050260@nixpkgs.nixlore.dev>
-In-Reply-To: <468295@nixpkgs.nixlore.dev>
-References: <468295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlogue: 0.4.1 -> 0.5.0
+Date: Sat, 06 Dec 2025 02:41:27 +0000
+Message-ID: <468299.c3619362410@nixpkgs.nixlore.dev>
+In-Reply-To: <468299@nixpkgs.nixlore.dev>
+References: <468299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468295#pullrequestreview-3547050260
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468299#issuecomment-3619362410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@chillcicada wants to merge this PR.
 
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
