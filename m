@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.peewee-migrate: 1.13.0 -> 1.14.0
-Date: Sat, 06 Dec 2025 20:19:19 +0000
-Message-ID: <459065.c3621078417@nixpkgs.nixlore.dev>
-In-Reply-To: <459065@nixpkgs.nixlore.dev>
-References: <459065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aws-lambda-builders: 1.59.0 -> 1.61.0
+Date: Sat, 06 Dec 2025 20:19:39 +0000
+Message-ID: <459069.c3621078757@nixpkgs.nixlore.dev>
+In-Reply-To: <459069@nixpkgs.nixlore.dev>
+References: <459069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459065#issuecomment-3621078417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459069#issuecomment-3621078757
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +16,46 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 459065 --package frigate`
-Commit: `9c540b37bda0a59e08754d65ef010f73ddee1aac`
+Command: `nixpkgs-review pr 459069`
+Commit: `634b8abcf4bd5c1cd89081d1459c1081fbd68c53`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :x: 2 packages failed to build:
 
-- frigate
+- aws-sam-cli
+- aws-sam-cli.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aws-lambda-builders
+- python312Packages.aws-lambda-builders.dist
+- python313Packages.aws-lambda-builders
+- python313Packages.aws-lambda-builders.dist
 
 ---
 
 Error logs: `x86_64-linux`
 
-frigate
-<pre>FAILED frigate/test/http_api/test_http_review.py::TestHttpReview::test_review_activity_motion - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/http_api/test_http_review.py::TestHttpReview::test_review_activity_motion_no_data_for_time_range - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/http_api/test_http_review.py::TestHttpReview::test_review_event_not_found - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/http_api/test_http_review.py::TestHttpReview::test_review_event_not_found_in_data - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/http_api/test_http_review.py::TestHttpReview::test_review_get_specific_event - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/http_api/test_http_review.py::TestHttpReview::test_review_not_found - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_config - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_delete_event - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_event_retention - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_event_time_filtering - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_get_bad_event - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_get_good_event - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_recordings - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_set_delete_sub_label - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_http.py::TestHttp::test_sub_label_list - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_storage.py::TestHttp::test_segment_calculations - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_storage.py::TestHttp::test_segment_calculations_with_zero_segments - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_storage.py::TestHttp::test_storage_cleanup - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-FAILED frigate/test/test_storage.py::TestHttp::test_storage_cleanup_keeps_retained - AttributeError: &#x27;Migrator&#x27; object has no attribute &#x27;change_columns&#x27;
-========== 56 failed, 109 passed, 1 deselected, 29 warnings in 10.44s ==========</pre>
+aws-sam-cli
+<pre>adding &#x27;samcli/vendor/serverlessrepo/parser.py&#x27;
+adding &#x27;samcli/vendor/serverlessrepo/publish.py&#x27;
+adding &#x27;aws_sam_cli-1.143.0.dist-info/METADATA&#x27;
+adding &#x27;aws_sam_cli-1.143.0.dist-info/WHEEL&#x27;
+adding &#x27;aws_sam_cli-1.143.0.dist-info/entry_points.txt&#x27;
+adding &#x27;aws_sam_cli-1.143.0.dist-info/top_level.txt&#x27;
+adding &#x27;aws_sam_cli-1.143.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built aws_sam_cli-1.143.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/aws_sam_cli-1.143.0...OK
+Repacking wheel as ./aws_sam_cli-1.143.0-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for aws_sam_cli-1.143.0-py3-none-any.whl
+  - click==8.1.8 not satisfied by version 8.2.1
+  - aws-lambda-builders==1.57.0 not satisfied by version 1.59.0</pre>
