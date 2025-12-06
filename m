@@ -1,17 +1,21 @@
-From: "DanNixon" <DanNixon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-plz: 0.3.149 -> 0.3.150
-Date: Sat, 06 Dec 2025 13:57:02 +0000
-Message-ID: <468400.r3547655523@nixpkgs.nixlore.dev>
-In-Reply-To: <468400@nixpkgs.nixlore.dev>
-References: <468400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nss_latest: 3.118.1 -> 3.119
+Date: Sat, 06 Dec 2025 13:57:18 +0000
+Message-ID: <468430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468400#pullrequestreview-3547655523
-X-GitHub-Login: DanNixon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468430
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #468099.
 
-Reviewed-by: DanNixon <DanNixon@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468430
+base-commit: 955f197dcaf6f08e5efca68e08317d0a92688012
