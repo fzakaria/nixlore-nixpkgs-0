@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] Merge branch 'staging-next-25.11' into staging-25.11
-Date: Sat, 06 Dec 2025 00:05:38 +0000
-Message-ID: <468267.patch.c29a7f523558@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] llvmPackages.clang-tools: add support for -cxx-isystem
+Date: Sat, 06 Dec 2025 00:05:39 +0000
+Message-ID: <468267.patch.f006deaedb7d@nixpkgs.nixlore.dev>
 In-Reply-To: <468267@nixpkgs.nixlore.dev>
 References: <468267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/c29a7f523558d902b652bb987e64c4341ee1f7bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468267/commits/f006deaedb7d1bf5bb2649ad6a9ccefa5a155d41
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c29a7f523558d902b652bb987e64c4341ee1f7bb is a merge and has no patch of its own.]
+This is necessary after https://github.com/NixOS/nixpkgs/pull/445095,
+which moved libc++ to -cxx-isystem to improve compatibility with build
+systems that invoke `clang` to compile C++ code.
+
+(cherry picked from commit d46fa2640e3d3f05b4da137be9b4f016cf043c37)
+---
+ pkgs/development/compilers/llvm/common/clang-tools/wrapper | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+index 1008023fdc0d..2cb84ece693b 100755
+--- a/pkgs/development/compilers/llvm/common/clang-tools/wrapper
++++ b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+@@ -4,7 +4,7 @@ buildcpath() {
+   local path after
+   while (( $# )); do
+     case $1 in
+-        -isystem)
++        -isystem|-cxx-isystem)
+             shift
+             path=$path${path:+':'}$1
+             ;;
