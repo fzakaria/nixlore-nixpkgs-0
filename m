@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-atmosphere: 0-unstable-2024-08-22 -> 0.51.1-unstable-2026-03-22
-Date: Fri, 05 Dec 2025 22:56:10 +0000
-Message-ID: <466648.r3546681725@nixpkgs.nixlore.dev>
-In-Reply-To: <466648@nixpkgs.nixlore.dev>
-References: <466648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.gnocchiclient: init at 7.2.0
+Date: Sat, 06 Dec 2025 05:13:39 +0000
+Message-ID: <466847.c3619507642@nixpkgs.nixlore.dev>
+In-Reply-To: <466847@nixpkgs.nixlore.dev>
+References: <466847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466648#pullrequestreview-3546681725
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466847#issuecomment-3619507642
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Currently busy. Will need manual updating. See https://github.com/NixOS/nixpkgs/pull/457027
+I mean we can for now exclude some tests especially if only a few require lots of new dependencies.
