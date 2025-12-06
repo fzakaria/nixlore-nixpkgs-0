@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] koboldcpp: 1.101.1 -> 1.102.2
-Date: Sat, 06 Dec 2025 21:41:53 +0000
-Message-ID: <466251.c3621231290@nixpkgs.nixlore.dev>
-In-Reply-To: <466251@nixpkgs.nixlore.dev>
-References: <466251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babeldoc: init at 0.5.22
+Date: Sat, 06 Dec 2025 23:42:56 +0000
+Message-ID: <466475.rc2595669169@nixpkgs.nixlore.dev>
+In-Reply-To: <466475.rc2594882496@nixpkgs.nixlore.dev>
+References: <466475@nixpkgs.nixlore.dev> <466475.rc2594882496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466251#issuecomment-3621231290
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466475#discussion_r2595669169
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlameFlag you should be able to merge this using the merge bot, if you'd like to.
+> diff --git a/pkgs/by-name/ba/babeldoc/package.nix b/pkgs/by-name/ba/babeldoc/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    python3Packages.pytestCheckHook
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = "--version";
+> +  versionCheckKeepEnvironment = "HOME";
+> +
+> +  meta = {
+> +    description = "PDF scientific paper translation and bilingual comparison library.";
+
+Fixed
