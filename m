@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] masklint: 0.3.0 -> 0.4.1
-Date: Sat, 06 Dec 2025 14:16:16 +0000
-Message-ID: <466465.rc2594902933@nixpkgs.nixlore.dev>
-In-Reply-To: <466465.patch.c1eb402afdf0@nixpkgs.nixlore.dev>
-References: <466465@nixpkgs.nixlore.dev> <466465.patch.c1eb402afdf0@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 14:56:05 +0000
+Message-ID: <466465.rc2594980498@nixpkgs.nixlore.dev>
+In-Reply-To: <466465.rc2594902933@nixpkgs.nixlore.dev>
+References: <466465@nixpkgs.nixlore.dev> <466465.rc2594902933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466465#discussion_r2594902933
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466465#discussion_r2594980498
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,20 @@ Content-Transfer-Encoding: 8bit
 > +    ruff # python
 > +    rubocop # ruby
 
-https://github.com/brumhard/masklint/compare/v0.3.0...v0.4.1?w=1#diff-148e623ad4cdaab49b81901460099f4efe7900e8c57e4f7a0ff6778589be01f8
+They are needed only when we have scripts that use them
 
-The program needs these two dependencies and `shellcheck` in runtime. Maybe wrap the program with these in PATH?
+If i have `maskfile.md` containing
+
+~~~md
+# test
+
+```sh
+npm test
+```
+~~~
+
+This will need `shellcheck` and not need `ruff` or `rubocop`
+
+Should we wrap them and have a bigger closure ?
+
+If yes, is there a way to have optional dependencies as optional ?
