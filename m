@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egctl: 1.6.0 -> 1.6.1
-Date: Sat, 06 Dec 2025 11:31:45 +0000
-Message-ID: <468284.merged.1765020705@nixpkgs.nixlore.dev>
-In-Reply-To: <468284@nixpkgs.nixlore.dev>
-References: <468284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httpx-socks: 0.10.1 -> 0.11.0
+Date: Sat, 06 Dec 2025 11:35:56 +0000
+Message-ID: <468100.merged.1765020956@nixpkgs.nixlore.dev>
+In-Reply-To: <468100@nixpkgs.nixlore.dev>
+References: <468100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468284
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4eb9206c657e1bd37f748493c9a4b54fb13e670.
+Merged into master as d9810c57f6b63c92a3c0db963e64133455a514f2.
