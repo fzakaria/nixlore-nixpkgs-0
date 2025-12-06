@@ -1,63 +1,36 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "c6rg0" <gdrozbik08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nasm: 2.16.03 -> 3.01
-Date: Sat, 06 Dec 2025 15:26:58 +0000
-Message-ID: <468450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nasm: 2.16.03 -> 3.01
+Date: Sat, 06 Dec 2025 15:26:59 +0000
+Message-ID: <468450.patch.fe036e3548b4@nixpkgs.nixlore.dev>
+In-Reply-To: <468450@nixpkgs.nixlore.dev>
+References: <468450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468450/commits/fe036e3548b4b99ba2523a466c1ac828d292b870
 X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://www.nasm.us/docs/3.01/nasmac.html
-
-## Things done
-
-- Changed the version number from `2.16.03` to `3.01`, and the hashes accordingly,
-- Tested basic functionality:
-`❯ ./result/bin/ndisasm -v`
-"NDISASM version 3.01 compiled on Oct 11 2025",
-`❯ ./result/bin/nasm -v`
-"NASM version 3.01 compiled on Oct 11 2025".
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/na/nasm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468450
-base-commit: c3cf9b36b82f95d6fc0cf8fb2041bf0e68b75f7b
+diff --git a/pkgs/by-name/na/nasm/package.nix b/pkgs/by-name/na/nasm/package.nix
+index 03b359c9c9a7..1c9b11ea7378 100644
+--- a/pkgs/by-name/na/nasm/package.nix
++++ b/pkgs/by-name/na/nasm/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nasm";
+-  version = "2.16.03";
++  version = "3.01";
+ 
+   src = fetchurl {
+     url = "https://www.nasm.us/pub/nasm/releasebuilds/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-FBKhx2C70F2wJrbA0WV6/9ZjHNCmPN229zzG1KphYUg=";
++    hash = "sha256-tzJMvobnZ7ZfJvRn7YsSrYDhJOPMuJB2hVyY5Dqe3dQ=";
+   };
+ 
+   nativeBuildInputs = [ perl ];
