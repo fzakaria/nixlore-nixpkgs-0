@@ -1,15 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrcx: 2025.11.16 -> 2025.12.06
-Date: Sat, 06 Dec 2025 19:40:47 +0000
-Message-ID: <468315.merged.1765050047@nixpkgs.nixlore.dev>
-In-Reply-To: <468315@nixpkgs.nixlore.dev>
-References: <468315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vrcx: 2025.11.16 -> 2025.12.06
+Date: Sat, 06 Dec 2025 19:41:23 +0000
+Message-ID: <468510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468315
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468510
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd04172bf700da1a466a1bd99d968df1a69cda6a.
+Bot-based backport to `release-25.05`, triggered by a label in #468315.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468510
+base-commit: 1da0e05a57e6de4c430387db4da5975b13e09c39
