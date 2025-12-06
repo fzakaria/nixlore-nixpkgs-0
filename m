@@ -1,42 +1,15 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] epson-escpr2: 1.2.35 -> 1.2.36
-Date: Sat, 06 Dec 2025 16:16:36 +0000
-Message-ID: <468462.patch.300b5efcc8d6@nixpkgs.nixlore.dev>
-In-Reply-To: <468462@nixpkgs.nixlore.dev>
-References: <468462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pages-cli: 1.3.1 -> 1.5.1
+Date: Sat, 06 Dec 2025 16:19:11 +0000
+Message-ID: <468446.merged.1765037951@nixpkgs.nixlore.dev>
+In-Reply-To: <468446@nixpkgs.nixlore.dev>
+References: <468446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468462/commits/300b5efcc8d69a62207f44be447252050b9497e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468446
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1919f1b66335fb5846b4d2175f014ab49c23c2bd)
----
- pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index 984c6633b04f..8523d3aff4d1 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -8,15 +8,15 @@
- 
- stdenv.mkDerivation {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.35";
-+  version = "1.2.36";
- 
-   src = fetchurl {
-     # To find the most recent version go to
-     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
-     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
- 
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/17/28/09/4e8dc40219d4b52e414b608de92552af4fd46eca/epson-inkjet-printer-escpr2-1.2.35-1.tar.gz";
--    hash = "sha256-aYEuEION/C32/SnngreX/nqK/6Yzkuxf0k0HpferTYM=";
-+    url = "https://download-center.epson.com/f/module/bb48b7e6-662f-4152-a86f-c1a78fc74b1f/epson-inkjet-printer-escpr2-1.2.36-1.tar.gz";
-+    hash = "sha256-0R4dFhT1XhjXMOeRxCbTIT1K83bkwiAhpu/W10DSlxM=";
-   };
- 
-   buildInputs = [ cups ];
+Merged into master as feba3849f0e9c29272da2f8e6dd5a55df3617e2c.
