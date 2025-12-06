@@ -1,20 +1,15 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-ce: Do not move the JDK `release` file to `share/`
-Date: Sat, 06 Dec 2025 16:11:45 +0000
-Message-ID: <468293.c3620641039@nixpkgs.nixlore.dev>
-In-Reply-To: <468293@nixpkgs.nixlore.dev>
-References: <468293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.passfail2: 0.3.0-unstable-2024-10-17 -> 0.3.0
+Date: Sat, 06 Dec 2025 16:12:20 +0000
+Message-ID: <468395.c3620641548@nixpkgs.nixlore.dev>
+In-Reply-To: <468395@nixpkgs.nixlore.dev>
+References: <468395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468293#issuecomment-3620641039
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468395#issuecomment-3620641548
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is JAVA_HOME then even correct? That's the equivalent of seeing it to /usr/local or /
-
-Sorry, my English isn’t very good. Please correct me if I’m misunderstanding.
-
-Some tools, such as eclipse.jdt.ls (the Java language server), require the release file to be present in the JDK directory in order to detect the JDK correctly.
-JAVA_HOME refers to the JDK installation directory itself, not the parent directory containing the JDK. Would it be more accurate to write `JDK` instead of `$JAVA_HOME` in that comment?
+unstable is correct, as we're on a commit after the last release.
