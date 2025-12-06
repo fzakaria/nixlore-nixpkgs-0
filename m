@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jp-zip-codes: 0-unstable-2025-10-01 -> 0-unstable-2026-02-01
-Date: Fri, 05 Dec 2025 17:42:32 +0000
-Message-ID: <460007.c3617866927@nixpkgs.nixlore.dev>
-In-Reply-To: <460007@nixpkgs.nixlore.dev>
-References: <460007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nbxmpp: 6.3.1 -> 6.4.0
+Date: Sat, 06 Dec 2025 20:29:40 +0000
+Message-ID: <459998.merged.1765052980@nixpkgs.nixlore.dev>
+In-Reply-To: <459998@nixpkgs.nixlore.dev>
+References: <459998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460007#issuecomment-3617866927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459998
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pineapplehunter wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: pineapplehunter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: pineapplehunter is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 39572ee37527345a149f659dfa86ca35007ebd2e.
