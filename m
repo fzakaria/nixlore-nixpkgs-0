@@ -1,17 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: fix cygwin build
-Date: Sat, 06 Dec 2025 22:28:41 +0000
-Message-ID: <468277.r3548495493@nixpkgs.nixlore.dev>
-In-Reply-To: <468277@nixpkgs.nixlore.dev>
-References: <468277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/networking: fix wlanInterfaces udev rule
+Date: Sat, 06 Dec 2025 22:30:41 +0000
+Message-ID: <468551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468277#pullrequestreview-3548495493
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #467088.
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468551
+base-commit: 813437fc4b54154cac7bbeddb522398ba0991037
