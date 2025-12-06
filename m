@@ -1,15 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fickling: 0.1.4 -> 0.1.5, adopt
-Date: Sat, 06 Dec 2025 23:22:42 +0000
-Message-ID: <466875.merged.1765063362@nixpkgs.nixlore.dev>
-In-Reply-To: <466875@nixpkgs.nixlore.dev>
-References: <466875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fim-rs: 0.5.0 -> 0.6.1
+Date: Sat, 06 Dec 2025 23:47:30 +0000
+Message-ID: <466884.r3548560721@nixpkgs.nixlore.dev>
+In-Reply-To: <466884@nixpkgs.nixlore.dev>
+References: <466884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466875
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466884#pullrequestreview-3548560721
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18bfedc433e4efbbf156b7def3a26a4844266006.
+Approved.
+
+Changelogs look OK a for a backport.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466884`
+Commit: `cbcf165e40bdc93e7daddd758c8dc9c19499b598`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fim-rs
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
