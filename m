@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: support cross tests in checkPhase
-Date: Sat, 06 Dec 2025 16:05:55 +0000
-Message-ID: <468007.c3620634289@nixpkgs.nixlore.dev>
-In-Reply-To: <468007@nixpkgs.nixlore.dev>
-References: <468007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restish: 0.21.0 -> 0.21.1
+Date: Sat, 06 Dec 2025 16:27:28 +0000
+Message-ID: <468018.r3547878026@nixpkgs.nixlore.dev>
+In-Reply-To: <468018@nixpkgs.nixlore.dev>
+References: <468018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468007#issuecomment-3620634289
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468018#pullrequestreview-3547878026
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as draft, because merging dead code doesn't make sense. We will need other changes first, to actually support running the checkPhase for cross.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
