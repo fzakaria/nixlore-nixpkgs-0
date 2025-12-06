@@ -1,55 +1,67 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] photoprism: 250707-d28b3101e -> 251130-b3068414c
-Date: Sat, 06 Dec 2025 21:05:34 +0000
-Message-ID: <468531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] photoprism: 250707-d28b3101e -> 251130-b3068414c
+Date: Sat, 06 Dec 2025 21:05:35 +0000
+Message-ID: <468531.patch.439e84d2fef1@nixpkgs.nixlore.dev>
+In-Reply-To: <468531@nixpkgs.nixlore.dev>
+References: <468531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468531/commits/439e84d2fef133860c1a8203920210a3f46b15dd
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest release: https://github.com/photoprism/photoprism/releases/tag/251130-b3068414c
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ph/photoprism/backend.nix  | 2 +-
+ pkgs/by-name/ph/photoprism/frontend.nix | 2 +-
+ pkgs/by-name/ph/photoprism/package.nix  | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468531
-base-commit: ca5b7b0475aaf5b36bb40d88f1fc180a900617c4
+diff --git a/pkgs/by-name/ph/photoprism/backend.nix b/pkgs/by-name/ph/photoprism/backend.nix
+index 057e323ed057..45f150e171ed 100644
+--- a/pkgs/by-name/ph/photoprism/backend.nix
++++ b/pkgs/by-name/ph/photoprism/backend.nix
+@@ -45,7 +45,7 @@ buildGoModule {
+     substituteInPlace internal/commands/passwd.go --replace-fail '/bin/stty' "${coreutils}/bin/stty"
+   '';
+ 
+-  vendorHash = "sha256-yLzIjoN1csyNpounvbQ6r1nudPypwjabAbdhyjna2+s=";
++  vendorHash = "sha256-nOytOKceVuRryixDxx791my0JkdLPfyYdK6dAUG4CQc=";
+ 
+   subPackages = [ "cmd/photoprism" ];
+ 
+diff --git a/pkgs/by-name/ph/photoprism/frontend.nix b/pkgs/by-name/ph/photoprism/frontend.nix
+index d0acfedb72b4..2eba75fe56d9 100644
+--- a/pkgs/by-name/ph/photoprism/frontend.nix
++++ b/pkgs/by-name/ph/photoprism/frontend.nix
+@@ -13,7 +13,7 @@ buildNpmPackage {
+     cd frontend
+   '';
+ 
+-  npmDepsHash = "sha256-IC92WESUAp+P0MbFasCTwpo0GcGoTfO8IkLbHfnrnNY=";
++  npmDepsHash = "sha256-RjPTtIm1BhyeQLUN9mWI+sXakNju4up0FbrdwZzkTS0=";
+ 
+   # Some dependencies are fetched from git repositories
+   forceGitDeps = true;
+diff --git a/pkgs/by-name/ph/photoprism/package.nix b/pkgs/by-name/ph/photoprism/package.nix
+index 7104628e31c4..12139c9e2d91 100644
+--- a/pkgs/by-name/ph/photoprism/package.nix
++++ b/pkgs/by-name/ph/photoprism/package.nix
+@@ -17,14 +17,14 @@
+ }:
+ 
+ let
+-  version = "250707-d28b3101e";
++  version = "251130-b3068414c";
+   pname = "photoprism";
+ 
+   src = fetchFromGitHub {
+     owner = "photoprism";
+     repo = "photoprism";
+     rev = version;
+-    hash = "sha256-KT50tjgM3b3edRB3R8dR3tIF9sXFr+Cm0BMsFqBJG6s=";
++    hash = "sha256-8yg5CtvBtSKRaOUj9f+Db7rruXIVuF2cR50vZ+WUU6A=";
+   };
+ 
+   backend = callPackage ./backend.nix { inherit src version; };
