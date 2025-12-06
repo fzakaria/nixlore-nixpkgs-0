@@ -1,48 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flare-signal: 0.17.4 -> 0.17.5
-Date: Sat, 06 Dec 2025 16:59:43 +0000
-Message-ID: <468471.patch.26bd67ef7587@nixpkgs.nixlore.dev>
-In-Reply-To: <468471@nixpkgs.nixlore.dev>
-References: <468471@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nix-store-2.33pre20251107_479b6b73
+Date: Sat, 06 Dec 2025 17:00:23 +0000
+Message-ID: <468358.c3620700093@nixpkgs.nixlore.dev>
+In-Reply-To: <468358@nixpkgs.nixlore.dev>
+References: <468358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468471/commits/26bd67ef758705e64bc96f8893c4a7633ae4a0fe
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468358#issuecomment-3620700093
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.17.4...0.17.5
+https://github.com/NixOS/nixpkgs/issues/468358#issuecomment-3620365098
+But I don't have any with error
 
-Changelog: https://gitlab.com/schmiddi-on-mobile/flare/-/blob/0.17.5/CHANGELOG.md
----
- pkgs/by-name/fl/flare-signal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+meson.build:1:0: ERROR: Unknown option: "s3-aws-auth"
 
-diff --git a/pkgs/by-name/fl/flare-signal/package.nix b/pkgs/by-name/fl/flare-signal/package.nix
-index 1bc4d62518e2..d3497603a161 100644
---- a/pkgs/by-name/fl/flare-signal/package.nix
-+++ b/pkgs/by-name/fl/flare-signal/package.nix
-@@ -25,19 +25,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flare";
--  version = "0.17.4";
-+  version = "0.17.5";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.com";
-     owner = "schmiddi-on-mobile";
-     repo = "flare";
-     tag = finalAttrs.version;
--    hash = "sha256-GW7v5ZsVPqQ+hZLOB0A/wVbOQHA9OgGCfeSONCNPKhk=";
-+    hash = "sha256-mmw1g1MG1oNGYmQOsnLZgdMFuZSiWehZ7ltPrQxQLys=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-CGgoHL6dDovBe1W04A8fOH5EnkqezPuiO8f7/ZCgjAM=";
-+    hash = "sha256-m1IlDGCelklgXNCm0nsDczuUUMM+A6TyWkQiOo/JVVU=";
-   };
- 
-   nativeBuildInputs = [
+I'm fine with skipping the installation of nix-store-2.33pre20251107_479b6b73 and waiting for the "pre" suffix to be removed. Is there a way to do this?
