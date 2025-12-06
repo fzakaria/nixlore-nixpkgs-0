@@ -1,15 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: change imageFile option type
-Date: Sat, 06 Dec 2025 02:53:56 +0000
-Message-ID: <467928.merged.1764989636@nixpkgs.nixlore.dev>
-In-Reply-To: <467928@nixpkgs.nixlore.dev>
-References: <467928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harsh: 0.11.3 -> 0.12.3
+Date: Sat, 06 Dec 2025 02:55:58 +0000
+Message-ID: <467940.c3619374834@nixpkgs.nixlore.dev>
+In-Reply-To: <467940@nixpkgs.nixlore.dev>
+References: <467940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467928
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467940#issuecomment-3619374834
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 715a87dd7156bf8eee1a43cbc576f73dfde2faf2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467940`
+Commit: `7252611e13da04c35bfa32cc590f16c355526885`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harsh
