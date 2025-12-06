@@ -1,185 +1,69 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] directfb: drop
-Date: Sat, 06 Dec 2025 15:35:43 +0000
-Message-ID: <468452.patch.0d8814fa109e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] flux: drop
+Date: Sat, 06 Dec 2025 15:35:44 +0000
+Message-ID: <468452.patch.206abdccf92f@nixpkgs.nixlore.dev>
 In-Reply-To: <468452@nixpkgs.nixlore.dev>
 References: <468452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468452/commits/0d8814fa109edfb0165633d6551797b46a2daf7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468452/commits/206abdccf92fcb86180fd1a7560991c03e39d31a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/directfb/package.nix | 147 ---------------------------
- pkgs/top-level/aliases.nix           |   1 +
- 2 files changed, 1 insertion(+), 147 deletions(-)
- delete mode 100644 pkgs/by-name/di/directfb/package.nix
+ pkgs/by-name/fl/flux/package.nix | 31 -------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/fl/flux/package.nix
 
-diff --git a/pkgs/by-name/di/directfb/package.nix b/pkgs/by-name/di/directfb/package.nix
+diff --git a/pkgs/by-name/fl/flux/package.nix b/pkgs/by-name/fl/flux/package.nix
 deleted file mode 100644
-index 00c91ce04745..000000000000
---- a/pkgs/by-name/di/directfb/package.nix
+index db3d3a9a8ae0..000000000000
+--- a/pkgs/by-name/fl/flux/package.nix
 +++ /dev/null
-@@ -1,147 +0,0 @@
+@@ -1,31 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  fetchpatch,
 -  autoreconfHook,
--  perl,
 -  pkg-config,
--  flux,
--  zlib,
--  libjpeg,
--  freetype,
--  libpng,
--  giflib,
--  enableX11 ? true,
--  xorg,
--  enableSDL ? true,
--  SDL,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "directfb";
--  version = "1.7.7";
+-stdenv.mkDerivation {
+-  pname = "flux";
+-  version = "2013-09-20";
 -
 -  src = fetchFromGitHub {
 -    owner = "deniskropp";
--    repo = "DirectFB";
--    rev = "DIRECTFB_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "0bs3yzb7hy3mgydrj8ycg7pllrd2b6j0gxj596inyr7ihssr3i0y";
+-    repo = "flux";
+-    rev = "e45758aa9384b9740ff021ea952399fd113eb0e9";
+-    sha256 = "11f3ypg0sdq5kj69zgz6kih1yrzgm48r16spyvzwvlswng147410";
 -  };
--
--  patches = [
--    # Fixes build in "davinci" with glibc >= 2.28
--    # The "davinci" module is only enabled on 32-bit arm.
--    # https://github.com/deniskropp/DirectFB/pull/17
--    (fetchpatch {
--      url = "https://github.com/deniskropp/DirectFB/commit/3a236241bbec3f15b012b6f0dbe94353d8094557.patch";
--      sha256 = "0rj3gv0zlb225sqjz04p4yagy4xacf3210aa8vra8i1f0fv0w4kw";
--    })
--
--    # Fixes for build of `pkgsMusl.directfb`; applied everywhere to prevent patchrot
--    (fetchpatch {
--      url = "https://git.alpinelinux.org/aports/plain/community/directfb/0001-directfb-fix-musl-compile.patch?id=f8158258493fc0c3eb5de2302e40f4bc44ecfb09";
--      sha256 = "sha256-hmwzbaXu30ZkAqUn1NmvtlJkM6ctddKcO4hxh+1LSS4=";
--    })
--    (fetchpatch {
--      url = "https://git.alpinelinux.org/aports/plain/community/directfb/0002-Fix-musl-PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP-comp.patch?id=f8158258493fc0c3eb5de2302e40f4bc44ecfb09";
--      sha256 = "sha256-j3+mcP6hV9LKuba1GOdcM1cZfmXuJtRgx4vE484jIns=";
--    })
--    # This uses POSIX basename() while directfb expects GNU
--    # basename(), but the POSIX behaviour of modifying the input
--    # should be fine since directfb never uses the buffer afterwards.
--    (fetchpatch {
--      url = "https://git.alpinelinux.org/aports/plain/community/directfb/fix-missing-basename.patch?id=bc049ae1bcf9ef3f66cd12a6fbb7ac4e917764b1";
--      hash = "sha256-BX/C8+nh2fovHx8vKXFqKzBtfiTKUcW2BUCsaDIhodc=";
--    })
--  ];
--
--  postPatch = ''
--    # https://github.com/deniskropp/DirectFB/blob/master/src/core/Makefile.am#L15
--    # BUILDTIME is embedded in the result
--    # if switching to cmake then a similar substitution has to be done
--    substituteInPlace src/core/Makefile.am \
--      --replace '`date -u "+%Y-%m-%d %H:%M"`' "`date -u \"+%Y-%m-%d %H:%M\" --date="@''${SOURCE_DATE_EPOCH}"`"
--  ''
--  + lib.optionalString stdenv.hostPlatform.isMusl ''
--    # Specifically patch out two drivers that have build errors with musl libc,
--    # while leaving the rest of the default selection enabled
--    substituteInPlace configure.in \
--      --replace checkfor_lirc={yes,no} \
--      --replace checkfor_matrox={yes,no}
--  '';
 -
 -  nativeBuildInputs = [
 -    autoreconfHook
--    perl
 -    pkg-config
--    flux
 -  ];
 -
--  buildInputs = [
--    zlib
--    libjpeg
--    freetype
--    giflib
--    libpng
--  ]
--  ++ lib.optional enableSDL SDL
--  ++ lib.optionals enableX11 (
--    with xorg;
--    [
--      xorgproto
--      libX11
--      libXext
--      libXrender
--    ]
--  );
--
--  env = {
--    NIX_LDFLAGS = "-lgcc_s";
--  }
--  // lib.optionalAttrs stdenv.cc.isGNU {
--    NIX_CFLAGS_COMPILE = "-fpermissive";
--  };
--
--  configureFlags = [
--    "--enable-sdl"
--    "--enable-zlib"
--    "--with-gfxdrivers=all"
--    "--enable-devmem"
--    "--enable-fbdev"
--    "--enable-mmx"
--    "--enable-sse"
--    "--with-software"
--  ]
--  ++ lib.optional (!stdenv.hostPlatform.isMusl) "--with-smooth-scaling"
--  ++ lib.optional enableX11 "--enable-x11";
--
--  # Disable parallel building as parallel builds fail due to incomplete
--  # depends between autogenerated CoreSlave.h and it's include sites:
--  #    CC       prealloc_surface_pool_bridge.lo
--  #    prealloc_surface_pool_bridge.c:41:10:
--  #        fatal error: core/CoreSlave.h: No such file or directory
--  #
--  # Dependencies are specified manually in src/core/Makefile.am. Instead
--  # of fixing them one by one locally let's disable parallel builds until
--  # upstream fixes them.
--  enableParallelBuilding = false;
--
 -  meta = with lib; {
--    description = "Graphics and input library designed with embedded systems in mind";
--    longDescription = ''
--      DirectFB is a thin library that provides hardware graphics acceleration,
--      input device handling and abstraction, integrated windowing system with
--      support for translucent windows and multiple display layers, not only on
--      top of the Linux Framebuffer Device. It is a complete hardware
--      abstraction layer with software fallbacks for every graphics operation
--      that is not supported by the underlying hardware. DirectFB adds graphical
--      power to embedded systems and sets a new standard for graphics under
--      Linux.
--    '';
--    homepage = "https://github.com/deniskropp/DirectFB";
--    license = licenses.lgpl21;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.bjornfor ];
+-    description = "Interface description language used by DirectFB";
+-    mainProgram = "fluxcomp";
+-    homepage = "https://github.com/deniskropp/flux";
+-    license = licenses.mit;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 62fd46aed46c..68967a555731 100644
+index 68967a555731..1bc24be59855 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -503,6 +503,7 @@ mapAliases {
-   deltachat-cursed = throw "'deltachat-cursed' has been renamed to/replaced by 'arcanechat-tui'"; # Converted to throw 2025-10-27
-   devdocs-desktop = throw "'devdocs-desktop' has been removed as it is unmaintained upstream and vendors insecure dependencies"; # Added 2025-06-11
-   dfilemanager = throw "'dfilemanager' has been dropped as it was unmaintained"; # Added 2025-06-03
-+  directfb = throw "'directfb' has been removed due to lack of maintenance upstream"; # Added 2025-12-06
-   discord-screenaudio = throw "discord-screenaudio has been removed because it was archived upstream. Use vesktop instead."; # added 2025-11-29
-   dleyna-connector-dbus = throw "'dleyna-connector-dbus' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
-   dleyna-core = throw "'dleyna-core' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
+@@ -593,6 +593,7 @@ mapAliases {
+   flutter324 = throw "flutter324 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-10-28
+   flutter326 = throw "flutter326 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-06-08
+   flutter327 = throw "flutter327 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-10-28
++  flux = throw "'flux' has been removed due to lack of maintenance upstream and unmaintained in Nixpkgs"; # Added 2025-12-06
+   fmsynth = throw "'fmsynth' has been removed as it was broken and unmaintained both upstream and in nixpkgs."; # Added 2025-09-01
+   follow = warnAlias "follow has been renamed to folo" folo; # Added 2025-05-18
+   forceSystem = warnAlias "forceSystem is deprecated in favour of explicitly importing Nixpkgs" (
