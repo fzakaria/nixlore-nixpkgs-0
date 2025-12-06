@@ -1,43 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-blackbox-exporter: 0.27.0 -> 0.28.0
-Date: Sat, 06 Dec 2025 19:13:38 +0000
-Message-ID: <468501.patch.e73f0d17e0f8@nixpkgs.nixlore.dev>
-In-Reply-To: <468501@nixpkgs.nixlore.dev>
-References: <468501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.11] nextcloud-talk-desktop: 2.0.3 -> 2.0.4, add darwin support, fix missing library
+Date: Sat, 06 Dec 2025 19:13:57 +0000
+Message-ID: <468499.c3620983737@nixpkgs.nixlore.dev>
+In-Reply-To: <468499@nixpkgs.nixlore.dev>
+References: <468499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468501/commits/e73f0d17e0f814de084bb6a0b4928b0bcd65b449
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468499#issuecomment-3620983737
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/blackbox-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-index ef82769dab22..5761984cbf0c 100644
---- a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule rec {
-   pname = "blackbox_exporter";
--  version = "0.27.0";
-+  version = "0.28.0";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "blackbox_exporter";
--    sha256 = "sha256-oIsNqET3gHSajyWTxc+zoLiKQNCIXK77jtthOwYVtQg=";
-+    sha256 = "sha256-Wt4AVBDptGJ4BlPzdaym5YyXRo0ApBDGEhoSrX7oRf4=";
-   };
- 
--  vendorHash = "sha256-UHm3iIQ6/clPx/VBUG4j/WLoOhFN44nbAEZk94L/9EY=";
-+  vendorHash = "sha256-WhXKBG1eCbXFQZmLwKsxjVV6uAfCMEIqco8Jr+vNdPI=";
- 
-   # dns-lookup is performed for the tests
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468499`
+Commit: [`b9a0a6124bfaae450d2c1b0b14764a4ef646af47`](https://github.com/NixOS/nixpkgs/commit/b9a0a6124bfaae450d2c1b0b14764a4ef646af47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9a0a6124bfaae450d2c1b0b14764a4ef646af47..pull/468499/head))
+Merge: [`1c64b6cd3fc8f8315e6cf84c45220b799ec7b89f`](https://github.com/NixOS/nixpkgs/commit/1c64b6cd3fc8f8315e6cf84c45220b799ec7b89f)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/19992986754
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-468499-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/brrmxc84icg1qdpilcpa4sn58b60q8i7-nextcloud-talk-desktop-2.0.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-talk-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nextcloud-talk-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nextcloud-talk-desktop
