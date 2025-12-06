@@ -1,27 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Sat, 06 Dec 2025 20:28:48 +0000
-Message-ID: <468378.rc2595425497@nixpkgs.nixlore.dev>
-In-Reply-To: <468378.rc2595413832@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev> <468378.rc2595413832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.25.7 -> 0.25.8
+Date: Sat, 06 Dec 2025 20:29:29 +0000
+Message-ID: <468435.r3548248174@nixpkgs.nixlore.dev>
+In-Reply-To: <468435@nixpkgs.nixlore.dev>
+References: <468435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2595425497
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468435#pullrequestreview-3548248174
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses/helpers.nix b/lib/licenses/helpers.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +    # Arguments
-> +
-> +    - [license] License to check if redistributable
-> +  */
-> +  isRedistributable = recCheck (x: x.redistributable);
-> +
-> +  /**
-> +    Check wether a licenses are conatined with in a license.
+Approved.
 
-Also, this descrption needs to commuincate that this does evaluate the expression and is therefore aware of operators.
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
