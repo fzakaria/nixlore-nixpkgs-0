@@ -1,128 +1,53 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] field-monitor: init at 49.1
-Date: Sat, 06 Dec 2025 15:19:58 +0000
-Message-ID: <468447.patch.4d2ca459a21d@nixpkgs.nixlore.dev>
-In-Reply-To: <468447@nixpkgs.nixlore.dev>
-References: <468447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nils-k1v: init at 1.26
+Date: Sat, 06 Dec 2025 15:25:21 +0000
+Message-ID: <468448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468447/commits/4d2ca459a21d2adca14f7a9732f71125ad6a5125
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468448
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aaacd1509fc4f609da406414cf1d43707dbc7d11)
----
- pkgs/by-name/fi/field-monitor/package.nix | 102 ++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/fi/field-monitor/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/fi/field-monitor/package.nix b/pkgs/by-name/fi/field-monitor/package.nix
-new file mode 100644
-index 000000000000..7cdfcf1421dd
---- /dev/null
-+++ b/pkgs/by-name/fi/field-monitor/package.nix
-@@ -0,0 +1,102 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cargo,
-+  meson,
-+  ninja,
-+  rustPlatform,
-+  rustc,
-+  pkg-config,
-+  glib,
-+  gsettings-desktop-schemas,
-+  gtk4,
-+  libadwaita,
-+  libvirt,
-+  gst_all_1,
-+  desktop-file-utils,
-+  appstream,
-+  appstream-glib,
-+  wrapGAppsHook4,
-+  xdg-desktop-portal,
-+  blueprint-compiler,
-+  libxml2,
-+  spice-protocol,
-+  spice-gtk,
-+  vte-gtk4,
-+  gtk-vnc,
-+  usbredir,
-+  libepoxy,
-+  libGL,
-+  openssl,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "field-monitor";
-+  version = "49.1";
-+
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "theCapypara";
-+    repo = "field-monitor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vtRubZwIQRV3ySFwdPgZ1Eyxh32FPsAvissxjrV3JcE=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-zBCt/ptxAQ3TAzklmjbajQZ4Ou1+xlvH/k74yW34t9g=";
-+  };
-+
-+  mesonBuildType = "release";
-+
-+  nativeBuildInputs = [
-+    appstream
-+    appstream-glib
-+    blueprint-compiler
-+    cargo
-+    desktop-file-utils
-+    libxml2
-+    meson
-+    ninja
-+    pkg-config
-+    rustc
-+    rustPlatform.cargoSetupHook
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gsettings-desktop-schemas
-+    gtk-vnc
-+    gtk4
-+    libadwaita
-+    libepoxy
-+    libGL
-+    libvirt
-+    openssl
-+    spice-gtk
-+    spice-protocol
-+    usbredir
-+    vte-gtk4
-+    xdg-desktop-portal
-+  ]
-+  ++ (with gst_all_1; [
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+  ]);
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/de.capypara.FieldMonitor --prefix PATH ':' "$out/libexec"
-+  '';
-+
-+  meta = {
-+    description = "Viewer for virtual machines and other external screens";
-+    homepage = "https://github.com/theCapypara/field-monitor";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ theCapypara ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "de.capypara.FieldMonitor";
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (tested vst3 plugin)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468448
+base-commit: 9bf63603e250eac68408959600abb15b245b7d20
