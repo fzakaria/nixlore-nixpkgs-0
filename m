@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-ydoc: 3.3.1 -> 3.3.2
-Date: Sat, 06 Dec 2025 22:46:54 +0000
-Message-ID: <468457.c3621322626@nixpkgs.nixlore.dev>
-In-Reply-To: <468457@nixpkgs.nixlore.dev>
-References: <468457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.eve: 2.2.3 -> 2.2.4
+Date: Sat, 06 Dec 2025 22:47:39 +0000
+Message-ID: <468348.c3621323684@nixpkgs.nixlore.dev>
+In-Reply-To: <468348@nixpkgs.nixlore.dev>
+References: <468348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468457#issuecomment-3621322626
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468348#issuecomment-3621323684
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,77 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 468457`
-Commit: `d09b117827daa5e0aa6d87ff67959db8e52a9639`
+Command: `nixpkgs-review pr 468348`
+Commit: `2108e161d131a4cbf3bb2f14278ed6a231359ba0`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
+- python312Packages.eve
+- python312Packages.eve.dist
+- python313Packages.eve
+- python313Packages.eve.dist
