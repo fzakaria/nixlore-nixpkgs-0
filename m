@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwindows-lv2: 28.0 -> 34.0
-Date: Sat, 06 Dec 2025 14:34:36 +0000
-Message-ID: <462733.merged.1765031676@nixpkgs.nixlore.dev>
-In-Reply-To: <462733@nixpkgs.nixlore.dev>
-References: <462733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson-escpr2: 1.2.35 -> 1.2.36, add update script
+Date: Sat, 06 Dec 2025 14:41:50 +0000
+Message-ID: <462985.merged.1765032110@nixpkgs.nixlore.dev>
+In-Reply-To: <462985@nixpkgs.nixlore.dev>
+References: <462985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462985
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d99a3fcbfa4c64f23dd2a2d0e4d01227dacbb0d.
+Merged into master as 9b0b4eb0e697a86a0afd01b97e832e27d6782de0.
