@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankiAddons.passfail2: 0.3.0-unstable-2024-10-17 -> 0.3.0
-Date: Sat, 06 Dec 2025 12:21:55 +0000
-Message-ID: <468395.patch.52ab51a42e60@nixpkgs.nixlore.dev>
-In-Reply-To: <468395@nixpkgs.nixlore.dev>
-References: <468395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.93 -> 0.9.94
+Date: Sat, 06 Dec 2025 12:22:34 +0000
+Message-ID: <468341.r3547501919@nixpkgs.nixlore.dev>
+In-Reply-To: <468341@nixpkgs.nixlore.dev>
+References: <468341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468395/commits/52ab51a42e6041c4b289abaaff72de6e1ab9e029
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468341#pullrequestreview-3547501919
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anki/addons/passfail2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/an/anki/addons/passfail2/default.nix b/pkgs/by-name/an/anki/addons/passfail2/default.nix
-index 73746c1a568a..dd80f3b6d560 100644
---- a/pkgs/by-name/an/anki/addons/passfail2/default.nix
-+++ b/pkgs/by-name/an/anki/addons/passfail2/default.nix
-@@ -6,7 +6,7 @@
- }:
- anki-utils.buildAnkiAddon (finalAttrs: {
-   pname = "passfail2";
--  version = "0.3.0-unstable-2024-10-17";
-+  version = "0.3.0";
-   src = fetchFromGitHub {
-     owner = "lambdadog";
-     repo = "passfail2";
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
