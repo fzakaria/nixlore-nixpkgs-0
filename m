@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protols: fix well-known types/imports support
-Date: Sat, 06 Dec 2025 04:08:45 +0000
-Message-ID: <465302.c3619442584@nixpkgs.nixlore.dev>
-In-Reply-To: <465302@nixpkgs.nixlore.dev>
-References: <465302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarch: add wrapGAppsHook3
+Date: Sat, 06 Dec 2025 10:52:21 +0000
+Message-ID: <465127.c3619910290@nixpkgs.nixlore.dev>
+In-Reply-To: <465127@nixpkgs.nixlore.dev>
+References: <465127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465302#issuecomment-3619442584
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465127#issuecomment-3619910290
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468321
+> you are wrapping it three times...
+
+Yes, I am aware, I even said above we need to move all those wrappers to the wrapper (and do it once, forgot to say this).
+
+I am happy if someone can clean this, right now I don't have time.
