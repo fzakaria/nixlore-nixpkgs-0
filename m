@@ -1,38 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.coloraide: 5.1 -> 6.1
-Date: Sat, 06 Dec 2025 21:30:36 +0000
-Message-ID: <468520.c3621184541@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 21:31:07 +0000
+Message-ID: <468520.c3621185354@nixpkgs.nixlore.dev>
 In-Reply-To: <468520@nixpkgs.nixlore.dev>
 References: <468520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468520#issuecomment-3621184541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468520#issuecomment-3621185354
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Since `pname` has no re-use as it did when the source was using `fetchPypi`, should we remove `pname` from the `let...in` block?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468520`
-Commit: `5d0461e6944d3b6d2c6c6f0efabf40f28c1f8fe0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.beetcamp
-- python312Packages.beetcamp.dist
-- python312Packages.coloraide
-- python312Packages.coloraide.dist
-- python312Packages.rich-tables
-- python312Packages.rich-tables.dist
-- python313Packages.beetcamp
-- python313Packages.beetcamp.dist
-- python313Packages.coloraide
-- python313Packages.coloraide.dist
-- python313Packages.rich-tables
-- python313Packages.rich-tables.dist
+That's up to you.
