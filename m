@@ -1,90 +1,88 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hap-py: cleanup, fix cmake 4 compatibility
-Date: Sun, 07 Dec 2025 23:24:33 +0000
-Message-ID: <468825.patch.dab389b79a46@nixpkgs.nixlore.dev>
-In-Reply-To: <468825@nixpkgs.nixlore.dev>
-References: <468825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.43 -> 0.12.44
+Date: Sun, 07 Dec 2025 23:29:32 +0000
+Message-ID: <468726.c3623770188@nixpkgs.nixlore.dev>
+In-Reply-To: <468726@nixpkgs.nixlore.dev>
+References: <468726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468825/commits/dab389b79a4631ed054522b7143d558ec08c6416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468726#issuecomment-3623770188
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hap-py/package.nix | 40 ++++++++++++++++++++----------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/hap-py/package.nix b/pkgs/by-name/ha/hap-py/package.nix
-index e86245297da3..b242f3ebd014 100644
---- a/pkgs/by-name/ha/hap-py/package.nix
-+++ b/pkgs/by-name/ha/hap-py/package.nix
-@@ -37,22 +37,26 @@ let
-     ];
-   my-python = python3.withPackages my-python-packages;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hap.py";
-   version = "0.3.15";
- 
-   src = fetchFromGitHub {
-     owner = "Illumina";
-     repo = "hap.py";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-K8XXhioMGMHw56MKvp0Eo8S6R36JczBzGRaBz035zRQ=";
-   };
--  # For illumina script
--  BOOST_ROOT = "${boost.out}";
--  ZLIBSTATIC = "${zlib.static}";
--  # For cmake : boost lib and includedir are in different location
--  BOOST_LIBRARYDIR = "${boost.out}/lib";
--  BOOST_INCLUDEDIR = "${boost.dev}/include";
-+
-+  # CMake 4 dropped support of versions lower than 3.5,
-+  # versions lower than 3.10 are deprecated.
-+  # https://github.com/NixOS/nixpkgs/issues/445447
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        "cmake_minimum_required (VERSION 2.8)" \
-+        "cmake_minimum_required (VERSION 3.10)"
-+  '';
- 
-   patches = [
-     # Compatibility with nix for boost and library flags : zlib, bzip2, curl, crypto, lzma
-@@ -76,17 +80,27 @@ stdenv.mkDerivation rec {
-     zlib
-   ];
- 
-+  env = {
-+    # For illumina script
-+    BOOST_ROOT = "${boost.out}";
-+    ZLIBSTATIC = "${zlib.static}";
-+
-+    # For cmake : boost lib and includedir are in different location
-+    BOOST_LIBRARYDIR = "${boost.out}/lib";
-+    BOOST_INCLUDEDIR = "${boost.dev}/include";
-+  };
-+
-   postFixup = ''
-     wrapProgram $out/bin/hap.py \
-        --set PATH ${lib.makeBinPath runtime} \
--       --add-flags "--engine-vcfeval-path=${rtg-tools}/bin/rtg"
-+       --add-flags "--engine-vcfeval-path=${lib.getExe rtg-tools}"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Compare genetics variants against a gold dataset";
-     homepage = "https://github.com/Illumina/hap.py";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ apraga ];
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ apraga ];
-     mainProgram = "hap.py";
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468726`
+Commit: `adf79f9263e09590550aa809a573748a5582198d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- open-webui
+- open-webui.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-store
+- python312Packages.pycrdt-store.dist
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- open-webui
+- open-webui.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-store
+- python312Packages.pycrdt-store.dist
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
