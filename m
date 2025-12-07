@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.22.1 -> 2025.23.2
-Date: Sun, 07 Dec 2025 20:41:51 +0000
-Message-ID: <468768.merged.1765140111@nixpkgs.nixlore.dev>
-In-Reply-To: <468768@nixpkgs.nixlore.dev>
-References: <468768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] elfutils: patch for run-sysroot test
+Date: Sun, 07 Dec 2025 20:43:22 +0000
+Message-ID: <468712.merged.1765140202@nixpkgs.nixlore.dev>
+In-Reply-To: <468712@nixpkgs.nixlore.dev>
+References: <468712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468768
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468712
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87120188ec02181f436fdbbaf44c0ec165cc57a4.
+Merged into staging-25.11 as e897cd1c94346e379465911fb9d7e009746df248.
