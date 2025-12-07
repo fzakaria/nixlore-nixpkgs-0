@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcron: improve cross compilation and parameterize embedded paths
-Date: Sun, 07 Dec 2025 05:58:35 +0000
-Message-ID: <468554.merged.1765087115@nixpkgs.nixlore.dev>
-In-Reply-To: <468554@nixpkgs.nixlore.dev>
-References: <468554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filestash: init at 0-unstable-2025-12-05
+Date: Sun, 07 Dec 2025 06:16:30 +0000
+Message-ID: <468176.rc2596020251@nixpkgs.nixlore.dev>
+In-Reply-To: <468176.patch.898eb62a0612@nixpkgs.nixlore.dev>
+References: <468176@nixpkgs.nixlore.dev> <468176.patch.898eb62a0612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468554
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468176#discussion_r2596020251
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46d6a12a051334de5422d65919aea0c5ad4576a0.
+> diff --git a/pkgs/by-name/fi/filestash/package.nix b/pkgs/by-name/fi/filestash/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      substituteInPlace "$f" --replace-quiet "-l:libz.a" "-lz"
+> +    done
+> +
+> +    # Constants set via ldflags.
+> +    substituteInPlace server/common/constants.go --replace-fail "//go:generate go run ../generator/constants.go" ""
+> +  '';
+> +
+> +  doCheck = true;
+
+isn't that the default?
