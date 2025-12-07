@@ -1,15 +1,17 @@
-From: "kilimnik" <kilimnik@users.noreply.github.com>
+From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lk-jwt-service: 0.3.0 -> 0.4.0
-Date: Sun, 07 Dec 2025 10:06:42 +0000
-Message-ID: <468165.c3621881105@nixpkgs.nixlore.dev>
-In-Reply-To: <468165@nixpkgs.nixlore.dev>
-References: <468165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacsPackages.manualPackages: update on 2025-12-06
+Date: Sun, 07 Dec 2025 10:08:24 +0000
+Message-ID: <468382.r3549201717@nixpkgs.nixlore.dev>
+In-Reply-To: <468382@nixpkgs.nixlore.dev>
+References: <468382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468165#issuecomment-3621881105
-X-GitHub-Login: kilimnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468382#pullrequestreview-3549201717
+X-GitHub-Login: abhisheksingh0x558
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: abhisheksingh0x558 <abhisheksingh0x558@users.noreply.github.com>
