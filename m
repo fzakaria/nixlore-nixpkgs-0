@@ -1,55 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyupgrade: 3.21.1 -> 3.21.2
-Date: Sun, 07 Dec 2025 00:02:00 +0000
-Message-ID: <468572.patch.fafaf811d620@nixpkgs.nixlore.dev>
-In-Reply-To: <468572@nixpkgs.nixlore.dev>
-References: <468572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.5 -> 3.0.0-beta.6
+Date: Sun, 07 Dec 2025 00:02:24 +0000
+Message-ID: <468570.c3621387871@nixpkgs.nixlore.dev>
+In-Reply-To: <468570@nixpkgs.nixlore.dev>
+References: <468570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468572/commits/fafaf811d620a8597449e2b6d7b2a1c5189591d6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468570#issuecomment-3621387871
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/asottile/pyupgrade/compare/v3.21.1...v3.21.2
----
- .../python-modules/pyupgrade/default.nix            | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
-index ba8440a8597b..c087eb95de61 100644
---- a/pkgs/development/python-modules/pyupgrade/default.nix
-+++ b/pkgs/development/python-modules/pyupgrade/default.nix
-@@ -4,24 +4,25 @@
-   fetchFromGitHub,
-   pythonOlder,
-   pytestCheckHook,
-+  setuptools,
-   tokenize-rt,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyupgrade";
--  version = "3.21.1";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  version = "3.21.2";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "asottile";
-     repo = "pyupgrade";
-     rev = "v${version}";
--    hash = "sha256-zbj1NvD74LawB1GIchLtWI/x4iHIHepxu2+5S74vPdo=";
-+    hash = "sha256-u4iudzPhVuAOS9cL3z6FCVpWKJZHg7UGpe9aHnN7Byc=";
-   };
- 
--  propagatedBuildInputs = [ tokenize-rt ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ tokenize-rt ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468570`
+Commit: [`ccf65fa2c6f01bca8007b7bb4d04b914c09ddf5b`](https://github.com/NixOS/nixpkgs/commit/ccf65fa2c6f01bca8007b7bb4d04b914c09ddf5b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ccf65fa2c6f01bca8007b7bb4d04b914c09ddf5b..pull/468570/head))
+Merge: [`7475068f21659ab9d159669008cfaf79af58d144`](https://github.com/NixOS/nixpkgs/commit/7475068f21659ab9d159669008cfaf79af58d144)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/19996045651
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- splayer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- splayer
