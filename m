@@ -1,27 +1,30 @@
-From: "milomc123" <milomc123@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] startup-disk: init at 0.1.5
-Date: Sun, 07 Dec 2025 11:07:06 +0000
-Message-ID: <468068.rc2596235622@nixpkgs.nixlore.dev>
-In-Reply-To: <468068.rc2596190029@nixpkgs.nixlore.dev>
-References: <468068@nixpkgs.nixlore.dev> <468068.rc2596190029@nixpkgs.nixlore.dev>
+Subject: Re: freecad-wayland: FreeCAD starts, but no 3D rendering (e.g. the part view remains blank white)
+Date: Sun, 07 Dec 2025 11:10:46 +0000
+Message-ID: <468456.c3621922432@nixpkgs.nixlore.dev>
+In-Reply-To: <468456@nixpkgs.nixlore.dev>
+References: <468456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468068#discussion_r2596235622
-X-GitHub-Login: milomc123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468456#issuecomment-3621922432
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/startup-disk/package.nix b/pkgs/by-name/st/startup-disk/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    tag = "${version}";
-> +    hash = "sha256-258whEX6hKqfrk2aII15tuFEuB7NQUCNLEmi3OCOWV4=";
-> +    domain = "gitlab.gnome.org";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    glib.dev
-
-GLib is pulled in transitively by libadwaita, so I didn't think it was necessary to include, is it better to specifiy it explicitly in `buildInputs`?
+As a stopgap fix, can you try the following:
+```nix
+  freecadWayland = pkgs.symlinkJoin {
+    name = "freecad-wayland-fix";
+    paths = [
+      pkgs.freecad-wayland
+    ];
+    buildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+    wrapProgram $out/bin/FreeCAD \
+      --prefix MESA_LOADER_DRIVER_OVERRIDE : zink \
+      --prefix __EGL_VENDOR_LIBRARY_FILENAMES : ${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json \
+    '';
+  };
+```
+and replace `pkgs.freecad-wayland` with `freecadWayland` in your environment's packages.
