@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: composeAndroidPackages fails to build when platformVersions set to latest
-Date: Sun, 07 Dec 2025 01:10:04 +0000
-Message-ID: <468525.c3621448902@nixpkgs.nixlore.dev>
-In-Reply-To: <468525@nixpkgs.nixlore.dev>
-References: <468525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.30.0 -> 2.33.0
+Date: Sun, 07 Dec 2025 01:10:21 +0000
+Message-ID: <468495.merged.1765069821@nixpkgs.nixlore.dev>
+In-Reply-To: <468495@nixpkgs.nixlore.dev>
+References: <468495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468525#issuecomment-3621448902
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468495
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes - the real fix is basically keying all the API versions by their major versions and picking the latest by the full string, which I have been experimenting with. Android API levels have been these integers for a while which rather confuses things.
+Merged into master as 68dedbf3e816dad2a818a1a22e0389bc65a0832a.
