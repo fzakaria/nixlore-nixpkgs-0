@@ -1,140 +1,151 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pam_pgsql: rename to pam-pgsql
-Date: Sun, 07 Dec 2025 17:34:53 +0000
-Message-ID: <468735.patch.0b5235f84123@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixosTests.pam-pgsql: init
+Date: Sun, 07 Dec 2025 17:34:54 +0000
+Message-ID: <468735.patch.012275a21943@nixpkgs.nixlore.dev>
 In-Reply-To: <468735@nixpkgs.nixlore.dev>
 References: <468735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468735/commits/0b5235f8412390823b17f13b11535416ad567b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468735/commits/012275a21943b861433848deb1427a819cdfa386
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pam-pgsql/package.nix | 47 +++++++++++++++++++++++++++
- pkgs/by-name/pa/pam_pgsql/package.nix | 47 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 3 files changed, 48 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/by-name/pa/pam-pgsql/package.nix
- delete mode 100644 pkgs/by-name/pa/pam_pgsql/package.nix
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/pam/pam-pgsql.nix         | 88 +++++++++++++++++++++++++++
+ pkgs/by-name/pa/pam-pgsql/package.nix |  6 +-
+ 3 files changed, 94 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/pam/pam-pgsql.nix
 
-diff --git a/pkgs/by-name/pa/pam-pgsql/package.nix b/pkgs/by-name/pa/pam-pgsql/package.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fc153e0b4e40..07a5088b04be 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1195,6 +1195,7 @@ in
+   pam-file-contents = runTest ./pam/pam-file-contents.nix;
+   pam-lastlog = runTest ./pam/pam-lastlog.nix;
+   pam-oath-login = runTest ./pam/pam-oath-login.nix;
++  pam-pgsql = runTest ./pam/pam-pgsql.nix;
+   pam-u2f = runTest ./pam/pam-u2f.nix;
+   pam-ussh = runTest ./pam/pam-ussh.nix;
+   pam-zfs-key = runTest ./pam/zfs-key.nix;
+diff --git a/nixos/tests/pam/pam-pgsql.nix b/nixos/tests/pam/pam-pgsql.nix
 new file mode 100644
-index 000000000000..f92f2ad09fbf
+index 000000000000..9a4ec121c348
 --- /dev/null
-+++ b/pkgs/by-name/pa/pam-pgsql/package.nix
-@@ -0,0 +1,47 @@
++++ b/nixos/tests/pam/pam-pgsql.nix
+@@ -0,0 +1,88 @@
++{ lib, ... }:
++let
++  dbName = "authdb";
++  dbUser = "authuser";
++in
 +{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
-+  libpq,
-+  libgcrypt,
-+  pam,
-+  libxcrypt,
-+  unstableGitUpdater,
-+}:
++  name = "pam-pgsql";
++  meta.maintainers = with lib.maintainers; [ moraxyc ];
 +
-+stdenv.mkDerivation {
-+  pname = "pam-pgsql";
-+  version = "0-unstable-2025-01-24";
++  nodes.machine =
++    { lib, pkgs, ... }:
++    {
++      environment.systemPackages = with pkgs; [ pamtester ];
++      environment.etc."pam_pgsql.conf".text = lib.generators.toKeyValue { } {
++        connect = "host=/run/postgresql port=5432 dbname=${dbName} user=${dbUser} connect_timeout=15";
++        auth_query = "select password from account where username = %u";
++        acct_query = "select (expired = 'y' OR expired = '1'), (newtok = 'y' OR newtok = '1'), (password IS NULL OR password = '') from account where username = %u";
++        pwd_query = "update account set password = %p where username = %u";
++        pw_type = "crypt";
++      };
 +
-+  src = fetchFromGitHub {
-+    owner = "pam-pgsql";
-+    repo = "pam-pgsql";
-+    rev = "7834ce21c4f633e3eadc9abe86fa02991efc43ed";
-+    hash = "sha256-hBkDEYZ8RBHav3tqDOD2uQ9m3U95wi4U9ebyQPqd5bo=";
-+  };
++      services.postgresql = {
++        enable = true;
++        authentication = ''
++          local ${dbName} ${dbUser} trust
++        '';
++        initialScript =
++          pkgs.writeText "init.psql"
++            # sql
++            ''
++              CREATE USER ${dbUser};
++              CREATE DATABASE ${dbName} OWNER ${dbUser};
++              \c ${dbName}
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    libpq.pg_config
-+  ];
++              -- https://github.com/pam-pgsql/pam-pgsql/blob/master/sample.sql
++              CREATE TABLE account (
++                username varchar(256) UNIQUE NOT NULL,
++                password varchar(200),
++                expired  boolean,
++                newtok   boolean
++              );
 +
-+  buildInputs = [
-+    libgcrypt
-+    pam
-+    libpq
-+    libxcrypt
-+  ];
++              GRANT ALL PRIVILEGES ON TABLE account TO ${dbUser};
 +
-+  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++              CREATE EXTENSION IF NOT EXISTS pgcrypto;
++              INSERT INTO account (username, password, expired, newtok)
++              VALUES (
++                  'alice',
++                  crypt('secret', gen_salt('bf')),
++                  false,
++                  false
++              );
++            '';
++      };
++      security.pam.services.pgsql-test.text =
++        let
++          pam-pgsql-so = "${pkgs.pam-pgsql}/lib/security/pam_pgsql.so";
++        in
++        ''
++          auth        required    ${pam-pgsql-so}
++          account     required    ${pam-pgsql-so}
++          password    required    ${pam-pgsql-so}
++          session     required    ${pam-pgsql-so}
++        '';
++    };
 +
-+  meta = {
-+    description = "Support to authenticate against PostgreSQL for PAM-enabled applications";
-+    homepage = "https://github.com/pam-pgsql/pam-pgsql";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ moraxyc ];
-+  };
++  testScript =
++    # python
++    ''
++      start_all()
++
++      machine.wait_for_unit("postgresql-setup.service")
++
++      with subtest("Testing successful login..."):
++          machine.succeed("echo 'secret' | pamtester -v pgsql-test alice authenticate")
++
++      with subtest("Testing failed login..."):
++          machine.fail("echo 'wrongpass' | pamtester -v pgsql-test alice authenticate")
++
++      with subtest("Testing non-existent user..."):
++          machine.fail("echo 'secret' | pamtester -v pgsql-test bob authenticate")
++
++      with subtest("Testing expired user..."):
++          machine.succeed("psql -U ${dbUser} -d ${dbName} -c 'UPDATE account SET expired = TRUE;'")
++          machine.succeed("echo 'secret' | pamtester -v pgsql-test alice authenticate")
++          machine.fail("pamtester -v pgsql-test alice acct_mgmt")
++    '';
 +}
-diff --git a/pkgs/by-name/pa/pam_pgsql/package.nix b/pkgs/by-name/pa/pam_pgsql/package.nix
-deleted file mode 100644
-index f03fa69149ca..000000000000
---- a/pkgs/by-name/pa/pam_pgsql/package.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  autoreconfHook,
--  pkg-config,
--  libpq,
--  libgcrypt,
--  pam,
--  libxcrypt,
--  unstableGitUpdater,
--}:
--
--stdenv.mkDerivation {
--  pname = "pam_pgsql";
--  version = "0-unstable-2025-01-24";
--
--  src = fetchFromGitHub {
--    owner = "pam-pgsql";
--    repo = "pam-pgsql";
--    rev = "7834ce21c4f633e3eadc9abe86fa02991efc43ed";
--    hash = "sha256-hBkDEYZ8RBHav3tqDOD2uQ9m3U95wi4U9ebyQPqd5bo=";
--  };
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    libpq.pg_config
--  ];
--
--  buildInputs = [
--    libgcrypt
--    pam
--    libpq
--    libxcrypt
--  ];
--
+diff --git a/pkgs/by-name/pa/pam-pgsql/package.nix b/pkgs/by-name/pa/pam-pgsql/package.nix
+index f92f2ad09fbf..c37206caea6c 100644
+--- a/pkgs/by-name/pa/pam-pgsql/package.nix
++++ b/pkgs/by-name/pa/pam-pgsql/package.nix
+@@ -9,6 +9,7 @@
+   pam,
+   libxcrypt,
+   unstableGitUpdater,
++  nixosTests,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -35,7 +36,10 @@ stdenv.mkDerivation {
+     libxcrypt
+   ];
+ 
 -  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
--
--  meta = {
--    description = "Support to authenticate against PostgreSQL for PAM-enabled applications";
--    homepage = "https://github.com/pam-pgsql/pam-pgsql";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ moraxyc ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0f7ec34ee472..3b9d1f71cf5c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1237,6 +1237,7 @@ mapAliases {
-   pacup = throw "'pacup' has been renamed to/replaced by 'perlPackages.pacup'"; # Converted to throw 2025-10-27
-   PageEdit = throw "'PageEdit' has been renamed to/replaced by 'pageedit'"; # Converted to throw 2025-10-27
-   pal = throw "pal has been removed, as it was broken"; # Added 2025-08-25
-+  pam_pgsql = pam-pgsql; # Added 2025-12-16
-   pangolin = throw "pangolin has been removed due to lack of maintenance"; # Added 2025-11-17
-   paperless-ng = throw "'paperless-ng' has been renamed to/replaced by 'paperless-ngx'"; # Converted to throw 2025-10-27
-   parcellite = throw "'parcellite' was remove due to lack of maintenance and relying on gtk2"; # Added 2025-10-03
++  passthru = {
++    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++    tests = { inherit (nixosTests) pam-pgsql; };
++  };
+ 
+   meta = {
+     description = "Support to authenticate against PostgreSQL for PAM-enabled applications";
