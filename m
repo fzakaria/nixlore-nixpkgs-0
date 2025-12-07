@@ -1,57 +1,34 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] helium-browser: init at 0.7.1.1
-Date: Sun, 07 Dec 2025 13:06:15 +0000
-Message-ID: <468671.rc2596296120@nixpkgs.nixlore.dev>
-In-Reply-To: <468671.patch.e1687bea43ce@nixpkgs.nixlore.dev>
-References: <468671@nixpkgs.nixlore.dev> <468671.patch.e1687bea43ce@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 13:06:16 +0000
+Message-ID: <468671.r3549270994@nixpkgs.nixlore.dev>
+In-Reply-To: <468671@nixpkgs.nixlore.dev>
+References: <468671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468671#discussion_r2596296120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468671#pullrequestreview-3549270994
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/helium-browser/default.nix b/pkgs/applications/networking/browsers/helium-browser/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    gdk-pixbuf
-> +    glib
-> +    alsa-lib
-> +    expat
-> +    fontconfig
-> +    freetype
-> +  ];
-> +
+## Pull request overview
 
-Missing `extraInstallCommands` to install desktop files and icons from the AppImage. Most AppImage packages extract and install the desktop file and icon to provide proper desktop integration. Example:
-```nix
-extraInstallCommands = 
-  let
-    appimageContents = appimageTools.extractType2 {
-      inherit pname version src;
-    };
-  in
-  ''
-    install -m 444 -D ${appimageContents}/helium-browser.desktop $out/share/applications/helium-browser.desktop
-    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/helium-browser.png $out/share/icons/hicolor/512x512/apps/helium-browser.png
-    substituteInPlace $out/share/applications/helium-browser.desktop \
-      --replace-fail 'Exec=AppRun' 'Exec=helium-browser'
-  '';
-```
-(Note: Adjust the paths based on the actual structure inside the AppImage)
-```suggestion
+This PR adds Helium Browser version 0.7.1.1, a privacy-focused Chromium-based web browser packaged as an AppImage. The package aims to provide users with "Internet without interruptions" through enhanced privacy features.
 
-  extraInstallCommands =
-    let
-      appimageContents = appimageTools.extractType2 {
-        inherit pname version src;
-      };
-    in
-    ''
-      install -m 444 -D ${appimageContents}/helium-browser.desktop $out/share/applications/helium-browser.desktop
-      install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/helium-browser.png $out/share/icons/hicolor/512x512/apps/helium-browser.png
-      substituteInPlace $out/share/applications/helium-browser.desktop \
-        --replace-fail 'Exec=AppRun' 'Exec=helium-browser'
-    '';
-```
+- Introduces the `helium-browser` package using `appimageTools.wrapType2`
+- Adds the package to the top-level package set
+- References a new maintainer entry that should be added to the maintainer list
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated 6 comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/applications/networking/browsers/helium-browser/default.nix | New package definition for Helium Browser 0.7.1.1 with AppImage wrapping and runtime dependencies |
+| pkgs/top-level/all-packages.nix | Adds helium-browser package to the top-level package set |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
