@@ -1,34 +1,21 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/backport: advertise that merge bot can be used on eligible backports
-Date: Sun, 07 Dec 2025 17:06:40 +0000
-Message-ID: <468727.patch.b4db7c63414b@nixpkgs.nixlore.dev>
-In-Reply-To: <468727@nixpkgs.nixlore.dev>
-References: <468727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: disable removeStubsFromRunpathHook to fix import when cudaSupport is enabled
+Date: Sun, 07 Dec 2025 17:07:41 +0000
+Message-ID: <468659.c3622559519@nixpkgs.nixlore.dev>
+In-Reply-To: <468659@nixpkgs.nixlore.dev>
+References: <468659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468727/commits/b4db7c63414b1ff1d35bd4ad833b7954884e51a0
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468659#issuecomment-3622559519
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some maintainers aren't aware that the merge bot had this capability added.
-This would be more prominent than the existing label.
----
- .github/workflows/backport.yml | 3 +++
- 1 file changed, 3 insertions(+)
+IMHO this is the wrong approach.
 
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index bcbcc73dae1f..fdfd96c9e2cc 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -61,6 +61,9 @@ jobs:
- 
-             Even as a non-committer, if you find that it is not acceptable, leave a comment.
- 
-+            > [!TIP]
-+            > If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-+
-       - name: Log current API rate limits
-         env:
-           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+References to stubs should never be present in runtime binaries because they cannot and will not work. At best other runpath entries supply the full library before the stub is tried. At worst (think non-NixOS, libraries which don’t link against the driver but need the driver, or when we need to use cuda_compat) the stub file is loaded and tracking down the runtime failure becomes much more difficult.
+
+The root of the problem is that importing the module immediately tries to dlopen a library — that should be lazy.
+
+By disabling the hook, all that happens is that the module succeeds in immediately dlopening a library (which it shouldn’t do) corresponding to a stub library (which will never work and shouldn’t be in the closure).
