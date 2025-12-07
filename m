@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lvm2: 2.03.35 -> 2.03.37
-Date: Sun, 07 Dec 2025 20:46:53 +0000
-Message-ID: <467577.merged.1765140413@nixpkgs.nixlore.dev>
-In-Reply-To: <467577@nixpkgs.nixlore.dev>
-References: <467577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_latest.xpadneo: fix build
+Date: Sun, 07 Dec 2025 21:42:04 +0000
+Message-ID: <468006.merged.1765143724@nixpkgs.nixlore.dev>
+In-Reply-To: <468006@nixpkgs.nixlore.dev>
+References: <468006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467577
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468006
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6bcb1a37722b6fb62d99e609cbc6e0e90f027526.
+Merged into master as a8fb185537204dfe189c7e555fbd371d9a8dd105.
