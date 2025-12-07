@@ -1,42 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual: 6.7.1 -> 6.8.0
-Date: Sun, 07 Dec 2025 17:57:12 +0000
-Message-ID: <468740.patch.084645a6d580@nixpkgs.nixlore.dev>
-In-Reply-To: <468740@nixpkgs.nixlore.dev>
-References: <468740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typesetter: 0.6.0 -> 0.7.0
+Date: Sun, 07 Dec 2025 18:02:21 +0000
+Message-ID: <468722.c3622693700@nixpkgs.nixlore.dev>
+In-Reply-To: <468722@nixpkgs.nixlore.dev>
+References: <468722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468740/commits/084645a6d580b3da42fb76aa61f0471f4e0dd743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468722#issuecomment-3622693700
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/v6.7.1...v6.8.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Textualize/textual/blob/v6.8.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468722`
+Commit: `1ae3a6d72b18058757758fea1ecced308427bd12`
+
 ---
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index adb583789998..13d2672ae14a 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "6.7.1";
-+  version = "6.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
-     tag = "v${version}";
--    hash = "sha256-JFu30awU50geQI6JMF/3h9ij/fYwczWS22zp9LXtWDk=";
-+    hash = "sha256-2SIh7HeWQAd6bHVGzbIRDxkiQy5g0FFq0PjY21NcQEI=";
-   };
- 
-   build-system = [ poetry-core ];
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
