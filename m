@@ -1,32 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.torchtune: remove huggingface-hub optional deps
-Date: Sun, 07 Dec 2025 20:03:06 +0000
-Message-ID: <468769.patch.bb492bd39821@nixpkgs.nixlore.dev>
-In-Reply-To: <468769@nixpkgs.nixlore.dev>
-References: <468769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarum: run composer update
+Date: Sun, 07 Dec 2025 20:07:48 +0000
+Message-ID: <468603.c3623153937@nixpkgs.nixlore.dev>
+In-Reply-To: <468603@nixpkgs.nixlore.dev>
+References: <468603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468769/commits/bb492bd398218ed4d6dc3f2b0501fa5565f36be3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468603#issuecomment-3623153937
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchtune/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+The problem here is that on the Windows Subsystem for Linux, `.bat` files are saved to `vendor/bin` (despite identical lockfiles and package.nix).
 
-diff --git a/pkgs/development/python-modules/torchtune/default.nix b/pkgs/development/python-modules/torchtune/default.nix
-index ce757924e984..4569f1815258 100644
---- a/pkgs/development/python-modules/torchtune/default.nix
-+++ b/pkgs/development/python-modules/torchtune/default.nix
-@@ -71,8 +71,7 @@ buildPythonPackage (finalAttrs: {
-     # Not explicitly listed as requirements, but effectively imported at runtime
-     torchao
-     torchvision
--  ]
--  ++ huggingface-hub.optional-dependencies.hf_transfer;
-+  ];
- 
-   pythonImportsCheck = [ "torchtune" ];
- 
+```
+diffoscope /nix/store/39avipn4mbyz8qadcxz9vlgsdcmmz5yw-flarum-composer-vendor-1.8.1 /nix/store/nj8yc5p4vdl5m8996a4liqpznplk55ik-flarum-composer-vendor-1.8.1
+--- /nix/store/39avipn4mbyz8qadcxz9vlgsdcmmz5yw-flarum-composer-vendor-1.8.1
++++ /nix/store/nj8yc5p4vdl5m8996a4liqpznplk55ik-flarum-composer-vendor-1.8.1
+│   --- /nix/store/39avipn4mbyz8qadcxz9vlgsdcmmz5yw-flarum-composer-vendor-1.8.1/vendor
+├── +++ /nix/store/nj8yc5p4vdl5m8996a4liqpznplk55ik-flarum-composer-vendor-1.8.1/vendor
+│ │   --- /nix/store/39avipn4mbyz8qadcxz9vlgsdcmmz5yw-flarum-composer-vendor-1.8.1/vendor/bin
+│ ├── +++ /nix/store/nj8yc5p4vdl5m8996a4liqpznplk55ik-flarum-composer-vendor-1.8.1/vendor/bin
+│ │ ├── file list
+│ │ │ @@ -1,6 +1,12 @@
+│ │ │  carbon
+│ │ │ +carbon.bat
+│ │ │  doctrine-dbal
+│ │ │ +doctrine-dbal.bat
+│ │ │  lessc
+│ │ │ +lessc.bat
+│ │ │  minifycss
+│ │ │ +minifycss.bat
+│ │ │  minifyjs
+│ │ │ -yaml-lint
+│ │ │ +minifyjs.bat
+│ │ │ +yaml-lint
+│ │ │ +yaml-lint.bat
+```
+
+I will look in to this more later.
