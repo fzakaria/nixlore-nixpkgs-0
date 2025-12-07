@@ -1,21 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] lk-jwt-service: 0.3.0 -> 0.4.0
-Date: Sun, 07 Dec 2025 10:49:37 +0000
-Message-ID: <468651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lk-jwt-service: 0.3.0 -> 0.4.0
+Date: Sun, 07 Dec 2025 10:49:38 +0000
+Message-ID: <468651.patch.df3fbdc03475@nixpkgs.nixlore.dev>
+In-Reply-To: <468651@nixpkgs.nixlore.dev>
+References: <468651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468651/commits/df3fbdc034754dce8c8608b9fb3227c16327617b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468165.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6cd95939d03e20e62467617be14f5a6d69e9fea5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468651
-base-commit: f94841ab6faf996fbc3256b1cc12458ad10f5e1e
+ pkgs/by-name/lk/lk-jwt-service/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lk/lk-jwt-service/package.nix b/pkgs/by-name/lk/lk-jwt-service/package.nix
+index 8fa50132fd8e..7e61f3a6deb3 100644
+--- a/pkgs/by-name/lk/lk-jwt-service/package.nix
++++ b/pkgs/by-name/lk/lk-jwt-service/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lk-jwt-service";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "lk-jwt-service";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fA33LZkozPTng47kunXWkfUExVbMZsiL8Dtkm1hLV6U=";
++    hash = "sha256-Qb+6DzaObeNjV+XVXLR6GkgtodIVTqTxC4G4Ef2xFrE=";
+   };
+ 
+-  vendorHash = "sha256-0A9pd+PAsGs4KS2BnCxc7PAaUAV3Z+XKNqSrmYvxNeM=";
++  vendorHash = "sha256-GJKSvdv41rRSCGVAgUDxHdXoxRj/h+eDktjRJ3O5QFE=";
+ 
+   passthru.tests = nixosTests.lk-jwt-service;
+ 
