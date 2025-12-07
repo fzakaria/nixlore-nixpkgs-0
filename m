@@ -1,27 +1,27 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.{compiler,packages}.microhs: init at 0.15.4.0
-Date: Sun, 07 Dec 2025 03:03:12 +0000
-Message-ID: <460845.rc2595875726@nixpkgs.nixlore.dev>
-In-Reply-To: <460845.rc2590611751@nixpkgs.nixlore.dev>
-References: <460845@nixpkgs.nixlore.dev> <460845.rc2590611751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jmeter: fix html generation + install check phase
+Date: Sun, 07 Dec 2025 06:13:29 +0000
+Message-ID: <460981.rc2596015295@nixpkgs.nixlore.dev>
+In-Reply-To: <460981.rc2594992024@nixpkgs.nixlore.dev>
+References: <460981@nixpkgs.nixlore.dev> <460981.rc2594992024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460845#discussion_r2595875726
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460981#discussion_r2596015295
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/microhs/common.nix b/pkgs/development/compilers/microhs/common.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/by-name/jm/jmeter/package.nix b/pkgs/by-name/jm/jmeter/package.nix
+> @@ -20,38 +21,167 @@ stdenv.mkDerivation rec {
 > [...]
-> +    src = fetchFromGitHub {
-> +      owner = "augustss";
-> +      repo = "MicroHs";
-> +      fetchSubmodules = true;
-> +      inherit rev hash;
-> +    };
+> +        grep -q "Apache JMeter Dashboard" /tmp/test-report/index.html || (echo "ERROR: Invalid HTML content" && exit 1)
 > +
-> +    patches = [ patches/add-missing-sources.patch ];
+> +        # Verify statistics contain the test data
+> +        grep -q "HTTP Request" /tmp/test-report/statistics.json || (echo "ERROR: Test data not found in statistics" && exit 1)
+> +
+> +        echo "HTML report generation test passed!"
+> +
+> +        # Cleanup
 
-I have contributed it upstream, so I'll replace it with a `fetchpatch` and a link to the upstream PR.
+Ok. I wasn't 100% sure about the behavior here with nix. Could you elaborate on what a "bulbs sandbox" is? Or is that a type for "build" or something similar haha. Just making sure I'm not missing anything :p
