@@ -1,15 +1,104 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snowflake-core: 1.11.0 -> 1.12.1
-Date: Sat, 06 Dec 2025 23:50:28 +0000
-Message-ID: <462863.c3621379486@nixpkgs.nixlore.dev>
-In-Reply-To: <462863@nixpkgs.nixlore.dev>
-References: <462863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ufo2ft: 3.6.2 -> 3.6.8
+Date: Sun, 07 Dec 2025 01:21:22 +0000
+Message-ID: <463004.c3621457619@nixpkgs.nixlore.dev>
+In-Reply-To: <463004@nixpkgs.nixlore.dev>
+References: <463004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462863#issuecomment-3621379486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463004#issuecomment-3621457619
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-depends on https://github.com/NixOS/nixpkgs/pull/445841
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463004 --skip-package serenityos-emoji-font`
+Commit: `d8fb8b52638e5e2e838c0cb88ba08242448cf384`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 78 packages built:
+
+- fira-math
+- fontbakery (python313Packages.fontbakery)
+- fontbakery.dist (python313Packages.fontbakery.dist)
+- jetbrains-mono
+- nanoemoji (python313Packages.nanoemoji)
+- nanoemoji.dist (python313Packages.nanoemoji.dist)
+- openmoji-black
+- openmoji-color
+- python312Packages.babelfont
+- python312Packages.babelfont.dist
+- python312Packages.bumpfontversion
+- python312Packages.bumpfontversion.dist
+- python312Packages.collidoscope
+- python312Packages.collidoscope.dist
+- python312Packages.diffenator2
+- python312Packages.diffenator2.dist
+- python312Packages.fontbakery
+- python312Packages.fontbakery.dist
+- python312Packages.fontfeatures
+- python312Packages.fontfeatures.dist
+- python312Packages.fontmake
+- python312Packages.fontmake.dist
+- python312Packages.gftools
+- python312Packages.gftools.dist
+- python312Packages.glyphsets
+- python312Packages.glyphsets.dist
+- python312Packages.glyphslib
+- python312Packages.glyphslib.dist
+- python312Packages.glyphtools
+- python312Packages.glyphtools.dist
+- python312Packages.nanoemoji
+- python312Packages.nanoemoji.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python312Packages.shaperglot
+- python312Packages.shaperglot.dist
+- python312Packages.statmake
+- python312Packages.statmake.dist
+- python312Packages.ufo2ft
+- python312Packages.ufo2ft.dist
+- python312Packages.ufomerge
+- python312Packages.ufomerge.dist
+- python312Packages.vttlib
+- python312Packages.vttlib.dist
+- python313Packages.babelfont
+- python313Packages.babelfont.dist
+- python313Packages.bumpfontversion
+- python313Packages.bumpfontversion.dist
+- python313Packages.collidoscope
+- python313Packages.collidoscope.dist
+- python313Packages.diffenator2
+- python313Packages.diffenator2.dist
+- python313Packages.fontfeatures
+- python313Packages.fontfeatures.dist
+- python313Packages.fontmake
+- python313Packages.fontmake.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.glyphsets
+- python313Packages.glyphsets.dist
+- python313Packages.glyphslib
+- python313Packages.glyphslib.dist
+- python313Packages.glyphtools
+- python313Packages.glyphtools.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- shaperglot (python313Packages.shaperglot)
+- shaperglot.dist (python313Packages.shaperglot.dist)
+- python313Packages.statmake
+- python313Packages.statmake.dist
+- python313Packages.ufo2ft
+- python313Packages.ufo2ft.dist
+- python313Packages.ufomerge
+- python313Packages.ufomerge.dist
+- python313Packages.vttlib
+- python313Packages.vttlib.dist
+- smc-chilanka
+- smc-manjari
