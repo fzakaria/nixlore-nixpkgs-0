@@ -1,58 +1,39 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "psychomario" <psychomario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.0.59 -> 2.0.61
-Date: Sun, 07 Dec 2025 13:57:53 +0000
-Message-ID: <468505.c3622115273@nixpkgs.nixlore.dev>
-In-Reply-To: <468505@nixpkgs.nixlore.dev>
-References: <468505@nixpkgs.nixlore.dev>
+Subject: Re: incus: incus-agent static builds with interpreter unusable on non-nix Linux VMs
+Date: Sun, 07 Dec 2025 13:59:38 +0000
+Message-ID: <468512.c3622121082@nixpkgs.nixlore.dev>
+In-Reply-To: <468512@nixpkgs.nixlore.dev>
+References: <468512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468505#issuecomment-3622115273
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468512#issuecomment-3622121082
+X-GitHub-Login: psychomario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm just using patchelf as a tool to print out the interpreter, it's not doing any patching. You can see the same with readelf:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```
+❯ readelf -l /nix/store/hhj75am4p5pwk2iw35k84alhmjkfpkir-incus-6.18.0/share/agent/incus-agent.linux.x86_64
 
-Command: `nixpkgs-review pr 468505`
-Commit: [`7ca4f5060b247dc32aa72b1a4b69304160a1064c`](https://github.com/NixOS/nixpkgs/commit/7ca4f5060b247dc32aa72b1a4b69304160a1064c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ca4f5060b247dc32aa72b1a4b69304160a1064c..pull/468505/head))
-Merge: [`fd4771bdb29f176ca09f8a20461b394e8395a43c`](https://github.com/NixOS/nixpkgs/commit/fd4771bdb29f176ca09f8a20461b394e8395a43c)
+Elf file type is DYN (Position-Independent Executable file)                                                                                                                               Entry point 0x485300                                                                                                                                                                      There are 11 program headers, starting at offset 64
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/20005206634
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000400040 0x0000000000400040
+                 0x0000000000000268 0x0000000000000268  R      0x1000
+  INTERP         0x0000000000000fad 0x0000000000400fad 0x0000000000400fad
+                 0x0000000000000053 0x0000000000000053  R      0x1
+      [Requesting program interpreter: /nix/store/rcp9sdrrq8sfxkm5zdykglx7hd2gzbfy-glibc-2.40-66/lib/ld-linux-x86-64.so.2]
+[snipped for brevity]
+ Section to Segment mapping:
+  Segment Sections...
+   00
+   01     .interp
+[snipped for brevity]
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+❯ ldd /nix/store/hhj75am4p5pwk2iw35k84alhmjkfpkir-incus-6.18.0/share/agent/incus-agent.linux.x86_64
+        statically linked
+```
