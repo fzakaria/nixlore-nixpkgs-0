@@ -1,60 +1,58 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] build-support/php: do not install .bat files, even on WSL
-Date: Sun, 07 Dec 2025 20:40:45 +0000
-Message-ID: <468779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] build-support/php: do not install .bat files, even on WSL
+Date: Sun, 07 Dec 2025 20:40:46 +0000
+Message-ID: <468779.patch.ba0ca0346355@nixpkgs.nixlore.dev>
+In-Reply-To: <468779@nixpkgs.nixlore.dev>
+References: <468779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779/commits/ba0ca0346355d69000a4d4163800ab11523cbd5c
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Context: https://github.com/NixOS/nixpkgs/pull/468603#issuecomment-3623153937
-
-See also: https://github.com/composer/composer/blob/d150ce9815079e31ce0c43e48f2ed76ed316e2fb/doc/06-config.md#bin-compat and https://github.com/composer/composer/blob/d150ce9815079e31ce0c43e48f2ed76ed316e2fb/src/Composer/Config.php#L407.
-
-<s>I still need to confirm that every package's vendorHash doesn't change (or change it myself).</s>
-
-## Things done
-
-- [x] Replaced every `vendorHash = ...` in package files containing the text "composer" with `lib.fakeHash`, and then updated the files with the resulting hashes.
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2605.section.md                           | 2 ++
+ pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash | 1 +
+ pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash | 1 +
+ 3 files changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468779
-base-commit: a1abafd1d4d43cfd99bfaac9e1f16d07617fe715
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index e057adfcc8f3..cd30a54ce02a 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -14,6 +14,8 @@
+ - `kanata` now requires `karabiner-dk` version 6.0+ or later.
+   The package has been updated to use the new `karabiner-dk` package and the `darwinDriver` output stays at the version defined in the package.
+ 
++- To help ensure reproducibility, `phpPackages.buildComposerProject` and `phpPackages.buildComposerProject2` no longer generate `.bat` files, even on Windows and Windows Subsystem for Linux machines. This can result to a change in packages' `vendorHash` if the `vendorHash` was generated on Windows/WSL.
++
+ - All Log4Shell vulnerability scanners were removed, as they were all unmaintained upstream and are no longer relevant given that the vulnerability has been fixed upstream for several years.
+ 
+ - `asio` (standalone version of `boost::asio`) has been updated from 1.24.0 to 1.36.0. Some breaking changes were introduced between these
+diff --git a/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash b/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
+index 82d8aa20bca3..1cc1bf11edea 100644
+--- a/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
++++ b/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
+@@ -15,6 +15,7 @@ setComposerRootVersion() {
+ 
+ setComposerEnvVariables() {
+     echo -e "\e[32mSetting some required environment variables for Composer...\e[0m"
++    export COMPOSER_BIN_COMPAT=proxy # Do not install .bat files, even on WSL.
+     export COMPOSER_MIRROR_PATH_REPOS=1
+     export COMPOSER_CACHE_DIR=/dev/null
+     export COMPOSER_HTACCESS_PROTECT=0
+diff --git a/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash b/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash
+index bec552bfaa46..b2685af0ee96 100644
+--- a/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash
++++ b/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash
+@@ -12,6 +12,7 @@ setComposerRootVersion() {
+ 
+ setComposerEnvVariables() {
+   echo -e "\e[32mSetting some required environment variables for Composer...\e[0m"
++  export COMPOSER_BIN_COMPAT=proxy # Do not install .bat files, even on WSL.
+   export COMPOSER_MIRROR_PATH_REPOS=1
+   export COMPOSER_HTACCESS_PROTECT=0
+   export COMPOSER_FUND=0
