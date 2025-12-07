@@ -1,53 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.2.10 -> 3.2.11
-Date: Sun, 07 Dec 2025 21:32:45 +0000
-Message-ID: <468782.c3623460287@nixpkgs.nixlore.dev>
-In-Reply-To: <468782@nixpkgs.nixlore.dev>
-References: <468782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] rke2: update all packages
+Date: Sun, 07 Dec 2025 21:32:46 +0000
+Message-ID: <468795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468782#issuecomment-3623460287
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build :)
+Bot-based backport to `release-25.11`, triggered by a label in #465396.
 
- ## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 468782`
-Commit: [`6c17b0e7d890881415de1be70828071b4a95930b`](https://github.com/NixOS/nixpkgs/commit/6c17b0e7d890881415de1be70828071b4a95930b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c17b0e7d890881415de1be70828071b4a95930b..pull/468782/head))
-Merge: [`73559b7bfb8f53998396b1d53a7eff907fef0aa1`](https://github.com/NixOS/nixpkgs/commit/73559b7bfb8f53998396b1d53a7eff907fef0aa1)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20010254702
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- r2modman
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- r2modman
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- r2modman
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- r2modman
+GitHub: https://github.com/NixOS/nixpkgs/pull/468795
+base-commit: 3894f8e5643a74cee9716e06a7fc16b33089ea9c
