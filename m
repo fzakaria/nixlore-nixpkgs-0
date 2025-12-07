@@ -1,39 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "cupcakearmy" <cupcakearmy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: unpin all dependencies
-Date: Sun, 07 Dec 2025 00:45:20 +0000
-Message-ID: <468577.patch.cd502ca5fda0@nixpkgs.nixlore.dev>
-In-Reply-To: <468577@nixpkgs.nixlore.dev>
-References: <468577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvs: 1.10.7 -> 1.11.0
+Date: Sun, 07 Dec 2025 01:04:04 +0000
+Message-ID: <468566.r3548630808@nixpkgs.nixlore.dev>
+In-Reply-To: <468566@nixpkgs.nixlore.dev>
+References: <468566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468577/commits/cd502ca5fda0cd8cae01c5f779a698ca7872bc4e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468566#pullrequestreview-3548630808
+X-GitHub-Login: cupcakearmy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 47dabbea41c3..2f43e76f2239 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -166,15 +166,7 @@ python.pkgs.buildPythonApplication rec {
-     xorg.lndir
-   ];
- 
--  pythonRelaxDeps = [
--    "celery"
--    "django-allauth"
--    "python-dotenv"
--    "gotenberg-client"
--    "redis"
--    # requested by maintainer
--    "ocrmypdf"
--  ];
-+  pythonRelaxDeps = true;
- 
-   dependencies =
-     with python.pkgs;
+Reviewed-by: cupcakearmy <cupcakearmy@users.noreply.github.com>
