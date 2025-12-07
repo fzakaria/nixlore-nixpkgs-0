@@ -1,15 +1,19 @@
-From: "UrsusMortiferum" <UrsusMortiferum@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.20.6 -> 1.21.1
-Date: Sun, 07 Dec 2025 11:38:25 +0000
-Message-ID: <468611.c3621939889@nixpkgs.nixlore.dev>
-In-Reply-To: <468611@nixpkgs.nixlore.dev>
-References: <468611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: reduce maintenance by globin
+Date: Sun, 07 Dec 2025 11:39:21 +0000
+Message-ID: <468656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468611#issuecomment-3621939889
-X-GitHub-Login: UrsusMortiferum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468656
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a duplicate of: https://github.com/NixOS/nixpkgs/pull/468473
+## Things done
+
+Removing myself from a bunch of packages as maintainer due to time constraints or no longer using/interested in them.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468656
+base-commit: 14752e985090fbefff30379dd85ae6734c2a8a16
