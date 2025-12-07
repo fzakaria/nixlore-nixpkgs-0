@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pulseaudio: add tcp.{port,openFirewall} options
-Date: Sun, 07 Dec 2025 07:48:40 +0000
-Message-ID: <466504.c3621791803@nixpkgs.nixlore.dev>
-In-Reply-To: <466504@nixpkgs.nixlore.dev>
-References: <466504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waydroid: use waydroid-nftables by default also if kernel.version >= 6.17
+Date: Sun, 07 Dec 2025 10:04:33 +0000
+Message-ID: <466473.r3549200269@nixpkgs.nixlore.dev>
+In-Reply-To: <466473@nixpkgs.nixlore.dev>
+References: <466473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466504#issuecomment-3621791803
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466473#pullrequestreview-3549200269
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pulseaudio
+Approved.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>
