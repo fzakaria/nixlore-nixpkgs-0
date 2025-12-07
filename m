@@ -1,34 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] driftnet: fix build
-Date: Sun, 07 Dec 2025 19:53:04 +0000
-Message-ID: <468764.patch.bb058ee8ec19@nixpkgs.nixlore.dev>
-In-Reply-To: <468764@nixpkgs.nixlore.dev>
-References: <468764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriametrics: 1.130.0 -> 1.131.0 & allow mincore syscall
+Date: Sun, 07 Dec 2025 19:56:01 +0000
+Message-ID: <468763.c3623120008@nixpkgs.nixlore.dev>
+In-Reply-To: <468763@nixpkgs.nixlore.dev>
+References: <468763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468764/commits/bb058ee8ec1935059a8d5d502725f34105e9350f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468763#issuecomment-3623120008
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It used to fail with
+## `nixpkgs-review` result
 
-    error: initialization of 'unsigned char' from 'void *' makes integer from pointer without a cast
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468763`
+Commit: `efca7ca9dc82b268c6773189a1fee25b6b6ed670`
+
 ---
- pkgs/by-name/dr/driftnet/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/dr/driftnet/package.nix b/pkgs/by-name/dr/driftnet/package.nix
-index 7c7fdb19d060..cc9e0a3fc5c9 100644
---- a/pkgs/by-name/dr/driftnet/package.nix
-+++ b/pkgs/by-name/dr/driftnet/package.nix
-@@ -49,6 +49,8 @@ stdenv.mkDerivation rec {
-     openssl
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion";
-+
-   meta = {
-     description = "Watches network traffic, and picks out and displays JPEG and GIF images for display";
-     homepage = "https://github.com/deiv/driftnet";
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
