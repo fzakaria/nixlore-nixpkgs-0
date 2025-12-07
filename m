@@ -1,21 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] alpaca: 8.3.1 -> 8.5.0
-Date: Sun, 07 Dec 2025 02:29:54 +0000
-Message-ID: <468590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alpaca: 8.3.1 -> 8.5.0
+Date: Sun, 07 Dec 2025 02:29:55 +0000
+Message-ID: <468590.patch.e8744183802b@nixpkgs.nixlore.dev>
+In-Reply-To: <468590@nixpkgs.nixlore.dev>
+References: <468590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468590/commits/e8744183802b3e67f3c8de6145c414001547917b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468147.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 17403112f6b68e56fad3e0b7878278856e6ec311)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468590
-base-commit: 8619d9135e89f5f45d8d14f7d2d07cd7c18ced10
+ pkgs/by-name/al/alpaca/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
+index 508f03ffc0a0..b7e154f45a39 100644
+--- a/pkgs/by-name/al/alpaca/package.nix
++++ b/pkgs/by-name/al/alpaca/package.nix
+@@ -22,7 +22,6 @@
+   pipewire,
+   glib-networking,
+   bash,
+-  fetchpatch,
+ }:
+ 
+ let
+@@ -34,24 +33,16 @@ let
+ in
+ pythonPackages.buildPythonApplication rec {
+   pname = "alpaca";
+-  version = "8.3.1";
++  version = "8.5.0";
+   pyproject = false; # Built with meson
+ 
+   src = fetchFromGitHub {
+     owner = "Jeffser";
+     repo = "Alpaca";
+     tag = version;
+-    hash = "sha256-X3kITzZBcpN3kYDiT2PTu9UvuWQ/XSq3tVYYMa1btnY=";
++    hash = "sha256-1/Tg1L7/6ODhSdHYiEky5E33cNC5ZTCzLNd369yTz7o=";
+   };
+ 
+-  # TODO: remove in the next release
+-  patches = [
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/Jeffser/Alpaca/pull/1043.patch";
+-      hash = "sha256-y0NiT0FvyB/fKvi+5E0hSzDs1Ds2ydqRO1My83bnmYY=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace src/widgets/activities/terminal.py \
+       --replace-fail "['bash', '-c', ';\n'.join(self.prepare_script())]," "['${bash}/bin/bash', '-c', ';\n'.join(self.prepare_script())],"
