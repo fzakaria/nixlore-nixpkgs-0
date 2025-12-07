@@ -1,17 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysdl3: 0.9.8b9 -> 0.9.11b0
-Date: Sun, 07 Dec 2025 21:51:33 +0000
-Message-ID: <468092.rc2596632651@nixpkgs.nixlore.dev>
-In-Reply-To: <468092.patch.5fb9a231750b@nixpkgs.nixlore.dev>
-References: <468092@nixpkgs.nixlore.dev> <468092.patch.5fb9a231750b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: 250707-d28b3101e -> 251130-b3068414c
+Date: Sun, 07 Dec 2025 21:53:37 +0000
+Message-ID: <468531.c3623517302@nixpkgs.nixlore.dev>
+In-Reply-To: <468531@nixpkgs.nixlore.dev>
+References: <468531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468092#discussion_r2596632651
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468531#issuecomment-3623517302
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@ryantm is there some way to make the bot also update the hashes of the per-platform doc files?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6142
