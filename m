@@ -1,21 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nvidia-container-toolkit: invoke `nvidia-container-toolkit-cdi-generator` in non-blocking mode
-Date: Sun, 07 Dec 2025 14:45:32 +0000
-Message-ID: <468694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-container-toolkit: invoke `nvidia-container-toolkit-cdi-generator` in non-blocking mode
+Date: Sun, 07 Dec 2025 14:45:33 +0000
+Message-ID: <468694.patch.dcaad145915d@nixpkgs.nixlore.dev>
+In-Reply-To: <468694@nixpkgs.nixlore.dev>
+References: <468694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468694/commits/dcaad145915de193518a0ed1423fa40d5ab0188b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468385.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8bcbadea4f788564659b675510b254c852c22791)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468694
-base-commit: 95c4432bdbb1629cfa2af91068b84fe74fe9da80
+ .../services/hardware/nvidia-container-toolkit/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+index 55099dc4bffb..9f20b08f8b55 100644
+--- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
++++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+@@ -189,7 +189,7 @@
+       ];
+ 
+       services.udev.extraRules = ''
+-        KERNEL=="nvidia", RUN+="${lib.getExe' config.systemd.package "systemctl"} restart nvidia-container-toolkit-cdi-generator.service'"
++        KERNEL=="nvidia", RUN+="${lib.getExe' config.systemd.package "systemctl"} --no-block restart nvidia-container-toolkit-cdi-generator.service'"
+       '';
+ 
+       virtualisation = {
