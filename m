@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.17.9 -> 6.18
-Date: Sun, 07 Dec 2025 14:57:59 +0000
-Message-ID: <467357.c3622280375@nixpkgs.nixlore.dev>
-In-Reply-To: <467357@nixpkgs.nixlore.dev>
-References: <467357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.38.0 -> 1.39.0
+Date: Sun, 07 Dec 2025 16:42:21 +0000
+Message-ID: <467070.c3622499754@nixpkgs.nixlore.dev>
+In-Reply-To: <467070@nixpkgs.nixlore.dev>
+References: <467070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467357#issuecomment-3622280375
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467070#issuecomment-3622499754
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468697
+Just partly related, but the victoriametrics bump (which also fails for me), fails with the same reason here https://github.com/NixOS/nixpkgs/pull/468700 after we know run integration tests via passthru.tests, as it's the same stack is suspect the same root cause
