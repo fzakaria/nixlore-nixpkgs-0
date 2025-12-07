@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport staging-25.11] python313: 3.13.9 -> 3.13.10; python314: 3.14.0 -> 3.14.1
-Date: Sun, 07 Dec 2025 18:08:24 +0000
-Message-ID: <468194.c3622706299@nixpkgs.nixlore.dev>
-In-Reply-To: <468194@nixpkgs.nixlore.dev>
-References: <468194@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
+Date: Sun, 07 Dec 2025 18:17:21 +0000
+Message-ID: <468536.rc2596497082@nixpkgs.nixlore.dev>
+In-Reply-To: <468536.patch.d151f99d0f0c@nixpkgs.nixlore.dev>
+References: <468536@nixpkgs.nixlore.dev> <468536.patch.d151f99d0f0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468194#issuecomment-3622706299
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#discussion_r2596497082
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, not urgent.
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+> @@ -46,6 +46,13 @@ let
+> [...]
+>    isMultiBuild = multiArch && stdenv.system == "x86_64-linux";
+> +  # What should lib be linked to: lib32 or lib64?
+> +  defaultLib =
+> +    {
+> +      "i686-linux" = "lib32";
+> +      "x86_64-linux" = "lib64";
+> +    }
+> +    .${stdenv.system} or (throw "Please expand list of system with defaultLib for '${stdenv.system}'");
+
+Don't we have a lib dir platform property?
