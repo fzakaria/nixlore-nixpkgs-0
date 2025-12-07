@@ -1,19 +1,19 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "OleMussmann" <OleMussmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fex on non-4K pagesize systems
-Date: Sun, 07 Dec 2025 19:49:31 +0000
-Message-ID: <468676.c3623100721@nixpkgs.nixlore.dev>
-In-Reply-To: <468676@nixpkgs.nixlore.dev>
-References: <468676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nps: 0.2.9 -> 0.2.12; add mdaniels5757 as co-maintainer; set updateScript
+Date: Sun, 07 Dec 2025 19:50:41 +0000
+Message-ID: <468748.r3549538897@nixpkgs.nixlore.dev>
+In-Reply-To: <468748@nixpkgs.nixlore.dev>
+References: <468748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468676#issuecomment-3623100721
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468748#pullrequestreview-3549538897
+X-GitHub-Login: OleMussmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a known issue due to different page sizes. AFAIK there isn't a standard way to get the page size from `stdenv.hostPlatform`, because e.g. one host platform could have different page sizes (as in this case!).
+Approved.
 
-If IFD was allowed, perhaps I could do a `getconf PAGESIZE` and read the result and use `pageSize == 4096` as the value for `doCheck`.
+LGTM, thank you!
 
-Although, I have just thought that perhaps I could set `doCheck` as a shell variable somewhere before the `checkPhase` and it would skip it. I'll try to add it today as another commit to https://github.com/NixOS/nixpkgs/pull/468350.
+Reviewed-by: OleMussmann <OleMussmann@users.noreply.github.com>
