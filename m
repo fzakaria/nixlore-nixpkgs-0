@@ -1,21 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_webkitgtk=5F6=5F0:_2.50.2_?= =?utf-8?q?=E2=86=92_2.50.3?=
-Date: Sun, 07 Dec 2025 10:24:36 +0000
-Message-ID: <468645@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.50.2_=E2=86=92_2.50.3?=
+Date: Sun, 07 Dec 2025 10:24:37 +0000
+Message-ID: <468645.patch.3f5a815eba3f@nixpkgs.nixlore.dev>
+In-Reply-To: <468645@nixpkgs.nixlore.dev>
+References: <468645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468645/commits/3f5a815eba3ff5ea64d8ea752098c5ddc09a68da
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #468127.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+https://webkitgtk.org/2025/12/04/webkitgtk2.50.3-released.html
+https://webkitgtk.org/security/WSA-2025-0009.html
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.2...webkitgtk-2.50.3
+(cherry picked from commit b21bde1f31e2c2a697d8754c2f4f1e4b9c7e8ea3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468645
-base-commit: 9393af3b506fc38ff805cef7baf912e97d1f4ed3
+ pkgs/development/libraries/webkitgtk/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 488b23e93866..5b67e7a35db2 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -90,7 +90,7 @@ in
+ # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.50.2";
++  version = "2.50.3";
+   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
+ 
+   outputs = [
+@@ -105,7 +105,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gath8tROYs1ENnOUPS1TQbhNCEBfZ6fDe3p3rTVQ+IA=";
++    hash = "sha256-cKAGtGlbtrLhV+gB9aDQKfQRDwUMbwiC3s2KO/WU1U8=";
+   };
+ 
+   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+@@ -122,12 +122,6 @@ clangStdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-MgaSpXq9l6KCLQdQyel6bQFHG53l3GY277WePpYXdjA=";
+       name = "fix_ftbfs_riscv64.patch";
+     })
+-
+-    # Remove the CustomToJSObject flag to avoid a link error due to an undefined toJS() symbol
+-    (fetchpatch {
+-      url = "https://github.com/WebKit/WebKit/commit/730bffd856d2a1e56dd3bd2a0702282f19c5242a.patch";
+-      hash = "sha256-QRgYzr1Flk9BOV74/H7/38sRwc44BFFBhnX+xODgYX4=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
