@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.mypyllant: init at 0.9.9
-Date: Sun, 07 Dec 2025 10:49:08 +0000
-Message-ID: <467747.r3549216640@nixpkgs.nixlore.dev>
-In-Reply-To: <467747@nixpkgs.nixlore.dev>
-References: <467747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.102.2 -> 1.103
+Date: Sun, 07 Dec 2025 11:57:27 +0000
+Message-ID: <467881.c3621951739@nixpkgs.nixlore.dev>
+In-Reply-To: <467881@nixpkgs.nixlore.dev>
+References: <467881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747#pullrequestreview-3549216640
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467881#issuecomment-3621951739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-467881-to-release-25.05 origin/release-25.05
+cd .worktree/backport-467881-to-release-25.05
+git switch --create backport-467881-to-release-25.05
+git cherry-pick -x 961aea88b7e77b3abd90333ca901cdeb3c5e7947
+```
