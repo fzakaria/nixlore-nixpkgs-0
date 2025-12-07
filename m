@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.mypyllant: init at 0.9.9
-Date: Sun, 07 Dec 2025 00:52:11 +0000
-Message-ID: <467747.r3548620311@nixpkgs.nixlore.dev>
-In-Reply-To: <467747@nixpkgs.nixlore.dev>
-References: <467747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: 0.45.0 -> 0.46.0
+Date: Sun, 07 Dec 2025 01:23:18 +0000
+Message-ID: <467998.c3621459127@nixpkgs.nixlore.dev>
+In-Reply-To: <467998@nixpkgs.nixlore.dev>
+References: <467998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747#pullrequestreview-3548620311
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467998#issuecomment-3621459127
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge
