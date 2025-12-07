@@ -1,27 +1,17 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grooveauthor: init at 1.1.3
-Date: Sat, 06 Dec 2025 18:26:10 +0000
-Message-ID: <443511.rc2595237383@nixpkgs.nixlore.dev>
-In-Reply-To: <443511.rc2595003452@nixpkgs.nixlore.dev>
-References: <443511@nixpkgs.nixlore.dev> <443511.rc2595003452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: fix pkgsStatic build
+Date: Sun, 07 Dec 2025 22:47:19 +0000
+Message-ID: <443375.r3549674286@nixpkgs.nixlore.dev>
+In-Reply-To: <443375@nixpkgs.nixlore.dev>
+References: <443375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443511#discussion_r2595237383
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443375#pullrequestreview-3549674286
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grooveauthor-bin/package.nix b/pkgs/by-name/gr/grooveauthor-bin/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +      terminal = false;
-> +    })
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm444 grooveauthor/Icon.svg $out/share/icons/hicolor/scalable/apps/GrooveAuthor.svg
-> +    mv grooveauthor $out/opt
+Approved.
 
-Thanks, fixed.
+Reviewed-by: teto <teto@users.noreply.github.com>
