@@ -1,81 +1,77 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.magika: modernize
-Date: Sun, 07 Dec 2025 03:03:05 +0000
-Message-ID: <468596.patch.b126cebdf092@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.magika: run tests
+Date: Sun, 07 Dec 2025 03:03:06 +0000
+Message-ID: <468596.patch.7303fc6ced8b@nixpkgs.nixlore.dev>
 In-Reply-To: <468596@nixpkgs.nixlore.dev>
 References: <468596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468596/commits/b126cebdf0925cca888b44f6c0f28c107b46ba66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468596/commits/7303fc6ced8b52926f8b4895f9707a26b4730d89
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/magika/default.nix         | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ .../python-modules/magika/default.nix         | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/pkgs/development/python-modules/magika/default.nix b/pkgs/development/python-modules/magika/default.nix
-index 0b048afb80a6..aab40bbe1b87 100644
+index aab40bbe1b87..504063f6e12c 100644
 --- a/pkgs/development/python-modules/magika/default.nix
 +++ b/pkgs/development/python-modules/magika/default.nix
-@@ -3,31 +3,28 @@
-   buildPythonPackage,
-   click,
-   fetchPypi,
--  magika,
-   numpy,
-   onnxruntime,
-   hatchling,
+@@ -9,6 +9,8 @@
    python-dotenv,
--  pythonOlder,
    tabulate,
--  testers,
    tqdm,
-+  versionCheckHook,
++  pytestCheckHook,
++  dacite,
+   versionCheckHook,
  }:
  
- buildPythonPackage rec {
-   pname = "magika";
+@@ -17,11 +19,20 @@ buildPythonPackage rec {
    version = "1.0.1";
    pyproject = true;
--  disabled = pythonOlder "3.9";
  
++  # Use pypi tarball instead of GitHub source
++  # Pypi tarball contains a pure python implementation of magika
++  # while GitHub source requires compiling magika-cli
    src = fetchPypi {
      inherit pname version;
      hash = "sha256-MT+Mv83Jp+VcJChicyMKJzK4mCXlipPeK1dlMTk7g5g=";
    };
  
--  nativeBuildInputs = [ hatchling ];
-+  build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace tests/test_python_magika_client.py \
++      --replace-fail 'python_root_dir / "src" / "magika" / "cli" / "magika_client.py"' \
++        "Path('$out/bin/magika-python-client')"
++  '';
++
+   build-system = [ hatchling ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
-     numpy
-     onnxruntime
-@@ -36,16 +33,18 @@ buildPythonPackage rec {
-     tqdm
+   dependencies = [
+@@ -34,9 +45,24 @@ buildPythonPackage rec {
    ];
  
--  pythonImportsCheck = [ "magika" ];
-+  nativeCheckInputs = [
-+    versionCheckHook
+   nativeCheckInputs = [
++    pytestCheckHook
++    dacite
+     versionCheckHook
+   ];
+ 
++  disabledTests = [
++    # These tests require test data which doesn't exist in pypi tarball
++    "test_features_extraction_vs_reference"
++    "test_reference_generation"
++    "test_inference_vs_reference"
++    "test_reference_generation"
++    "test_magika_module_with_one_test_file"
++    "test_magika_module_with_explicit_model_dir"
++    "test_magika_module_with_basic"
++    "test_magika_module_with_all_models"
++    "test_magika_module_with_previously_missdetected_samples"
 +  ];
++
+   pythonImportsCheck = [ "magika" ];
  
--  passthru.tests.version = testers.testVersion { package = magika; };
-+  pythonImportsCheck = [ "magika" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Detect file content types with deep learning";
-     homepage = "https://github.com/google/magika";
-     changelog = "https://github.com/google/magika/blob/python-v${version}/python/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ mihaimaruseac ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ mihaimaruseac ];
-     mainProgram = "magika-python-client";
-   };
- }
+   meta = {
