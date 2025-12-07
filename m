@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] linux_5_15: 5.15.196 -> 5.15.197
-Date: Sun, 07 Dec 2025 02:39:21 +0000
-Message-ID: <468592.patch.a37d50420c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] linux_5_10: 5.10.246 -> 5.10.247
+Date: Sun, 07 Dec 2025 02:39:22 +0000
+Message-ID: <468592.patch.c2e7c871a863@nixpkgs.nixlore.dev>
 In-Reply-To: <468592@nixpkgs.nixlore.dev>
 References: <468592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468592/commits/a37d50420c497c9b64c0c4cf617170b4835ff4d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468592/commits/c2e7c871a863e9103475ea48327e5c9f7d6ab654
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb55e85e6f1c3f808296aa81c063c3ef7951b5b4)
+(cherry picked from commit c3ae36deb3d3a5969b9d13ec26136d2495ba1fb7)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index fced7b579078..0fcbfa2e1147 100644
+index 0fcbfa2e1147..1d10800b97de 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -10,8 +10,8 @@
-         "lts": true
-     },
-     "5.15": {
--        "version": "5.15.196",
--        "hash": "sha256:018ffzi91xh46l7r3fgc4mpri3pxzl6wc1n946vny0lbb59pj5c3",
-+        "version": "5.15.197",
-+        "hash": "sha256:12k6c09lgs4ahmxbrg8g3q1ngldajmzyz7y2nr1l8yhhwbw8s8gx",
+@@ -15,8 +15,8 @@
          "lts": true
      },
      "5.10": {
+-        "version": "5.10.246",
+-        "hash": "sha256:0xd8r8qqgxh3zhqkl4a5plmgsycxrffhpc9q2rwhkp6jd717cszb",
++        "version": "5.10.247",
++        "hash": "sha256:037yv5lryfanpfbk3z60yfsx14nskgf386b6cfkbzn7wl5xvij3h",
+         "lts": true
+     },
+     "6.6": {
