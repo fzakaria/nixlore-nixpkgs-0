@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nim: huge refactor of versioning
-Date: Sun, 07 Dec 2025 15:45:41 +0000
-Message-ID: <461756.c3622339265@nixpkgs.nixlore.dev>
-In-Reply-To: <461756@nixpkgs.nixlore.dev>
-References: <461756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vast-cli: init at 0.5.0
+Date: Sun, 07 Dec 2025 16:29:01 +0000
+Message-ID: <461915.c3622463653@nixpkgs.nixlore.dev>
+In-Reply-To: <461915@nixpkgs.nixlore.dev>
+References: <461915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461756#issuecomment-3622339265
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461915#issuecomment-3622463653
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will do this tmr.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6141
