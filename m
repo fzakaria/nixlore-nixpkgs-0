@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.markdown-it-py: 3.0.0 -> 4.0.0
-Date: Wed, 03 Dec 2025 19:58:46 +0000
-Message-ID: <433943.closed.1764791926@nixpkgs.nixlore.dev>
-In-Reply-To: <433943@nixpkgs.nixlore.dev>
-References: <433943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: remove git from buildInputs
+Date: Sun, 07 Dec 2025 07:35:55 +0000
+Message-ID: <433821.c3621784830@nixpkgs.nixlore.dev>
+In-Reply-To: <433821@nixpkgs.nixlore.dev>
+References: <433821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433943
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433821#issuecomment-3621784830
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Friendly ping @lovek323
