@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: fix meta.maintainers types
-Date: Sun, 07 Dec 2025 13:52:55 +0000
-Message-ID: <467526.c3622105819@nixpkgs.nixlore.dev>
-In-Reply-To: <467526@nixpkgs.nixlore.dev>
-References: <467526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.20.1 -> 0.21.0
+Date: Sun, 07 Dec 2025 14:02:17 +0000
+Message-ID: <467297.r3549303639@nixpkgs.nixlore.dev>
+In-Reply-To: <467297@nixpkgs.nixlore.dev>
+References: <467297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467526#issuecomment-3622105819
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467297#pullrequestreview-3549303639
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468681
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
