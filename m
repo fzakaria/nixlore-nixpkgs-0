@@ -1,17 +1,15 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] victorialogs: build with go 1.25
-Date: Sun, 07 Dec 2025 16:34:19 +0000
-Message-ID: <466303.r3549406223@nixpkgs.nixlore.dev>
-In-Reply-To: <466303@nixpkgs.nixlore.dev>
-References: <466303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plasma6: fix fingerprint unlocking
+Date: Sun, 07 Dec 2025 18:44:31 +0000
+Message-ID: <466094.merged.1765133071@nixpkgs.nixlore.dev>
+In-Reply-To: <466094@nixpkgs.nixlore.dev>
+References: <466094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466303#pullrequestreview-3549406223
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466094
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cyplo <cyplo@users.noreply.github.com>
+Merged into master as ad0316381868fe414ff9c54c3a2e5376cdc91872.
