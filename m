@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMozillaMach: revert apple SDK bump to 26.1
-Date: Sun, 07 Dec 2025 18:07:40 +0000
-Message-ID: <468743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: revert apple SDK bump to 26.1
+Date: Sun, 07 Dec 2025 18:07:41 +0000
+Message-ID: <468743.patch.7a4158692e54@nixpkgs.nixlore.dev>
+In-Reply-To: <468743@nixpkgs.nixlore.dev>
+References: <468743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468743/commits/7a4158692e54b53ec98fc4c5a054bcc263d250e3
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,45 +18,36 @@ artifact availability concerns, not because a patch needed it.
 https://bugzilla.mozilla.org/show_bug.cgi?id=1998070#c0
 
 Fixes #468479
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/build-mozilla-mach/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468743
-base-commit: aa1bf8ebf55e78496e38411d3f84ba7bcd3e104e
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index c064d5d4266f..165c6dff66e0 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -45,6 +45,7 @@ in
+   pkgs,
+   stdenv,
+   patchelf,
++  fetchpatch,
+ 
+   # build time
+   autoconf,
+@@ -328,6 +329,16 @@ buildStdenv.mkDerivation {
+       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
+       ./139-wayland-drag-animation.patch
+     ]
++    # Revert apple sdk bump to 26.1
++    ++
++      lib.optionals (lib.versionAtLeast version "146" && lib.versionOlder apple-sdk_26.version "26.1")
++        [
++          (fetchpatch {
++            url = "https://github.com/mozilla-firefox/firefox/commit/c1cd0d56e047a40afb2a59a56e1fd8043e448e05.patch";
++            hash = "sha256-bFHLy3b0jOcROqltIwHwSAqWYve8OZHbiPMOdhLUCLc=";
++            revert = true;
++          })
++        ]
+     ++ extraPatches;
+ 
+   postPatch = ''
