@@ -1,58 +1,88 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] build-support/php: do not install .bat files, even on WSL
-Date: Sun, 07 Dec 2025 20:40:46 +0000
-Message-ID: <468779.patch.ba0ca0346355@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] treewide: fix composer hashes, unmark 2 packages as broken
+Date: Sun, 07 Dec 2025 20:40:47 +0000
+Message-ID: <468779.patch.2bab15ac65f4@nixpkgs.nixlore.dev>
 In-Reply-To: <468779@nixpkgs.nixlore.dev>
 References: <468779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779/commits/ba0ca0346355d69000a4d4163800ab11523cbd5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779/commits/2bab15ac65f402d253b09c4b95dcd7b53574faa3
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context: https://github.com/NixOS/nixpkgs/pull/468603#issuecomment-3623153937
 ---
- doc/release-notes/rl-2605.section.md                           | 2 ++
- pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash | 1 +
- pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash | 1 +
- 3 files changed, 4 insertions(+)
+ pkgs/by-name/ba/baikal/package.nix                            | 4 +---
+ pkgs/by-name/ps/psysh/package.nix                             | 4 +---
+ .../php-packages/composer-local-repo-plugin/default.nix       | 2 +-
+ .../php-packages/cyclonedx-php-composer/default.nix           | 2 +-
+ 4 files changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index e057adfcc8f3..cd30a54ce02a 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -14,6 +14,8 @@
- - `kanata` now requires `karabiner-dk` version 6.0+ or later.
-   The package has been updated to use the new `karabiner-dk` package and the `darwinDriver` output stays at the version defined in the package.
+diff --git a/pkgs/by-name/ba/baikal/package.nix b/pkgs/by-name/ba/baikal/package.nix
+index 08103ccf5225..1bc4ba25aa6e 100644
+--- a/pkgs/by-name/ba/baikal/package.nix
++++ b/pkgs/by-name/ba/baikal/package.nix
+@@ -14,14 +14,12 @@ php.buildComposerProject2 (finalAttrs: {
+   };
+   # It doesn't provide a composer.lock file, we have to generate manually.
+   composerLock = ./composer.lock;
+-  vendorHash = "sha256-dYg7cULL4gquR5EenA0lD9ZC9Ge4qNwFFDNhELKgSso=";
++  vendorHash = "sha256-HLt4oaKXkbuBg/GL+GU6MKY+4ITctjplFxpu9ewgsaE=";
  
-+- To help ensure reproducibility, `phpPackages.buildComposerProject` and `phpPackages.buildComposerProject2` no longer generate `.bat` files, even on Windows and Windows Subsystem for Linux machines. This can result to a change in packages' `vendorHash` if the `vendorHash` was generated on Windows/WSL.
-+
- - All Log4Shell vulnerability scanners were removed, as they were all unmaintained upstream and are no longer relevant given that the vulnerability has been fixed upstream for several years.
+   meta = {
+     description = "Lightweight CalDAV+CardDAV server that offers an extensive web interface with easy management of users, address books and calendars";
+     homepage = "https://sabre.io/baikal/";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ wrvsrx ];
+-    # vendorHash non-reproducible
+-    broken = true;
+   };
+ })
+diff --git a/pkgs/by-name/ps/psysh/package.nix b/pkgs/by-name/ps/psysh/package.nix
+index a286afa171f5..ec02b3873723 100644
+--- a/pkgs/by-name/ps/psysh/package.nix
++++ b/pkgs/by-name/ps/psysh/package.nix
+@@ -45,7 +45,7 @@ php.buildComposerProject2 (finalAttrs: {
+       composer update --lock --no-install
+     '';
  
- - `asio` (standalone version of `boost::asio`) has been updated from 1.24.0 to 1.36.0. Some breaking changes were introduced between these
-diff --git a/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash b/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
-index 82d8aa20bca3..1cc1bf11edea 100644
---- a/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
-+++ b/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
-@@ -15,6 +15,7 @@ setComposerRootVersion() {
+-    vendorHash = "sha256-8l5bQ+VnLOtPUspMN1f+iXo7LldPTuYqyrAeW2aVoH8=";
++    vendorHash = "sha256-OFfs/xzBRn1A4hrEIPoU3HEIIMl4W54bHfYT8IaLHLc=";
+   };
  
- setComposerEnvVariables() {
-     echo -e "\e[32mSetting some required environment variables for Composer...\e[0m"
-+    export COMPOSER_BIN_COMPAT=proxy # Do not install .bat files, even on WSL.
-     export COMPOSER_MIRROR_PATH_REPOS=1
-     export COMPOSER_CACHE_DIR=/dev/null
-     export COMPOSER_HTACCESS_PROTECT=0
-diff --git a/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash b/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash
-index bec552bfaa46..b2685af0ee96 100644
---- a/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash
-+++ b/pkgs/build-support/php/builders/v2/hooks/php-script-utils.bash
-@@ -12,6 +12,7 @@ setComposerRootVersion() {
+   doInstallCheck = true;
+@@ -58,7 +58,5 @@ php.buildComposerProject2 (finalAttrs: {
+     mainProgram = "psysh";
+     license = lib.licenses.mit;
+     homepage = "https://psysh.org/";
+-    # `composerVendor` doesn't build
+-    broken = true;
+   };
+ })
+diff --git a/pkgs/development/php-packages/composer-local-repo-plugin/default.nix b/pkgs/development/php-packages/composer-local-repo-plugin/default.nix
+index f3f70e9c4e09..bac61be363c9 100644
+--- a/pkgs/development/php-packages/composer-local-repo-plugin/default.nix
++++ b/pkgs/development/php-packages/composer-local-repo-plugin/default.nix
+@@ -19,7 +19,7 @@ php.buildComposerWithPlugin {
+   };
  
- setComposerEnvVariables() {
-   echo -e "\e[32mSetting some required environment variables for Composer...\e[0m"
-+  export COMPOSER_BIN_COMPAT=proxy # Do not install .bat files, even on WSL.
-   export COMPOSER_MIRROR_PATH_REPOS=1
-   export COMPOSER_HTACCESS_PROTECT=0
-   export COMPOSER_FUND=0
+   composerLock = ./composer.lock;
+-  vendorHash = "sha256-SL3HiYTVaUwcEfnRO932MWgOP1VRkxTl3lxLbW0qiTY=";
++  vendorHash = "sha256-WpssnMmPWh76545667aCjwcRxBzn96Lf4mW/RSt813U=";
+ 
+   meta = {
+     changelog = "https://github.com/nix-community/composer-local-repo-plugin/releases/tag/${version}";
+diff --git a/pkgs/development/php-packages/cyclonedx-php-composer/default.nix b/pkgs/development/php-packages/cyclonedx-php-composer/default.nix
+index fb88cca7c82d..5ffa88b1b551 100644
+--- a/pkgs/development/php-packages/cyclonedx-php-composer/default.nix
++++ b/pkgs/development/php-packages/cyclonedx-php-composer/default.nix
+@@ -19,7 +19,7 @@ php.buildComposerWithPlugin {
+   };
+ 
+   composerLock = ./composer.lock;
+-  vendorHash = "sha256-QPlHWXXksetNSsv3olmCtPA/VsFVPV09rYQEsPezZoE=";
++  vendorHash = "sha256-Uk7bT5NmobiUnOI4mSTQsRRiH8E9dLlU+en7IsIbI8M=";
+ 
+   meta = {
+     changelog = "https://github.com/CycloneDX/cyclonedx-php-composer/releases/tag/v${version}";
