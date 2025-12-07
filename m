@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "benwis" <benwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.42 -> 0.3.1
-Date: Sun, 07 Dec 2025 05:19:11 +0000
-Message-ID: <440520.c3621623529@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 05:23:12 +0000
+Message-ID: <440520.c3621627959@nixpkgs.nixlore.dev>
 In-Reply-To: <440520@nixpkgs.nixlore.dev>
 References: <440520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440520#issuecomment-3621623529
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440520#issuecomment-3621627959
+X-GitHub-Login: benwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benwis wants to merge this PR.
+From my perspective we only need to target the latest version of cargo-leptos with this package. cargo-leptos officially only supports the latest version.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: benwis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: benwis is a maintainer of all touched packages.
+If idmail requires an older version, I'd suggest pinning that version or creating an older version if nix maintainers allow. You could also vendor it from the source.
 
-:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
+I don't want to hold back the default package as it interferes with other users. I may create my own PR to move this along.
