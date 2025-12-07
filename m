@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix cross-build failure by disabling s3-aws-auth
-Date: Sun, 07 Dec 2025 07:13:45 +0000
-Message-ID: <468205.c3621766140@nixpkgs.nixlore.dev>
-In-Reply-To: <468205@nixpkgs.nixlore.dev>
-References: <468205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xyce: 7.9 -> 7.10
+Date: Sun, 07 Dec 2025 07:20:51 +0000
+Message-ID: <468110.rc2596130494@nixpkgs.nixlore.dev>
+In-Reply-To: <468110.rc2595199061@nixpkgs.nixlore.dev>
+References: <468110@nixpkgs.nixlore.dev> <468110.rc2595199061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468205#issuecomment-3621766140
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468110#discussion_r2596130494
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This merge broke `devenv` dependencies and thus is blocking the `nixpkgs-unstable` channel.  It's somewhat mentioned in the issue above from @andrew-isakov but not explicitly really and it got closed without fixing the blocker.
+> diff --git a/pkgs/by-name/xy/xyce/package.nix b/pkgs/by-name/xy/xyce/package.nix
+> @@ -31,21 +30,23 @@
+> [...]
+>    # using fetchurl or fetchFromGitHub doesn't include the manuals
+>    # due to .gitattributes files
+>    xyce_src = fetchgit {
+>      url = "https://github.com/Xyce/Xyce.git";
+>      rev = "Release-${version}";
+> -    sha256 = "sha256-m8tHQYBs0hjepTDswrDJFRCPY941Ew98gYRPuQMdKZA=";
+> +    sha256 = "sha256-8cvglBCykZVQk3BD7VE3riXfJ0PAEBwsoloqUsrMlBc=";
+> +    name = "Xyce";
 
-Example build on Hydra: https://hydra.nixos.org/build/315945567  (yes, I can reproduce it easily)
-
-/cc devenv -related maintainers: @domenkozar @sandydoo @roberth (half-guessing)
+I'll push with the change.
