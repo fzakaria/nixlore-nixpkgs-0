@@ -1,51 +1,76 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferron: 1.3.5 -> 2.2.1
-Date: Sun, 07 Dec 2025 17:09:28 +0000
-Message-ID: <468729.patch.5b86073b9709@nixpkgs.nixlore.dev>
-In-Reply-To: <468729@nixpkgs.nixlore.dev>
-References: <468729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] tmux: 3.5a -> 3.6a
+Date: Sun, 07 Dec 2025 17:10:44 +0000
+Message-ID: <468699.c3622570815@nixpkgs.nixlore.dev>
+In-Reply-To: <468699@nixpkgs.nixlore.dev>
+References: <468699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468729/commits/5b86073b9709dcea0a04a5994e7fe06ccbca34c7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468699#issuecomment-3622570815
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ferronweb/ferron/compare/1.3.5...2.2.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/ferronweb/ferron/releases/tag/2.2.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468699`
+Commit: `e919b88f51eecba78c9c3d7ee89138e0892058c9`
+
 ---
- pkgs/by-name/fe/ferron/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+### `x86_64-darwin`
 
-diff --git a/pkgs/by-name/fe/ferron/package.nix b/pkgs/by-name/fe/ferron/package.nix
-index 834339f6e076..fe0185a23ccb 100644
---- a/pkgs/by-name/fe/ferron/package.nix
-+++ b/pkgs/by-name/fe/ferron/package.nix
-@@ -10,16 +10,22 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ferron";
--  version = "1.3.5";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "ferronweb";
-     repo = "ferron";
-     tag = finalAttrs.version;
--    hash = "sha256-bBIhLkh9UV2MJKovQaFk3cC1rYafiyxknRlKWVQ5gwY=";
-+    hash = "sha256-+Esbsr+pqRSRd3M7mFhNl+KVcz3wO5YlZrna8mYsV80=";
-   };
- 
--  cargoHash = "sha256-xsJJglSq8hpWWi0zknPL03nle99GxznPI3HON2o8zco=";
-+  # ../../ is cargoDepsCopy, and obviously does not contain monoio's README.md
-+  postPatch = ''
-+    substituteInPlace $cargoDepsCopy/monoio-0.2.4/src/lib.rs \
-+      --replace-fail '#![doc = include_str!("../../README.md")]' ""
-+  '';
-+
-+  cargoHash = "sha256-/F1CqzOKscT/rOsJaY+PwZPMBDxSEoI+zN/GsH5P37k=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  :white_check_mark: 22 packages built:
+
+- arsenal
+- arsenal.dist
+- byobu
+- germinal
+- hostmux
+- overmind
+- python312Packages.libtmux
+- python312Packages.libtmux.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- wemux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 22 packages built:
+
+- arsenal
+- arsenal.dist
+- byobu
+- germinal
+- hostmux
+- overmind
+- python312Packages.libtmux
+- python312Packages.libtmux.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- wemux
