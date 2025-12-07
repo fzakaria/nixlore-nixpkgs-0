@@ -1,15 +1,28 @@
-From: "NeverBehave" <NeverBehave@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-qtun-plugin: init at 0.3.0
-Date: Sun, 07 Dec 2025 02:36:36 +0000
-Message-ID: <440323.c3621512471@nixpkgs.nixlore.dev>
-In-Reply-To: <440323@nixpkgs.nixlore.dev>
-References: <440323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.42 -> 0.3.1
+Date: Sun, 07 Dec 2025 02:57:52 +0000
+Message-ID: <440520.c3621531178@nixpkgs.nixlore.dev>
+In-Reply-To: <440520@nixpkgs.nixlore.dev>
+References: <440520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440323#issuecomment-3621512471
-X-GitHub-Login: NeverBehave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440520#issuecomment-3621531178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build shadowsocks-qtun-plugin
+@benwis wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: benwis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: benwis is a maintainer of all touched packages.
+
+:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
