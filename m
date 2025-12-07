@@ -1,38 +1,17 @@
-From: "cyclopentane" <cyclopentane@aidoskyneen.eu>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xournalpp: 1.2.9 -> 1.2.10
-Date: Sun, 07 Dec 2025 15:30:29 +0000
-Message-ID: <468704.patch.4a52646221a2@nixpkgs.nixlore.dev>
-In-Reply-To: <468704@nixpkgs.nixlore.dev>
-References: <468704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] ankiAddons.image-occlusion-enhanced: init at version 1.4.0
+Date: Sun, 07 Dec 2025 15:31:22 +0000
+Message-ID: <468582.rc2596387075@nixpkgs.nixlore.dev>
+In-Reply-To: <468582.rc2595921222@nixpkgs.nixlore.dev>
+References: <468582@nixpkgs.nixlore.dev> <468582.rc2595921222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468704/commits/4a52646221a27cb574ff6049a2b317655908da52
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468582#discussion_r2596387075
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xo/xournalpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/anki/addons/image-occlusion-enhanced/default.nix b/pkgs/games/anki/addons/image-occlusion-enhanced/default.nix
 
-diff --git a/pkgs/by-name/xo/xournalpp/package.nix b/pkgs/by-name/xo/xournalpp/package.nix
-index 325a6280db26..11f21e9c1004 100644
---- a/pkgs/by-name/xo/xournalpp/package.nix
-+++ b/pkgs/by-name/xo/xournalpp/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xournalpp";
--  version = "1.2.9";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "xournalpp";
-     repo = "xournalpp";
-     rev = "v${version}";
--    hash = "sha256-YrLGa/BeZX3UeHY+n8LDStRJhEZfPe4Xjx20KtYBPow=";
-+    hash = "sha256-3M7ycbwKSmu8WUqC3anAi6GLPOex7gEndw/tDv0Ri7Q=";
-   };
- 
-   postPatch = ''
+She said I could ping her if I needed a PR reviewed here: https://github.com/nix-community/home-manager/issues/8250
