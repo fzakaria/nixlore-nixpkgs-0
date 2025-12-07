@@ -1,21 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] komikku: 1.95.0 -> 1.96.0
-Date: Sun, 07 Dec 2025 03:52:37 +0000
-Message-ID: <468604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] komikku: 1.95.0 -> 1.96.0
+Date: Sun, 07 Dec 2025 03:52:38 +0000
+Message-ID: <468604.patch.d172d8391565@nixpkgs.nixlore.dev>
+In-Reply-To: <468604@nixpkgs.nixlore.dev>
+References: <468604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468604/commits/d172d8391565f6c7915e9e4e95d0ebf09daa15ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468460.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 431d991224a5688800f70e3cde234c5ca4f3bf9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468604
-base-commit: 27a7cf5ca2179f495734f66830eefe525f8d915f
+ pkgs/by-name/ko/komikku/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index 0ba70bd28f7a..5789304c0b9e 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -23,7 +23,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.95.0";
++  version = "1.96.0";
+   pyproject = false;
+ 
+   src = fetchFromGitea {
+@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${version}";
+-    hash = "sha256-R0zCigJJCx43Q4D0+DAq5dTBaKyrkdWVCt/Giyvsu9Q=";
++    hash = "sha256-ReWAHvB5SkSjYnLex9QML8VVwCVKeEkk1tQ2AY/SM7Y=";
+   };
+ 
+   nativeBuildInputs = [
