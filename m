@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tev: 2.6.2 -> 2.6.3
-Date: Sun, 07 Dec 2025 08:49:44 +0000
-Message-ID: <468345.merged.1765097384@nixpkgs.nixlore.dev>
-In-Reply-To: <468345@nixpkgs.nixlore.dev>
-References: <468345@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firefox-devedition-unwrapped
+Date: Sun, 07 Dec 2025 08:53:20 +0000
+Message-ID: <468479.c3621831761@nixpkgs.nixlore.dev>
+In-Reply-To: <468479@nixpkgs.nixlore.dev>
+References: <468479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468345
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468479#issuecomment-3621831761
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48641296ea21a10493b970d380712114c1624112.
+@booxter (not much time until release Firefox has to deal with this — Dec 9)
