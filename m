@@ -1,17 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stremio
-Date: Sun, 07 Dec 2025 17:09:12 +0000
-Message-ID: <437992.c3622562986@nixpkgs.nixlore.dev>
-In-Reply-To: <437992@nixpkgs.nixlore.dev>
-References: <437992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrootd: 5.8.1 -> 5.8.4
+Date: Sun, 07 Dec 2025 21:32:12 +0000
+Message-ID: <437710.c3623459661@nixpkgs.nixlore.dev>
+In-Reply-To: <437710@nixpkgs.nixlore.dev>
+References: <437710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3622562986
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437710#issuecomment-3623459661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since upstream is [rewriting the application to use CEF again](https://github.com/Stremio/stremio-linux-shell/issues/19#issuecomment-3592995187), I gave packaging that a shot, based on @fxzzi's derivation: #468728. Got everything working so far, including all the hardware acceleration bits. I'll keep the PR a draft until upstream stabilizes and until we've decided how and when to move forward with the new Linux client.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-(For some reason I didn't see the original CEF-based derivation that was posted here. It looks like the comment was deleted?)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-437710-to-release-25.05 origin/release-25.05
+cd .worktree/backport-437710-to-release-25.05
+git switch --create backport-437710-to-release-25.05
+git cherry-pick -x 02f79d8431fb433b15540b332ba3a5c9f9656241 dc473d50203936f0ec0c76d38385b14dd9ca4116
+```
