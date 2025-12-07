@@ -1,49 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ty: 0.0.1-alpha.31 -> 0.0.1-alpha.32
-Date: Sun, 07 Dec 2025 13:02:39 +0000
-Message-ID: <468670.patch.6b76c87df6e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ty: disable flaky tests
+Date: Sun, 07 Dec 2025 13:02:40 +0000
+Message-ID: <468670.patch.40fa35ce4a75@nixpkgs.nixlore.dev>
 In-Reply-To: <468670@nixpkgs.nixlore.dev>
 References: <468670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468670/commits/6b76c87df6e02f16d7c891a60b3ab3f39a72e4eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468670/commits/40fa35ce4a755d71b7d7a95a9f2425e522a14329
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7028d6dbb8801eb14ab4424675441eaa4f806b79)
+(cherry picked from commit 0a349b5ef2bca05d4a4bafac4a19f9165d51f939)
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ty/ty/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 10d948a18d29..71ebc7a7638f 100644
+index 71ebc7a7638f..9d24a6668db6 100644
 --- a/pkgs/by-name/ty/ty/package.nix
 +++ b/pkgs/by-name/ty/ty/package.nix
-@@ -14,14 +14,14 @@
+@@ -56,6 +56,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--package=ty_test" # test framework tests
+   ];
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.1-alpha.31";
-+  version = "0.0.1-alpha.32";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-aGsDeDlmd7ro3kI5YnpuMCByBQaOMsBWIbfgtRfkS4k=";
-+    hash = "sha256-Kc5jxDpQv7bm4J7EdejkrUv/lz7hRc01riUIEdv+wmY=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-qVcK/4VjOM6vIBh+BBG7iK+x9RmoSlg8EurUKz+5xqs=";
-+  cargoHash = "sha256-GEf/gU2DXz+u7kPHAB1NRqkmn0f7NV3M5U9u17adtkI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
++  checkFlags = [
++    # Flaky:
++    # called `Result::unwrap()` on an `Err` value: Os { code: 26, kind: ExecutableFileBusy, message: "Text file busy" }
++    "--skip=python_environment::ty_environment_and_active_environment"
++    "--skip=python_environment::ty_environment_is_only_environment"
++    "--skip=python_environment::ty_environment_is_system_not_virtual"
++  ];
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
