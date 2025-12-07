@@ -1,15 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.3 -> 1.3.4
-Date: Sun, 07 Dec 2025 14:18:55 +0000
-Message-ID: <468682.c3622190754@nixpkgs.nixlore.dev>
-In-Reply-To: <468682@nixpkgs.nixlore.dev>
-References: <468682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] json-schema-catalog-rs: 0.2.0 -> 0.2.1
+Date: Sun, 07 Dec 2025 14:19:08 +0000
+Message-ID: <468652.merged.1765117148@nixpkgs.nixlore.dev>
+In-Reply-To: <468652@nixpkgs.nixlore.dev>
+References: <468652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468682#issuecomment-3622190754
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468652
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 95c4432bdbb1629cfa2af91068b84fe74fe9da80.
