@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 315.251125.0 -> 315.251202.0
-Date: Sun, 07 Dec 2025 15:55:25 +0000
-Message-ID: <467616.merged.1765122925@nixpkgs.nixlore.dev>
-In-Reply-To: <467616@nixpkgs.nixlore.dev>
-References: <467616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix nix-env eval in cross
+Date: Sun, 07 Dec 2025 15:58:31 +0000
+Message-ID: <467887.rc2596405204@nixpkgs.nixlore.dev>
+In-Reply-To: <467887.rc2593693248@nixpkgs.nixlore.dev>
+References: <467887@nixpkgs.nixlore.dev> <467887.rc2593693248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467887#discussion_r2596405204
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 59ae6571227bbddb7ea82df2b33921edfb7fcf0f.
+> diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+> @@ -10,20 +10,21 @@
+>  
+>  let
+>    # early enough not to rebuild gcc but late enough to have patchelf
+> -  earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages;
+> +  earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages or pkgs;
+
+This is ok for now
