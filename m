@@ -1,22 +1,21 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distroshelf: 1.0.15 -> 1.3.0
-Date: Sun, 07 Dec 2025 14:22:44 +0000
-Message-ID: <468565.c3622209511@nixpkgs.nixlore.dev>
-In-Reply-To: <468565@nixpkgs.nixlore.dev>
-References: <468565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] koboldcpp: 1.102.2 -> 1.103
+Date: Sun, 07 Dec 2025 14:22:51 +0000
+Message-ID: <468689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468565#issuecomment-3622209511
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa thanks for testing. Did you set you preferred terminal in the Preferences?
+Bot-based backport to `release-25.11`, triggered by a label in #467881.
 
-To ensure you have distrobox, you could test as follows:
-```
-nix-shell -p distrobox
-nixpkgs-review pr 468565
-./results/distroshelf-x86_64-linux/bin/distroshelf
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468689
+base-commit: 95c4432bdbb1629cfa2af91068b84fe74fe9da80
