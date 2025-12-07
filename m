@@ -1,345 +1,86 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.transformers: 4.57.6 -> 5.0.0
-Date: Sun, 07 Dec 2025 20:03:04 +0000
-Message-ID: <468769.patch.241bae12fd23@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.lerobot: 0.4.2 -> 0.4.3
+Date: Sun, 07 Dec 2025 20:03:05 +0000
+Message-ID: <468769.patch.deb495550331@nixpkgs.nixlore.dev>
 In-Reply-To: <468769@nixpkgs.nixlore.dev>
 References: <468769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468769/commits/241bae12fd2304ad18e84f77915bacc6e66b3404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468769/commits/deb4955503319320edc4f757fc3e847dfd0a703c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/transformers/compare/v4.57.6...v5.0.0
+Diff: https://github.com/huggingface/lerobot/compare/v0.4.2...v0.4.3
 
-Changelog: https://github.com/huggingface/transformers/releases/tag/v5.0.0
+Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.4.3
 ---
- .../python-modules/transformers/default.nix   | 266 ++++++++++--------
- 1 file changed, 147 insertions(+), 119 deletions(-)
+ .../python-modules/lerobot/default.nix        | 23 ++++++-------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 030aad8ae43a..c0679aa8779f 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -14,59 +14,87 @@
-   packaging,
-   pyyaml,
-   regex,
--  requests,
--  tokenizers,
-   safetensors,
-+  tokenizers,
-   tqdm,
-+  typer-slim,
- 
-   # optional-dependencies
--  diffusers,
-+  # sklearn
-   scikit-learn,
--  tensorflow,
--  onnxconverter-common,
--  opencv4,
--  tf2onnx,
-+  # torch
-   torch,
-   accelerate,
-+  # hf_xet
-+  hf-xet,
-+  # retrieval
-   faiss,
-   datasets,
--  jax,
--  jaxlib,
--  flax,
--  optax,
-+  # tokenizers
-+  # ftfy
-   ftfy,
--  onnxruntime,
--  onnxruntime-tools,
-+  # modelcreation
-   cookiecutter,
-+  # sagemaker
-   sagemaker,
--  fairscale,
-+  # optuna
-   optuna,
-+  # ray
-   ray,
-+  # hub-kernels
-+  kernels,
-+  # serving
-+  openai,
-   pydantic,
-   uvicorn,
-   fastapi,
-   starlette,
-+  rich,
-+  # audio
-   librosa,
-   phonemizer,
-+  # speech
-   torchaudio,
-+  # vision
-   pillow,
-+  # timm
-   timm,
-+  # torch-vision
-   torchvision,
-+  # video
-   av,
-+  # num2words
-+  num2words,
-+  # sentencepiece
-   sentencepiece,
--  hf-xet,
-+  # tiktoken
-+  tiktoken,
-+  blobfile,
-+  # mistral-common
-+  mistral-common,
-+  # chat_template
-+  jinja2,
-+  jmespath,
-+  # quality
-+  ruff,
-+  gitpython,
-+  urllib3,
-+  libcst,
-+  pandas,
-+  # torchhub
-+  importlib-metadata,
- }:
+diff --git a/pkgs/development/python-modules/lerobot/default.nix b/pkgs/development/python-modules/lerobot/default.nix
+index 4a3783819b24..0cfd75ad5c6b 100644
+--- a/pkgs/development/python-modules/lerobot/default.nix
++++ b/pkgs/development/python-modules/lerobot/default.nix
+@@ -39,27 +39,16 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "transformers";
--  version = "4.57.6";
-+  version = "5.0.0";
+   pname = "lerobot";
+-  version = "0.4.2";
++  version = "0.4.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "transformers";
+     repo = "lerobot";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-a78ornUAYlOpr30iFdq1oUiWQTm6GeT0iq8ras5i3DQ=";
-+    hash = "sha256-ART1ARd+hfC0GQNDa225SWF0zTFUKE4eDxFYbWFaTl8=";
+-    hash = "sha256-qBbXFvVQ+cESBrNy8NIoT6GR6dqzeLbRNe3JmcpiiTw=";
++    hash = "sha256-3z8gyK9bx5GpFXM/kLbxume/e8F2U84yUTUhmn57mLs=";
    };
  
-   build-system = [ setuptools ];
-@@ -78,112 +106,112 @@ buildPythonPackage (finalAttrs: {
-     packaging
-     pyyaml
-     regex
--    requests
--    tokenizers
-     safetensors
-+    tokenizers
-     tqdm
-+    typer-slim
-   ];
+-  # ValueError: mutable default <class 'lerobot.configs.types.PolicyFeature'> for field value is not allowed: use default_factory
+-  postPatch = ''
+-    substituteInPlace tests/processor/test_pipeline.py \
+-      --replace-fail \
+-        "from dataclasses import dataclass" \
+-        "from dataclasses import dataclass, field" \
+-      --replace-fail \
+-        "value: PolicyFeature = PolicyFeature(type=FeatureType.STATE, shape=(1,))" \
+-        "value: PolicyFeature = field(default_factory=lambda: PolicyFeature(type=FeatureType.STATE, shape=(1,)))"
+-  '';
+-
+   build-system = [
+     cmake
+     setuptools
+@@ -68,8 +57,10 @@ buildPythonPackage (finalAttrs: {
  
--  optional-dependencies =
--    let
--      audio = [
--        librosa
--        # pyctcdecode
--        phonemizer
--        # kenlm
--      ];
--      vision = [ pillow ];
--    in
--    {
--      agents = [
--        diffusers
--        accelerate
--        datasets
--        torch
--        sentencepiece
--        opencv4
--        pillow
--      ];
--      ja = [
--        # fugashi
--        # ipadic
--        # rhoknp
--        # sudachidict_core
--        # sudachipy
--        # unidic
--        # unidic_lite
--      ];
--      sklearn = [ scikit-learn ];
--      tf = [
--        tensorflow
--        onnxconverter-common
--        tf2onnx
--        # tensorflow-text
--        # keras-nlp
--      ];
--      torch = [
--        torch
--        accelerate
--      ];
--      retrieval = [
--        faiss
--        datasets
--      ];
--      flax = [
--        jax
--        jaxlib
--        flax
--        optax
--      ];
--      hf_xet = [
--        hf-xet
--      ];
--      tokenizers = [ tokenizers ];
--      ftfy = [ ftfy ];
--      onnxruntime = [
--        onnxruntime
--        onnxruntime-tools
--      ];
--      onnx = [
--        onnxconverter-common
--        tf2onnx
--        onnxruntime
--        onnxruntime-tools
--      ];
--      modelcreation = [ cookiecutter ];
--      sagemaker = [ sagemaker ];
--      deepspeed = [
--        # deepspeed
--        accelerate
--      ];
--      fairscale = [ fairscale ];
--      optuna = [ optuna ];
--      ray = [ ray ] ++ ray.optional-dependencies.tune;
--      # sigopt = [ sigopt ];
--      # integrations = ray ++ optuna ++ sigopt;
--      serving = [
--        pydantic
--        uvicorn
--        fastapi
--        starlette
--      ];
--      audio = audio;
--      speech = [ torchaudio ] ++ audio;
--      torch-speech = [ torchaudio ] ++ audio;
--      tf-speech = audio;
--      flax-speech = audio;
--      timm = [ timm ];
--      torch-vision = [ torchvision ] ++ vision;
--      # natten = [ natten ];
--      # codecarbon = [ codecarbon ];
--      video = [
--        av
--      ];
--      sentencepiece = [
--        sentencepiece
--        protobuf
--      ];
--    };
-+  optional-dependencies = lib.fix (self: {
-+    ja = [
-+      # fugashi
-+      # ipadic
-+      # unidic_lite
-+      # unidic
-+      # sudachipy
-+      # sudachidict_core
-+      # rhoknp
-+    ];
-+    sklearn = [ scikit-learn ];
-+    torch = [
-+      torch
-+      accelerate
-+    ];
-+    accelerate = [ accelerate ];
-+    hf_xet = [ hf-xet ];
-+    retrieval = [
-+      faiss
-+      datasets
-+    ];
-+    tokenizers = [ tokenizers ];
-+    ftfy = [ ftfy ];
-+    modelcreation = [ cookiecutter ];
-+    sagemaker = [ sagemaker ];
-+    deepspeed = [
-+      # deepspeed
-+    ]
-+    ++ self.accelerate;
-+    optuna = [ optuna ];
-+    ray = [ ray ] ++ ray.optional-dependencies.tune;
-+    hub-kernels = [ kernels ];
-+    integrations = self.hub-kernels ++ self.optuna ++ self.ray;
-+    serving = [
-+      openai
-+      pydantic
-+      uvicorn
-+      fastapi
-+      starlette
-+      rich
-+    ]
-+    ++ self.torch;
-+    audio = [
-+      librosa
-+      # pyctcdecode
-+      phonemizer
-+      # kenlm
-+    ];
-+    speech = [ torchaudio ] ++ self.audio;
-+    torch-speech = [ torchaudio ] ++ self.audio;
-+    vision = [ pillow ];
-+    timm = [ timm ];
-+    torch-vision = [ torchvision ] ++ self.vision;
-+    natten = [
-+      # natten
-+    ];
-+    codecarbon = [
-+      # codecarbon
-+    ];
-+    video = [ av ];
-+    num2words = [ num2words ];
-+    sentencepiece = [
-+      sentencepiece
-+      protobuf
-+    ];
-+    tiktoken = [
-+      tiktoken
-+      blobfile
-+    ];
-+    mistral-common = [ mistral-common ] ++ mistral-common.optional-dependencies.image;
-+    chat_template = [
-+      jinja2
-+      jmespath
-+    ];
-+    quality = [
-+      datasets
-+      ruff
-+      gitpython
-+      urllib3
-+      libcst
-+      rich
-+      pandas
-+    ];
-+    torchhub = [
-+      filelock
-+      huggingface-hub
-+      importlib-metadata
-+      numpy
-+      packaging
-+      protobuf
-+      regex
-+      sentencepiece
-+      torch
-+      tokenizers
-+      tqdm
-+    ];
-+    benchmark = [
-+      # optimum-benchmark
-+    ];
-+  });
+   pythonRelaxDeps = [
+     "av"
++    "datasets"
+     "draccus"
+     "gymnasium"
++    "huggingface-hub"
+     "rerun-sdk"
+     "torch"
+     "torchvision"
+@@ -101,9 +92,7 @@ buildPythonPackage (finalAttrs: {
+     torchvision
+     wandb
+   ]
+-  ++ imageio.optional-dependencies.ffmpeg
+-  ++ huggingface-hub.optional-dependencies.hf_transfer
+-  ++ huggingface-hub.optional-dependencies.cli;
++  ++ imageio.optional-dependencies.ffmpeg;
  
-   # Many tests require internet access.
-   doCheck = false;
+   pythonImportsCheck = [ "lerobot" ];
+ 
+@@ -123,6 +112,8 @@ buildPythonPackage (finalAttrs: {
+     # Require internet access
+     "test_act_backbone_lr"
+     "test_backward_compatibility"
++    "test_convert_image_to_video_dataset"
++    "test_convert_image_to_video_dataset_subset_episodes"
+     "test_dataset_initialization"
+     "test_factory"
+     "test_from_pretrained_nonexistent_path"
