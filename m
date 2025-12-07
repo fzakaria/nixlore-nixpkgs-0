@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mitmproxy-macos: fix download hash
-Date: Sun, 07 Dec 2025 13:17:53 +0000
-Message-ID: <468492.rc2596303252@nixpkgs.nixlore.dev>
-In-Reply-To: <468492.patch.745c8ac60b4b@nixpkgs.nixlore.dev>
-References: <468492@nixpkgs.nixlore.dev> <468492.patch.745c8ac60b4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: add PKCS#11 support with passthru tests
+Date: Sun, 07 Dec 2025 13:18:31 +0000
+Message-ID: <468346.c3622049444@nixpkgs.nixlore.dev>
+In-Reply-To: <468346@nixpkgs.nixlore.dev>
+References: <468346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468492#discussion_r2596303252
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468346#issuecomment-3622049444
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
-
-It is `binaryNativeCode` I guess, at least it's the case for the other package
+`nix-build -E '(import ./. {}).pkgs.nebula.override { withPkcs11 = false; }'`
