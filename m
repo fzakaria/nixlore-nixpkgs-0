@@ -1,32 +1,33 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/cosmic: add package `cosmic-reader`
-Date: Sun, 07 Dec 2025 16:10:41 +0000
-Message-ID: <468715.patch.0e2b2b906d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests/cosmic: remove redundant package "installation" entry
+Date: Sun, 07 Dec 2025 16:10:42 +0000
+Message-ID: <468715.patch.98a473bf3b64@nixpkgs.nixlore.dev>
 In-Reply-To: <468715@nixpkgs.nixlore.dev>
 References: <468715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468715/commits/0e2b2b906d5b2c7ad58c9aa51607952debbdd1da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468715/commits/98a473bf3b64f128b4c8f897701ee80b2d6cf829
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `cosmic-reader` package is now being tested. Therefore, it is safe
-to include it by default.
+The NixOS COSMIC module has included the `cosmic-reader` package in the
+list of packages to make available by default. Remove redundant entry.
 ---
- nixos/modules/services/desktop-managers/cosmic.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/cosmic.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-index 4a3e6982b933..26b185cc7742 100644
---- a/nixos/modules/services/desktop-managers/cosmic.nix
-+++ b/nixos/modules/services/desktop-managers/cosmic.nix
-@@ -86,6 +86,7 @@ in
-           cosmic-icons
-           cosmic-player
-           cosmic-randr
-+          cosmic-reader
-           cosmic-screenshot
-           cosmic-term
-           cosmic-wallpapers
+diff --git a/nixos/tests/cosmic.nix b/nixos/tests/cosmic.nix
+index 0f244611af25..3d2b838ab66e 100644
+--- a/nixos/tests/cosmic.nix
++++ b/nixos/tests/cosmic.nix
+@@ -42,8 +42,6 @@
+       # infrastructure.
+       jq
+       lswt
+-
+-      cosmic-reader
+     ];
+ 
+     # So far, all COSMIC tests launch a few GUI applications. In doing
