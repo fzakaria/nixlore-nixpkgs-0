@@ -1,17 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreboot-toolchain: 25.03 -> 25.09
-Date: Sun, 07 Dec 2025 05:45:21 +0000
-Message-ID: <467044.r3548884309@nixpkgs.nixlore.dev>
-In-Reply-To: <467044@nixpkgs.nixlore.dev>
-References: <467044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udev-hid-bpf: init at 2.2.0-20251121
+Date: Sun, 07 Dec 2025 06:56:52 +0000
+Message-ID: <466876.rc2596111548@nixpkgs.nixlore.dev>
+In-Reply-To: <466876.patch.2ac7ffe8667e@nixpkgs.nixlore.dev>
+References: <466876@nixpkgs.nixlore.dev> <466876.patch.2ac7ffe8667e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467044#pullrequestreview-3548884309
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466876#discussion_r2596111548
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ud/udev-hid-bpf/package.nix b/pkgs/by-name/ud/udev-hid-bpf/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  dontUseNinjaInstall = true;
+> +
+> +  # mesonFlags = [
+> +  #   "-Dprefix=$out"
+> +  #   "-Dudev-dir=$out/etc"
+> +  # ];
+> +
+> +  patchPhase = ''
 
-redacting approval based on prior comments
+`postPatch`
