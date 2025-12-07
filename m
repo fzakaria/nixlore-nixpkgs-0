@@ -1,15 +1,20 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ony" <ony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] matio: 1.5.28 -> 1.5.29
-Date: Sun, 07 Dec 2025 21:34:53 +0000
-Message-ID: <466835.merged.1765143293@nixpkgs.nixlore.dev>
-In-Reply-To: <466835@nixpkgs.nixlore.dev>
-References: <466835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchgit: fetch tags reproducibly and allow unstable version package to use `git describe`
+Date: Sun, 07 Dec 2025 23:16:56 +0000
+Message-ID: <466743.c3623736809@nixpkgs.nixlore.dev>
+In-Reply-To: <466743@nixpkgs.nixlore.dev>
+References: <466743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466835
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466743#issuecomment-3623736809
+X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 79d63ae6033cd89ef2112d1d715c5bc081bcd625.
+What about sub-modules?  
+From example I see that it is inferred easily from version of package. But sub-modules may have own version and not always listed in derivation explicitly.
+
+When considering interface for tags in sub-modules, worth to think about how they are going to be updated since I was not able to find update scripts that do something for sub-modules.
+
+Asking because faced this problem in https://github.com/NixOS/nixpkgs/pull/461391 where root package vends bundled in sub-module having own version.
