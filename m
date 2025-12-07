@@ -1,84 +1,99 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "criena" <criena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elfutils: patch for run-sysroot test
-Date: Sun, 07 Dec 2025 16:00:21 +0000
-Message-ID: <468712.patch.5d2978f0547c@nixpkgs.nixlore.dev>
-In-Reply-To: <468712@nixpkgs.nixlore.dev>
-References: <468712@nixpkgs.nixlore.dev>
+Subject: roundcube: extra plugins aren't integrated properly
+Date: Sun, 07 Dec 2025 16:03:37 +0000
+Message-ID: <468713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468712/commits/5d2978f0547c7b42ee0e4f915f8127c440387a74
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468713
+X-GitHub-Login: criena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ca2e4c851bbe491b16ffeddeca738f2ef251635)
----
- pkgs/by-name/el/elfutils/package.nix          |  2 +
- .../test-run-sysroot-reliability.patch        | 44 +++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/el/elfutils/test-run-sysroot-reliability.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/el/elfutils/package.nix b/pkgs/by-name/el/elfutils/package.nix
-index db1c0b053bd0..7bdfdfedd5c3 100644
---- a/pkgs/by-name/el/elfutils/package.nix
-+++ b/pkgs/by-name/el/elfutils/package.nix
-@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
-       url = "https://git.alpinelinux.org/aports/plain/main/elfutils/musl-strndupa.patch?id=2e3d4976eeffb4704cf83e2cc3306293b7c7b2e9";
-       sha256 = "sha256-7daehJj1t0wPtQzTv+/Rpuqqs5Ng/EYnZzrcf2o/Lb0=";
-     })
-+    # https://patchwork.sourceware.org/project/elfutils/patch/20251205145241.1165646-1-arnout@bzzt.net/
-+    ./test-run-sysroot-reliability.patch
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isMusl [ ./musl-error_h.patch ];
- 
-diff --git a/pkgs/by-name/el/elfutils/test-run-sysroot-reliability.patch b/pkgs/by-name/el/elfutils/test-run-sysroot-reliability.patch
-new file mode 100644
-index 000000000000..6e5b5890a758
---- /dev/null
-+++ b/pkgs/by-name/el/elfutils/test-run-sysroot-reliability.patch
-@@ -0,0 +1,44 @@
-+commit 898804bed022d1ef26e5c0b12550f87fc86f29ed
-+Author: Arnout Engelen <arnout@bzzt.net>
-+Date:   Thu Dec 4 21:42:40 2025 +0100
-+
-+    tests: improve reliability of run-sysroot.sh
-+    
-+    Previously, the 'second' test would test the `RESOLVE_IN_ROOT` feature
-+    when the current libc supports it, even when the currently running
-+    kernel did not yet support it.
-+    
-+    Signed-off-by: Arnout Engelen <arnout@bzzt.net>
-+
-+diff --git a/tests/run-sysroot.sh b/tests/run-sysroot.sh
-+index fe302446..d2041e8a 100755
-+--- a/tests/run-sysroot.sh
-++++ b/tests/run-sysroot.sh
-+@@ -46,10 +46,14 @@ TID 431185:
-+ #8  0x0000aaaae56127f0 _start
-+ EOF
-+ 
-+-HAVE_OPENAT2=$(grep '^#define HAVE_OPENAT2_RESOLVE_IN_ROOT' \
-+-                    ${abs_builddir}/../config.h | awk '{print $3}')
-++libc_has_openat2_resolve_in_root() {
-++  grep '^#define HAVE_OPENAT2_RESOLVE_IN_ROOT' ${abs_builddir}/../config.h | awk '{print $3}'
-++}
-++kernel_has_openat2_resolve_in_root() {
-++  printf "%s\n%s" "5.6.0" "$(uname -r)" | sort -V -C
-++}
-+ 
-+-if [[ "$HAVE_OPENAT2" = 1 ]]; then
-++if libc_has_openat2_resolve_in_root && kernel_has_openat2_resolve_in_root; then
-+     # Change the layout of files in sysroot to test symlink escape scenario
-+     rm -f "${tmpdir}/sysroot/bin"
-+     mkdir "${tmpdir}/sysroot/bin"
-+@@ -57,7 +61,8 @@ if [[ "$HAVE_OPENAT2" = 1 ]]; then
-+     ln -s /bin/bash "${tmpdir}/sysroot/usr/bin/bash"
-+ 
-+     # Check that stack with --sysroot generates correct backtrace even if target
-+-    # binary is actually absolute symlink pointing outside of sysroot directory
-++    # binary is actually absolute symlink to be interpreted relative to the sysroot
-++    # directory
-+     testrun "${abs_top_builddir}"/src/stack --core "${tmpdir}/core.bash" \
-+ 	    --sysroot "${tmpdir}/sysroot" >"${tmpdir}/stack.out"
-+ 
+- Stable (25.11)
+
+### Describe the bug
+
+I hope I'm not embarrassing myself by opening a bug report that's actually a config error. :-/ But I'm pretty confident that it's not a layer-8 problem.
+
+I'm trying to use roundcube together with custom_from. However, roundcube complains that it can't find the plugin. Reason is that it's not accessing the correct plugins directory.
+
+### Steps to reproduce
+
+1. Configure roundcube to include the relevant package:
+
+```
+services.roundcube = {
+  (...)
+  package = pkgs.roundcube.withPlugins (plugins: [ plugins.custom_from ]);
+  plugins = [
+    (...)
+    "custom_from"
+  ];
+};
+```
+
+2. I'm not using the configureNginx variable. Hence, I have to configure nginx manually:
+
+```
+services.nginx = {
+  (...)
+  virtualHosts."mail.example.com" = {
+    # Resolves to /nix/store/cgcbhr81wl9qjvmzb292rhqwfkna28hi-roundcube-1.6.11-with-plugins/public_html
+    root = "${config.services.roundcube.package}/public_html";
+  };
+};
+```
+
+With this, a custom package containing the custom_from plugin is created and nginx serves roundcube, without custom_from. In the log files it's complaining that it can't find the plugin:
+
+> PHP Error: Failed to load plugin file /nix/store/n6njnjps2w13rhjb7ylpc24g83giprx8-roundcube-1.6.11/plugins/custom_from/custom_from.php in /nix/store/n6njnjps2w13rhjb7ylpc24g83giprx8-roundcube-1.6.11/program/lib/Roundcube/rcube_plugin_api.php on line 193 (POST /?_task=mail&_action=refresh)
+
+As you can see, it's looking for the plugin in the non-customized package directory. Why, considering that we set nginx's root directory to the one with the customization?
+
+From my understanding, it's because of the soft links used:
+
+- The public_html directory in the custom-built roundcube is actually a softlink to the roundcube package without the custom plugin.
+- Inside that non-customized public_html is a plugins directory, which is again a soft link to the plugins directory one level up.
+- Therefore, roundcube will always only check the non-customized plugins directory.
+
+### Expected behaviour
+
+The problem can probably be solved by using a proper public_html instead of a soft link.
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.60, NixOS, 25.11 (Xantusia), 25.11.1056.d9bc5c7dceb3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/parqzhqj7nq9kp04n8mfj7pqvfxzvixg-nixos-25.11/nixos`
+
+### Notify maintainers
+
+@nbdd0121
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468713
