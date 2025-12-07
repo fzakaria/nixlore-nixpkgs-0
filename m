@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Naraenda" <Naraenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyglet: 2.1.9 -> 2.1.11
-Date: Sat, 06 Dec 2025 20:57:30 +0000
-Message-ID: <460021.merged.1765054650@nixpkgs.nixlore.dev>
-In-Reply-To: <460021@nixpkgs.nixlore.dev>
-References: <460021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
+Date: Sun, 07 Dec 2025 01:22:35 +0000
+Message-ID: <459868.c3621458586@nixpkgs.nixlore.dev>
+In-Reply-To: <459868@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460021
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#issuecomment-3621458586
+X-GitHub-Login: Naraenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d40b28998cff2dacd873ca5ea0ad0321258fad0.
+The recent changes in the `.csproj`-files made the post-fixup much easier. Also the trainer/callibration tool should be fetched from the other repositories. I'm currently just fetching latest release (like what baballonia does in CI). [You can see the out-of-tree package I wrote for it.](https://github.com/Naraenda/nix-config/blob/develop/pkgs/baballonia-git/default.nix)
