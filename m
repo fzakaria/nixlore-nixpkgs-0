@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] freebsd.{various}: init and incremental upgrade
-Date: Sun, 07 Dec 2025 05:45:06 +0000
-Message-ID: <468621.r3548884178@nixpkgs.nixlore.dev>
-In-Reply-To: <468621@nixpkgs.nixlore.dev>
-References: <468621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.sumologic_sumologic: 3.2.0 -> 3.2.1
+Date: Sun, 07 Dec 2025 05:45:36 +0000
+Message-ID: <468620.merged.1765086336@nixpkgs.nixlore.dev>
+In-Reply-To: <468620@nixpkgs.nixlore.dev>
+References: <468620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621#pullrequestreview-3548884178
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468620
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into master as 5d49f5b989ae7333b9d83e5d7bdaf0d0a379855c.
