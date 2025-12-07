@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.19.4 -> 7.20.0
-Date: Sun, 07 Dec 2025 19:30:28 +0000
-Message-ID: <468701.merged.1765135828@nixpkgs.nixlore.dev>
-In-Reply-To: <468701@nixpkgs.nixlore.dev>
-References: <468701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] cbmp: regenerate lockfile
+Date: Sun, 07 Dec 2025 19:31:03 +0000
+Message-ID: <468759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468701
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eb8e5c6209e000c186cc87bad7593a0a899a714.
+Bot-based backport to `release-25.05`, triggered by a label in #466669.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468759
+base-commit: 5b577aca405b8d4c2f435e0ecfa81072a453cf99
