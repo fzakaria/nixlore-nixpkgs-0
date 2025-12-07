@@ -1,55 +1,42 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "Leon Klingele" <git@leonklingele.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golangci-lint: 2.7.1 -> 2.7.2
-Date: Sun, 07 Dec 2025 20:23:35 +0000
-Message-ID: <468773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golangci-lint: 2.7.1 -> 2.7.2
+Date: Sun, 07 Dec 2025 20:23:36 +0000
+Message-ID: <468773.patch.07c10b3282ff@nixpkgs.nixlore.dev>
+In-Reply-To: <468773@nixpkgs.nixlore.dev>
+References: <468773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468773/commits/07c10b3282ff0a5b0fa3a684d5174c17e823929a
 X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/golangci/golangci-lint/releases/tag/v2.7.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/golangci-lint/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468773
-base-commit: a40440f13eb80881ab26734a36bb3005300e1e3d
+diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
+index b8630e3bef38..2941c2185df6 100644
+--- a/pkgs/by-name/go/golangci-lint/package.nix
++++ b/pkgs/by-name/go/golangci-lint/package.nix
+@@ -14,16 +14,16 @@
+ 
+ buildGo125Module (finalAttrs: {
+   pname = "golangci-lint";
+-  version = "2.7.1";
++  version = "2.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-E4ImAR3+/rgsnGkfPg24ZEoeurTxvbrKURzjKscHk10=";
++    hash = "sha256-8dVIWa+yFvuBz2yXcPG1cBkxltqdjlb+tmQ+AtYuicc=";
+   };
+ 
+-  vendorHash = "sha256-PW0Aw5hU2FroEqaqfl0329iF7FpjG2/tKdL75Tg+9pE=";
++  vendorHash = "sha256-MHz9VQvObHkvf62HNcPGfsskv5RJpe6g23CoXHOGUZc";
+ 
+   subPackages = [ "cmd/golangci-lint" ];
+ 
