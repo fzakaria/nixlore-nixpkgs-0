@@ -1,48 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.whatif-vim: init at 2022-06-19
-Date: Sun, 07 Dec 2025 10:08:31 +0000
-Message-ID: <468626.c3621882565@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 10:13:44 +0000
+Message-ID: <468626.merged.1765102424@nixpkgs.nixlore.dev>
 In-Reply-To: <468626@nixpkgs.nixlore.dev>
 References: <468626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468626#issuecomment-3621882565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468626
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468626 --package vimPlugins.whatif-vim`
-Commit: `e02695a2f4b4ab42d874fb0115f1c77cbfa6017c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.whatif-vim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.whatif-vim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.whatif-vim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.whatif-vim
+Merged into master as bc21adab4915e346dc5dfcde45e04a4b409cf307.
