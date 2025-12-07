@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 8.3.1 -> 8.5.0
-Date: Sun, 07 Dec 2025 02:29:55 +0000
-Message-ID: <468147.c3621506819@nixpkgs.nixlore.dev>
-In-Reply-To: <468147@nixpkgs.nixlore.dev>
-References: <468147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.7.7 -> 0.7.8
+Date: Sun, 07 Dec 2025 02:30:49 +0000
+Message-ID: <468528.c3621507324@nixpkgs.nixlore.dev>
+In-Reply-To: <468528@nixpkgs.nixlore.dev>
+References: <468528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468147#issuecomment-3621506819
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468528#issuecomment-3621507324
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468590
+Next time use the merge bot.
