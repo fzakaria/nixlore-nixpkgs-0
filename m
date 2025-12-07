@@ -1,28 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numr: 0.1.7 -> 0.1.8
-Date: Sun, 07 Dec 2025 09:32:50 +0000
-Message-ID: <468508.c3621858443@nixpkgs.nixlore.dev>
-In-Reply-To: <468508@nixpkgs.nixlore.dev>
-References: <468508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] startup-disk: init at 0.1.5
+Date: Sun, 07 Dec 2025 09:35:08 +0000
+Message-ID: <468068.rc2596190029@nixpkgs.nixlore.dev>
+In-Reply-To: <468068.patch.dd555f5554ee@nixpkgs.nixlore.dev>
+References: <468068@nixpkgs.nixlore.dev> <468068.patch.dd555f5554ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468508#issuecomment-3621858443
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468068#discussion_r2596190029
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/by-name/st/startup-disk/package.nix b/pkgs/by-name/st/startup-disk/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    tag = "${version}";
+> +    hash = "sha256-258whEX6hKqfrk2aII15tuFEuB7NQUCNLEmi3OCOWV4=";
+> +    domain = "gitlab.gnome.org";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    glib.dev
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+```suggestion
+    glib
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+`.dev` shouldn't be necessary
+
+Also, why isn't this in `buildInputs`?
