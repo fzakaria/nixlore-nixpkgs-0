@@ -1,59 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ferron: 1.3.5 -> 2.2.1
-Date: Sun, 07 Dec 2025 17:09:27 +0000
-Message-ID: <468729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferron: 1.3.5 -> 2.2.1
+Date: Sun, 07 Dec 2025 17:09:28 +0000
+Message-ID: <468729.patch.5b86073b9709@nixpkgs.nixlore.dev>
+In-Reply-To: <468729@nixpkgs.nixlore.dev>
+References: <468729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468729/commits/5b86073b9709dcea0a04a5994e7fe06ccbca34c7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/ferronweb/ferron/compare/1.3.5...2.2.1
+
 Changelog: https://github.com/ferronweb/ferron/releases/tag/2.2.1
-
-cc @0x4A6F
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fe/ferron/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468729
-base-commit: 5515a048bdb0d38304091cd8b46376a7697e482b
+diff --git a/pkgs/by-name/fe/ferron/package.nix b/pkgs/by-name/fe/ferron/package.nix
+index 834339f6e076..fe0185a23ccb 100644
+--- a/pkgs/by-name/fe/ferron/package.nix
++++ b/pkgs/by-name/fe/ferron/package.nix
+@@ -10,16 +10,22 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ferron";
+-  version = "1.3.5";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ferronweb";
+     repo = "ferron";
+     tag = finalAttrs.version;
+-    hash = "sha256-bBIhLkh9UV2MJKovQaFk3cC1rYafiyxknRlKWVQ5gwY=";
++    hash = "sha256-+Esbsr+pqRSRd3M7mFhNl+KVcz3wO5YlZrna8mYsV80=";
+   };
+ 
+-  cargoHash = "sha256-xsJJglSq8hpWWi0zknPL03nle99GxznPI3HON2o8zco=";
++  # ../../ is cargoDepsCopy, and obviously does not contain monoio's README.md
++  postPatch = ''
++    substituteInPlace $cargoDepsCopy/monoio-0.2.4/src/lib.rs \
++      --replace-fail '#![doc = include_str!("../../README.md")]' ""
++  '';
++
++  cargoHash = "sha256-/F1CqzOKscT/rOsJaY+PwZPMBDxSEoI+zN/GsH5P37k=";
+ 
+   nativeBuildInputs = [
+     pkg-config
