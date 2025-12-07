@@ -1,27 +1,28 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: patch python shebangs for `xfs_scrub_all` and `xfs_protofile`
-Date: Sun, 07 Dec 2025 20:49:31 +0000
-Message-ID: <468758.rc2596592856@nixpkgs.nixlore.dev>
-In-Reply-To: <468758.rc2596586914@nixpkgs.nixlore.dev>
-References: <468758@nixpkgs.nixlore.dev> <468758.rc2596586914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdns-scanner: 0.25.2 -> 0.26.0
+Date: Sun, 07 Dec 2025 20:53:44 +0000
+Message-ID: <468703.c3623268739@nixpkgs.nixlore.dev>
+In-Reply-To: <468703@nixpkgs.nixlore.dev>
+References: <468703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468758#discussion_r2596592856
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468703#issuecomment-3623268739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xfsprogs/package.nix b/pkgs/by-name/xf/xfsprogs/package.nix
-> @@ -51,6 +58,11 @@ stdenv.mkDerivation rec {
->    #   make[1]: *** No rule to make target '\', needed by 'kmem.lo'.  Stop.
->    enableParallelInstalling = false;
->  
-> +  postPatch = ''
-> +    substituteInPlace {./scrub/xfs_scrub_all.py.in,./mkfs/xfs_protofile.py.in}\
-> +      --replace-fail '#!/usr/bin/python3' '#!${lib.getExe pythonEnv}'
+@Cameo007 wants to merge this PR.
 
-It does, I wasn't expecting it
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Cameo007 is a maintainer of all touched packages.
 
-I thought it would try to use the the `python3` in current runtime environment,
-But it gets turned into `#!/nix/store/dm8[...]4si-python3-3.13.9-env/bin/python3` at some point in the derivation I guess.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
