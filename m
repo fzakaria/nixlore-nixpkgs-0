@@ -1,55 +1,113 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] test driver: normalize callpackage call
-Date: Sun, 07 Dec 2025 16:16:56 +0000
-Message-ID: <468717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] test driver: normalize callpackage call
+Date: Sun, 07 Dec 2025 16:16:57 +0000
+Message-ID: <468717.patch.0024056f2b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <468717@nixpkgs.nixlore.dev>
+References: <468717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468717/commits/0024056f2b2a92621d71450f10dfc36bfefb0839
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR puts the test driver package function into package normal form to facilitate easier override of the python version of everything.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/lib/test-driver/default.nix | 45 ++++++++++++++++++-------------
+ nixos/lib/testing/driver.nix      |  2 +-
+ 2 files changed, 28 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468717
-base-commit: 889ec76ceb140163a872875c08961c516e2a7d3b
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index cb3729941d0e..ed8eb2c8c771 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -1,41 +1,50 @@
+ {
+   lib,
+-  python3Packages,
+-  enableOCR ? false,
+-  qemu_pkg ? qemu_test,
++
++  buildPythonApplication,
++  colorama,
+   coreutils,
+   imagemagick_light,
++  ipython,
++  junit-xml,
++  mypy,
++  ptpython,
++  python,
++  ruff,
++  remote-pdb,
++
+   netpbm,
++  nixosTests,
++  qemu_pkg ? qemu_test,
+   qemu_test,
++  setuptools,
+   socat,
+-  ruff,
+   tesseract4,
+   vde2,
++
++  enableOCR ? false,
+   extraPythonPackages ? (_: [ ]),
+-  nixosTests,
+ }:
+ 
+-python3Packages.buildPythonApplication {
++buildPythonApplication {
+   pname = "nixos-test-driver";
+   version = "1.1";
+   pyproject = true;
+ 
+   src = ./src;
+ 
+-  build-system = with python3Packages; [
++  build-system = [
+     setuptools
+   ];
+ 
+-  dependencies =
+-    with python3Packages;
+-    [
+-      colorama
+-      junit-xml
+-      ptpython
+-      ipython
+-      remote-pdb
+-    ]
+-    ++ extraPythonPackages python3Packages;
++  dependencies = [
++    colorama
++    ipython
++    junit-xml
++    ptpython
++    remote-pdb
++  ]
++  ++ extraPythonPackages python.pkgs;
+ 
+   propagatedBuildInputs = [
+     coreutils
+@@ -55,7 +64,7 @@ python3Packages.buildPythonApplication {
+ 
+   doCheck = true;
+ 
+-  nativeCheckInputs = with python3Packages; [
++  nativeCheckInputs = [
+     mypy
+     ruff
+   ];
+diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+index 9eb7f8b7e3e8..fa2ac2c6eef3 100644
+--- a/nixos/lib/testing/driver.nix
++++ b/nixos/lib/testing/driver.nix
+@@ -9,7 +9,7 @@ let
+ 
+   # Reifies and correctly wraps the python test driver for
+   # the respective qemu version and with or without ocr support
+-  testDriver = hostPkgs.callPackage ../test-driver {
++  testDriver = hostPkgs.python3Packages.callPackage ../test-driver {
+     inherit (config) enableOCR extraPythonPackages;
+     qemu_pkg = config.qemu.package;
+     imagemagick_light = hostPkgs.imagemagick_light.override { inherit (hostPkgs) libtiff; };
