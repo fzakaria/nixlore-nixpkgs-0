@@ -1,61 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrootd: 5.8.4 -> 5.9.1
-Date: Sun, 07 Dec 2025 20:48:47 +0000
-Message-ID: <468783.patch.323f1945040c@nixpkgs.nixlore.dev>
-In-Reply-To: <468783@nixpkgs.nixlore.dev>
-References: <468783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: patch python shebangs for `xfs_scrub_all` and `xfs_protofile`
+Date: Sun, 07 Dec 2025 20:49:31 +0000
+Message-ID: <468758.rc2596592856@nixpkgs.nixlore.dev>
+In-Reply-To: <468758.rc2596586914@nixpkgs.nixlore.dev>
+References: <468758@nixpkgs.nixlore.dev> <468758.rc2596586914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468783/commits/323f1945040c1a75900e16cbe529ba32902cf6ef
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468758#discussion_r2596592856
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xrootd/xrootd/compare/v5.8.4...v5.9.1
+> diff --git a/pkgs/by-name/xf/xfsprogs/package.nix b/pkgs/by-name/xf/xfsprogs/package.nix
+> @@ -51,6 +58,11 @@ stdenv.mkDerivation rec {
+>    #   make[1]: *** No rule to make target '\', needed by 'kmem.lo'.  Stop.
+>    enableParallelInstalling = false;
+>  
+> +  postPatch = ''
+> +    substituteInPlace {./scrub/xfs_scrub_all.py.in,./mkfs/xfs_protofile.py.in}\
+> +      --replace-fail '#!/usr/bin/python3' '#!${lib.getExe pythonEnv}'
 
-Changelog: https://github.com/xrootd/xrootd/releases/tag/v5.9.1
----
- pkgs/by-name/xr/xrootd/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+It does, I wasn't expecting it
 
-diff --git a/pkgs/by-name/xr/xrootd/package.nix b/pkgs/by-name/xr/xrootd/package.nix
-index 6efafad9a8f3..4ad8f2d7951e 100644
---- a/pkgs/by-name/xr/xrootd/package.nix
-+++ b/pkgs/by-name/xr/xrootd/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   callPackage,
-   fetchFromGitHub,
--  fetchpatch2,
-   davix,
-   cmake,
-   gtest,
-@@ -31,25 +30,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xrootd";
--  version = "5.8.4";
-+  version = "5.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "xrootd";
-     repo = "xrootd";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-r0wXAlm+K6TE6189QyZL/k3q5IKlouSBKWzWXz1Tws4=";
-+    hash = "sha256-XClMtQfCGWpLtILGQyYCsKMcOlhLHC5i7UabzXH/imc=";
-   };
- 
--  patches = [
--    # Downgrade -Wnull-dereference from error to warning
--    # Should be removed in the release after next
--    (fetchpatch2 {
--      url = "https://github.com/xrootd/xrootd/commit/135b33b9631891219889fcaad449a4efb5e77d95.patch";
--      hash = "sha256-t6Cy2XWp3B+sbMBxLhsh3WjQlXg4Tb7fF+rGGgYollU=";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs genversion.sh
-     substituteInPlace cmake/XRootDConfig.cmake.in \
+I thought it would try to use the the `python3` in current runtime environment,
+But it gets turned into `#!/nix/store/dm8[...]4si-python3-3.13.9-env/bin/python3` at some point in the derivation I guess.
