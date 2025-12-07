@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test driver: normalize callpackage call
-Date: Sun, 07 Dec 2025 23:48:52 +0000
-Message-ID: <468717.c3623807068@nixpkgs.nixlore.dev>
-In-Reply-To: <468717@nixpkgs.nixlore.dev>
-References: <468717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.sensi: 1.4.3 -> 1.4.5
+Date: Sun, 07 Dec 2025 23:48:56 +0000
+Message-ID: <468584.merged.1765151336@nixpkgs.nixlore.dev>
+In-Reply-To: <468584@nixpkgs.nixlore.dev>
+References: <468584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468717#issuecomment-3623807068
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468584
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not much of a python maintainer, but no special concerns from me as someone who has worked a bit `nixos/lib/testing`.
-
-Something we probably should take into account is infra has set up a `staging-nixos` branch for these kinds of rebuilds. Could you target that branch?
+Merged into master as 3d1dabac502989354e6b12f50a8468df8e7ab808.
