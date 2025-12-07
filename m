@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] libgit2: 1.9.1 -> 1.9.2
-Date: Sun, 07 Dec 2025 03:52:29 +0000
-Message-ID: <468595.merged.1765079549@nixpkgs.nixlore.dev>
-In-Reply-To: <468595@nixpkgs.nixlore.dev>
-References: <468595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] komikku: 1.95.0 -> 1.96.0
+Date: Sun, 07 Dec 2025 03:52:37 +0000
+Message-ID: <468604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468595
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d141852fbc3ce29e1db6907109595c4021d5f15c.
+Bot-based backport to `release-25.11`, triggered by a label in #468460.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468604
+base-commit: 27a7cf5ca2179f495734f66830eefe525f8d915f
