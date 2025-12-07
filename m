@@ -1,61 +1,32 @@
-From: "zimward" <zimward@zimward.moe>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] splitcode: 0.31.5 -> 0.31.6
+Subject: [PATCH 1/1] nixos/open-webui: fix env configuration url
 Date: Sun, 07 Dec 2025 12:45:00 +0000
-Message-ID: <468664.patch.564270ed8440@nixpkgs.nixlore.dev>
-In-Reply-To: <468664@nixpkgs.nixlore.dev>
-References: <468664@nixpkgs.nixlore.dev>
+Message-ID: <468665.patch.62bc38846782@nixpkgs.nixlore.dev>
+In-Reply-To: <468665@nixpkgs.nixlore.dev>
+References: <468665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468664/commits/564270ed84409dfc3f0d534a5b5feea36c5d1c9b
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468665/commits/62bc38846782d0b5a7f8ad3e8b9b2ca2d601d7af
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 4d12980c748e9c686c3acb8d372dd33386c9c35b)
 ---
- pkgs/by-name/sp/splitcode/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ nixos/modules/services/misc/open-webui.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sp/splitcode/package.nix b/pkgs/by-name/sp/splitcode/package.nix
-index 15e5973ee38c..ab3d6fe420dd 100644
---- a/pkgs/by-name/sp/splitcode/package.nix
-+++ b/pkgs/by-name/sp/splitcode/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "splitcode";
--  version = "0.31.5";
-+  version = "0.31.6";
+diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
+index b848a2a61eae..bce6d68047f8 100644
+--- a/nixos/modules/services/misc/open-webui.nix
++++ b/nixos/modules/services/misc/open-webui.nix
+@@ -56,7 +56,7 @@ in
+         '';
+         description = ''
+           Extra environment variables for Open-WebUI.
+-          For more details see <https://docs.openwebui.com/getting-started/advanced-topics/env-configuration/>
++          For more details see <https://docs.openwebui.com/getting-started/env-configuration>
+         '';
+       };
  
-   src = fetchFromGitHub {
-     owner = "pachterlab";
-     repo = "splitcode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-x2N+IQHB6gbEKTEofsWy7SwVf1lvRxh5f93avtAs8fM=";
-+    hash = "sha256-80XrLr6gk398a/JVSpb8j0i2pMEDKn0EnTiSw7cWS2c=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -25,12 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-   ];
- 
--  postPatch = ''
--    # https://github.com/pachterlab/splitcode/pull/46
--    substituteInPlace CMakeLists.txt \
--      --replace-fail 2.8.12 3.10
--  '';
--
-   doCheck = true;
-   checkPhase = ''
-     mkdir func_tests
-@@ -44,7 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Tool for flexible, efficient parsing, interpreting, and editing of technical sequences in sequencing reads";
-     homepage = "https://github.com/pachterlab/splitcode";
-     license = lib.licenses.bsd2;
--    platforms = lib.platforms.all;
-+    # also compiles on macos, but since it seems to return invalid results.
-+    platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ zimward ];
-     mainProgram = "splitcode";
-     badPlatforms = [
