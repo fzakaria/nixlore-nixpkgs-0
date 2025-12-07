@@ -1,27 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add packages for seadrive-fuse, seadrive-gui
-Date: Sun, 07 Dec 2025 09:26:25 +0000
-Message-ID: <468353.rc2596185652@nixpkgs.nixlore.dev>
-In-Reply-To: <468353.patch.411d7ebdda42@nixpkgs.nixlore.dev>
-References: <468353@nixpkgs.nixlore.dev> <468353.patch.411d7ebdda42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.7.7 -> 0.7.8
+Date: Sun, 07 Dec 2025 09:26:48 +0000
+Message-ID: <468528.c3621854510@nixpkgs.nixlore.dev>
+In-Reply-To: <468528@nixpkgs.nixlore.dev>
+References: <468528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468353#discussion_r2596185652
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468528#issuecomment-3621854510
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seadrive-fuse/package.nix b/pkgs/by-name/se/seadrive-fuse/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    libuuid
-> +    sqlite
-> +    libsearpc
-> +    libevent
-> +    curl
-> +  ];
-> +
-> +  meta = {
+> Next time use the merge bot.
 
-Need a `changelog` and `mainProgram`
+this package isn't under `pkgs/by-name/*`
