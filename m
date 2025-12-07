@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylamarzocco: 2.2.2 -> 2.2.3
-Date: Sun, 07 Dec 2025 22:58:49 +0000
-Message-ID: <468816.patch.8740d28c668c@nixpkgs.nixlore.dev>
-In-Reply-To: <468816@nixpkgs.nixlore.dev>
-References: <468816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nph: 0.6.1 -> 0.6.2
+Date: Sun, 07 Dec 2025 22:59:23 +0000
+Message-ID: <468814.c3623691250@nixpkgs.nixlore.dev>
+In-Reply-To: <468814@nixpkgs.nixlore.dev>
+References: <468814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468816/commits/8740d28c668c146475bbec4e9fc7e5ff8d1d0714
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468814#issuecomment-3623691250
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylamarzocco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
-index 9881a2934732..2e0beff8327d 100644
---- a/pkgs/development/python-modules/pylamarzocco/default.nix
-+++ b/pkgs/development/python-modules/pylamarzocco/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylamarzocco";
--  version = "2.2.2";
-+  version = "2.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "pylamarzocco";
-     tag = "v${version}";
--    hash = "sha256-KyXzfF+Od/rEh46SC8N5GHzybSuwdfEbjRLdBcPuK58=";
-+    hash = "sha256-ayu2Cx6lSgiYdg9XszdA3v3pWeKkgAiA7LHOB0KlS5I=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468814`
+Commit: [`e994a18418984c192bcfa010f1273190dde1584e`](https://github.com/NixOS/nixpkgs/commit/e994a18418984c192bcfa010f1273190dde1584e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e994a18418984c192bcfa010f1273190dde1584e..pull/468814/head))
+Merge: [`620b9cd4c17853d0f199d94980ea5253d5eed2af`](https://github.com/NixOS/nixpkgs/commit/620b9cd4c17853d0f199d94980ea5253d5eed2af)
+
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/20011580707
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nph
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nph
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nph
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nph
