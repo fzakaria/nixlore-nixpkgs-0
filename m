@@ -1,54 +1,55 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.mini-cmdline: init at 2025-12-07
-Date: Sun, 07 Dec 2025 18:06:09 +0000
-Message-ID: <468741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.mini-cmdline: init at 2025-12-07
+Date: Sun, 07 Dec 2025 18:06:10 +0000
+Message-ID: <468741.patch.a078496659d5@nixpkgs.nixlore.dev>
+In-Reply-To: <468741@nixpkgs.nixlore.dev>
+References: <468741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468741/commits/a078496659d5c702b0b39d793f4f62f56a1a7cf4
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [mini.cmdline](https://nvim-mini.org/blog/2025-12-07-announce-mini-cmdline.html), a new mini.nvim module
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468741
-base-commit: aa1bf8ebf55e78496e38411d3f84ba7bcd3e104e
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 11a2d838cabd..6261d7f96c34 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -8563,6 +8563,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  mini-cmdline = buildVimPlugin {
++    pname = "mini.cmdline";
++    version = "2025-12-07";
++    src = fetchFromGitHub {
++      owner = "nvim-mini";
++      repo = "mini.cmdline";
++      rev = "c96216461df3b02abca31a0e360847750357137a";
++      sha256 = "0mn5fj81i7393w639cfbm9hz01l6rvnc1as4nlyx2nikml1jkzqy";
++    };
++    meta.homepage = "https://github.com/nvim-mini/mini.cmdline/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   mini-colors = buildVimPlugin {
+     pname = "mini.colors";
+     version = "2025-11-03";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b2a691979686..afc3e554f19b 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -658,6 +658,7 @@ https://github.com/nvim-mini/mini.basics/,HEAD,
+ https://github.com/nvim-mini/mini.bracketed/,HEAD,
+ https://github.com/nvim-mini/mini.bufremove/,HEAD,
+ https://github.com/nvim-mini/mini.clue/,HEAD,
++https://github.com/nvim-mini/mini.cmdline/,HEAD,
+ https://github.com/nvim-mini/mini.colors/,HEAD,
+ https://github.com/nvim-mini/mini.comment/,HEAD,
+ https://github.com/nvim-mini/mini.completion/,HEAD,
