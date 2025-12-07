@@ -1,27 +1,26 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] actual-server: 25.11.0 -> 25.12.0
-Date: Sun, 07 Dec 2025 11:07:49 +0000
-Message-ID: <468623.c3621920526@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 11:08:39 +0000
+Message-ID: <468623.r3549223829@nixpkgs.nixlore.dev>
 In-Reply-To: <468623@nixpkgs.nixlore.dev>
 References: <468623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468623#issuecomment-3621920526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468623#pullrequestreview-3549223829
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tests succeed:
 
-Command: `nixpkgs-review pr 468623`
-Commit: `d10864fc42e581b356b7bbfcbafdc0a1290759ba`
+```
+# nix-build -A nixosTests.actual
+[...]
+(finished: cleanup, in 0.01 seconds)
+/nix/store/xpsdhz0ha1nlvwi20yprsr922p7liv5w-vm-test-run-actual
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- actual-server
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>
