@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] haskell.{compiler,packages}.microhs: init at 0.15.4.0
-Date: Sun, 07 Dec 2025 17:19:27 +0000
-Message-ID: <460845.r3487369201@nixpkgs.nixlore.dev>
-In-Reply-To: <460845@nixpkgs.nixlore.dev>
-References: <460845@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 18:15:05 +0000
+Message-ID: <460845.rc2596494220@nixpkgs.nixlore.dev>
+In-Reply-To: <460845.rc2590608257@nixpkgs.nixlore.dev>
+References: <460845@nixpkgs.nixlore.dev> <460845.rc2590608257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460845#pullrequestreview-3487369201
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460845#discussion_r2596494220
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only a partial review, I won't have time to finish it today.
+> diff --git a/pkgs/development/compilers/microhs/boot.nix b/pkgs/development/compilers/microhs/boot.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    mkdir -p "$out/bin" "$out/share/microhs-hugs"
+> +    cp -r . "$out/share/microhs-hugs/src"
+> +
+> +    {
+> +      printf ${lib.escapeShellArg ''
+> +        #!${runtimeShell}
+> +        s='%s/share/microhs-hugs/src'
+> +        exec ${hugs}/bin/runhugs "+P$s/hugs:$s/src:$s/paths:{Hugs}/packages/*:hugs/obj" -98 +o +w -h100m "$s/hugs/Main.hs" "$@"
+
+I meant to build a mhs binary using hugs rather than interpreting it.
