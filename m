@@ -1,23 +1,71 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "nikh-str" <nikh-str@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: droidcam-obs: plugin doesn't load because of libvacodec version too high
-Date: Sun, 07 Dec 2025 22:47:31 +0000
-Message-ID: <468755.c3623668865@nixpkgs.nixlore.dev>
-In-Reply-To: <468755@nixpkgs.nixlore.dev>
-References: <468755@nixpkgs.nixlore.dev>
+Subject: Brave: no profiles feature
+Date: Sun, 07 Dec 2025 22:48:05 +0000
+Message-ID: <468815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468755#issuecomment-3623668865
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468815
+X-GitHub-Login: nikh-str
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a couple suggestions (in no particular order):
+### Nixpkgs version
 
-1) Poke upstream and let them know about the problem
-2) Patch out the conflict (if its possible somehow)
-3) Local override in the derivation
+- Stable (25.11)
 
-Ideally carrying a local override should be avoided, since it's easy to forget about, but in this case there may not really be an option. If you do go down this route, I guess just tack a "TODO: remove when ... happens" so that it doesn't stick around for too long.
+### Describe the bug
 
-If there's multiple apps that break from having too new of libvacodec, maybe we could re-introduce the old derivation for migration purposes, keeping both old and new versions together.
+Brave browser does not include the profiles feature (top right on the toolbar). Same version on Arch includes it.
+
+### Steps to reproduce
+
+Open brave browser. No profiles button on the top right of the toolbar.
+
+### Expected behaviour
+
+right before the three lines settings button, there should be a Brave profiles button.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.60, NixOS, 25.11 (Xantusia), 25.11.941.c97c47f2bac4`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/468815
