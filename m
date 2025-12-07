@@ -1,17 +1,15 @@
-From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacsPackages.manualPackages: update on 2025-12-06
-Date: Sun, 07 Dec 2025 10:08:24 +0000
-Message-ID: <468382.r3549201717@nixpkgs.nixlore.dev>
-In-Reply-To: <468382@nixpkgs.nixlore.dev>
-References: <468382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdevelop: 5.5.247 -> 5.6.249
+Date: Sun, 07 Dec 2025 10:12:09 +0000
+Message-ID: <468257.merged.1765102329@nixpkgs.nixlore.dev>
+In-Reply-To: <468257@nixpkgs.nixlore.dev>
+References: <468257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468382#pullrequestreview-3549201717
-X-GitHub-Login: abhisheksingh0x558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468257
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: abhisheksingh0x558 <abhisheksingh0x558@users.noreply.github.com>
+Merged into master as a94a1864769e7bf4ffe621284927b5b86b1886e1.
