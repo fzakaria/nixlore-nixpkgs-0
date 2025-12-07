@@ -1,28 +1,21 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: nvidia application profile
-Date: Sun, 07 Dec 2025 10:42:34 +0000
-Message-ID: <468569.c3621904554@nixpkgs.nixlore.dev>
-In-Reply-To: <468569@nixpkgs.nixlore.dev>
-References: <468569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] apacheHttpd: 2.4.65 -> 2.4.66
+Date: Sun, 07 Dec 2025 10:46:01 +0000
+Message-ID: <468649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468569#issuecomment-3621904554
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468649
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A similar issue occurred on my machine, not only for Wayland compositor, but also for all other programs (Electron, Paraview, etc). I used to have 4060 laptop GPU (with 8G VRAM). After I do something for about half an hour in Paraview, all VRAM was eaten then paraview crash. I also noticed the VRAM allocated by electron apps (e.g. Element) grow steadily over time.
+Bot-based backport to `release-25.05`, triggered by a label in #467875.
 
-I simply applied the rule to all programs, and then the issue was gone. I have not noticed any drawback.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```
-        environment.etc."nvidia/nvidia-application-profiles-rc.d/vram" =
-        {
-          source = inputs.pkgs.writeText "save-vram" (builtins.toJSON
-          {
-            rules = [{ pattern = { feature = "true"; matches = ""; }; profile = "save-vram"; }];
-            profiles = [{ name = "save-vram"; settings = [{ key = "GLVidHeapReuseRatio"; value = 0; }]; }];
-          });
-        };
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468649
+base-commit: 9393af3b506fc38ff805cef7baf912e97d1f4ed3
