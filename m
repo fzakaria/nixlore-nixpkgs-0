@@ -1,21 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] grafana-alloy: Add option to use LLD for linking
-Date: Sun, 07 Dec 2025 09:51:32 +0000
-Message-ID: <468643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-alloy: Add option to use LLD for linking
+Date: Sun, 07 Dec 2025 09:51:33 +0000
+Message-ID: <468643.patch.b6091fd153b1@nixpkgs.nixlore.dev>
+In-Reply-To: <468643@nixpkgs.nixlore.dev>
+References: <468643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468643/commits/b6091fd153b15a90c02817f512796f6e339f017f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467969.
+Use LLD by default on armv7. The BFD linker has issues linking this
+package on that platform.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 508b781f602fcc045b944072f27334607cb25116)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468643
-base-commit: 58084f9b658a9bf43639bb02be6e46057b6a2934
+ pkgs/by-name/gr/grafana-alloy/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+index 75bbce55ca3c..e928bd3b5977 100644
+--- a/pkgs/by-name/gr/grafana-alloy/package.nix
++++ b/pkgs/by-name/gr/grafana-alloy/package.nix
+@@ -13,6 +13,8 @@
+   nix-update-script,
+   installShellFiles,
+   testers,
++  lld,
++  useLLD ? stdenv.hostPlatform.isArmv7,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -34,7 +36,10 @@ buildGoModule (finalAttrs: {
+     yarn
+     nodejs
+     installShellFiles
+-  ];
++  ]
++  ++ lib.optionals useLLD [ lld ];
++
++  env = lib.optionalAttrs useLLD { NIX_CFLAGS_LINK = "-fuse-ld=lld"; };
+ 
+   ldflags =
+     let
