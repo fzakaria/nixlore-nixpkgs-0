@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distroshelf: 1.0.15 -> 1.3.0
-Date: Sun, 07 Dec 2025 13:42:52 +0000
-Message-ID: <468565.c3622068677@nixpkgs.nixlore.dev>
-In-Reply-To: <468565@nixpkgs.nixlore.dev>
-References: <468565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] zunit: workaround GitHub repo archive directory missing with forceFetchGit instead of deepClone
+Date: Sun, 07 Dec 2025 13:44:11 +0000
+Message-ID: <468679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468565#issuecomment-3622068677
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Terminal doesn't work: `Failed to spawn terminal: Failed to execute child process “distrobox”: Failed to execve: No such file or directory` even if I have distrobox in PATH.
+Bot-based backport to `release-25.05`, triggered by a label in #466576.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468679
+base-commit: c7464170204f0feaf84a398a981cc8426b0c7ba1
