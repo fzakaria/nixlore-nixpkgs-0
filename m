@@ -1,27 +1,17 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nph: 0.6.1 -> 0.6.2
-Date: Sun, 07 Dec 2025 22:51:16 +0000
-Message-ID: <468814.c3623678576@nixpkgs.nixlore.dev>
-In-Reply-To: <468814@nixpkgs.nixlore.dev>
-References: <468814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Crypto kernel modules cleanup
+Date: Sun, 07 Dec 2025 22:52:00 +0000
+Message-ID: <468804.r3549677614@nixpkgs.nixlore.dev>
+In-Reply-To: <468804@nixpkgs.nixlore.dev>
+References: <468804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468814#issuecomment-3623678576
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468804#pullrequestreview-3549677614
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468814`
-Commit: `e994a18418984c192bcfa010f1273190dde1584e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nph
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
