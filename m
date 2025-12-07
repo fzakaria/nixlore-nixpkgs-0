@@ -1,19 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: droidcam-obs: plugin doesn't load because of libvacodec version too high
-Date: Sun, 07 Dec 2025 21:06:08 +0000
-Message-ID: <468755.c3623366670@nixpkgs.nixlore.dev>
-In-Reply-To: <468755@nixpkgs.nixlore.dev>
-References: <468755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.6.2 -> 3.6.4
+Date: Sun, 07 Dec 2025 21:09:15 +0000
+Message-ID: <468744.merged.1765141755@nixpkgs.nixlore.dev>
+In-Reply-To: <468744@nixpkgs.nixlore.dev>
+References: <468744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468755#issuecomment-3623366670
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a little funny. I never guessed software in Nixpkgs would break because we ship libraries *too* up to date. Ha.
-
-That said I'm not sure how to approach this. I can downgrade the library version locally with an override but I also have no clue what the official policy is. Not to mention the maintenance burden of actually having to remember about the override. 
-
-Since I'm out of commission for the time being, I'll wait for someone with more experience to chime in. Sorry if I'm not able to respond to this issue in a timely manner.
+Merged into master as 25a97a2d5be99409596a5f56f678e1b7b7458b91.
