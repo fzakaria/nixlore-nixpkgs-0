@@ -1,13 +1,13 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.amazon-ion: include c_ext module
-Date: Sun, 07 Dec 2025 18:55:54 +0000
-Message-ID: <461391.rc2596518579@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 19:00:02 +0000
+Message-ID: <461391.rc2596521083@nixpkgs.nixlore.dev>
 In-Reply-To: <461391.rc2591101873@nixpkgs.nixlore.dev>
 References: <461391@nixpkgs.nixlore.dev> <461391.rc2591101873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461391#discussion_r2596518579
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461391#discussion_r2596521083
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-warn 'set(IONC_FULL_VERSION "''${CMAKE_PROJECT_VERSION}")' \
 > +                     'set(IONC_FULL_VERSION "v1.1.2-10-g6d4d")'
 
-Note that enabling `leaveDotGit` will allow to get rid of that version injection into `ion-c/cmake/VersionHeader.cmake`.
-And per [search](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20%22leaveDotGit%20%3D%20true%22&type=code) seems like there are already some packages relying on it.
+I guess in this case `leaveDotGit` is acceptable.
