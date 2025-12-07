@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.leanblueprint: 0.0.18 -> 0.0.19
-Date: Sun, 07 Dec 2025 15:10:26 +0000
-Message-ID: <466113.merged.1765120226@nixpkgs.nixlore.dev>
-In-Reply-To: <466113@nixpkgs.nixlore.dev>
-References: <466113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plasma6: fix fingerprint unlocking
+Date: Sun, 07 Dec 2025 15:39:01 +0000
+Message-ID: <466094.c3622333900@nixpkgs.nixlore.dev>
+In-Reply-To: <466094@nixpkgs.nixlore.dev>
+References: <466094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466113
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466094#issuecomment-3622333900
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f71711bda7d674bf76649f9bd9d615965c1add5.
+Added the smartcard change, although I can't test it.
