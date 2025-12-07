@@ -1,33 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/44] linux_5_10: 5.10.246 -> 5.10.247
-Date: Sun, 07 Dec 2025 02:40:10 +0000
-Message-ID: <468593.patch.c3ae36deb3d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/44] python3Packages.ptpython: 3.0.30 -> 3.0.32 (#464045)
+Date: Sun, 07 Dec 2025 02:40:11 +0000
+Message-ID: <468593.patch.f51898d75009@nixpkgs.nixlore.dev>
 In-Reply-To: <468593@nixpkgs.nixlore.dev>
 References: <468593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468593/commits/c3ae36deb3d3a5969b9d13ec26136d2495ba1fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468593/commits/f51898d75009fa93f92c85d82bd09b59ec9f76f2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 0fcbfa2e1147..1d10800b97de 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.246",
--        "hash": "sha256:0xd8r8qqgxh3zhqkl4a5plmgsycxrffhpc9q2rwhkp6jd717cszb",
-+        "version": "5.10.247",
-+        "hash": "sha256:037yv5lryfanpfbk3z60yfsx14nskgf386b6cfkbzn7wl5xvij3h",
-         "lts": true
-     },
-     "6.6": {
+[nixlore: commit f51898d75009fa93f92c85d82bd09b59ec9f76f2 is a merge and has no patch of its own.]
