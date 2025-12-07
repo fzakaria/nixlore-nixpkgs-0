@@ -1,19 +1,16 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiviewer-for-f1: modernize
-Date: Sun, 07 Dec 2025 21:28:58 +0000
-Message-ID: <468789.r3549616129@nixpkgs.nixlore.dev>
-In-Reply-To: <468789@nixpkgs.nixlore.dev>
-References: <468789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firewall-nftables: fix multicast ping
+Date: Sun, 07 Dec 2025 21:30:06 +0000
+Message-ID: <468790.c3623455984@nixpkgs.nixlore.dev>
+In-Reply-To: <468790@nixpkgs.nixlore.dev>
+References: <468790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468789#pullrequestreview-3549616129
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468790#issuecomment-3623455984
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thx for the PR!
-
-Reviewed-by: linuxmobile <linuxmobile@users.noreply.github.com>
+Note:
+`nixosTests.firewall-nftables` seems to be failing in hydra already: https://hydra.nixos.org/build/315656526/nixlog/1
