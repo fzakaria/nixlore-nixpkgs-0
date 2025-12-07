@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: 13.4.11 -> 13.7.0
-Date: Sun, 07 Dec 2025 06:10:56 +0000
-Message-ID: <468027.merged.1765087856@nixpkgs.nixlore.dev>
-In-Reply-To: <468027@nixpkgs.nixlore.dev>
-References: <468027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.mypyllant: init at 0.9.9
+Date: Sun, 07 Dec 2025 07:41:42 +0000
+Message-ID: <467747.rc2596139631@nixpkgs.nixlore.dev>
+In-Reply-To: <467747.rc2595312624@nixpkgs.nixlore.dev>
+References: <467747@nixpkgs.nixlore.dev> <467747.rc2595312624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468027
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747#discussion_r2596139631
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b4ba66e2036f0b8db241036295fb633fdfb43e0.
+> diff --git a/pkgs/development/python-modules/country-list/default.nix b/pkgs/development/python-modules/country-list/default.nix
+
+Oh, sorry, I totally missed the tests file. I made it work with `pytestCheckHook` now. :+1:
