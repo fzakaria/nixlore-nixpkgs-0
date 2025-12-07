@@ -1,77 +1,21 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.18.4 -> 0.19.4
-Date: Sun, 07 Dec 2025 23:09:06 +0000
-Message-ID: <468725.c3623719470@nixpkgs.nixlore.dev>
-In-Reply-To: <468725@nixpkgs.nixlore.dev>
-References: <468725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] cups: 2.4.15 -> 2.4.16
+Date: Sun, 07 Dec 2025 23:10:04 +0000
+Message-ID: <468819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468725#issuecomment-3623719470
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.05`, triggered by a label in #468507.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 468725`
-Commit: [`aa498c88bd4a1a329c0b3e6075dd07d5f557c9fb`](https://github.com/NixOS/nixpkgs/commit/aa498c88bd4a1a329c0b3e6075dd07d5f557c9fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa498c88bd4a1a329c0b3e6075dd07d5f557c9fb..pull/468725/head))
-Merge: [`81cad0ddcf7dbc879dad55ff246159fb6408febb`](https://github.com/NixOS/nixpkgs/commit/81cad0ddcf7dbc879dad55ff246159fb6408febb)
-
-Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/20011647341
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- gemini-cli-bin
-
----
-
-Error logs: `x86_64-darwin`
-
-gemini-cli-bin
-<pre>    at spawnSync (node:child_process:902:24)
-    at Object.execFileSync (node:child_process:945:15)
-    at systemArchitectureSync (file:///nix/store/lkwjrgq2ihlsrllib932gzlwna3iplha-gemini-cli-bin-0.19.4/bin/gemini:406460:34)
-    at is64bitSync (file:///nix/store/lkwjrgq2ihlsrllib932gzlwna3iplha-gemini-cli-bin-0.19.4/bin/gemini:406486:32)
-    at file:///nix/store/lkwjrgq2ihlsrllib932gzlwna3iplha-gemini-cli-bin-0.19.4/bin/gemini:406491:20 {
-  errno: -2,
-  code: &#x27;ENOENT&#x27;,
-  syscall: &#x27;spawnSync sysctl&#x27;,
-  path: &#x27;sysctl&#x27;,
-  spawnargs: [ &#x27;-inq&#x27;, &#x27;sysctl.proc_translated&#x27; ],
-  error: [Circular *1],
-  status: null,
-  signal: null,
-  output: null,
-  pid: 0,
-  stdout: undefined,
-  stderr: undefined
-}
-
-Node.js v22.21.1</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
+GitHub: https://github.com/NixOS/nixpkgs/pull/468819
+base-commit: c1829c5e7378af78ba386202706fc348f0fd451b
