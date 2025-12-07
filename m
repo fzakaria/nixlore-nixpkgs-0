@@ -1,17 +1,28 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "ChandlerSwift" <ChandlerSwift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.51.0 -> 4.53.0
-Date: Sun, 07 Dec 2025 01:56:54 +0000
-Message-ID: <468546.r3548667449@nixpkgs.nixlore.dev>
-In-Reply-To: <468546@nixpkgs.nixlore.dev>
-References: <468546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.58.5 -> 0.59.0
+Date: Sun, 07 Dec 2025 02:00:23 +0000
+Message-ID: <468545.c3621483584@nixpkgs.nixlore.dev>
+In-Reply-To: <468545@nixpkgs.nixlore.dev>
+References: <468545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468546#pullrequestreview-3548667449
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468545#issuecomment-3621483584
+X-GitHub-Login: ChandlerSwift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ezrizhu <ezrizhu@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468545`
+Commit: `bba6fa435f90b2e28812197e71155953a1694b58`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- navidrome
+- nixpkgs-manual
