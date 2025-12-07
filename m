@@ -1,39 +1,15 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ifstate: 2.2.2 -> 2.2.3
-Date: Sun, 07 Dec 2025 14:28:40 +0000
-Message-ID: <468692.patch.3c990207bbca@nixpkgs.nixlore.dev>
-In-Reply-To: <468692@nixpkgs.nixlore.dev>
-References: <468692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distroshelf: 1.0.15 -> 1.3.0
+Date: Sun, 07 Dec 2025 14:30:02 +0000
+Message-ID: <468565.c3622224027@nixpkgs.nixlore.dev>
+In-Reply-To: <468565@nixpkgs.nixlore.dev>
+References: <468565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468692/commits/3c990207bbca84de559418da0dd76613a6505d97
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468565#issuecomment-3622224027
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c060930dd40611defd82bf4876fa70d7837dbed9)
----
- pkgs/by-name/if/ifstate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
-index e030cca79e49..467b0485346b 100644
---- a/pkgs/by-name/if/ifstate/package.nix
-+++ b/pkgs/by-name/if/ifstate/package.nix
-@@ -13,13 +13,13 @@
- }:
- 
- let
--  version = "2.2.2";
-+  version = "2.2.3";
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "liske";
-     repo = "ifstate";
-     tag = version;
--    hash = "sha256-p96wyvKDTckdUnPpZB2LS/c/d2OJA7iE+iH2QtvpVy4=";
-+    hash = "sha256-gDeMVnseOLBGpyyjE/L60ujp0LZGf3uzlKfPiQB4VHA=";
-   };
-   docs = stdenv.mkDerivation {
-     pname = "ifstate-docs";
+And for boxbuddy I have wrapped it with distrobox (by adding to `gappsWrapperArgs`, not creating another wrapper). You may run with `PATH=` to discover all hidden dependencies
