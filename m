@@ -1,29 +1,25 @@
-From: "milomc123" <milomc123@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] startup-disk: init at 0.1.5
+Subject: Re: [PATCH 0/1] nebula: add PKCS#11 support with passthru tests
 Date: Sun, 07 Dec 2025 11:36:29 +0000
-Message-ID: <468068.rc2596249818@nixpkgs.nixlore.dev>
-In-Reply-To: <468068.rc2596190029@nixpkgs.nixlore.dev>
-References: <468068@nixpkgs.nixlore.dev> <468068.rc2596190029@nixpkgs.nixlore.dev>
+Message-ID: <468346.c3621938603@nixpkgs.nixlore.dev>
+In-Reply-To: <468346@nixpkgs.nixlore.dev>
+References: <468346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468068#discussion_r2596249818
-X-GitHub-Login: milomc123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468346#issuecomment-3621938603
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/startup-disk/package.nix b/pkgs/by-name/st/startup-disk/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    tag = "${version}";
-> +    hash = "sha256-258whEX6hKqfrk2aII15tuFEuB7NQUCNLEmi3OCOWV4=";
-> +    domain = "gitlab.gnome.org";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    glib.dev
+I'm a bit unsure how to build this with withPkcs11=false?
 
-Ah okay, thank you for the explanation! 
+The following doesn't seem to work:
 
-The program fails to build when glib is only specified in buildInputs, does it make sense to specify in both buildInputs and nativeBuildInputs?
+```
+[nix-shell:~/git/NixOS/nixpkgs]$ nix-build -A nebula --arg withPkcs11 false
+/nix/store/vfflgmlczwd9gxpfax2apmjhij1iivsg-nebula-1.10.0
+
+[nix-shell:~/git/NixOS/nixpkgs]$ nix-build -A nebula --arg withPkcs11 true
+/nix/store/vfflgmlczwd9gxpfax2apmjhij1iivsg-nebula-1.10.0
+```
