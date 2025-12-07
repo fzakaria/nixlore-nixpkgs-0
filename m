@@ -1,19 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neowall: init at 0.4.2
-Date: Sun, 07 Dec 2025 18:54:28 +0000
-Message-ID: <468526.r3549497164@nixpkgs.nixlore.dev>
-In-Reply-To: <468526@nixpkgs.nixlore.dev>
-References: <468526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mitmproxy-macos: fix download hash
+Date: Sun, 07 Dec 2025 19:00:15 +0000
+Message-ID: <468492.rc2596521273@nixpkgs.nixlore.dev>
+In-Reply-To: <468492.rc2596303252@nixpkgs.nixlore.dev>
+References: <468492@nixpkgs.nixlore.dev> <468492.rc2596303252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468526#pullrequestreview-3549497164
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468492#discussion_r2596521273
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
 
-It would be nice to add versionCheckHook.
+Looks like it, based on the precompiled apps within.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Updated.
