@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 3.6.2 -> 3.6.4
-Date: Sun, 07 Dec 2025 18:08:46 +0000
-Message-ID: <468744.patch.4f3f54b7a9e5@nixpkgs.nixlore.dev>
-In-Reply-To: <468744@nixpkgs.nixlore.dev>
-References: <468744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferron: 1.3.5 -> 2.2.1
+Date: Sun, 07 Dec 2025 18:11:01 +0000
+Message-ID: <468729.c3622723560@nixpkgs.nixlore.dev>
+In-Reply-To: <468729@nixpkgs.nixlore.dev>
+References: <468729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468744/commits/4f3f54b7a9e5ac2da260494d8039049929a110ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468729#issuecomment-3622723560
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/traefik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index c3b9c8be510e..2ae0fd2ad55e 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGo124Module (finalAttrs: {
-   pname = "traefik";
--  version = "3.6.2";
-+  version = "3.6.4";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-waFed0xsEJb3C9ywTIoKnqUcrIgBc8/zq8XwoDTIF88=";
-+    hash = "sha256-gvKOQloDiRlBMxQ8x9eUSO6zs/IMdbHQsu4uwForrrY=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-JJCyr4aYqHOvXBMp/iSY6OPXxZGNwegx7mpGO6DFo9s=";
-+  vendorHash = "sha256-pK6KUXPnbHeCXS+DGoNIoCfoPkBqaMZwOLW8Y4F3eOI=";
- 
-   subPackages = [ "cmd/traefik" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468729`
+Commit: `5b86073b9709dcea0a04a5994e7fe06ccbca34c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ferron
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ferron
