@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copyparty: 1.19.20 -> 1.19.21 and stop nixpkgs-update
-Date: Sun, 07 Dec 2025 03:15:25 +0000
-Message-ID: <467658.merged.1765077325@nixpkgs.nixlore.dev>
-In-Reply-To: <467658@nixpkgs.nixlore.dev>
-References: <467658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.65 -> 2.4.66
+Date: Sun, 07 Dec 2025 03:56:27 +0000
+Message-ID: <467875.c3621565689@nixpkgs.nixlore.dev>
+In-Reply-To: <467875@nixpkgs.nixlore.dev>
+References: <467875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467658
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467875#issuecomment-3621565689
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acf413d71d65941dc17eab791f8f6bd792cd914c.
+Diff: https://github.com/apache/httpd/compare/2.4.65...2.4.66
+
+Most are docs update and small code refactor
