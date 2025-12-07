@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.glyphslib: 6.12.4 -> 6.12.5
-Date: Sun, 07 Dec 2025 02:30:32 +0000
-Message-ID: <468573.merged.1765074632@nixpkgs.nixlore.dev>
-In-Reply-To: <468573@nixpkgs.nixlore.dev>
-References: <468573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.05] kernel updates for 2025-12-06
+Date: Sun, 07 Dec 2025 02:39:03 +0000
+Message-ID: <468591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e97b68d7fb24f5db75b6da317098bdfa40abba.
+Bot-based backport to `release-25.05`, triggered by a label in #468543.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468591
+base-commit: 92fc67056bedab2dd42273f5bc152cc962fdd6fe
