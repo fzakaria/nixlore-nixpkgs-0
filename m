@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.json5: 0.12.0 -> 0.12.1
-Date: Wed, 03 Dec 2025 21:46:19 +0000
-Message-ID: <433485.merged.1764798379@nixpkgs.nixlore.dev>
-In-Reply-To: <433485@nixpkgs.nixlore.dev>
-References: <433485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter-grammars.tree-sitter-slint: init tree-sitter-slint
+Date: Sun, 07 Dec 2025 22:27:05 +0000
+Message-ID: <433440.c3623603065@nixpkgs.nixlore.dev>
+In-Reply-To: <433440@nixpkgs.nixlore.dev>
+References: <433440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433485
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433440#issuecomment-3623603065
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b286c1bb69ba714d977ecc4f297a52f86255689.
+nvim-treesitter packages a specific version in pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix . Is that not enough ?
