@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.42 -> 0.3.1
-Date: Sun, 07 Dec 2025 03:40:55 +0000
-Message-ID: <440520.c3621557484@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 04:04:54 +0000
+Message-ID: <440520.c3621570262@nixpkgs.nixlore.dev>
 In-Reply-To: <440520@nixpkgs.nixlore.dev>
 References: <440520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440520#issuecomment-3621557484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440520#issuecomment-3621570262
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
