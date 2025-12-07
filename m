@@ -1,15 +1,20 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_latest.xpadneo: fix build
-Date: Sun, 07 Dec 2025 21:42:04 +0000
-Message-ID: <468006.merged.1765143724@nixpkgs.nixlore.dev>
-In-Reply-To: <468006@nixpkgs.nixlore.dev>
-References: <468006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juce: 8.0.10 -> 8.0.11
+Date: Sun, 07 Dec 2025 22:22:16 +0000
+Message-ID: <467924.c3623589961@nixpkgs.nixlore.dev>
+In-Reply-To: <467924@nixpkgs.nixlore.dev>
+References: <467924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468006
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467924#issuecomment-3623589961
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8fb185537204dfe189c7e555fbd371d9a8dd105.
+I don't understand why this was merged when there are 2 packages failing to build.
+I just ran into these while upgrading my system, see: https://github.com/NixOS/nixpkgs/issues/468807
+
+Can we revert this commit until these two packages are fixed, please?
+
+Pinging maintainer of the affected packages: @l1npengtul @eljamm
