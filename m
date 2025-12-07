@@ -1,31 +1,51 @@
-From: "zendo" <linzway@qq.com>
+From: "42LoCo42" <42LoCo42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dippi: fix meta.mainProgram
-Date: Sun, 07 Dec 2025 08:56:54 +0000
-Message-ID: <468636.patch.21990ec3de23@nixpkgs.nixlore.dev>
-In-Reply-To: <468636@nixpkgs.nixlore.dev>
-References: <468636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusthound-ce: 2.4.4 -> 2.4.5
+Date: Sun, 07 Dec 2025 09:02:50 +0000
+Message-ID: <468580.c3621837921@nixpkgs.nixlore.dev>
+In-Reply-To: <468580@nixpkgs.nixlore.dev>
+References: <468580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468636/commits/21990ec3de234f90073655be5523c2594b4d2365
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468580#issuecomment-3621837921
+X-GitHub-Login: 42LoCo42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dippi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/dippi/package.nix b/pkgs/by-name/di/dippi/package.nix
-index 0f6dc82d5ed1..079a34d1c51e 100644
---- a/pkgs/by-name/di/dippi/package.nix
-+++ b/pkgs/by-name/di/dippi/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Calculate display info like DPI and aspect ratio";
-     homepage = "https://github.com/cassidyjames/dippi";
--    mainProgram = "com.github.cassidyjames.dippi";
-+    mainProgram = "com.cassidyjames.dippi";
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ zendo ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468580`
+Commit: [`fc2bf92badcdeba78f95f4e3dacd77e7aa8e17f2`](https://github.com/NixOS/nixpkgs/commit/fc2bf92badcdeba78f95f4e3dacd77e7aa8e17f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc2bf92badcdeba78f95f4e3dacd77e7aa8e17f2..pull/468580/head))
+Merge: [`b6df8f898b4483c02e35a4b0d476eb9da0e158ad`](https://github.com/NixOS/nixpkgs/commit/b6df8f898b4483c02e35a4b0d476eb9da0e158ad)
+
+Logs: https://github.com/42LoCo42/nixpkgs-review-gha/actions/runs/20001717169
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rusthound-ce
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rusthound-ce
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rusthound-ce
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rusthound-ce
