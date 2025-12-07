@@ -1,52 +1,62 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/31] freebsd.sys: backport a patch to fix a bad compiler macro
-Date: Sun, 07 Dec 2025 05:39:19 +0000
-Message-ID: <468621.patch.5a93df11fb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/31] freebsd.drm-kmod: split debug output
+Date: Sun, 07 Dec 2025 05:39:20 +0000
+Message-ID: <468621.patch.6f2ee4181e72@nixpkgs.nixlore.dev>
 In-Reply-To: <468621@nixpkgs.nixlore.dev>
 References: <468621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621/commits/5a93df11fb1af2119943acf96320c32ece442244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621/commits/6f2ee4181e72e90ddc828ad9104e19e06ee2bf8d
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../14.2/sysctl-funcname-backport.patch       | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/patches/14.2/sysctl-funcname-backport.patch
+ .../bsd/freebsd/pkgs/drm-kmod/package.nix          | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/patches/14.2/sysctl-funcname-backport.patch b/pkgs/os-specific/bsd/freebsd/patches/14.2/sysctl-funcname-backport.patch
-new file mode 100644
-index 000000000000..f39900e870b1
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/patches/14.2/sysctl-funcname-backport.patch
-@@ -0,0 +1,27 @@
-+commit faa845aab6113190ba8c75a171b2cca8673a6214
-+Author: Zhenlei Huang <zlei@FreeBSD.org>
-+Date:   Sun Jan 26 01:59:33 2025 +0800
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
+index fa2c60fbda78..3807b9f01c9b 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod/package.nix
+@@ -21,7 +21,7 @@ let
+ 
+   fetchOptions = (lib.importJSON ./versions.json).${branch};
+ in
+-mkDerivation {
++mkDerivation rec {
+   # this derivation is tricky; it is not an in-tree FreeBSD build but it is meant to be built
+   # at the same time as the in-tree FreeBSD code, so it expects the same environment. Therefore,
+   # it is appropriate to use the freebsd mkDerivation.
+@@ -31,6 +31,11 @@ mkDerivation {
+ 
+   src = fetchFromGitHub fetchOptions;
+ 
++  outputs = [
++    "out"
++    "debug"
++  ];
 +
-+    kern_sysctl: Fix printing function name in the re-use sysctl leaf warning
-+    
-+    The helper function sysctl_warn_reuse() is intended to print the name of
-+    the caller rather than that of itself.
-+    
-+    PR:     221853
-+    Fixes:  4ae2ade11426 Enhance debugibility of sysctl leaf re-use warnings
-+    MFC after:      3 days
-+    Differential Revision:  https://reviews.freebsd.org/D48645
+   extraNativeBuildInputs = [ xargs-j ];
+ 
+   hardeningDisable = [
+@@ -53,11 +58,18 @@ mkDerivation {
+   SYSDIR = "${sys.src}/sys";
+ 
+   KMODDIR = "${placeholder "out"}/kernel";
++  KERN_DEBUGDIR = "${placeholder "debug"}/lib/debug";
++  KERN_DEBUGDIR_KODIR = "${KERN_DEBUGDIR}/kernel";
++  KERN_DEBUGDIR_KMODDIR = "${KERN_DEBUGDIR}/kernel";
+ 
+   preBuild = ''
+     mkdir -p linuxkpi/dummy/include
+   '';
+ 
++  makeFlags = [
++    "DEBUG_FLAGS=-g"
++  ];
 +
-+diff --git a/sys/kern/kern_sysctl.c b/sys/kern/kern_sysctl.c
-+index 9d824fbd3cbd..da09aaed5558 100644
-+--- a/sys/kern/kern_sysctl.c
-++++ b/sys/kern/kern_sysctl.c
-+@@ -411,7 +411,7 @@ sysctl_warn_reuse(const char *func, struct sysctl_oid *leaf)
-+ 	(void)sbuf_new(&sb, buf, sizeof(buf), SBUF_FIXEDLEN | SBUF_INCLUDENUL);
-+ 	sbuf_set_drain(&sb, sbuf_printf_drain, NULL);
-+ 
-+-	sbuf_printf(&sb, "%s: can't re-use a leaf (", __func__);
-++	sbuf_printf(&sb, "%s: can't re-use a leaf (", func);
-+ 
-+ 	rc = sysctl_search_oid(nodes, leaf);
-+ 	if (rc > 0) {
+   meta = {
+     description = "Linux drm driver, ported to FreeBSD";
+     platforms = lib.platforms.freebsd;
