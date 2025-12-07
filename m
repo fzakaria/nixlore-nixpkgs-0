@@ -1,25 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "milomc123" <milomc123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: add PKCS#11 support with passthru tests
-Date: Sun, 07 Dec 2025 11:36:29 +0000
-Message-ID: <468346.c3621938603@nixpkgs.nixlore.dev>
-In-Reply-To: <468346@nixpkgs.nixlore.dev>
-References: <468346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] startup-disk: init at 0.1.5
+Date: Sun, 07 Dec 2025 11:41:02 +0000
+Message-ID: <468068.rc2596251775@nixpkgs.nixlore.dev>
+In-Reply-To: <468068.rc2596204027@nixpkgs.nixlore.dev>
+References: <468068@nixpkgs.nixlore.dev> <468068.rc2596204027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468346#issuecomment-3621938603
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468068#discussion_r2596251775
+X-GitHub-Login: milomc123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit unsure how to build this with withPkcs11=false?
+> diff --git a/pkgs/by-name/st/startup-disk/package.nix b/pkgs/by-name/st/startup-disk/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  '';
+> +
+> +  fixupPhase = ''
+> +    substituteInPlace $out/share/polkit-1/actions/org.startup_disk.StartupDisk.policy \
+> +      --replace-fail /usr $out
+> +
+> +    substituteInPlace $out/share/applications/org.startup_disk.StartupDisk.desktop \
+> +      --replace-fail "Exec=pkexec startup-disk" "Exec=pkexec $out/bin/startup-disk"
 
-The following doesn't seem to work:
-
-```
-[nix-shell:~/git/NixOS/nixpkgs]$ nix-build -A nebula --arg withPkcs11 false
-/nix/store/vfflgmlczwd9gxpfax2apmjhij1iivsg-nebula-1.10.0
-
-[nix-shell:~/git/NixOS/nixpkgs]$ nix-build -A nebula --arg withPkcs11 true
-/nix/store/vfflgmlczwd9gxpfax2apmjhij1iivsg-nebula-1.10.0
-```
+Done, I made the PolKit policy file point to `/run/current-system/sw/bin/startup-disk` instead of `$out/bin/startup-disk`, so it still picks it up when ran as `pkexec startup-disk`.
