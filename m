@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incus: incus-agent static builds with interpreter unusable on non-nix Linux VMs
-Date: Sun, 07 Dec 2025 14:25:12 +0000
-Message-ID: <468512.closed.1765117512@nixpkgs.nixlore.dev>
-In-Reply-To: <468512@nixpkgs.nixlore.dev>
-References: <468512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-acp: 0.5.1 -> 0.6.0
+Date: Sun, 07 Dec 2025 14:32:51 +0000
+Message-ID: <468278.r3549330240@nixpkgs.nixlore.dev>
+In-Reply-To: <468278@nixpkgs.nixlore.dev>
+References: <468278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468512
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468278#pullrequestreview-3549330240
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: tlvince <tlvince@users.noreply.github.com>
