@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyexploitdb: 0.3.3 -> 0.3.4
-Date: Sun, 07 Dec 2025 23:34:56 +0000
-Message-ID: <468829.patch.5d35d5c0322d@nixpkgs.nixlore.dev>
-In-Reply-To: <468829@nixpkgs.nixlore.dev>
-References: <468829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.18.4 -> 0.19.4
+Date: Sun, 07 Dec 2025 23:44:00 +0000
+Message-ID: <468725.r3549722192@nixpkgs.nixlore.dev>
+In-Reply-To: <468725@nixpkgs.nixlore.dev>
+References: <468725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468829/commits/5d35d5c0322d3b198a42588f7519cdfe8618fc81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468725#pullrequestreview-3549722192
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index 90345deeecf2..0dcc9fdd17f6 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyexploitdb";
--  version = "0.3.3";
-+  version = "0.3.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mGhMMXbiSCIXFfcMQuBdOFavqe025bStHnAy3q5gbBg=";
-+    hash = "sha256-62uayIMtvFWX0SYHT0jz18wsIiRp/R7D6DNhOsCbT3s=";
-   };
- 
-   build-system = [ setuptools ];
+`gemini-cli` fails to invoke `sysctl` on `x86_64-darwin`, which causes `nixpkgs-review` to fail.
+This is the same issue as #464246 and #465851, and we haven't received related reports since then.
+As this issue keeps recurring, I think we somehow got `sysctl` missing from the runtime dependencies on `x86_64-darwin`.
+Anyway, this auto-update PR itself is fine, so I'm approving.
+
+Reviewed-by: ljxfstorm <ljxfstorm@users.noreply.github.com>
