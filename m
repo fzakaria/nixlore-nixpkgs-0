@@ -1,15 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langfuse: 3.8.1 -> 3.10.5
-Date: Sat, 06 Dec 2025 21:04:04 +0000
-Message-ID: <460233.merged.1765055044@nixpkgs.nixlore.dev>
-In-Reply-To: <460233@nixpkgs.nixlore.dev>
-References: <460233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gate12: add build options, add mrtnvgr to maintainers
+Date: Sun, 07 Dec 2025 18:32:22 +0000
+Message-ID: <460260.rc2596505129@nixpkgs.nixlore.dev>
+In-Reply-To: <460260.patch.a6aeea504d55@nixpkgs.nixlore.dev>
+References: <460260@nixpkgs.nixlore.dev> <460260.patch.a6aeea504d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460233
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460260#discussion_r2596505129
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d03e11d95c0a73a80bd26535ba00f5600c01bd2.
+> diff --git a/pkgs/by-name/ga/gate12/package.nix b/pkgs/by-name/ga/gate12/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    "-lXcomposite"
+> +    "-lXcursor"
+> +    "-lXinerama"
+> +    "-lXrandr"
+> +    "-lXrender"
+> +    "-lXtst"
+> +    "-lXdmcp"
+> +  ];
+
+The package doesn’t build currently. Trim down to:
+
+```suggestion
+  NIX_LDFLAGS = [
+    "-lX11"
+    "-lXext"
+    "-lXcursor"
+    "-lXinerama"
+    "-lXrandr"
+  ];
+```
