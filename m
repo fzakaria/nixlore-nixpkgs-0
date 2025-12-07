@@ -1,17 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant-custom-components.mypyllant: init at 0.9.9
-Date: Sun, 07 Dec 2025 00:51:26 +0000
-Message-ID: <467747.rc2595749572@nixpkgs.nixlore.dev>
-In-Reply-To: <467747.rc2595312624@nixpkgs.nixlore.dev>
-References: <467747@nixpkgs.nixlore.dev> <467747.rc2595312624@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 00:52:11 +0000
+Message-ID: <467747.r3548620311@nixpkgs.nixlore.dev>
+In-Reply-To: <467747@nixpkgs.nixlore.dev>
+References: <467747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747#discussion_r2595749572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467747#pullrequestreview-3548620311
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/country-list/default.nix b/pkgs/development/python-modules/country-list/default.nix
-
-There is a file `tests.py`. Try `unittestCheckHook`.
+Changes requested.
