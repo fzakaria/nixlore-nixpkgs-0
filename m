@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.219.0 -> 0.220.0
-Date: Sun, 07 Dec 2025 09:46:16 +0000
-Message-ID: <468642.patch.1c1b73899e37@nixpkgs.nixlore.dev>
-In-Reply-To: <468642@nixpkgs.nixlore.dev>
-References: <468642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] grafana-alloy: Add option to use LLD for linking
+Date: Sun, 07 Dec 2025 09:51:32 +0000
+Message-ID: <468643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468642/commits/1c1b73899e37d6142e23d4cbeccfcd0b0c818a21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468643
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ek/eksctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #467969.
 
-diff --git a/pkgs/by-name/ek/eksctl/package.nix b/pkgs/by-name/ek/eksctl/package.nix
-index 8463d098e269..e9e0b527ca87 100644
---- a/pkgs/by-name/ek/eksctl/package.nix
-+++ b/pkgs/by-name/ek/eksctl/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.219.0";
-+  version = "0.220.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = "eksctl";
-     rev = version;
--    hash = "sha256-D8N1nR5hkY2JhngbxD86/m5+jMZwYiiBqlPs6dPBEgU=";
-+    hash = "sha256-yMzzbngCrYP4CXbpM12kiHr9Myb0NQyjiFnChJGv4Q0=";
-   };
- 
--  vendorHash = "sha256-NsNBn6kQbQN5FElPxhv806Z6dk5fzqH0wA77i1nBm3c=";
-+  vendorHash = "sha256-Bz4C+JyPZI+7LhmtUNyo/PJ+AkeGVQ+VrpHWnRqrIoE=";
- 
-   doCheck = false;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468643
+base-commit: 58084f9b658a9bf43639bb02be6e46057b6a2934
