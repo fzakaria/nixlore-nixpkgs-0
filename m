@@ -1,26 +1,31 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.config option having unintuitive merging semantic
-Date: Sun, 07 Dec 2025 13:57:40 +0000
-Message-ID: <468647.c3622115088@nixpkgs.nixlore.dev>
-In-Reply-To: <468647@nixpkgs.nixlore.dev>
-References: <468647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-manager-tui: 1.1.1 -> 1.2.0
+Date: Sun, 07 Dec 2025 14:00:53 +0000
+Message-ID: <468588.c3622130460@nixpkgs.nixlore.dev>
+In-Reply-To: <468588@nixpkgs.nixlore.dev>
+References: <468588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468647#issuecomment-3622115088
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468588#issuecomment-3622130460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixpkgs.config` is not subject to the normal merging lib.mkMerge semantic.
+@VuiMuich wants to merge this PR.
 
-Sure, revive and fix
-* #330753.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: VuiMuich is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: VuiMuich is a maintainer of all touched packages.
 
-Related:
-* #396595
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-> I would like to see this option being merged with `lib.types.functionTo lib.types.boolByOr`, so we merge these definitions point-wise returning true on any predicate satisfied
-
-covered by
-* #197325
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
