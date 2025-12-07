@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ty: 0.0.1-alpha.31 -> 0.0.1-alpha.32
-Date: Sun, 07 Dec 2025 13:00:11 +0000
-Message-ID: <468568.merged.1765112411@nixpkgs.nixlore.dev>
-In-Reply-To: <468568@nixpkgs.nixlore.dev>
-References: <468568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/open-webui: fix env configuration url
+Date: Sun, 07 Dec 2025 13:00:15 +0000
+Message-ID: <468663.merged.1765112415@nixpkgs.nixlore.dev>
+In-Reply-To: <468663@nixpkgs.nixlore.dev>
+References: <468663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468568
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468663
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57993b100b0485c9966dcb935e470587492d5bef.
+Merged into release-25.05 as 867a9313bc258ce731a9bc6f587636d9f56686f0.
