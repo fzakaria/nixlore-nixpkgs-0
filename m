@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smtpdfix: 0.5.2 -> 0.5.3
-Date: Sun, 07 Dec 2025 00:41:27 +0000
-Message-ID: <464797.merged.1765068087@nixpkgs.nixlore.dev>
-In-Reply-To: <464797@nixpkgs.nixlore.dev>
-References: <464797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomad_1_11: init at 1.11.0, nomad: remove obsolete patch
+Date: Sun, 07 Dec 2025 01:24:05 +0000
+Message-ID: <465049.r3548654673@nixpkgs.nixlore.dev>
+In-Reply-To: <465049@nixpkgs.nixlore.dev>
+References: <465049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465049#pullrequestreview-3548654673
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c269e881f78f5b16a091227b8ea5d3ee32a4ec2.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
