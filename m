@@ -1,15 +1,121 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.test-results-parser: 0.5.4 -> 0.6.1
-Date: Sat, 06 Dec 2025 23:08:14 +0000
-Message-ID: <462484.merged.1765062494@nixpkgs.nixlore.dev>
-In-Reply-To: <462484@nixpkgs.nixlore.dev>
-References: <462484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.param: 2.3.1 -> 2.3.3b0
+Date: Sun, 07 Dec 2025 00:17:33 +0000
+Message-ID: <462538.c3621403622@nixpkgs.nixlore.dev>
+In-Reply-To: <462538@nixpkgs.nixlore.dev>
+References: <462538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462538#issuecomment-3621403622
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20e581785e78fa5a1731682ac550f6ec8bdb6c88.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462538`
+Commit: `d9e2080002c79dc8aadfb825b859071bfae1e63d`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.datashader
+- python312Packages.datashader.dist
+- python313Packages.datashader
+- python313Packages.datashader.dist
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.colorcet
+- python312Packages.colorcet.dist
+- python312Packages.holoviews
+- python312Packages.holoviews.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.intake
+- python312Packages.intake.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python312Packages.nbsmoke
+- python312Packages.nbsmoke.dist
+- python312Packages.panel
+- python312Packages.panel.dist
+- python312Packages.param
+- python312Packages.param.dist
+- python312Packages.pyct
+- python312Packages.pyct.dist
+- python312Packages.pyviz-comms
+- python312Packages.pyviz-comms.dist
+- python313Packages.colorcet
+- python313Packages.colorcet.dist
+- python313Packages.holoviews
+- python313Packages.holoviews.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.nbsmoke
+- python313Packages.nbsmoke.dist
+- python313Packages.panel
+- python313Packages.panel.dist
+- python313Packages.param
+- python313Packages.param.dist
+- python313Packages.pyct
+- python313Packages.pyct.dist
+- python313Packages.pyviz-comms
+- python313Packages.pyviz-comms.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.datashader
+<pre>ERROR datashader/datashape/typesets.py::datashader.datashape.typesets.supertype - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_nested - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_dim - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.dshape - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.dshapes - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_function[(int32, int32) -&gt; int64-contains1] - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/typesets.py::datashader.datashape.typesets.matches_typeset - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.cat_dshapes - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_datashape_measure - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_tuple - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.has_ellipsis - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_timedelta - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/reductions.py::datashader.reductions.summary - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/validation.py::datashader.datashape.validation.validate - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/resampling.py::datashader.resampling.infer_interval_breaks - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.has_var_dim - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/reductions.py::datashader.reductions.where - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/utils.py::datashader.utils.isreal - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/utils.py::datashader.utils.isrealfloat - FutureWarning: param.version.Version has been deprecated and will be remove...
+======================= 11 skipped, 486 errors in 24.00s =======================</pre>
+
+python313Packages.datashader
+<pre>ERROR datashader/datashape/util/tests/test_testing.py::test_nested - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_function[(int32, int32) -&gt; int64-contains1] - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_datashape_measure - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_function[(int32, int64) -&gt; int32-contains2] - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/typesets.py::datashader.datashape.typesets.supertype - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/typesets.py::datashader.datashape.typesets.maxtype - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.has_ellipsis - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_dim - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.has_var_dim - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/tests/test_testing.py::test_record - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/reductions.py::datashader.reductions.where - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/reductions.py::datashader.reductions.summary - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.dshapes - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.dshape - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/resampling.py::datashader.resampling.infer_interval_breaks - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/util/__init__.py::datashader.datashape.util.cat_dshapes - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/utils.py::datashader.utils.isreal - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/utils.py::datashader.utils.isrealfloat - FutureWarning: param.version.Version has been deprecated and will be remove...
+ERROR datashader/datashape/validation.py::datashader.datashape.validation.validate - FutureWarning: param.version.Version has been deprecated and will be remove...
+======================= 11 skipped, 486 errors in 23.51s =======================</pre>
