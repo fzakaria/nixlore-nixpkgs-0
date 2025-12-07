@@ -1,15 +1,25 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] cbmp: regenerate lockfile
-Date: Sun, 07 Dec 2025 19:45:50 +0000
-Message-ID: <468759.merged.1765136750@nixpkgs.nixlore.dev>
-In-Reply-To: <468759@nixpkgs.nixlore.dev>
-References: <468759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: patch python shebangs for `xfs_scrub_all` and `xfs_protofile`
+Date: Sun, 07 Dec 2025 19:47:24 +0000
+Message-ID: <468758.rc2596552672@nixpkgs.nixlore.dev>
+In-Reply-To: <468758.patch.b40e85fd42ae@nixpkgs.nixlore.dev>
+References: <468758@nixpkgs.nixlore.dev> <468758.patch.b40e85fd42ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468759
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468758#discussion_r2596552672
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 875a6ee9e533ca31f03cb5d0ee809f006204a4d9.
+> diff --git a/pkgs/by-name/xf/xfsprogs/package.nix b/pkgs/by-name/xf/xfsprogs/package.nix
+> @@ -79,6 +82,10 @@ stdenv.mkDerivation rec {
+>    # FIXME: forbidden rpath
+>    postInstall = ''
+>      find . -type d -name .libs | xargs rm -rf
+> +
+> +    substituteInPlace $bin/sbin/{xfs_scrub_all,xfs_protofile} \
+> +      --replace-fail '#!/usr/bin/python3' '#!/usr/bin/env python3'
+> +    wrapPythonProgramsIn "$bin/sbin" "$out $pythonPath"
+
+Why not put `python3.withPackages (ps: [ ps.dbus-python ])` in `buildInputs` instead?
