@@ -1,19 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.0.59 -> 2.0.61
-Date: Sun, 07 Dec 2025 15:30:04 +0000
-Message-ID: <468505.r3549361045@nixpkgs.nixlore.dev>
-In-Reply-To: <468505@nixpkgs.nixlore.dev>
-References: <468505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: add PKCS#11 support with passthru tests
+Date: Sun, 07 Dec 2025 15:31:26 +0000
+Message-ID: <468346.merged.1765121486@nixpkgs.nixlore.dev>
+In-Reply-To: <468346@nixpkgs.nixlore.dev>
+References: <468346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468505#pullrequestreview-3549361045
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468346
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+Merged into master as 96dd20689f14af3ddfd3af8810112b6d3bfb632b.
