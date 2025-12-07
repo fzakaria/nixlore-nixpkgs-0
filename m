@@ -1,55 +1,19 @@
 From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] claude-code: 2.0.59 -> 2.0.61
-Date: Sun, 07 Dec 2025 15:30:03 +0000
-Message-ID: <468505.c3622326383@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 15:30:04 +0000
+Message-ID: <468505.r3549361045@nixpkgs.nixlore.dev>
 In-Reply-To: <468505@nixpkgs.nixlore.dev>
 References: <468505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468505#issuecomment-3622326383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468505#pullrequestreview-3549361045
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 468505`
-Commit: [`7ca4f5060b247dc32aa72b1a4b69304160a1064c`](https://github.com/NixOS/nixpkgs/commit/7ca4f5060b247dc32aa72b1a4b69304160a1064c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ca4f5060b247dc32aa72b1a4b69304160a1064c..pull/468505/head))
-Merge: [`50e910935c3a88b747abed6b23bfc7530f2a37e3`](https://github.com/NixOS/nixpkgs/commit/50e910935c3a88b747abed6b23bfc7530f2a37e3)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/20006296404
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
