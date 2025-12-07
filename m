@@ -1,95 +1,54 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift: fix build with gcc15
-Date: Sun, 07 Dec 2025 21:34:21 +0000
-Message-ID: <468796.patch.649c69d226d2@nixpkgs.nixlore.dev>
-In-Reply-To: <468796@nixpkgs.nixlore.dev>
-References: <468796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.py-machineid: 0.8.1 -> 1.0.0
+Date: Sun, 07 Dec 2025 21:34:47 +0000
+Message-ID: <468797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468796/commits/649c69d226d274e861b21ea5777071e9c2483b5a
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468797
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patches from merged upstream commits:
-https://github.com/llvm/llvm-project/commit/7e44305041d96b064c197216b931ae3917a34ac1
-https://github.com/llvm/llvm-project/commit/7abf44069aec61eee147ca67a6333fc34583b524
-(does not apply with `fetchpatch`)
-https://github.com/swiftlang/swift/commit/a5c727125e952839c373fe47e9f9e359db3d4d38
 
-Fixes build failure with gcc15:
-```
-/build/src/llvm-project/llvm/include/llvm/ADT/SmallVector.h:109:62:
-error: use of undeclared identifier 'uint64_t'
-  109 |     std::conditional_t<sizeof(T) < 4 && sizeof(void *) >= 8, uint64_t,
-      |                                                              ^~~~~~~~
-...
-/build/src/llvm-project/llvm/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h:86:50:
-error: unknown type name 'uint64_t'
-   86 |                               int MemoryOperand, uint64_t TSFlags);
-      |                                                  ^
-...
-/build/src/swift/stdlib/include/llvm/ADT/SmallVector.h:93:69:
-error: use of undeclared identifier 'uint64_t'
-    typename std::conditional<sizeof(T) < 4 && sizeof(void *) >= 8, uint64_t,                                                                    ^
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../compilers/swift/compiler/default.nix      | 19 +++++++++++++++++++
- .../llvm-X86MCTargetDesc-add-cstdint.patch    | 17 +++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/compilers/swift/compiler/patches/llvm-X86MCTargetDesc-add-cstdint.patch
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 5bb32d8496cd..3dc17129d877 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -418,6 +418,25 @@ stdenv.mkDerivation {
-     patchShebangs .
- 
-     ${lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+      patch -p1 -d llvm-project/llvm -i ${
-+        # Fix build with gcc15
-+        fetchpatch {
-+          name = "llvm-SmallVector-add-cstdint.patch";
-+          url = "https://github.com/llvm/llvm-project/commit/7e44305041d96b064c197216b931ae3917a34ac1.patch";
-+          stripLen = 1;
-+          hash = "sha256-1htuzsaPHbYgravGc1vrR8sqpQ/NSQ8PUZeAU8ucCFk=";
-+        }
-+      }
-+      patch -p1 -d llvm-project/llvm -i ${./patches/llvm-X86MCTargetDesc-add-cstdint.patch}
-+      patch -p1 -d swift -i ${
-+        fetchpatch {
-+          name = "swift-SmallVector-add-cstdint.patch";
-+          url = "https://github.com/swiftlang/swift/commit/a5c727125e952839c373fe47e9f9e359db3d4d38.patch";
-+          hash = "sha256-DC+Z0JAO6BQXylbpJq7viKYOAhW8X5oxaqhEQ6CxAXk=";
-+          includes = [ "stdlib/include/llvm/ADT/SmallVector.h" ];
-+        }
-+      }
-+
-       patch -p1 -d swift-corelibs-libdispatch -i ${
-         # Fix the build with modern Clang.
-         fetchpatch {
-diff --git a/pkgs/development/compilers/swift/compiler/patches/llvm-X86MCTargetDesc-add-cstdint.patch b/pkgs/development/compilers/swift/compiler/patches/llvm-X86MCTargetDesc-add-cstdint.patch
-new file mode 100644
-index 000000000000..fac76b401e91
---- /dev/null
-+++ b/pkgs/development/compilers/swift/compiler/patches/llvm-X86MCTargetDesc-add-cstdint.patch
-@@ -0,0 +1,17 @@
-+Rebase of:
-+https://github.com/llvm/llvm-project/commit/7abf44069aec61eee147ca67a6333fc34583b524
-+
-+---
-+ lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h b/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h
-+index e166b68668d9b..0e0e13e896aea 100644
-+--- a/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h
-++++ b/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h
-+@@ -14,6 +14,7 @@
-+ #define LLVM_LIB_TARGET_X86_MCTARGETDESC_X86MCTARGETDESC_H
-+ 
-++#include <cstdint>
-+ #include <memory>
-+ #include <string>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468797
+base-commit: b8c2d8daeedfd65dd7375d8f7bbcb6d8e13e9f78
