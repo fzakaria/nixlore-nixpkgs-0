@@ -1,21 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Xinyao Zhang" <zhangxy_2023@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] networkmanager-ssh: init at 1.4.2
-Date: Sun, 07 Dec 2025 14:52:22 +0000
-Message-ID: <468695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zhangxy
+Date: Sun, 07 Dec 2025 14:52:23 +0000
+Message-ID: <468695.patch.288ab0fe5026@nixpkgs.nixlore.dev>
+In-Reply-To: <468695@nixpkgs.nixlore.dev>
+References: <468695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468695/commits/288ab0fe50261a84d91bf0146c59c73731b1662d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #465634.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f00421fbe78d6fbd5c2ce23e28f687a1a0753818)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468695
-base-commit: 95c4432bdbb1629cfa2af91068b84fe74fe9da80
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c0b2b64a0dcf..13084fc1972c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29305,6 +29305,12 @@
+     github = "Zhaith-Izaliel";
+     githubId = 39216756;
+   };
++  zhangxy = {
++    email = "zhangxy_2023@163.com";
++    github = "zhangxy-2023";
++    githubId = 246511921;
++    name = "Xinyao Zhang";
++  };
+   zhaofengli = {
+     email = "hello@zhaofeng.li";
+     matrix = "@zhaofeng:zhaofeng.li";
