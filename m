@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.50.2_=E2=86=92_2.50.3?=
-Date: Sun, 07 Dec 2025 10:24:53 +0000
-Message-ID: <468127.c3621893521@nixpkgs.nixlore.dev>
-In-Reply-To: <468127@nixpkgs.nixlore.dev>
-References: <468127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: invoke `nvidia-container-toolkit-cdi-generator` in non-blocking mode
+Date: Sun, 07 Dec 2025 10:27:19 +0000
+Message-ID: <468385.r3549208655@nixpkgs.nixlore.dev>
+In-Reply-To: <468385@nixpkgs.nixlore.dev>
+References: <468385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468127#issuecomment-3621893521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468385#pullrequestreview-3549208655
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468646
+Approved.
+
+LGTM!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
