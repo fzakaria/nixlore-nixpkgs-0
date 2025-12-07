@@ -1,58 +1,27 @@
-From: "psychomario" <psychomario@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incus: incus-agent static builds with interpreter unusable on non-nix Linux VMs
-Date: Sun, 07 Dec 2025 13:00:41 +0000
-Message-ID: <468512.c3622001682@nixpkgs.nixlore.dev>
-In-Reply-To: <468512@nixpkgs.nixlore.dev>
-References: <468512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: init at 0.4.2
+Date: Sun, 07 Dec 2025 13:07:47 +0000
+Message-ID: <468526.rc2596297028@nixpkgs.nixlore.dev>
+In-Reply-To: <468526.patch.c7d0ac1d83e4@nixpkgs.nixlore.dev>
+References: <468526@nixpkgs.nixlore.dev> <468526.patch.c7d0ac1d83e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468512#issuecomment-3622001682
-X-GitHub-Login: psychomario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468526#discussion_r2596297028
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upon further investigation I've got to the following, which uses musl-gcc for native Linux targets, while leaving Windows targets unchanged. I've confirmed this outputs ET_EXEC binaries which work fine in a variety of Incus VM types (success on Alpine, Ubuntu & NixOS).
+> diff --git a/pkgs/by-name/ne/neowall/package.nix b/pkgs/by-name/ne/neowall/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    tag = "v${finallAttrs.version}";
+> +    hash = "sha256-q/M79ol4l4YIsewP50/6I2C5zKmF1Bc4mgIC896qxPY=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    wayland-scanner
+> +    installShellFiles
 
-However, this method does not work for compiling i686 Linux targets, I think this would need proper cross compiling.
-
-```
-  incuspatched = pkgs.incus.overrideAttrs (
-    final: prev: {
-      nativeBuildInputs = prev.nativeBuildInputs ++ [ pkgs.musl.dev ];
-      postBuild =
-        builtins.replaceStrings
-          [
-            ''
-              build_incus_agent() {
-                GOOS="$1" GOARCH="$2" CGO_ENABLED=0 \
-                go build -ldflags="-s" -tags=agent,netgo \
-                  -o "$out/share/agent/incus-agent.$1.$3" ./cmd/incus-agent
-              }
-            ''
-            ''build_incus_agent linux   386    i686''
-          ]
-          [
-            ''
-              build_incus_agent_windows() {
-                GOOS="$1" GOARCH="$2" CGO_ENABLED=0 \
-                go build -ldflags="-s" -tags=agent,netgo \
-                  -o "$out/share/agent/incus-agent.$1.$3" ./cmd/incus-agent
-              }
-              build_incus_agent_linux() {
-                CC=musl-gcc \
-                GOOS="$1" GOARCH="$2" \
-                go build -tags=agent,netgo \
-                  -ldflags '-s -linkmode external -extldflags "-static"' \
-                  -o "$out/share/agent/incus-agent.$1.$3" ./cmd/incus-agent
-              }
-              build_incus_agent() {
-                build_incus_agent_$1 $@
-              }
-            ''
-            ''''
-          ]
-          prev.postBuild;
-    }
-  );
-```
+You didn't use it
