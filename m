@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchard: 0.45.0 -> 0.46.0
-Date: Sun, 07 Dec 2025 02:16:34 +0000
-Message-ID: <467998.merged.1765073794@nixpkgs.nixlore.dev>
-In-Reply-To: <467998@nixpkgs.nixlore.dev>
-References: <467998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] copyparty: 1.19.20 -> 1.19.21 and stop nixpkgs-update
+Date: Sun, 07 Dec 2025 03:15:25 +0000
+Message-ID: <467658.merged.1765077325@nixpkgs.nixlore.dev>
+In-Reply-To: <467658@nixpkgs.nixlore.dev>
+References: <467658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467998
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467658
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6ea7a15a29f4d9946032e738911d83b4ab60fb9.
+Merged into master as acf413d71d65941dc17eab791f8f6bd792cd914c.
