@@ -1,27 +1,33 @@
-From: "wenbin-liu" <wenbin-liu@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add packages for seadrive-fuse, seadrive-gui
-Date: Sun, 07 Dec 2025 12:53:17 +0000
-Message-ID: <468353.rc2596288814@nixpkgs.nixlore.dev>
-In-Reply-To: <468353.rc2596185652@nixpkgs.nixlore.dev>
-References: <468353@nixpkgs.nixlore.dev> <468353.rc2596185652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2025.10.1 -> 2025.12.0
+Date: Sun, 07 Dec 2025 12:59:53 +0000
+Message-ID: <468497.r3549267248@nixpkgs.nixlore.dev>
+In-Reply-To: <468497@nixpkgs.nixlore.dev>
+References: <468497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468353#discussion_r2596288814
-X-GitHub-Login: wenbin-liu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468497#pullrequestreview-3549267248
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seadrive-fuse/package.nix b/pkgs/by-name/se/seadrive-fuse/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    libuuid
-> +    sqlite
-> +    libsearpc
-> +    libevent
-> +    curl
-> +  ];
-> +
-> +  meta = {
+Approved.
 
-Done
+Tested basic functionality locally
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468497`
+Commit: `fde7343fda71195108b79b3e390027a32e6a7d8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ultrastardx
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
