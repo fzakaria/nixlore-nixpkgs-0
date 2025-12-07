@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "danberdev" <danberdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpine-make-rootfs: 0.7.2 -> 0.8.1
-Date: Sun, 07 Dec 2025 23:57:56 +0000
-Message-ID: <468279.merged.1765151876@nixpkgs.nixlore.dev>
-In-Reply-To: <468279@nixpkgs.nixlore.dev>
-References: <468279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hp-unified-linux-driver: init at 1.00.39.12_00.15
+Date: Sun, 07 Dec 2025 23:58:43 +0000
+Message-ID: <468537.rc2596720471@nixpkgs.nixlore.dev>
+In-Reply-To: <468537.rc2596204840@nixpkgs.nixlore.dev>
+References: <468537@nixpkgs.nixlore.dev> <468537.rc2596204840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468279
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468537#discussion_r2596720471
+X-GitHub-Login: danberdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55e54fc23875879180243d1508757a941d393464.
+> diff --git a/pkgs/by-name/hp/hp-unified-linux-driver/package.nix b/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +  fetchurl,
+> +  patchPpdFilesHook,
+> +  patchelfUnstable,
+> +}:
+> +
+> +let
+> +  version = "1.00.39.12_00.15";
+> +  installationPath = if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64" else "i386";
+
+Thanks a lot for your thoughtful comments and all the help with improving this derivation :)!
