@@ -1,35 +1,34 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.amazon-ion: include c_ext module
-Date: Sun, 07 Dec 2025 21:08:35 +0000
-Message-ID: <461391.rc2596606328@nixpkgs.nixlore.dev>
-In-Reply-To: <461391.rc2596589422@nixpkgs.nixlore.dev>
-References: <461391@nixpkgs.nixlore.dev> <461391.rc2596589422@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 21:40:29 +0000
+Message-ID: <461391.c3623480563@nixpkgs.nixlore.dev>
+In-Reply-To: <461391@nixpkgs.nixlore.dev>
+References: <461391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461391#discussion_r2596606328
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461391#issuecomment-3623480563
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-> @@ -23,15 +26,46 @@ buildPythonPackage rec {
-> [...]
-> +    substituteInPlace install.py \
-> +      --replace-fail "check_call(['git'" "check_call(['true'"
->    '';
->  
-> -  build-system = [ setuptools ];
-> +  build-system = [
-> +    setuptools
-> +    cmake
+## `nixpkgs-review` result
 
-~~I'll use `pkgs.cmake` since it is only referenced once.~~
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-After getting confused with https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/cmake/default.nix#L5-L10
+Command: `nixpkgs-review pr 461391`
+Commit: `98f52f7bad3b7300922bc701d3e411c32f54e95e`
 
-Where I expect infinite recursion now I understand that `python-packages.nix` wasn't a typo. So that's how it manage to work
+---
+### `x86_64-linux`
 
-https://github.com/NixOS/nixpkgs/blob/f671268ba4032c5cb35e092396816728ff5fb244/pkgs/top-level/python-packages.nix#L2807
+  :x: 8 packages failed to build:
 
-I'll assume that reason why this is preferred over just adding `pkgs` to input attreset is to keep list of dependencies in that attreset. Using  `pkgs` might get expanded all over the derivation and that makes reasoning about dependencies harder.
+- python312Packages.amazon-ion
+- python312Packages.amazon-ion.dist
+- python312Packages.kestra
+- python312Packages.kestra.dist
+- python313Packages.amazon-ion
+- python313Packages.amazon-ion.dist
+- python313Packages.kestra
+- python313Packages.kestra.dist
