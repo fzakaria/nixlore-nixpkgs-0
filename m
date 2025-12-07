@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libev: add patch to fix build for FreeBSD
-Date: Sun, 07 Dec 2025 05:49:25 +0000
-Message-ID: <468563.c3621646611@nixpkgs.nixlore.dev>
-In-Reply-To: <468563@nixpkgs.nixlore.dev>
-References: <468563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] freebsd.{various}: init and incremental upgrade
+Date: Sun, 07 Dec 2025 05:49:58 +0000
+Message-ID: <468621.merged.1765086598@nixpkgs.nixlore.dev>
+In-Reply-To: <468621@nixpkgs.nixlore.dev>
+References: <468621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468563#issuecomment-3621646611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.schmorp.de/pipermail/libev/ Can we submit this upstream?
+Merged into master as 403125131efeba6656c48255db0c16493dc2904f.
