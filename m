@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeysAudio: 11.88 -> 11.89
-Date: Sun, 07 Dec 2025 09:38:06 +0000
-Message-ID: <468639.patch.48326a48e236@nixpkgs.nixlore.dev>
-In-Reply-To: <468639@nixpkgs.nixlore.dev>
-References: <468639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gancioPlugins.telegram-bridge: regenerate lockfile
+Date: Sun, 07 Dec 2025 09:40:56 +0000
+Message-ID: <468640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468639/commits/48326a48e2368669913398a9e7a9e258dcbc6bdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468640
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #466702.
 
-diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-index 992fdd7cf2ae..5597ea992aaa 100644
---- a/pkgs/by-name/mo/monkeysAudio/package.nix
-+++ b/pkgs/by-name/mo/monkeysAudio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.88";
-+  version = "11.89";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-dnVcCdIGLWU7CwWdYGNxAF4f41sjFUDRG0L0dNS6yTU=";
-+    hash = "sha256-oXMQUnmFepcaC2UjC7f2Ojd1gHc4dL5ZFnhtVdThIV8=";
-     stripRoot = false;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468640
+base-commit: 1196c0af6d610d861bd1782bf443e0d6d2c5f66d
