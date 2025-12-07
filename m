@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nixos/plasma6: fix fingerprint unlocking
-Date: Sun, 07 Dec 2025 18:45:03 +0000
-Message-ID: <468752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/plasma6: fix fingerprint unlocking
+Date: Sun, 07 Dec 2025 18:45:04 +0000
+Message-ID: <468752.patch.04c2eb75c64a@nixpkgs.nixlore.dev>
+In-Reply-To: <468752@nixpkgs.nixlore.dev>
+References: <468752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468752/commits/04c2eb75c64a4e3153de221c11b7561e6d3bf92d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466094.
+KDE will launch two parallel PAM sessions, one expecting password and
+one expecting fingerprint. When fprintd is enabled, `kde.fprintd` will
+default to true and we're actually expecting fingerprint login from both
+PAM sessions, which actually block password login until pam-fprintd
+timeouts.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d7036ba1d94c2e80be7f8e1b86a22868e3896fd9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468752
-base-commit: 4d3a12fd93f77b63033f0d7237c6432b2b632153
+ nixos/modules/services/desktop-managers/plasma6.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index 99326ad5a24e..feaa48c1f0d1 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -328,6 +328,9 @@ in
+           enable = true;
+           package = kdePackages.kwallet-pam;
+         };
++        # "kde" must not have fingerprint authentication otherwise it can block password login.
++        # See https://github.com/NixOS/nixpkgs/issues/239770 and https://invent.kde.org/plasma/kscreenlocker/-/merge_requests/163.
++        fprintAuth = false;
+       };
+       kde-fingerprint = lib.mkIf config.services.fprintd.enable { fprintAuth = true; };
+       kde-smartcard = lib.mkIf config.security.pam.p11.enable { p11Auth = true; };
