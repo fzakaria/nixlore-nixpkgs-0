@@ -1,35 +1,46 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] freebsd.vidcontrol: init
-Date: Sun, 07 Dec 2025 05:38:52 +0000
-Message-ID: <468621.patch.220056681b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/31] freebsd.kbdmap: init
+Date: Sun, 07 Dec 2025 05:38:53 +0000
+Message-ID: <468621.patch.17562edc731c@nixpkgs.nixlore.dev>
 In-Reply-To: <468621@nixpkgs.nixlore.dev>
 References: <468621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621/commits/220056681b4c02aaf87b6358ddbf9ab0dc2e3603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621/commits/17562edc731c02a42f1da1172fac224f1a90d8a0
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix
+ pkgs/os-specific/bsd/freebsd/pkgs/kbdmap.nix | 21 ++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/kbdmap.nix
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix b/pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/kbdmap.nix b/pkgs/os-specific/bsd/freebsd/pkgs/kbdmap.nix
 new file mode 100644
-index 000000000000..45d70b5fc35e
+index 000000000000..9f3b3b0742bf
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix
-@@ -0,0 +1,10 @@
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/kbdmap.nix
+@@ -0,0 +1,21 @@
 +{
 +  lib,
 +  mkDerivation,
++  libbsddialog,
 +}:
 +mkDerivation {
-+  path = "usr.sbin/vidcontrol";
++  path = "usr.sbin/kbdmap";
 +
-+  meta.mainProgram = "vidcontrol";
-+  meta.platorms = lib.platforms.freebsd;
++  outputs = [
++    "out"
++    "man"
++    "debug"
++  ];
++
++  buildInputs = [
++    libbsddialog
++  ];
++
++  meta.mainProgram = "kbdmap";
++  meta.platforms = lib.platforms.freebsd;
 +}
