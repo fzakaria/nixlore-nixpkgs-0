@@ -1,15 +1,27 @@
-From: "dyfrgi" <dyfrgi@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix and update En Croissant package
-Date: Sun, 07 Dec 2025 19:22:23 +0000
-Message-ID: <466013.c3623026011@nixpkgs.nixlore.dev>
-In-Reply-To: <466013@nixpkgs.nixlore.dev>
-References: <466013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
+Date: Sun, 07 Dec 2025 20:56:53 +0000
+Message-ID: <465906.rc2596598419@nixpkgs.nixlore.dev>
+In-Reply-To: <465906.patch.133f4cd7dad3@nixpkgs.nixlore.dev>
+References: <465906@nixpkgs.nixlore.dev> <465906.patch.133f4cd7dad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466013#issuecomment-3623026011
-X-GitHub-Login: dyfrgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2596598419
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jazmit You are not following the contribution guidelines for this repository. I think that you will need to edit the commit summary at the bare minimum for this to be merged. https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+> diff --git a/nixos/tests/userborn-static.nix b/nixos/tests/userborn-static.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +in
+> +
+> +{
+> +
+> +  name = "userborn-static";
+> +
+> +  meta.maintainers = with lib.maintainers; [ nikstur ];
+
+Do you want to add yourself here?
