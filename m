@@ -1,24 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ty: 0.0.1-alpha.31 -> 0.0.1-alpha.32
-Date: Sun, 07 Dec 2025 11:41:45 +0000
-Message-ID: <468568.rc2596252211@nixpkgs.nixlore.dev>
-In-Reply-To: <468568.patch.0a349b5ef2bc@nixpkgs.nixlore.dev>
-References: <468568@nixpkgs.nixlore.dev> <468568.patch.0a349b5ef2bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] apacheHttpd: 2.4.65 -> 2.4.66
+Date: Sun, 07 Dec 2025 11:49:38 +0000
+Message-ID: <468650.merged.1765108178@nixpkgs.nixlore.dev>
+In-Reply-To: <468650@nixpkgs.nixlore.dev>
+References: <468650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468568#discussion_r2596252211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468650
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-> @@ -56,6 +56,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      "--package=ty_test" # test framework tests
->    ];
->  
-> +  checkFlags = [
-> +    # Flaky:
-> +    # called `Result::unwrap()` on an `Err` value: Os { code: 26, kind: ExecutableFileBusy, message: "Text file busy" }
-
-💀
+Merged into release-25.11 as 9319a5ac4cd43ebc1ae7d06545fb40d9cee3684f.
