@@ -1,23 +1,21 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bugwarrior: 1.8.0 -> 2.0.0
-Date: Sun, 07 Dec 2025 07:13:46 +0000
-Message-ID: <465130.c3621766199@nixpkgs.nixlore.dev>
-In-Reply-To: <465130@nixpkgs.nixlore.dev>
-References: <465130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 8.14.0 -> 8.15.0
+Date: Sun, 07 Dec 2025 08:25:18 +0000
+Message-ID: <465072.r3549162656@nixpkgs.nixlore.dev>
+In-Reply-To: <465072@nixpkgs.nixlore.dev>
+References: <465072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465130#issuecomment-3621766199
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465072#pullrequestreview-3549162656
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pythonImportsCheck
+Approved.
 
-It really doesn't make any sense for a user to import bugwarrior so I figured I'd switch to buildPythonApplication but nix yelled at me because I presume the python package set is only supposed to be for libraries. So I moved it to by-name. I'm assuming that is the thing to do these days but I really don't follow nixpkgs development very closely.
+Builds on linux x86_64. Tested briefly.
 
-I'm pretty sure there's some way one is supposed to warn users of a rename (python3Packages.bugwarrior -> bugwarrior) that I should probably put in python-pkgs.nix -- can I get a hint at how to do that?
+Let's get this out. version 8.16.2 is already out.
 
-> Move to 26.05.
-
-Given that bugwarrior is broken in 25.11 (see linked issues), I think this should be backported even though it's a major version. But if it's going to be backported, should it still be in 26.05 release notes?
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
