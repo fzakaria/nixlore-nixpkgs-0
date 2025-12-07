@@ -1,17 +1,19 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: add option to disable STEP compression.
-Date: Sun, 07 Dec 2025 11:08:01 +0000
-Message-ID: <460055.r3549223561@nixpkgs.nixlore.dev>
-In-Reply-To: <460055@nixpkgs.nixlore.dev>
-References: <460055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: 3.0.4 -> 3.0.6
+Date: Sun, 07 Dec 2025 15:26:39 +0000
+Message-ID: <459702.r3549359821@nixpkgs.nixlore.dev>
+In-Reply-To: <459702@nixpkgs.nixlore.dev>
+References: <459702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460055#pullrequestreview-3549223561
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459702#pullrequestreview-3549359821
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: korken89 <korken89@users.noreply.github.com>
+Thanks.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
