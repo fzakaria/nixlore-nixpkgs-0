@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.backrefs: 6.0.1 -> 6.1
-Date: Sun, 07 Dec 2025 00:08:56 +0000
-Message-ID: <464164.merged.1765066136@nixpkgs.nixlore.dev>
-In-Reply-To: <464164@nixpkgs.nixlore.dev>
-References: <464164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redshift-connector: 2.1.9 -> 2.1.10
+Date: Sun, 07 Dec 2025 00:09:28 +0000
+Message-ID: <464283.merged.1765066168@nixpkgs.nixlore.dev>
+In-Reply-To: <464283@nixpkgs.nixlore.dev>
+References: <464283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464283
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e82cdb53fbc5eb4add6abd43fb6f99967dc5a591.
+Merged into master as f1c1732e7d88e1f599e7a9736f04b8c8fa314f55.
