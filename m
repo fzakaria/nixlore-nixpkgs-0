@@ -1,27 +1,27 @@
-From: "danberdev" <danberdev@users.noreply.github.com>
+From: "milomc123" <milomc123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hp-unified-linux-driver: init at 1.00.39.12_00.15
-Date: Sun, 07 Dec 2025 11:02:09 +0000
-Message-ID: <468537.rc2596233174@nixpkgs.nixlore.dev>
-In-Reply-To: <468537.rc2596205951@nixpkgs.nixlore.dev>
-References: <468537@nixpkgs.nixlore.dev> <468537.rc2596205951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] startup-disk: init at 0.1.5
+Date: Sun, 07 Dec 2025 11:07:06 +0000
+Message-ID: <468068.rc2596235622@nixpkgs.nixlore.dev>
+In-Reply-To: <468068.rc2596190029@nixpkgs.nixlore.dev>
+References: <468068@nixpkgs.nixlore.dev> <468068.rc2596190029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468537#discussion_r2596233174
-X-GitHub-Login: danberdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468068#discussion_r2596235622
+X-GitHub-Login: milomc123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hp/hp-unified-linux-driver/package.nix b/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
-> @@ -0,0 +1,143 @@
+> diff --git a/pkgs/by-name/st/startup-disk/package.nix b/pkgs/by-name/st/startup-disk/package.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +  ppdFileCommands = [
-> +    "pstosecps"
-> +    "rastertospl"
-> +    "smfpnetdiscovery"
-> +  ];
+> +    tag = "${version}";
+> +    hash = "sha256-258whEX6hKqfrk2aII15tuFEuB7NQUCNLEmi3OCOWV4=";
+> +    domain = "gitlab.gnome.org";
+> +  };
 > +
-> +  meta = {
-> +    description = "Drivers for HP printers that are actually Samsung printers; includes binaries without source code";
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    glib.dev
 
-Fixed
+GLib is pulled in transitively by libadwaita, so I didn't think it was necessary to include, is it better to specifiy it explicitly in `buildInputs`?
