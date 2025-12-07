@@ -1,19 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-container-toolkit: invoke `nvidia-container-toolkit-cdi-generator` in non-blocking mode
-Date: Sun, 07 Dec 2025 10:27:19 +0000
-Message-ID: <468385.r3549208655@nixpkgs.nixlore.dev>
-In-Reply-To: <468385@nixpkgs.nixlore.dev>
-References: <468385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hp-unified-linux-driver: init at 1.00.39.12_00.15
+Date: Sun, 07 Dec 2025 10:29:37 +0000
+Message-ID: <468537.r3549197927@nixpkgs.nixlore.dev>
+In-Reply-To: <468537@nixpkgs.nixlore.dev>
+References: <468537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468385#pullrequestreview-3549208655
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468537#pullrequestreview-3549197927
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM!
+Wow, this is quite involved!  Welcome and thanks for contributing your solution to nixpkgs.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I have some remarks that -- hopefully -- help to improve your package.
+
+Note that I cannot test it (due to lack of hardware) and that all my suggestions should not be be considered blockers, i.e., don't need to be followed for this to be merged (IMHO .. ultimatelly, it's not my call as I'm not a committer).
