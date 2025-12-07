@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiocomelit: 1.1.2 -> 2.0.0
-Date: Sun, 07 Dec 2025 14:13:37 +0000
-Message-ID: <468685.patch.985fe0b1541a@nixpkgs.nixlore.dev>
-In-Reply-To: <468685@nixpkgs.nixlore.dev>
-References: <468685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.3 -> 1.3.4
+Date: Sun, 07 Dec 2025 14:13:40 +0000
+Message-ID: <468682.r3549311560@nixpkgs.nixlore.dev>
+In-Reply-To: <468682@nixpkgs.nixlore.dev>
+References: <468682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468685/commits/985fe0b1541ae6fa61a033ec4d898e340c2314b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468682#pullrequestreview-3549311560
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiocomelit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
-index 58d857f5c346..dd52032c610f 100644
---- a/pkgs/development/python-modules/aiocomelit/default.nix
-+++ b/pkgs/development/python-modules/aiocomelit/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiocomelit";
--  version = "1.1.2";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "chemelli74";
-     repo = "aiocomelit";
-     tag = "v${version}";
--    hash = "sha256-MPX9WXK2Z+QLGfQSJUlPrUhpjI2oNh7T6u6IfaVglO0=";
-+    hash = "sha256-gk/WYeSl+962Nd0V3VQOy1aYDaSH82qjW1VU2siqU98=";
-   };
- 
-   build-system = [ poetry-core ];
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
