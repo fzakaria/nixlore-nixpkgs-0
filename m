@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-exploretraces-app: 1.2.0 -> 1.2.2
-Date: Sun, 07 Dec 2025 02:42:19 +0000
-Message-ID: <468594.patch.55242fbb29be@nixpkgs.nixlore.dev>
-In-Reply-To: <468594@nixpkgs.nixlore.dev>
-References: <468594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.43.1 -> 0.44.2
+Date: Sun, 07 Dec 2025 02:46:33 +0000
+Message-ID: <468579.c3621519811@nixpkgs.nixlore.dev>
+In-Reply-To: <468579@nixpkgs.nixlore.dev>
+References: <468579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468594/commits/55242fbb29bee6513abc3b5a32e0283a9b8a8ab7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468579#issuecomment-3621519811
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-exploretraces-app/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-index aba6765ee233..98259ec8d827 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-exploretraces-app";
--  version = "1.2.0";
--  zipHash = "sha256-QXBOODMgFJvPLgr1Gr6mkpW2YJwYlDO/ZXL3BlEhEJ0=";
-+  version = "1.2.2";
-+  zipHash = "sha256-vQSnjSPiYvgwpbO7VvmG77DfP85+R6fRoGGpr+xslTc=";
-   meta = with lib; {
-     description = "Opinionated traces app";
-     license = licenses.agpl3Only;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468579`
+Commit: `b0522ab1098c970f6a4e9927a291dd285703f0cb`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
