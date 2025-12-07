@@ -1,60 +1,51 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/31] freebsd.ctfmerge: init
-Date: Sun, 07 Dec 2025 05:39:14 +0000
-Message-ID: <468621.patch.3c859ae23fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/31] freebsd.drm-kmod-firmware: split debug output
+Date: Sun, 07 Dec 2025 05:39:15 +0000
+Message-ID: <468621.patch.595324d2ecf8@nixpkgs.nixlore.dev>
 In-Reply-To: <468621@nixpkgs.nixlore.dev>
 References: <468621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621/commits/3c859ae23fbc4ca48e78e5a1c200dd768368bf4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621/commits/595324d2ecf888719b24640f547a375ffdfa6971
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/bsd/freebsd/pkgs/ctfmerge.nix | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/ctfmerge.nix
+ .../bsd/freebsd/pkgs/drm-kmod-firmware.nix           | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/ctfmerge.nix b/pkgs/os-specific/bsd/freebsd/pkgs/ctfmerge.nix
-new file mode 100644
-index 000000000000..2803df747350
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/ctfmerge.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  mkDerivation,
-+  compatIfNeeded,
-+  libelf,
-+  zlib,
-+  libspl,
-+}:
-+
-+mkDerivation {
-+  path = "cddl/usr.bin/ctfmerge";
-+  extraPaths = [
-+    "cddl/compat/opensolaris"
-+    "cddl/contrib/opensolaris"
-+    "sys/cddl/compat/opensolaris"
-+    "sys/cddl/contrib/opensolaris"
-+    "sys/contrib/openzfs"
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
+index 9ca8c835e5e0..df79d21e0bdd 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/drm-kmod-firmware.nix
+@@ -21,6 +21,11 @@ mkDerivation rec {
+     hash = "sha256-RS8uXZMYoHfjDSC0OUJUU81eR8rLlEgFhuh+Y7+kXtA=";
+   };
+ 
++  outputs = [
++    "out"
++    "debug"
 +  ];
-+  OPENSOLARIS_USR_DISTDIR = "$(SRCTOP)/cddl/contrib/opensolaris";
-+  OPENSOLARIS_SYS_DISTDIR = "$(SRCTOP)/sys/cddl/contrib/opensolaris";
 +
+   extraNativeBuildInputs = [ buildFreebsd.xargs-j ];
+ 
+   hardeningDisable = [
+@@ -40,9 +45,16 @@ mkDerivation rec {
+ 
+   env = sys.passthru.env;
+   SYSDIR = "${sys.src}/sys";
++  KERN_DEBUGDIR = "${builtins.placeholder "debug"}/lib/debug";
++  KERN_DEBUGDIR_KODIR = "${KERN_DEBUGDIR}/kernel";
++  KERN_DEBUGDIR_KMODDIR = "${KERN_DEBUGDIR}/kernel";
+ 
+   KMODDIR = "${placeholder "out"}/kernel";
+ 
 +  makeFlags = [
-+    "STRIP=-s"
-+    "MK_WERROR=no"
-+    "MK_TESTS=no"
++    "DEBUG_FLAGS=-g"
 +  ];
 +
-+  buildInputs = compatIfNeeded ++ [
-+    zlib
-+    libspl
-+    libelf
-+  ];
-+
-+  meta.license = lib.licenses.cddl;
-+}
+   meta = {
+     description = "GPU firmware for FreeBSD drm-kmod";
+     platforms = lib.platforms.freebsd;
