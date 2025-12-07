@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-spice: 0.20.2 -> 0.21.0
-Date: Sun, 07 Dec 2025 02:29:50 +0000
-Message-ID: <468589.patch.8d645c4aa34b@nixpkgs.nixlore.dev>
-In-Reply-To: <468589@nixpkgs.nixlore.dev>
-References: <468589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] alpaca: 8.3.1 -> 8.5.0
+Date: Sun, 07 Dec 2025 02:29:54 +0000
+Message-ID: <468590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468589/commits/8d645c4aa34b154640ac359b046839409751e7af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-spice/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468147.
 
-diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
-index 5d154c1cd570..522598eae58f 100644
---- a/pkgs/by-name/gi/git-spice/package.nix
-+++ b/pkgs/by-name/gi/git-spice/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-spice";
--  version = "0.20.2";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "abhinav";
-     repo = "git-spice";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YC6nLDOBvLEw07UdgmGgFX3w91/qqK+CiDw2K+eMk7Q=";
-+    hash = "sha256-w7MBbR5eEtpP1ydSAEYlsmg+SOQTwHVRp8rrFMhgqfc=";
-   };
- 
--  vendorHash = "sha256-CXCp61iBBhANFjmFybRWQ5cj/JKOfzHX2xjLzJ4IQTc=";
-+  vendorHash = "sha256-4We8i/A1YDcmR/9MIf6D+z3oKZ3ZGQvdPuKRuhmJPyY=";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468590
+base-commit: 8619d9135e89f5f45d8d14f7d2d07cd7c18ced10
