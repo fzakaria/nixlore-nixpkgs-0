@@ -1,15 +1,15 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immichframe: init at 1.0.29.0, nixos/immichframe: init module
-Date: Sun, 07 Dec 2025 23:57:39 +0000
-Message-ID: <463563.c3623837996@nixpkgs.nixlore.dev>
-In-Reply-To: <463563@nixpkgs.nixlore.dev>
-References: <463563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 1.23.16 -> 2.0.2
+Date: Mon, 08 Dec 2025 11:48:16 +0000
+Message-ID: <463663.closed.1765194496@nixpkgs.nixlore.dev>
+In-Reply-To: <463663@nixpkgs.nixlore.dev>
+References: <463663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463563#issuecomment-3623837996
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463663
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huzzah! Good work y'all!
+Closed without merging.
