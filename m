@@ -1,51 +1,28 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.YAMLSyck: fix build with gcc15
-Date: Mon, 08 Dec 2025 07:45:04 +0000
-Message-ID: <468898.c3625440453@nixpkgs.nixlore.dev>
-In-Reply-To: <468898@nixpkgs.nixlore.dev>
-References: <468898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.3.8 -> 3.5.1
+Date: Mon, 08 Dec 2025 07:46:14 +0000
+Message-ID: <468821.c3625448317@nixpkgs.nixlore.dev>
+In-Reply-To: <468821@nixpkgs.nixlore.dev>
+References: <468821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468898#issuecomment-3625440453
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468821#issuecomment-3625448317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@JacoMalan1 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 468898`
-Commit: `192988ed10b5d300cf77e8bfa6cb07b9db9a135c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 25 packages built:
-
-- perl538Packages.BeanstalkClient
-- perl538Packages.BeanstalkClient.devdoc
-- perl538Packages.CPAN
-- perl538Packages.CPAN.devdoc
-- perl538Packages.GraphicsColor
-- perl538Packages.GraphicsColor.devdoc
-- perl538Packages.MooseXStorage
-- perl538Packages.MooseXStorage.devdoc
-- perl538Packages.MooseXStorageFormatJSONpm
-- perl538Packages.MooseXStorageFormatJSONpm.devdoc
-- perl538Packages.YAMLSyck
-- perl538Packages.YAMLSyck.devdoc
-- perlPackages.BeanstalkClient (perl540Packages.BeanstalkClient)
-- perlPackages.BeanstalkClient.devdoc (perl540Packages.BeanstalkClient.devdoc)
-- perlPackages.CPAN (perl540Packages.CPAN)
-- perlPackages.CPAN.devdoc (perl540Packages.CPAN.devdoc)
-- perlPackages.GraphicsColor (perl540Packages.GraphicsColor)
-- perlPackages.GraphicsColor.devdoc (perl540Packages.GraphicsColor.devdoc)
-- perlPackages.MooseXStorage (perl540Packages.MooseXStorage)
-- perlPackages.MooseXStorage.devdoc (perl540Packages.MooseXStorage.devdoc)
-- perlPackages.MooseXStorageFormatJSONpm (perl540Packages.MooseXStorageFormatJSONpm)
-- perlPackages.MooseXStorageFormatJSONpm.devdoc (perl540Packages.MooseXStorageFormatJSONpm.devdoc)
-- perlPackages.YAMLSyck (perl540Packages.YAMLSyck)
-- perlPackages.YAMLSyck.devdoc (perl540Packages.YAMLSyck.devdoc)
-- shelldap
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
