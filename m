@@ -1,19 +1,28 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.6.0 -> 0.7.21
-Date: Mon, 08 Dec 2025 09:29:05 +0000
-Message-ID: <468169.c3625910221@nixpkgs.nixlore.dev>
-In-Reply-To: <468169@nixpkgs.nixlore.dev>
-References: <468169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.0.59 -> 2.0.61
+Date: Mon, 08 Dec 2025 09:38:10 +0000
+Message-ID: <468505.c3625948376@nixpkgs.nixlore.dev>
+In-Reply-To: <468505@nixpkgs.nixlore.dev>
+References: <468505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468169#issuecomment-3625910221
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468505#issuecomment-3625948376
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for the PR.
-The update script only gets version 0.7.21, where did you get the values for your PR?
-Also this should normally be updated by @r-ryantm using the update script, not sure why it's not.
+## `nixpkgs-review` result
 
-Edit: the bot might not be able to since i missed that the 755 perms weren't restored in the previous PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468505`
+Commit: `cff89c1161aa560f9981694df58c16685199f605`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
