@@ -1,15 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] qui: 1.7.0 -> 1.8.0
-Date: Mon, 08 Dec 2025 16:55:15 +0000
-Message-ID: <469033.merged.1765212915@nixpkgs.nixlore.dev>
-In-Reply-To: <469033@nixpkgs.nixlore.dev>
-References: <469033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 25.11.1.558-stable -> 25.11.2.24-stable
+Date: Mon, 08 Dec 2025 16:55:45 +0000
+Message-ID: <468953.c3628028002@nixpkgs.nixlore.dev>
+In-Reply-To: <468953@nixpkgs.nixlore.dev>
+References: <468953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468953#issuecomment-3628028002
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 953fcf58db8d2f2c9e56a12e3df6b535ac3d43af.
+@thevar1able wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thevar1able is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
