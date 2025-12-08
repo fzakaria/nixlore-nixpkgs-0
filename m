@@ -1,53 +1,121 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsv: 10.0.0 -> 11.0.2
-Date: Mon, 08 Dec 2025 19:49:00 +0000
-Message-ID: <469080.patch.9ebe54c8c394@nixpkgs.nixlore.dev>
-In-Reply-To: <469080@nixpkgs.nixlore.dev>
-References: <469080@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: showtime
+Date: Mon, 08 Dec 2025 19:55:21 +0000
+Message-ID: <469081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469080/commits/9ebe54c8c3946dc31f713df60ecd085ff2ccd3c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469081
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs Revision
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index 9c28248321ff..a1b75c8e6295 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -15,7 +15,7 @@
-   withUi ? true,
-   buildFeatures ?
-     # enable all features except self_update by default
--    # https://github.com/dathere/qsv/blob/10.0.0/Cargo.toml#L370
-+    # https://github.com/dathere/qsv/blob/11.0.2/Cargo.toml#L370
-     [
-       "apply"
-       "feature_capable"
-@@ -33,7 +33,7 @@
- 
- let
-   pname = "qsv";
--  version = "10.0.0";
-+  version = "11.0.2";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version buildFeatures;
-@@ -42,10 +42,10 @@ rustPlatform.buildRustPackage {
-     owner = "dathere";
-     repo = "qsv";
-     rev = version;
--    hash = "sha256-Jo2pC+zs3wQAaeQzg6MLySVtI0bB7hLczT62Xpb4L14=";
-+    hash = "sha256-EuNDwzO4tVjJUz8mXI0fDczoPLD89zmbSyfFI8ZrgwU=";
-   };
- 
--  cargoHash = "sha256-05jJslguUFLZtugozv/jn7CDie47WnvrFnjC3SUYxxo=";
-+  cargoHash = "sha256-l8hkDr3CtpyXWDTS8oje6W0iu5O28j4rLIXprxTEwHc=";
- 
-   buildInputs = [
-     file
+810a627aca3f5095d78513dad724c20d82a2b274
+
+### Introduction
+
+Building showtime multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A showtime && nix-build '<nixpkgs>' -A showtime --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#showtime && nix build nixpkgs#showtime --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1 /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check
+```
+### Diffoscope log
+```console
+--- /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1
++++ /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check
+│   --- /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1/lib
+├── +++ /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check/lib
+│ │   --- /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1/lib/python3.13
+│ ├── +++ /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check/lib/python3.13
+│ │ │   --- /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1/lib/python3.13/site-packages
+│ │ ├── +++ /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check/lib/python3.13/site-packages
+│ │ │ │   --- /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1/lib/python3.13/site-packages/showtime
+│ │ │ ├── +++ /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check/lib/python3.13/site-packages/showtime
+│ │ │ │ │   --- /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1/lib/python3.13/site-packages/showtime/__pycache__
+│ │ │ │ ├── +++ /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check/lib/python3.13/site-packages/showtime/__pycache__
+│ │ │ │ │ │   --- /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1/lib/python3.13/site-packages/showtime/__pycache__/__init__.cpython-313.pyc
+│ │ │ │ │ ├── +++ /nix/store/jgwznynqxfgr2vd7jmh5pah4n5kvxcdi-showtime-49.1.check/lib/python3.13/site-packages/showtime/__pycache__/__init__.cpython-313.pyc
+│ │ │ │ │ │ ├── Python bytecode
+│ │ │ │ │ │ │ @@ -1,4 +1,4 @@
+│ │ │ │ │ │ │  magic:    0xf30d0d0a
+│ │ │ │ │ │ │ +moddate:  0x55283769 (Mon Dec  8 19:34:45 2025 UTC)
+│ │ │ │ │ │ │ -moddate:  0x911f3469 (Sat Dec  6 12:20:33 2025 UTC)
+│ │ │ │ │ │ │  files sz: 708
+│ │ │ │ │ │ │  code:     starts at offset 16 (size: 1164 bytes)
+```
+### 3. What I found so far
+
+The offending `lib/python3.13/site-packages/showtime/__pycache__/__init__.cpython-313.pyc` is generated by "pythonImportsCheck", because there are no `.pyc` files at the beginning of check phase.
+```
+% find result/lib/                                                                                                                                                                                                                                                        master
+result/lib/
+result/lib/python3.13
+result/lib/python3.13/site-packages
+result/lib/python3.13/site-packages/showtime
+result/lib/python3.13/site-packages/showtime/__init__.py
+result/lib/python3.13/site-packages/showtime/__pycache__
+result/lib/python3.13/site-packages/showtime/__pycache__/__init__.cpython-313.pyc
+result/lib/python3.13/site-packages/showtime/main.py
+result/lib/python3.13/site-packages/showtime/mpris.py
+result/lib/python3.13/site-packages/showtime/play.py
+result/lib/python3.13/site-packages/showtime/utils.py
+result/lib/python3.13/site-packages/showtime/widgets
+result/lib/python3.13/site-packages/showtime/widgets/__init__.py
+result/lib/python3.13/site-packages/showtime/widgets/drag_overlay.py
+result/lib/python3.13/site-packages/showtime/widgets/options.py
+result/lib/python3.13/site-packages/showtime/widgets/sound_options.py
+result/lib/python3.13/site-packages/showtime/widgets/window.py
+```
+(^-- Notice how there are many .py files but only one .pyc file)
+
+Dropping `pythonImportsCheck` makes the package reproducible.
+
+As far as I understand it, the upstream meson.build just copies the python files over.
+https://gitlab.gnome.org/GNOME/showtime/-/blob/49.1/showtime/meson.build?ref_type=tags#L43-52
+
+### Notify maintainers
+
+Maintainers: @getchoo @NixOS/gnome
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/469081
