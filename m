@@ -1,15 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onetbb: fix static build
-Date: Mon, 08 Dec 2025 18:54:43 +0000
-Message-ID: <468552.merged.1765220083@nixpkgs.nixlore.dev>
-In-Reply-To: <468552@nixpkgs.nixlore.dev>
-References: <468552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editline: fix cygwin build
+Date: Mon, 08 Dec 2025 19:02:08 +0000
+Message-ID: <468180.rc2599788393@nixpkgs.nixlore.dev>
+In-Reply-To: <468180.rc2593463579@nixpkgs.nixlore.dev>
+References: <468180@nixpkgs.nixlore.dev> <468180.rc2593463579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468552
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468180#discussion_r2599788393
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4a73f8f1239f9a2523d5bce331b390141e23cfac.
+> diff --git a/pkgs/by-name/ed/editline/package.nix b/pkgs/by-name/ed/editline/package.nix
+> @@ -37,6 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    propagatedBuildInputs = lib.optional enableTermcap ncurses;
+>  
+> +  makeFlags = lib.optionals (stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin) [
+
+Done
