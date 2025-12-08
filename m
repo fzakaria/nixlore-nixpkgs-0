@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: enable debug info
-Date: Mon, 08 Dec 2025 11:51:19 +0000
-Message-ID: <468786.merged.1765194679@nixpkgs.nixlore.dev>
-In-Reply-To: <468786@nixpkgs.nixlore.dev>
-References: <468786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.formatron: init at 0.5.0
+Date: Mon, 08 Dec 2025 11:52:46 +0000
+Message-ID: <468950.r3551656129@nixpkgs.nixlore.dev>
+In-Reply-To: <468950@nixpkgs.nixlore.dev>
+References: <468950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468786
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468950#pullrequestreview-3551656129
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b5557b7097c5d44edf84384c2969dafe69ae6c0.
+Approved.
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
