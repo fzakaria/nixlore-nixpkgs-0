@@ -1,15 +1,15 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spec-kit: 0.0.86 -> 0.0.90
-Date: Mon, 08 Dec 2025 09:20:30 +0000
-Message-ID: <468030.c3625871828@nixpkgs.nixlore.dev>
-In-Reply-To: <468030@nixpkgs.nixlore.dev>
-References: <468030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-11-27 -> 0-unstable-2025-12-03
+Date: Mon, 08 Dec 2025 09:21:45 +0000
+Message-ID: <467757.merged.1765185705@nixpkgs.nixlore.dev>
+In-Reply-To: <467757@nixpkgs.nixlore.dev>
+References: <467757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468030#issuecomment-3625871828
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467757
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5f8f72ca18c9975e008e5207b1bee74bbfbc6491.
