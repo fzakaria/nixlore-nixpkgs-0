@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylamarzocco: 2.2.2 -> 2.2.3
-Date: Mon, 08 Dec 2025 21:49:51 +0000
-Message-ID: <468816.r3554210446@nixpkgs.nixlore.dev>
-In-Reply-To: <468816@nixpkgs.nixlore.dev>
-References: <468816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-modelcluster: 6.4 -> 6.4.1
+Date: Mon, 08 Dec 2025 21:50:30 +0000
+Message-ID: <468826.r3554212025@nixpkgs.nixlore.dev>
+In-Reply-To: <468826@nixpkgs.nixlore.dev>
+References: <468826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468816#pullrequestreview-3554210446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468826#pullrequestreview-3554212025
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
