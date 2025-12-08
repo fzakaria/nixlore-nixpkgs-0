@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ed-odyssey-materials-helper: 3.1.7 -> 3.1.9
-Date: Mon, 08 Dec 2025 23:46:29 +0000
-Message-ID: <469120.c3629523802@nixpkgs.nixlore.dev>
-In-Reply-To: <469120@nixpkgs.nixlore.dev>
-References: <469120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.174.0 -> 3.176.0
+Date: Mon, 08 Dec 2025 23:48:25 +0000
+Message-ID: <469096.merged.1765237705@nixpkgs.nixlore.dev>
+In-Reply-To: <469096@nixpkgs.nixlore.dev>
+References: <469096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469120#issuecomment-3629523802
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 39d1c3bdde07365fdb17c003b6ac6834cc6cd9a1.
