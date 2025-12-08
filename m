@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 11.0.1 -> 11.0.2
-Date: Mon, 08 Dec 2025 22:28:56 +0000
-Message-ID: <469015.merged.1765232936@nixpkgs.nixlore.dev>
-In-Reply-To: <469015@nixpkgs.nixlore.dev>
-References: <469015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: v1.37.5 -> v2.0.1
+Date: Mon, 08 Dec 2025 22:28:57 +0000
+Message-ID: <468892.merged.1765232937@nixpkgs.nixlore.dev>
+In-Reply-To: <468892@nixpkgs.nixlore.dev>
+References: <468892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469015
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fa1b59c8388f7b76bf31312fdf09f8bfba0095a.
+Merged into master as 6476e1c4d48ce5dd73bceb0d69812af9386e6655.
