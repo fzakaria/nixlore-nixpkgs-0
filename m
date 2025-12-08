@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.mkDerivation: faster haddockPhase
-Date: Mon, 08 Dec 2025 14:31:57 +0000
-Message-ID: <462361.r3552380170@nixpkgs.nixlore.dev>
-In-Reply-To: <462361@nixpkgs.nixlore.dev>
-References: <462361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] git-lfs: 3.6.1 -> 3.7.1
+Date: Mon, 08 Dec 2025 17:19:23 +0000
+Message-ID: <462304.r3553170214@nixpkgs.nixlore.dev>
+In-Reply-To: <462304@nixpkgs.nixlore.dev>
+References: <462304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462361#pullrequestreview-3552380170
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462304#pullrequestreview-3553170214
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM, will defer to @sternenseemann to decide whether to try it this cycle.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
