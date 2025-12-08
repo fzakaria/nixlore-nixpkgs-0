@@ -1,17 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.opencode-nvim: add curl and opencode to runtime dependencies
-Date: Mon, 08 Dec 2025 02:43:29 +0000
-Message-ID: <468818.r3549919602@nixpkgs.nixlore.dev>
-In-Reply-To: <468818@nixpkgs.nixlore.dev>
-References: <468818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] emacsPackages.tramp: 2.7.2.2 -> 2.7.2.4
+Date: Mon, 08 Dec 2025 02:43:33 +0000
+Message-ID: <468853.c3624310329@nixpkgs.nixlore.dev>
+In-Reply-To: <468853@nixpkgs.nixlore.dev>
+References: <468853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468818#pullrequestreview-3549919602
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468853#issuecomment-3624310329
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport basically means cherry-picking a commit from the master branch to the release-xx.xx branch.  This is not a backport. This is a commit directly targeting the release-xx.xx branch.  Please update commit message.
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+I can do a full review later today.
