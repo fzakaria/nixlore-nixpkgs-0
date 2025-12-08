@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dtop: 0.6.3 -> 0.6.6
-Date: Mon, 08 Dec 2025 11:42:48 +0000
-Message-ID: <468951.patch.19fe155c1c95@nixpkgs.nixlore.dev>
-In-Reply-To: <468951@nixpkgs.nixlore.dev>
-References: <468951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: patch to fix calendar popup
+Date: Mon, 08 Dec 2025 11:43:58 +0000
+Message-ID: <468924.c3626504658@nixpkgs.nixlore.dev>
+In-Reply-To: <468924@nixpkgs.nixlore.dev>
+References: <468924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468951/commits/19fe155c1c952707e3093b2cd7f1f198ae47095f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468924#issuecomment-3626504658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dt/dtop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@antonmosich wants to merge this PR.
 
-diff --git a/pkgs/by-name/dt/dtop/package.nix b/pkgs/by-name/dt/dtop/package.nix
-index 434f1b61e2cc..50019eddd3d7 100644
---- a/pkgs/by-name/dt/dtop/package.nix
-+++ b/pkgs/by-name/dt/dtop/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dtop";
--  version = "0.6.3";
-+  version = "0.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "amir20";
-     repo = "dtop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IAaAJFwZivN6Eq6/h1cX4zeiLBJSmfS6VqKZY9ySD8Y=";
-+    hash = "sha256-zJBfGF85GDOf+l+nKdjApQGILavpn5vQUp8jbZxgO58=";
-   };
- 
--  cargoHash = "sha256-23EK6pTLiBl0Vhh+GqfzeHagj7ah1YqaSJdalonlAnA=";
-+  cargoHash = "sha256-pyH+QuVtd9q/UzdZsB5OEhZkiArWf80KzHBRTY5tZXo=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: antonmosich is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: antonmosich is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
