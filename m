@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] bcachefs-tools: 1.32.1 -> 1.33.0
-Date: Mon, 08 Dec 2025 03:10:43 +0000
-Message-ID: <468861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.32.1 -> 1.33.0
+Date: Mon, 08 Dec 2025 03:10:44 +0000
+Message-ID: <468766.c3624395775@nixpkgs.nixlore.dev>
+In-Reply-To: <468766@nixpkgs.nixlore.dev>
+References: <468766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468766#issuecomment-3624395775
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468766.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468861
-base-commit: b72a880ba2ec891acc059276835d2c91a15cce7c
+Successfully created backport PR for `release-25.11`:
+- #468861
