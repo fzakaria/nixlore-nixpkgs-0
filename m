@@ -1,60 +1,38 @@
-From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra: remove entry from all-packages
-Date: Mon, 08 Dec 2025 10:16:27 +0000
-Message-ID: <468932.patch.93101b340bde@nixpkgs.nixlore.dev>
-In-Reply-To: <468932@nixpkgs.nixlore.dev>
-References: <468932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {airwin2rack,vaporizer2}: fix compatibility with JUCE 8.0.11
+Date: Mon, 08 Dec 2025 10:17:31 +0000
+Message-ID: <468894.c3626123046@nixpkgs.nixlore.dev>
+In-Reply-To: <468894@nixpkgs.nixlore.dev>
+References: <468894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468932/commits/93101b340bded560abdd6b72635c0845354933f0
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468894#issuecomment-3626123046
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The entry in `all-packages.nix` was left in while moving to `by-name` with a
-[reference to the docs]. This recommendation had [since changed] and this
-commit aligns the expression with the new recommendation.
+## `nixpkgs-review` result
 
-[reference to the docs]: https://github.com/NixOS/nixpkgs/pull/338097#discussion_r1735598200
-[since changed]: https://github.com/NixOS/nixpkgs/commit/4664ae4470091fe7b74040ad730f8039fd737216
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468894`
+Commit: [`1523e36f271ca3e76b10226ca13511a09574d836`](https://github.com/NixOS/nixpkgs/commit/1523e36f271ca3e76b10226ca13511a09574d836) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1523e36f271ca3e76b10226ca13511a09574d836..pull/468894/head))
+Merge: [`4b071ceda017f7c52bd967582ebcce70083e3a09`](https://github.com/NixOS/nixpkgs/commit/4b071ceda017f7c52bd967582ebcce70083e3a09)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20021149343
+
 ---
- pkgs/by-name/hy/hydra/package.nix | 4 +++-
- pkgs/top-level/all-packages.nix   | 2 --
- 2 files changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 4dab94d9e0b5..ce7fe38851f5 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   lib,
--  nix,
-+  nixVersions,
-   perlPackages,
-   buildEnv,
-   makeWrapper,
-@@ -50,6 +50,8 @@
- }:
- 
- let
-+  nix = nixVersions.nix_2_32;
-+
-   perlDeps = buildEnv {
-     name = "hydra-perl-deps";
-     paths =
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4576fe48dc9d..a82c4e3af94e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7414,8 +7414,6 @@ with pkgs;
-       hunspell.withDicts
-       (_: dicts);
- 
--  hydra = callPackage ../by-name/hy/hydra/package.nix { nix = nixVersions.nix_2_32; };
--
-   icu-versions = callPackages ../development/libraries/icu { };
-   inherit (icu-versions)
-     icu60
+  :white_check_mark: 2 packages built:
+
+- airwin2rack
+- vaporizer2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vaporizer2
