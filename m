@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] faust: 2.79.3 -> 2.81.10
-Date: Mon, 08 Dec 2025 22:56:24 +0000
-Message-ID: <444337.rc2600418933@nixpkgs.nixlore.dev>
-In-Reply-To: <444337.patch.b5b7dd616506@nixpkgs.nixlore.dev>
-References: <444337@nixpkgs.nixlore.dev> <444337.patch.b5b7dd616506@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 23:35:32 +0000
+Message-ID: <444337.rc2600519197@nixpkgs.nixlore.dev>
+In-Reply-To: <444337.rc2600418933@nixpkgs.nixlore.dev>
+References: <444337@nixpkgs.nixlore.dev> <444337.rc2600418933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444337#discussion_r2600418933
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444337#discussion_r2600519197
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +        # Darwin cannot use 'libtool -static'
 > +        if [[ -n "${toString stdenv.hostPlatform.isDarwin}" ]] then
 
-```suggestion
-        if [[ -n "${toString stdenv.hostPlatform.isDarwin}" ]]; then
-```
+This looks like a typo or a github bug or something, if I'm not mistaken:
+https://github.com/user-attachments/assets/bf25d5af-5887-4f39-b6b3-ce53683bef86
