@@ -1,57 +1,37 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.11] k3s: update all packages
-Date: Mon, 08 Dec 2025 11:20:25 +0000
-Message-ID: <468946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] k3s: replace go list command to work with vendored dependencies
+Date: Mon, 08 Dec 2025 11:20:26 +0000
+Message-ID: <468946.patch.1dfc35ac7f05@nixpkgs.nixlore.dev>
+In-Reply-To: <468946@nixpkgs.nixlore.dev>
+References: <468946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468946/commits/1dfc35ac7f0565ce81a953ed864b984b705b6cb7
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Manual backport of https://github.com/NixOS/nixpkgs/pull/465376. We also need to backport a change in `builder.nix` (https://github.com/NixOS/nixpkgs/pull/465376/commits/3a6fc0a7643da7c4273499d5b73060e319fa11da) to build all new packages. All commits are cherry-picked from master.
-
-@NixOS/k3s
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 3a6fc0a7643da7c4273499d5b73060e319fa11da)
 ---
+ pkgs/applications/networking/cluster/k3s/builder.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468946
-base-commit: 78c294509cf24e3ece22d00c02cca20f377a9c45
+diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+index 2e002dd47777..ddb5a5221440 100644
+--- a/pkgs/applications/networking/cluster/k3s/builder.nix
++++ b/pkgs/applications/networking/cluster/k3s/builder.nix
+@@ -355,6 +355,13 @@ buildGoModule (finalAttrs: {
+                  GOARCH="${pkgsBuildBuild.go.GOARCH}" \
+                  CC="${pkgsBuildBuild.stdenv.cc}/bin/cc" \
+                  "''${GO}" generate'
++
++    # Add the -e flag to process "errornous" packages. We need to modify this because the upstream
++    # build-time version detection doesn't work with a vendor directory.
++    substituteInPlace scripts/version.sh \
++      --replace-fail \
++        "go list -mod=readonly -m -f '{{if .Replace}}{{.Replace.Version}}{{else}}{{.Version}}{{end}}' \$1" \
++        "go list -mod=readonly -e -m -f '{{if .Replace}}{{.Replace.Version}}{{else}}{{.Version}}{{end}}' \$1"
+   '';
+ 
+   # Important utilities used by the kubelet, see
