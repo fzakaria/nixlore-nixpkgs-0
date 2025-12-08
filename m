@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] victoriametrics: 1.130.0 -> 1.131.0
-Date: Mon, 08 Dec 2025 10:20:22 +0000
-Message-ID: <468933.patch.9c6c0c6df147@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/victoriametrics: allow mincore syscall
+Date: Mon, 08 Dec 2025 10:20:23 +0000
+Message-ID: <468933.patch.f062bed82458@nixpkgs.nixlore.dev>
 In-Reply-To: <468933@nixpkgs.nixlore.dev>
 References: <468933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468933/commits/9c6c0c6df1478bc2019e537f6d55f58c495499a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468933/commits/f062bed82458c26aa8a0835432cf418372274344
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d4ee3530965d1c7a3a4bf7d7aac9d548f5507db4)
+(cherry picked from commit efca7ca9dc82b268c6773189a1fee25b6b6ed670)
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/victoriametrics.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 30dd36a4ab95..6f04dcd8fb41 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
+index 53bb1ab59830..3ff94c3d4b96 100644
+--- a/nixos/modules/services/databases/victoriametrics.nix
++++ b/nixos/modules/services/databases/victoriametrics.nix
+@@ -229,6 +229,7 @@ in
+         SystemCallFilter = [
+           "@system-service"
+           "~@privileged"
++          "mincore"
+         ];
+       };
  
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.130.0";
-+  version = "1.131.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-upviz4MDwEXzIs21mPwa5TgKywfXiRcsZfdF/d3w/Ao=";
-+    hash = "sha256-pfOspKTDEMIRdsRJQ/IVViNKL/hojceHyAUuOKKHJO8=";
-   };
- 
-   vendorHash = null;
