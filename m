@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/redis: avoid creating unneeded users/groups
-Date: Mon, 08 Dec 2025 16:23:12 +0000
-Message-ID: <469030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/redis: avoid creating unneeded users/groups
+Date: Mon, 08 Dec 2025 16:23:13 +0000
+Message-ID: <469030.patch.67bad8c2550e@nixpkgs.nixlore.dev>
+In-Reply-To: <469030@nixpkgs.nixlore.dev>
+References: <469030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469030/commits/67bad8c2550e820b3a9eea2f134318f1cb6c4512
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #463088.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 24c247ab97bd95acc523b735870b1c3d6c0b99d8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469030
-base-commit: 857bbedc4eb863f21925e66c2137c0304381f18d
+ nixos/modules/services/databases/redis.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index c92ec2508490..157a6c6b84e3 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -479,12 +479,12 @@ in
+         isSystemUser = true;
+         group = redisName name;
+       }
+-    ) enabledServers;
++    ) (lib.filterAttrs (name: conf: conf.user == redisName name) enabledServers);
+     users.groups = lib.mapAttrs' (
+       name: conf:
+       lib.nameValuePair (redisName name) {
+       }
+-    ) enabledServers;
++    ) (lib.filterAttrs (name: conf: conf.group == redisName name) enabledServers);
+ 
+     systemd.services = lib.mapAttrs' (
+       name: conf:
