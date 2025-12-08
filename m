@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: do not install .bat files, even on WSL
-Date: Mon, 08 Dec 2025 16:50:36 +0000
-Message-ID: <468779.c3628000938@nixpkgs.nixlore.dev>
-In-Reply-To: <468779@nixpkgs.nixlore.dev>
-References: <468779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: move out of ocamlPackages
+Date: Mon, 08 Dec 2025 16:53:49 +0000
+Message-ID: <468883.c3628019015@nixpkgs.nixlore.dev>
+In-Reply-To: <468883@nixpkgs.nixlore.dev>
+References: <468883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779#issuecomment-3628000938
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468883#issuecomment-3628019015
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
-However, the idea is to not have a breaking change whenever composer changes something in how the `vendor/`-directory looks like, so a clear win IMHO.
+LGTM!
