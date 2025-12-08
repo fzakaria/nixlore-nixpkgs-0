@@ -1,45 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oboete: 0.2.0 -> 0.2.1
-Date: Mon, 08 Dec 2025 14:08:51 +0000
-Message-ID: <468994.patch.67400a56d294@nixpkgs.nixlore.dev>
-In-Reply-To: <468994@nixpkgs.nixlore.dev>
-References: <468994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] linuxPackages_latest.xpadneo: fix build
+Date: Mon, 08 Dec 2025 14:09:31 +0000
+Message-ID: <468995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468994/commits/67400a56d294e7e4326de0ec5d1f745e2c90539f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mariinkys/oboete/compare/0.2.0...0.2.1
+Bot-based backport to `release-25.11`, triggered by a label in #468006.
 
-Changelog: https://github.com/mariinkys/oboete/releases/tag/0.2.1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ob/oboete/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ob/oboete/package.nix b/pkgs/by-name/ob/oboete/package.nix
-index 75a463e7306f..4b416e56047c 100644
---- a/pkgs/by-name/ob/oboete/package.nix
-+++ b/pkgs/by-name/ob/oboete/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oboete";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "mariinkys";
-     repo = "oboete";
-     tag = finalAttrs.version;
--    hash = "sha256-b+JleriWnAl0eDTokprXGTzCdVvDsRqJjKKM+7zKK5I=";
-+    hash = "sha256-yCIZl51Etv/vXJsIMTvUDPhCnkIuenvHjcP0KZXdAiE=";
-   };
- 
--  cargoHash = "sha256-maijiSXeKlmvCBjJdAiGV2lulsNehiyN/sxgXFCSYts=";
-+  cargoHash = "sha256-BWGUzGGm1u64bQLy1rg9+WYNlgeuxcHlKsdIb18yVZA=";
- 
-   nativeBuildInputs = [ libcosmicAppHook ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/468995
+base-commit: 7b92469de4354ed582468701fce019f3ef1ac937
