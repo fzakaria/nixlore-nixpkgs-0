@@ -1,53 +1,60 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotmplfmt: init at 1.0.22
-Date: Mon, 08 Dec 2025 20:58:01 +0000
-Message-ID: <469099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotmplfmt: init at 1.0.22
+Date: Mon, 08 Dec 2025 20:58:02 +0000
+Message-ID: <469099.patch.43bc4e675498@nixpkgs.nixlore.dev>
+In-Reply-To: <469099@nixpkgs.nixlore.dev>
+References: <469099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469099/commits/43bc4e675498cf6aa71dc30778abf792d48d9b92
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/gotmplfmt/package.nix | 35 +++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/go/gotmplfmt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469099
-base-commit: fb442318aa83d3b35e19101faad58f7f9c831a00
+diff --git a/pkgs/by-name/go/gotmplfmt/package.nix b/pkgs/by-name/go/gotmplfmt/package.nix
+new file mode 100644
+index 000000000000..60d7b95c7286
+--- /dev/null
++++ b/pkgs/by-name/go/gotmplfmt/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "gotmplfmt";
++  version = "1.0.22";
++
++  src = fetchFromGitHub {
++    owner = "miekg";
++    repo = "gotmplfmt";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-87TcSEV4tJXf7a9Sml5H7mdVGYd4z7yJRxdkZFYm5DQ=";
++  };
++
++  vendorHash = "sha256-uPqabZgQGQulf+F3BvMLhv4O0h5jOq12F7K60u5xjtA=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installManPage gotmplfmt.1
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fmt Go HTML templates";
++    homepage = "https://github.com/miekg/gotmplfmt";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ tetov ];
++  };
++})
