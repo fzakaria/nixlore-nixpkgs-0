@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stc-cli: add -version
-Date: Mon, 08 Dec 2025 09:44:35 +0000
-Message-ID: <468909.merged.1765187075@nixpkgs.nixlore.dev>
-In-Reply-To: <468909@nixpkgs.nixlore.dev>
-References: <468909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] xyce: 7.9 -> 7.10
+Date: Mon, 08 Dec 2025 09:46:20 +0000
+Message-ID: <468848.r3551108282@nixpkgs.nixlore.dev>
+In-Reply-To: <468848@nixpkgs.nixlore.dev>
+References: <468848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468909
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468848#pullrequestreview-3551108282
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d43e4e7d1eb3215800cc56283ee3639a20938ee.
+Approved.
+
+Reviewed-by: fedeinthemix <fedeinthemix@users.noreply.github.com>
