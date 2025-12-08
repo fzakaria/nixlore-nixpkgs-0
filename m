@@ -1,17 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [25.05] emacsPackages.tramp: 2.7.2.2 -> 2.7.2.4
-Date: Mon, 08 Dec 2025 04:52:29 +0000
-Message-ID: <468853.r3550108204@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 04:53:10 +0000
+Message-ID: <468853.c3624737041@nixpkgs.nixlore.dev>
 In-Reply-To: <468853@nixpkgs.nixlore.dev>
 References: <468853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468853#pullrequestreview-3550108204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468853#issuecomment-3624737041
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I have updated the commit message.
 
-Commit message shouldn't contain `[25.05]`.
+The reason is not that master has advanced too far but that all emacsPackages are updated in tandem there while we only want to update one of them.
