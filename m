@@ -1,17 +1,48 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/security.tpm2: cannot use TPM for ssh login /var/lib/tpm2-tss/keystore/policy not found
-Date: Mon, 08 Dec 2025 18:54:20 +0000
-Message-ID: <468033.c3628566716@nixpkgs.nixlore.dev>
-In-Reply-To: <468033@nixpkgs.nixlore.dev>
-References: <468033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.27.1 -> 4.28.2
+Date: Mon, 08 Dec 2025 18:55:37 +0000
+Message-ID: <468036.c3628570979@nixpkgs.nixlore.dev>
+In-Reply-To: <468036@nixpkgs.nixlore.dev>
+References: <468036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468033#issuecomment-3628566716
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468036#issuecomment-3628570979
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently some Archlinux users had the same issue https://gitlab.archlinux.org/archlinux/packaging/packages/openssh/-/issues/23
+## `nixpkgs-review` result
 
-Solved with some openssl patching (until 10.3 is available apparently): https://gitlab.archlinux.org/archlinux/packaging/packages/openssh/-/commit/181b9d03ddd3721ede243dd86ff7cd0fc5e7f9fa
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468036`
+Commit: `0874a60a68f664ec7e9317360fce47d72efff2a4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol
