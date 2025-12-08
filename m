@@ -1,17 +1,22 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] progress-tracker: 1.6 -> 1.7.1
-Date: Mon, 08 Dec 2025 22:51:54 +0000
-Message-ID: <468721.c3629355747@nixpkgs.nixlore.dev>
-In-Reply-To: <468721@nixpkgs.nixlore.dev>
-References: <468721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/tests: Use --option to enable abort-on-warn
+Date: Mon, 08 Dec 2025 23:05:05 +0000
+Message-ID: <468901.c3629394663@nixpkgs.nixlore.dev>
+In-Reply-To: <468901@nixpkgs.nixlore.dev>
+References: <468901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468721#issuecomment-3629355747
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468901#issuecomment-3629394663
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a changelog in https://github.com/smolBlackCat/progress-tracker/releases. I haven't tried it, but it from that changelog it seems like bugfixes and UI changes, not breaking changes.
+> the Lix implementation of builtins.warn isn't going to support the legacy environment variable.
 
-(I do not use this package, I was just responding to the maintainer's attempt to automatically backport 1.7.1 -> 1.7.2. Hopefully the maintainer is able to say.)
+it doesn't.
+```
+❯ NIX_ABORT_ON_WARN=1 nix-instantiate --eval --expr 'builtins.warn "hoi" null'                            
+warning: hoi
+null
+```
