@@ -1,15 +1,15 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-11-30_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 08 Dec 2025 12:29:33 +0000
-Message-ID: <468865.c3626684834@nixpkgs.nixlore.dev>
-In-Reply-To: <468865@nixpkgs.nixlore.dev>
-References: <468865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: 1.1.4.10 -> 1.1.5
+Date: Mon, 08 Dec 2025 12:33:59 +0000
+Message-ID: <468945.c3626707100@nixpkgs.nixlore.dev>
+In-Reply-To: <468945@nixpkgs.nixlore.dev>
+References: <468945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468865#issuecomment-3626684834
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468945#issuecomment-3626707100
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than gating it on llvm 22, is it so harmful to have the c-index-test binary in the installation? I presume it was removed for space saving, is it significant? (apols don't have a quick measurement to hand)
+https://nixpkgs-update-logs.nix-community.org/piliplus/2025-12-05.log nixpkgs-update hopes the version number is inside the nix file
