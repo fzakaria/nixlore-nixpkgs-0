@@ -1,345 +1,62 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: do not install .bat files, even on WSL
-Date: Mon, 08 Dec 2025 01:22:40 +0000
-Message-ID: <468779.c3624080906@nixpkgs.nixlore.dev>
-In-Reply-To: <468779@nixpkgs.nixlore.dev>
-References: <468779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] forgejo-runner: unbreak on darwin
+Date: Mon, 08 Dec 2025 01:25:34 +0000
+Message-ID: <468841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779#issuecomment-3624080906
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468841
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#468779](https://github.com/NixOS/nixpkgs/pull/468779)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Unbroken ~~`forgejo` and~~ `forgejo-runner` on Darwin. Neither are actually broken, runner just needed a docker test disabled, and forgejo I'm not sure why it was marked broken in the first place.
 
-Command: `nixpkgs-review pr 468779`
-Commit: [`3abd13d514c4c67e053f21ae59f8db28d8e65671`](https://github.com/NixOS/nixpkgs/commit/3abd13d514c4c67e053f21ae59f8db28d8e65671) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3abd13d514c4c67e053f21ae59f8db28d8e65671..pull/468779/head))
-Merge: [`1e5f16fa378f0c95bc211f8f283094ee53522ec0`](https://github.com/NixOS/nixpkgs/commit/1e5f16fa378f0c95bc211f8f283094ee53522ec0)
+For testing `forgejo` I ran the binary and went through the initial setup.
+For testing the runner, I added it as a runner to my personal forgejo instance and triggered a job on it.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20012566001
+~~Both worked perfectly, so I can't see why they should be marked broken.~~
 
----
-### `x86_64-linux`
+Only `forgejo-runner` is not broken due to lack of bandwidth for darwin maintainership. Potentially `forgejo` could eventually get unbroken too, but that day is not today.
 
-  :white_check_mark: 76 packages built:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- agorakit
-- baikal
-- bookstack
-- composer-require-checker
-- davis
-- deployer
-- drupal
-- engelsystem
-- firefly-iii
-- firefly-iii-data-importer
-- flarum
-- grocy
-- kimai
-- laravel
-- librenms
-- movim
-- n98-magerun2
-- paratest
-- part-db
-- pdepend
-- pest
-- phel
-- phpPackages.box (php82Packages.box)
-- php82Packages.castor
-- php82Packages.composer-local-repo-plugin
-- php82Packages.cyclonedx-php-composer
-- php82Packages.grumphp
-- php82Packages.phan
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.castor
-- php83Packages.composer-local-repo-plugin
-- php83Packages.cyclonedx-php-composer
-- php83Packages.grumphp
-- php83Packages.phan
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.phpstan
-- php83Packages.psalm
-- phpPackages.castor (php84Packages.castor)
-- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
-- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
-- phpPackages.grumphp (php84Packages.grumphp)
-- phpPackages.phan (php84Packages.phan)
-- phpPackages.phing (php84Packages.phing)
-- phpPackages.phive (php84Packages.phive)
-- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
-- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
-- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
-- phpPackages.phpinsights (php84Packages.phpinsights)
-- phpPackages.phpmd (php84Packages.phpmd)
-- phpPackages.phpstan (php84Packages.phpstan)
-- phpPackages.psalm (php84Packages.psalm)
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- postfixadmin
-- pretty-php
-- psysh
-- roave-backward-compatibility-check
-- robo
-- snipe-it
-- vimPlugins.phpactor
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 76 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- agorakit
-- baikal
-- bookstack
-- composer-require-checker
-- davis
-- deployer
-- drupal
-- engelsystem
-- firefly-iii
-- firefly-iii-data-importer
-- flarum
-- grocy
-- kimai
-- laravel
-- librenms
-- movim
-- n98-magerun2
-- paratest
-- part-db
-- pdepend
-- pest
-- phel
-- phpPackages.box (php82Packages.box)
-- php82Packages.castor
-- php82Packages.composer-local-repo-plugin
-- php82Packages.cyclonedx-php-composer
-- php82Packages.grumphp
-- php82Packages.phan
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.castor
-- php83Packages.composer-local-repo-plugin
-- php83Packages.cyclonedx-php-composer
-- php83Packages.grumphp
-- php83Packages.phan
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.phpstan
-- php83Packages.psalm
-- phpPackages.castor (php84Packages.castor)
-- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
-- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
-- phpPackages.grumphp (php84Packages.grumphp)
-- phpPackages.phan (php84Packages.phan)
-- phpPackages.phing (php84Packages.phing)
-- phpPackages.phive (php84Packages.phive)
-- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
-- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
-- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
-- phpPackages.phpinsights (php84Packages.phpinsights)
-- phpPackages.phpmd (php84Packages.phpmd)
-- phpPackages.phpstan (php84Packages.phpstan)
-- phpPackages.psalm (php84Packages.psalm)
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- postfixadmin
-- pretty-php
-- psysh
-- roave-backward-compatibility-check
-- robo
-- snipe-it
-- vimPlugins.phpactor
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 73 packages built:
-
-- agorakit
-- baikal
-- bookstack
-- composer-require-checker
-- davis
-- deployer
-- drupal
-- engelsystem
-- firefly-iii-data-importer
-- flarum
-- grocy
-- kimai
-- laravel
-- movim
-- n98-magerun2
-- paratest
-- pdepend
-- pest
-- phel
-- phpPackages.box (php82Packages.box)
-- php82Packages.castor
-- php82Packages.composer-local-repo-plugin
-- php82Packages.cyclonedx-php-composer
-- php82Packages.grumphp
-- php82Packages.phan
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.castor
-- php83Packages.composer-local-repo-plugin
-- php83Packages.cyclonedx-php-composer
-- php83Packages.grumphp
-- php83Packages.phan
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.phpstan
-- php83Packages.psalm
-- phpPackages.castor (php84Packages.castor)
-- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
-- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
-- phpPackages.grumphp (php84Packages.grumphp)
-- phpPackages.phan (php84Packages.phan)
-- phpPackages.phing (php84Packages.phing)
-- phpPackages.phive (php84Packages.phive)
-- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
-- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
-- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
-- phpPackages.phpinsights (php84Packages.phpinsights)
-- phpPackages.phpmd (php84Packages.phpmd)
-- phpPackages.phpstan (php84Packages.phpstan)
-- phpPackages.psalm (php84Packages.psalm)
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- postfixadmin
-- pretty-php
-- psysh
-- roave-backward-compatibility-check
-- robo
-- snipe-it
-- vimPlugins.phpactor
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 73 packages built:
-
-- agorakit
-- baikal
-- bookstack
-- composer-require-checker
-- davis
-- deployer
-- drupal
-- engelsystem
-- firefly-iii-data-importer
-- flarum
-- grocy
-- kimai
-- laravel
-- movim
-- n98-magerun2
-- paratest
-- pdepend
-- pest
-- phel
-- phpPackages.box (php82Packages.box)
-- php82Packages.castor
-- php82Packages.composer-local-repo-plugin
-- php82Packages.cyclonedx-php-composer
-- php82Packages.grumphp
-- php82Packages.phan
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.castor
-- php83Packages.composer-local-repo-plugin
-- php83Packages.cyclonedx-php-composer
-- php83Packages.grumphp
-- php83Packages.phan
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.phpstan
-- php83Packages.psalm
-- phpPackages.castor (php84Packages.castor)
-- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
-- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
-- phpPackages.grumphp (php84Packages.grumphp)
-- phpPackages.phan (php84Packages.phan)
-- phpPackages.phing (php84Packages.phing)
-- phpPackages.phive (php84Packages.phive)
-- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
-- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
-- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
-- phpPackages.phpinsights (php84Packages.phpinsights)
-- phpPackages.phpmd (php84Packages.phpmd)
-- phpPackages.phpstan (php84Packages.phpstan)
-- phpPackages.psalm (php84Packages.psalm)
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- postfixadmin
-- pretty-php
-- psysh
-- roave-backward-compatibility-check
-- robo
-- snipe-it
-- vimPlugins.phpactor
+GitHub: https://github.com/NixOS/nixpkgs/pull/468841
+base-commit: fb442318aa83d3b35e19101faad58f7f9c831a00
