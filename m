@@ -1,31 +1,19 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/victoriametrics: allow mincore syscall
-Date: Mon, 08 Dec 2025 10:20:23 +0000
-Message-ID: <468933.patch.f062bed82458@nixpkgs.nixlore.dev>
-In-Reply-To: <468933@nixpkgs.nixlore.dev>
-References: <468933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno-chainsaw: 0.2.13 -> 0.2.14
+Date: Mon, 08 Dec 2025 10:21:14 +0000
+Message-ID: <468922.r3551261479@nixpkgs.nixlore.dev>
+In-Reply-To: <468922@nixpkgs.nixlore.dev>
+References: <468922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468933/commits/f062bed82458c26aa8a0835432cf418372274344
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468922#pullrequestreview-3551261479
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit efca7ca9dc82b268c6773189a1fee25b6b6ed670)
----
- nixos/modules/services/databases/victoriametrics.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
-index 53bb1ab59830..3ff94c3d4b96 100644
---- a/nixos/modules/services/databases/victoriametrics.nix
-+++ b/nixos/modules/services/databases/victoriametrics.nix
-@@ -229,6 +229,7 @@ in
-         SystemCallFilter = [
-           "@system-service"
-           "~@privileged"
-+          "mincore"
-         ];
-       };
- 
+Tested on x86_64-linux
+
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
