@@ -1,19 +1,15 @@
-From: "ruiiiijiiiiang" <ruiiiijiiiiang@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noxdir: 0.10.0 -> 0.11.0
-Date: Mon, 08 Dec 2025 06:03:40 +0000
-Message-ID: <468297.r3550262465@nixpkgs.nixlore.dev>
-In-Reply-To: <468297@nixpkgs.nixlore.dev>
-References: <468297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dbus-cpp: 5.0.5 -> 5.0.6
+Date: Mon, 08 Dec 2025 06:19:11 +0000
+Message-ID: <468195.c3625190260@nixpkgs.nixlore.dev>
+In-Reply-To: <468195@nixpkgs.nixlore.dev>
+References: <468195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468297#pullrequestreview-3550262465
-X-GitHub-Login: ruiiiijiiiiang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468195#issuecomment-3625190260
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and confirmed to work.
-
-Reviewed-by: ruiiiijiiiiang <ruiiiijiiiiang@users.noreply.github.com>
+Gah… Yeah, it's known-finicky. Lemme just disable it at this point…
