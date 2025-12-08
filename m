@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docling-ibm-models: 3.10.2 -> 3.10.3
-Date: Mon, 08 Dec 2025 01:51:36 +0000
-Message-ID: <468845.patch.e05900497f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <468845@nixpkgs.nixlore.dev>
-References: <468845@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nginx: `recommendedTlsSettings` makes `nginx` failed to start when `openssl` was overriden by `libressl`
+Date: Mon, 08 Dec 2025 01:51:59 +0000
+Message-ID: <468731.c3624152390@nixpkgs.nixlore.dev>
+In-Reply-To: <468731@nixpkgs.nixlore.dev>
+References: <468731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468845/commits/e05900497f6c86b1d3598514a3cddcd97b5fb2c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468731#issuecomment-3624152390
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/docling-ibm-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nginx calls `SSL_CONF_CTX_new` (only in openssl) for the check to see if `ssl_conf_command` (via setting `SSL_CONF_FLAG_FILE`)
 
-diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
-index 9e60ca4554d1..b4791aa59494 100644
---- a/pkgs/development/python-modules/docling-ibm-models/default.nix
-+++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "docling-ibm-models";
--  version = "3.10.2";
-+  version = "3.10.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-ibm-models";
-     tag = "v${version}";
--    hash = "sha256-71US/jW0d38dA+hY9uPxtCWmrD9Rl43Ozx5cS3fGEtM=";
-+    hash = "sha256-eX0dnXh+WB/TIgKJzkpp1SOqJ2KSxoOD4JL+nsfqkLM=";
-   };
- 
-   build-system = [
+https://github.com/nginx/nginx/blob/f405ef11fde6ed749318a844c010ce97483a8f98/src/event/ngx_event_openssl.c#L1881-L1894
+
+https://github.com/nginx/nginx/blob/f405ef11fde6ed749318a844c010ce97483a8f98/src/http/modules/ngx_http_ssl_module.c#L1364-L1372
+
+And nginx will also not support TLS v1.3 ciphers via the legacy `*ssl_ciphers` directives:
+* https://github.com/nginx/nginx/issues/410#issuecomment-2562873708
+
+AFAICT you'll have to reach out to the nginx and/or libressl upstreams for further changes, doesn't seem like there's anything we can do in nixpkgs about it if we want sensibly secure _recommendations_ (which are not enabled by default, so you can set your own directives as you see fit).
+
+At least with libressl 4.2.0 they have [mentioned support for X25519MLKEM768](https://marc.info/?l=libressl&m=176045145321113&w=2), so there might be some other method to use that with nginx - but that API is currently undocumented and unstable.
