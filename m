@@ -1,52 +1,24 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 22.0.0-unstable-2025-11-30 -> 22.0.0-unstable-2025-12-07
-Date: Mon, 08 Dec 2025 03:54:44 +0000
-Message-ID: <468865.patch.e237f3ede830@nixpkgs.nixlore.dev>
-In-Reply-To: <468865@nixpkgs.nixlore.dev>
-References: <468865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] driftnet: fix build
+Date: Mon, 08 Dec 2025 03:55:12 +0000
+Message-ID: <468866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468865/commits/e237f3ede830b054c8d1788aa12c3980de9b3366
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/clang/default.nix | 4 ++++
- pkgs/development/compilers/llvm/default.nix              | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468764.
 
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index 9d0441dd50b3..aca810bce2bc 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -160,7 +160,11 @@ stdenv.mkDerivation (
-         mv $out/bin/set-xcode-analyzer $python/bin
-       fi
-       mv $out/share/clang/*.py $python/share/clang
-+    ''
-+    + lib.optionalString (lib.versionOlder release_version "22") ''
-       rm $out/bin/c-index-test
-+    ''
-+    + ''
-       patchShebangs $python/bin
- 
-       mkdir -p $dev/bin
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index e592df09cb57..a80d04635331 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -27,9 +27,9 @@ let
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.2".officialRelease.sha256 = "sha256-SgZdBL0ivfv6/4EqmPQ+I57qT2t6i/rqnm20+T1BsFY=";
-     "22.0.0-git".gitRelease = {
--      rev = "81c5d468cf00d6e41112fba6c89d6c40013bcbda";
--      rev-version = "22.0.0-unstable-2025-11-30";
--      sha256 = "sha256-aZdPGmj+02pQPjvIlJyn9DEKCiIHjLaethxRUa2MWHE=";
-+      rev = "fc92e4dec9a6dfcb4fb77d863d0bf1dbc53033e5";
-+      rev-version = "22.0.0-unstable-2025-12-07";
-+      sha256 = "sha256-ntcaJgSG22tIDTBUVEwx+6ksQrWR6YHDwbUOls06JEE=";
-     };
-   }
-   // llvmVersions;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468866
+base-commit: b72a880ba2ec891acc059276835d2c91a15cce7c
