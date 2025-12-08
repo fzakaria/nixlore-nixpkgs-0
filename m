@@ -1,12 +1,12 @@
 From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_21: 21.1.2 -> 21.1.7
-Date: Mon, 08 Dec 2025 00:51:02 +0000
-Message-ID: <459683.rc2596761077@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 01:00:35 +0000
+Message-ID: <459683.rc2596768776@nixpkgs.nixlore.dev>
 In-Reply-To: <459683.rc2596446103@nixpkgs.nixlore.dev>
 References: <459683@nixpkgs.nixlore.dev> <459683.rc2596446103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459683#discussion_r2596761077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459683#discussion_r2596768776
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    "21.1.2".officialRelease.sha256 = "sha256-SgZdBL0ivfv6/4EqmPQ+I57qT2t6i/rqnm20+T1BsFY=";
 > +    "21.1.7".officialRelease.sha256 = "sha256-nuFnzfj2tSIdawLb6aZkz4xv7nD6sHGqpKOInHwmUlg=";
 
-that's weird:
-```
-nix hash file /tmp/llvmorg-21.1.7.tar.gz
-sha256-nuFnzfj2tSIdawLb6aZkz4xv7nD6sHGqpKOInHwmUlg=
-```
+fixed
