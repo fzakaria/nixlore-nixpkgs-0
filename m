@@ -1,52 +1,61 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rerun: 0.27.2 -> 0.27.3
-Date: Mon, 08 Dec 2025 21:37:52 +0000
-Message-ID: <469107.patch.2ac5bc870c5d@nixpkgs.nixlore.dev>
-In-Reply-To: <469107@nixpkgs.nixlore.dev>
-References: <469107@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: showtime
+Date: Mon, 08 Dec 2025 21:44:37 +0000
+Message-ID: <469081.c3629129084@nixpkgs.nixlore.dev>
+In-Reply-To: <469081@nixpkgs.nixlore.dev>
+References: <469081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469107/commits/2ac5bc870c5db3a8d751774fcd1f1f845b9400c6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469081#issuecomment-3629129084
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rerun-io/rerun/compare/0.27.2...0.27.3
+Maybe the problem is somewhere in our package.nix and not in upstream's meson files, because at least debian ships .pyc artifacts.
 
-Changelog: https://github.com/rerun-io/rerun/blob/0.27.3/CHANGELOG.md
----
- pkgs/by-name/re/rerun/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-index 91c336fc7d3c..0b63fb96c0be 100644
---- a/pkgs/by-name/re/rerun/package.nix
-+++ b/pkgs/by-name/re/rerun/package.nix
-@@ -35,7 +35,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rerun";
--  version = "0.27.2";
-+  version = "0.27.3";
- 
-   outputs = [
-     "out"
-@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rerun-io";
-     repo = "rerun";
-     tag = finalAttrs.version;
--    hash = "sha256-az/NylYwhWoNvrOvsB+cRywoPrjngy/KX1B2hohcl0Q=";
-+    hash = "sha256-PXENpO1uZ0aaNdtR7DoTYWiImKqxwezk4FUuH1pCtxI=";
-   };
- 
-   # The path in `build.rs` is wrong for some reason, so we patch it to make the passthru tests work
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '"rerun_sdk/rerun_cli/rerun"' '"rerun_sdk/rerun"'
-   '';
- 
--  cargoHash = "sha256-wU2Bv9BzcHI9vhIzGpQY2oYCRCNTwXkBrUruf6+W7g8=";
-+  cargoHash = "sha256-5AzfUEZb1QK12jEsF8xapX48TS9bet7KWuqO7pO3NZ8=";
- 
-   cargoBuildFlags = [
-     "--package rerun-cli"
+```
+root@b853018a7f00:/# cat /etc/os-release 
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.2
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+root@b853018a7f00:/# find /usr/lib/python3/dist-packages/showtime
+/usr/lib/python3/dist-packages/showtime
+/usr/lib/python3/dist-packages/showtime/logging
+/usr/lib/python3/dist-packages/showtime/logging/color_log_formatter.py
+/usr/lib/python3/dist-packages/showtime/logging/session_file_handler.py
+/usr/lib/python3/dist-packages/showtime/logging/setup.py
+/usr/lib/python3/dist-packages/showtime/logging/__pycache__
+/usr/lib/python3/dist-packages/showtime/logging/__pycache__/color_log_formatter.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/logging/__pycache__/session_file_handler.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/logging/__pycache__/setup.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__init__.py
+/usr/lib/python3/dist-packages/showtime/application_delegate.py
+/usr/lib/python3/dist-packages/showtime/drag_overlay.py
+/usr/lib/python3/dist-packages/showtime/main.py
+/usr/lib/python3/dist-packages/showtime/messenger.py
+/usr/lib/python3/dist-packages/showtime/mpris.py
+/usr/lib/python3/dist-packages/showtime/play.py
+/usr/lib/python3/dist-packages/showtime/shared.py
+/usr/lib/python3/dist-packages/showtime/utils.py
+/usr/lib/python3/dist-packages/showtime/window.py
+/usr/lib/python3/dist-packages/showtime/__pycache__
+/usr/lib/python3/dist-packages/showtime/__pycache__/__init__.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/application_delegate.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/drag_overlay.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/main.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/messenger.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/mpris.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/play.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/shared.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/utils.cpython-313.pyc
+/usr/lib/python3/dist-packages/showtime/__pycache__/window.cpython-313.pyc
+root@b853018a7f00:/#
+```
