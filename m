@@ -1,15 +1,17 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] cataclysmDDA: Add generic fix-point builder, add bright-nights & the-last-generation, clean-up
-Date: Mon, 08 Dec 2025 15:48:26 +0000
-Message-ID: <461699.r3552742320@nixpkgs.nixlore.dev>
-In-Reply-To: <461699@nixpkgs.nixlore.dev>
-References: <461699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: cleanup
+Date: Mon, 08 Dec 2025 18:29:42 +0000
+Message-ID: <461572.r3553519226@nixpkgs.nixlore.dev>
+In-Reply-To: <461572@nixpkgs.nixlore.dev>
+References: <461572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461699#pullrequestreview-3552742320
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461572#pullrequestreview-3553519226
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
