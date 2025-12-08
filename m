@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sagemaker-core: 1.0.69 -> 1.0.71
-Date: Mon, 08 Dec 2025 14:46:23 +0000
-Message-ID: <468896.merged.1765205183@nixpkgs.nixlore.dev>
-In-Reply-To: <468896@nixpkgs.nixlore.dev>
-References: <468896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ladybird: 0-unstable-2025-11-27 -> 0-unstable-2025-12-03
+Date: Mon, 08 Dec 2025 14:48:56 +0000
+Message-ID: <469007.merged.1765205336@nixpkgs.nixlore.dev>
+In-Reply-To: <469007@nixpkgs.nixlore.dev>
+References: <469007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468896
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469007
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96ca3529c27caa2ba3e8c17327ec551193cb12dd.
+Merged into release-25.11 as 776c1685f244e45d495807859e76e8a55cbb2fad.
