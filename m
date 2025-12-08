@@ -1,16 +1,17 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages.clang: fix errors with gcc15
-Date: Mon, 08 Dec 2025 08:32:44 +0000
-Message-ID: <468910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages.clang: fix errors with gcc15
+Date: Mon, 08 Dec 2025 08:32:45 +0000
+Message-ID: <468910.patch.42e4c0c1c91f@nixpkgs.nixlore.dev>
+In-Reply-To: <468910@nixpkgs.nixlore.dev>
+References: <468910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468910/commits/42e4c0c1c91fff85d6529bd2a08d9edd5263a861
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rocmPackages.clang: fix errors with gcc15
 - add patch from merged upstream llvm PR:
 https://www.github.com/llvm/llvm-project/pull/136133 (previous attempt)
 https://www.github.com/llvm/llvm-project/pull/144886
@@ -58,56 +59,25 @@ note: '__glibcxx_assert_fail' declared here
       |   ^
 ```
 ---
+ pkgs/development/rocm-modules/6/llvm/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Tested builds of:
-`rocmPackages.clang`
-`rocmPackages.hipblaslt`
-on current `staging` where https://github.com/NixOS/nixpkgs/pull/440456 is merged.
-And on `master` with https://github.com/NixOS/nixpkgs/pull/440456 (and fixes for other packages) on top.
-
-Part of fixes for gcc15 update:
-https://github.com/NixOS/nixpkgs/pull/440456
-
-Fixes #468809
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468910
-base-commit: 25ff165fbddc780f025f7dabcbae1e31ed775a06
+diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
+index 63da17d84e4d..c4ee2ce75d10 100644
+--- a/pkgs/development/rocm-modules/6/llvm/default.nix
++++ b/pkgs/development/rocm-modules/6/llvm/default.nix
+@@ -359,6 +359,14 @@ overrideLlvmPackagesRocm (s: {
+             url = "https://github.com/llvm/llvm-project/commit/816fde1cbb700ebcc8b3df81fb93d675c04c12cd.patch";
+             relative = "clang";
+           })
++          (fetchpatch {
++            # [PATCH] Reapply "[CUDA][HIP] Add a __device__ version of std::__glibcxx_assert_fail()"
++            # Fix errors with gcc15
++            # https://github.com/ROCm/composable_kernel/issues/2887
++            hash = "sha256-liowyS6FTsDhH8mJYXsanK7GEIlXFhd68GRDf/7Y6gg=";
++            url = "https://github.com/llvm/llvm-project/commit/8ec0552a7f1f50986dda6d13eae310d121d7e3ba.patch";
++            relative = "clang";
++          })
+         ]
+         ++ old.patches
+         ++ [
