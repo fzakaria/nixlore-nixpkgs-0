@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fex on non-4K pagesize systems
-Date: Mon, 08 Dec 2025 16:07:28 +0000
-Message-ID: <468676.closed.1765210048@nixpkgs.nixlore.dev>
-In-Reply-To: <468676@nixpkgs.nixlore.dev>
-References: <468676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
+Date: Mon, 08 Dec 2025 16:12:55 +0000
+Message-ID: <469004.r3552867686@nixpkgs.nixlore.dev>
+In-Reply-To: <469004@nixpkgs.nixlore.dev>
+References: <469004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468676
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469004#pullrequestreview-3552867686
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
