@@ -1,35 +1,60 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] docker: default to docker_29
-Date: Mon, 08 Dec 2025 17:12:30 +0000
-Message-ID: <469042.patch.1c1935b09c14@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tarsum: fix module path to tarsum
+Date: Mon, 08 Dec 2025 17:12:31 +0000
+Message-ID: <469042.patch.58d0345fd18b@nixpkgs.nixlore.dev>
 In-Reply-To: <469042@nixpkgs.nixlore.dev>
 References: <469042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469042/commits/1c1935b09c145f601478562220da3dac958d7e73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469042/commits/58d0345fd18b0b1411b2e0912557eed84db08fda
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/moby/moby/blob/master/project/BRANCHES-AND-TAGS.md
-docker 28.x is EOL.
-
-(cherry picked from commit 659491fe0381dd37782b4abe9225f805f3401643)
+(cherry picked from commit 6ff3098d3b2091db6c33ba441614b2098434b979)
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/docker/tarsum.go  | 5 ++---
+ pkgs/build-support/docker/tarsum.nix | 5 +++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2e04486c894d..fe994b98b8bf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10776,7 +10776,7 @@ with pkgs;
-     docker_29
-     ;
+diff --git a/pkgs/build-support/docker/tarsum.go b/pkgs/build-support/docker/tarsum.go
+index f91a90bdbdab..0edb1a95fce1 100644
+--- a/pkgs/build-support/docker/tarsum.go
++++ b/pkgs/build-support/docker/tarsum.go
+@@ -3,9 +3,8 @@ package main
+ import (
+ 	"fmt"
+ 	"io"
+-	"io/ioutil"
+ 	"os"
+-	"github.com/docker/docker/pkg/tarsum"
++	"github.com/docker/docker/daemon/builder/remotecontext/tarsum"
+ )
  
--  docker = docker_28;
-+  docker = docker_29;
-   docker-client = docker.override { clientOnly = true; };
+ func main() {
+@@ -15,7 +14,7 @@ func main() {
+ 		os.Exit(1)
+ 	}
  
-   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
+-	if _, err = io.Copy(ioutil.Discard, ts); err != nil {
++	if _, err = io.Copy(io.Discard, ts); err != nil {
+ 		fmt.Println(err)
+ 		os.Exit(1)
+ 	}
+diff --git a/pkgs/build-support/docker/tarsum.nix b/pkgs/build-support/docker/tarsum.nix
+index f97c7a2e113b..9358c571e94b 100644
+--- a/pkgs/build-support/docker/tarsum.nix
++++ b/pkgs/build-support/docker/tarsum.nix
+@@ -24,8 +24,9 @@ stdenv.mkDerivation {
+     cp ${./tarsum.go} tarsum.go
+     export GOPATH=$(pwd)
+     export GOCACHE="$TMPDIR/go-cache"
+-    mkdir -p src/github.com/docker/docker/pkg
+-    ln -sT ${docker.moby-src}/pkg/tarsum src/github.com/docker/docker/pkg/tarsum
++    mkdir -p src/github.com/docker/docker/daemon/builder/remotecontext
++    # We need to drop the internal as otherwise go refuses to use it.
++    ln -sT ${docker.moby-src}/daemon/builder/remotecontext/internal/tarsum src/github.com/docker/docker/daemon/builder/remotecontext/tarsum
+     go build
+     runHook postBuild
+   '';
