@@ -1,91 +1,145 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hap-py: cleanup, fix cmake 4 compatibility
-Date: Mon, 08 Dec 2025 09:48:49 +0000
-Message-ID: <468927.patch.1488e1ab9fad@nixpkgs.nixlore.dev>
-In-Reply-To: <468927@nixpkgs.nixlore.dev>
-References: <468927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-12-07
+Date: Mon, 08 Dec 2025 09:51:45 +0000
+Message-ID: <468860.c3626006513@nixpkgs.nixlore.dev>
+In-Reply-To: <468860@nixpkgs.nixlore.dev>
+References: <468860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468927/commits/1488e1ab9faded2dda8a01e15cfc5c358951646e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468860#issuecomment-3626006513
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dab389b79a4631ed054522b7143d558ec08c6416)
----
- pkgs/by-name/ha/hap-py/package.nix | 40 ++++++++++++++++++++----------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/hap-py/package.nix b/pkgs/by-name/ha/hap-py/package.nix
-index e86245297da3..b242f3ebd014 100644
---- a/pkgs/by-name/ha/hap-py/package.nix
-+++ b/pkgs/by-name/ha/hap-py/package.nix
-@@ -37,22 +37,26 @@ let
-     ];
-   my-python = python3.withPackages my-python-packages;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hap.py";
-   version = "0.3.15";
- 
-   src = fetchFromGitHub {
-     owner = "Illumina";
-     repo = "hap.py";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-K8XXhioMGMHw56MKvp0Eo8S6R36JczBzGRaBz035zRQ=";
-   };
--  # For illumina script
--  BOOST_ROOT = "${boost.out}";
--  ZLIBSTATIC = "${zlib.static}";
--  # For cmake : boost lib and includedir are in different location
--  BOOST_LIBRARYDIR = "${boost.out}/lib";
--  BOOST_INCLUDEDIR = "${boost.dev}/include";
-+
-+  # CMake 4 dropped support of versions lower than 3.5,
-+  # versions lower than 3.10 are deprecated.
-+  # https://github.com/NixOS/nixpkgs/issues/445447
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        "cmake_minimum_required (VERSION 2.8)" \
-+        "cmake_minimum_required (VERSION 3.10)"
-+  '';
- 
-   patches = [
-     # Compatibility with nix for boost and library flags : zlib, bzip2, curl, crypto, lzma
-@@ -76,17 +80,27 @@ stdenv.mkDerivation rec {
-     zlib
-   ];
- 
-+  env = {
-+    # For illumina script
-+    BOOST_ROOT = "${boost.out}";
-+    ZLIBSTATIC = "${zlib.static}";
-+
-+    # For cmake : boost lib and includedir are in different location
-+    BOOST_LIBRARYDIR = "${boost.out}/lib";
-+    BOOST_INCLUDEDIR = "${boost.dev}/include";
-+  };
-+
-   postFixup = ''
-     wrapProgram $out/bin/hap.py \
-        --set PATH ${lib.makeBinPath runtime} \
--       --add-flags "--engine-vcfeval-path=${rtg-tools}/bin/rtg"
-+       --add-flags "--engine-vcfeval-path=${lib.getExe rtg-tools}"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Compare genetics variants against a gold dataset";
-     homepage = "https://github.com/Illumina/hap.py";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ apraga ];
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ apraga ];
-     mainProgram = "hap.py";
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468860`
+Commit: `f0b87009aaa0011beb4a49362d0aaf1bf94a8951`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 26 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.moveline-nvim
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 26 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.moveline-nvim
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.zsh
