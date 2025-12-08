@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mitmproxy-macos: fix download hash
-Date: Mon, 08 Dec 2025 17:31:47 +0000
-Message-ID: <468492.c3628188401@nixpkgs.nixlore.dev>
-In-Reply-To: <468492@nixpkgs.nixlore.dev>
-References: <468492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parca-agent: 0.44.0 -> 0.44.1
+Date: Mon, 08 Dec 2025 17:36:35 +0000
+Message-ID: <468372.merged.1765215395@nixpkgs.nixlore.dev>
+In-Reply-To: <468372@nixpkgs.nixlore.dev>
+References: <468372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468492#issuecomment-3628188401
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468372
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They are built from the same tags https://github.com/mitmproxy/mitmproxy_rs/tags
-> 
-> Someone just needs to convert it to a source build...
-
-The download from PyPi includes a prebuilt binary for MacOS. If we convert that to a source build, we need to sign and notarize the resulting app. Will our build system do that?
+Merged into master as 864b51ebb4d1143e83d05594ab8d7669f058d5d3.
