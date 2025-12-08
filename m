@@ -1,37 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] firefox-esr-140-unwrapped: 140.5.0esr -> 140.6.0esr
-Date: Mon, 08 Dec 2025 14:42:03 +0000
-Message-ID: <469009.patch.7155da6b7279@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] firefox-unwrapped: fix update script
+Date: Mon, 08 Dec 2025 14:42:04 +0000
+Message-ID: <469009.patch.b85ac500a13a@nixpkgs.nixlore.dev>
 In-Reply-To: <469009@nixpkgs.nixlore.dev>
 References: <469009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469009/commits/7155da6b72798e85aedfc397b696e5cd8ea5908d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469009/commits/b85ac500a13abc5f8080c74a9606b620e349b923
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.6.0/releasenotes/
+xidel does not accept a --debug flag (any more?).
 ---
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/update.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 95fdff409565..dc3272612321 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.5.0esr";
-+  version = "140.6.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "412236a25cbea171bd5bd535e45c3ba40957a94e1f8dd3ab74241e0aa1c4075fcb8d394b9619599d60ce3e4563e712c825fa8bec441794f229356802f72b2861";
-+    sha512 = "ed66657bd4b2d94791892261d7c0c0d950b4f630d12ab28a777d93393427451a9aa125e5a01ee15f2ac0ff378d0be074a08583dcffd35609112ba4e6f9ada798";
-   };
- 
-   meta = {
+diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
+index 596c2cb0a849..3dbd8f717414 100644
+--- a/pkgs/applications/networking/browsers/firefox/update.nix
++++ b/pkgs/applications/networking/browsers/firefox/update.nix
+@@ -43,7 +43,7 @@ writeScript "update-${attrPath}" ''
+   #  - removes trailing slash
+   #  - sorts everything with semver in mind
+   #  - picks up latest release
+-  version=`xidel -s $url --extract "//a" | \
++  version=`xidel --trace -s $url --extract "//a" | \
+            grep "^${versionPrefix}[0-9.]*${versionSuffix}/$" | \
+            sed s/[/]$// | \
+            sort --version-sort | \
