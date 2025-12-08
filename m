@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.20.3 -> 1.20.4
-Date: Mon, 08 Dec 2025 08:05:22 +0000
-Message-ID: <468200.merged.1765181122@nixpkgs.nixlore.dev>
-In-Reply-To: <468200@nixpkgs.nixlore.dev>
-References: <468200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libgdstk,python3Packages.gdstk}: init at 0.9.61
+Date: Mon, 08 Dec 2025 08:08:19 +0000
+Message-ID: <468224.r3550627754@nixpkgs.nixlore.dev>
+In-Reply-To: <468224@nixpkgs.nixlore.dev>
+References: <468224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468200
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468224#pullrequestreview-3550627754
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2893dba97276dae15764757a3e6a694f1516c3a7.
+Great thanks Fedi !
