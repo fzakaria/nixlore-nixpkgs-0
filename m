@@ -1,57 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rtg-tools: cleanup
-Date: Mon, 08 Dec 2025 09:48:48 +0000
-Message-ID: <468927.patch.291f08e28c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hap-py: cleanup, fix cmake 4 compatibility
+Date: Mon, 08 Dec 2025 09:48:49 +0000
+Message-ID: <468927.patch.1488e1ab9fad@nixpkgs.nixlore.dev>
 In-Reply-To: <468927@nixpkgs.nixlore.dev>
 References: <468927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468927/commits/291f08e28c927e63cf9be7d896d9c08d99f6d298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468927/commits/1488e1ab9faded2dda8a01e15cfc5c358951646e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e09866ff7327464694b3b13530a30ca32e86276)
+(cherry picked from commit dab389b79a4631ed054522b7143d558ec08c6416)
 ---
- pkgs/by-name/rt/rtg-tools/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/by-name/ha/hap-py/package.nix | 40 ++++++++++++++++++++----------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/rt/rtg-tools/package.nix b/pkgs/by-name/rt/rtg-tools/package.nix
-index 2667bdc92663..572a115a1734 100644
---- a/pkgs/by-name/rt/rtg-tools/package.nix
-+++ b/pkgs/by-name/rt/rtg-tools/package.nix
-@@ -11,14 +11,14 @@
-   unzip,
- }:
- 
+diff --git a/pkgs/by-name/ha/hap-py/package.nix b/pkgs/by-name/ha/hap-py/package.nix
+index e86245297da3..b242f3ebd014 100644
+--- a/pkgs/by-name/ha/hap-py/package.nix
++++ b/pkgs/by-name/ha/hap-py/package.nix
+@@ -37,22 +37,26 @@ let
+     ];
+   my-python = python3.withPackages my-python-packages;
+ in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "rtg-tools";
-   version = "3.13";
+   pname = "hap.py";
+   version = "0.3.15";
  
    src = fetchFromGitHub {
-     owner = "RealTimeGenomics";
-     repo = "rtg-tools";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-vPzKrgnX6BCQmn9aOVWWpFLC6SbPBHZhZ+oL1LCbvmo=";
+     owner = "Illumina";
+     repo = "hap.py";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-K8XXhioMGMHw56MKvp0Eo8S6R36JczBzGRaBz035zRQ=";
    };
+-  # For illumina script
+-  BOOST_ROOT = "${boost.out}";
+-  ZLIBSTATIC = "${zlib.static}";
+-  # For cmake : boost lib and includedir are in different location
+-  BOOST_LIBRARYDIR = "${boost.out}/lib";
+-  BOOST_INCLUDEDIR = "${boost.dev}/include";
++
++  # CMake 4 dropped support of versions lower than 3.5,
++  # versions lower than 3.10 are deprecated.
++  # https://github.com/NixOS/nixpkgs/issues/445447
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail \
++        "cmake_minimum_required (VERSION 2.8)" \
++        "cmake_minimum_required (VERSION 3.10)"
++  '';
  
-@@ -59,11 +59,12 @@ stdenv.mkDerivation rec {
-     ant runalltests
+   patches = [
+     # Compatibility with nix for boost and library flags : zlib, bzip2, curl, crypto, lzma
+@@ -76,17 +80,27 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+ 
++  env = {
++    # For illumina script
++    BOOST_ROOT = "${boost.out}";
++    ZLIBSTATIC = "${zlib.static}";
++
++    # For cmake : boost lib and includedir are in different location
++    BOOST_LIBRARYDIR = "${boost.out}/lib";
++    BOOST_INCLUDEDIR = "${boost.dev}/include";
++  };
++
+   postFixup = ''
+     wrapProgram $out/bin/hap.py \
+        --set PATH ${lib.makeBinPath runtime} \
+-       --add-flags "--engine-vcfeval-path=${rtg-tools}/bin/rtg"
++       --add-flags "--engine-vcfeval-path=${lib.getExe rtg-tools}"
    '';
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/RealTimeGenomics/rtg-tools";
-     description = "Useful utilities for dealing with VCF files and sequence data, especially vcfeval";
+     description = "Compare genetics variants against a gold dataset";
+     homepage = "https://github.com/Illumina/hap.py";
 -    license = licenses.bsd2;
-+    license = lib.licenses.bsd2;
-     platforms = [ "x86_64-linux" ];
 -    maintainers = with maintainers; [ apraga ];
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ apraga ];
-+    mainProgram = "rtg";
+     mainProgram = "hap.py";
    };
 -}
 +})
