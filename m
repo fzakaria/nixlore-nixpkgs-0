@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.39 -> 1.82.42
-Date: Mon, 08 Dec 2025 01:16:59 +0000
-Message-ID: <468839.merged.1765156619@nixpkgs.nixlore.dev>
-In-Reply-To: <468839@nixpkgs.nixlore.dev>
-References: <468839@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gale
+Date: Mon, 08 Dec 2025 01:17:45 +0000
+Message-ID: <468830.c3624059521@nixpkgs.nixlore.dev>
+In-Reply-To: <468830@nixpkgs.nixlore.dev>
+References: <468830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468839
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468830#issuecomment-3624059521
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 100aeee3f7fd1cabbf2c2b3e7899ce578d5ea123.
+Im not sure if this requirement is self imposed by the nix build stuff, or a general tauri thing. 
+
+Either way, we need either upstream to fix it to the same version in both places, or provide our own lock files from now on.
