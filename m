@@ -1,44 +1,24 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envoy-bin: 1.36.2 -> 1.36.3
-Date: Mon, 08 Dec 2025 09:38:47 +0000
-Message-ID: <468925.patch.87503fb8edf8@nixpkgs.nixlore.dev>
-In-Reply-To: <468925@nixpkgs.nixlore.dev>
-References: <468925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] gcc15: fix build on aarch64-darwin
+Date: Mon, 08 Dec 2025 09:39:00 +0000
+Message-ID: <468926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468925/commits/87503fb8edf8f64ed3592d2852ac26057c8a76ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468926
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
-(cherry picked from commit aa0f9b1e079368e5443f3b2433ddff52d64f796e)
----
- pkgs/by-name/en/envoy-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #461497.
 
-diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
-index f927672f4213..e7006804bb84 100644
---- a/pkgs/by-name/en/envoy-bin/package.nix
-+++ b/pkgs/by-name/en/envoy-bin/package.nix
-@@ -8,7 +8,7 @@
-   versionCheckHook,
- }:
- let
--  version = "1.36.2";
-+  version = "1.36.3";
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "envoy-bin is not available for ${system}.";
- 
-@@ -21,8 +21,8 @@ let
- 
-   hash =
-     {
--      aarch64-linux = "sha256-r3NrtmU8zpxSsvOwkqNgKsIaYKxnVpjQYNxNgoN8Bco=";
--      x86_64-linux = "sha256-r9Z7z+pUhSXudqk1CgpM/rKsJMe1MnlM4zLYQK2M2uc=";
-+      aarch64-linux = "sha256-/YhTx+mSn2pEWZKBdcGKp5QbVrQ/4H4K3jvq9ZuKeiE=";
-+      x86_64-linux = "sha256-bcrOxz8P8Y0vaPYF+fBBzQ4cTTDTw4l3BYzZI9qi3qY=";
-     }
-     .${system} or throwSystem;
- in
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468926
+base-commit: 32987d00169f56bd246e38f297297fff255279db
