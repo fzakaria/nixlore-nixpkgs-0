@@ -1,31 +1,34 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-lsp: 18.2.0 -> 19.0.0
-Date: Mon, 08 Dec 2025 14:21:10 +0000
-Message-ID: <468992.c3627168557@nixpkgs.nixlore.dev>
-In-Reply-To: <468992@nixpkgs.nixlore.dev>
-References: <468992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.2.0 -> 0.2.1
+Date: Mon, 08 Dec 2025 14:21:16 +0000
+Message-ID: <468994.c3627169060@nixpkgs.nixlore.dev>
+In-Reply-To: <468994@nixpkgs.nixlore.dev>
+References: <468994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468992#issuecomment-3627168557
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468994#issuecomment-3627169060
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaking changes:
+## `nixpkgs-review` result
 
-1. Loading the plugin (`eval %sh{kak-lsp}`) no longer adds to your `modelinefmt` option.
-   We recommend adding the following to your config, which restores the old behavior, notably adding function names (breadcrumbs) in the modeline:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-   ```
-   set-option global modelinefmt "%opt{lsp_modeline} %opt{modelinefmt}"
-   ````
+Command: `nixpkgs-review pr 468994`
+Commit: `67400a56d294e7e4326de0ec5d1f745e2c90539f`
 
-2. The goto-mode mappings (`gd`, `gr` and `gy`) are no longer added by default. We recommend you add them back with
+---
+### `x86_64-linux`
 
-    ```
-    map global goto d <esc>:lsp-definition<ret> -docstring 'LSP definition'
-    map global goto r <esc>:lsp-references<ret> -docstring 'LSP references'
-    map global goto y <esc>:lsp-type-definition<ret> -docstring 'LSP type definition'
-    ```
-I suspect the population of Kakoune users in Nixpkgs is low enough that I don't need to write Nixpkgs release notes for this.
+  :white_check_mark: 1 package built:
+
+- oboete
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
