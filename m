@@ -1,17 +1,17 @@
-From: "dastarruer" <dastarruer@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ankiAddons.image-occlusion-enhanced: init at version 1.4.0
-Date: Mon, 08 Dec 2025 23:11:14 +0000
-Message-ID: <469111.c3629415804@nixpkgs.nixlore.dev>
-In-Reply-To: <469111@nixpkgs.nixlore.dev>
-References: <469111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2_1_31: drop
+Date: Mon, 08 Dec 2025 23:13:11 +0000
+Message-ID: <469060.r3554480626@nixpkgs.nixlore.dev>
+In-Reply-To: <469060@nixpkgs.nixlore.dev>
+References: <469060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469111#issuecomment-3629415804
-X-GitHub-Login: dastarruer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469060#pullrequestreview-3554480626
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noted, I saw that in `CONTRIBUTING.md` but it slipped my mind. Would have saved me a lot of headaches...
+Approved.
 
-Also, please ignore the fact that I accidentally closed the PR (again) while trying to change the branch of my commits. Not sure if that would have sent a notification, so just letting you know.
+Reviewed-by: maevii <maevii@users.noreply.github.com>
