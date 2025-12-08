@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gdcm: 3.2.1 -> 3.2.2
-Date: Mon, 08 Dec 2025 16:26:58 +0000
-Message-ID: <468648.r3552937516@nixpkgs.nixlore.dev>
-In-Reply-To: <468648@nixpkgs.nixlore.dev>
-References: <468648@nixpkgs.nixlore.dev>
+Subject: Re: nixVersions.latest: setting `cudaSupport = true` causes rebuild of nix
+Date: Mon, 08 Dec 2025 16:27:26 +0000
+Message-ID: <468947.c3627852640@nixpkgs.nixlore.dev>
+In-Reply-To: <468947@nixpkgs.nixlore.dev>
+References: <468947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468648#pullrequestreview-3552937516
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468947#issuecomment-3627852640
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> My suggestion is to either retrieve the packages you need with CUDA support explicitly through pkgsCuda
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+@ConnorBaker thanks! I will try this approach.
