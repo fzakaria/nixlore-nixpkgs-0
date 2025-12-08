@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: 4.3 -> 4.3.1
-Date: Mon, 08 Dec 2025 19:46:34 +0000
-Message-ID: <466972.c3628737505@nixpkgs.nixlore.dev>
-In-Reply-To: <466972@nixpkgs.nixlore.dev>
-References: <466972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modrinth-app-unwrapped: 0.10.5 -> 0.10.23
+Date: Mon, 08 Dec 2025 20:08:45 +0000
+Message-ID: <466573.c3628807338@nixpkgs.nixlore.dev>
+In-Reply-To: <466573@nixpkgs.nixlore.dev>
+References: <466573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466972#issuecomment-3628737505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466573#issuecomment-3628807338
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #469078
+Update: I've managed to get cidre to build in a x86_64-darwin VM with a patch. Going to test if this works with the `modrinth-app-unwrapped` implementation.
+
+Edit: Didn't manage to get it working properly.
