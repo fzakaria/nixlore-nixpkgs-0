@@ -1,27 +1,17 @@
 From: "wenbin-liu" <wenbin-liu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add packages for seadrive-fuse, seadrive-gui
-Date: Mon, 08 Dec 2025 13:01:24 +0000
-Message-ID: <468353.rc2598556236@nixpkgs.nixlore.dev>
-In-Reply-To: <468353.rc2597572059@nixpkgs.nixlore.dev>
-References: <468353@nixpkgs.nixlore.dev> <468353.rc2597572059@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 13:04:09 +0000
+Message-ID: <468353.c3626858808@nixpkgs.nixlore.dev>
+In-Reply-To: <468353@nixpkgs.nixlore.dev>
+References: <468353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468353#discussion_r2598556236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468353#issuecomment-3626858808
 X-GitHub-Login: wenbin-liu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seadrive-gui/package.nix b/pkgs/by-name/se/seadrive-gui/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "haiwen";
-> +    repo = "seadrive-gui";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-TAmLHoJmFZyGa0wMBBPBWYOOdBCiMBdVfrIBTCZ8Sig=";
-> +  };
-> +
-> +  # Use plain signature for target_link_libraries
+> * Your commits are not associated with your GitHub user. This makes future automated tracking harder than necessary. You can either add your Git commit email address to your GitHub account, or redo the commits (with `--reset-author`) with the noreply address. For the latter, see here: https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address
 
-Yes this is mainly for fixing modernization of cmake. I don't think it worth an update to upstream since this forces them to update their toolchains which may not be what they want
+Should be fixed in latest commit
