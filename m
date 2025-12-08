@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-11-28 -> 0-unstable-2025-12-05
-Date: Mon, 08 Dec 2025 21:56:11 +0000
-Message-ID: <469091.r3554226306@nixpkgs.nixlore.dev>
-In-Reply-To: <469091@nixpkgs.nixlore.dev>
-References: <469091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.10.7 -> 1.10.8
+Date: Mon, 08 Dec 2025 21:56:42 +0000
+Message-ID: <469094.r3554227927@nixpkgs.nixlore.dev>
+In-Reply-To: <469094@nixpkgs.nixlore.dev>
+References: <469094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469091#pullrequestreview-3554226306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469094#pullrequestreview-3554227927
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
