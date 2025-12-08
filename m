@@ -1,59 +1,75 @@
-From: "Tombert" <Tombert@users.noreply.github.com>
+From: "Thomas Gebert" <thomas@gebert.app>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] commandbox: init at 6.2.1
-Date: Mon, 08 Dec 2025 06:01:09 +0000
-Message-ID: <468885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Add support for commandbox.
+Date: Mon, 08 Dec 2025 06:01:10 +0000
+Message-ID: <468885.patch.e416c0e82b2c@nixpkgs.nixlore.dev>
+In-Reply-To: <468885@nixpkgs.nixlore.dev>
+References: <468885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468885/commits/e416c0e82b2c0d2fe972e4f1244bfba08970023c
 X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commandbox is a command-line toolkit for building ColdFusion Markup Language (CFML)  applications. It provides its own CLI, and can install packages and help bootstrap CFML applications.
-
-https://commandbox.ortusbooks.com/
-
-## Things done
-
-Created a new package for CommandBox
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/co/commandbox/package.nix | 50 ++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/co/commandbox/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468885
-base-commit: ea7d85a745a7c0719845804c1ef3d3b3e2bf706b
+diff --git a/pkgs/by-name/co/commandbox/package.nix b/pkgs/by-name/co/commandbox/package.nix
+new file mode 100644
+index 000000000000..0f6df1001587
+--- /dev/null
++++ b/pkgs/by-name/co/commandbox/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenvNoCC
++, fetchzip
++, makeWrapper
++, jdk11_headless
++}:
++
++let
++  version = "6.2.1";
++in
++stdenvNoCC.mkDerivation rec {
++  pname = "commandbox";
++  inherit version;
++
++  src = fetchzip {
++    url = "https://downloads.ortussolutions.com/ortussolutions/commandbox/${version}/commandbox-bin-${version}.zip";
++    sha256 = "sha256-2+KvhdKhP2u1YqLN28AA2n4cdPQp4wgaOrpgqS7JFp8=";
++    stripRoot = false;
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp box $out/bin/box
++    chmod +x $out/bin/box
++
++    # Ensure a JRE is in PATH; CommandBox requires Java 8+,
++    # and docs recommend Java 11 with preliminary support for 17+. :contentReference[oaicite:2]{index=2}
++    wrapProgram $out/bin/box \
++      --prefix PATH : ${jdk11_headless}/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "CommandBox CFML CLI, package manager, and embedded CFML server";
++    homepage    = "https://www.ortussolutions.com/products/commandbox";
++    license     = licenses.asl20;
++    platforms   = platforms.linux;
++    mainProgram = "box";
++    maintainers = with lib.maintainers; [
++      tombert
++    ];
++  };
++}
