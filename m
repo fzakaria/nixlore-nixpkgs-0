@@ -1,54 +1,24 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] buildMozillaMach: revert apple SDK bump to 26.1
-Date: Mon, 08 Dec 2025 17:26:36 +0000
-Message-ID: <469047.patch.dd7289196321@nixpkgs.nixlore.dev>
-In-Reply-To: <469047@nixpkgs.nixlore.dev>
-References: <469047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] Firefox: 145.0.2 -> 146.0; 140.5.0esr -> 140.6.0esr
+Date: Mon, 08 Dec 2025 17:26:55 +0000
+Message-ID: <469048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469047/commits/dd7289196321cecae1441301a19348a1ce917b28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469048
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our SDK version is still 26.0. Upstream bumped it proactively because of
-artifact availability concerns, not because a patch needed it.
+Bot-based backport to `release-25.11`, triggered by a label in #469009.
 
-https://bugzilla.mozilla.org/show_bug.cgi?id=1998070#c0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Fixes #468479
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-(cherry picked from commit 7a4158692e54b53ec98fc4c5a054bcc263d250e3)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/build-support/build-mozilla-mach/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 040dafe9ac7b..fd7ae4e1cfad 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -45,6 +45,7 @@ in
-   pkgs,
-   stdenv,
-   patchelf,
-+  fetchpatch,
- 
-   # build time
-   autoconf,
-@@ -325,6 +326,15 @@ buildStdenv.mkDerivation {
-         [
-           ./142-relax-apple-sdk.patch
-         ]
-+    ++
-+      # Revert apple sdk bump to 26.1
-+      lib.optionals (lib.versionAtLeast version "146" && lib.versionOlder apple-sdk_26.version "26.1") [
-+        (fetchpatch {
-+          url = "https://github.com/mozilla-firefox/firefox/commit/c1cd0d56e047a40afb2a59a56e1fd8043e448e05.patch";
-+          hash = "sha256-bFHLy3b0jOcROqltIwHwSAqWYve8OZHbiPMOdhLUCLc=";
-+          revert = true;
-+        })
-+      ]
-     ++ extraPatches;
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/469048
+base-commit: 5ef4ca34373969dee759a37bfc639e30f3a5b36f
