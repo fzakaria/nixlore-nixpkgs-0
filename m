@@ -1,19 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-25 -> GE-Proton10-26
-Date: Mon, 08 Dec 2025 17:40:48 +0000
-Message-ID: <468849.r3553276281@nixpkgs.nixlore.dev>
-In-Reply-To: <468849@nixpkgs.nixlore.dev>
-References: <468849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.groq: 0.36.0 -> 0.37.1
+Date: Mon, 08 Dec 2025 17:40:49 +0000
+Message-ID: <468886.r3553276323@nixpkgs.nixlore.dev>
+In-Reply-To: <468886@nixpkgs.nixlore.dev>
+References: <468886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468849#pullrequestreview-3553276281
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468886#pullrequestreview-3553276323
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on CP2077, worked fine.
-
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
