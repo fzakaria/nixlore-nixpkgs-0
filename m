@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parca-agent: 0.44.0 -> 0.44.1
-Date: Mon, 08 Dec 2025 17:29:51 +0000
-Message-ID: <468372.c3628181115@nixpkgs.nixlore.dev>
-In-Reply-To: <468372@nixpkgs.nixlore.dev>
-References: <468372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mitmproxy-macos: fix download hash
+Date: Mon, 08 Dec 2025 17:31:47 +0000
+Message-ID: <468492.c3628188401@nixpkgs.nixlore.dev>
+In-Reply-To: <468492@nixpkgs.nixlore.dev>
+References: <468492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468372#issuecomment-3628181115
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468492#issuecomment-3628188401
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@metalmatze wants to merge this PR.
+> They are built from the same tags https://github.com/mitmproxy/mitmproxy_rs/tags
+> 
+> Someone just needs to convert it to a source build...
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: metalmatze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: metalmatze is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The download from PyPi includes a prebuilt binary for MacOS. If we convert that to a source build, we need to sign and notarize the resulting app. Will our build system do that?
