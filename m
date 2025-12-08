@@ -1,33 +1,27 @@
-From: "not-a-cowfr" <not-a-cowfr@users.noreply.github.com>
+From: "7karni" <7karni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geode-cli: init at 3.9.0
-Date: Mon, 08 Dec 2025 19:23:48 +0000
-Message-ID: <467688.rc2599846117@nixpkgs.nixlore.dev>
-In-Reply-To: <467688.rc2599748961@nixpkgs.nixlore.dev>
-References: <467688@nixpkgs.nixlore.dev> <467688.rc2599748961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunvox: 2.1.3 -> 2.1.4, additional desktop entries
+Date: Mon, 08 Dec 2025 19:33:51 +0000
+Message-ID: <467641.rc2599871844@nixpkgs.nixlore.dev>
+In-Reply-To: <467641.rc2599042427@nixpkgs.nixlore.dev>
+References: <467641@nixpkgs.nixlore.dev> <467641.rc2599042427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467688#discussion_r2599846117
-X-GitHub-Login: not-a-cowfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467641#discussion_r2599871844
+X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geode-cli/package.nix b/pkgs/by-name/ge/geode-cli/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/by-name/su/sunvox/package.nix b/pkgs/by-name/su/sunvox/package.nix
+> @@ -68,21 +68,58 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  installShellFiles,
-> +  pkg-config,
-> +  openssl,
-> +}:
-> +
-> +let
-> +  pname = "geode-cli";
-> +  binName = "geode";
+> +        icon = "sunvox";
+> +        categories = [
+> +          "AudioVideo"
+> +          "Audio"
+> +          "Midi"
+> +        ];
+> +      })
+> +    ];
 
-ohh i see, sorry i just misunderstood (and misread) what you meant by
-> I'd also probably move the geode definition from the top-level let here, but that's just a preference.
-
-i thought you were talking about the mainProgram definition not the variable `geode` lol
-
-
-i think that the definition fits better at the top level imo and thats what [other packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ri/ripgrep/package.nix#L16) do aswell
+Yeah, I should have done this from the get go. Thank you!
