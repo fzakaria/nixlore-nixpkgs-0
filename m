@@ -1,39 +1,47 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: discord: update-script approach
-Date: Mon, 08 Dec 2025 11:57:09 +0000
-Message-ID: <468956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ecwolf: 1.4.1 -> 1.4.2
+Date: Mon, 08 Dec 2025 12:02:57 +0000
+Message-ID: <468952.r3551700708@nixpkgs.nixlore.dev>
+In-Reply-To: <468952@nixpkgs.nixlore.dev>
+References: <468952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468956
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468952#pullrequestreview-3551700708
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @Artturin @FlameFlag @Infinidoge @jopejoe1
+Approved.
 
-Due to refactoring in #446990 and rehauling of the update script in #464409, r-ryantm will now update all discord variants across all platforms in one go. This means that we will get PRs like https://github.com/NixOS/nixpkgs/pull/468948 where the title and commit message are `discord-development: 0.0.93 -> 0.0.94` but the actual changes affect multiple variants on both platforms.
+> **Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Do we think this is a problem?
+At the moment, [the “Changes acceptable for releases” section of `CONTRIBUTING.md` says:](https://github.com/NixOS/nixpkgs/blob/9adacd99a44d193e4f10001a4554e9698194bd30/CONTRIBUTING.md#changes-acceptable-for-releases)
 
-I know that we used `discord{,-ptb,-canary,-development}: update various` and the like in the past, but we probably can't tell r-ryantm what the commit message should be.
+> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
+> Here are some examples of changes that are okay to backport:
+> - ✔️ New packages, modules and functions
+> - ✔️ Security fixes
+> - ✔️ Package version updates
+>   - ✔️ Patch versions with fixes
+>   - ✔️ Minor versions with new functionality, but no breaking changes
 
+[The patch notes for version 1.4.2 of ECWolf indicate that its a patch version that only contains fixes.](https://maniacsvault.net/ecwolf/wiki/Version_history#2025) This means that this pull request only contains changes acceptable for release.
 
-# Potential Workarounds
+Additionally, I tested this pull request on NixOS 25.05. Everything seemed to work fine.
 
-## Make commit messages more consistent
+## `nixpkgs-review` result
 
-We could only expose `updateScript` in the stable variant. This would cause `r-ryantm` to always create PRs with the message `discord: x.z.y -> a.b.c`. While the versions would still be inaccurate, it would at least keep the commit prefix consistent.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Update variants individually
-
-We could adjust the script to only update variants individually. This would not solve this fully, as `r-ryantm` only seems to evaluate nixpkgs using some Linux system, so we would still have to group macOS updates with Linux updates.
-
-There is potential for merge conflicts, but that *should* be unlikely, as there is enough syntactic fluff between the actual values in [sources.json](https://github.com/NixOS/nixpkgs/blob/9adacd99a44d193e4f10001a4554e9698194bd30/pkgs/applications/networking/instant-messengers/discord/sources.json).
+Command: `nixpkgs-review pr 468952`
+Commit: `66323d7c59d5ad48338461724eabcb10b78385c1`
 
 ---
+### `x86_64-linux`
 
-I would love to hear your thoughts!
+  :white_check_mark: 1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/468956
+- ecwolf
+
+Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
