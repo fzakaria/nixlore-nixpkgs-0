@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yalexs-ble: 3.2.1 -> 3.2.2
-Date: Mon, 08 Dec 2025 12:41:43 +0000
-Message-ID: <468964.patch.fc84dc4cbcba@nixpkgs.nixlore.dev>
-In-Reply-To: <468964@nixpkgs.nixlore.dev>
-References: <468964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512061 -> 0.1.202512071
+Date: Mon, 08 Dec 2025 12:41:52 +0000
+Message-ID: <468702.c3626751885@nixpkgs.nixlore.dev>
+In-Reply-To: <468702@nixpkgs.nixlore.dev>
+References: <468702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468964/commits/fc84dc4cbcba0b21219fd36ea5720a408f6a04fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468702#issuecomment-3626751885
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index de6cc24bbd39..24c447ca6c72 100644
---- a/pkgs/development/python-modules/yalexs-ble/default.nix
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "yalexs-ble";
--  version = "3.2.1";
-+  version = "3.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "yalexs-ble";
-     tag = "v${version}";
--    hash = "sha256-50gI1vcA3GPm5yqLxKa6tV0bv5xUMfNFvdabJ2KY99I=";
-+    hash = "sha256-p2S+OWUg4zMa3C6YXrtLMmy2O8rywuCiJsSzpf+ItsE=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468702`
+Commit: `cfec14c342be2b91e2ef709c86b9820a123f4084`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
