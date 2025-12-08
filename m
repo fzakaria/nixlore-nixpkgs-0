@@ -1,15 +1,17 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprqt6engine: init at 0.1.0
-Date: Sun, 07 Dec 2025 22:44:30 +0000
-Message-ID: <437798.closed.1765147470@nixpkgs.nixlore.dev>
-In-Reply-To: <437798@nixpkgs.nixlore.dev>
-References: <437798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xbps: 0.59.2 -> 0.60.6
+Date: Mon, 08 Dec 2025 09:49:56 +0000
+Message-ID: <438020.r3551121736@nixpkgs.nixlore.dev>
+In-Reply-To: <438020@nixpkgs.nixlore.dev>
+References: <438020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437798
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438020#pullrequestreview-3551121736
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
