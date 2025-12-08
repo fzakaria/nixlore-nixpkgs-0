@@ -1,17 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.countryguess: 0.4.7 -> 0.4.8
-Date: Mon, 08 Dec 2025 19:07:19 +0000
-Message-ID: <456382.c3628607721@nixpkgs.nixlore.dev>
-In-Reply-To: <456382@nixpkgs.nixlore.dev>
-References: <456382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.bleak: enable darwin build
+Date: Mon, 08 Dec 2025 19:16:07 +0000
+Message-ID: <456511.rc2599825169@nixpkgs.nixlore.dev>
+In-Reply-To: <456511.rc2599591505@nixpkgs.nixlore.dev>
+References: <456511@nixpkgs.nixlore.dev> <456511.rc2599591505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456382#issuecomment-3628607721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456511#discussion_r2599825169
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then the upsies package should run unit tests in order to prevent this.
+> diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
+> @@ -38,6 +42,11 @@ buildPythonPackage rec {
+>      dbus-fast
 
-EDIT: Looks like it already does. I guess they're somewhat incomplete.
+https://github.com/hbldh/bleak/blob/b0ec3f51e4fbe266e2c65c8bea2ca115a51b796f/pyproject.toml#L43
