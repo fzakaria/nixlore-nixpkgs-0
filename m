@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ProggerX" <ProggerX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: drop
-Date: Mon, 08 Dec 2025 17:35:20 +0000
-Message-ID: <469036.rc2599506917@nixpkgs.nixlore.dev>
-In-Reply-To: <469036.rc2599477965@nixpkgs.nixlore.dev>
-References: <469036@nixpkgs.nixlore.dev> <469036.rc2599477965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 2cha: init at 0.6.2
+Date: Mon, 08 Dec 2025 17:35:26 +0000
+Message-ID: <469043.r3553256019@nixpkgs.nixlore.dev>
+In-Reply-To: <469043@nixpkgs.nixlore.dev>
+References: <469043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469036#discussion_r2599506917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469043#pullrequestreview-3553256019
+X-GitHub-Login: ProggerX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -570,6 +570,7 @@ mapAliases {
->    fcitx5-skk-qt = throw "'fcitx5-skk-qt' has been renamed to/replaced by 'qt6Packages.fcitx5-skk-qt'"; # Converted to throw 2025-10-27
->    fcitx5-unikey = throw "'fcitx5-unikey' has been renamed to/replaced by 'qt6Packages.fcitx5-unikey'"; # Converted to throw 2025-10-27
->    fcitx5-with-addons = throw "'fcitx5-with-addons' has been renamed to/replaced by 'qt6Packages.fcitx5-with-addons'"; # Converted to throw 2025-10-27
-> +  fedifetcher = throw "'fedifetcher' has been removed because upstream deprecated it following a similar native feature in Mastodon."; # Added 2025-12-08
+Approved.
 
-I would still remove it, as we stopped using it because it regularly crashes and it is no longer useful for Mastodon.
+LGTM
+
+Reviewed-by: ProggerX <ProggerX@users.noreply.github.com>
