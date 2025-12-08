@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] samba: 4.22.5 -> 4.22.6
-Date: Mon, 08 Dec 2025 05:30:56 +0000
-Message-ID: <468515.merged.1765171856@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 05:31:31 +0000
+Message-ID: <468515.c3625008971@nixpkgs.nixlore.dev>
 In-Reply-To: <468515@nixpkgs.nixlore.dev>
 References: <468515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468515
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468515#issuecomment-3625008971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1af6d70509c8255aa50fdabdd9c59b4a41699e84.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-468515-to-release-25.05 origin/release-25.05
+cd .worktree/backport-468515-to-release-25.05
+git switch --create backport-468515-to-release-25.05
+git cherry-pick -x f9ec89db4f2ea990d8e350a0fa4077e20cad7c12
+```
