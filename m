@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liboprf: don't install static libraries
-Date: Mon, 08 Dec 2025 09:02:00 +0000
-Message-ID: <462352.c3625781439@nixpkgs.nixlore.dev>
-In-Reply-To: <462352@nixpkgs.nixlore.dev>
-References: <462352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.32 -> 1.1.47
+Date: Mon, 08 Dec 2025 09:27:43 +0000
+Message-ID: <462532.c3625904569@nixpkgs.nixlore.dev>
+In-Reply-To: <462532@nixpkgs.nixlore.dev>
+References: <462532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462352#issuecomment-3625781439
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462532#issuecomment-3625904569
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468918
+Thanks @SkohTV, @qbit, @suhr & @gepbird!
