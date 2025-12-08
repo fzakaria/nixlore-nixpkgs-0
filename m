@@ -1,17 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: Add tarball fetcher URL check patch
-Date: Mon, 08 Dec 2025 20:10:07 +0000
-Message-ID: <469049.c3628812529@nixpkgs.nixlore.dev>
-In-Reply-To: <469049@nixpkgs.nixlore.dev>
-References: <469049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test driver: normalize callpackage call
+Date: Mon, 08 Dec 2025 20:15:32 +0000
+Message-ID: <468717.c3628830557@nixpkgs.nixlore.dev>
+In-Reply-To: <468717@nixpkgs.nixlore.dev>
+References: <468717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469049#issuecomment-3628812529
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468717#issuecomment-3628830557
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like, apply the patch on `.isLinux` only?
+> Something we probably should take into account is infra has set up a `staging-nixos` branch for these kinds of rebuilds. Could you target that branch?
 
-... maybe. I don't really know
+done
