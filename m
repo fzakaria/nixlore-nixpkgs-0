@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
-Date: Mon, 08 Dec 2025 17:12:13 +0000
-Message-ID: <469004.c3628102767@nixpkgs.nixlore.dev>
-In-Reply-To: <469004@nixpkgs.nixlore.dev>
-References: <469004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
+Date: Mon, 08 Dec 2025 17:12:27 +0000
+Message-ID: <469042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469004#issuecomment-3628102767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469042
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.11`, triggered by a label in #469004.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-469004-to-release-25.05 origin/release-25.05
-cd .worktree/backport-469004-to-release-25.05
-git switch --create backport-469004-to-release-25.05
-git cherry-pick -x e450bcf54075cf259a63f6b4b3e1a6ee06d0fcbd e298101777a900e930ad020c5993521decea6f66 659491fe0381dd37782b4abe9225f805f3401643 6ff3098d3b2091db6c33ba441614b2098434b979
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469042
+base-commit: 953fcf58db8d2f2c9e56a12e3df6b535ac3d43af
