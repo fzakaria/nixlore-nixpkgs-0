@@ -1,56 +1,66 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ownserver: init at 0.7.1
-Date: Mon, 08 Dec 2025 23:03:34 +0000
-Message-ID: <469114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ownserver: init at 0.7.1
+Date: Mon, 08 Dec 2025 23:03:35 +0000
+Message-ID: <469114.patch.0ae2b458bc5d@nixpkgs.nixlore.dev>
+In-Reply-To: <469114@nixpkgs.nixlore.dev>
+References: <469114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469114/commits/0ae2b458bc5d68b2055ea635d8d87ffdc93a3c58
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Added package for ownserver. It's like ngrok but self-hostable.
-`/bin/` contains `ownserver`(client) and `ownserver-server`(server)
-The package was generated with `nix-init`.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ow/ownserver/package.nix | 41 +++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ow/ownserver/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469114
-base-commit: f6901512b3f507c26e794928303aa237329dbabf
+diff --git a/pkgs/by-name/ow/ownserver/package.nix b/pkgs/by-name/ow/ownserver/package.nix
+new file mode 100644
+index 000000000000..712076924a4a
+--- /dev/null
++++ b/pkgs/by-name/ow/ownserver/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ownserver";
++  version = "0.7.1";
++
++  src = fetchFromGitHub {
++    owner = "Kumassy";
++    repo = "ownserver";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bseDssSMerBlzlCvL3rD3X6ku5qDRYvI1wxq2W7As5k=";
++  };
++
++  cargoHash = "sha256-SJm66CDrg6ZpIeKx27AnZAVs/Z25E/KmHYuZ9G4UwHQ=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Expose your local game server to the Internet";
++    homepage = "https://github.com/Kumassy/ownserver";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jaredmontoya ];
++    mainProgram = "ownserver";
++  };
++})
