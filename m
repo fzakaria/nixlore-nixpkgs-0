@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvitop: 1.6.0 -> 1.6.1
-Date: Mon, 08 Dec 2025 19:17:07 +0000
-Message-ID: <468999.merged.1765221427@nixpkgs.nixlore.dev>
-In-Reply-To: <468999@nixpkgs.nixlore.dev>
-References: <468999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bluecurrent-api: 1.3.2 -> 1.3.3
+Date: Mon, 08 Dec 2025 19:17:26 +0000
+Message-ID: <469054.merged.1765221446@nixpkgs.nixlore.dev>
+In-Reply-To: <469054@nixpkgs.nixlore.dev>
+References: <469054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468999
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469054
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6463822ae33ba61d7c489bba7eb58bd84545fa99.
+Merged into master as 5d1ada32bef7d179cf50c58c59c463830457796e.
