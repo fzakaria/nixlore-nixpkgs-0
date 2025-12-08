@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.11.11 -> 2025.12.0
-Date: Mon, 08 Dec 2025 08:15:21 +0000
-Message-ID: <468498.c3625572125@nixpkgs.nixlore.dev>
-In-Reply-To: <468498@nixpkgs.nixlore.dev>
-References: <468498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libgdstk,python3Packages.gdstk}: init at 0.9.61
+Date: Mon, 08 Dec 2025 08:16:43 +0000
+Message-ID: <468224.rc2597501724@nixpkgs.nixlore.dev>
+In-Reply-To: <468224.rc2597458821@nixpkgs.nixlore.dev>
+References: <468224@nixpkgs.nixlore.dev> <468224.rc2597458821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468498#issuecomment-3625572125
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468224#discussion_r2597501724
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+> diff --git a/pkgs/by-name/li/libgdstk/package.nix b/pkgs/by-name/li/libgdstk/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "C++/Python library for creation and manipulation of GDSII and OASIS files";
+> +    homepage = "https://github.com/heitzmann/gdstk";
+> +    changelog = "https://github.com/heitzmann/gdstk/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+> +    license = lib.licenses.boost;
+> +    maintainers = with lib.maintainers; [ eljamm ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Sure, but we'd need explicit agreement from @gonsolo for the latter, which can also be a followup PR in case they're interested in maintaining this.
