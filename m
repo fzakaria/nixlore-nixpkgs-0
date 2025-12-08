@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "not-a-cowfr" <not-a-cowfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-12-01
-Date: Mon, 08 Dec 2025 07:35:03 +0000
-Message-ID: <467788.merged.1765179303@nixpkgs.nixlore.dev>
-In-Reply-To: <467788@nixpkgs.nixlore.dev>
-References: <467788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geode-cli: init at 3.9.0
+Date: Mon, 08 Dec 2025 07:55:24 +0000
+Message-ID: <467688.c3625483633@nixpkgs.nixlore.dev>
+In-Reply-To: <467688@nixpkgs.nixlore.dev>
+References: <467688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467788
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467688#issuecomment-3625483633
+X-GitHub-Login: not-a-cowfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 42446c3e6b88e5fc3b253505acd91cc37c050349.
+thanks! ive added your fixes (besides using finalattrs, i opted to use let in instead) along with shell completions and man pages, and squashed the commits
