@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.10.7 -> 1.10.8
-Date: Mon, 08 Dec 2025 21:56:42 +0000
-Message-ID: <469094.r3554227927@nixpkgs.nixlore.dev>
-In-Reply-To: <469094@nixpkgs.nixlore.dev>
-References: <469094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uv: 0.9.15 -> 0.9.16
+Date: Mon, 08 Dec 2025 21:57:58 +0000
+Message-ID: <469110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469094#pullrequestreview-3554227927
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #469035.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469110
+base-commit: 3ee313e7800a76a3666374e64961d1ce1e506170
