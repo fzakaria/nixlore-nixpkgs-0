@@ -1,31 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
-Date: Mon, 08 Dec 2025 15:47:36 +0000
-Message-ID: <467858.rc2599134188@nixpkgs.nixlore.dev>
-In-Reply-To: <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
-References: <467858@nixpkgs.nixlore.dev> <467858.patch.5b57a7da1237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifile: 0.9.12.3 -> 0.9.13.0
+Date: Mon, 08 Dec 2025 16:05:55 +0000
+Message-ID: <467774.c3627741101@nixpkgs.nixlore.dev>
+In-Reply-To: <467774@nixpkgs.nixlore.dev>
+References: <467774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#discussion_r2599134188
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467774#issuecomment-3627741101
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/frama-c/default.nix b/pkgs/development/ocaml-modules/frama-c/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  yaml,
-> +  yojson,
-> +  zarith,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "ocaml${ocaml.version}-frama-c";
-> +  inherit (framac) version meta;
+## `nixpkgs-review` result
 
-You need to override `framac` and call it with the current `ocamlPackages`. Otherwise, you’ll get errors such as:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Error: /nix/store/bfcmdhhba2di6qlh5fswg501dq7g3gyb-ocaml5.2.1-frama-c-31.0/lib/ocaml/5.2.1/site-lib/frama-c/kernel/frama_c_kernel.cmi
-       is not a compiled interface for this version of OCaml.
-It seems to be for a newer version of OCaml.
+Command: `nixpkgs-review pr 467774`
+Commit: `a38762b8accdd58369fa477d23ad94a65fcce993`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hifile
