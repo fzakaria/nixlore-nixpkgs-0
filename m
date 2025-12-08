@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugin: 2024.0.1 -> 2025.0.0
-Date: Mon, 08 Dec 2025 19:45:37 +0000
-Message-ID: <462101.closed.1765223137@nixpkgs.nixlore.dev>
-In-Reply-To: <462101@nixpkgs.nixlore.dev>
-References: <462101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlton related changes
+Date: Mon, 08 Dec 2025 20:25:54 +0000
+Message-ID: <462095.c3628862439@nixpkgs.nixlore.dev>
+In-Reply-To: <462095@nixpkgs.nixlore.dev>
+References: <462095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462101
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462095#issuecomment-3628862439
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I noticed that mlton doesn't have any maintainers so I added myself - please let me know if I should revert that
