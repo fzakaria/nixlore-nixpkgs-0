@@ -1,63 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfsprogs-plus: correct build inputs
-Date: Mon, 08 Dec 2025 09:59:30 +0000
-Message-ID: <468921.c3626047034@nixpkgs.nixlore.dev>
-In-Reply-To: <468921@nixpkgs.nixlore.dev>
-References: <468921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] envoy-bin: 1.36.2 -> 1.36.3
+Date: Mon, 08 Dec 2025 09:59:35 +0000
+Message-ID: <468925.r3551169167@nixpkgs.nixlore.dev>
+In-Reply-To: <468925@nixpkgs.nixlore.dev>
+References: <468925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468921#issuecomment-3626047034
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468925#pullrequestreview-3551169167
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 468921`
-Commit: [`f20bd40921ce50c0020f89094448eabbb17847d2`](https://github.com/NixOS/nixpkgs/commit/f20bd40921ce50c0020f89094448eabbb17847d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f20bd40921ce50c0020f89094448eabbb17847d2..pull/468921/head))
-Merge: [`e427c3139db379df6be758c665263713263b527a`](https://github.com/NixOS/nixpkgs/commit/e427c3139db379df6be758c665263713263b527a)
-
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/20023617357
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- ntfsprogs-plus
-- ntfsprogs-plus.dev
-- ntfsprogs-plus.doc
-- ntfsprogs-plus.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- ntfsprogs-plus
-- ntfsprogs-plus.dev
-- ntfsprogs-plus.doc
-- ntfsprogs-plus.man
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- ntfsprogs-plus
-- ntfsprogs-plus.dev
-- ntfsprogs-plus.doc
-- ntfsprogs-plus.man
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- ntfsprogs-plus
-- ntfsprogs-plus.dev
-- ntfsprogs-plus.doc
-- ntfsprogs-plus.man
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
