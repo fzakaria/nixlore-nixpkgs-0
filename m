@@ -1,47 +1,28 @@
-From: "clonejo" <clonejo@shakik.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: 1.32.1 -> 1.33.0
-Date: Mon, 08 Dec 2025 03:10:44 +0000
-Message-ID: <468861.patch.87c3539ca482@nixpkgs.nixlore.dev>
-In-Reply-To: <468861@nixpkgs.nixlore.dev>
-References: <468861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.701 -> 0.702
+Date: Mon, 08 Dec 2025 03:18:54 +0000
+Message-ID: <468711.c3624444202@nixpkgs.nixlore.dev>
+In-Reply-To: <468711@nixpkgs.nixlore.dev>
+References: <468711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468861/commits/87c3539ca482205c4bc77076ce0ac23d7c19b24c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468711#issuecomment-3624444202
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-major feature: rewrite of rebalance, now called reconcile
+@HeitorAugustoLN wants to merge this PR.
 
-(cherry picked from commit 258198eceb5fe21bbf15182d42a9f5407a98cf3b)
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 4b9196ea4a96..cc8db4bff9ef 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,18 +28,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.32.1";
-+  version = "1.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SY1dKFAlLHOyAGaBmqCMDM6pAHKByHEyTcv1EAHQBVU=";
-+    hash = "sha256-beIZtDc38p5P/S4xS3qDIvLoYbqDbExwqHac2OvgmBY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-LLodbtdUc8WGUkZmwiKrmjd7EaxkFP7QqEbLoESAKAQ=";
-+    hash = "sha256-tZ6YfDycssQPdwz+Db5p+CQz5AblgLzKPVr4z/EDhEg=";
-   };
- 
-   postPatch = ''
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
