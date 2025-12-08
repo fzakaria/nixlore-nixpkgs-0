@@ -1,17 +1,48 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nim: huge refactor of versioning
-Date: Sun, 07 Dec 2025 22:49:52 +0000
-Message-ID: <461756.c3623675924@nixpkgs.nixlore.dev>
-In-Reply-To: <461756@nixpkgs.nixlore.dev>
-References: <461756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fetchgit: give `leaveDotGit`, `nonConeMode`, and `sparseCheckout` a default value `null`
+Date: Mon, 08 Dec 2025 09:08:22 +0000
+Message-ID: <462032.rc2597708213@nixpkgs.nixlore.dev>
+In-Reply-To: <462032.patch.ea1e4d73d84b@nixpkgs.nixlore.dev>
+References: <462032@nixpkgs.nixlore.dev> <462032.patch.ea1e4d73d84b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461756#issuecomment-3623675924
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462032#discussion_r2597708213
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See #468814
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -128,99 +131,103 @@ lib.makeOverridable (
+> [...]
+> +          ]
+> +          ++ lib.optionals fetchLFS [ git-lfs ]
+> +          ++ nativeBuildInputs;
+> +
+> +          inherit outputHash outputHashAlgo;
+> +          outputHashMode = "recursive";
+> +
+> +          sparseCheckout = lib.defaultTo (lib.optional (finalAttrs.rootDir != "") finalAttrs.rootDir) sparseCheckout;
 
-I will rebase on that pr when it's merged.
+This line is failing treefmt.
+
+I'm not convinced the correct formatting is all that great:
+
+```suggestion
+          sparseCheckout = lib.defaultTo (lib.optional (
+            finalAttrs.rootDir != ""
+          ) finalAttrs.rootDir) sparseCheckout;
+```
+
+ but maybe we can do something like:
+
+
+```suggestion
+          sparseCheckout =
+            let
+              default = lib.optional (finalAttrs.rootDir != "") finalAttrs.rootDir;
+            in
+            lib.defaultTo default sparseCheckout;
+```
+
+instead?
