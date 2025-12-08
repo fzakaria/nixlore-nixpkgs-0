@@ -1,15 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pavucontrol: symbol lookup error
-Date: Mon, 08 Dec 2025 22:51:14 +0000
-Message-ID: <468644.c3629354138@nixpkgs.nixlore.dev>
-In-Reply-To: <468644@nixpkgs.nixlore.dev>
-References: <468644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] progress-tracker: 1.6 -> 1.7.1
+Date: Mon, 08 Dec 2025 22:51:54 +0000
+Message-ID: <468721.c3629355747@nixpkgs.nixlore.dev>
+In-Reply-To: <468721@nixpkgs.nixlore.dev>
+References: <468721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468644#issuecomment-3629354138
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468721#issuecomment-3629355747
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this on stable at rev `d542db745310b6929708d9abea513f3ff19b1341`. or by pinning your commit, so I'm not really sure what's going on here. It seems like on other distros this type of thing happens with a mismatch in versions of various libs, but that shouldn't apply here I don't think.
+There is a changelog in https://github.com/smolBlackCat/progress-tracker/releases. I haven't tried it, but it from that changelog it seems like bugfixes and UI changes, not breaking changes.
+
+(I do not use this package, I was just responding to the maintainer's attempt to automatically backport 1.7.1 -> 1.7.2. Hopefully the maintainer is able to say.)
