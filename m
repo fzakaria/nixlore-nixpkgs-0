@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: 2511 -> 2512
-Date: Mon, 08 Dec 2025 01:54:36 +0000
-Message-ID: <468350.r3549855352@nixpkgs.nixlore.dev>
-In-Reply-To: <468350@nixpkgs.nixlore.dev>
-References: <468350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xyce: 7.9 -> 7.10
+Date: Mon, 08 Dec 2025 01:55:10 +0000
+Message-ID: <468110.merged.1765158910@nixpkgs.nixlore.dev>
+In-Reply-To: <468110@nixpkgs.nixlore.dev>
+References: <468110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468350#pullrequestreview-3549855352
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468110
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Merged into master as 9bf63603e250eac68408959600abb15b245b7d20.
