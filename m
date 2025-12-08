@@ -1,17 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stc-cli: add -version
-Date: Mon, 08 Dec 2025 09:04:23 +0000
-Message-ID: <468909.r3550912870@nixpkgs.nixlore.dev>
-In-Reply-To: <468909@nixpkgs.nixlore.dev>
-References: <468909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 7.7.13 -> 7.8.1
+Date: Mon, 08 Dec 2025 09:04:39 +0000
+Message-ID: <468903.c3625795962@nixpkgs.nixlore.dev>
+In-Reply-To: <468903@nixpkgs.nixlore.dev>
+References: <468903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468909#pullrequestreview-3550912870
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468903#issuecomment-3625795962
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
