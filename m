@@ -1,29 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "eduhoribe" <eduhoribe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
-Date: Mon, 08 Dec 2025 21:45:56 +0000
-Message-ID: <468536.rc2600249868@nixpkgs.nixlore.dev>
-In-Reply-To: <468536.rc2596497082@nixpkgs.nixlore.dev>
-References: <468536@nixpkgs.nixlore.dev> <468536.rc2596497082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: Fix upstream version number
+Date: Mon, 08 Dec 2025 21:48:30 +0000
+Message-ID: <468175.c3629141525@nixpkgs.nixlore.dev>
+In-Reply-To: <468175@nixpkgs.nixlore.dev>
+References: <468175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#discussion_r2600249868
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468175#issuecomment-3629141525
+X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
-> @@ -46,6 +46,13 @@ let
-> [...]
->    isMultiBuild = multiArch && stdenv.system == "x86_64-linux";
-> +  # What should lib be linked to: lib32 or lib64?
-> +  defaultLib =
-> +    {
-> +      "i686-linux" = "lib32";
-> +      "x86_64-linux" = "lib64";
-> +    }
-> +    .${stdenv.system} or (throw "Please expand list of system with defaultLib for '${stdenv.system}'");
+Yeah, it really isn't a big deal.
 
-> Wouldn't `lib` without 32 suffix be more correct on i686 though?
+This PR applies the patch conditionally, but it may be best to do it unconditionally as a reminder to remove it once the version is updated. None are 100% to my liking too...
 
-I would say yes, it should be just `lib`.
+Judging by the lack of activity on the [issue mentioned above](https://github.com/OrcaSlicer/OrcaSlicer/issues/10955), I don't really think that upstream will release a new version just for this minor bug, but I can try either way.
+
+Another thing we can do is switch the reference from the tag [`v2.3.1`](https://github.com/OrcaSlicer/OrcaSlicer/blob/v2.3.1/version.inc#L13) to the branch [`release/2.3.1`](https://github.com/OrcaSlicer/OrcaSlicer/blob/release/v2.3.1/version.inc#L13), which has the correct version as reported by @lodriguez, but some changes will be lost.
