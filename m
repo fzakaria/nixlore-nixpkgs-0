@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rovium: 0.7.0 -> 0.8.0
-Date: Mon, 08 Dec 2025 20:06:20 +0000
-Message-ID: <468920.merged.1765224380@nixpkgs.nixlore.dev>
-In-Reply-To: <468920@nixpkgs.nixlore.dev>
-References: <468920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swcgeom: 0.20.0 -> 0.21.2
+Date: Mon, 08 Dec 2025 20:06:36 +0000
+Message-ID: <468911.merged.1765224396@nixpkgs.nixlore.dev>
+In-Reply-To: <468911@nixpkgs.nixlore.dev>
+References: <468911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468911
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13609c3abaf7f820e053b58572c7e651b2839103.
+Merged into master as a55a45583efc071120089f2cbf7da1223de27e69.
