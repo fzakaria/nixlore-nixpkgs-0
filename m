@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: fix hardcoded source path
-Date: Mon, 08 Dec 2025 08:59:50 +0000
-Message-ID: <468402.merged.1765184390@nixpkgs.nixlore.dev>
-In-Reply-To: <468402@nixpkgs.nixlore.dev>
-References: <468402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] boulder: 2025-04-17 -> v0.20251118.0, fix build
+Date: Mon, 08 Dec 2025 08:59:56 +0000
+Message-ID: <468445.c3625769515@nixpkgs.nixlore.dev>
+In-Reply-To: <468445@nixpkgs.nixlore.dev>
+References: <468445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468402
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468445#issuecomment-3625769515
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f27d0a8c5c9192fbd1c1168b7807237d8ded6abd.
+AFAIK the boulder build on 25.11 was and is still broken. Therefore I'd argue the backport is valid, even if it updates the package.
