@@ -1,15 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlton related changes
-Date: Mon, 08 Dec 2025 20:25:54 +0000
-Message-ID: <462095.c3628862439@nixpkgs.nixlore.dev>
-In-Reply-To: <462095@nixpkgs.nixlore.dev>
-References: <462095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
+Date: Mon, 08 Dec 2025 22:08:22 +0000
+Message-ID: <462319.c3629201726@nixpkgs.nixlore.dev>
+In-Reply-To: <462319@nixpkgs.nixlore.dev>
+References: <462319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462095#issuecomment-3628862439
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#issuecomment-3629201726
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that mlton doesn't have any maintainers so I added myself - please let me know if I should revert that
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2686
