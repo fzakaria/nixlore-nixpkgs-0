@@ -1,17 +1,21 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: Add tarball fetcher URL check patch
-Date: Mon, 08 Dec 2025 18:51:40 +0000
-Message-ID: <469049.c3628557430@nixpkgs.nixlore.dev>
-In-Reply-To: <469049@nixpkgs.nixlore.dev>
-References: <469049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-25 -> GE-Proton10-26
+Date: Mon, 08 Dec 2025 18:56:17 +0000
+Message-ID: <468849.r3553611834@nixpkgs.nixlore.dev>
+In-Reply-To: <468849@nixpkgs.nixlore.dev>
+References: <468849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469049#issuecomment-3628557430
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468849#pullrequestreview-3553611834
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh... seems like it didn't fix anything.
+Approved.
 
-I suppose reverting this and waiting for 2.31.3 would be a good idea. I would be unlikely to touch this for at least 24h, maybe a few days, so if you need to unblock master or something go for it.
+Tested a few games, LGTM.
+
+I did not test FEX and the new DLSS and XeSS upgrade.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
