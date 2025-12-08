@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "RustyNova016" <RustyNova016@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: proton fails to start
-Date: Mon, 08 Dec 2025 07:28:04 +0000
-Message-ID: <468504.c3625378982@nixpkgs.nixlore.dev>
-In-Reply-To: <468504@nixpkgs.nixlore.dev>
-References: <468504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alistral: 0.6.0 -> 0.6.3
+Date: Mon, 08 Dec 2025 07:34:34 +0000
+Message-ID: <468383.r3550498190@nixpkgs.nixlore.dev>
+In-Reply-To: <468383@nixpkgs.nixlore.dev>
+References: <468383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468504#issuecomment-3625378982
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468383#pullrequestreview-3550498190
+X-GitHub-Login: RustyNova016
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try the standard nvidia driver (also with closed module perhaps) and regular proton rather than cachyos custom foo?
+Approved.
 
-Steam works just fine for me on 25.11 with AMDGPU.
+Reviewed-by: RustyNova016 <RustyNova016@users.noreply.github.com>
