@@ -1,27 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libgdstk,python3Packages.gdstk}: init at 0.9.61
-Date: Mon, 08 Dec 2025 15:38:30 +0000
-Message-ID: <468224.rc2599095506@nixpkgs.nixlore.dev>
-In-Reply-To: <468224.rc2597458821@nixpkgs.nixlore.dev>
-References: <468224@nixpkgs.nixlore.dev> <468224.rc2597458821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] docker_29: init at 29.1.2
+Date: Mon, 08 Dec 2025 15:40:16 +0000
+Message-ID: <468198.closed.1765208416@nixpkgs.nixlore.dev>
+In-Reply-To: <468198@nixpkgs.nixlore.dev>
+References: <468198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468224#discussion_r2599095506
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libgdstk/package.nix b/pkgs/by-name/li/libgdstk/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "C++/Python library for creation and manipulation of GDSII and OASIS files";
-> +    homepage = "https://github.com/heitzmann/gdstk";
-> +    changelog = "https://github.com/heitzmann/gdstk/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-> +    license = lib.licenses.boost;
-> +    maintainers = with lib.maintainers; [ eljamm ];
-
-It's here: https://github.com/NixOS/nixpkgs/pull/469018
+Closed without merging.
