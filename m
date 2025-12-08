@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] emacsPackages.tramp: 2.7.2.2 -> 2.7.2.4
-Date: Mon, 08 Dec 2025 04:53:10 +0000
-Message-ID: <468853.c3624737041@nixpkgs.nixlore.dev>
-In-Reply-To: <468853@nixpkgs.nixlore.dev>
-References: <468853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: fix build
+Date: Mon, 08 Dec 2025 04:54:05 +0000
+Message-ID: <468683.rc2597033624@nixpkgs.nixlore.dev>
+In-Reply-To: <468683.patch.cd6427db01db@nixpkgs.nixlore.dev>
+References: <468683@nixpkgs.nixlore.dev> <468683.patch.cd6427db01db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468853#issuecomment-3624737041
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468683#discussion_r2597033624
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have updated the commit message.
+> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+> @@ -20,12 +20,16 @@ let
+> [...]
+> +      .nix-everything.overrideSource
+> +      (fetchFromGitHub {
+> +        owner = "cachix";
+> +        repo = "nix";
+> +        rev = "devenv-${devenvNixVersion}";
+> +        hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
+> +      })
+> +    ).overrideAttrs
 
-The reason is not that master has advanced too far but that all emacsPackages are updated in tandem there while we only want to update one of them.
+Its working! :+1:
