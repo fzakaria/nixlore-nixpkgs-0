@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] maintainers: drop inactive committers
-Date: Mon, 08 Dec 2025 19:57:19 +0000
-Message-ID: <467259.c3628769278@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 20:55:25 +0000
+Message-ID: <467259.c3628967078@nixpkgs.nixlore.dev>
 In-Reply-To: <467259@nixpkgs.nixlore.dev>
 References: <467259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259#issuecomment-3628769278
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259#issuecomment-3628967078
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you just leave me on cargo-bolero?
-
-Sure thing, changed your commit to just drop you elsewhere. Thank you!
+That's perfect, thank you! :purple_heart:
