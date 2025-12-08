@@ -1,15 +1,22 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox: Settings schema 'org.gtk.Settings.FileChooser' is not installed
-Date: Mon, 08 Dec 2025 14:51:23 +0000
-Message-ID: <466563.c3627299858@nixpkgs.nixlore.dev>
-In-Reply-To: <466563@nixpkgs.nixlore.dev>
-References: <466563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild: remove
+Date: Mon, 08 Dec 2025 14:57:27 +0000
+Message-ID: <466809.rc2598953190@nixpkgs.nixlore.dev>
+In-Reply-To: <466809.rc2598344064@nixpkgs.nixlore.dev>
+References: <466809@nixpkgs.nixlore.dev> <466809.rc2598344064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466563#issuecomment-3627299858
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466809#discussion_r2598953190
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likewise with `audacious`, with same symptoms, wherein it only crashes via launch menu, but not terminal.
+> diff --git a/pkgs/development/misc/resholve/test.nix b/pkgs/development/misc/resholve/test.nix
+> @@ -315,7 +313,6 @@ rec {
+>          ''
+>          + lib.optionalString stdenv.hostPlatform.isLinux ''
+>            nixos-generate-config fake args
+> -          nixos-rebuild fake args
+
+Thanks for noticing and removing it; LGTM
