@@ -1,15 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] rke2_1_30: mark as vulnerable due to EOL
-Date: Mon, 08 Dec 2025 10:19:41 +0000
-Message-ID: <458648.closed.1765189181@nixpkgs.nixlore.dev>
-In-Reply-To: <458648@nixpkgs.nixlore.dev>
-References: <458648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaresolverr: 3.4.3 -> 3.4.6
+Date: Mon, 08 Dec 2025 11:19:18 +0000
+Message-ID: <458795.r3551508973@nixpkgs.nixlore.dev>
+In-Reply-To: <458795@nixpkgs.nixlore.dev>
+References: <458795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458648
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458795#pullrequestreview-3551508973
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Tested, works without issues. Also executed the nixosTest.
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
