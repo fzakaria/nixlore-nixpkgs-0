@@ -1,58 +1,53 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-12-07
-Date: Mon, 08 Dec 2025 05:25:03 +0000
-Message-ID: <468873.c3624990626@nixpkgs.nixlore.dev>
-In-Reply-To: <468873@nixpkgs.nixlore.dev>
-References: <468873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snipt: init at 0.1.0
+Date: Mon, 08 Dec 2025 05:25:11 +0000
+Message-ID: <468877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468873#issuecomment-3624990626
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468877
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script failed to execute. Was I using it incorrectly? So, I manually executed the update.
+## Things done
 
-  flake error
-```
-error:
-       … in the left operand of the update (//) operator
-         at /nix/store/6xiirw87j5l8n6da4ijibw90r8v1b7zh-nix-prefetch-0.4.1/lib/nix-prefetch/prelude.nix:3:46:
-            2|
-            3| let prelude = with prelude; import ./lib.nix // {
-             |                                              ^
-            4|   fetcher = if orig.fetcher == null || elem orig.fetcher.type [ "file" "attr" ]
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       … while calling the 'import' builtin
-         at /nix/store/6xiirw87j5l8n6da4ijibw90r8v1b7zh-nix-prefetch-0.4.1/lib/nix-prefetch/prelude.nix:3:29:
-            2|
-            3| let prelude = with prelude; import ./lib.nix // {
-             |                             ^
-            4|   fetcher = if orig.fetcher == null || elem orig.fetcher.type [ "file" "attr" ]
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-       error: experimental Nix feature 'flakes' is disabled; add '--extra-experimental-features flakes' to enable it
-```
-  fix flake error
-```
-error:
-       … while calling the 'zipAttrsWith' builtin
-         at /nix/store/cd6v80pj9h7r2prxx9a71y92zq88p1xx-source/lib/attrsets.nix:1701:5:
-         1700|     in
-         1701|     f [ ] [ rhs lhs ];
-             |     ^
-         1702|
+---
 
-       … while evaluating a branch condition
-         at /nix/store/cd6v80pj9h7r2prxx9a71y92zq88p1xx-source/lib/attrsets.nix:1478:29:
-         1477|   */
-         1478|   optionalAttrs = cond: as: if cond then as else { };
-             |                             ^
-         1479|
+Add a :+1: [reaction] to [pull requests you find important].
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       error: expected a set but found a function: «lambda extendsWithExclusion @ /nix/store/cd6v80pj9h7r2prxx9a71y92zq88p1xx-source/lib/customisation.nix:846:30»
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468877
+base-commit: b019694d9f4337f9f537278bfc6134b194b23514
