@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: 10.6.0 -> 10.7.0
-Date: Sun, 07 Dec 2025 19:58:50 +0000
-Message-ID: <462586.merged.1765137530@nixpkgs.nixlore.dev>
-In-Reply-To: <462586@nixpkgs.nixlore.dev>
-References: <462586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.8.2 -> 3.8.3
+Date: Mon, 08 Dec 2025 09:09:06 +0000
+Message-ID: <462755.c3625821221@nixpkgs.nixlore.dev>
+In-Reply-To: <462755@nixpkgs.nixlore.dev>
+References: <462755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462586
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462755#issuecomment-3625821221
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a40440f13eb80881ab26734a36bb3005300e1e3d.
+This can now be closed (#468143).
