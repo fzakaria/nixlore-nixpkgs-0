@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livebook: 0.18.0 -> 0.18.1
-Date: Mon, 08 Dec 2025 08:24:46 +0000
-Message-ID: <468906.patch.a145c862e3d2@nixpkgs.nixlore.dev>
-In-Reply-To: <468906@nixpkgs.nixlore.dev>
-References: <468906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] xwayland-satellite: 0.7 -> 0.8
+Date: Mon, 08 Dec 2025 08:28:32 +0000
+Message-ID: <468907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468906/commits/a145c862e3d2a7fb03f44e2e38d323426f9575aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/livebook/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #466734.
 
-diff --git a/pkgs/development/beam-modules/livebook/default.nix b/pkgs/development/beam-modules/livebook/default.nix
-index efcf26f1fa99..c358b760cd9d 100644
---- a/pkgs/development/beam-modules/livebook/default.nix
-+++ b/pkgs/development/beam-modules/livebook/default.nix
-@@ -9,7 +9,7 @@
- 
- beamPackages.mixRelease rec {
-   pname = "livebook";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   inherit (beamPackages) elixir;
- 
-@@ -21,7 +21,7 @@ beamPackages.mixRelease rec {
-     owner = "livebook-dev";
-     repo = "livebook";
-     tag = "v${version}";
--    hash = "sha256-cALXl9CQZtg7kVAAWEu5CMbimrsjcfpxXLM1LhtxB/g=";
-+    hash = "sha256-VwRCZkap8pTlNnOjcF1iTv9kwYOYFFH2YBfYojVKFcQ=";
-   };
- 
-   mixFodDeps = beamPackages.fetchMixDeps {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468907
+base-commit: 7c3519c156586feb5d7061d428bfe9e035474e6d
