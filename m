@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftnet: fix build
-Date: Mon, 08 Dec 2025 03:54:40 +0000
-Message-ID: <468764.merged.1765166080@nixpkgs.nixlore.dev>
-In-Reply-To: <468764@nixpkgs.nixlore.dev>
-References: <468764@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: driftnet
+Date: Mon, 08 Dec 2025 03:54:41 +0000
+Message-ID: <468668.closed.1765166081@nixpkgs.nixlore.dev>
+In-Reply-To: <468668@nixpkgs.nixlore.dev>
+References: <468668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468668
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14e464a9d2569949bc452f5eae939efb827dffa7.
+Closed.
