@@ -1,55 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.django-tasks: provide redis for tests
-Date: Mon, 08 Dec 2025 00:11:55 +0000
-Message-ID: <468833.patch.e5b9d917f218@nixpkgs.nixlore.dev>
-In-Reply-To: <468833@nixpkgs.nixlore.dev>
-References: <468833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: fix build
+Date: Mon, 08 Dec 2025 00:15:25 +0000
+Message-ID: <468683.rc2596731581@nixpkgs.nixlore.dev>
+In-Reply-To: <468683.rc2596346082@nixpkgs.nixlore.dev>
+References: <468683@nixpkgs.nixlore.dev> <468683.rc2596346082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468833/commits/e5b9d917f2186904fecf97962bc6ac9b6592bc07
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468683#discussion_r2596731581
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-tasks/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+> @@ -20,12 +20,16 @@ let
+>    devenvNixVersion = "2.30.4";
+>  
+>    devenv_nix =
+> -    (nixVersions.git.overrideSource (fetchFromGitHub {
 
-diff --git a/pkgs/development/python-modules/django-tasks/default.nix b/pkgs/development/python-modules/django-tasks/default.nix
-index e8d556f773b4..415108364e3d 100644
---- a/pkgs/development/python-modules/django-tasks/default.nix
-+++ b/pkgs/development/python-modules/django-tasks/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-@@ -13,6 +14,7 @@
-   fakeredis,
-   pytestCheckHook,
-   pytest-django,
-+  redisTestHook,
- }:
- 
- buildPythonPackage rec {
-@@ -48,12 +50,16 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "django_tasks" ];
- 
-+  # redis hook does not support darwin
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-   nativeCheckInputs = [
--    dj-database-url
-     django-rq
-+    dj-database-url
-     fakeredis
-     pytestCheckHook
-     pytest-django
-+    redisTestHook
-   ];
- 
-   disabledTests = [
+> misc UX improvements, like flipped traces
+
+Did you flip them back? IIRC we flipped them perhaps around the time you forked.
+I think we might be emphasizing the wrong end when truncating, but it shows the innermost call at the bottom where the user looks.
