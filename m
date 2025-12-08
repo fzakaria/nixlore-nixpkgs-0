@@ -1,22 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editline: fix cygwin build
-Date: Mon, 08 Dec 2025 19:02:08 +0000
-Message-ID: <468180.rc2599788393@nixpkgs.nixlore.dev>
-In-Reply-To: <468180.rc2593463579@nixpkgs.nixlore.dev>
-References: <468180@nixpkgs.nixlore.dev> <468180.rc2593463579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mitmproxy-macos: fix download hash
+Date: Mon, 08 Dec 2025 19:12:31 +0000
+Message-ID: <468492.c3628624529@nixpkgs.nixlore.dev>
+In-Reply-To: <468492@nixpkgs.nixlore.dev>
+References: <468492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468180#discussion_r2599788393
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468492#issuecomment-3628624529
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/editline/package.nix b/pkgs/by-name/ed/editline/package.nix
-> @@ -37,6 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    propagatedBuildInputs = lib.optional enableTermcap ncurses;
->  
-> +  makeFlags = lib.optionals (stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin) [
-
-Done
+I do not know 😅
