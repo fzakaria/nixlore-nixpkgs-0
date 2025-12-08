@@ -1,21 +1,34 @@
-From: "eduhoribe" <eduhoribe@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: Fix upstream version number
-Date: Mon, 08 Dec 2025 21:48:30 +0000
-Message-ID: <468175.c3629141525@nixpkgs.nixlore.dev>
-In-Reply-To: <468175@nixpkgs.nixlore.dev>
-References: <468175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: 3.38.3 -> 3.38.4
+Date: Mon, 08 Dec 2025 21:51:33 +0000
+Message-ID: <468379.c3629150256@nixpkgs.nixlore.dev>
+In-Reply-To: <468379@nixpkgs.nixlore.dev>
+References: <468379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468175#issuecomment-3629141525
-X-GitHub-Login: eduhoribe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468379#issuecomment-3629150256
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it really isn't a big deal.
+## `nixpkgs-review` result
 
-This PR applies the patch conditionally, but it may be best to do it unconditionally as a reminder to remove it once the version is updated. None are 100% to my liking too...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Judging by the lack of activity on the [issue mentioned above](https://github.com/OrcaSlicer/OrcaSlicer/issues/10955), I don't really think that upstream will release a new version just for this minor bug, but I can try either way.
+Command: `nixpkgs-review pr 468379`
+Commit: `dbe15c61ad906a93afd062df346057ac263c826d`
 
-Another thing we can do is switch the reference from the tag [`v2.3.1`](https://github.com/OrcaSlicer/OrcaSlicer/blob/v2.3.1/version.inc#L13) to the branch [`release/2.3.1`](https://github.com/OrcaSlicer/OrcaSlicer/blob/release/v2.3.1/version.inc#L13), which has the correct version as reported by @lodriguez, but some changes will be lost.
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- hover
+
+  :white_check_mark: 4 packages built:
+
+- flutter (flutter338, flutterPackages-bin.stable, flutterPackages-bin.v3_38, flutterPackages.stable, flutterPackages.v3_38)
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
