@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jappie3" <jappie3+git@jappie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] io: fix build for cmake4
-Date: Mon, 08 Dec 2025 13:32:29 +0000
-Message-ID: <468981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] io: fix build for cmake4
+Date: Mon, 08 Dec 2025 13:32:30 +0000
+Message-ID: <468981.patch.8a4fc6988fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <468981@nixpkgs.nixlore.dev>
+References: <468981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468981/commits/8a4fc6988fcb7e3dce37ade3a3e52eba78d8d13d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466335.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4862d4947ec02a334c0e71153dcf022e6bc0250d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468981
-base-commit: 7b92469de4354ed582468701fce019f3ef1ac937
+ pkgs/by-name/io/io/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/io/io/package.nix b/pkgs/by-name/io/io/package.nix
+index b7954a8ddaa4..03f1c5ad7fe5 100644
+--- a/pkgs/by-name/io/io/package.nix
++++ b/pkgs/by-name/io/io/package.nix
+@@ -54,6 +54,10 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail 'cmake_minimum_required(VERSION 2.8)' 'cmake_minimum_required(VERSION 3.10)'
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
