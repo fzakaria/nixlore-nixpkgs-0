@@ -1,90 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] knot-resolver_6,/knot-resolver-manager_6: fix module assertion eval and package eval when using extraFeatures
-Date: Mon, 08 Dec 2025 01:32:53 +0000
-Message-ID: <468844.patch.dd6ed2194e42@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/knot-resolver: default package to the passed through and overwritten package of the manager
+Date: Mon, 08 Dec 2025 01:32:54 +0000
+Message-ID: <468844.patch.4619234604ec@nixpkgs.nixlore.dev>
 In-Reply-To: <468844@nixpkgs.nixlore.dev>
 References: <468844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468844/commits/dd6ed2194e4294308d5a24bfc369101d32fae5ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468844/commits/4619234604ecb0b870cfd903fb8343d736dee3d6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kn/knot-resolver-manager_6/package.nix       | 16 ++++++++++------
- pkgs/by-name/kn/knot-resolver_6/package.nix      |  9 ++++++++-
- 2 files changed, 18 insertions(+), 7 deletions(-)
+ nixos/modules/services/networking/knot-resolver.nix | 2 +-
+ pkgs/by-name/kn/knot-resolver-manager_6/package.nix | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
+diff --git a/nixos/modules/services/networking/knot-resolver.nix b/nixos/modules/services/networking/knot-resolver.nix
+index 9ae940182a30..acf3a74cd937 100644
+--- a/nixos/modules/services/networking/knot-resolver.nix
++++ b/nixos/modules/services/networking/knot-resolver.nix
+@@ -36,7 +36,7 @@ in
+         If you want to use knot-resolver 5, please use services.kresd.
+       '';
+     };
+-    package = lib.mkPackageOption pkgs "knot-resolver_6" {
++    package = lib.mkPackageOption pkgs "knot-resolver-manager_6.knot-resolver" {
+       example = "knot-resolver_6.override { extraFeatures = true; }";
+     };
+     managerPackage = lib.mkPackageOption pkgs "knot-resolver-manager_6" { };
 diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-index af9b5e558b00..d9242a886a32 100644
+index d9242a886a32..0f10f208e7be 100644
 --- a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
 +++ b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-@@ -1,12 +1,15 @@
- {
-   knot-resolver_6,
--  writeText,
-   python3Packages,
-+  extraFeatures ? false,
- }:
--
-+let
-+  knot-resolver = knot-resolver_6.override { inherit extraFeatures; };
-+in
- python3Packages.buildPythonPackage {
-   pname = "knot-resolver-manager_6";
--  inherit (knot-resolver_6) version src;
-+  inherit (knot-resolver) version;
-+  inherit (knot-resolver.unwrapped) src;
-   pyproject = true;
- 
-   patches = [
-@@ -19,8 +22,9 @@ python3Packages.buildPythonPackage {
-   # Propagate meson config from the C part to the python part.
-   # But the install-time etc differs from a sensible run-time etc.
-   postPatch = ''
--    substitute '${knot-resolver_6.config_py}'/knot_resolver/constants.py ./python/knot_resolver/constants.py \
--      --replace-fail '${knot-resolver_6.out}/etc' '/etc'
-+    substitute '${knot-resolver.unwrapped.config_py}'/knot_resolver/constants.py ./python/knot_resolver/constants.py \
-+      --replace-fail '${knot-resolver.unwrapped.out}/etc' '/etc' \
-+      --replace-fail '${knot-resolver.unwrapped.out}/sbin' '${knot-resolver}/bin'
-   '';
- 
-   build-system = with python3Packages; [
-@@ -67,7 +71,7 @@ python3Packages.buildPythonPackage {
+@@ -71,6 +71,10 @@ python3Packages.buildPythonPackage {
      "test_proxy_rehandshake_tls12"
    ];
  
--  meta = knot-resolver_6.meta // {
-+  meta = knot-resolver.meta // {
++  passthru = {
++    inherit knot-resolver;
++  };
++
+   meta = knot-resolver.meta // {
      mainProgram = "knot-resolver";
    };
- }
-diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-index 66d2136249ea..87b735049c04 100644
---- a/pkgs/by-name/kn/knot-resolver_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
-@@ -136,6 +136,10 @@ let
-       meson test --print-errorlogs --no-suite snowflake
-     '';
- 
-+    passthru = {
-+      unwrapped = finalAttrs.finalPackage;
-+    };
-+
-     meta = with lib; {
-       description = "Caching validating DNS resolver, from .cz domain registry";
-       homepage = "https://knot-resolver.cz";
-@@ -162,7 +166,10 @@ let
-         ];
-         preferLocalBuild = true;
-         allowSubstitutes = false;
--        inherit (unwrapped) meta;
-+        inherit (unwrapped) version meta;
-+        passthru = {
-+          inherit unwrapped;
-+        };
-       }
-       (
-         ''
