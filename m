@@ -1,38 +1,25 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {airwin2rack,vaporizer2}: fix compatibility with JUCE 8.0.11
-Date: Mon, 08 Dec 2025 10:17:31 +0000
-Message-ID: <468894.c3626123046@nixpkgs.nixlore.dev>
-In-Reply-To: <468894@nixpkgs.nixlore.dev>
-References: <468894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfsprogs-plus: correct build inputs
+Date: Mon, 08 Dec 2025 10:19:08 +0000
+Message-ID: <468921.rc2597974387@nixpkgs.nixlore.dev>
+In-Reply-To: <468921.patch.d524daa097fa@nixpkgs.nixlore.dev>
+References: <468921@nixpkgs.nixlore.dev> <468921.patch.d524daa097fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468894#issuecomment-3626123046
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468921#discussion_r2597974387
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/nt/ntfsprogs-plus/package.nix b/pkgs/by-name/nt/ntfsprogs-plus/package.nix
+> @@ -30,12 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [
+>      autoreconfHook
+>      pkg-config
+> +    libgcrypt
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/ntfsprogs-plus/ntfsprogs-plus/blob/9cd989100e33623b0acd44c2edc14b6c8c89229b/configure.ac#L215
+https://github.com/ntfsprogs-plus/ntfsprogs-plus/blob/9cd989100e33623b0acd44c2edc14b6c8c89229b/.github/workflows/c-cpp.yml#L22
 
-Command: `nixpkgs-review pr 468894`
-Commit: [`1523e36f271ca3e76b10226ca13511a09574d836`](https://github.com/NixOS/nixpkgs/commit/1523e36f271ca3e76b10226ca13511a09574d836) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1523e36f271ca3e76b10226ca13511a09574d836..pull/468894/head))
-Merge: [`4b071ceda017f7c52bd967582ebcce70083e3a09`](https://github.com/NixOS/nixpkgs/commit/4b071ceda017f7c52bd967582ebcce70083e3a09)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20021149343
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- airwin2rack
-- vaporizer2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vaporizer2
+Why is this in `nativeBuildInputs`?
