@@ -1,127 +1,57 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gittype: init at 0.10.0
-Date: Mon, 08 Dec 2025 07:28:33 +0000
-Message-ID: <468893.c3625380148@nixpkgs.nixlore.dev>
-In-Reply-To: <468893@nixpkgs.nixlore.dev>
-References: <468893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kicad: Move to by-name for easier maintenance
+Date: Mon, 08 Dec 2025 07:31:57 +0000
+Message-ID: <468897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468893#issuecomment-3625380148
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468897
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#468893](https://github.com/NixOS/nixpkgs/pull/468893)
+With KiCAD in `by-name` we can more freely get updates merged.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+My first larger change to `nixpkgs`, please have mercy on my soul.
 
-Command: `nixpkgs-review pr 468893`
-Commit: [`f07ad4d1fdf0eed8e976e44ca7d4aa467695611f`](https://github.com/NixOS/nixpkgs/commit/f07ad4d1fdf0eed8e976e44ca7d4aa467695611f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f07ad4d1fdf0eed8e976e44ca7d4aa467695611f..pull/468893/head))
-Merge: [`ac426de0dc1157246d98e0b8aad12a9b2b969a38`](https://github.com/NixOS/nixpkgs/commit/ac426de0dc1157246d98e0b8aad12a9b2b969a38)
+## Things done
 
-Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/20019669209
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- gittype
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- gittype
-
----
-
-Error logs: `aarch64-linux`
-
-gittype
-<pre>test integration::languages::dart::typing_core::dart_function_with_comment ... ok
-test integration::languages::dart::extractor::test_dart_variable_extraction ... ok
-test integration::languages::dart::typing_core::dart_widget_with_comments ... ok
-test integration::languages::go::extractor::test_go_const_var_type_alias_extraction ... ok
-test integration::languages::go::extractor::test_go_function_extraction ... ok
-test integration::languages::go::typing_core::go_function_with_block_comment ... ok
-test integration::languages::go::extractor::test_go_interface_extraction ... ok
-test integration::languages::go::typing_core::go_function_with_comment ... ok
-test integration::languages::go::typing_core::go_goroutine_with_comments ... ok
-test integration::languages::go::typing_core::go_interface_with_comments ... ok
-test integration::languages::go::extractor::test_go_complex_algorithm_extraction ... ok
-test integration::languages::go::typing_core::go_struct_with_comments ... ok
-test integration::languages::go::extractor::test_go_struct_extraction ... ok
-test integration::languages::haskell::extractor::test_haskell_data_type_extraction ... ok
-malloc(): mismatching next-&gt;prev_size (unsorted)
-test integration::languages::haskell::extractor::test_haskell_comprehensive_extraction ... ok
-error: test failed, to rerun pass `--test mod`
-
-Caused by:
-  process didn&#x27;t exit successfully: `/build/source/target/aarch64-unknown-linux-gnu/release/deps/mod-2663ac7668e8e0cc` (signal: 6, SIGABRT: process abort signal)</pre>
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- gittype
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-gittype
-<pre>
----- unit::scoring::calculator::stage::test_calculate_with_pauses stdout ----
-
-thread &#x27;unit::scoring::calculator::stage::test_calculate_with_pauses&#x27; (96335) panicked at tests/unit/scoring/calculator/stage.rs:132:5:
-assertion failed: (result.completion_time.as_millis() as i64 - 100).abs() &lt; 20
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
----- unit::scoring::tracker::stage::test_pause_resume stdout ----
-
-thread &#x27;unit::scoring::tracker::stage::test_pause_resume&#x27; (96365) panicked at tests/unit/scoring/tracker/stage.rs:98:5:
-assertion failed: (data.elapsed_time.as_millis() as i64 - 100).abs() &lt; 20
-
-failures:
-    unit::scoring::calculator::stage::test_calculate_with_pauses
-    unit::scoring::tracker::stage::test_pause_resume
-
-test result: FAILED. 574 passed; 2 failed; 4 ignored; 0 measured; 0 filtered out; finished in 7.60s
-
-error: test failed, to rerun pass `--test mod`</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- gittype
-
----
-
-Error logs: `aarch64-darwin`
-
-gittype
-<pre>test unit::version::checker_test::test_is_version_newer ... ok
-test unit::version::checker_test::test_parse_version ... ok
-test unit::scoring::tracker::stage::test_pause_resume ... ok
-test unit::scoring::calculator::stage::test_calculate_basic_correct ... ok
-
-failures:
-
----- unit::scoring::calculator::stage::test_calculate_with_pauses stdout ----
-
-thread &#x27;unit::scoring::calculator::stage::test_calculate_with_pauses&#x27; (72151) panicked at tests/unit/scoring/calculator/stage.rs:132:5:
-assertion failed: (result.completion_time.as_millis() as i64 - 100).abs() &lt; 20
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    unit::scoring::calculator::stage::test_calculate_with_pauses
-
-test result: FAILED. 575 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 6.94s
-
-error: test failed, to rerun pass `--test mod`</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/468897
+base-commit: 4c37050c0fd91a388242c5a6ec8c45e9f4ecd5b5
