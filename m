@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 25.11.1.558-stable -> 25.11.2.24-stable
-Date: Mon, 08 Dec 2025 16:55:45 +0000
-Message-ID: <468953.c3628028002@nixpkgs.nixlore.dev>
-In-Reply-To: <468953@nixpkgs.nixlore.dev>
-References: <468953@nixpkgs.nixlore.dev>
+Subject: Re: discord: update-script approach
+Date: Mon, 08 Dec 2025 16:56:35 +0000
+Message-ID: <468956.c3628031744@nixpkgs.nixlore.dev>
+In-Reply-To: <468956@nixpkgs.nixlore.dev>
+References: <468956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468953#issuecomment-3628028002
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468956#issuecomment-3628031744
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thevar1able wants to merge this PR.
+Where does r-ryantm get the version information? If there is a way to trick it we could try that.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thevar1able is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+PR name doesn't really matter, but what I am worried about are commit names. So long as commit names are correct it doesn't really matter what the PR name is IMO.
