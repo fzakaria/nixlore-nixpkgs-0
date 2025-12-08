@@ -1,35 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.magika: refactor
-Date: Mon, 08 Dec 2025 02:09:56 +0000
-Message-ID: <468596.c3624185968@nixpkgs.nixlore.dev>
-In-Reply-To: <468596@nixpkgs.nixlore.dev>
-References: <468596@nixpkgs.nixlore.dev>
+Subject: Re: emacs-tramp: fails to download
+Date: Mon, 08 Dec 2025 02:12:37 +0000
+Message-ID: <468831.c3624195055@nixpkgs.nixlore.dev>
+In-Reply-To: <468831@nixpkgs.nixlore.dev>
+References: <468831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468596#issuecomment-3624185968
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468831#issuecomment-3624195055
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you for the report.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+NixOS 25.05 is now deprecated, NixOS 25.11 is now stable.
 
-Command: `nixpkgs-review pr 468596`
-Commit: `7303fc6ced8b52926f8b4895f9707a26b4730d89`
+On stable (NixOS 25.11), `emacsPackages.tramp` is at version 2.8.0.3 and it builds on my machine.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- alpaca
-- magika (python313Packages.magika)
-- magika.dist (python313Packages.magika.dist)
-- python312Packages.magika
-- python312Packages.magika.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
+The reason for the error is that `emacsPackages.tramp`  is at version 2.7.2.2 on NixOS 25.05 and that is no longer available on Elpa. I will open a PR to backport a more recent version to NixOS 25.05.
