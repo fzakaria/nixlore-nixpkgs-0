@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-monitoring: 2.27.2 -> 2.28.0
-Date: Fri, 05 Dec 2025 22:06:03 +0000
-Message-ID: <452501.merged.1764972363@nixpkgs.nixlore.dev>
-In-Reply-To: <452501@nixpkgs.nixlore.dev>
-References: <452501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] less: 679 -> 685
+Date: Mon, 08 Dec 2025 16:02:36 +0000
+Message-ID: <452499.c3627723876@nixpkgs.nixlore.dev>
+In-Reply-To: <452499@nixpkgs.nixlore.dev>
+References: <452499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452501
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452499#issuecomment-3627723876
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15190cd53430479d0555d85cd9e14083a9829d19.
+Commenting here since this doesn't make sense until this is merged.
+
+We could add a `passthru.updateScript` if we started using https://github.com/gwsw/less to get the source, since releases are tagged with suffix `-rel`, see [v685-rel](https://github.com/gwsw/less/releases/tag/v685-rel).
+
+```nix
+passthru.updateScript = gitUpdater { rev-suffix  = "-rel"; };
+```
+
+EDIT: `./configure` needs to be created if the tag is used (`make -f Makefile.aut distfiles`)
