@@ -1,55 +1,46 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khal: patch to fix calendar popup
-Date: Mon, 08 Dec 2025 09:34:58 +0000
-Message-ID: <468924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: patch to fix calendar popup
+Date: Mon, 08 Dec 2025 09:34:59 +0000
+Message-ID: <468924.patch.2c52db667251@nixpkgs.nixlore.dev>
+In-Reply-To: <468924@nixpkgs.nixlore.dev>
+References: <468924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468924/commits/2c52db6672518c74b425da5de0204c4ff7a42dd0
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The calendar popup is broken since the update of urwid to 3.x.x. This is a patch from khal master to fix that and avoid a crash at runtime.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/kh/khal/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468924
-base-commit: addf7cf5f383a3101ecfba091b98d0a1263dc9b8
+diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
+index 2ca0858819ec..fbd8fb683b24 100644
+--- a/pkgs/by-name/kh/khal/package.nix
++++ b/pkgs/by-name/kh/khal/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   glibcLocales,
+   installShellFiles,
+   python3Packages,
+@@ -20,6 +21,15 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-pbBdScyYQMdT2NjCk2dKPkR75Zcizzco2IkXpHkgPR8=";
+   };
+ 
++  patches = [
++    # https://github.com/pimutils/khal/pull/1418/
++    (fetchpatch {
++      name = "fix_calendar_popup";
++      url = "https://github.com/pimutils/khal/commit/3fadf020bb65c9c95bba46b5d3695c2565cceacd.patch";
++      hash = "sha256-KhqP0RLLOXm1d/4rCVAb5f7v0q7N0/U2iM23+TcnJhY=";
++    })
++  ];
++
+   build-system = with python3Packages; [
+     setuptools
+     setuptools-scm
