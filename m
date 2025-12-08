@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: Add tarball fetcher URL check patch
-Date: Mon, 08 Dec 2025 18:59:43 +0000
-Message-ID: <469049.c3628583625@nixpkgs.nixlore.dev>
-In-Reply-To: <469049@nixpkgs.nixlore.dev>
-References: <469049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.6.0 -> 1.6.1
+Date: Mon, 08 Dec 2025 19:11:41 +0000
+Message-ID: <468999.r3553668168@nixpkgs.nixlore.dev>
+In-Reply-To: <468999@nixpkgs.nixlore.dev>
+References: <468999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469049#issuecomment-3628583625
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468999#pullrequestreview-3553668168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like, apply the patch on `.isLinux` only?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
