@@ -1,45 +1,38 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mopidy: update module
-Date: Mon, 08 Dec 2025 11:55:51 +0000
-Message-ID: <468955.patch.128bbe2aa03b@nixpkgs.nixlore.dev>
-In-Reply-To: <468955@nixpkgs.nixlore.dev>
-References: <468955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.formatron: init at 0.5.0
+Date: Mon, 08 Dec 2025 11:56:17 +0000
+Message-ID: <468950.c3626547511@nixpkgs.nixlore.dev>
+In-Reply-To: <468950@nixpkgs.nixlore.dev>
+References: <468950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468955/commits/128bbe2aa03b3b27271945c706dae35bea5347bd
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468950#issuecomment-3626547511
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/mopidy.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
-index 1ec1950a0970..d20740a567f0 100644
---- a/nixos/modules/services/audio/mopidy.nix
-+++ b/nixos/modules/services/audio/mopidy.nix
-@@ -17,11 +17,11 @@ let
-     name = "mopidy-with-extensions-${pkgs.mopidy.version}";
-     ignoreCollisions = true;
-     paths = lib.closePropagation cfg.extensionPackages;
--    pathsToLink = [ "/${pkgs.mopidyPackages.python.sitePackages}" ];
-+    pathsToLink = [ "/${pkgs.mopidy.python.sitePackages}" ];
-     nativeBuildInputs = [ pkgs.makeWrapper ];
-     postBuild = ''
-       makeWrapper ${lib.getExe pkgs.mopidy} $out/bin/mopidy \
--        --prefix PYTHONPATH : $out/${pkgs.mopidyPackages.python.sitePackages}
-+        --prefix PYTHONPATH : $out/${pkgs.mopidy.python.sitePackages}
-     '';
-   };
- in
-@@ -47,7 +47,7 @@ in
-       extensionPackages = lib.mkOption {
-         default = [ ];
-         type = lib.types.listOf lib.types.package;
--        example = lib.literalExpression "[ pkgs.mopidy-spotify ]";
-+        example = lib.literalExpression "[ pkgs.mopidy.extensions.mopidy-spotify ]";
-         description = ''
-           Mopidy extensions that should be loaded by the service.
-         '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468950`
+Commit: `026d5656eef79bbfc2a9b9301798fd6924bdd92a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.formatron
+- python312Packages.formatron.dist
+- python312Packages.general-sam
+- python312Packages.general-sam.dist
+- python312Packages.kbnf
+- python312Packages.kbnf.dist
+- python313Packages.formatron
+- python313Packages.formatron.dist
+- python313Packages.general-sam
+- python313Packages.general-sam.dist
+- python313Packages.kbnf
+- python313Packages.kbnf.dist
