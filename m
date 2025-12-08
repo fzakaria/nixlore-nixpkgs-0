@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defaultbrowser: unstable-2020-07-23 -> 1.1-unstable-2024-09-04
-Date: Mon, 08 Dec 2025 12:22:07 +0000
-Message-ID: <459051.merged.1765196527@nixpkgs.nixlore.dev>
-In-Reply-To: <459051@nixpkgs.nixlore.dev>
-References: <459051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 28.5.1 -> 29.1.1
+Date: Mon, 08 Dec 2025 15:40:24 +0000
+Message-ID: <458995.closed.1765208424@nixpkgs.nixlore.dev>
+In-Reply-To: <458995@nixpkgs.nixlore.dev>
+References: <458995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459051
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458995
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aa7b2f931b8464f4ca53c829c94cc914ed33a37.
+Closed without merging.
