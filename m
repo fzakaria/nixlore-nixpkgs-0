@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.11.11 -> 2025.12.0
-Date: Mon, 08 Dec 2025 08:20:37 +0000
-Message-ID: <468498.merged.1765182037@nixpkgs.nixlore.dev>
-In-Reply-To: <468498@nixpkgs.nixlore.dev>
-References: <468498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libgdstk,python3Packages.gdstk}: init at 0.9.61
+Date: Mon, 08 Dec 2025 08:22:27 +0000
+Message-ID: <468224.r3550703285@nixpkgs.nixlore.dev>
+In-Reply-To: <468224@nixpkgs.nixlore.dev>
+References: <468224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468498
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468224#pullrequestreview-3550703285
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6853430bcd2c8ba21933e3aeeb422c763154add.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
