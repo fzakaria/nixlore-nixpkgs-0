@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] typstPackages: Simplify configuration
-Date: Mon, 08 Dec 2025 18:41:09 +0000
-Message-ID: <464325.r3553564029@nixpkgs.nixlore.dev>
-In-Reply-To: <464325@nixpkgs.nixlore.dev>
-References: <464325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-utils: add unpackVsixSetupHook
+Date: Mon, 08 Dec 2025 19:05:40 +0000
+Message-ID: <464215.c3628602532@nixpkgs.nixlore.dev>
+In-Reply-To: <464215@nixpkgs.nixlore.dev>
+References: <464215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464325#pullrequestreview-3553564029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464215#issuecomment-3628602532
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@SuperSandro2000 Since it changed to target master branch, let me try to rebase master.
