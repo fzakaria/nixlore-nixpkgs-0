@@ -1,19 +1,15 @@
-From: "skwig" <skwig@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freelens-bin: 1.6.1 -> 1.7.0
-Date: Mon, 08 Dec 2025 21:51:16 +0000
-Message-ID: <467715.r3554213990@nixpkgs.nixlore.dev>
-In-Reply-To: <467715@nixpkgs.nixlore.dev>
-References: <467715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] kde-rounded-corners: 0.8.5 -> 0.8.6
+Date: Mon, 08 Dec 2025 22:21:02 +0000
+Message-ID: <468022.c3629246567@nixpkgs.nixlore.dev>
+In-Reply-To: <468022@nixpkgs.nixlore.dev>
+References: <468022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467715#pullrequestreview-3554213990
-X-GitHub-Login: skwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468022#issuecomment-3629246567
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tried it out on linux x86_64, everything seems to work fine. LGTM
-
-Reviewed-by: skwig <skwig@users.noreply.github.com>
+Merge conflict because of moving to by-name in #468303, sorry about that, missed that this was already open
