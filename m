@@ -1,59 +1,55 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "aoli-al" <aoli.al@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.jdk: 21.0.8b1148.57 -> 21.0.9b1163.86
-Date: Mon, 08 Dec 2025 21:31:05 +0000
-Message-ID: <469104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.jdk: 21.0.8b1148.57 -> 21.0.9b1163.86
+Date: Mon, 08 Dec 2025 21:31:06 +0000
+Message-ID: <469104.patch.fa14524d43ab@nixpkgs.nixlore.dev>
+In-Reply-To: <469104@nixpkgs.nixlore.dev>
+References: <469104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469104/commits/fa14524d43abbb1579a2824faa5e3724ac0f5fb9
 X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updates JBR version for IDEA 2025.3. Confirm with new JBR idea-ultimate starts properly:
-
-https://github.com/user-attachments/assets/c09c2835-b5a9-421e-b9d6-c2820aa03b40
-
-Related:  #469024
-
-- Built on platform:
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/compilers/jetbrains-jdk/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469104
-base-commit: 0ad2b0d1a736acb12f28db942ea3e9ee36512d5d
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index 67e11e7082cf..62365c4485c2 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -45,27 +45,27 @@ let
+ in
+ jdk.overrideAttrs (oldAttrs: rec {
+   pname = "jetbrains-jdk" + lib.optionalString withJcef "-jcef";
+-  javaVersion = "21.0.8";
+-  build = "1148.57";
++  javaVersion = "21.0.9";
++  build = "1163.86";
+   # To get the new tag:
+   # git clone https://github.com/jetbrains/jetbrainsruntime
+   # cd jetbrainsruntime
+   # git tag --points-at [revision]
+   # Look for the line that starts with jbr-
+-  openjdkTag = "jbr-release-21.0.8b1148.57";
++  openjdkTag = "jbr-release-21.0.9b1163.86";
+   version = "${javaVersion}-b${build}";
+ 
+   src = fetchFromGitHub {
+     owner = "JetBrains";
+     repo = "JetBrainsRuntime";
+     rev = "jb${version}";
+-    hash = "sha256-RgXwWNHAeFxmrFmyB+DP5dOif06iql2UvimEaARnQvg=";
++    hash = "sha256-P2boCbGB66X8LB4sZHGFO8lqHbv6F4kqGVMGBd9yKu0=";
+   };
+ 
+   env = {
+     BOOT_JDK = jdk.home;
+     # run `git log -1 --pretty=%ct` in jdk repo for new value on update
+-    SOURCE_DATE_EPOCH = 1759539679;
++    SOURCE_DATE_EPOCH = 1765114563;
+   };
+ 
+   patches = [ ];
