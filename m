@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyclonedx-python-lib: 11.5.0 -> 11.6.0
-Date: Mon, 08 Dec 2025 13:44:45 +0000
-Message-ID: <468987.patch.cc04dba0c529@nixpkgs.nixlore.dev>
-In-Reply-To: <468987@nixpkgs.nixlore.dev>
-References: <468987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tradcpp: fix build with gcc15
+Date: Mon, 08 Dec 2025 13:51:15 +0000
+Message-ID: <468984.c3627046242@nixpkgs.nixlore.dev>
+In-Reply-To: <468984@nixpkgs.nixlore.dev>
+References: <468984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468987/commits/cc04dba0c529461a99746573d0662adb05592ffd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468984#issuecomment-3627046242
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cyclonedx-python-lib/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-index 862271e58341..b87c39e09357 100644
---- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-+++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "cyclonedx-python-lib";
--  version = "11.5.0";
-+  version = "11.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CycloneDX";
-     repo = "cyclonedx-python-lib";
-     tag = "v${version}";
--    hash = "sha256-AN3PjJ1HAERDXlmE9K8k2OGLAh5vs1286EhJShH0xE4=";
-+    hash = "sha256-LnXunfYUz76XIHEXhaFJymBMFln8sIH0yxCodRmKdY0=";
-   };
- 
-   pythonRelaxDeps = [ "py-serializable" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468984`
+Commit: `fd1715443755f4233a67e4b74ddc35d34627b782`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- caffeine-ng
+- gbsplay
+- imake (xorg.imake)
+- koules
+- larswm
+- lwm
+- mlvwm
+- nas
+- nx-libs
+- oneko
+- tradcpp
+- vncrec
+- x11docker
+- x2goclient
+- x2goserver
+- xautolock
+- xcruiser
+- xearth
+- xlife
+- xmountains
+- xskat
+- xsok
+- xspim
+- xxgdb
+- xxkb
+- xxkb.man
+- xzoom
