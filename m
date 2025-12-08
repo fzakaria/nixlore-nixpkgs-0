@@ -1,17 +1,17 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-files: 7.1.6 -> 7.2.0
-Date: Mon, 08 Dec 2025 16:46:41 +0000
-Message-ID: <469012.r3553030072@nixpkgs.nixlore.dev>
-In-Reply-To: <469012@nixpkgs.nixlore.dev>
-References: <469012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 25.11.1.558-stable -> 25.11.2.24-stable
+Date: Mon, 08 Dec 2025 16:46:45 +0000
+Message-ID: <468953.r3553030287@nixpkgs.nixlore.dev>
+In-Reply-To: <468953@nixpkgs.nixlore.dev>
+References: <468953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469012#pullrequestreview-3553030072
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468953#pullrequestreview-3553030287
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: amz-x <amz-x@users.noreply.github.com>
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
