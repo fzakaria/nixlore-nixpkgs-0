@@ -1,15 +1,17 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: add option to disable STEP compression.
-Date: Mon, 08 Dec 2025 06:59:39 +0000
-Message-ID: <460055.c3625303309@nixpkgs.nixlore.dev>
-In-Reply-To: <460055@nixpkgs.nixlore.dev>
-References: <460055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bingo: 0.9.0 -> 0.10.0
+Date: Mon, 08 Dec 2025 08:00:03 +0000
+Message-ID: <459567.r3550612529@nixpkgs.nixlore.dev>
+In-Reply-To: <459567@nixpkgs.nixlore.dev>
+References: <459567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460055#issuecomment-3625303309
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459567#pullrequestreview-3550612529
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this being a smaller change than https://github.com/NixOS/nixpkgs/pull/410513 I'm going to close that in favor of this one. I can make a new PR after this is merged with the extra granularity.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
