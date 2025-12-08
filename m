@@ -1,15 +1,17 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: modules-closure: allowMissing can be an array of module names
-Date: Mon, 08 Dec 2025 17:42:18 +0000
-Message-ID: <459594.closed.1765215738@nixpkgs.nixlore.dev>
-In-Reply-To: <459594@nixpkgs.nixlore.dev>
-References: <459594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xscreensaver: init hooks options
+Date: Mon, 08 Dec 2025 18:27:24 +0000
+Message-ID: <459937.r3553505268@nixpkgs.nixlore.dev>
+In-Reply-To: <459937@nixpkgs.nixlore.dev>
+References: <459937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459594
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459937#pullrequestreview-3553505268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
