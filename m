@@ -1,57 +1,47 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander Nikolaev" <alexander.nikolaev@tii.ae>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-store-veritysetup: cover case if systemd is overriden
-Date: Mon, 08 Dec 2025 10:49:23 +0000
-Message-ID: <468940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-store-veritysetup: cover case if systemd is overriden
+Date: Mon, 08 Dec 2025 10:49:24 +0000
+Message-ID: <468940.patch.ec475624805b@nixpkgs.nixlore.dev>
+In-Reply-To: <468940@nixpkgs.nixlore.dev>
+References: <468940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468940/commits/ec475624805bdbb57faa5f6aa7a0cfbef60d1d58
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case, if systemd is overriden by `config.systemd.package` or `
-config.boot.initrd.systemd.package` -- nix-store-veritysetup fails, because unable to find systemd-escape
-(path to old systemd hardcoded, but `storePath` in module point to different systemd)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+config.systemd.package or config.boot.initrd.systemd.package could
+be overriden, build nix-store-veritysetup with exactly same systemd
 ---
+ nixos/modules/system/boot/nix-store-veritysetup.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468940
-base-commit: 5b5557b7097c5d44edf84384c2969dafe69ae6c0
+diff --git a/nixos/modules/system/boot/nix-store-veritysetup.nix b/nixos/modules/system/boot/nix-store-veritysetup.nix
+index 6a4d9bd9cc20..ceec59103926 100644
+--- a/nixos/modules/system/boot/nix-store-veritysetup.nix
++++ b/nixos/modules/system/boot/nix-store-veritysetup.nix
+@@ -7,6 +7,12 @@
+ 
+ let
+   cfg = config.boot.initrd.nix-store-veritysetup;
++
++  # nix-store-veritysetup-generator must be build against exactly same systemd that initrd use,
++  # otherwise storePath statement below wouldn't work properly
++  package = pkgs.nix-store-veritysetup-generator.override {
++    systemd = config.boot.initrd.systemd.package;
++  };
+ in
+ {
+   meta.maintainers = with lib.maintainers; [ nikstur ];
+@@ -25,8 +31,7 @@ in
+ 
+     boot.initrd.systemd = {
+       contents = {
+-        "/etc/systemd/system-generators/nix-store-veritysetup-generator".source =
+-          "${lib.getExe pkgs.nix-store-veritysetup-generator}";
++        "/etc/systemd/system-generators/nix-store-veritysetup-generator".source = "${lib.getExe package}";
+       };
+ 
+       storePaths = [
