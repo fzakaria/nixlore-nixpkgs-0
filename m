@@ -1,20 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: unpin all dependencies
-Date: Mon, 08 Dec 2025 04:07:17 +0000
-Message-ID: <468577.c3624587907@nixpkgs.nixlore.dev>
-In-Reply-To: <468577@nixpkgs.nixlore.dev>
-References: <468577@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: Python 3.14 -> 3.14.1 (`python314` package)
+Date: Mon, 08 Dec 2025 04:21:33 +0000
+Message-ID: <468862.c3624634439@nixpkgs.nixlore.dev>
+In-Reply-To: <468862@nixpkgs.nixlore.dev>
+References: <468862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468577#issuecomment-3624587907
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468862#issuecomment-3624634439
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also the PR you linked this to, gotenberg-client, is a good example why this is not a good idea: that is a library maintained by the upstream developer solely for paperless and he does not preserve backwards compatibility fully and usually it only makes sense to update it, when paperless requires it. Doing it early just creates work and has no point.
-
-The paperless-ngx maintainers didn't react to https://github.com/NixOS/nixpkgs/pull/465222.
-Either disable automatic updates or make sure such a PR doesn't sit around without comment for two weeks.
-
-There was also https://github.com/NixOS/nixpkgs/pull/468482 which is certainly not specific to paperless-ngx. Thus celery should remain unpinned.
+Thanks for the report!
+We've already updated Python 3.14 to 3.14.2. Please wait for this to land on the master (or unstable) branch.
+You can monitor the PR status [here](https://nixpk.gs/pr-tracker.html?pr=468254) to see which branch it will be included in.
+https://github.com/NixOS/nixpkgs/pull/467410
+https://github.com/NixOS/nixpkgs/pull/468254
