@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] liboprf: don't install static libraries
-Date: Mon, 08 Dec 2025 09:17:48 +0000
-Message-ID: <468918.c3625861260@nixpkgs.nixlore.dev>
-In-Reply-To: <468918@nixpkgs.nixlore.dev>
-References: <468918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 2.7.1 -> 2.7.2
+Date: Mon, 08 Dec 2025 09:17:51 +0000
+Message-ID: <468773.r3550973713@nixpkgs.nixlore.dev>
+In-Reply-To: <468773@nixpkgs.nixlore.dev>
+References: <468773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468918#issuecomment-3625861260
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468773#pullrequestreview-3550973713
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Prince213 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Prince213 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
