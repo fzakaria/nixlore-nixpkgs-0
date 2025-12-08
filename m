@@ -1,30 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khal: patch to fix calendar popup
-Date: Mon, 08 Dec 2025 09:39:56 +0000
-Message-ID: <468924.c3625955349@nixpkgs.nixlore.dev>
-In-Reply-To: <468924@nixpkgs.nixlore.dev>
-References: <468924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yt-dlp: 2025.11.12 -> 2025.12.08
+Date: Mon, 08 Dec 2025 09:40:31 +0000
+Message-ID: <468875.c3625957768@nixpkgs.nixlore.dev>
+In-Reply-To: <468875@nixpkgs.nixlore.dev>
+References: <468875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468924#issuecomment-3625955349
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468875#issuecomment-3625957768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468924`
-Commit: `2c52db6672518c74b425da5de0204c4ff7a42dd0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- khal
-- khal.dist
-- khal.doc
-- khal.man
+It shouldn't be that problematic anymore but good practice anyhow https://github.com/yt-dlp/yt-dlp/commit/7bd79d92965fe9f84d7e1720eb6bb10fa9a10c77
