@@ -1,46 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: 4.22.5 -> 4.22.6
+Subject: [PATCH 1/1] postfix: 3.10.6 -> 3.10.7
 Date: Mon, 08 Dec 2025 05:31:50 +0000
-Message-ID: <468880.patch.fb00661b3d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <468880@nixpkgs.nixlore.dev>
-References: <468880@nixpkgs.nixlore.dev>
+Message-ID: <468881.patch.44648cdd944c@nixpkgs.nixlore.dev>
+In-Reply-To: <468881@nixpkgs.nixlore.dev>
+References: <468881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468880/commits/fb00661b3d6eccb2f91605e6f30870d7c149bc36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468881/commits/44648cdd944c73f18471b4da076d7ea727eb9f06
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.samba.org/samba/history/samba-4.22.6.html
-(cherry picked from commit f9ec89db4f2ea990d8e350a0fa4077e20cad7c12)
+Changelog: https://www.postfix.org/announcements/postfix-3.10.7.html
+(cherry picked from commit 3e92bfe0ff9a1215a76e4ad097c57c203fcd26ee)
 ---
- pkgs/servers/samba/4.x.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/postfix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 4a84ca165693..a9827881bf1f 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -79,11 +79,11 @@ let
+diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
+index 08a0f53ed9e2..19e95c977bf1 100644
+--- a/pkgs/by-name/po/postfix/package.nix
++++ b/pkgs/by-name/po/postfix/package.nix
+@@ -74,11 +74,11 @@ let
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "samba";
--  version = "4.22.5";
-+  version = "4.22.6";
+ stdenv.mkDerivation rec {
+   pname = "postfix";
+-  version = "3.10.6";
++  version = "3.10.7";
  
    src = fetchurl {
-     url = "https://download.samba.org/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
--    hash = "sha256-2FZqFdPb/At3fR6Puy7umIoCTKnHhtysZd0QNHMHQA0=";
-+    hash = "sha256-jmvrDM6H+zx2OvlMLcIf1HuP0C1Gs8sd6ypy35JZxCU=";
+     url = "https://de.postfix.org/ftpmirror/official/postfix-${version}.tar.gz";
+-    hash = "sha256-cbOD9X1Ms2MgG+ijAby6/jBKrb5/OOveQc1blSJIRls=";
++    hash = "sha256-/NP/cIBq5/CoLntcMB4vT8+mpomi27Oz8bXlIIEVeIo=";
    };
  
-   outputs = [
-@@ -332,6 +332,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = with lib; {
-     homepage = "https://www.samba.org";
-+    changelog = "https://www.samba.org/samba/history/samba-${finalAttrs.version}.html";
-     description = "Standard Windows interoperability suite of programs for Linux and Unix";
-     license = licenses.gpl3;
-     platforms = platforms.unix;
+   nativeBuildInputs = [
