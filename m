@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lms: 3.72.1 -> 3.73.0
-Date: Mon, 08 Dec 2025 23:29:09 +0000
-Message-ID: <469118.patch.255eb9c0fa28@nixpkgs.nixlore.dev>
-In-Reply-To: <469118@nixpkgs.nixlore.dev>
-References: <469118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.34.0 -> 0.34.2
+Date: Mon, 08 Dec 2025 23:29:32 +0000
+Message-ID: <469097.c3629475641@nixpkgs.nixlore.dev>
+In-Reply-To: <469097@nixpkgs.nixlore.dev>
+References: <469097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469118/commits/255eb9c0fa28402047b6f0b14336173b985480d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469097#issuecomment-3629475641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lms/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@thilobillerbeck wants to merge this PR.
 
-diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
-index efeffa65bf80..59f17dcfd316 100644
---- a/pkgs/by-name/lm/lms/package.nix
-+++ b/pkgs/by-name/lm/lms/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lms";
--  version = "3.72.1";
-+  version = "3.73.0";
- 
-   src = fetchFromGitHub {
-     owner = "epoupon";
-     repo = "lms";
-     rev = "v${version}";
--    hash = "sha256-c6eCfQz/Tc8pg1vVjgidkPj7I85sJ5AcyX7Gf/MTXZI=";
-+    hash = "sha256-9m1YvuYuiiEXAX8HFt61VGZN/ThYXdBcwOSeL05mwOU=";
-   };
- 
-   strictDeps = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: thilobillerbeck is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thilobillerbeck is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
