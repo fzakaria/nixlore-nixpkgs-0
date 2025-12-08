@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20251110 -> 20251113-1
-Date: Mon, 08 Dec 2025 19:36:12 +0000
-Message-ID: <461303.closed.1765222572@nixpkgs.nixlore.dev>
-In-Reply-To: <461303@nixpkgs.nixlore.dev>
-References: <461303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
+Date: Mon, 08 Dec 2025 21:45:51 +0000
+Message-ID: <461073.c3629132569@nixpkgs.nixlore.dev>
+In-Reply-To: <461073@nixpkgs.nixlore.dev>
+References: <461073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461303
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#issuecomment-3629132569
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @h7x4, can I bother you to take another look at this PR/merge it?
