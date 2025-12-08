@@ -1,15 +1,24 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.21.0 -> 0.21.3
-Date: Mon, 08 Dec 2025 22:53:10 +0000
-Message-ID: <469090.c3629359351@nixpkgs.nixlore.dev>
-In-Reply-To: <469090@nixpkgs.nixlore.dev>
-References: <469090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dnscontrol: 4.27.1 -> 4.28.2
+Date: Mon, 08 Dec 2025 22:58:48 +0000
+Message-ID: <469113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469090#issuecomment-3629359351
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #468036.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469113
+base-commit: f4a9e605953546d6d9a1096cccf6b1fac703094c
