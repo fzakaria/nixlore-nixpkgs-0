@@ -1,38 +1,34 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/redis: avoid creating unneeded users/groups
-Date: Mon, 08 Dec 2025 16:23:13 +0000
-Message-ID: <469030.patch.67bad8c2550e@nixpkgs.nixlore.dev>
-In-Reply-To: <469030@nixpkgs.nixlore.dev>
-References: <469030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.2.0 -> 0.2.1
+Date: Mon, 08 Dec 2025 16:26:50 +0000
+Message-ID: <468994.c3627848417@nixpkgs.nixlore.dev>
+In-Reply-To: <468994@nixpkgs.nixlore.dev>
+References: <468994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469030/commits/67bad8c2550e820b3a9eea2f134318f1cb6c4512
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468994#issuecomment-3627848417
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 24c247ab97bd95acc523b735870b1c3d6c0b99d8)
----
- nixos/modules/services/databases/redis.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-index c92ec2508490..157a6c6b84e3 100644
---- a/nixos/modules/services/databases/redis.nix
-+++ b/nixos/modules/services/databases/redis.nix
-@@ -479,12 +479,12 @@ in
-         isSystemUser = true;
-         group = redisName name;
-       }
--    ) enabledServers;
-+    ) (lib.filterAttrs (name: conf: conf.user == redisName name) enabledServers);
-     users.groups = lib.mapAttrs' (
-       name: conf:
-       lib.nameValuePair (redisName name) {
-       }
--    ) enabledServers;
-+    ) (lib.filterAttrs (name: conf: conf.group == redisName name) enabledServers);
- 
-     systemd.services = lib.mapAttrs' (
-       name: conf:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468994`
+Commit: `67400a56d294e7e4326de0ec5d1f745e2c90539f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
