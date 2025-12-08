@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "prauscher" <prauscher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: 3.38.3 -> 3.38.4
-Date: Mon, 08 Dec 2025 21:51:58 +0000
-Message-ID: <468379.merged.1765230718@nixpkgs.nixlore.dev>
-In-Reply-To: <468379@nixpkgs.nixlore.dev>
-References: <468379@nixpkgs.nixlore.dev>
+Subject: Re: cage: fails to start mythtv
+Date: Mon, 08 Dec 2025 22:25:55 +0000
+Message-ID: <468366.c3629262431@nixpkgs.nixlore.dev>
+In-Reply-To: <468366@nixpkgs.nixlore.dev>
+References: <468366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468379
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468366#issuecomment-3629262431
+X-GitHub-Login: prauscher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59a507bdd395eb69cc06dac53d9a8a286087e0a0.
+Looks like this happen when a window is closed
