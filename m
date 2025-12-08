@@ -1,34 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oboete: install desktop, icon and metainfo
-Date: Mon, 08 Dec 2025 18:25:34 +0000
-Message-ID: <469045.c3628438356@nixpkgs.nixlore.dev>
-In-Reply-To: <469045@nixpkgs.nixlore.dev>
-References: <469045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/tests: Use --option to enable abort-on-warn
+Date: Mon, 08 Dec 2025 18:25:38 +0000
+Message-ID: <468901.r3553493617@nixpkgs.nixlore.dev>
+In-Reply-To: <468901@nixpkgs.nixlore.dev>
+References: <468901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469045#issuecomment-3628438356
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468901#pullrequestreview-3553493617
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+yeah this looks good to me.
 
-Command: `nixpkgs-review pr 469045`
-Commit: `2ae139638c8eef37fbd37914107aed4ccb4c3da7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oboete
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oboete
+Reviewed-by: lf- <lf-@users.noreply.github.com>
