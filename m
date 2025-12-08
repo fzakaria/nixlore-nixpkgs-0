@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cache-memoize: 0-unstable-2025-05-05 -> 0-unstable-2025-12-05
-Date: Mon, 08 Dec 2025 22:28:57 +0000
-Message-ID: <469006.merged.1765232937@nixpkgs.nixlore.dev>
-In-Reply-To: <469006@nixpkgs.nixlore.dev>
-References: <469006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazaar: 0.5.10 -> 0.6.0
+Date: Mon, 08 Dec 2025 22:29:22 +0000
+Message-ID: <469003.c3629273600@nixpkgs.nixlore.dev>
+In-Reply-To: <469003@nixpkgs.nixlore.dev>
+References: <469003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469006
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469003#issuecomment-3629273600
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc90e4a7f3e3a107a5cb6f5c0b567809f72fdbf5.
+- 67d83e67b6e6b9148f21ff36d4b599a2afa63668 notes the deprecation of the two compile time variables to set the config path, which is now conjoined into a single main config path. A package argument option should be added for this since it's unlikely for this interface to change now.
