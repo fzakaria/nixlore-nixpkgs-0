@@ -1,15 +1,30 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/security.tpm2: cannot use TPM for ssh login /var/lib/tpm2-tss/keystore/policy not found
-Date: Mon, 08 Dec 2025 17:23:43 +0000
-Message-ID: <468033.c3628155558@nixpkgs.nixlore.dev>
-In-Reply-To: <468033@nixpkgs.nixlore.dev>
-References: <468033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geode-cli: init at 3.9.0
+Date: Mon, 08 Dec 2025 18:24:26 +0000
+Message-ID: <467688.rc2599673295@nixpkgs.nixlore.dev>
+In-Reply-To: <467688.patch.544eec70d500@nixpkgs.nixlore.dev>
+References: <467688@nixpkgs.nixlore.dev> <467688.patch.544eec70d500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468033#issuecomment-3628155558
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467688#discussion_r2599673295
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Maybe related to #440251 ? (I am affected as well)~
+> diff --git a/pkgs/by-name/ge/geode-cli/package.nix b/pkgs/by-name/ge/geode-cli/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    openssl
+> +  ];
+> +
+> +  # nushell completions are awaiting https://github.com/geode-sdk/cli/pull/127
+> +  postFixup = ''
+
+```suggestion
+  postFixup = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+```
+I don't know much about supporting cross compiles via `stdenv.hostPlatform.emulator`, but AFAICT this check should be added. I'd also probably move the `geode` definition from the top-level `let` here, but that's just a preference.
