@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: 1.31.12 -> 1.31.13
-Date: Mon, 08 Dec 2025 13:00:32 +0000
-Message-ID: <468969.patch.f0b29bee8ec9@nixpkgs.nixlore.dev>
-In-Reply-To: <468969@nixpkgs.nixlore.dev>
-References: <468969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] build(deps): bump actions/checkout from 6.0.0 to 6.0.1
+Date: Mon, 08 Dec 2025 13:00:45 +0000
+Message-ID: <468970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468969/commits/f0b29bee8ec96d9bb6bac6d70bc538f450552411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468970
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a42ab9d428ad5e414c6e9b018a3958d1446f9e4)
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #468942.
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 32df260db0d1..57bd4a5646d8 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.31.12";
-+  version = "1.31.13";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gbSyybWTG38mI3r6kdOHFaEx7S82x25OMPEAWZql7Mo=";
-+    hash = "sha256-IHc4tsEqXbxOLQXu75A3WtFqhv6NS0AlPsWt0pM8LdU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468970
+base-commit: 9b6d3f4969ed6ce69557a305851cd9d2fba443c4
