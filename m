@@ -1,35 +1,19 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iptables: add tests
-Date: Mon, 08 Dec 2025 14:08:56 +0000
-Message-ID: <467255.rc2598783547@nixpkgs.nixlore.dev>
-In-Reply-To: <467255.patch.4c2d69e36aad@nixpkgs.nixlore.dev>
-References: <467255@nixpkgs.nixlore.dev> <467255.patch.4c2d69e36aad@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 14:10:16 +0000
+Message-ID: <467255.r3552271011@nixpkgs.nixlore.dev>
+In-Reply-To: <467255@nixpkgs.nixlore.dev>
+References: <467255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467255#discussion_r2598783547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467255#pullrequestreview-3552271011
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
-> @@ -86,6 +101,62 @@ stdenv.mkDerivation rec {
-> [...]
-> +        # Save some resources by not installing anything
-> +        outputs = [ "out" ];
-> +        postCheck = ''
-> +          touch "$out"
-> +        '';
-> +
-> +        dontInstall = true;
-> +        dontFixup = true;
+Changes requested.
 
-```suggestion
-        dontFixup = true;
-        
-        # Test fails on aarch64-linux, related to SELinux:
-        # ./extensions/libxt_SECMARK.t: ERROR: line 3 (cannot load: iptables -A INPUT -t security -j SECMARK --selctx system_u:object_r:firewalld_exec_t:s0)
-        meta.platforms = [ "x86_64-linux" ];
-```
+The tests fail (and timeout, looks like KVM passthru isn't working on the builder) on aarch64-linux: https://github.com/NixOS/nixpkgs/pull/467255/checks?check_run_id=57085829725
 
-(this overrides meta, but this is just a test so whatever)
+But it seems fine to ignore that for now. Having the tests at least run on x86_64-linux is good enough for a start. We should mark it as broken on aarch64-linux though.
