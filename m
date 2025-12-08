@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tiagolobocastro" <tiagolobocastro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datafusion: 50.0.0 -> 50.1.0
-Date: Mon, 08 Dec 2025 04:29:32 +0000
-Message-ID: <457546.merged.1765168172@nixpkgs.nixlore.dev>
-In-Reply-To: <457546@nixpkgs.nixlore.dev>
-References: <457546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p3x-onenote: 2025.10.103 -> 2025.10.111
+Date: Mon, 08 Dec 2025 20:38:24 +0000
+Message-ID: <457457.rc2600053434@nixpkgs.nixlore.dev>
+In-Reply-To: <457457.rc2488059913@nixpkgs.nixlore.dev>
+References: <457457@nixpkgs.nixlore.dev> <457457.rc2488059913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457546
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457457#discussion_r2600053434
+X-GitHub-Login: tiagolobocastro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abc6814c7bf4412017950e7a1defeb47a2fabd38.
+> diff --git a/pkgs/by-name/p3/p3x-onenote/package.nix b/pkgs/by-name/p3/p3x-onenote/package.nix
+> @@ -22,7 +22,7 @@ let
+>      {
+>        aarch64-linux = "sha256-6R+QzCeochojB1zo8SWiIVszrjbII+H2R/TReCsPip4=";
+>        armv7l-linux = "sha256-jhrPixz/ZHJRIe+xtmBRtDJFL7LqZqcoK7rdGrsoySo=";
+> -      x86_64-linux = "sha256-sDzwEhoPEfa21zBwD0IYoRdz4VHeTSUL0biHbbWE+Dc=";
+> +      x86_64-linux = "sha256-lgZjVVBWPloqMWX0oryNB0lxgmJCBqC7pp0AjeUMjQM=";
+
+```suggestion
+      aarch64-linux = "sha256-sfnRzY+1flUdIM1ey9u00j9eiDa4u5bY/f3fupV+FKM=";
+      armv7l-linux = "sha256-ZnFSJE1VmvqSKZHBsMtvBbypsbY35z9X5T4bYT0DytU=";
+      x86_64-linux = "sha256-lgZjVVBWPloqMWX0oryNB0lxgmJCBqC7pp0AjeUMjQM=";
+```
