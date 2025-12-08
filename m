@@ -1,33 +1,15 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: droidcam-obs: plugin doesn't load because of libvacodec version too high
+Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp_cloudamqp: 1.38.3 -> 1.39.0
 Date: Mon, 08 Dec 2025 01:14:43 +0000
-Message-ID: <468755.c3624048457@nixpkgs.nixlore.dev>
-In-Reply-To: <468755@nixpkgs.nixlore.dev>
-References: <468755@nixpkgs.nixlore.dev>
+Message-ID: <468834.merged.1765156483@nixpkgs.nixlore.dev>
+In-Reply-To: <468834@nixpkgs.nixlore.dev>
+References: <468834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468755#issuecomment-3624048457
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468834
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this override work for you? The latest commit has support for libavcodec 62 but there hasn't been a release with it yet.
-
-```nix
-(
-  (pkgs.obs-studio-plugins.droidcam-obs.override {
-    ffmpeg_7 = pkgs.ffmpeg;
-  }).overrideAttrs
-  (prev: {
-    version = "2.4.2-unstable-2025-10-14";
-
-    src = pkgs.fetchFromGitHub {
-      owner = "dev47apps";
-      repo = "droidcam-obs-plugin";
-      rev = "161cb95b8dc5fe77185e52a9783dc45c6d137165";
-      sha256 = "sha256-3GClykaJjjmasEnSVGU5jnz+xoznaSYTxBz7jkhj0m4=";
-    };
-  })
-)
-```
+Merged into master as 638cb682f5247fb186bdfbc59cb53357fb5b4098.
