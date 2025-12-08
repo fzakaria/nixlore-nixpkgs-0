@@ -1,27 +1,15 @@
-From: "monke0192" <monke0192@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
-Date: Mon, 08 Dec 2025 20:00:38 +0000
-Message-ID: <468536.rc2599953418@nixpkgs.nixlore.dev>
-In-Reply-To: <468536.rc2596497082@nixpkgs.nixlore.dev>
-References: <468536@nixpkgs.nixlore.dev> <468536.rc2596497082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-11-24 -> 0-unstable-2025-12-01
+Date: Mon, 08 Dec 2025 20:05:34 +0000
+Message-ID: <468199.merged.1765224334@nixpkgs.nixlore.dev>
+In-Reply-To: <468199@nixpkgs.nixlore.dev>
+References: <468199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#discussion_r2599953418
-X-GitHub-Login: monke0192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
-> @@ -46,6 +46,13 @@ let
-> [...]
->    isMultiBuild = multiArch && stdenv.system == "x86_64-linux";
-> +  # What should lib be linked to: lib32 or lib64?
-> +  defaultLib =
-> +    {
-> +      "i686-linux" = "lib32";
-> +      "x86_64-linux" = "lib64";
-> +    }
-> +    .${stdenv.system} or (throw "Please expand list of system with defaultLib for '${stdenv.system}'");
-
-Though, an `aarch64-linux` system also uses `lib` rather than `lib64`.
+Merged into master as 75805b9a7e566f6bdcc40909b4cfaaf5bdf45b21.
