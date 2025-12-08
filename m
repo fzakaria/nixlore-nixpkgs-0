@@ -1,58 +1,128 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 2.2.0 to 2.2.1
-Date: Mon, 08 Dec 2025 11:04:07 +0000
-Message-ID: <468943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump actions/create-github-app-token from 2.2.0 to 2.2.1
+Date: Mon, 08 Dec 2025 11:04:08 +0000
+Message-ID: <468943.patch.5e90578a17a2@nixpkgs.nixlore.dev>
+In-Reply-To: <468943@nixpkgs.nixlore.dev>
+References: <468943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468943/commits/5e90578a17a2d1f00b012c211d1d2920d059253b
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 2.2.0 to 2.2.1.
-
-Release notes
-*Sourced from actions/create-github-app-token's releases <https://github.com/actions/create-github-app-token/releases>.*
-<blockquote>
-<h2>v2.2.1</h2>
-<h2>2.2.1 <https://github.com/actions/create-github-app-token/compare/v2.2.0...v2.2.1> (2025-12-05)</h2>
-<h3>Bug Fixes</h3>
-
-- **deps:** bump the production-dependencies group with 2 updates (#311 <https://redirect.github.com/actions/create-github-app-token/issues/311>) (b212e6a <https://github.com/actions/create-github-app-token/commit/b212e6a739dec02d8488610fbaf8f049f82ee999>)
-
-</blockquote>
-
-Commits
-
-- `29824e6` <https://github.com/actions/create-github-app-token/commit/29824e69f54612133e76f7eaac726eef6c875baf> build(release): 2.2.1 [skip ci]
-- `b212e6a` <https://github.com/actions/create-github-app-token/commit/b212e6a739dec02d8488610fbaf8f049f82ee999> fix(deps): bump the production-dependencies group with 2 updates (#311 <https://redirect.github.com/actions/create-github-app-token/issues/311>)
-- `8efbf9b` <https://github.com/actions/create-github-app-token/commit/8efbf9bf0ff7093c26fd1720e1722fd9cdd30fac> ci: create stale workflow (#309 <https://redirect.github.com/actions/create-github-app-token/issues/309>)
-- See full diff in compare view <https://github.com/actions/create-github-app-token/compare/7e473efe3cb98aa54f8d4bac15400b15fad77d94...29824e69f54612133e76f7eaac726eef6c875baf>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/create-github-app-token&package-manager=github_actions&previous-version=2.2.0&new-version=2.2.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Commits](https://github.com/actions/create-github-app-token/compare/7e473efe3cb98aa54f8d4bac15400b15fad77d94...29824e69f54612133e76f7eaac726eef6c875baf)
 
 ---
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-version: 2.2.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot merge` will merge this PR after your CI passes on it
-- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
-- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
-- `@dependabot reopen` will reopen this PR if it is closed
-- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468943
-base-commit: a34a6088fa465b720029037cc689ac6bc8b33119
+ .github/workflows/backport.yml       | 2 +-
+ .github/workflows/bot.yml            | 2 +-
+ .github/workflows/comment.yml        | 2 +-
+ .github/workflows/edited.yml         | 2 +-
+ .github/workflows/periodic-merge.yml | 2 +-
+ .github/workflows/review.yml         | 2 +-
+ .github/workflows/teams.yml          | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index fdfd96c9e2cc..338bf03e7f08 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -27,7 +27,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
++      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+index b43aca0541e6..0f73d88d900b 100644
+--- a/.github/workflows/bot.yml
++++ b/.github/workflows/bot.yml
+@@ -56,7 +56,7 @@ jobs:
+         run: npm install @actions/artifact bottleneck
+ 
+       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
+-      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
++      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_APP_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/comment.yml b/.github/workflows/comment.yml
+index 16efc03bf6e5..a178f25f6aac 100644
+--- a/.github/workflows/comment.yml
++++ b/.github/workflows/comment.yml
+@@ -30,7 +30,7 @@ jobs:
+             ci/github-script
+ 
+       # Use the GitHub App to make sure the reaction happens with the same user who will later merge.
+-      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
++      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_APP_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/edited.yml b/.github/workflows/edited.yml
+index b05eb973074c..cf16302421d9 100644
+--- a/.github/workflows/edited.yml
++++ b/.github/workflows/edited.yml
+@@ -36,7 +36,7 @@ jobs:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+       # We only need Pull Requests: write here, but the app is also used for backports.
+-      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
++      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+index d29f34e643c0..2b60c8f8e276 100644
+--- a/.github/workflows/periodic-merge.yml
++++ b/.github/workflows/periodic-merge.yml
+@@ -26,7 +26,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
++      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/review.yml b/.github/workflows/review.yml
+index a6f2299d06cc..a7b64224ee4c 100644
+--- a/.github/workflows/review.yml
++++ b/.github/workflows/review.yml
+@@ -27,7 +27,7 @@ jobs:
+             ci/github-script
+ 
+       # Use the GitHub App to make sure the reaction happens with the same user who will later merge.
+-      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
++      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_APP_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
+index 1b144af2a0b6..1778eebf0ad7 100644
+--- a/.github/workflows/teams.yml
++++ b/.github/workflows/teams.yml
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered and to
+       # request team member lists.
+-      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
++      - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
