@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gollama: v1.37.5 -> v2.0.1
-Date: Mon, 08 Dec 2025 06:57:29 +0000
-Message-ID: <468892.patch.915e985d8bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <468892@nixpkgs.nixlore.dev>
-References: <468892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dumbpipe: 0.27.0 -> 0.33.0
+Date: Mon, 08 Dec 2025 06:57:53 +0000
+Message-ID: <468887.c3625299158@nixpkgs.nixlore.dev>
+In-Reply-To: <468887@nixpkgs.nixlore.dev>
+References: <468887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468892/commits/915e985d8bfa58e059918b19245cc14fa64c2828
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468887#issuecomment-3625299158
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gollama/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
-index 25fc3cc9ddd5..d09e99eea157 100644
---- a/pkgs/by-name/go/gollama/package.nix
-+++ b/pkgs/by-name/go/gollama/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gollama";
--  version = "v1.37.5";
-+  version = "v2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "sammcj";
-     repo = "gollama";
-     tag = "v${version}";
--    hash = "sha256-UBvnWHk/txjz/RCIDmdXW64qPy0K0OkZEv/M24LFg8c=";
-+    hash = "sha256-6r0mAimyFxQ/cJyB9vMJeP6S5cEdzzfb5axXfeOE1nU=";
-   };
- 
--  vendorHash = "sha256-kHWBFSp9JrlSVVmAcvH1MX6rBMRD7Ka5HTZZXPALciw=";
-+  vendorHash = "sha256-eOxEq+4JQCCWpnVy7aKM9GiZ29bzvfsrqXD4Op8+/K4=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468887`
+Commit: [`c68271d303c9a917dadcc0d4b0624ad96f71343d`](https://github.com/NixOS/nixpkgs/commit/c68271d303c9a917dadcc0d4b0624ad96f71343d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c68271d303c9a917dadcc0d4b0624ad96f71343d..pull/468887/head))
+Merge: [`b3962766e360cfc924b1162c3b2bde3d16a8b136`](https://github.com/NixOS/nixpkgs/commit/b3962766e360cfc924b1162c3b2bde3d16a8b136)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/20018952582
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dumbpipe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dumbpipe
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dumbpipe
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dumbpipe
