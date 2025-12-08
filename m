@@ -1,56 +1,170 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/moosefs: move to mfsgui
-Date: Mon, 08 Dec 2025 13:51:19 +0000
-Message-ID: <468988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/moosefs: move to mfsgui
+Date: Mon, 08 Dec 2025 13:51:20 +0000
+Message-ID: <468988.patch.1111f0740560@nixpkgs.nixlore.dev>
+In-Reply-To: <468988@nixpkgs.nixlore.dev>
+References: <468988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468988/commits/1111f0740560789f5766d6b60a0d75442a2db58d
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fix broken mfs-cgiserv.service and move to new mfsgui.
-Actually have keep compatibility with cgiserver.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/network-filesystems/moosefs.nix  | 72 ++++++++++++-------
+ 1 file changed, 45 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468988
-base-commit: 0abbe0aa28b76682f1727d9721467df83e87a47c
+diff --git a/nixos/modules/services/network-filesystems/moosefs.nix b/nixos/modules/services/network-filesystems/moosefs.nix
+index f2f0d403c8a9..52634b2aaf28 100644
+--- a/nixos/modules/services/network-filesystems/moosefs.nix
++++ b/nixos/modules/services/network-filesystems/moosefs.nix
+@@ -66,6 +66,7 @@ let
+   masterCfg = settingsFormat.generate "mfsmaster.cfg" cfg.master.settings;
+   metaloggerCfg = settingsFormat.generate "mfsmetalogger.cfg" cfg.metalogger.settings;
+   chunkserverCfg = settingsFormat.generate "mfschunkserver.cfg" cfg.chunkserver.settings;
++  guiCfg = settingsFormat.generate "mfsgui.cfg" cfg.cgiserver.settings;
+ 
+   systemdService = name: extraConfig: configFile: {
+     wantedBy = [ "multi-user.target" ];
+@@ -203,8 +204,8 @@ in
+ 
+       cgiserver = {
+         enable = lib.mkEnableOption ''
+-          MooseFS CGI server for web interface.
+-          Warning: The CGI server interface should be properly secured from unauthorized access,
++          MooseFS GUI server (mfsgui) for web interface.
++          Warning: The GUI server interface should be properly secured from unauthorized access,
+           as it provides full control over your MooseFS installation.
+         '';
+ 
+@@ -218,21 +219,27 @@ in
+           type = lib.types.submodule {
+             freeformType = settingsFormat.type;
+             options = {
+-              BIND_HOST = lib.mkOption {
++              DATA_PATH = lib.mkOption {
+                 type = lib.types.str;
+-                default = "0.0.0.0";
+-                description = "IP address to bind CGI server to.";
++                default = "/var/lib/mfs";
++                description = "Directory for lock files.";
+               };
+ 
+-              PORT = lib.mkOption {
++              GUISERV_LISTEN_HOST = lib.mkOption {
++                type = lib.types.str;
++                default = "*";
++                description = "IP address to bind GUI server to (* means any).";
++              };
++
++              GUISERV_LISTEN_PORT = lib.mkOption {
+                 type = lib.types.port;
+                 default = 9425;
+-                description = "Port for CGI server to listen on.";
++                description = "Port for GUI server to listen on.";
+               };
+             };
+           };
+           default = { };
+-          description = "CGI server configuration options.";
++          description = "GUI server configuration options.";
+         };
+       };
+     };
+@@ -249,22 +256,17 @@ in
+         || cfg.cgiserver.enable
+       )
+       {
+-        warnings = [ (lib.mkIf (!cfg.runAsUser) "Running MooseFS services as root is not recommended.") ];
++        warnings = [
++          (lib.mkIf (!cfg.runAsUser) "Running MooseFS services as root is not recommended.")
++        ];
+ 
+         services.moosefs = {
+-          master.settings = lib.mkIf cfg.master.enable (
+-            lib.mkMerge [
+-              {
+-                WORKING_USER = mfsUser;
+-                EXPORTS_FILENAME = toString (
+-                  pkgs.writeText "mfsexports.cfg" (lib.concatStringsSep "\n" cfg.master.exports)
+-                );
+-              }
+-              (lib.mkIf cfg.cgiserver.enable {
+-                MFSCGISERV = toString cfg.cgiserver.settings.PORT;
+-              })
+-            ]
+-          );
++          master.settings = lib.mkIf cfg.master.enable {
++            WORKING_USER = mfsUser;
++            EXPORTS_FILENAME = toString (
++              pkgs.writeText "mfsexports.cfg" (lib.concatStringsSep "\n" cfg.master.exports)
++            );
++          };
+ 
+           metalogger.settings = lib.mkIf cfg.metalogger.enable {
+             WORKING_USER = mfsUser;
+@@ -278,6 +280,10 @@ in
+               pkgs.writeText "mfshdd.cfg" (lib.concatStringsSep "\n" cfg.chunkserver.hdds)
+             );
+           };
++
++          cgiserver.settings = lib.mkIf cfg.cgiserver.enable {
++            WORKING_USER = mfsUser;
++          };
+         };
+ 
+         users =
+@@ -305,7 +311,9 @@ in
+             9421
+           ])
+           (lib.optional cfg.chunkserver.openFirewall 9422)
+-          (lib.optional (cfg.cgiserver.enable && cfg.cgiserver.openFirewall) cfg.cgiserver.settings.PORT)
++          (lib.optional (
++            cfg.cgiserver.enable && cfg.cgiserver.openFirewall
++          ) cfg.cgiserver.settings.GUISERV_LISTEN_PORT)
+         ];
+ 
+         systemd.tmpfiles.rules = [
+@@ -317,6 +325,9 @@ in
+ 
+           # Chunkserver directories
+           (lib.optionalString cfg.chunkserver.enable "d ${cfg.chunkserver.settings.DATA_PATH} 0700 ${mfsUser} ${mfsUser} -")
++
++          # GUI server directories
++          (lib.optionalString cfg.cgiserver.enable "d ${cfg.cgiserver.settings.DATA_PATH} 0700 ${mfsUser} ${mfsUser} -")
+         ]
+         ++ lib.optionals (cfg.chunkserver.enable && cfg.chunkserver.hdds != null) (
+           map (dir: "d ${dir} 0755 ${mfsUser} ${mfsUser} -") cfg.chunkserver.hdds
+@@ -355,19 +366,26 @@ in
+ 
+           (lib.mkIf cfg.cgiserver.enable {
+             mfs-cgiserv = {
+-              description = "MooseFS CGI Server";
++              description = "MooseFS GUI Server";
+               wantedBy = [ "multi-user.target" ];
+               after = [ "mfs-master.service" ];
+ 
++              path = [
++                pkgs.bash
++                pkgs.coreutils
++                pkgs.python3
++              ];
++
+               serviceConfig = {
+                 Type = "simple";
+-                ExecStart = "${pkgs.moosefs}/bin/mfscgiserv -D /var/lib/mfs -f start";
+-                ExecStop = "${pkgs.moosefs}/bin/mfscgiserv -D /var/lib/mfs stop";
++                ExecStart = "${pkgs.moosefs}/bin/mfsgui -f -c ${guiCfg} start";
++                ExecStop = "${pkgs.moosefs}/bin/mfsgui -c ${guiCfg} stop";
++                ExecReload = "${pkgs.moosefs}/bin/mfsgui -c ${guiCfg} reload";
+                 Restart = "on-failure";
+                 RestartSec = "30s";
+                 User = mfsUser;
+                 Group = mfsUser;
+-                WorkingDirectory = "/var/lib/mfs";
++                WorkingDirectory = cfg.cgiserver.settings.DATA_PATH;
+               };
+             };
+           })
