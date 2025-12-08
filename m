@@ -1,21 +1,55 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-tramp: fails to download
-Date: Mon, 08 Dec 2025 02:12:37 +0000
-Message-ID: <468831.c3624195055@nixpkgs.nixlore.dev>
-In-Reply-To: <468831@nixpkgs.nixlore.dev>
-References: <468831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.magika: refactor
+Date: Mon, 08 Dec 2025 02:13:04 +0000
+Message-ID: <468596.c3624196808@nixpkgs.nixlore.dev>
+In-Reply-To: <468596@nixpkgs.nixlore.dev>
+References: <468596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468831#issuecomment-3624195055
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468596#issuecomment-3624196808
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the report.
+## `nixpkgs-review` result
 
-NixOS 25.05 is now deprecated, NixOS 25.11 is now stable.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-On stable (NixOS 25.11), `emacsPackages.tramp` is at version 2.8.0.3 and it builds on my machine.
+Command: `nixpkgs-review pr 468596 -p python3Packages.magika`
+Commit: [`7303fc6ced8b52926f8b4895f9707a26b4730d89`](https://github.com/NixOS/nixpkgs/commit/7303fc6ced8b52926f8b4895f9707a26b4730d89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7303fc6ced8b52926f8b4895f9707a26b4730d89..pull/468596/head))
+Merge: [`274f28b3c451aea7898bb3c691e6910387420332`](https://github.com/NixOS/nixpkgs/commit/274f28b3c451aea7898bb3c691e6910387420332)
 
-The reason for the error is that `emacsPackages.tramp`  is at version 2.7.2.2 on NixOS 25.05 and that is no longer available on Elpa. I will open a PR to backport a more recent version to NixOS 25.05.
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20014326551
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.magika
+- python3Packages.magika.dist (python3Packages.magika.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.magika
+- python3Packages.magika.dist (python3Packages.magika.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.magika
+- python3Packages.magika.dist (python3Packages.magika.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.magika
+- python3Packages.magika.dist (python3Packages.magika.dist.dist)
