@@ -1,19 +1,60 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: Add tarball fetcher URL check patch
-Date: Mon, 08 Dec 2025 17:36:16 +0000
-Message-ID: <469049.c3628205635@nixpkgs.nixlore.dev>
-In-Reply-To: <469049@nixpkgs.nixlore.dev>
-References: <469049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.groq: 0.36.0 -> 0.37.1
+Date: Mon, 08 Dec 2025 17:40:16 +0000
+Message-ID: <468886.c3628221808@nixpkgs.nixlore.dev>
+In-Reply-To: <468886@nixpkgs.nixlore.dev>
+References: <468886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469049#issuecomment-3628205635
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468886#issuecomment-3628221808
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat from https://github.com/NixOS/nixpkgs/pull/468208#issuecomment-3626314109: I'm having trouble reproducing this on both Linux and the nix-community builder. Maybe you can take a look?
+## `nixpkgs-review` result
 
-If this doesn't work we might need to revert the appendPatches and wait until 2.31.3, or revert https://github.com/NixOS/nix/commit/196c21c5a0e2f9b3149689ea36789cf0478d893a
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-cc @xokdvium from Matrix
+Command: `nixpkgs-review pr 468886`
+Commit: `b2c22cdafae8ae5d578fdae9cc208badda3b6b07`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 34 packages built:
+
+- lacus
+- lacus.dist
+- python312Packages.groq
+- python312Packages.groq.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.llm-groq
+- python312Packages.llm-groq.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.pypasser
+- python312Packages.pypasser.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.tami4edgeapi
+- python312Packages.tami4edgeapi.dist
+- python313Packages.groq
+- python313Packages.groq.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.llm-groq
+- python313Packages.llm-groq.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.pypasser
+- python313Packages.pypasser.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.tami4edgeapi
+- python313Packages.tami4edgeapi.dist
