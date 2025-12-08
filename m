@@ -1,72 +1,95 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
-Date: Mon, 08 Dec 2025 14:34:13 +0000
-Message-ID: <469004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] docker_29: init at 29.1.2
+Date: Mon, 08 Dec 2025 14:34:14 +0000
+Message-ID: <469004.patch.e450bcf54075@nixpkgs.nixlore.dev>
+In-Reply-To: <469004@nixpkgs.nixlore.dev>
+References: <469004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469004/commits/e450bcf54075cf259a63f6b4b3e1a6ee06d0fcbd
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes the default `docker` version to `docker_29`.
-
-It looks like `docker_28` is now EOL with the release of `docker_29`, although a [28.5.3 milestone](https://github.com/moby/moby/milestone/216) does exist?
-https://github.com/moby/moby/blob/master/project/BRANCHES-AND-TAGS.md
-
-Release notes for `docker_29`:
-https://docs.docker.com/engine/release-notes/29/
-
-Release notes for `docker_28`:
-https://docs.docker.com/engine/release-notes/28/
-
-Update for `docker_28` fixes the following CVEs:
-https://github.com/advisories/GHSA-9493-h29p-rfm2
-https://github.com/advisories/GHSA-qw9x-cqr3-wc7r
-https://github.com/advisories/GHSA-cgrx-mc8f-2prm
-
-Closes: https://github.com/NixOS/nixpkgs/pull/458995
-Closes: https://github.com/NixOS/nixpkgs/pull/468198
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../virtualization/docker/default.nix         | 27 +++++++++++++++++--
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 26 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469004
-base-commit: 126aad46a421d6e663a3941261def661d64593e3
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 8f46a0930a58..423b219e978e 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -39,6 +39,7 @@ let
+       docker-sbom,
+       docker-init,
+       iptables,
++      nftables,
+       e2fsprogs,
+       xz,
+       util-linuxMinimal,
+@@ -164,6 +165,7 @@ let
+           buildInputs = [
+             sqlite
+           ]
++          ++ lib.optionals (lib.versionAtLeast version "29.0.0") [ nftables ]
+           ++ lib.optionals withLvm [ lvm2 ]
+           ++ lib.optionals withBtrfs [ btrfs-progs ]
+           ++ lib.optionals withSystemd [ systemd ]
+@@ -191,7 +193,10 @@ let
+           );
+ 
+           postPatch = ''
+-            patchShebangs hack/make.sh hack/make/ hack/with-go-mod.sh
++            patchShebangs hack/make.sh hack/make/
++          ''
++          + lib.optionalString (lib.versionOlder version "29.0.0") ''
++            patchShebangs hack/with-go-mod.sh
+           '';
+ 
+           buildPhase = ''
+@@ -217,7 +222,7 @@ let
+               --prefix PATH : "$out/libexec/docker:$extraPath"
+ 
+             ln -s ${docker-containerd}/bin/containerd $out/libexec/docker/containerd
+-            ln -s ${docker-containerd}/bin/containerd-shim $out/libexec/docker/containerd-shim
++            ln -s ${docker-containerd}/bin/containerd-shim${lib.optionalString (lib.versionAtLeast version "29.0.0") ''-runc-v2''} $out/libexec/docker/containerd-shim${lib.optionalString (lib.versionAtLeast version "29.0.0") ''-runc-v2''}
+             ln -s ${docker-runc}/bin/runc $out/libexec/docker/runc
+             ln -s ${docker-tini}/bin/tini-static $out/libexec/docker/docker-init
+ 
+@@ -425,4 +430,22 @@ in
+       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
+     };
+ 
++  docker_29 =
++    let
++      version = "29.1.2";
++    in
++    callPackage dockerGen {
++      inherit version;
++      cliRev = "v${version}";
++      cliHash = "sha256-dmoCHxXOYalJCaqq32MdsAEJ+xq0aH/8fOpJHVnBxxU=";
++      mobyRev = "docker-v${version}";
++      mobyHash = "sha256-SRMaPAdg2nlWuKKQILZEGHZO6TGLh2Ci1UIWqcyo6IM=";
++      runcRev = "v1.3.4";
++      runcHash = "sha256-1IfY08sBoDpbLrwz1AKBRSTuCZyOgQzYPHTDUI6fOZ8=";
++      containerdRev = "v2.2.0";
++      containerdHash = "sha256-LXBGA03FTrrbxlH+DxPBFtp3/AYQf096YE2rpe6A+WM=";
++      tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
++      tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
++    };
++
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 538c13d721f1..172732391c40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10667,6 +10667,7 @@ with pkgs;
+   inherit (callPackage ../applications/virtualization/docker { })
+     docker_25
+     docker_28
++    docker_29
+     ;
+ 
+   docker = docker_28;
