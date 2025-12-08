@@ -1,69 +1,55 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oboete: install desktop, icon and metainfo
-Date: Mon, 08 Dec 2025 17:20:40 +0000
-Message-ID: <469045.patch.2ae139638c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <469045@nixpkgs.nixlore.dev>
-References: <469045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qui: 1.8.1 -> 1.9.0
+Date: Mon, 08 Dec 2025 17:23:06 +0000
+Message-ID: <469046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469045/commits/2ae139638c8eef37fbd37914107aed4ccb4c3da7
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469046
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/oboete/package.nix | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+Changelog: https://github.com/autobrr/qui/releases/tag/v1.9.0
 
-diff --git a/pkgs/by-name/ob/oboete/package.nix b/pkgs/by-name/ob/oboete/package.nix
-index 75a463e7306f..c95723d46b42 100644
---- a/pkgs/by-name/ob/oboete/package.nix
-+++ b/pkgs/by-name/ob/oboete/package.nix
-@@ -1,7 +1,10 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-+  fetchpatch2,
-+  just,
-   libcosmicAppHook,
-   sqlite,
-   nix-update-script,
-@@ -20,10 +23,34 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-maijiSXeKlmvCBjJdAiGV2lulsNehiyN/sxgXFCSYts=";
- 
--  nativeBuildInputs = [ libcosmicAppHook ];
-+  # TODO: Remove in the next update
-+  patches = [
-+    (fetchpatch2 {
-+      name = "fix-oboete-justfile.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/mariinkys/oboete/pull/25.diff?full_index=1";
-+      hash = "sha256-GPrtL73EKQi5fIIWPYcuS3HRwJ4ZHFsHzRYN6pYuUVg=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    libcosmicAppHook
-+    just
-+  ];
- 
-   buildInputs = [ sqlite ];
- 
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
-+
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "cargo-target-dir"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-+  ];
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469046
+base-commit: 44709419ae37f6b754694c926733e83e77737c10
