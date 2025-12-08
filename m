@@ -1,21 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.bleak: enable darwin build
-Date: Mon, 08 Dec 2025 18:07:26 +0000
-Message-ID: <456511.rc2599610358@nixpkgs.nixlore.dev>
-In-Reply-To: <456511.rc2599591505@nixpkgs.nixlore.dev>
-References: <456511@nixpkgs.nixlore.dev> <456511.rc2599591505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.countryguess: 0.4.7 -> 0.4.8
+Date: Mon, 08 Dec 2025 18:37:10 +0000
+Message-ID: <456382.c3628511651@nixpkgs.nixlore.dev>
+In-Reply-To: <456382@nixpkgs.nixlore.dev>
+References: <456382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456511#discussion_r2599610358
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456382#issuecomment-3628511651
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-> @@ -38,6 +42,11 @@ buildPythonPackage rec {
->      dbus-fast
+This broke upsies, I think the only user of this package.
 
-The `python3Packages.dbus-fast` package exists on darwin and builds fine.
-
-Same applies to the `dbus` package which exists on darwin and builds fine.
+Will need to go and check what happened.
