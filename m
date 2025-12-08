@@ -1,15 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2025-12-08
-Date: Mon, 08 Dec 2025 16:44:27 +0000
-Message-ID: <468850.merged.1765212267@nixpkgs.nixlore.dev>
-In-Reply-To: <468850@nixpkgs.nixlore.dev>
-References: <468850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qui: 1.7.0 -> 1.8.0
+Date: Mon, 08 Dec 2025 16:44:41 +0000
+Message-ID: <469033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468850
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c65f7d5b1d667e07d26e2c632ae5583c1c4fdc72.
+Bot-based backport to `release-25.11`, triggered by a label in #466781.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469033
+base-commit: 857bbedc4eb863f21925e66c2137c0304381f18d
