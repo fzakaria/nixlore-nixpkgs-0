@@ -1,33 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_10: 10.24.0 -> 10.25.0
-Date: Mon, 08 Dec 2025 15:38:39 +0000
-Message-ID: <469019.patch.aa1a5ec1ec25@nixpkgs.nixlore.dev>
-In-Reply-To: <469019@nixpkgs.nixlore.dev>
-References: <469019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
+Date: Mon, 08 Dec 2025 15:39:42 +0000
+Message-ID: <469004.r3552689952@nixpkgs.nixlore.dev>
+In-Reply-To: <469004@nixpkgs.nixlore.dev>
+References: <469004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469019/commits/aa1a5ec1ec25cf33a38f04a0d3db7e803cd25cef
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469004#pullrequestreview-3552689952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 2b0e29f46ac1..748d95a0125f 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -15,8 +15,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.24.0";
--      hash = "sha256-GW9L0XTry9mXhrM0UvFEyy3DLvTnE47URJHp1D1wLXU=";
-+      version = "10.25.0";
-+      hash = "sha256-DzcmZUsLXlLlgAkE3haK/Dxmfiq/hL2wbZrBOGEEvZA=";
-     };
-   };
- 
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
