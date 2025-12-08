@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: 2025.11.12 -> 2025.12.08
-Date: Mon, 08 Dec 2025 07:57:30 +0000
-Message-ID: <468875.r3550599775@nixpkgs.nixlore.dev>
-In-Reply-To: <468875@nixpkgs.nixlore.dev>
-References: <468875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compressai: 1.2.6 -> 1.2.8
+Date: Mon, 08 Dec 2025 07:57:31 +0000
+Message-ID: <468765.merged.1765180651@nixpkgs.nixlore.dev>
+In-Reply-To: <468765@nixpkgs.nixlore.dev>
+References: <468765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468875#pullrequestreview-3550599775
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468765
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as 854970855966b9a498817f6e19dc5b5cbf5b390d.
