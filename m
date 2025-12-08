@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 3.13.4 -> 3.14.0
-Date: Mon, 08 Dec 2025 23:47:03 +0000
-Message-ID: <468990.merged.1765237623@nixpkgs.nixlore.dev>
-In-Reply-To: <468990@nixpkgs.nixlore.dev>
-References: <468990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.43 -> 0.12.44
+Date: Mon, 08 Dec 2025 23:58:12 +0000
+Message-ID: <468726.r3554617457@nixpkgs.nixlore.dev>
+In-Reply-To: <468726@nixpkgs.nixlore.dev>
+References: <468726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468990
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468726#pullrequestreview-3554617457
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c76f8761ddbc23d16b1f36310160dd75d444e9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
