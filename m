@@ -1,19 +1,30 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 65aeacf-unstable-2025-11-03 -> d88922e-unstable-2025-12-07
-Date: Mon, 08 Dec 2025 09:39:32 +0000
-Message-ID: <468863.r3551079590@nixpkgs.nixlore.dev>
-In-Reply-To: <468863@nixpkgs.nixlore.dev>
-References: <468863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: patch to fix calendar popup
+Date: Mon, 08 Dec 2025 09:39:56 +0000
+Message-ID: <468924.c3625955349@nixpkgs.nixlore.dev>
+In-Reply-To: <468924@nixpkgs.nixlore.dev>
+References: <468924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468863#pullrequestreview-3551079590
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468924#issuecomment-3625955349
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Command: `nixpkgs-review pr 468924`
+Commit: `2c52db6672518c74b425da5de0204c4ff7a42dd0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- khal
+- khal.dist
+- khal.doc
+- khal.man
