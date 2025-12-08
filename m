@@ -1,39 +1,24 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages_latest.xpadneo: remove top-level with
-Date: Mon, 08 Dec 2025 14:09:33 +0000
-Message-ID: <468995.patch.8a67dbb2f784@nixpkgs.nixlore.dev>
-In-Reply-To: <468995@nixpkgs.nixlore.dev>
-References: <468995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] scx.full: 1.0.18 -> 1.0.19
+Date: Mon, 08 Dec 2025 14:10:34 +0000
+Message-ID: <468996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468995/commits/8a67dbb2f784ca9858b16b21b21bb5e893eec66e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468996
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce2c45c7bc377ef4281bf92965baa565fde8c584)
----
- pkgs/os-specific/linux/xpadneo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #467692.
 
-diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
-index b0d7f2526533..ffd607ec1335 100644
---- a/pkgs/os-specific/linux/xpadneo/default.nix
-+++ b/pkgs/os-specific/linux/xpadneo/default.nix
-@@ -54,11 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Advanced Linux driver for Xbox One wireless controllers";
-     homepage = "https://atar-axis.github.io/xpadneo";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ kira-bruneau ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ kira-bruneau ];
-+    platforms = lib.platforms.linux;
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468996
+base-commit: 7b92469de4354ed582468701fce019f3ef1ac937
