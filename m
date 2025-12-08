@@ -1,38 +1,28 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macism: init at 3.0.10
-Date: Mon, 08 Dec 2025 01:04:47 +0000
-Message-ID: <468384.rc2596772897@nixpkgs.nixlore.dev>
-In-Reply-To: <468384.patch.6599d452af10@nixpkgs.nixlore.dev>
-References: <468384@nixpkgs.nixlore.dev> <468384.patch.6599d452af10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.156 -> 2.15.159
+Date: Mon, 08 Dec 2025 01:13:17 +0000
+Message-ID: <468298.c3624046147@nixpkgs.nixlore.dev>
+In-Reply-To: <468298@nixpkgs.nixlore.dev>
+References: <468298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468384#discussion_r2596772897
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468298#issuecomment-3624046147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/macism/package.nix b/pkgs/by-name/ma/macism/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix-version-check";
-> +      url = "https://github.com/laishulu/macism/commit/928f6f55e9cdaaf39ae5fe7ce7f803d608c68565.patch";
-> +      hash = "sha256-30mOsEWzg91X7m2XTzpKjDgjmKE/fNZA9SYVtL3VF+U=";
-> +    })
-> +  ];
+@kashw2 wants to merge this PR.
 
-```suggestion
-  patches = [
-    (fetchpatch2 {
-      name = "fix-version-check";
-      url = "https://github.com/laishulu/macism/commit/928f6f55e9cdaaf39ae5fe7ce7f803d608c68565.patch?full_index=1";
-      hash = "sha256-30mOsEWzg91X7m2XTzpKjDgjmKE/fNZA9SYVtL3VF+U=";
-    })
-  ];
-```
-https://github.com/NixOS/nixpkgs/blob/5ba7c7eed7434d64797c787301029b8a2cae1896/pkgs/README.md#fetching-patches
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
 
-Patches also should include a comment explaining what they're for, if possible.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
