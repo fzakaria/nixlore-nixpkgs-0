@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.recline: 2025.6 -> 2025.12
-Date: Mon, 08 Dec 2025 21:55:30 +0000
-Message-ID: <469088.r3554224165@nixpkgs.nixlore.dev>
-In-Reply-To: <469088@nixpkgs.nixlore.dev>
-References: <469088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-11-28 -> 0-unstable-2025-12-05
+Date: Mon, 08 Dec 2025 21:56:11 +0000
+Message-ID: <469091.r3554226306@nixpkgs.nixlore.dev>
+In-Reply-To: <469091@nixpkgs.nixlore.dev>
+References: <469091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469088#pullrequestreview-3554224165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469091#pullrequestreview-3554226306
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
