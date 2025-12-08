@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: Fix build with clang >= 21
-Date: Mon, 08 Dec 2025 06:20:58 +0000
-Message-ID: <468560.c3625198353@nixpkgs.nixlore.dev>
-In-Reply-To: <468560@nixpkgs.nixlore.dev>
-References: <468560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superfile: 1.3.3 -> 1.4.0
+Date: Mon, 08 Dec 2025 06:21:05 +0000
+Message-ID: <468823.rc2597185974@nixpkgs.nixlore.dev>
+In-Reply-To: <468823.patch.9a6d5476d69c@nixpkgs.nixlore.dev>
+References: <468823@nixpkgs.nixlore.dev> <468823.patch.9a6d5476d69c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468560#issuecomment-3625198353
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468823#discussion_r2597185974
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try doing an `assert stdenv.hasCC;` somewhere in there, or `meta.broken = !stdenv.hasCC;`. If it is indeed splicing, this will help.
+> diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
+> @@ -19,17 +20,17 @@ buildGoModule {
+> [...]
+>  
+>    ldflags = [
+>      "-s"
+>      "-w"
+>    ];
+>  
+> -  nativeBuildInputs = [ exiftool ];
+> +  nativeBuildInputs = [ exiftool zoxide ];
+
+```suggestion
+  nativeBuildInputs = [
+    exiftool
+    zoxide
+  ];
+```
