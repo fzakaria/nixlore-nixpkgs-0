@@ -1,28 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traccar: 6.10.0 -> 6.11.1
-Date: Mon, 08 Dec 2025 21:06:23 +0000
-Message-ID: <468857.c3629003496@nixpkgs.nixlore.dev>
-In-Reply-To: <468857@nixpkgs.nixlore.dev>
-References: <468857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfsprogs-plus: correct build inputs
+Date: Mon, 08 Dec 2025 21:07:21 +0000
+Message-ID: <468921.c3629007360@nixpkgs.nixlore.dev>
+In-Reply-To: <468921@nixpkgs.nixlore.dev>
+References: <468921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468857#issuecomment-3629003496
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468921#issuecomment-3629007360
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frederictobiasc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: frederictobiasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: frederictobiasc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 468921`
+Commit: [`afd27ad41b02ca7bfac82c6ee9b833e9ad7ece83`](https://github.com/NixOS/nixpkgs/commit/afd27ad41b02ca7bfac82c6ee9b833e9ad7ece83) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afd27ad41b02ca7bfac82c6ee9b833e9ad7ece83..pull/468921/head))
+Merge: [`e13fcdf53ed5b47d13314e87dce70efbfe8011b5`](https://github.com/NixOS/nixpkgs/commit/e13fcdf53ed5b47d13314e87dce70efbfe8011b5)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/20042397730
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
