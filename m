@@ -1,22 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-utils: add unpackVsixSetupHook
-Date: Mon, 08 Dec 2025 17:19:50 +0000
-Message-ID: <464215.rc2599462659@nixpkgs.nixlore.dev>
-In-Reply-To: <464215.rc2599454253@nixpkgs.nixlore.dev>
-References: <464215@nixpkgs.nixlore.dev> <464215.rc2599454253@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 18:37:07 +0000
+Message-ID: <464215.r3553550692@nixpkgs.nixlore.dev>
+In-Reply-To: <464215@nixpkgs.nixlore.dev>
+References: <464215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464215#discussion_r2599462659
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464215#pullrequestreview-3553550692
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-> @@ -63,7 +71,7 @@ let
->          # This cannot be removed, it is used by some extensions.
->          installPrefix = "share/vscode/extensions/${vscodeExtUniqueId}";
->  
-> -        nativeBuildInputs = [ unzip ] ++ nativeBuildInputs;
+Approved.
 
-Only my maintained vscode extensions, `vscode-extensions.rust-lang.rust-analyzer` and mktplcExtRefToFetchArgs.nix‎ is using it now. I modified all of these now.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
