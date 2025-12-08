@@ -1,53 +1,94 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fedifetcher: drop
-Date: Mon, 08 Dec 2025 16:58:56 +0000
-Message-ID: <469036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fedifetcher: drop
+Date: Mon, 08 Dec 2025 16:58:57 +0000
+Message-ID: <469036.patch.254464551c6c@nixpkgs.nixlore.dev>
+In-Reply-To: <469036@nixpkgs.nixlore.dev>
+References: <469036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469036/commits/254464551c6c731a39a091532ad5e8bc14301f2d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fe/fedifetcher/package.nix | 56 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ 2 files changed, 1 insertion(+), 56 deletions(-)
+ delete mode 100644 pkgs/by-name/fe/fedifetcher/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469036
-base-commit: 97c1edbf2b8b4f886f55ae7b07d755c04a16cc1c
+diff --git a/pkgs/by-name/fe/fedifetcher/package.nix b/pkgs/by-name/fe/fedifetcher/package.nix
+deleted file mode 100644
+index 1e35f0b6fe2e..000000000000
+--- a/pkgs/by-name/fe/fedifetcher/package.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  python3,
+-  stdenv,
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "fedifetcher";
+-  version = "7.1.16";
+-  format = "other";
+-
+-  src = fetchFromGitHub {
+-    owner = "nanos";
+-    repo = "FediFetcher";
+-    tag = "v${version}";
+-    hash = "sha256-8eSzXstOOEx+yzwjcSgQfv8c0d+1gsVemzGG/U1TWEo=";
+-  };
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    defusedxml
+-    python-dateutil
+-    requests
+-    xxhash
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -vD find_posts.py $out/bin/fedifetcher
+-
+-    runHook postInstall
+-  '';
+-
+-  checkPhase = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    runHook preCheck
+-
+-    $out/bin/fedifetcher --help>/dev/null
+-
+-    runHook postCheck
+-  '';
+-
+-  meta = {
+-    description = "Tool for Mastodon that automatically fetches missing replies and posts from other fediverse instances";
+-    longDescription = ''
+-      FediFetcher is a tool for Mastodon that automatically fetches missing
+-      replies and posts from other fediverse instances, and adds them to your
+-      own Mastodon instance.
+-    '';
+-    homepage = "https://blog.thms.uk/fedifetcher";
+-    changelog = "https://github.com/nanos/FediFetcher/releases/tag/${src.tag}";
+-    license = lib.licenses.mit;
+-    teams = [ lib.teams.c3d2 ];
+-    mainProgram = "fedifetcher";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 004e883c4353..fa4205b38212 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -571,6 +571,7 @@ mapAliases {
+   fcitx5-skk-qt = throw "'fcitx5-skk-qt' has been renamed to/replaced by 'qt6Packages.fcitx5-skk-qt'"; # Converted to throw 2025-10-27
+   fcitx5-unikey = throw "'fcitx5-unikey' has been renamed to/replaced by 'qt6Packages.fcitx5-unikey'"; # Converted to throw 2025-10-27
+   fcitx5-with-addons = throw "'fcitx5-with-addons' has been renamed to/replaced by 'qt6Packages.fcitx5-with-addons'"; # Converted to throw 2025-10-27
++  fedifetcher = throw "'fedifetcher' has been removed because there is now a similar native feature in Mastodon."; # Added 2025-12-08
+   fennel = throw "'fennel' has been renamed to/replaced by 'luaPackages.fennel'"; # Converted to throw 2025-10-27
+   fetchbower = throw "fetchbower has been removed as bower was removed. It is recommended to migrate to yarn."; # Added 2025-09-17
+   FIL-plugins = throw "'FIL-plugins' has been renamed to/replaced by 'fil-plugins'"; # Converted to throw 2025-10-27
