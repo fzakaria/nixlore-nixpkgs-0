@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 10.1.2 -> 10.1.3
-Date: Mon, 08 Dec 2025 10:10:47 +0000
-Message-ID: <468929.patch.dd387fb26a8c@nixpkgs.nixlore.dev>
-In-Reply-To: <468929@nixpkgs.nixlore.dev>
-References: <468929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfsprogs-plus: correct build inputs
+Date: Mon, 08 Dec 2025 10:13:01 +0000
+Message-ID: <468921.c3626106030@nixpkgs.nixlore.dev>
+In-Reply-To: <468921@nixpkgs.nixlore.dev>
+References: <468921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468929/commits/dd387fb26a8c55e7cc004e183af1e3fafc650298
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468921#issuecomment-3626106030
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 41eb546cff0d..0ba517aa1d67 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -136,11 +136,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils"
-     + lib.optionalString userOnly "-user";
--  version = "10.1.2";
-+  version = "10.1.3";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-nXXzMcGly5tuuP2fZPVj7C6rNGyCLLl/izXNgtPxFHk=";
-+    hash = "sha256-+6p6DXqaHetWlbElkWdG7Cj+DeYnXURU8+O7r4szm1M=";
-   };
- 
-   depsBuildBuild = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468921`
+Commit: [`f4e2bf35a48d6b53c38dfcd20dcdc0446877fc0f`](https://github.com/NixOS/nixpkgs/commit/f4e2bf35a48d6b53c38dfcd20dcdc0446877fc0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4e2bf35a48d6b53c38dfcd20dcdc0446877fc0f..pull/468921/head))
+Merge: [`73ec9dd872bcc9fc94a1328db9e77feae0771dc4`](https://github.com/NixOS/nixpkgs/commit/73ec9dd872bcc9fc94a1328db9e77feae0771dc4)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/20024080270
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- ntfsprogs-plus
+- ntfsprogs-plus.dev
+- ntfsprogs-plus.doc
+- ntfsprogs-plus.man
