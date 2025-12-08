@@ -1,53 +1,38 @@
-From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
+From: "YongDo-Hyun" <froster12@naver.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] projtlauncher: init at 0.0.3
-Date: Mon, 08 Dec 2025 20:01:28 +0000
-Message-ID: <469082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add yongdohyun
+Date: Mon, 08 Dec 2025 20:01:29 +0000
+Message-ID: <469082.patch.496096ddad99@nixpkgs.nixlore.dev>
+In-Reply-To: <469082@nixpkgs.nixlore.dev>
+References: <469082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082/commits/496096ddad993e8f36dda6726c4fe52a11b45f6d
 X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469082
-base-commit: 9489fa47de72f6f0f198f85b049b8c703555d34d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0f38c26aea14..57d99257f6d8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28869,6 +28869,15 @@
+       { fingerprint = "D2A8 A906 ACA7 B6D6 575E 9A2F 3A49 5054 6EA6 9E5C"; }
+     ];
+   };
++  yongdohyun = {
++    name = "Yong Do-Hyun";
++    email = "froster12@naver.com";
++    github = "YongDo-Hyun";
++    githubId = 97219311;
++    keys = [
++      { fingerprint = "FB56 5272 D5AE 8B57 463D A965 E49B 53C9 18C3 39A6"; }
++    ];
++  };
+   yorickvp = {
+     email = "yorickvanpelt@gmail.com";
+     matrix = "@yorickvp:matrix.org";
