@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "monke0192" <monke0192@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-11-24 -> 0-unstable-2025-12-01
-Date: Mon, 08 Dec 2025 20:00:33 +0000
-Message-ID: <468199.c3628780057@nixpkgs.nixlore.dev>
-In-Reply-To: <468199@nixpkgs.nixlore.dev>
-References: <468199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
+Date: Mon, 08 Dec 2025 20:00:38 +0000
+Message-ID: <468536.rc2599953418@nixpkgs.nixlore.dev>
+In-Reply-To: <468536.rc2596497082@nixpkgs.nixlore.dev>
+References: <468536@nixpkgs.nixlore.dev> <468536.rc2596497082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468199#issuecomment-3628780057
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#discussion_r2599953418
+X-GitHub-Login: monke0192
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mBornand wants to merge this PR.
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+> @@ -46,6 +46,13 @@ let
+> [...]
+>    isMultiBuild = multiArch && stdenv.system == "x86_64-linux";
+> +  # What should lib be linked to: lib32 or lib64?
+> +  defaultLib =
+> +    {
+> +      "i686-linux" = "lib32";
+> +      "x86_64-linux" = "lib64";
+> +    }
+> +    .${stdenv.system} or (throw "Please expand list of system with defaultLib for '${stdenv.system}'");
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mBornand is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Though, an `aarch64-linux` system also uses `lib` rather than `lib64`.
