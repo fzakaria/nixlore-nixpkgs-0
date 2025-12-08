@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnet: modernize & make bashless
-Date: Mon, 08 Dec 2025 19:19:23 +0000
-Message-ID: <467210.rc2599833334@nixpkgs.nixlore.dev>
-In-Reply-To: <467210.rc2597080821@nixpkgs.nixlore.dev>
-References: <467210@nixpkgs.nixlore.dev> <467210.rc2597080821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers: drop inactive committers
+Date: Mon, 08 Dec 2025 19:57:19 +0000
+Message-ID: <467259.c3628769278@nixpkgs.nixlore.dev>
+In-Reply-To: <467259@nixpkgs.nixlore.dev>
+References: <467259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467210#discussion_r2599833334
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259#issuecomment-3628769278
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libnet/package.nix b/pkgs/by-name/li/libnet/package.nix
-> @@ -18,12 +19,24 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  strictDeps = true;
-> +  enableParallelBuilding = true;
-> +
-> +  outputs = [
-> +    "out"
-> +    "lib"
+> Can you just leave me on cargo-bolero?
 
-@nikstur any thoughts on this?
+Sure thing, changed your commit to just drop you elsewhere. Thank you!
