@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: 3.37.1 -> 3.38.0
-Date: Mon, 08 Dec 2025 10:53:02 +0000
-Message-ID: <468163.c3626309006@nixpkgs.nixlore.dev>
-In-Reply-To: <468163@nixpkgs.nixlore.dev>
-References: <468163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgrep: 0.1.4 -> 0.1.6
+Date: Mon, 08 Dec 2025 10:53:07 +0000
+Message-ID: <468249.c3626309544@nixpkgs.nixlore.dev>
+In-Reply-To: <468249@nixpkgs.nixlore.dev>
+References: <468249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468163#issuecomment-3626309006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468249#issuecomment-3626309544
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,6 +27,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - blitz
+> - andrewgazelka
 
 :x: Pull Request could not be merged (#305350)
