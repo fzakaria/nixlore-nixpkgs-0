@@ -1,57 +1,57 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {airwin2rack,vaporizer2}: fix compatibility with JUCE 8.0.11
-Date: Mon, 08 Dec 2025 07:08:58 +0000
-Message-ID: <468894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vaporizer2: fix compatibility with JUCE 8.0.11
+Date: Mon, 08 Dec 2025 07:08:59 +0000
+Message-ID: <468894.patch.8ea96eea4e95@nixpkgs.nixlore.dev>
+In-Reply-To: <468894@nixpkgs.nixlore.dev>
+References: <468894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468894/commits/8ea96eea4e958edc71b7d70cdcc5cdd3c4d18e25
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Related https://github.com/NixOS/nixpkgs/pull/467924 #468872
-- Fixes https://github.com/NixOS/nixpkgs/issues/468807
-- Closes https://github.com/NixOS/nixpkgs/pull/468872
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/va/vaporizer2/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/468894
-base-commit: 6a2e72aeab51b6c51d11d162ff8ed8d78f4c8272
+diff --git a/pkgs/by-name/va/vaporizer2/package.nix b/pkgs/by-name/va/vaporizer2/package.nix
+index 3a8fae479d62..b6c4fc02fc3d 100644
+--- a/pkgs/by-name/va/vaporizer2/package.nix
++++ b/pkgs/by-name/va/vaporizer2/package.nix
+@@ -30,6 +30,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  postPatch = ''
++    # LTO needs special setup on Linux
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
++
++    rm -rf clap-juce-extensions
++    ln -s ${finalAttrs.passthru.clapJuceExtensions} clap-juce-extensions
++  '';
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -56,11 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "USE_SYSTEM_JUCE" "ON")
+   ];
+ 
+-  # LTO needs special setup on Linux
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
+-  '';
++  passthru.clapJuceExtensions = fetchFromGitHub {
++    owner = "free-audio";
++    repo = "clap-juce-extensions";
++    rev = "645ed2fd0949d36639e3d63333f26136df6df769";
++    hash = "sha256-Lx88nyEFjPLA5yh8rrqBdyZIxe/j0FgIHoyKcbjuuI4=";
++    fetchSubmodules = true;
++  };
+ 
+   meta = {
+     description = "Wavetable synthesizer";
