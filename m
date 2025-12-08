@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: enable debug info
-Date: Mon, 08 Dec 2025 11:46:18 +0000
-Message-ID: <468786.c3626513291@nixpkgs.nixlore.dev>
-In-Reply-To: <468786@nixpkgs.nixlore.dev>
-References: <468786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobang: 1.9.1 -> 2.3.1
+Date: Mon, 08 Dec 2025 11:48:06 +0000
+Message-ID: <468707.c3626520609@nixpkgs.nixlore.dev>
+In-Reply-To: <468707@nixpkgs.nixlore.dev>
+References: <468707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468786#issuecomment-3626513291
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468707#issuecomment-3626520609
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installed test built locally on x86_64-linux.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468707`
+Commit: `5bf5d152a1274faed8e3dd615e4d569d8ee6461a`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cobang
