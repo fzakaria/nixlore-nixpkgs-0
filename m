@@ -1,32 +1,17 @@
-From: "Oleksandr Usov" <a.s.usov@gmail.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hddtemp: enable strictDeps and structuredAttrs
-Date: Mon, 08 Dec 2025 22:51:21 +0000
-Message-ID: <469112.patch.336c64eb8dca@nixpkgs.nixlore.dev>
-In-Reply-To: <469112@nixpkgs.nixlore.dev>
-References: <469112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.21.0 -> 0.21.3
+Date: Mon, 08 Dec 2025 22:52:42 +0000
+Message-ID: <469090.r3554415659@nixpkgs.nixlore.dev>
+In-Reply-To: <469090@nixpkgs.nixlore.dev>
+References: <469090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469112/commits/336c64eb8dca8f4a09ebf25c42b103b5caa45ab6
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469090#pullrequestreview-3554415659
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hddtemp/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/hd/hddtemp/package.nix b/pkgs/by-name/hd/hddtemp/package.nix
-index 6711d2e88358..7f758b018d26 100644
---- a/pkgs/by-name/hd/hddtemp/package.nix
-+++ b/pkgs/by-name/hd/hddtemp/package.nix
-@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   passthru.tests.nixos = nixosTests.hddtemp;
- 
-   meta = {
+Reviewed-by: otavio <otavio@users.noreply.github.com>
