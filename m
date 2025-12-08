@@ -1,24 +1,24 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy{,Packages}: move into python Packages
-Date: Mon, 08 Dec 2025 14:07:58 +0000
-Message-ID: <468955.rc2598779581@nixpkgs.nixlore.dev>
-In-Reply-To: <468955.patch.167abcccba5a@nixpkgs.nixlore.dev>
-References: <468955@nixpkgs.nixlore.dev> <468955.patch.167abcccba5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] rtl88x2bu: unstable-2025-05-29 -> unstable-2025-12-4
+Date: Mon, 08 Dec 2025 14:08:22 +0000
+Message-ID: <468993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468955#discussion_r2598779581
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1080,7 +1080,54 @@ mapAliases {
->    mono4 = mono6; # Added 2025-08-25
->    mono5 = mono6; # Added 2025-08-25
->    mono-addins = throw "mono-addins has been removed due to its dependency on the removed mono4. Consider alternative frameworks or migrate to newer .NET technologies."; # Added 2025-08-25
-> -  monotoneViz = throw "monotoneViz was removed because it relies on a broken version of graphviz"; # Added 2025-10-19
-> +  monotoneViz = throw "monotoneViz was removed because it relies on a broken version of graphviz"; # added 2025-10-19
-> +  mopidy-bandcamp = mopidy.extensions.mopidy-bandcamp; # added 2025-10-30
+Bot-based backport to `release-25.11`, triggered by a label in #467938.
 
-Please use warnAlias to skip migration phase for them from nothing to warning #466458
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468993
+base-commit: 7b92469de4354ed582468701fce019f3ef1ac937
