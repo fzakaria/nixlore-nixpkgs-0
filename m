@@ -1,17 +1,24 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perfect_dark: 0-unstable-2025-11-23 -> 0-unstable-2025-12-07
-Date: Mon, 08 Dec 2025 13:02:28 +0000
-Message-ID: <468966.c3626853118@nixpkgs.nixlore.dev>
-In-Reply-To: <468966@nixpkgs.nixlore.dev>
-References: <468966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] build(deps): bump actions/create-github-app-token from 2.2.0 to 2.2.1
+Date: Mon, 08 Dec 2025 13:02:36 +0000
+Message-ID: <468972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468966#issuecomment-3626853118
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at upstream's repo, I can see that only bugfixes have been merged since the current version we have.
-I played in a few levels with this build and everything works fine.
-LGTM
+Bot-based backport to `release-25.05`, triggered by a label in #468943.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468972
+base-commit: 9b6d3f4969ed6ce69557a305851cd9d2fba443c4
