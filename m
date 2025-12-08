@@ -1,19 +1,30 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-tui: 0.9.1 -> 0.9.2
-Date: Mon, 08 Dec 2025 07:13:09 +0000
-Message-ID: <468889.r3550437450@nixpkgs.nixlore.dev>
-In-Reply-To: <468889@nixpkgs.nixlore.dev>
-References: <468889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2025-12-07
+Date: Mon, 08 Dec 2025 07:13:40 +0000
+Message-ID: <468847.c3625340788@nixpkgs.nixlore.dev>
+In-Reply-To: <468847@nixpkgs.nixlore.dev>
+References: <468847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468889#pullrequestreview-3550437450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468847#issuecomment-3625340788
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 468847`
+Commit: `5be06943a341bbc3d14426f30c976bde9d068a3d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- yaziPlugins.mediainfo
+- yaziPlugins.recycle-bin
+- yaziPlugins.restore
+- yaziPlugins.starship
