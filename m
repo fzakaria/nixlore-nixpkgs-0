@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.108.0 -> 0.109.1
-Date: Mon, 08 Dec 2025 18:07:28 +0000
-Message-ID: <467152.c3628362976@nixpkgs.nixlore.dev>
-In-Reply-To: <467152@nixpkgs.nixlore.dev>
-References: <467152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnet: modernize & make bashless
+Date: Mon, 08 Dec 2025 18:21:09 +0000
+Message-ID: <467210.c3628417156@nixpkgs.nixlore.dev>
+In-Reply-To: <467210@nixpkgs.nixlore.dev>
+References: <467210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467152#issuecomment-3628362976
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467210#issuecomment-3628417156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6145
+Than I spotted that incorrect or maybe I remember looking at the darwin log, I am not sure anymore.
