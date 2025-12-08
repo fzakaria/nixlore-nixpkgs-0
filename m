@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postfix: 3.10.6 -> 3.10.7
-Date: Mon, 08 Dec 2025 05:31:34 +0000
-Message-ID: <468489.c3625009044@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 05:31:50 +0000
+Message-ID: <468489.c3625009501@nixpkgs.nixlore.dev>
 In-Reply-To: <468489@nixpkgs.nixlore.dev>
 References: <468489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468489#issuecomment-3625009044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468489#issuecomment-3625009501
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-468489-to-release-25.05 origin/release-25.05
-cd .worktree/backport-468489-to-release-25.05
-git switch --create backport-468489-to-release-25.05
-git cherry-pick -x 3e92bfe0ff9a1215a76e4ad097c57c203fcd26ee
-```
+Successfully created backport PR for `release-25.11`:
+- #468881
