@@ -1,17 +1,27 @@
-From: "Naora" <Naora@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dream-html: 3.11.1 -> 3.11.2
-Date: Mon, 08 Dec 2025 15:36:18 +0000
-Message-ID: <468160.r3552673412@nixpkgs.nixlore.dev>
-In-Reply-To: <468160@nixpkgs.nixlore.dev>
-References: <468160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libgdstk,python3Packages.gdstk}: init at 0.9.61
+Date: Mon, 08 Dec 2025 15:38:30 +0000
+Message-ID: <468224.rc2599095506@nixpkgs.nixlore.dev>
+In-Reply-To: <468224.rc2597458821@nixpkgs.nixlore.dev>
+References: <468224@nixpkgs.nixlore.dev> <468224.rc2597458821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468160#pullrequestreview-3552673412
-X-GitHub-Login: Naora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468224#discussion_r2599095506
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libgdstk/package.nix b/pkgs/by-name/li/libgdstk/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "C++/Python library for creation and manipulation of GDSII and OASIS files";
+> +    homepage = "https://github.com/heitzmann/gdstk";
+> +    changelog = "https://github.com/heitzmann/gdstk/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+> +    license = lib.licenses.boost;
+> +    maintainers = with lib.maintainers; [ eljamm ];
 
-Reviewed-by: Naora <Naora@users.noreply.github.com>
+It's here: https://github.com/NixOS/nixpkgs/pull/469018
