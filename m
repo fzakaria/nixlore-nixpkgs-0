@@ -1,64 +1,35 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL_compat: 1.2.70 -> 1.2.72
-Date: Mon, 08 Dec 2025 09:44:57 +0000
-Message-ID: <467531.c3625976487@nixpkgs.nixlore.dev>
+Date: Mon, 08 Dec 2025 09:47:20 +0000
+Message-ID: <467531.c3625985916@nixpkgs.nixlore.dev>
 In-Reply-To: <467531@nixpkgs.nixlore.dev>
 References: <467531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467531#issuecomment-3625976487
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467531#issuecomment-3625985916
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+dosbox> clang++ -DHAVE_CONFIG_H -I. -I..  -I../include -I/SDL -I/nix/store/y09nm8hxq5kw2fz57r6ylib9rgjnrpps-SDL_compat-1.2.72/include/SDL -I/nix/store/y09nm8hxq5kw2fz57r6ylib9rgjnrpps-SDL_compat-1.2.72/include/SDL -I/nix/store/cp50z0j8jfrglfi6nanw0362cldbl5m8-SDL_net-1.2.8-
+unstable-2025-04-21/include/SDL -I/nix/store/gfb1a0ydvbfvbn0q4jsfyy0qyi6pa19p-SDL_sound-1.0.3/include/SDL -D_THREAD_SAFE  -g -O2 -mno-ms-bitfields  -c -o dosbox.o dosbox.cpp
+dosbox> clang++  -g -O2 -mno-ms-bitfields    -o dosbox dosbox.o  cpu/libcpu.a debug/libdebug.a dos/libdos.a fpu/libfpu.a  hardware/libhardware.a gui/libgui.a ints/libints.a misc/libmisc.a shell/libshell.a hardware/mame/libmame.a hardware/serialport/libserial.a libs/gui_tk/l
+ibgui_tk.a -lSDL_sound  -L/nix/store/y09nm8hxq5kw2fz57r6ylib9rgjnrpps-SDL_compat-1.2.72/lib -lSDLmain -lSDL -Wl,-framework,Cocoa -L/nix/store/y09nm8hxq5kw2fz57r6ylib9rgjnrpps-SDL_compat-1.2.72/lib -L/nix/store/y09nm8hxq5kw2fz57r6ylib9rgjnrpps-SDL_compat-1.2.72/lib -L/nix/st
+ore/cp50z0j8jfrglfi6nanw0362cldbl5m8-SDL_net-1.2.8-unstable-2025-04-21/lib -L/nix/store/gfb1a0ydvbfvbn0q4jsfyy0qyi6pa19p-SDL_sound-1.0.3/lib -lpng -lz -lSDL_net -framework OpenGL -framework CoreMIDI -framework AudioUnit -framework AudioToolbox
+dosbox> ld: warning: ignoring file debug/libdebug.a, building for macOS-arm64 but attempting to link with file built for macOS-arm64
+dosbox> ld: warning: ignoring file fpu/libfpu.a, building for macOS-arm64 but attempting to link with file built for macOS-arm64
+dosbox> ld: warning: ignoring file libs/gui_tk/libgui_tk.a, building for macOS-arm64 but attempting to link with file built for macOS-arm64
+dosbox> ld: warning: ignoring file hardware/libhardware.a, building for macOS-arm64 but attempting to link with file built for macOS-arm64
+dosbox> ld: warning: ignoring file dos/libdos.a, building for macOS-arm64 but attempting to link with file built for macOS-arm64
+dosbox> ld: warning: ignoring file misc/libmisc.a, building for macOS-arm64 but attempting to link with file built for macOS-arm64
+dosbox> ld: warning: ignoring file hardware/mame/libmame.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
+dosbox> ld: warning: ignoring file hardware/serialport/libserial.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
+dosbox> ld: warning: ignoring file cpu/libcpu.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
+dosbox> ld: warning: ignoring file ints/libints.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
+dosbox> ld: warning: ignoring file shell/libshell.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
+dosbox> ld: warning: ignoring file gui/libgui.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 467531 --package SDL.tests --package SDL`
-Commit: `e14841b8100af8364367673aa7e8d1c9e9397d03`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- SDL.tests.dosbox
-
-  :white_check_mark: 8 packages built:
-
-- SDL
-- SDL.tests.SDL_image
-- SDL.tests.SDL_image.dev (SDL.tests.SDL_image.dev.dev)
-- SDL.tests.SDL_mixer
-- SDL.tests.SDL_mixer.dev (SDL.tests.SDL_mixer.dev.dev)
-- SDL.tests.SDL_sound
-- SDL.tests.SDL_ttf
-- SDL.tests.pkg-config
-
----
-
-Error logs: `aarch64-darwin`
-
-SDL.tests.dosbox
-<pre>      DOSBOX_Init() in dosbox.o
-  &quot;Property::Set_values(char const* const*)&quot;, referenced from:
-      DOSBOX_Init() in dosbox.o
-  &quot;Property::Set_help(std::__1::basic_string&lt;char, std::__1::char_traits&lt;char&gt;, std::__1::allocator&lt;char&gt;&gt; const&amp;)&quot;, referenced from:
-      DOSBOX_Init() in dosbox.o
-  &quot;Section_prop::Get_string(std::__1::basic_string&lt;char, std::__1::char_traits&lt;char&gt;, std::__1::allocator&lt;char&gt;&gt; const&amp;) const&quot;, referenced from:
-      DOSBOX_RealInit(Section*) in dosbox.o
-  &quot;_cpudecoder&quot;, referenced from:
-      Normal_Loop() in dosbox.o
-  &quot;_int10&quot;, referenced from:
-      DOSBOX_RealInit(Section*) in dosbox.o
-ld: symbol(s) not found for architecture arm64
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[3]: *** [Makefile:411: dosbox] Error 1
-make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-13610-163357033/dosbox-0.74-3/src&#x27;
-make[2]: *** [Makefile:448: all-recursive] Error 1
-make[2]: Leaving directory &#x27;/nix/var/nix/builds/nix-13610-163357033/dosbox-0.74-3/src&#x27;
-make[1]: *** [Makefile:383: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-13610-163357033/dosbox-0.74-3&#x27;
-make: *** [Makefile:324: all] Error 2</pre>
+The dosbox failure doesn't seem related to the SDL bump, i'll just go ahead and merge
