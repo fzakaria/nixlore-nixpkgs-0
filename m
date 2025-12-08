@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "oliverpool" <oliverpool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.12.3 -> 0.9.13.0
-Date: Mon, 08 Dec 2025 16:25:53 +0000
-Message-ID: <467774.merged.1765211153@nixpkgs.nixlore.dev>
-In-Reply-To: <467774@nixpkgs.nixlore.dev>
-References: <467774@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.tpm2: cannot use TPM for ssh login /var/lib/tpm2-tss/keystore/policy not found
+Date: Mon, 08 Dec 2025 17:23:43 +0000
+Message-ID: <468033.c3628155558@nixpkgs.nixlore.dev>
+In-Reply-To: <468033@nixpkgs.nixlore.dev>
+References: <468033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467774
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468033#issuecomment-3628155558
+X-GitHub-Login: oliverpool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e12aa6ced07663b07346489c4dcb443887b5534.
+~Maybe related to #440251 ? (I am affected as well)~
