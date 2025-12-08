@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.asusrouter: 1.21.0 -> 1.21.1
-Date: Mon, 08 Dec 2025 23:34:47 +0000
-Message-ID: <469119.patch.fa01919c6183@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.hueble: 1.0.8 -> 2.1.0
+Date: Mon, 08 Dec 2025 23:34:48 +0000
+Message-ID: <469119.patch.6ec00582e916@nixpkgs.nixlore.dev>
 In-Reply-To: <469119@nixpkgs.nixlore.dev>
 References: <469119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469119/commits/fa01919c61832be176a088f2239d53238e44a88a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469119/commits/6ec00582e9164b041758cb03d347ef15495cdb3c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Vaskivskyi/asusrouter/releases/tag/1.21.1
+https://github.com/flip-dots/HueBLE/blob/v2.1.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/asusrouter/default.nix | 4 ++--
+ pkgs/development/python-modules/hueble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asusrouter/default.nix b/pkgs/development/python-modules/asusrouter/default.nix
-index 85344c68253c..fffac4b05163 100644
---- a/pkgs/development/python-modules/asusrouter/default.nix
-+++ b/pkgs/development/python-modules/asusrouter/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/hueble/default.nix b/pkgs/development/python-modules/hueble/default.nix
+index 5cc3e17bc98f..f21782994f9f 100644
+--- a/pkgs/development/python-modules/hueble/default.nix
++++ b/pkgs/development/python-modules/hueble/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "asusrouter";
--  version = "1.21.0";
-+  version = "1.21.1";
+   pname = "hueble";
+-  version = "1.0.8";
++  version = "2.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Vaskivskyi";
-     repo = "asusrouter";
-     tag = version;
--    hash = "sha256-SMQ1jEEMRngl0idWXi7R7KinxR9NnH39vB/itVi7A4A=";
-+    hash = "sha256-y7qJOwKPbVadaiOPyQ7JSrZeOgMDlurONLSvDLauuLI=";
+     owner = "flip-dots";
+     repo = "HueBLE";
+     tag = "v${version}";
+-    hash = "sha256-4/NB9dPidsvWXb+H5cK7STfdTfnRgh2W0l2bBCLq/ks=";
++    hash = "sha256-1KDKfmP7fNe66ZMHbOsNvnikkm1/AGQPBKTh7h9ku6Y=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
