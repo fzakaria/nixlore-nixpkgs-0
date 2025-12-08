@@ -1,19 +1,19 @@
-From: "ProggerX" <ProggerX@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 2cha: init at 0.6.2
-Date: Mon, 08 Dec 2025 17:35:26 +0000
-Message-ID: <469043.r3553256019@nixpkgs.nixlore.dev>
-In-Reply-To: <469043@nixpkgs.nixlore.dev>
-References: <469043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: Add tarball fetcher URL check patch
+Date: Mon, 08 Dec 2025 17:36:16 +0000
+Message-ID: <469049.c3628205635@nixpkgs.nixlore.dev>
+In-Reply-To: <469049@nixpkgs.nixlore.dev>
+References: <469049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469043#pullrequestreview-3553256019
-X-GitHub-Login: ProggerX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469049#issuecomment-3628205635
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@vcunat from https://github.com/NixOS/nixpkgs/pull/468208#issuecomment-3626314109: I'm having trouble reproducing this on both Linux and the nix-community builder. Maybe you can take a look?
 
-LGTM
+If this doesn't work we might need to revert the appendPatches and wait until 2.31.3, or revert https://github.com/NixOS/nix/commit/196c21c5a0e2f9b3149689ea36789cf0478d893a
 
-Reviewed-by: ProggerX <ProggerX@users.noreply.github.com>
+cc @xokdvium from Matrix
