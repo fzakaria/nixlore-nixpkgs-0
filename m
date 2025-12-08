@@ -1,32 +1,28 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macism: init at 3.0.10
-Date: Mon, 08 Dec 2025 01:59:43 +0000
-Message-ID: <468384.rc2596825303@nixpkgs.nixlore.dev>
-In-Reply-To: <468384.patch.6599d452af10@nixpkgs.nixlore.dev>
-References: <468384@nixpkgs.nixlore.dev> <468384.patch.6599d452af10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-11-29 -> 0.2.0-nightly-2025-12-06
+Date: Mon, 08 Dec 2025 02:00:28 +0000
+Message-ID: <468319.c3624162512@nixpkgs.nixlore.dev>
+In-Reply-To: <468319@nixpkgs.nixlore.dev>
+References: <468319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468384#discussion_r2596825303
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468319#issuecomment-3624162512
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/macism/package.nix b/pkgs/by-name/ma/macism/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "macism";
-> +  version = "3.0.10";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "laishulu";
-> +    repo = "macism";
-> +    rev = "v${finalAttrs.version}";
+@normalcea wants to merge this PR.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
-One more thing I didn't catch the first time around, sorry. After that it should be everything.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: normalcea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: normalcea is a maintainer of all touched packages.
 
-https://github.com/NixOS/nixpkgs/blob/b7da1723356bf97098dc5fd2e86d9a4db43cddaa/doc/build-helpers/fetchers.chapter.md?plain=1#L770-L771
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
