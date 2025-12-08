@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2025-12-07
-Date: Mon, 08 Dec 2025 07:09:47 +0000
-Message-ID: <468847.r3550426133@nixpkgs.nixlore.dev>
-In-Reply-To: <468847@nixpkgs.nixlore.dev>
-References: <468847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-tui: 0.9.1 -> 0.9.2
+Date: Mon, 08 Dec 2025 07:09:57 +0000
+Message-ID: <468889.r3550426552@nixpkgs.nixlore.dev>
+In-Reply-To: <468889@nixpkgs.nixlore.dev>
+References: <468889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468847#pullrequestreview-3550426133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468889#pullrequestreview-3550426552
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
