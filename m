@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kulala-fmt: 1.4.0 -> 2.11.0
-Date: Mon, 08 Dec 2025 05:29:00 +0000
-Message-ID: <468879.patch.483b37eed80b@nixpkgs.nixlore.dev>
-In-Reply-To: <468879@nixpkgs.nixlore.dev>
-References: <468879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] samba: 4.22.5 -> 4.22.6
+Date: Mon, 08 Dec 2025 05:31:49 +0000
+Message-ID: <468880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468879/commits/483b37eed80bc355803e5a643f7e239f597ea2e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kulala-fmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468515.
 
-diff --git a/pkgs/by-name/ku/kulala-fmt/package.nix b/pkgs/by-name/ku/kulala-fmt/package.nix
-index 1644e7900e98..7d2d939bd780 100644
---- a/pkgs/by-name/ku/kulala-fmt/package.nix
-+++ b/pkgs/by-name/ku/kulala-fmt/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kulala-fmt";
--  version = "1.4.0";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "mistweaverco";
-     repo = "kulala-fmt";
-     rev = "v${version}";
--    hash = "sha256-yq7DMrt+g5wM/tynI7Cf6MBJs/d+fP3IppndKnTJMTw=";
-+    hash = "sha256-cjZaE0iz/Km9bJA58HP9MoZRUFEHs7af1vJttK6wUIY=";
-   };
- 
--  vendorHash = "sha256-GazDEm/qv0nh8vYT+Tf0n4QDGHlcYtbMIj5rlZBvpKo=";
-+  vendorHash = null;
- 
-   env.CGO_ENABLED = 0;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468880
+base-commit: 87fa37f7bb685f6888fa6f1dcd8066184a38b755
