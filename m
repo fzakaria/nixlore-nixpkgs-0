@@ -1,48 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dnscontrol: 4.27.1 -> 4.28.2
-Date: Mon, 08 Dec 2025 23:10:07 +0000
-Message-ID: <469113.c3629412478@nixpkgs.nixlore.dev>
-In-Reply-To: <469113@nixpkgs.nixlore.dev>
-References: <469113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.image-occlusion-enhanced: init at version 1.4.0
+Date: Mon, 08 Dec 2025 23:11:14 +0000
+Message-ID: <469111.c3629415804@nixpkgs.nixlore.dev>
+In-Reply-To: <469111@nixpkgs.nixlore.dev>
+References: <469111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469113#issuecomment-3629412478
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469111#issuecomment-3629415804
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Noted, I saw that in `CONTRIBUTING.md` but it slipped my mind. Would have saved me a lot of headaches...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469113`
-Commit: `6f6acf3de9c4e9bb8fb6f1716b450c08934ec474`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dnscontrol
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dnscontrol
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dnscontrol
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dnscontrol
+Also, please ignore the fact that I accidentally closed the PR (again) while trying to change the branch of my commits. Not sure if that would have sent a notification, so just letting you know.
