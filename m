@@ -1,15 +1,15 @@
-From: "dastarruer" <dastarruer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ankiAddons.image-occlusion-enhanced: init at version 1.4.0
-Date: Mon, 08 Dec 2025 23:06:01 +0000
-Message-ID: <469111.closed.1765235161@nixpkgs.nixlore.dev>
-In-Reply-To: <469111@nixpkgs.nixlore.dev>
-References: <469111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.21.0 -> 0.21.3
+Date: Mon, 08 Dec 2025 23:07:29 +0000
+Message-ID: <469090.merged.1765235249@nixpkgs.nixlore.dev>
+In-Reply-To: <469090@nixpkgs.nixlore.dev>
+References: <469090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469111
-X-GitHub-Login: dastarruer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c0c4f3c7602ca9cb918eb38be4bf56c8afe21d38.
