@@ -1,56 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Firefox: 145.0.2 -> 146.0; 140.5.0esr -> 140.6.0esr
-Date: Mon, 08 Dec 2025 14:42:00 +0000
-Message-ID: <469009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] firefox-unwrapped: 145.0.2 -> 146.0
+Date: Mon, 08 Dec 2025 14:42:01 +0000
+Message-ID: <469009.patch.847ff5389d37@nixpkgs.nixlore.dev>
+In-Reply-To: <469009@nixpkgs.nixlore.dev>
+References: <469009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469009/commits/847ff5389d379ce6f7639371ad3d6a07ef1c30bc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.firefox.com/en-US/firefox/146.0/releasenotes/
-https://www.firefox.com/en-US/firefox/140.6.0/releasenotes/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469009
-base-commit: 126aad46a421d6e663a3941261def661d64593e3
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index f7598deeab82..70053aff19b0 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "145.0.2";
++  version = "146.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "99d28daf7054c80bc521c8b73d1cf5c1beb77ac9b66904fdbb5890f89ddf5b12a2715deaf867ed86a4806cf4f44952f7bcceb38cc5f2faf9290b0a07be823418";
++    sha512 = "db6664310cdcdede832b29dea533b345a3ac86f9df7813118d44b1ec2c4a32e4de2b6e98044385ca6f6026eb3a9994c486a1ddb8b6f4ae7589ed46b122c05630";
+   };
+ 
+   meta = {
