@@ -1,39 +1,58 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dsniff: fix build
-Date: Mon, 08 Dec 2025 05:22:59 +0000
-Message-ID: <468876.patch.41e32d68e0bc@nixpkgs.nixlore.dev>
-In-Reply-To: <468876@nixpkgs.nixlore.dev>
-References: <468876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-12-07
+Date: Mon, 08 Dec 2025 05:25:03 +0000
+Message-ID: <468873.c3624990626@nixpkgs.nixlore.dev>
+In-Reply-To: <468873@nixpkgs.nixlore.dev>
+References: <468873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468876/commits/41e32d68e0bc0fc998dc074b59ee81003aa1b441
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468873#issuecomment-3624990626
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libnet was split into multiple outputs
----
- pkgs/by-name/ds/dsniff/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+The update script failed to execute. Was I using it incorrectly? So, I manually executed the update.
 
-diff --git a/pkgs/by-name/ds/dsniff/package.nix b/pkgs/by-name/ds/dsniff/package.nix
-index a37d81216eaf..3a5f373b14d6 100644
---- a/pkgs/by-name/ds/dsniff/package.nix
-+++ b/pkgs/by-name/ds/dsniff/package.nix
-@@ -53,9 +53,13 @@ let
-       done
-     '';
-   };
-+  libnet' = libnet.overrideAttrs { dontDisableStatic = true; };
-   net = symlinkJoin {
--    inherit (libnet) name;
--    paths = [ (libnet.overrideAttrs { dontDisableStatic = true; }) ];
-+    inherit (libnet') name;
-+    paths = [
-+      (lib.getLib libnet')
-+      (lib.getDev libnet')
-+    ];
-     postBuild = ''
-       # prevent dynamic linking, now that we have a static library
-       rm $out/lib/*.so*
+  flake error
+```
+error:
+       … in the left operand of the update (//) operator
+         at /nix/store/6xiirw87j5l8n6da4ijibw90r8v1b7zh-nix-prefetch-0.4.1/lib/nix-prefetch/prelude.nix:3:46:
+            2|
+            3| let prelude = with prelude; import ./lib.nix // {
+             |                                              ^
+            4|   fetcher = if orig.fetcher == null || elem orig.fetcher.type [ "file" "attr" ]
+
+       … while calling the 'import' builtin
+         at /nix/store/6xiirw87j5l8n6da4ijibw90r8v1b7zh-nix-prefetch-0.4.1/lib/nix-prefetch/prelude.nix:3:29:
+            2|
+            3| let prelude = with prelude; import ./lib.nix // {
+             |                             ^
+            4|   fetcher = if orig.fetcher == null || elem orig.fetcher.type [ "file" "attr" ]
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: experimental Nix feature 'flakes' is disabled; add '--extra-experimental-features flakes' to enable it
+```
+  fix flake error
+```
+error:
+       … while calling the 'zipAttrsWith' builtin
+         at /nix/store/cd6v80pj9h7r2prxx9a71y92zq88p1xx-source/lib/attrsets.nix:1701:5:
+         1700|     in
+         1701|     f [ ] [ rhs lhs ];
+             |     ^
+         1702|
+
+       … while evaluating a branch condition
+         at /nix/store/cd6v80pj9h7r2prxx9a71y92zq88p1xx-source/lib/attrsets.nix:1478:29:
+         1477|   */
+         1478|   optionalAttrs = cond: as: if cond then as else { };
+             |                             ^
+         1479|
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: expected a set but found a function: «lambda extendsWithExclusion @ /nix/store/cd6v80pj9h7r2prxx9a71y92zq88p1xx-source/lib/customisation.nix:846:30»
+```
