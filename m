@@ -1,24 +1,119 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] xyce: 7.9 -> 7.10
-Date: Mon, 08 Dec 2025 01:55:42 +0000
-Message-ID: <468848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xyce: 7.9 -> 7.10
+Date: Mon, 08 Dec 2025 01:55:43 +0000
+Message-ID: <468848.patch.329f712d5c26@nixpkgs.nixlore.dev>
+In-Reply-To: <468848@nixpkgs.nixlore.dev>
+References: <468848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468848/commits/329f712d5c26d3f303f7f799439c727081ddaecc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468110.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 12140ab330d1ec572d88450af09540599779953f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/468848
-base-commit: 79d63ae6033cd89ef2112d1d715c5bc081bcd625
+ pkgs/by-name/xy/xyce/package.nix | 35 ++++++++++++--------------------
+ 1 file changed, 13 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/by-name/xy/xyce/package.nix b/pkgs/by-name/xy/xyce/package.nix
+index 56fa6243fdeb..b8eba42a7ccf 100644
+--- a/pkgs/by-name/xy/xyce/package.nix
++++ b/pkgs/by-name/xy/xyce/package.nix
+@@ -3,10 +3,9 @@
+   fetchFromGitHub,
+   fetchgit,
+   lib,
+-  autoconf,
+-  automake,
+   bison,
+   blas,
++  cmake,
+   flex,
+   fftw,
+   gfortran,
+@@ -31,21 +30,23 @@
+ assert withMPI -> trilinos.withMPI;
+ 
+ let
+-  version = "7.9.0";
++  version = "7.10.0";
+ 
+   # using fetchurl or fetchFromGitHub doesn't include the manuals
+   # due to .gitattributes files
+   xyce_src = fetchgit {
++    name = "Xyce";
+     url = "https://github.com/Xyce/Xyce.git";
+     rev = "Release-${version}";
+-    sha256 = "sha256-m8tHQYBs0hjepTDswrDJFRCPY941Ew98gYRPuQMdKZA=";
++    hash = "sha256-8cvglBCykZVQk3BD7VE3riXfJ0PAEBwsoloqUsrMlBc=";
+   };
+ 
+   regression_src = fetchFromGitHub {
++    name = "Xyce_Regression";
+     owner = "Xyce";
+     repo = "Xyce_Regression";
+     rev = "Release-${version}";
+-    sha256 = "sha256-7Jvt2LUw2C201pMp9CHnhOwMzxU7imfrRKCb3wu3Okk=";
++    hash = "sha256-aA/4UpzSb+EeJ1RVkVwSKiNh7BDcLHxNDnKXZmnCBmI=";
+   };
+ in
+ 
+@@ -60,27 +61,15 @@ stdenv.mkDerivation rec {
+ 
+   sourceRoot = xyce_src.name;
+ 
+-  preConfigure = "./bootstrap";
+-
+-  configureFlags = [
+-    "CXXFLAGS=-O3"
+-    "--enable-xyce-shareable"
+-    "--enable-shared"
+-    "--enable-stokhos"
+-    "--enable-amesos2"
+-  ]
+-  ++ lib.optionals withMPI [
+-    "--enable-mpi"
+-    "CXX=mpicxx"
+-    "CC=mpicc"
+-    "F77=mpif77"
++  cmakeFlags = lib.optionals withMPI [
++    "-DCMAKE_C_COMPILER=mpicc"
++    "-DCMAKE_CXX_COMPILER=mpicxx"
+   ];
+ 
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [
+-    autoconf
+-    automake
++    cmake
+     gfortran
+     libtool_2
+   ]
+@@ -145,7 +134,7 @@ stdenv.mkDerivation rec {
+   checkPhase = ''
+     XYCE_BINARY="$(pwd)/src/Xyce"
+     EXECSTRING="${lib.optionalString withMPI "mpirun -np 2 "}$XYCE_BINARY"
+-    TEST_ROOT="$(pwd)/../${regression_src.name}"
++    TEST_ROOT="$(pwd)/../../${regression_src.name}"
+ 
+     # Honor the TMP variable
+     sed -i -E 's|/tmp|\$TMP|' $TEST_ROOT/TestScripts/suggestXyceTagList.sh
+@@ -171,6 +160,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = lib.optionalString enableDocs ''
++    pushd ../../${xyce_src.name}
+     local docFiles=("doc/Users_Guide/Xyce_UG"
+       "doc/Reference_Guide/Xyce_RG"
+       "doc/Release_Notes/Release_Notes_${lib.versions.majorMinor version}/Release_Notes_${lib.versions.majorMinor version}")
+@@ -192,6 +182,7 @@ stdenv.mkDerivation rec {
+       install -t $doc/share/doc/${pname}-${version}/ $(basename $d.pdf)
+       popd
+     done
++    popd
+   '';
+ 
+   meta = with lib; {
