@@ -1,46 +1,51 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] khal: patch to fix calendar popup
-Date: Mon, 08 Dec 2025 09:34:59 +0000
-Message-ID: <468924.patch.2c52db667251@nixpkgs.nixlore.dev>
-In-Reply-To: <468924@nixpkgs.nixlore.dev>
-References: <468924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stc-cli: add -version
+Date: Mon, 08 Dec 2025 09:36:49 +0000
+Message-ID: <468909.c3625943087@nixpkgs.nixlore.dev>
+In-Reply-To: <468909@nixpkgs.nixlore.dev>
+References: <468909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468924/commits/2c52db6672518c74b425da5de0204c4ff7a42dd0
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468909#issuecomment-3625943087
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kh/khal/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
-index 2ca0858819ec..fbd8fb683b24 100644
---- a/pkgs/by-name/kh/khal/package.nix
-+++ b/pkgs/by-name/kh/khal/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   glibcLocales,
-   installShellFiles,
-   python3Packages,
-@@ -20,6 +21,15 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-pbBdScyYQMdT2NjCk2dKPkR75Zcizzco2IkXpHkgPR8=";
-   };
- 
-+  patches = [
-+    # https://github.com/pimutils/khal/pull/1418/
-+    (fetchpatch {
-+      name = "fix_calendar_popup";
-+      url = "https://github.com/pimutils/khal/commit/3fadf020bb65c9c95bba46b5d3695c2565cceacd.patch";
-+      hash = "sha256-KhqP0RLLOXm1d/4rCVAb5f7v0q7N0/U2iM23+TcnJhY=";
-+    })
-+  ];
-+
-   build-system = with python3Packages; [
-     setuptools
-     setuptools-scm
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468909`
+Commit: [`34dd0d96a591e5950c53dd1320dfe3d64e635042`](https://github.com/NixOS/nixpkgs/commit/34dd0d96a591e5950c53dd1320dfe3d64e635042) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34dd0d96a591e5950c53dd1320dfe3d64e635042..pull/468909/head))
+Merge: [`35966d44fc9aff987148015260a2d27f26d1d64c`](https://github.com/NixOS/nixpkgs/commit/35966d44fc9aff987148015260a2d27f26d1d64c)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20023150021
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stc-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stc-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stc-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stc-cli
