@@ -1,19 +1,16 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchpijul: add mirror support
-Date: Mon, 08 Dec 2025 14:00:11 +0000
-Message-ID: <467890.c3627080118@nixpkgs.nixlore.dev>
-In-Reply-To: <467890@nixpkgs.nixlore.dev>
-References: <467890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rtl88x2bu: unstable-2025-05-29 -> unstable-2025-12-4
+Date: Mon, 08 Dec 2025 14:08:23 +0000
+Message-ID: <467938.c3627112609@nixpkgs.nixlore.dev>
+In-Reply-To: <467938@nixpkgs.nixlore.dev>
+References: <467938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467890#issuecomment-3627080118
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467938#issuecomment-3627112609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am pretty leery of mirror support in general. I've never seen a proposal about how to validate it as a code reviewer.
-
-That was kind of the idea… to kick off a tricky ball. The `curl` in `fetchZip` does `urls` but I don’t agree with this API as you can provide an empty list. `url` + `mirrors` works as a non-empty list when combined while expressing what the canonical repository is.
-
-@philiptaron
+Successfully created backport PR for `release-25.11`:
+- #468993
