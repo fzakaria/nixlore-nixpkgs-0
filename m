@@ -1,55 +1,65 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocket-id: 1.15.0 -> 1.16.0
-Date: Mon, 08 Dec 2025 15:34:09 +0000
-Message-ID: <469017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-id: 1.15.0 -> 1.16.0
+Date: Mon, 08 Dec 2025 15:34:10 +0000
+Message-ID: <469017.patch.0cfe8126098d@nixpkgs.nixlore.dev>
+In-Reply-To: <469017@nixpkgs.nixlore.dev>
+References: <469017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469017/commits/0cfe8126098df001e7ac16a196a499991a9c4a81
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/pocket-id/pocket-id/releases/tag/v1.16.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/po/pocket-id/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469017
-base-commit: 33849bdfbe445a4455d05c6dff70cb359988b864
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index f51345721410..59d1cc2223f8 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -11,18 +11,18 @@
+ 
+ buildGo125Module (finalAttrs: {
+   pname = "pocket-id";
+-  version = "1.15.0";
++  version = "1.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pocket-id";
+     repo = "pocket-id";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mnmBwQ79sScTPM4Gh9g0x/QTmqm1TgxaOkww+bvs1b4=";
++    hash = "sha256-2tGd/gl0Pm5b5GfkTsChvZoWov4dwljwqDcitX5NKCY=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
+ 
+-  vendorHash = "sha256-CmhPURPNwcpmD9shLrQPVKFGBirEMjq0Z4lmgMCpxS8=";
++  vendorHash = "sha256-ttbiuYRWbn8KRZtg499R4NF/E9+B+fOylxZcMwNg69M=";
+ 
+   env.CGO_ENABLED = 0;
+   ldflags = [
+@@ -34,6 +34,11 @@ buildGo125Module (finalAttrs: {
+     cp -r ${finalAttrs.frontend}/lib/pocket-id-frontend/dist frontend/dist
+   '';
+ 
++  checkFlags = [
++    # requires networking
++    "-skip=TestOidcService_downloadAndSaveLogoFromURL"
++  ];
++
+   preFixup = ''
+     mv $out/bin/cmd $out/bin/pocket-id
+   '';
+@@ -49,7 +54,7 @@ buildGo125Module (finalAttrs: {
+     pnpmDeps = pnpm_10.fetchDeps {
+       inherit (finalAttrs) pname version src;
+       fetcherVersion = 1;
+-      hash = "sha256-/e1zBHdy3exqbMvlv0Jth7vpJd7DDnWXGfMV+Cdr56I=";
++      hash = "sha256-drXGcUHP7J7keGra7/x1tr9Pfh/wjzmtUE1yAybYXLQ=";
+     };
+ 
+     env.BUILD_OUTPUT_PATH = "dist";
