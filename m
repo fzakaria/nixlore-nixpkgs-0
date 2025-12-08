@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-tui: 0.9.1 -> 0.9.2
-Date: Mon, 08 Dec 2025 07:17:43 +0000
-Message-ID: <468889.c3625351589@nixpkgs.nixlore.dev>
-In-Reply-To: <468889@nixpkgs.nixlore.dev>
-References: <468889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2025-12-07
+Date: Mon, 08 Dec 2025 07:17:44 +0000
+Message-ID: <468847.c3625351627@nixpkgs.nixlore.dev>
+In-Reply-To: <468847@nixpkgs.nixlore.dev>
+References: <468847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468889#issuecomment-3625351589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468847#issuecomment-3625351627
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by a committer.
   - :white_large_square: Opened by r-ryantm.
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
