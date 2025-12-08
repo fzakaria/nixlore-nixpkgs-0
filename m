@@ -1,22 +1,32 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dream-html: 3.11.1 -> 3.11.2
-Date: Mon, 08 Dec 2025 10:48:53 +0000
-Message-ID: <468160.rc2598082796@nixpkgs.nixlore.dev>
-In-Reply-To: <468160.rc2594617020@nixpkgs.nixlore.dev>
-References: <468160@nixpkgs.nixlore.dev> <468160.rc2594617020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.37.1 -> 3.38.0
+Date: Mon, 08 Dec 2025 10:53:02 +0000
+Message-ID: <468163.c3626309006@nixpkgs.nixlore.dev>
+In-Reply-To: <468163@nixpkgs.nixlore.dev>
+References: <468163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468160#discussion_r2598082796
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468163#issuecomment-3626309006
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/dream-html/default.nix b/pkgs/development/ocaml-modules/dream-html/default.nix
-> @@ -23,6 +23,5 @@ buildDunePackage {
->      description = "Write HTML directly in your OCaml source files with editor support";
->      license = lib.licenses.gpl3;
->      maintainers = [ lib.maintainers.naora ];
-> -    broken = lib.versionAtLeast ppxlib.version "0.36";
+@matthiasbeyer wants to merge this PR.
 
-The `broken` attribute was added when dream-html was actually broken with ppxlib 0.36, hence my removal of that now.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: matthiasbeyer is a maintainer of all touched packages.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - blitz
+
+:x: Pull Request could not be merged (#305350)
