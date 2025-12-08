@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-vector-stores-postgres: 0.7.1 -> 0.7.2
-Date: Mon, 08 Dec 2025 08:59:16 +0000
-Message-ID: <468916.patch.305aeda82f67@nixpkgs.nixlore.dev>
-In-Reply-To: <468916@nixpkgs.nixlore.dev>
-References: <468916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] luau: 0.701 -> 0.702
+Date: Mon, 08 Dec 2025 09:01:30 +0000
+Message-ID: <468917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468916/commits/305aeda82f6748820a4140be302a1a6b3de07f60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-vector-stores-postgres/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468711.
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-index db9bec638bfa..cfe9504ac9c9 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-vector-stores-postgres";
--  version = "0.7.1";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_vector_stores_postgres";
-     inherit version;
--    hash = "sha256-ydsYarmWZ2DU6ngWtotFIoTutbhXXmvGGxt2vcubcTo=";
-+    hash = "sha256-0p25AoDSSCvarESejZBw4AfsMDsEjt+2ckfdXCBuerU=";
-   };
- 
-   pythonRemoveDeps = [ "psycopg2-binary" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/468917
+base-commit: 7c3519c156586feb5d7061d428bfe9e035474e6d
