@@ -1,43 +1,34 @@
-From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libarchive: 3.8.2 -> 3.8.4
-Date: Mon, 08 Dec 2025 10:40:40 +0000
-Message-ID: <468938.patch.a2fe4cc75b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <468938@nixpkgs.nixlore.dev>
-References: <468938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {airwin2rack,vaporizer2}: fix compatibility with JUCE 8.0.11
+Date: Mon, 08 Dec 2025 10:42:09 +0000
+Message-ID: <468894.r3551361488@nixpkgs.nixlore.dev>
+In-Reply-To: <468894@nixpkgs.nixlore.dev>
+References: <468894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468938/commits/a2fe4cc75b6b0d9e4b6e3714b8f68473b9b55c51
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468894#pullrequestreview-3551361488
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 3.8.3 lists 3 security fixes. No known CVEs.
+Approved.
 
-Changes: https://github.com/libarchive/libarchive/releases/tag/v3.8.3
-Changes: https://github.com/libarchive/libarchive/releases/tag/v3.8.4
-(cherry picked from commit 0f0117f43842017a15f4b1dd38485f243832aaf7)
+Builds and runs, thank you!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468894`
+Commit: `1523e36f271ca3e76b10226ca13511a09574d836`
+
 ---
- pkgs/by-name/li/libarchive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index f0bfd5355b44..15c8ade4fa4b 100644
---- a/pkgs/by-name/li/libarchive/package.nix
-+++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -31,13 +31,13 @@
- assert xarSupport -> libxml2 != null;
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libarchive";
--  version = "3.8.2";
-+  version = "3.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "libarchive";
-     repo = "libarchive";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-s7duwuNFyYq8obTS3qc6JewJ9f8LJhItlEx8wxnMgwk=";
-+    hash = "sha256-qNz7BAvi3dTNg6Bz2cfqaYGKFJlM4C+y/GARsQRRYsY=";
-   };
- 
-   outputs = [
+  :white_check_mark: 2 packages built:
+
+- airwin2rack
+- vaporizer2
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
