@@ -1,53 +1,38 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] models-dev: 0-unstable-2025-12-05 -> 0-unstable-2025-12-09
-Date: Tue, 09 Dec 2025 18:19:19 +0000
-Message-ID: <469367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] models-dev: 0-unstable-2025-12-05 -> 0-unstable-2025-12-09
+Date: Tue, 09 Dec 2025 18:19:20 +0000
+Message-ID: <469367.patch.37afcfe2a721@nixpkgs.nixlore.dev>
+In-Reply-To: <469367@nixpkgs.nixlore.dev>
+References: <469367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469367/commits/37afcfe2a7210aeb2cbc5d109f884ce5a71bc9b6
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mo/models-dev/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469367
-base-commit: 12d7d26fa2da1f790a03aa1fd7eedc40fa0b34e0
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index b90d1d652057..7140d0d231af 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -9,12 +9,12 @@
+ }:
+ let
+   pname = "models-dev";
+-  version = "0-unstable-2025-12-05";
++  version = "0-unstable-2025-12-09";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "models.dev";
+-    rev = "a9963d76a85c6949cc6e653da7c8b78c88afd47e";
+-    hash = "sha256-62HKGnJHprrVMFuZ4qpmAkfWNZI6ZqGx9VDPnSnugZQ=";
++    rev = "597350692c84a6c32f86fde05e310566a417099e";
++    hash = "sha256-m3tegpyPT5yX6IqgJG9+YpmyQ7rBd9H+USS3YDLizsM=";
+     postFetch = lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
+       # NOTE: Normalize case-sensitive directory names that cause issues on case-insensitive filesystems
+       cp -r "$out/providers/poe/models/openai"/* "$out/providers/poe/models/openAi/"
