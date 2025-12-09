@@ -1,65 +1,99 @@
 From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.prometheus: 1.2 -> 1.3
-Date: Tue, 09 Dec 2025 04:33:30 +0000
-Message-ID: <469177.patch.2cf3c05f9cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.prometheus-app: init at 1.3
+Date: Tue, 09 Dec 2025 04:33:31 +0000
+Message-ID: <469177.patch.8ca02f1a5be8@nixpkgs.nixlore.dev>
 In-Reply-To: <469177@nixpkgs.nixlore.dev>
 References: <469177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469177/commits/2cf3c05f9cee0f655a78ba91df64df1d2fbf6082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469177/commits/8ca02f1a5be82c51a673b47671b31c2ceb5ba65a
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/prometheus/default.nix        | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ .../ocaml-modules/prometheus/app.nix          | 47 +++++++++++++++++++
+ .../ocaml-modules/prometheus/default.nix      |  1 -
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/ocaml-modules/prometheus/app.nix
 
+diff --git a/pkgs/development/ocaml-modules/prometheus/app.nix b/pkgs/development/ocaml-modules/prometheus/app.nix
+new file mode 100644
+index 000000000000..4e21e1972e80
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/prometheus/app.nix
+@@ -0,0 +1,47 @@
++{
++  buildDunePackage,
++  prometheus,
++  asetmap,
++  astring,
++  cohttp-lwt,
++  cohttp-lwt-unix,
++  cmdliner,
++  fmt,
++  logs,
++  lwt,
++  re,
++  alcotest,
++  alcotest-lwt,
++}:
++
++buildDunePackage {
++  pname = "prometheus-app";
++  inherit (prometheus)
++    version
++    src
++    ;
++
++  propagatedBuildInputs = [
++    asetmap
++    astring
++    cmdliner
++    cohttp-lwt
++    cohttp-lwt-unix
++    fmt
++    logs
++    lwt
++    prometheus
++    re
++  ];
++
++  doCheck = true;
++
++  checkInputs = [
++    alcotest
++    alcotest-lwt
++  ];
++
++  meta = prometheus.meta // {
++    description = "A web-server reporting prometheus metrics.";
++  };
++}
 diff --git a/pkgs/development/ocaml-modules/prometheus/default.nix b/pkgs/development/ocaml-modules/prometheus/default.nix
-index 859043639858..bee4f05b8d0d 100644
+index bee4f05b8d0d..93ebde2a443f 100644
 --- a/pkgs/development/ocaml-modules/prometheus/default.nix
 +++ b/pkgs/development/ocaml-modules/prometheus/default.nix
-@@ -4,35 +4,32 @@
-   buildDunePackage,
-   astring,
+@@ -6,7 +6,6 @@
    asetmap,
--  fmt,
    re,
    lwt,
-   alcotest,
+-  alcotest,
  }:
  
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "prometheus";
--  version = "1.2";
-+  version = "1.3";
+ buildDunePackage (finalAttrs: {
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index f109780364a2..860ee78c116a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1767,6 +1767,8 @@ let
  
-   src = fetchurl {
--    url = "https://github.com/mirage/prometheus/releases/download/v${version}/prometheus-${version}.tbz";
--    sha256 = "sha256-g2Q6ApprbecdFANO7i6U/v8dCHVcSkHVg9wVMKtVW8s=";
-+    url = "https://github.com/mirage/prometheus/releases/download/v${finalAttrs.version}/prometheus-${finalAttrs.version}.tbz";
-+    hash = "sha256-4C0UzwaCgqtk5SGIY89rg0dxdrKm63lhdcOaQAa20L8=";
-   };
+         prometheus = callPackage ../development/ocaml-modules/prometheus { };
  
--  duneVersion = "3";
--
-   propagatedBuildInputs = [
-     astring
-     asetmap
--    fmt
-     re
-     lwt
--    alcotest
-   ];
++        prometheus-app = callPackage ../development/ocaml-modules/prometheus/app.nix { };
++
+         progress = callPackage ../development/ocaml-modules/progress { };
  
-   meta = {
-+    homepage = "https://github.com/mirage/prometheus";
-     description = "Client library for Prometheus monitoring";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.ulrikstrid ];
-+    changelog = "https://raw.githubusercontent.com/mirage/prometheus/v${finalAttrs.version}/CHANGES.md";
-   };
--}
-+})
+         promise_jsoo = callPackage ../development/ocaml-modules/promise_jsoo { };
