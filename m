@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-12-02 -> 11.7-unstable-2025-12-08
-Date: Tue, 09 Dec 2025 05:46:51 +0000
-Message-ID: <469187.c3630452712@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 05:52:00 +0000
+Message-ID: <469187.merged.1765259520@nixpkgs.nixlore.dev>
 In-Reply-To: <469187@nixpkgs.nixlore.dev>
 References: <469187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469187#issuecomment-3630452712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469187
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rc-zb wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rc-zb is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as a7ac284f69990acebe410491f10280aa1c60f8a8.
