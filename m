@@ -1,37 +1,56 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocketchat-desktop: build from source, update
-Date: Tue, 09 Dec 2025 23:39:24 +0000
-Message-ID: <469399.c3634738496@nixpkgs.nixlore.dev>
-In-Reply-To: <469399@nixpkgs.nixlore.dev>
-References: <469399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: revert accidental deletions
+Date: Tue, 09 Dec 2025 23:49:31 +0000
+Message-ID: <469444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469399#issuecomment-3634738496
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469444
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Similarly to https://github.com/NixOS/nixpkgs/pull/469441, this reverts some accidentally deleted lines in https://github.com/NixOS/nixpkgs/pull/467259.
+I skimmed through the whole diff, other than empty maintainer lists, this should be all.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 469399`
-Commit: [`9100d470f68822b723975fa28a84cd1dc9a28745`](https://github.com/NixOS/nixpkgs/commit/9100d470f68822b723975fa28a84cd1dc9a28745) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9100d470f68822b723975fa28a84cd1dc9a28745..pull/469399/head))
-Merge: [`7e465c3b02248c9cd0b684597da479bf47c20239`](https://github.com/NixOS/nixpkgs/commit/7e465c3b02248c9cd0b684597da479bf47c20239)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/20082017066
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- rocketchat-desktop
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rocketchat-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/469444
+base-commit: 46b34b9a48f7198bd6ec7f265fda8858032183c7
