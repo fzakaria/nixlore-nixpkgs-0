@@ -1,26 +1,25 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrbk: add extraArgs option
-Date: Tue, 09 Dec 2025 07:43:34 +0000
-Message-ID: <460724.rc2601466822@nixpkgs.nixlore.dev>
-In-Reply-To: <460724.rc2600649135@nixpkgs.nixlore.dev>
-References: <460724@nixpkgs.nixlore.dev> <460724.rc2600649135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parseable: 2.4.0 -> 2.5.1
+Date: Tue, 09 Dec 2025 15:10:07 +0000
+Message-ID: <460658.r3557970424@nixpkgs.nixlore.dev>
+In-Reply-To: <460658@nixpkgs.nixlore.dev>
+References: <460658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460724#discussion_r2601466822
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460658#pullrequestreview-3557970424
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-> @@ -276,6 +276,11 @@ in
->                  ];
->                  description = "What actions can be performed with this SSH key. See ssh_filter_btrbk(1) for details";
->                };
-> +              extraArgs = mkOption {
-> +                type = str;
-> +                description = "Additional arguments to pass to ssh_filter_btrbk";
-> +                example = "--log --restrict-path <path>";
-> +              };
+Approved.
 
-Done, thanks
+Looks good, thanks!
+
+> I feel like enough time has passed to reasonably expect CI to pass on that PR. Am I doing something wrong?
+
+Some CI jobs are not required and slow (like the darwin ones), usually you don't need to worry about it.
+
+Modifying `passthru.updateScript` to also update `LOCAL_ASSETS_PATH` would be nice, because the bot could produce correct updates which you can merge.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
