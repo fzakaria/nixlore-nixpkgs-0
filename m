@@ -1,57 +1,119 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "en" <54501296+2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/brave: system-wide brave module/options
-Date: Tue, 09 Dec 2025 15:40:41 +0000
-Message-ID: <469315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/brave: system-wide brave module/options
+Date: Tue, 09 Dec 2025 15:40:42 +0000
+Message-ID: <469315.patch.6ef4af902bf6@nixpkgs.nixlore.dev>
+In-Reply-To: <469315@nixpkgs.nixlore.dev>
+References: <469315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469315/commits/6ef4af902bf6f60bfe52f48debf9887a969b252a
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR implements brave browser's module and its respective options. It also allows the user to configure the browser system-wide if the user desires to do so.
-
-Example to test this PR: https://gist.github.com/2hexed/a9aadd6b16b9d55a34d07acd5e7e417a
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/brave.nix              | 67 +++++++++++++++++++
+ 3 files changed, 70 insertions(+)
+ create mode 100644 nixos/modules/programs/brave.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469315
-base-commit: 056b97f22b14e493164dbe763ced4614dbc67201
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 3a6ecc048aa2..1b0d60966e3c 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -29,6 +29,8 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- [Brave](https://brave.com), a Chromium-based web browser. Available as [programs.brave](#opt-programs.brave.enable). Note that if you were previously configuring Brave via [programs.chromium](#opt-programs.chromium.enable), you can only use one of the two modules; using `programs.brave` is recommended.
++
+ - Management of `$XDG_*_HOME` environment variables from [XDG Base Directory specification](https://specifications.freedesktop.org/basedir-spec/latest/). Available as [xdg.directories](#opt-xdg.directories.enable).
+ 
+ - Enable [Dux Calendar](#opt-programs.dux-calendar.enable):
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 69be155851b4..3393ac3fee98 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -185,6 +185,7 @@
+   ./programs/bazecor.nix
+   ./programs/bcc.nix
+   ./programs/benchexec.nix
++  ./programs/brave.nix
+   ./programs/browserpass.nix
+   ./programs/btrfs-heatmap.nix
+   ./programs/calls.nix
+diff --git a/nixos/modules/programs/brave.nix b/nixos/modules/programs/brave.nix
+new file mode 100644
+index 000000000000..a2d48bbc5fc3
+--- /dev/null
++++ b/nixos/modules/programs/brave.nix
+@@ -0,0 +1,67 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.brave;
++
++  defaultProfile = lib.filterAttrs (_: v: v != null) {
++    ExtensionInstallForcelist = cfg.extensions;
++  };
++
++  braveEtcConfig = {
++    # Managed (enterprise) policy files
++    "brave/policies/managed/default.json" = lib.mkIf (defaultProfile != { }) {
++      text = builtins.toJSON defaultProfile;
++    };
++
++    "brave/policies/managed/extra.json" = lib.mkIf (cfg.policies != { }) {
++      text = builtins.toJSON cfg.policies;
++    };
++  };
++
++in
++{
++  options.programs.brave = {
++    enable = lib.mkEnableOption "the Brave web browser";
++
++    package = lib.mkPackageOption pkgs "brave" {
++      default = [ "brave" ];
++    };
++
++    extensions = lib.mkOption {
++      type = with lib.types; nullOr (listOf str);
++      default = null;
++      description = ''
++        List of Brave (Chromium-style) extensions to force-install.
++        These work the same way as Chromium extensions: a Chrome Web Store ID,
++        optionally followed by `;url-to-update-manifest.xml`.
++      '';
++    };
++
++    policies = lib.mkOption {
++      type = lib.types.attrs;
++      default = { };
++      description = ''
++        Additional Brave Enterprise policy settings.
++        These follow the same format as Chromium policies:
++        <https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy>
++      '';
++      example = {
++        SyncDisabled = true;
++        MetricsReportingEnabled = false;
++        BraveRewardsDisabled = false;
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment = {
++      etc = braveEtcConfig;
++      systemPackages = [ cfg.package ];
++    };
++  };
++}
