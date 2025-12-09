@@ -1,26 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfsprogs-plus: correct build inputs
-Date: Tue, 09 Dec 2025 02:10:46 +0000
-Message-ID: <468921.rc2600805781@nixpkgs.nixlore.dev>
-In-Reply-To: <468921.rc2600779846@nixpkgs.nixlore.dev>
-References: <468921@nixpkgs.nixlore.dev> <468921.rc2600779846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: Fix build with clang >= 21
+Date: Tue, 09 Dec 2025 02:12:25 +0000
+Message-ID: <468560.r3554962385@nixpkgs.nixlore.dev>
+In-Reply-To: <468560@nixpkgs.nixlore.dev>
+References: <468560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468921#discussion_r2600805781
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468560#pullrequestreview-3554962385
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nt/ntfsprogs-plus/package.nix b/pkgs/by-name/nt/ntfsprogs-plus/package.nix
-> @@ -30,13 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->      autoreconfHook
->      pkg-config
-> -  ];
->  
-> -  buildInputs = [
-> +    # autoreconf will not succeed without libgcrypt, maybe due to leftover checks from ntfs-3g?
->      libgcrypt
+Approved.
 
-But why it isn't in `buildInputs`?
+Eh I have no energy to try the assertion tricks myself.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
