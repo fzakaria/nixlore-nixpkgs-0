@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.20.1 -> 0.21.0
-Date: Tue, 09 Dec 2025 01:18:35 +0000
-Message-ID: <467297.merged.1765243115@nixpkgs.nixlore.dev>
-In-Reply-To: <467297@nixpkgs.nixlore.dev>
-References: <467297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: add missing dependency playwright
+Date: Tue, 09 Dec 2025 03:22:29 +0000
+Message-ID: <467379.c3630065565@nixpkgs.nixlore.dev>
+In-Reply-To: <467379@nixpkgs.nixlore.dev>
+References: <467379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467297
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467379#issuecomment-3630065565
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f173e43102a2c25d79fbf07259507f54f46d1125.
+@NixOS/nixpkgs-merge-bot merge
