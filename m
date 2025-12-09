@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark: 15.1.0 -> 15.2.0
-Date: Tue, 09 Dec 2025 09:51:52 +0000
-Message-ID: <469115.c3631322138@nixpkgs.nixlore.dev>
-In-Reply-To: <469115@nixpkgs.nixlore.dev>
-References: <469115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: 1.2.20 -> 1.2.22
+Date: Tue, 09 Dec 2025 09:51:56 +0000
+Message-ID: <469170.c3631322485@nixpkgs.nixlore.dev>
+In-Reply-To: <469170@nixpkgs.nixlore.dev>
+References: <469170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469115#issuecomment-3631322138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469170#issuecomment-3631322485
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wrbbz wants to merge this PR.
+@pinpox wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: wrbbz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wrbbz is a maintainer of all touched packages.
+- :white_check_mark: pinpox is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pinpox is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
