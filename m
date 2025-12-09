@@ -1,50 +1,54 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] osu-lazer-bin: 2025.1205.0 -> 2025.1209.0
-Date: Tue, 09 Dec 2025 11:14:16 +0000
-Message-ID: <469260.patch.f798eeb7f1a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] osu-lazer: 2025.1205.0 -> 2025.1209.0
+Date: Tue, 09 Dec 2025 11:14:17 +0000
+Message-ID: <469260.patch.72d5117580bd@nixpkgs.nixlore.dev>
 In-Reply-To: <469260@nixpkgs.nixlore.dev>
 References: <469260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469260/commits/f798eeb7f1a23119c8dffd703e412a7793401937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469260/commits/72d5117580bd856c6cf447ee771c2058848cb14a
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/osu-lazer-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/os/osu-lazer/deps.json   | 4 ++--
+ pkgs/by-name/os/osu-lazer/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index 67b1da6df202..f9728d698c9b 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,23 +10,23 @@
+diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
+index 3a5a075997cb..6c34baef122c 100644
+--- a/pkgs/by-name/os/osu-lazer/deps.json
++++ b/pkgs/by-name/os/osu-lazer/deps.json
+@@ -626,8 +626,8 @@
+   },
+   {
+     "pname": "ppy.osu.Framework",
+-    "version": "2025.1205.1",
+-    "hash": "sha256-TDu/mXylhCJ0kgU4rZutVzHDjJ+t6okGuxMqcsTc1ck="
++    "version": "2025.1209.0",
++    "hash": "sha256-Eb0v6kdXelZnuZ+aW7lGz/lUKiL88kaX/M2/UYhJnYo="
+   },
+   {
+     "pname": "ppy.osu.Framework.NativeLibs",
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index 1b4e9a3cc35d..41f6e053df4d 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -22,13 +22,13 @@
  
- let
-   pname = "osu-lazer-bin";
+ buildDotnetModule rec {
+   pname = "osu-lazer";
 -  version = "2025.1205.0";
 +  version = "2025.1209.0";
  
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
--        hash = "sha256-2QVFr7OxpjMmfSdIGOe93tTOtC/SHpJURDIFuSkO55Y=";
-+        hash = "sha256-qzmW9STCoIoz2+UGkybvB9AE536r3VghMahPFT020to=";
-         stripRoot = false;
-       };
-       x86_64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Intel.zip";
--        hash = "sha256-CSV4D9HA62PGbwI7Y5/O5FgoXb14vaX9KVeQovNlAJU=";
-+        hash = "sha256-421KNsV4Nb3JSjJb0OMkdAEsb/YnI/st7Vio29WAtZs=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
--        hash = "sha256-TlOfkffImBL4Bnnq6g+X8h75BX/wzm/y4fRxg7+7nCs=";
-+        hash = "sha256-42Fx3CxLcW97cxRXXCqPJ8NzRBnpi62IjxGLnSRkO4g=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     tag = "${version}-lazer";
+-    hash = "sha256-pdAQAjfh667PxqtU3VXl9wkSqpteEDpykUQbr9SfVQk=";
++    hash = "sha256-uxC+3M2KMnG292Ab1Sa/QnkxQXNogSqE7Tij/moDzkE=";
+   };
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";
