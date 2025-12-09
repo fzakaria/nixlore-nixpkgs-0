@@ -1,52 +1,24 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] vencord: combine overridden attributes for fetchPnpmDeps
-Date: Tue, 09 Dec 2025 23:00:42 +0000
-Message-ID: <469437.patch.53b2a63a25d5@nixpkgs.nixlore.dev>
-In-Reply-To: <469437@nixpkgs.nixlore.dev>
-References: <469437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.15 -> 2.6.17
+Date: Tue, 09 Dec 2025 23:04:58 +0000
+Message-ID: <469438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469437/commits/53b2a63a25d5847f778fa95eeb820f6571e5445d
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchPnpmDeps` accepts all kinds of attributes, so overriding them is
-almost never necessary.
+Bot-based backport to `release-25.11`, triggered by a label in #465476.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ve/vencord/package.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 3fc05a8b92c4..dff8ccb349e8 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -35,14 +35,17 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail '"@types/react": "18.3.1"' '"@types/react": "19.0.12"'
-   '';
- 
--  pnpmDeps =
--    (fetchPnpmDeps {
--      inherit (finalAttrs) pname src;
--      pnpm = pnpm_10;
--      fetcherVersion = 2;
--      hash = "sha256-M9yZxBtuZg5KwG2Sli+f6Ionwccq7F7tI8/FnP1iObA=";
--    }).overrideAttrs
--      { inherit (finalAttrs) patches postPatch; };
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      src
-+      patches
-+      postPatch
-+      ;
-+    pnpm = pnpm_10;
-+    fetcherVersion = 2;
-+    hash = "sha256-M9yZxBtuZg5KwG2Sli+f6Ionwccq7F7tI8/FnP1iObA=";
-+  };
- 
-   nativeBuildInputs = [
-     git
+GitHub: https://github.com/NixOS/nixpkgs/pull/469438
+base-commit: 473dab4fa122ae6509a0e53be9de7ec75eaf4490
