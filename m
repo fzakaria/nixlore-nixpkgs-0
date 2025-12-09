@@ -1,17 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hardware.opentabletdriver: Stuck on "Connecting to OpenTabletDriver Daemon" after upgrade to 25.11
-Date: Tue, 09 Dec 2025 22:09:04 +0000
-Message-ID: <469340.c3634493359@nixpkgs.nixlore.dev>
-In-Reply-To: <469340@nixpkgs.nixlore.dev>
-References: <469340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] floorp-bin-unwrapped: 12.7.0 -> 12.8.3
+Date: Tue, 09 Dec 2025 22:09:11 +0000
+Message-ID: <469422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469340#issuecomment-3634493359
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From your previous error message looks like this is https://github.com/OpenTabletDriver/OpenTabletDriver/issues/4349 or https://github.com/OpenTabletDriver/OpenTabletDriver/issues/3804.
+Bot-based backport to `release-25.11`, triggered by a label in #468678.
 
-Can you try `rm /tmp/CoreFxPipe_OpenTabletDriver.Daemon` then `systemctl restart --user opentabletdriver`?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469422
+base-commit: 09eb77e94fa25202af8f3e81ddc7353d9970ac1b
