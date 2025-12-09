@@ -1,57 +1,76 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] diod: 1.0.24 -> 1.1.0
-Date: Tue, 09 Dec 2025 20:06:29 +0000
-Message-ID: <469384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] diod: 1.0.24 -> 1.1.0
+Date: Tue, 09 Dec 2025 20:06:30 +0000
+Message-ID: <469384.patch.46114dbb0641@nixpkgs.nixlore.dev>
+In-Reply-To: <469384@nixpkgs.nixlore.dev>
+References: <469384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469384/commits/46114dbb06412713719156b9606ea158e75deba8
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Things done
-
-Version bump, closes #469371 
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/diod/default.nix | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc: @IncredibleLaser
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469384
-base-commit: 4fc9247d708dc9dec85dcea69c6c98715563ec26
+diff --git a/pkgs/servers/diod/default.nix b/pkgs/servers/diod/default.nix
+index 778a806bf752..32c9af05dd7b 100644
+--- a/pkgs/servers/diod/default.nix
++++ b/pkgs/servers/diod/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
+   munge,
+   lua,
+   libcap,
+@@ -11,18 +13,24 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "diod";
+-  version = "1.0.24";
++  version = "1.1.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/chaos/diod/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "17wckwfsqj61yixz53nwkc35z66arb1x3napahpi64m7q68jn7gl";
++  src = fetchFromGitHub {
++    owner = "chaos";
++    repo = "diod";
++    tag = "v${version}";
++    hash = "sha256-Fz+qvgw5ipyAcZlWBGkmSHuGrZ95i5OorLN3dkdsYKU=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace diod/xattr.c --replace attr/xattr.h sys/xattr.h
+-    sed -i -e '/sys\/types\.h>/a #include <sys/sysmacros.h>' diod/ops.c
++    sed -i configure.ac -e '/git describe/c ${version})'
+   '';
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
+   buildInputs = [
+     munge
+     lua
+@@ -31,6 +39,11 @@ stdenv.mkDerivation rec {
+     ncurses
+   ];
+ 
++  configureFlags = [
++    "--with-systemdsystemunitdir=$(out)/lib/systemd/system/"
++    "--sysconfdir=/etc"
++  ];
++
+   meta = {
+     description = "I/O forwarding server that implements a variant of the 9P protocol";
+     maintainers = with lib.maintainers; [ rnhmjoj ];
