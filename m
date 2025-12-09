@@ -1,89 +1,43 @@
-From: =?utf-8?q?T=C3=A9rence_Chateign=C3=A9?= <terence.chateigne@posteo.net>
+From: "crasm" <crasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betteralign: init at 0.8.3
-Date: Tue, 09 Dec 2025 10:58:27 +0000
-Message-ID: <469257.patch.43d995beccc9@nixpkgs.nixlore.dev>
-In-Reply-To: <469257@nixpkgs.nixlore.dev>
-References: <469257@nixpkgs.nixlore.dev>
+Subject: Missing Documentation: nixos/systemd/user requires linger enabled
+Date: Tue, 09 Dec 2025 11:00:10 +0000
+Message-ID: <469258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469257/commits/43d995beccc9db5b8b0bc9f20be134ec6e9f5688
-X-GitHub-Login: cterence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469258
+X-GitHub-Login: crasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betteralign/package.nix | 64 +++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/be/betteralign/package.nix
+### Describe the problem
 
-diff --git a/pkgs/by-name/be/betteralign/package.nix b/pkgs/by-name/be/betteralign/package.nix
-new file mode 100644
-index 000000000000..f97bbffba045
---- /dev/null
-+++ b/pkgs/by-name/be/betteralign/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "betteralign";
-+  version = "0.8.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "dkorunic";
-+    repo = "betteralign";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1YAuIdSLibCmiWNRMjVJJHv64Rx8jzO5AyJg+I05Vu0=";
-+
-+    # Trick for getting accurate commit, source date and timestamp for ldflags
-+    # Required by upstream https://github.com/dkorunic/betteralign/blob/346baa9c9dd024bfe55302c9d7d0ca46b2734c1c/.goreleaser.yml
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd "$out"
-+      git rev-parse HEAD > $out/COMMIT
-+      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
-+      git log -1 --pretty=%cd --date=format:'%s' > $out/SOURCE_TIMESTAMP
-+      find "$out" -name .git -print0 | xargs -0 rm -rf
-+    '';
-+  };
-+
-+  vendorHash = "sha256-9jhlshLzS+fNri8eax8SrX1X0KqzQ4clgSyVgXqcx04=";
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s -w"
-+    "-X main.Version=${finalAttrs.version}"
-+  ];
-+
-+  preBuild = ''
-+    ldflags+=" -X main.Commit=$(cat COMMIT)"
-+    ldflags+=" -X main.Date=$(cat SOURCE_DATE)"
-+    ldflags+=" -X main.Timestamp=$(cat SOURCE_TIMESTAMP)"
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-V";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Make your Go programs use less memory (maybe)";
-+    longDescription = ''
-+      betteralign is a tool to detect structs that would use less
-+      memory if their fields were sorted and optionally sort such fields.
-+    '';
-+    homepage = "https://github.com/dkorunic/betteralign";
-+    changelog = "https://github.com/dkorunic/betteralign/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "betteralign";
-+    maintainers = with lib.maintainers; [ cterence ];
-+  };
-+})
+On a minimal tty NixOS install, I was surprised when `systemd.user.tmpfiles.rules` was silently ignored. Upon investigation, it's because there's no systemd user session (`user@${uid}.service`) until lingering is enabled for that user. (see #3702) User services are similarly not started.
+
+There **is** a note in the man page for `users.users.<name>.linger` but it does not fully describe that it is required to use `systemd.user.*` configuration options.
+
+### Proposed solution
+```markdown
+
+```
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
+- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/469258
