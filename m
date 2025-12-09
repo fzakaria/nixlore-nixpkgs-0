@@ -1,25 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.yesod-csp: 0.2.7.0 -> 0.2.7.1
-Date: Tue, 09 Dec 2025 11:50:49 +0000
-Message-ID: <467509.rc2602314363@nixpkgs.nixlore.dev>
-In-Reply-To: <467509.rc2585615185@nixpkgs.nixlore.dev>
-References: <467509@nixpkgs.nixlore.dev> <467509.rc2585615185@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 12:01:19 +0000
+Message-ID: <467509.merged.1765281679@nixpkgs.nixlore.dev>
+In-Reply-To: <467509@nixpkgs.nixlore.dev>
+References: <467509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467509#discussion_r2602314363
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467509
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -751687,8 +751687,8 @@ self: {
->      }:
->      mkDerivation {
->        pname = "yesod-csp";
-> -      version = "0.2.7.0";
-> -      sha256 = "0862yma4yyxgwyvlh4c142l6fm2gjdh00p21vxzfkmf5d0bddjc1";
-> +      version = "0.2.7.1";
-> +      sha256 = "0m85kyh0nfn1c8cjrzanvikg1ihw5q15b8yic4b87chaw1za69dn";
-
-I have rebased.
+Merged into haskell-updates as fa59f79d0d1d8bc8428c6a0bf947d25284384d7a.
