@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asmjit: 0-unstable-2025-02-12 -> 1.18-unstable-2025-11-03 ; blend2d: 0.12 -> 0.21.2-unstable-2025-11-03; pdf4qt: 1.5.1.0 -> 1.5.2.0
-Date: Tue, 09 Dec 2025 14:20:03 +0000
-Message-ID: <469196.rc2602874169@nixpkgs.nixlore.dev>
-In-Reply-To: <469196.rc2602859370@nixpkgs.nixlore.dev>
-References: <469196@nixpkgs.nixlore.dev> <469196.rc2602859370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier-plugin-jinja-template: init at 2.1.0
+Date: Tue, 09 Dec 2025 14:21:55 +0000
+Message-ID: <469140.merged.1765290115@nixpkgs.nixlore.dev>
+In-Reply-To: <469140@nixpkgs.nixlore.dev>
+References: <469140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469196#discussion_r2602874169
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469140
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdf4qt/package.nix b/pkgs/by-name/pd/pdf4qt/package.nix
-> @@ -10,24 +11,27 @@
-> [...]
->  
->    patches = [
-> -    # lcms2 cmake module only appears when built with vcpkg.
-> -    # We directly search for the corresponding libraries and
-> -    # header files instead.
-> -    ./find_lcms2_path.patch
-> +    # https://github.com/JakubMelka/PDF4QT/pull/322
-> +    (fetchpatch2 {
-
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#vendoring-patches
+Merged into master as 4ed0b8a140611b83f66f494be42ed27665d00350.
