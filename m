@@ -1,55 +1,46 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python313Packages.parso: 0.8.4 -> 0.8.5
-Date: Tue, 09 Dec 2025 12:30:37 +0000
-Message-ID: <469273.patch.8fc2a9437c94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python313Packages.parso: fetch src from GitHub
+Date: Tue, 09 Dec 2025 12:30:38 +0000
+Message-ID: <469273.patch.f47fdc55fba1@nixpkgs.nixlore.dev>
 In-Reply-To: <469273@nixpkgs.nixlore.dev>
 References: <469273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469273/commits/8fc2a9437c949a487bd89b2ff1f617021eba4cd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469273/commits/f47fdc55fba1059d17223a5ccc5131f3f2aaaa95
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/davidhalter/parso/blob/v0.8.5/CHANGELOG.rst
 ---
- pkgs/development/python-modules/parso/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/parso/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
-index e39173147e7d..95a61af2700d 100644
+index 95a61af2700d..12ea14a2a39c 100644
 --- a/pkgs/development/python-modules/parso/default.nix
 +++ b/pkgs/development/python-modules/parso/default.nix
-@@ -2,29 +2,21 @@
+@@ -1,7 +1,7 @@
+ {
    lib,
    buildPythonPackage,
-   fetchPypi,
--  pythonAtLeast,
--  pythonOlder,
+-  fetchPypi,
++  fetchFromGitHub,
    pytestCheckHook,
  }:
  
- buildPythonPackage rec {
-   pname = "parso";
--  version = "0.8.4";
-+  version = "0.8.5";
+@@ -10,9 +10,11 @@ buildPythonPackage rec {
+   version = "0.8.5";
    format = "setuptools";
--  disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6zp7WCQPuZCZo0VXHe7MD5VA6l9N0v4UwqmdaygauS0=";
-+    hash = "sha256-A01zVKmgGL3ONS9IsqikUPBenW7oXbhHZOm2vZba/lo=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-A01zVKmgGL3ONS9IsqikUPBenW7oXbhHZOm2vZba/lo=";
++  src = fetchFromGitHub {
++    owner = "davidhalter";
++    repo = "parso";
++    tag = "v${version}";
++    hash = "sha256-faSXCrOkybLr0bboF/8rPV/Humq8s158A3UOpdlYi0I=";
    };
  
    nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = lib.optionals (pythonAtLeast "3.10") [
--    # python changed exception message format in 3.10, 3.10 not yet supported
--    "test_python_exception_matches"
--  ];
--
-   meta = with lib; {
-     description = "Python Parser";
-     homepage = "https://parso.readthedocs.io/en/latest/";
