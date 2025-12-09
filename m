@@ -1,13 +1,13 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ntfsprogs-plus: correct build inputs
-Date: Tue, 09 Dec 2025 02:09:50 +0000
-Message-ID: <468921.rc2600803300@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 02:10:46 +0000
+Message-ID: <468921.rc2600805781@nixpkgs.nixlore.dev>
 In-Reply-To: <468921.rc2600779846@nixpkgs.nixlore.dev>
 References: <468921@nixpkgs.nixlore.dev> <468921.rc2600779846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468921#discussion_r2600803300
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468921#discussion_r2600805781
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # autoreconf will not succeed without libgcrypt, maybe due to leftover checks from ntfs-3g?
 >      libgcrypt
 
-Make autoreconf happy? The build product is not linked to libgcrypt.
+But why it isn't in `buildInputs`?
