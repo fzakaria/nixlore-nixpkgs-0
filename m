@@ -1,53 +1,209 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/vaultwarden: add configureNginx+configurePostgres options
-Date: Tue, 09 Dec 2025 00:34:44 +0000
-Message-ID: <469132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/vaultwarden: format
+Date: Tue, 09 Dec 2025 00:34:45 +0000
+Message-ID: <469132.patch.595b301a8d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <469132@nixpkgs.nixlore.dev>
+References: <469132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469132/commits/595b301a8d5a0019898c01b67f15cd556b7501e0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/security/vaultwarden/default.nix | 172 +++++++++---------
+ 1 file changed, 88 insertions(+), 84 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469132
-base-commit: 2bab6d7af21b1ded2ebf30aa0282829c1b49ca78
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 5bcd5eee6324..c2778b535d13 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -212,98 +212,102 @@ in
+       }
+     ];
+ 
+-    users.users.vaultwarden = {
+-      inherit group;
+-      isSystemUser = true;
+-    };
+-    users.groups.vaultwarden = { };
+-
+-    systemd.services.vaultwarden = {
+-      after = [ "network-online.target" ];
+-      wants = [ "network-online.target" ];
+-      path = with pkgs; [ openssl ];
+-      serviceConfig = {
+-        User = user;
+-        Group = group;
+-        EnvironmentFile = [ configFile ] ++ cfg.environmentFile;
+-        ExecStart = lib.getExe vaultwarden;
+-        LimitNOFILE = "1048576";
+-        CapabilityBoundingSet = [ "" ];
+-        DeviceAllow = [ "" ];
+-        DevicePolicy = "closed";
+-        LockPersonality = true;
+-        MemoryDenyWriteExecute = true;
+-        NoNewPrivileges = !useSendmail;
+-        PrivateDevices = !useSendmail;
+-        PrivateTmp = true;
+-        PrivateUsers = !useSendmail;
+-        ProcSubset = "pid";
+-        ProtectClock = true;
+-        ProtectControlGroups = true;
+-        ProtectHome = true;
+-        ProtectHostname = true;
+-        ProtectKernelLogs = true;
+-        ProtectKernelModules = true;
+-        ProtectKernelTunables = true;
+-        ProtectProc = "noaccess";
+-        ProtectSystem = "strict";
+-        RemoveIPC = true;
+-        RestrictAddressFamilies = [
+-          "AF_INET"
+-          "AF_INET6"
+-          "AF_UNIX"
+-        ];
+-        RestrictNamespaces = true;
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-        inherit StateDirectory;
+-        StateDirectoryMode = "0700";
+-        SystemCallArchitectures = "native";
+-        SystemCallFilter = [
+-          "@system-service"
+-        ]
+-        ++ lib.optionals (!useSendmail) [
+-          "~@privileged"
+-        ];
+-        Restart = "always";
+-        UMask = "0077";
++    systemd = {
++      services.vaultwarden = {
++        after = [ "network-online.target" ];
++        wants = [ "network-online.target" ];
++        path = with pkgs; [ openssl ];
++        serviceConfig = {
++          User = user;
++          Group = group;
++          EnvironmentFile = [ configFile ] ++ cfg.environmentFile;
++          ExecStart = lib.getExe vaultwarden;
++          LimitNOFILE = "1048576";
++          CapabilityBoundingSet = [ "" ];
++          DeviceAllow = [ "" ];
++          DevicePolicy = "closed";
++          LockPersonality = true;
++          MemoryDenyWriteExecute = true;
++          NoNewPrivileges = !useSendmail;
++          PrivateDevices = !useSendmail;
++          PrivateTmp = true;
++          PrivateUsers = !useSendmail;
++          ProcSubset = "pid";
++          ProtectClock = true;
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          ProtectProc = "noaccess";
++          ProtectSystem = "strict";
++          RemoveIPC = true;
++          RestrictAddressFamilies = [
++            "AF_INET"
++            "AF_INET6"
++            "AF_UNIX"
++          ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          inherit StateDirectory;
++          StateDirectoryMode = "0700";
++          SystemCallArchitectures = "native";
++          SystemCallFilter = [
++            "@system-service"
++          ]
++          ++ lib.optionals (!useSendmail) [
++            "~@privileged"
++          ];
++          Restart = "always";
++          UMask = "0077";
++        };
++        wantedBy = [ "multi-user.target" ];
+       };
+-      wantedBy = [ "multi-user.target" ];
+-    };
+ 
+-    systemd.services.backup-vaultwarden = lib.mkIf (cfg.backupDir != null) {
+-      description = "Backup vaultwarden";
+-      environment = {
+-        DATA_FOLDER = dataDir;
+-        BACKUP_FOLDER = cfg.backupDir;
++      services.backup-vaultwarden = lib.mkIf (cfg.backupDir != null) {
++        description = "Backup vaultwarden";
++        environment = {
++          DATA_FOLDER = dataDir;
++          BACKUP_FOLDER = cfg.backupDir;
++        };
++        path = with pkgs; [ sqlite ];
++        # if both services are started at the same time, vaultwarden fails with "database is locked"
++        before = [ "vaultwarden.service" ];
++        serviceConfig = {
++          SyslogIdentifier = "backup-vaultwarden";
++          Type = "oneshot";
++          User = lib.mkDefault user;
++          Group = lib.mkDefault group;
++          ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
++        };
++        wantedBy = [ "multi-user.target" ];
+       };
+-      path = with pkgs; [ sqlite ];
+-      # if both services are started at the same time, vaultwarden fails with "database is locked"
+-      before = [ "vaultwarden.service" ];
+-      serviceConfig = {
+-        SyslogIdentifier = "backup-vaultwarden";
+-        Type = "oneshot";
+-        User = lib.mkDefault user;
+-        Group = lib.mkDefault group;
+-        ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
++
++      timers.backup-vaultwarden = lib.mkIf (cfg.backupDir != null) {
++        description = "Backup vaultwarden on time";
++        timerConfig = {
++          OnCalendar = lib.mkDefault "23:00";
++          Persistent = "true";
++          Unit = "backup-vaultwarden.service";
++        };
++        wantedBy = [ "multi-user.target" ];
+       };
+-      wantedBy = [ "multi-user.target" ];
+-    };
+ 
+-    systemd.timers.backup-vaultwarden = lib.mkIf (cfg.backupDir != null) {
+-      description = "Backup vaultwarden on time";
+-      timerConfig = {
+-        OnCalendar = lib.mkDefault "23:00";
+-        Persistent = "true";
+-        Unit = "backup-vaultwarden.service";
++      tmpfiles.settings = lib.mkIf (cfg.backupDir != null) {
++        "10-vaultwarden".${cfg.backupDir}.d = {
++          inherit user group;
++          mode = "0770";
++        };
+       };
+-      wantedBy = [ "multi-user.target" ];
+     };
+ 
+-    systemd.tmpfiles.settings = lib.mkIf (cfg.backupDir != null) {
+-      "10-vaultwarden".${cfg.backupDir}.d = {
+-        inherit user group;
+-        mode = "0770";
++    users = {
++      groups.vaultwarden = { };
++      users.vaultwarden = {
++        inherit group;
++        isSystemUser = true;
+       };
+     };
+   };
