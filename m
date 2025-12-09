@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crawley: 1.7.15 -> 1.7.16
-Date: Tue, 09 Dec 2025 01:03:10 +0000
-Message-ID: <469138.patch.e575061fba16@nixpkgs.nixlore.dev>
-In-Reply-To: <469138@nixpkgs.nixlore.dev>
-References: <469138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] desync: add documentation for the package
+Date: Tue, 09 Dec 2025 01:03:45 +0000
+Message-ID: <469103.c3629736737@nixpkgs.nixlore.dev>
+In-Reply-To: <469103@nixpkgs.nixlore.dev>
+References: <469103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469138/commits/e575061fba16e5270dce783e92a13fd729646365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469103#issuecomment-3629736737
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crawley/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crawley/package.nix b/pkgs/by-name/cr/crawley/package.nix
-index 2e34363cd4f7..dcf7530b5706 100644
---- a/pkgs/by-name/cr/crawley/package.nix
-+++ b/pkgs/by-name/cr/crawley/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule rec {
-   pname = "crawley";
--  version = "1.7.15";
-+  version = "1.7.16";
- 
-   src = fetchFromGitHub {
-     owner = "s0rg";
-     repo = "crawley";
-     rev = "v${version}";
--    hash = "sha256-fVS7/W2M97IeVpoayqYImkgiQC5A96qklt53GDsIxfc=";
-+    hash = "sha256-/94ynxbH06JFzx3TZDRxvx9inbP+xiOVOqRxpopocjE=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  vendorHash = "sha256-SaemEPcXc73G1wwxQ9/LbQV5fRd55pfd504F4PpAWVM=";
-+  vendorHash = "sha256-d6m4HFhTUzMMCNpv3WxoPGTF8Erqi0980w+MA2PoZ9w=";
- 
-   ldflags = [
-     "-w"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469103`
+Commit: `18f5acbf7d8432e0a67662ce845b8cda5cf49637`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- desync
