@@ -1,54 +1,30 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teetty: init at 0.4.0
-Date: Tue, 09 Dec 2025 00:57:07 +0000
-Message-ID: <459579.r3554781412@nixpkgs.nixlore.dev>
-In-Reply-To: <459579@nixpkgs.nixlore.dev>
-References: <459579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_21: 21.1.2 -> 21.1.7
+Date: Tue, 09 Dec 2025 12:10:23 +0000
+Message-ID: <459683.rc2602378005@nixpkgs.nixlore.dev>
+In-Reply-To: <459683.rc2596446103@nixpkgs.nixlore.dev>
+References: <459683@nixpkgs.nixlore.dev> <459683.rc2596446103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459579#pullrequestreview-3554781412
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459683#discussion_r2602378005
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+> @@ -25,7 +25,7 @@ let
+>      "18.1.8".officialRelease.sha256 = "sha256-iiZKMRo/WxJaBXct9GdAcAT3cz9d9pnAcO1mmR6oPNE=";
+>      "19.1.7".officialRelease.sha256 = "sha256-cZAB5vZjeTsXt9QHbP5xluWNQnAHByHtHnAhVDV0E6I=";
+>      "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
+> -    "21.1.2".officialRelease.sha256 = "sha256-SgZdBL0ivfv6/4EqmPQ+I57qT2t6i/rqnm20+T1BsFY=";
+> +    "21.1.7".officialRelease.sha256 = "sha256-nuFnzfj2tSIdawLb6aZkz4xv7nD6sHGqpKOInHwmUlg=";
 
-## `nixpkgs-review` result
+> that's weird:
+> 
+> ```
+> nix hash file /tmp/llvmorg-21.1.7.tar.gz
+> sha256-nuFnzfj2tSIdawLb6aZkz4xv7nD6sHGqpKOInHwmUlg=
+> ```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459579`
-Commit: `05d30f8e43e09b65d84707fc94e1a3708b68a236`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- teetty
-
----
-
-Error logs: `x86_64-linux`
-
-teetty
-<pre> right: Some(42)
-
----- test_basic_truncate stdout ----
-[teetty/tests/test_basic.rs:67:5] &amp;stdout = &quot;teetty: No such file or directory (os error 2)\r\n&quot;
-[teetty/tests/test_basic.rs:68:5] &amp;stderr = &quot;&quot;
-
-thread &#x27;test_basic_truncate&#x27; (875) panicked at teetty/tests/test_basic.rs:69:5:
-assertion `left == right` failed
-  left: Some(1)
- right: Some(42)
-
-failures:
-    test_basic
-    test_basic_truncate
-    test_script_mode
-
-test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-error: test failed, to rerun pass `-p teetty --test test_basic`</pre>
+The hash computation is done on the extracted directory, not the compressed archive
