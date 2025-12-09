@@ -1,27 +1,24 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asmjit: 0-unstable-2025-02-12 -> 1.18-unstable-2025-11-03 ; blend2d: 0.12 -> 0.21.2-unstable-2025-11-03; pdf4qt: 1.5.1.0 -> 1.5.2.0
-Date: Tue, 09 Dec 2025 14:18:33 +0000
-Message-ID: <469196.rc2602868385@nixpkgs.nixlore.dev>
-In-Reply-To: <469196.rc2602859370@nixpkgs.nixlore.dev>
-References: <469196@nixpkgs.nixlore.dev> <469196.rc2602859370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] llvmPackages_21: 21.1.2 -> 21.1.7
+Date: Tue, 09 Dec 2025 14:18:55 +0000
+Message-ID: <469301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469196#discussion_r2602868385
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdf4qt/package.nix b/pkgs/by-name/pd/pdf4qt/package.nix
-> @@ -10,24 +11,27 @@
-> [...]
->  
->    patches = [
-> -    # lcms2 cmake module only appears when built with vcpkg.
-> -    # We directly search for the corresponding libraries and
-> -    # header files instead.
-> -    ./find_lcms2_path.patch
-> +    # https://github.com/JakubMelka/PDF4QT/pull/322
-> +    (fetchpatch2 {
+Bot-based backport to `staging-25.05`, triggered by a label in #459683.
 
-the patch removed has been resolved, the fetch patch is for blend2d 0.21.2
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469301
+base-commit: ee744bd3fd643c2a4bd41aacca95b24fecf29d4f
