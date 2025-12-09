@@ -1,19 +1,38 @@
-From: "rickyelopez" <rickyelopez@users.noreply.github.com>
+From: "anntnzrb" <anntnzrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksnip-bin: init at v1.10.1
-Date: Tue, 09 Dec 2025 20:30:16 +0000
-Message-ID: <469093.c3634152182@nixpkgs.nixlore.dev>
-In-Reply-To: <469093@nixpkgs.nixlore.dev>
-References: <469093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.43.1 -> 1.44.1
+Date: Tue, 09 Dec 2025 20:31:26 +0000
+Message-ID: <469392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469093#issuecomment-3634152182
-X-GitHub-Login: rickyelopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469392
+X-GitHub-Login: anntnzrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not expand that with darwin support then? That would be the preferred way to package it.
+## Description
 
-I have neither the interest nor the time to figure out how their MacOS builds work and get them working in Nix. Also it looks like they embed some certs and a dev identity as part of the build, which I don't have access to.
+Updates `just` command runner from version 1.43.1 to 1.44.1.
 
-I've seen this pattern with other packages, namely [ghostty-bin](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/gh/ghostty-bin/package.nix#L92) and [vlc-bin](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/vl/vlc-bin/package.nix#L54), why isn't it acceptable here too?
+Also fixes the mdbook documentation build output path which changed in recent versions - the build directory no longer has an `html` subdirectory.
+
+## Changes
+
+- Version bump: 1.43.1 → 1.44.1
+- Updated source hash and cargoHash
+- Fixed documentation install path in postInstall
+
+## Testing
+
+- [x] Built package locally (`nix-build -A just`)
+- [x] Verified binary works (`./result/bin/just --version` → 1.44.1)
+- [x] Ran `nixpkgs-review wip` (building dependent packages)
+
+## Links
+
+- Upstream release: https://github.com/casey/just/releases/tag/1.44.1
+- Changelog: https://github.com/casey/just/blob/1.44.1/CHANGELOG.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469392
+base-commit: 09ecae25ff3978940a1a21d1e097778449ca7661
