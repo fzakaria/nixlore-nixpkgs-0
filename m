@@ -1,53 +1,74 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.thewatchman: init at 0.7.0-beta.1
-Date: Tue, 09 Dec 2025 00:34:55 +0000
-Message-ID: <469133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.thewatchman: init at 0.7.0-beta.1
+Date: Tue, 09 Dec 2025 00:34:56 +0000
+Message-ID: <469133.patch.df21a867c746@nixpkgs.nixlore.dev>
+In-Reply-To: <469133@nixpkgs.nixlore.dev>
+References: <469133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469133/commits/df21a867c7465def8d1fc5dc930f26c3ca17bd1a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../custom-components/thewatchman/package.nix | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469133
-base-commit: f3007fa61f17107f71630d93397f46c087cbd972
+diff --git a/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix b/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
+new file mode 100644
+index 000000000000..af7339976dfc
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  prettytable,
++  pytest-cov-stub,
++  pytest-homeassistant-custom-component,
++  pytestCheckHook,
++}:
++
++buildHomeAssistantComponent rec {
++  owner = "dummylabs";
++  domain = "watchman";
++  version = "0.7.0-beta.1";
++
++  src = fetchFromGitHub {
++    owner = "dummylabs";
++    repo = "thewatchman";
++    tag = "v${version}";
++    hash = "sha256-U2AYxQ37XQocHcnY2Uv9Lhu0LmEZhhcGdO29i565tBM=";
++  };
++
++  postPatch = ''
++    substituteInPlace custom_components/watchman/manifest.json \
++      --replace-fail "prettytable==3.12.0" "prettytable"
++
++    substituteInPlace tests/{__init__,test_{action,regex,report}}.py \
++      --replace-fail "/workspaces/thewatchman/" ""
++  '';
++
++  dontBuild = true;
++
++  dependencies = [
++    prettytable
++  ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytest-homeassistant-custom-component
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Keep track of missing entities and services in your config files";
++    homepage = "https://github.com/dummylabs/thewatchman";
++    maintainers = with maintainers; [ SuperSandro2000 ];
++    license = licenses.mit;
++  };
++}
