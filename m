@@ -1,23 +1,53 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon: use more `finalPackage`
-Date: Tue, 09 Dec 2025 14:41:23 +0000
-Message-ID: <469303.rc2602964307@nixpkgs.nixlore.dev>
-In-Reply-To: <469303.rc2602932837@nixpkgs.nixlore.dev>
-References: <469303@nixpkgs.nixlore.dev> <469303.rc2602932837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] letterpress: drop maintainership
+Date: Tue, 09 Dec 2025 14:46:36 +0000
+Message-ID: <469306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469303#discussion_r2602964307
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469306
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-> @@ -183,7 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    # tests are run here in package tests, rather than enabling doCheck by
->    # default, to reduce the number of required dependencies.
-> -  passthru.tests.test = (muon.overrideAttrs { pname = "muon-tests"; }).override {
-> +  passthru.tests.test = (finalAttrs.finalPackage.overrideAttrs { pname = "muon-tests"; }).override {
+## Things done
 
-Yes it doesn't pass eval, idk why ofborg still passes: https://logs.ofborg.org/?key=nixos/nixpkgs.469303&attempt_id=605c31ff-8464-4a51-99d5-c66d5da6b0ee
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469306
+base-commit: fe21dc532562a038547185b77a488f4d7c9cbbda
