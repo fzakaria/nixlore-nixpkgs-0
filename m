@@ -1,173 +1,463 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] cool-retro-term: migrate to pkgs/by-name
-Date: Tue, 09 Dec 2025 03:32:41 +0000
-Message-ID: <469165.patch.9ea93118de0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] asymptote: migrate to pkgs/by-name
+Date: Tue, 09 Dec 2025 03:32:42 +0000
+Message-ID: <469165.patch.d2f3dc913dce@nixpkgs.nixlore.dev>
 In-Reply-To: <469165@nixpkgs.nixlore.dev>
 References: <469165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/9ea93118de0a583c70343c4be86fab55cec79b6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/d2f3dc913dce46afccbe7fb5f815e27bdddedac0
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cool-retro-term/default.nix               | 64 -------------------
- pkgs/by-name/co/cool-retro-term/package.nix   | 62 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 62 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/applications/terminal-emulators/cool-retro-term/default.nix
- create mode 100644 pkgs/by-name/co/cool-retro-term/package.nix
+ pkgs/by-name/as/asymptote/package.nix     | 207 +++++++++++++++++++++
+ pkgs/tools/graphics/asymptote/default.nix | 209 ----------------------
+ pkgs/top-level/all-packages.nix           |   2 -
+ 3 files changed, 207 insertions(+), 211 deletions(-)
+ create mode 100644 pkgs/by-name/as/asymptote/package.nix
+ delete mode 100644 pkgs/tools/graphics/asymptote/default.nix
 
-diff --git a/pkgs/applications/terminal-emulators/cool-retro-term/default.nix b/pkgs/applications/terminal-emulators/cool-retro-term/default.nix
-deleted file mode 100644
-index 2e91884aa2d2..000000000000
---- a/pkgs/applications/terminal-emulators/cool-retro-term/default.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  mkDerivation,
--  qtbase,
--  qmltermwidget,
--  qtquickcontrols2,
--  qtgraphicaleffects,
--  qmake,
--  nixosTests,
--}:
--
--mkDerivation rec {
--  version = "1.2.0";
--  pname = "cool-retro-term";
--
--  src = fetchFromGitHub {
--    owner = "Swordfish90";
--    repo = "cool-retro-term";
--    tag = version;
--    hash = "sha256-PewHLVmo+RTBHIQ/y2FBkgXsIvujYd7u56JdFC10B4c=";
--  };
--
--  patchPhase = ''
--    sed -i -e '/qmltermwidget/d' cool-retro-term.pro
--  '';
--
--  buildInputs = [
--    qtbase
--    qmltermwidget
--    qtquickcontrols2
--    qtgraphicaleffects
--  ];
--
--  nativeBuildInputs = [ qmake ];
--
--  installFlags = [ "INSTALL_ROOT=$(out)" ];
--
--  preFixup = ''
--    mv $out/usr/share $out/share
--    mv $out/usr/bin $out/bin
--    rmdir $out/usr
--  ''
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    ln -s $out/bin/cool-retro-term.app/Contents/MacOS/cool-retro-term $out/bin/cool-retro-term
--  '';
--
--  passthru.tests.test = nixosTests.terminal-emulators.cool-retro-term;
--
--  meta = {
--    description = "Terminal emulator which mimics the old cathode display";
--    longDescription = ''
--      cool-retro-term is a terminal emulator which tries to mimic the look and
--      feel of the old cathode tube screens. It has been designed to be
--      eye-candy, customizable, and reasonably lightweight.
--    '';
--    homepage = "https://github.com/Swordfish90/cool-retro-term";
--    license = lib.licenses.gpl3Plus;
--    platforms = with lib.platforms; linux ++ darwin;
--    maintainers = [ ];
--    mainProgram = "cool-retro-term";
--  };
--}
-diff --git a/pkgs/by-name/co/cool-retro-term/package.nix b/pkgs/by-name/co/cool-retro-term/package.nix
+diff --git a/pkgs/by-name/as/asymptote/package.nix b/pkgs/by-name/as/asymptote/package.nix
 new file mode 100644
-index 000000000000..233b7674108a
+index 000000000000..e0608eb5d8f6
 --- /dev/null
-+++ b/pkgs/by-name/co/cool-retro-term/package.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/by-name/as/asymptote/package.nix
+@@ -0,0 +1,207 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
++  fetchurl,
++  autoreconfHook,
++  bison,
++  glm,
++  flex,
++  cmake,
++  pkg-config,
++  libglut,
++  ghostscriptX,
++  imagemagick,
++  fftw,
++  eigen,
 +  libsForQt5,
-+  nixosTests,
++  libtirpc,
++  boehmgc,
++  libGLU,
++  libGL,
++  libglvnd,
++  ncurses,
++  readline,
++  gsl,
++  libsigsegv,
++  python3,
++  boost186,
++  zlib,
++  perl,
++  curl,
++  texinfo,
++  texliveSmall,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  version = "1.2.0";
-+  pname = "cool-retro-term";
++stdenv.mkDerivation (finalAttrs: {
++  version = "3.05";
++  pname = "asymptote";
 +
-+  src = fetchFromGitHub {
-+    owner = "Swordfish90";
-+    repo = "cool-retro-term";
-+    tag = version;
-+    hash = "sha256-PewHLVmo+RTBHIQ/y2FBkgXsIvujYd7u56JdFC10B4c=";
++  outputs = [
++    "out"
++    "man"
++    "info"
++    "doc"
++    "tex"
++  ];
++
++  src = fetchurl {
++    url = "mirror://sourceforge/asymptote/${finalAttrs.version}/asymptote-${finalAttrs.version}.src.tgz";
++    hash = "sha256-NcFtCjvdhppW5O//Rjj4HDqIsva2ZNGWRxAV2/TGmoc=";
 +  };
 +
-+  patchPhase = ''
-+    sed -i -e '/qmltermwidget/d' cool-retro-term.pro
-+  '';
-+
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    libsForQt5.qmltermwidget
-+    libsForQt5.qtquickcontrols2
-+    libsForQt5.qtgraphicaleffects
-+  ];
++  # override with TeX Live containers to avoid building sty, docs from source
++  texContainer = null;
++  texdocContainer = null;
 +
 +  nativeBuildInputs = [
-+    libsForQt5.qmake
++    autoreconfHook
++    bison
++    flex
++    bison
++    texinfo
 +    libsForQt5.wrapQtAppsHook
++    cmake
++    ghostscriptX
++    perl
++    pkg-config
++    (python3.withPackages (
++      ps: with ps; [
++        click
++        cson
++        numpy
++        pyqt5
++      ]
++    ))
++  ]
++  ++ lib.optional (finalAttrs.texContainer == null || finalAttrs.texdocContainer == null) (
++    texliveSmall.withPackages (
++      ps: with ps; [
++        epsf
++        cm-super
++        ps.texinfo
++        media9
++        ocgx2
++        collection-latexextra
++      ]
++    )
++  );
++
++  buildInputs = [
++    ghostscriptX
++    imagemagick
++    fftw
++    eigen
++    boehmgc
++    ncurses
++    readline
++    gsl
++    libsigsegv
++    zlib
++    perl
++    curl
++    libsForQt5.qtbase
++    libsForQt5.qtsvg
++    # relies on removed asio::io_service
++    # https://github.com/kuafuwang/LspCpp/issues/52
++    boost186
++    (python3.withPackages (
++      ps: with ps; [
++        cson
++        numpy
++        pyqt5
++      ]
++    ))
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ libtirpc ];
++
++  propagatedBuildInputs = [
++    glm
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libglut
++    libGLU
++    libGL
++    libglvnd
 +  ];
 +
-+  installFlags = [ "INSTALL_ROOT=$(out)" ];
++  dontWrapQtApps = true;
 +
-+  preFixup = ''
-+    mv $out/usr/share $out/share
-+    mv $out/usr/bin $out/bin
-+    rmdir $out/usr
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    ln -s $out/bin/cool-retro-term.app/Contents/MacOS/cool-retro-term $out/bin/cool-retro-term
++  # do not build $tex/ls-R which will be generated by texlive.withPackages
++  # do not build and install sty and docs, if provided by tex/texdoc texlive containers
++  # (this is an optimisation to make texliveMedium and texliveFull independent of texliveSmall)
++  preConfigure = ''
++    HOME=$TMP
++    substituteInPlace Makefile.in \
++      --replace-fail ' install-texhash' '''
++    if [[ -n $texContainer ]] ; then
++      sed -i Makefile.in -e '/(\(latex\|context\)dir)/d'
++      substituteInPlace Makefile.in \
++        --replace-fail 'asy sty' 'asy'
++    else
++      prependToVar configureFlags "--with-latex=$tex/tex/latex" "--with-context=$tex/tex/context/third"
++    fi
++    if [[ -n $texdocContainer ]] ; then
++      substituteInPlace Makefile.in \
++        --replace-fail ' install-man' ''' \
++        --replace-fail 'docdir = $(DESTDIR)@docdir@' 'docdir = $(TMP)/doc'
++    fi
 +  '';
 +
-+  passthru.tests.test = nixosTests.terminal-emulators.cool-retro-term;
++  # do not use bundled libgc.so
++  configureFlags = [ "--enable-gc=system" ];
 +
-+  meta = {
-+    description = "Terminal emulator which mimics the old cathode display";
-+    longDescription = ''
-+      cool-retro-term is a terminal emulator which tries to mimic the look and
-+      feel of the old cathode tube screens. It has been designed to be
-+      eye-candy, customizable, and reasonably lightweight.
-+    '';
-+    homepage = "https://github.com/Swordfish90/cool-retro-term";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = with lib.platforms; linux ++ darwin;
-+    maintainers = [ ];
-+    mainProgram = "cool-retro-term";
++  env.NIX_CFLAGS_COMPILE = "-I${boehmgc.dev}/include/gc";
++
++  postInstall = ''
++    rm "$out"/bin/xasy
++    chmod +x "$out"/share/asymptote/GUI/xasy.py
++    makeQtWrapper "$out"/share/asymptote/GUI/xasy.py "$out"/bin/xasy --prefix PATH : "$out"/bin
++
++    if [[ -z $texdocContainer ]] ; then
++      mv "$info"/share/info/asymptote/*.info "$info"/share/info/
++      sed -i -e 's|(asymptote/asymptote)|(asymptote)|' "$info"/share/info/asymptote.info
++      rmdir "$info"/share/info/asymptote
++      rm -f "$info"/share/info/dir
++    fi
++    install -Dt $out/share/emacs/site-lisp/${finalAttrs.pname} $out/share/asymptote/*.el
++  '';
++
++  # fixupPhase crashes if the outputs are not directories
++  preFixup = ''
++    if [[ -n $texContainer ]] ; then
++      mkdir -p "$tex"
++    fi
++    if [[ -n $texdocContainer ]] ; then
++      mkdir -p "$doc" "$man" "$info"
++    fi
++  '';
++
++  postFixup = ''
++    if [[ -n $texContainer ]] ; then
++      rmdir "$tex"
++      ln -s "$texContainer" "$tex"
++    fi
++    if [[ -n $texdocContainer ]] ; then
++      mkdir -p "$man/share" "$info/share"
++      ln -s "$texdocContainer" "$doc/share"
++      ln -s "$texdocContainer/doc/man" "$man/share"
++      ln -s "$texdocContainer/doc/info" "$info/share"
++    fi
++  '';
++
++  dontUseCmakeConfigure = true;
++
++  enableParallelBuilding = true;
++  # Missing install depends:
++  #   ...-coreutils-9.1/bin/install: cannot stat 'asy-keywords.el': No such file or directory
++  #   make: *** [Makefile:272: install-asy] Error 1
++  enableParallelInstalling = false;
++
++  meta = with lib; {
++    description = "Tool for programming graphics intended to replace Metapost";
++    homepage = "https://asymptote.sourceforge.io/";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.raskin ];
++    platforms = platforms.linux ++ platforms.darwin;
 +  };
-+}
++})
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+deleted file mode 100644
+index c40eef77c647..000000000000
+--- a/pkgs/tools/graphics/asymptote/default.nix
++++ /dev/null
+@@ -1,209 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  autoreconfHook,
+-  bison,
+-  glm,
+-  flex,
+-  wrapQtAppsHook,
+-  cmake,
+-  pkg-config,
+-  libglut,
+-  ghostscriptX,
+-  imagemagick,
+-  fftw,
+-  eigen,
+-  libtirpc,
+-  boehmgc,
+-  libGLU,
+-  libGL,
+-  libglvnd,
+-  ncurses,
+-  readline,
+-  gsl,
+-  libsigsegv,
+-  python3,
+-  qtbase,
+-  qtsvg,
+-  boost186,
+-  zlib,
+-  perl,
+-  curl,
+-  texinfo,
+-  texliveSmall,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  version = "3.05";
+-  pname = "asymptote";
+-
+-  outputs = [
+-    "out"
+-    "man"
+-    "info"
+-    "doc"
+-    "tex"
+-  ];
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/asymptote/${finalAttrs.version}/asymptote-${finalAttrs.version}.src.tgz";
+-    hash = "sha256-NcFtCjvdhppW5O//Rjj4HDqIsva2ZNGWRxAV2/TGmoc=";
+-  };
+-
+-  # override with TeX Live containers to avoid building sty, docs from source
+-  texContainer = null;
+-  texdocContainer = null;
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    bison
+-    flex
+-    bison
+-    texinfo
+-    wrapQtAppsHook
+-    cmake
+-    ghostscriptX
+-    perl
+-    pkg-config
+-    (python3.withPackages (
+-      ps: with ps; [
+-        click
+-        cson
+-        numpy
+-        pyqt5
+-      ]
+-    ))
+-  ]
+-  ++ lib.optional (finalAttrs.texContainer == null || finalAttrs.texdocContainer == null) (
+-    texliveSmall.withPackages (
+-      ps: with ps; [
+-        epsf
+-        cm-super
+-        ps.texinfo
+-        media9
+-        ocgx2
+-        collection-latexextra
+-      ]
+-    )
+-  );
+-
+-  buildInputs = [
+-    ghostscriptX
+-    imagemagick
+-    fftw
+-    eigen
+-    boehmgc
+-    ncurses
+-    readline
+-    gsl
+-    libsigsegv
+-    zlib
+-    perl
+-    curl
+-    qtbase
+-    qtsvg
+-    # relies on removed asio::io_service
+-    # https://github.com/kuafuwang/LspCpp/issues/52
+-    boost186
+-    (python3.withPackages (
+-      ps: with ps; [
+-        cson
+-        numpy
+-        pyqt5
+-      ]
+-    ))
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ libtirpc ];
+-
+-  propagatedBuildInputs = [
+-    glm
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    libglut
+-    libGLU
+-    libGL
+-    libglvnd
+-  ];
+-
+-  dontWrapQtApps = true;
+-
+-  # do not build $tex/ls-R which will be generated by texlive.withPackages
+-  # do not build and install sty and docs, if provided by tex/texdoc texlive containers
+-  # (this is an optimisation to make texliveMedium and texliveFull independent of texliveSmall)
+-  preConfigure = ''
+-    HOME=$TMP
+-    substituteInPlace Makefile.in \
+-      --replace-fail ' install-texhash' '''
+-    if [[ -n $texContainer ]] ; then
+-      sed -i Makefile.in -e '/(\(latex\|context\)dir)/d'
+-      substituteInPlace Makefile.in \
+-        --replace-fail 'asy sty' 'asy'
+-    else
+-      prependToVar configureFlags "--with-latex=$tex/tex/latex" "--with-context=$tex/tex/context/third"
+-    fi
+-    if [[ -n $texdocContainer ]] ; then
+-      substituteInPlace Makefile.in \
+-        --replace-fail ' install-man' ''' \
+-        --replace-fail 'docdir = $(DESTDIR)@docdir@' 'docdir = $(TMP)/doc'
+-    fi
+-  '';
+-
+-  # do not use bundled libgc.so
+-  configureFlags = [ "--enable-gc=system" ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-I${boehmgc.dev}/include/gc";
+-
+-  postInstall = ''
+-    rm "$out"/bin/xasy
+-    chmod +x "$out"/share/asymptote/GUI/xasy.py
+-    makeQtWrapper "$out"/share/asymptote/GUI/xasy.py "$out"/bin/xasy --prefix PATH : "$out"/bin
+-
+-    if [[ -z $texdocContainer ]] ; then
+-      mv "$info"/share/info/asymptote/*.info "$info"/share/info/
+-      sed -i -e 's|(asymptote/asymptote)|(asymptote)|' "$info"/share/info/asymptote.info
+-      rmdir "$info"/share/info/asymptote
+-      rm -f "$info"/share/info/dir
+-    fi
+-    install -Dt $out/share/emacs/site-lisp/${finalAttrs.pname} $out/share/asymptote/*.el
+-  '';
+-
+-  # fixupPhase crashes if the outputs are not directories
+-  preFixup = ''
+-    if [[ -n $texContainer ]] ; then
+-      mkdir -p "$tex"
+-    fi
+-    if [[ -n $texdocContainer ]] ; then
+-      mkdir -p "$doc" "$man" "$info"
+-    fi
+-  '';
+-
+-  postFixup = ''
+-    if [[ -n $texContainer ]] ; then
+-      rmdir "$tex"
+-      ln -s "$texContainer" "$tex"
+-    fi
+-    if [[ -n $texdocContainer ]] ; then
+-      mkdir -p "$man/share" "$info/share"
+-      ln -s "$texdocContainer" "$doc/share"
+-      ln -s "$texdocContainer/doc/man" "$man/share"
+-      ln -s "$texdocContainer/doc/info" "$info/share"
+-    fi
+-  '';
+-
+-  dontUseCmakeConfigure = true;
+-
+-  enableParallelBuilding = true;
+-  # Missing install depends:
+-  #   ...-coreutils-9.1/bin/install: cannot stat 'asy-keywords.el': No such file or directory
+-  #   make: *** [Makefile:272: install-asy] Error 1
+-  enableParallelInstalling = false;
+-
+-  meta = with lib; {
+-    description = "Tool for programming graphics intended to replace Metapost";
+-    homepage = "https://asymptote.sourceforge.io/";
+-    license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.raskin ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f83727d2cb2..6f1d1d9381d4 100644
+index 6f1d1d9381d4..25ef040566e7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1414,8 +1414,6 @@ with pkgs;
+@@ -1490,8 +1490,6 @@ with pkgs;
  
-   ### APPLICATIONS/TERMINAL-EMULATORS
+   arpack-mpi = arpack.override { useMpi = true; };
  
--  cool-retro-term = libsForQt5.callPackage ../applications/terminal-emulators/cool-retro-term { };
+-  asymptote = libsForQt5.callPackage ../tools/graphics/asymptote { };
 -
-   kitty = callPackage ../by-name/ki/kitty/package.nix {
-     inherit (darwin) autoSignDarwinBinariesHook;
-   };
+   authelia = callPackage ../servers/authelia {
+     buildGoModule = buildGo124Module;
+     pnpm = pnpm_10;
