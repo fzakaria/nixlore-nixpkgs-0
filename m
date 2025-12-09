@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.208.0 -> 3.210.0
-Date: Tue, 09 Dec 2025 22:21:16 +0000
-Message-ID: <465903.merged.1765318876@nixpkgs.nixlore.dev>
-In-Reply-To: <465903@nixpkgs.nixlore.dev>
-References: <465903@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.dolphin: crash on start
+Date: Tue, 09 Dec 2025 23:50:46 +0000
+Message-ID: <465801.c3634760989@nixpkgs.nixlore.dev>
+In-Reply-To: <465801@nixpkgs.nixlore.dev>
+References: <465801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465903
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465801#issuecomment-3634760989
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dce0b36c257e6e05e87a22447e27cd24c2b6dce.
+It was caused by the in-repo flake for Vicinae being broken.
