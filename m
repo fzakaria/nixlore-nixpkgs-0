@@ -1,32 +1,58 @@
-From: "Mario" <191101255+wariuccio@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] profanity: update website
-Date: Tue, 09 Dec 2025 17:08:50 +0000
-Message-ID: <469353.patch.f41b15513526@nixpkgs.nixlore.dev>
-In-Reply-To: <469353@nixpkgs.nixlore.dev>
-References: <469353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python313Packages.voxelmorph: init at 0.3-unstable-2025-12-08
+Date: Tue, 09 Dec 2025 17:11:09 +0000
+Message-ID: <469354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469353/commits/f41b15513526be50afcc2c17a051b3a47a635014
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469354
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.profanity.im/ shows a parking page for an unregistered domain. The project home page is now at https://profanity-im.github.io
----
- .../networking/instant-messengers/profanity/default.nix         | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+python313Packages.neurite: init at 0.3-unstable-2025-12-09
+python313Packages.pystrum: init at 0.4-unstable-2025-01-16
 
-diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-index 6f0c7267417a..141d18ab01b1 100644
---- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-@@ -109,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-   LC_ALL = "en_US.utf8";
- 
-   meta = with lib; {
--    homepage = "http://www.profanity.im/";
-+    homepage = "https://profanity-im.github.io";
-     description = "Console based XMPP client";
-     mainProgram = "profanity";
-     longDescription = ''
+Init [python313Packages.voxelmorph](https://github.com/voxelmorph/voxelmorph), a Python framework for medical image registration via unsupervised learning, and its dependencies.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469354
+base-commit: 00d44f20900426be4df9edc33d0f2fc39eadd7d7
