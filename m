@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuspell: 5.1.6 -> 5.1.7
-Date: Tue, 09 Dec 2025 18:51:24 +0000
-Message-ID: <465742.merged.1765306284@nixpkgs.nixlore.dev>
-In-Reply-To: <465742@nixpkgs.nixlore.dev>
-References: <465742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] undock: init at 0.10.0
+Date: Tue, 09 Dec 2025 21:30:27 +0000
+Message-ID: <465564.c3634363459@nixpkgs.nixlore.dev>
+In-Reply-To: <465564@nixpkgs.nixlore.dev>
+References: <465564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465742
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465564#issuecomment-3634363459
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5371bddd86034cc5cf1cdd31984fbd74d3177df.
+Welcome to Nixpkgs :)
+
+Once this PR is merged, you will be invited to the nixpkgs-maintainers team. Make sure to accept the invitation, so that you can be requested for review properly and can use the merge-bot to merge auto-updates yourself.
