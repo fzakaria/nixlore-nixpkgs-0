@@ -1,22 +1,15 @@
 From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
-Date: Tue, 09 Dec 2025 08:31:51 +0000
-Message-ID: <467398.rc2601598688@nixpkgs.nixlore.dev>
-In-Reply-To: <467398.rc2600536577@nixpkgs.nixlore.dev>
-References: <467398@nixpkgs.nixlore.dev> <467398.rc2600536577@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 08:34:53 +0000
+Message-ID: <467398.c3631014607@nixpkgs.nixlore.dev>
+In-Reply-To: <467398@nixpkgs.nixlore.dev>
+References: <467398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#discussion_r2601598688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#issuecomment-3631014607
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -16,6 +16,8 @@
->  
->  - [udp-over-tcp](https://github.com/mullvad/udp-over-tcp), a tunnel for proxying UDP traffic over a TCP stream. Available as `services.udp-over-tcp`.
->  
-> +- Add `programs.librewolf` module with the same functionality as `programs.firefox`
-
-done
+@azey7f I actually prefer the way you did in #447847, so I made something similar.
