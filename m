@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotlsaflare: 2.8.0 -> 2.8.1
-Date: Tue, 09 Dec 2025 08:08:01 +0000
-Message-ID: <469129.c3630905220@nixpkgs.nixlore.dev>
-In-Reply-To: <469129@nixpkgs.nixlore.dev>
-References: <469129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 23.2.2 -> 23.2.8
+Date: Tue, 09 Dec 2025 08:10:34 +0000
+Message-ID: <469178.merged.1765267834@nixpkgs.nixlore.dev>
+In-Reply-To: <469178@nixpkgs.nixlore.dev>
+References: <469178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469129#issuecomment-3630905220
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469178
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@szlend wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: szlend is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: szlend is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as b66eb2a3e00e627a691b9686584e978ff078a94d.
