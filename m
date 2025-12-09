@@ -1,63 +1,55 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asmjit: 0-unstable-2025-02-12 -> 1.18-unstable-2025-11-03 ; blend2d: 0.12 -> 0.21.2-unstable-2025-11-03; pdf4qt: 1.5.1.0 -> 1.5.2.0
-Date: Tue, 09 Dec 2025 14:27:54 +0000
-Message-ID: <469196.c3632543826@nixpkgs.nixlore.dev>
-In-Reply-To: <469196@nixpkgs.nixlore.dev>
-References: <469196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muon: use more `finalPackage`
+Date: Tue, 09 Dec 2025 14:29:56 +0000
+Message-ID: <469303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469196#issuecomment-3632543826
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469303
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#469196](https://github.com/NixOS/nixpkgs/pull/469196)
+It's used in another passthru a couple of lines higher, let's use it in this one too and get rid of muon in top args
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 469196`
-Commit: [`965c611eb672eeca3ecc86d644192b7c618a08aa`](https://github.com/NixOS/nixpkgs/commit/965c611eb672eeca3ecc86d644192b7c618a08aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/965c611eb672eeca3ecc86d644192b7c618a08aa..pull/469196/head))
-Merge: [`9939ba1e836ad1d2c43a50da0446dee503c8cca5`](https://github.com/NixOS/nixpkgs/commit/9939ba1e836ad1d2c43a50da0446dee503c8cca5)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/20065682975
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- asmjit
-- blend2d
-- blend2d.dev
-- pdf4qt
-- rpcs3
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- asmjit
-- blend2d
-- blend2d.dev
-- pdf4qt
-- rpcs3
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- asmjit
-- blend2d
-- blend2d.dev
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- asmjit
-- blend2d
-- blend2d.dev
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469303
+base-commit: fe21dc532562a038547185b77a488f4d7c9cbbda
