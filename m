@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Tue, 09 Dec 2025 14:24:45 +0000
-Message-ID: <444137.rc2602894494@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.patch.6c19e12a2171@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.patch.6c19e12a2171@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 17:09:53 +0000
+Message-ID: <444137.rc2603551788@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.rc2602894494@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.rc2602894494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2602894494
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2603551788
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 
-Unrelated to module functionality.
+Removed it
