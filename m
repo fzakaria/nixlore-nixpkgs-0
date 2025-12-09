@@ -1,26 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add gonsolo
-Date: Tue, 09 Dec 2025 14:41:01 +0000
-Message-ID: <469018.c3632614169@nixpkgs.nixlore.dev>
-In-Reply-To: <469018@nixpkgs.nixlore.dev>
-References: <469018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distroshelf: 1.0.15 -> 1.3.0
+Date: Tue, 09 Dec 2025 14:52:56 +0000
+Message-ID: <468565.c3632681033@nixpkgs.nixlore.dev>
+In-Reply-To: <468565@nixpkgs.nixlore.dev>
+References: <468565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469018#issuecomment-3632614169
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468565#issuecomment-3632681033
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please reword commit message: `maintainers: add gonsolo`
+The terminal issue might come from the "vte" package. Maybe from here: https://gitlab.gnome.org/GNOME/vte/-/blob/master/src/spawn.cc#L320 but I'm not sure what to replace `/bin:/usr/bin` with. Maybe with `/run/current-system/sw/bin`
 
-Amended and force-pushed.
-
-> I already added you as a maintainer in [01136a4](https://github.com/NixOS/nixpkgs/commit/01136a4ba39441d122257a3ad00796acf96fef36), but I'm also good with adding you here ...
-
-This was requested my @imincik:
-> Thank you. You need to add yourself to maintainers-list as in #467894 . This must be a PR created by you. Please assign me for review.
-
-> if you format the commit according to [the documentation](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer), as Aleksana mentioned.
-
-See above.
+Edit, after patching vte by replacing `/bin:/usr/bin` with `/run/current-system/sw/bin` in `src/spawn.cc` and placing "distrobox" in environment.systemPackages, the terminal works... however I don't think this is a great solution, any other ideas?
