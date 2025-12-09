@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scalapack: fix build with gcc15
-Date: Tue, 09 Dec 2025 07:52:13 +0000
-Message-ID: <469221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scalapack: fix build with gcc15
+Date: Tue, 09 Dec 2025 07:52:14 +0000
+Message-ID: <469221.patch.fa12a0c6cee8@nixpkgs.nixlore.dev>
+In-Reply-To: <469221@nixpkgs.nixlore.dev>
+References: <469221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469221/commits/fa12a0c6cee88d8aa3e86591f1f18b79bed698ab
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -65,52 +67,25 @@ function 'Cblacs_gridmap'; expected 0, have 5
 ...
 ```
 ---
+ pkgs/by-name/sc/scalapack/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Tested build with:
-```bash
-nix-build --expr 'with import ./. {}; scalapack.override { gfortran = gfortran15; }'
-```
-Part of fixes for gcc15 update:
-https://github.com/NixOS/nixpkgs/pull/440456
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469221
-base-commit: 982b4c005eb2feea0ae636ff0d5bb7fbec856d75
+diff --git a/pkgs/by-name/sc/scalapack/package.nix b/pkgs/by-name/sc/scalapack/package.nix
+index 408337773ba7..049eff90a8d8 100644
+--- a/pkgs/by-name/sc/scalapack/package.nix
++++ b/pkgs/by-name/sc/scalapack/package.nix
+@@ -46,6 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/Reference-ScaLAPACK/scalapack/commit/c3d6b22b0032fd2b8772d99c2239c18473e197a7.patch";
+       hash = "sha256-935KtaqPO2cghbD9Z8YMxGGOQJo1D1LqTje6/IL4bGI=";
+     })
++
++    # Fix build with gcc15
++    # https://github.com/Reference-ScaLAPACK/scalapack/pull/139
++    (fetchpatch {
++      name = "scalapack-fix-function-declaration-arguments.patch";
++      url = "https://github.com/Reference-ScaLAPACK/scalapack/commit/0cd017afa3eefd0597cfe71b7bcfd6356a258da2.patch";
++      hash = "sha256-uUdazKplDt8K5yuVaHX5pLFqDMh0F7eBBGEHfxOiM0Y=";
++    })
+   ];
+ 
+   # Required to activate ILP64.
