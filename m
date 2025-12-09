@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier-plugin-jinja-template: init at 2.1.0
-Date: Tue, 09 Dec 2025 14:21:55 +0000
-Message-ID: <469140.merged.1765290115@nixpkgs.nixlore.dev>
-In-Reply-To: <469140@nixpkgs.nixlore.dev>
-References: <469140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperspeedcube: update license
+Date: Tue, 09 Dec 2025 14:23:33 +0000
+Message-ID: <469280.merged.1765290213@nixpkgs.nixlore.dev>
+In-Reply-To: <469280@nixpkgs.nixlore.dev>
+References: <469280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469140
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469280
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ed0b8a140611b83f66f494be42ed27665d00350.
+Merged into master as fe21dc532562a038547185b77a488f4d7c9cbbda.
