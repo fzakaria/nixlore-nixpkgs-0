@@ -1,56 +1,55 @@
-From: "Pedro Alves" <pta2002@pta2002.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qui: 1.8.1 -> 1.9.0
-Date: Tue, 09 Dec 2025 06:24:32 +0000
-Message-ID: <469198.patch.9b9002a54492@nixpkgs.nixlore.dev>
-In-Reply-To: <469198@nixpkgs.nixlore.dev>
-References: <469198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waypipe: 0.10.5 -> 0.10.6
+Date: Tue, 09 Dec 2025 06:28:21 +0000
+Message-ID: <469199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469198/commits/9b9002a544927d072d8a5fe989130eb2a07549a9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469199
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 707397a64a5aa70f23c7db4ede55717622b45fe7)
----
- pkgs/by-name/qu/qui/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes: https://gitlab.freedesktop.org/mstoeckl/waypipe/-/releases/v0.10.6
 
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index cb5764d17f34..24b25d21440e 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -11,12 +11,12 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "qui";
--  version = "1.8.1";
-+  version = "1.9.0";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "qui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1cIKbP+c2Tqs4uoBWvfAQGDBLqmXh17rFZDuGRYWrYA=";
-+    hash = "sha256-M2ufnazZ2/1RLDbsFWs5pikw5Os+flMS6swAjDmGoFE=";
-   };
- 
-   qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
-@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
-         sourceRoot
-         ;
-       fetcherVersion = 2;
--      hash = "sha256-4adyjeQI2+deJPgwA81FmYZCY0QEEUjVP2lF/BeXr4Q=";
-+      hash = "sha256-bDaMax5RS+ot6vaJmNJm6p4gFaCD9aslJXI/58ua9DI=";
-     };
- 
-     postBuild = ''
-@@ -51,7 +51,7 @@ buildGoModule (finalAttrs: {
-     '';
-   });
- 
--  vendorHash = "sha256-GaLilaRnVEIItb0yIdnf7F6KCDRPc7Gy3mgtuMwf7j4=";
-+  vendorHash = "sha256-UF6V737MF2la24oW8oPp+0N8nv0uEykMrTbzvx/gtec=";
- 
-   preBuild = ''
-     cp -r ${finalAttrs.qui-web}/* web/dist
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469199
+base-commit: fa82d3bd159953542497ae8563cdcdf919f5d93d
