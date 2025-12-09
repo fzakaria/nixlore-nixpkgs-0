@@ -1,46 +1,91 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "l-raider" <l-raider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nps: 0.2.9 -> 0.2.12
-Date: Tue, 09 Dec 2025 16:11:51 +0000
-Message-ID: <469328.patch.5770084e5c9e@nixpkgs.nixlore.dev>
-In-Reply-To: <469328@nixpkgs.nixlore.dev>
-References: <469328@nixpkgs.nixlore.dev>
+Subject: unigine-superposition: error: hash mismatch in fixed-output derivation
+Date: Tue, 09 Dec 2025 16:13:13 +0000
+Message-ID: <469329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469328/commits/5770084e5c9e082d11287a0adec4c82a55c583ba
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469329
+X-GitHub-Login: l-raider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OleMussmann/nps/compare/v0.2.9...v0.2.12
+### Nixpkgs version
 
-Changelog: https://github.com/OleMussmann/nps/releases/tag/v0.2.12
-(cherry picked from commit cfdead038ff77623aa04bb8b276b1a7724ccae48)
+- Stable (25.11)
+
+### Describe the bug
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/rcjx5dqy4i9fdkb792wx37fq75cm000g-Unigine_Superposition-1.1.run.drv':
+         specified: sha256-zZ634FUbLggErgMn3OfnH0MF8eDcjeD6vshdkc6nH4o=
+            got:    sha256-dJThxzv1nvIWFRPV1cudm/+9hHmSnUl2rFO2lV3lgPg=
+error: Cannot build '/nix/store/2fszx8lr11zyfapnpvf838dfnn6qrig2-unigine-superposition-1.1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/nj1plr32i4h0phphddxxxj1301bp39zz-unigine-superposition-1.1
+error: Cannot build '/nix/store/bs2hp3c5acmc87bphwy80vvmijlsjaq7-unigine-superposition-1.1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/0z2ha3akvjpg4g7hyi22xm6jam3cm4xn-unigine-superposition-1.1
+```
+
+### Steps to reproduce
+
+nix-shell -p unigine-superposition
+
+### Expected behaviour
+
+Being able to launch the program
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.60, NixOS, 25.11 (Xantusia), 25.11.746.1aab89277eb2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/p1ivfzb0j133y891ak0vg998g7lhlb0n-nixos-25.11/nixos`
+```
+
+### Notify maintainers
+
+"This package has no maintainers"
+
 ---
- pkgs/by-name/np/nps/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/np/nps/package.nix b/pkgs/by-name/np/nps/package.nix
-index a2dda54bc07c..df9afac22584 100644
---- a/pkgs/by-name/np/nps/package.nix
-+++ b/pkgs/by-name/np/nps/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nps";
--  version = "0.2.9";
-+  version = "0.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "OleMussmann";
-     repo = "nps";
-     tag = "v${version}";
--    hash = "sha256-q/PkigsNAI7MCmeDFBMGuZJFXVL95pQCNOVhNvBH9dc=";
-+    hash = "sha256-kOVpn13lJYeO/99e39c0wbe7qcKHyMj5v4prBtZ3N7s=";
-   };
- 
--  cargoHash = "sha256-MThyvhzZXRM4l0K8csLDldMVKiDxKZ5EIFATGVpGpVc=";
-+  cargoHash = "sha256-dJA9fOU06txPAx5kMl7aGoFeKo7UXqB7X+viUfJqG/M=";
- 
-   nativeCheckInputs = [ nix ];
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/469329
