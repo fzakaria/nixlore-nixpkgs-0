@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] readest: 0.9.94 -> 0.9.95
-Date: Tue, 09 Dec 2025 18:40:02 +0000
-Message-ID: <469297.r3559085081@nixpkgs.nixlore.dev>
-In-Reply-To: <469297@nixpkgs.nixlore.dev>
-References: <469297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextvi: 2.4 -> 2.5
+Date: Tue, 09 Dec 2025 18:41:04 +0000
+Message-ID: <469366.merged.1765305664@nixpkgs.nixlore.dev>
+In-Reply-To: <469366@nixpkgs.nixlore.dev>
+References: <469366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469297#pullrequestreview-3559085081
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469366
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as ca0b615b93823c9576539c56418283eff39738b2.
