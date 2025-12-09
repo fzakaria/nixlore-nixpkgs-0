@@ -1,157 +1,126 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] ocs-url: migrate to pkgs/by-name
-Date: Tue, 09 Dec 2025 03:32:38 +0000
-Message-ID: <469165.patch.4550c31e8743@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] veikk-linux-driver-gui: migrate to pkgs/by-name
+Date: Tue, 09 Dec 2025 03:32:39 +0000
+Message-ID: <469165.patch.d1fefd49dabe@nixpkgs.nixlore.dev>
 In-Reply-To: <469165@nixpkgs.nixlore.dev>
 References: <469165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/4550c31e8743aa9256a14ef4de8e73454a5e5bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/d1fefd49dabe29ad9bb30221d74150515ab426b1
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oc/ocs-url/package.nix | 55 +++++++++++++++++++++++++++++
- pkgs/tools/misc/ocs-url/default.nix | 55 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 55 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/oc/ocs-url/package.nix
- delete mode 100644 pkgs/tools/misc/ocs-url/default.nix
+ .../ve/veikk-linux-driver-gui/package.nix     | 41 +++++++++++++++++++
+ .../misc/veikk-linux-driver-gui/default.nix   | 38 -----------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 41 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/ve/veikk-linux-driver-gui/package.nix
+ delete mode 100644 pkgs/tools/misc/veikk-linux-driver-gui/default.nix
 
-diff --git a/pkgs/by-name/oc/ocs-url/package.nix b/pkgs/by-name/oc/ocs-url/package.nix
+diff --git a/pkgs/by-name/ve/veikk-linux-driver-gui/package.nix b/pkgs/by-name/ve/veikk-linux-driver-gui/package.nix
 new file mode 100644
-index 000000000000..38dd28cc660f
+index 000000000000..8e3673cabf71
 --- /dev/null
-+++ b/pkgs/by-name/oc/ocs-url/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/ve/veikk-linux-driver-gui/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchgit,
++  fetchFromGitHub,
 +  libsForQt5,
 +}:
 +
-+let
-+  version = "3.1.0";
++stdenv.mkDerivation rec {
++  pname = "veikk-linux-driver-gui";
++  version = "2.0";
 +
-+  main_src = fetchgit {
-+    url = "https://www.opencode.net/dfn2/ocs-url.git";
-+    rev = "release-${version}";
-+    sha256 = "RvbkcSj8iUAHAEOyETwfH+3XnCCY/p8XM8LgVrZxrws=";
++  src = fetchFromGitHub {
++    owner = "jlam55555";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "02g1q79kwjlzg95w38a1d7nxvcry8xcsvhax2js4c7xqvzhkki5j";
 +  };
 +
-+  qtil_src = fetchgit {
-+    url = "https://github.com/akiraohgaki/qtil";
-+    rev = "v0.4.0";
-+    sha256 = "XRSp0F7ggfkof1RNAnQU3+O9DcXDy81VR7NakITOXrw=";
-+  };
-+in
-+
-+stdenv.mkDerivation {
-+  pname = "ocs-url";
-+  inherit version;
-+
-+  srcs = [
-+    main_src
-+    qtil_src
++  nativeBuildInputs = [
++    libsForQt5.qmake
++    libsForQt5.wrapQtAppsHook
 +  ];
-+  sourceRoot = main_src.name;
 +
-+  # We are NOT in $sourceRoot here
-+  postUnpack = ''
-+    mkdir -p $sourceRoot/lib/qtil
-+    cp -r ${qtil_src.name}/* $sourceRoot/lib/qtil/
++  postBuild = ''
++    make all clean
 +  '';
 +
-+  buildInputs = with libsForQt5.qt5; [
-+    qtbase
-+    qtsvg
-+    qtquickcontrols
-+    qmake
-+    wrapQtAppsHook
-+  ];
++  installPhase = ''
++    mkdir -p $out/bin
++    cp veikk-linux-driver-gui $out/bin
++  '';
 +
 +  meta = with lib; {
-+    description = "Open Collaboration System for use with DE store websites";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ SohamG ];
++    description = "Configuration tool for the VEIKK Linux driver";
++    homepage = "https://github.com/jlam55555/veikk-linux-driver-gui/";
++    license = licenses.gpl2Only;
 +    platforms = platforms.linux;
-+    mainProgram = "ocs-url";
++    maintainers = with maintainers; [ nicbk ];
++    mainProgram = "veikk-linux-driver-gui";
 +  };
 +}
-diff --git a/pkgs/tools/misc/ocs-url/default.nix b/pkgs/tools/misc/ocs-url/default.nix
+diff --git a/pkgs/tools/misc/veikk-linux-driver-gui/default.nix b/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
 deleted file mode 100644
-index 38dd28cc660f..000000000000
---- a/pkgs/tools/misc/ocs-url/default.nix
+index 8069e7cec5d1..000000000000
+--- a/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,38 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchgit,
--  libsForQt5,
+-  mkDerivation,
+-  fetchFromGitHub,
+-  qmake,
 -}:
 -
--let
--  version = "3.1.0";
+-mkDerivation rec {
+-  pname = "veikk-linux-driver-gui";
+-  version = "2.0";
 -
--  main_src = fetchgit {
--    url = "https://www.opencode.net/dfn2/ocs-url.git";
--    rev = "release-${version}";
--    sha256 = "RvbkcSj8iUAHAEOyETwfH+3XnCCY/p8XM8LgVrZxrws=";
+-  src = fetchFromGitHub {
+-    owner = "jlam55555";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "02g1q79kwjlzg95w38a1d7nxvcry8xcsvhax2js4c7xqvzhkki5j";
 -  };
 -
--  qtil_src = fetchgit {
--    url = "https://github.com/akiraohgaki/qtil";
--    rev = "v0.4.0";
--    sha256 = "XRSp0F7ggfkof1RNAnQU3+O9DcXDy81VR7NakITOXrw=";
--  };
--in
+-  nativeBuildInputs = [ qmake ];
 -
--stdenv.mkDerivation {
--  pname = "ocs-url";
--  inherit version;
--
--  srcs = [
--    main_src
--    qtil_src
--  ];
--  sourceRoot = main_src.name;
--
--  # We are NOT in $sourceRoot here
--  postUnpack = ''
--    mkdir -p $sourceRoot/lib/qtil
--    cp -r ${qtil_src.name}/* $sourceRoot/lib/qtil/
+-  postBuild = ''
+-    make all clean
 -  '';
 -
--  buildInputs = with libsForQt5.qt5; [
--    qtbase
--    qtsvg
--    qtquickcontrols
--    qmake
--    wrapQtAppsHook
--  ];
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp veikk-linux-driver-gui $out/bin
+-  '';
 -
 -  meta = with lib; {
--    description = "Open Collaboration System for use with DE store websites";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ SohamG ];
+-    description = "Configuration tool for the VEIKK Linux driver";
+-    homepage = "https://github.com/jlam55555/veikk-linux-driver-gui/";
+-    license = licenses.gpl2Only;
 -    platforms = platforms.linux;
--    mainProgram = "ocs-url";
+-    maintainers = with maintainers; [ nicbk ];
+-    mainProgram = "veikk-linux-driver-gui";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6397d4daa346..dcab8d81a6db 100644
+index dcab8d81a6db..6f83727d2cb2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1074,8 +1074,6 @@ with pkgs;
+@@ -1097,8 +1097,6 @@ with pkgs;
  
-   mkosi-full = mkosi.override { withQemu = true; };
+   ufolint = with python3Packages; toPythonApplication ufolint;
  
--  ocs-url = libsForQt5.callPackage ../tools/misc/ocs-url { };
+-  veikk-linux-driver-gui = libsForQt5.callPackage ../tools/misc/veikk-linux-driver-gui { };
 -
-   openbugs = pkgsi686Linux.callPackage ../applications/science/machine-learning/openbugs { };
- 
-   openusd = python3Packages.openusd.override {
+   ventoy-full = ventoy.override {
+     withCryptsetup = true;
+     withXfs = true;
