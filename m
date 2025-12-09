@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owi: 0.2-unstable-2025-12-01 -> 0.2-unstable-2025-12-08
-Date: Tue, 09 Dec 2025 03:29:45 +0000
-Message-ID: <469164.patch.ffe24c378a5f@nixpkgs.nixlore.dev>
-In-Reply-To: <469164@nixpkgs.nixlore.dev>
-References: <469164@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] various: migrate to pkgs/by-name
+Date: Tue, 09 Dec 2025 03:32:31 +0000
+Message-ID: <469165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469164/commits/ffe24c378a5f8844ea9ecbdcd7e8efe5da652914
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Migration of various packages to `pkgs/by-name` that use `libsForQt5.callPackage`, with some alignment to current Nixpkgs practices.
 
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-index 242170ef674d..696d58b7ad2b 100644
---- a/pkgs/by-name/ow/owi/package.nix
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -15,14 +15,14 @@ let
- in
- ocamlPackages.buildDunePackage {
-   pname = "owi";
--  version = "0.2-unstable-2025-12-01";
-+  version = "0.2-unstable-2025-12-08";
- 
-   src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "owi";
--    rev = "92403520c3ad8ea1a57d734772e2c4c22589eca3";
-+    rev = "b35dafd51853b40f6b403cc5c460bed8dd2c8027";
-     fetchSubmodules = true;
--    hash = "sha256-cVkHaXBeTgfHKLCIB3sTEIqu2kvYmo3gi42tRn2DcaA=";
-+    hash = "sha256-qYSn47I6slnJ6brXGc5KcbR2rlSwuTyqdPyNKs1uTsQ=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469165
+base-commit: c68642058cba51b619505c441139aed347031f23
