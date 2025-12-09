@@ -1,17 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {nh,nh-unwrapped}: fix search; add mdaniels5757 as co-maintainer
-Date: Tue, 09 Dec 2025 06:00:52 +0000
-Message-ID: <469136.r3555611950@nixpkgs.nixlore.dev>
-In-Reply-To: <469136@nixpkgs.nixlore.dev>
-References: <469136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sysdig.sysdig-vscode-ext: 0.2.12 -> 0.2.14
+Date: Tue, 09 Dec 2025 06:01:37 +0000
+Message-ID: <469160.r3555614792@nixpkgs.nixlore.dev>
+In-Reply-To: <469160@nixpkgs.nixlore.dev>
+References: <469160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469136#pullrequestreview-3555611950
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469160#pullrequestreview-3555614792
+X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Reviewed-by: tembleking <tembleking@users.noreply.github.com>
