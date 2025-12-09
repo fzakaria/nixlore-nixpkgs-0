@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nakama: 3.35.0 -> 3.35.1
-Date: Tue, 09 Dec 2025 09:19:21 +0000
-Message-ID: <469241.patch.c66616dbc60a@nixpkgs.nixlore.dev>
-In-Reply-To: <469241@nixpkgs.nixlore.dev>
-References: <469241@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_factor_0.100_=E2=86=92_0.101?=
+Date: Tue, 09 Dec 2025 09:20:24 +0000
+Message-ID: <469242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469241/commits/c66616dbc60ad29d5844dab4e47bf94f7db45fad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469242
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nakama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/na/nakama/package.nix b/pkgs/by-name/na/nakama/package.nix
-index d051ff177156..4158e19de7a9 100644
---- a/pkgs/by-name/na/nakama/package.nix
-+++ b/pkgs/by-name/na/nakama/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "nakama";
--  version = "3.35.0";
-+  version = "3.35.1";
- 
-   src = fetchFromGitHub {
-     owner = "heroiclabs";
-     repo = "nakama";
-     tag = "v${version}";
--    hash = "sha256-/QaidNVITWe91jL0YdinOlgj0xY64GV3iNG4bHRM2AM=";
-+    hash = "sha256-CntKCWfhK6UjM7NWdzhHfpbll693vmFxgsyoaxyyCQs=";
-   };
- 
-   vendorHash = null;
+- Unstable (26.05)
+
+### Package name
+
+factor
+
+### Upstream version
+
+0.101
+
+### Nixpkgs version
+
+0.100
+
+### Changelog
+
+https://re.factorcode.org/2025/12/factor-0-101-now-available.html
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@vrthra @spacefrogg 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/469242
