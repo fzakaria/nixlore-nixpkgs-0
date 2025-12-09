@@ -1,17 +1,15 @@
-From: "silvanshade" <silvanshade@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libblake3: fix cygwin build
-Date: Tue, 09 Dec 2025 20:37:37 +0000
-Message-ID: <468273.r3559606610@nixpkgs.nixlore.dev>
-In-Reply-To: <468273@nixpkgs.nixlore.dev>
-References: <468273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] froide-govplan: inherit python from froide
+Date: Tue, 09 Dec 2025 21:02:16 +0000
+Message-ID: <468487.c3634272473@nixpkgs.nixlore.dev>
+In-Reply-To: <468487@nixpkgs.nixlore.dev>
+References: <468487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468273#pullrequestreview-3559606610
-X-GitHub-Login: silvanshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468487#issuecomment-3634272473
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: silvanshade <silvanshade@users.noreply.github.com>
+thats cool thank you so much :)
