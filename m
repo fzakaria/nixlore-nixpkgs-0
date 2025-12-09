@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.3 -> 0.3.4
-Date: Tue, 09 Dec 2025 05:19:19 +0000
-Message-ID: <468829.r3555504199@nixpkgs.nixlore.dev>
-In-Reply-To: <468829@nixpkgs.nixlore.dev>
-References: <468829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnugrep: fix cygwin build
+Date: Tue, 09 Dec 2025 05:19:25 +0000
+Message-ID: <469010.merged.1765257565@nixpkgs.nixlore.dev>
+In-Reply-To: <469010@nixpkgs.nixlore.dev>
+References: <469010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468829#pullrequestreview-3555504199
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469010
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into staging as 19ad8fc90a84376743e76884dc4bb89e80665ed7.
