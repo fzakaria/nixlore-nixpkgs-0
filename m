@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.94.2 -> 1.95.0
+Subject: Re: [PATCH 0/1] vimPlugins.vim-snipmate: fix eval
 Date: Tue, 09 Dec 2025 23:31:10 +0000
-Message-ID: <469405.merged.1765323070@nixpkgs.nixlore.dev>
-In-Reply-To: <469405@nixpkgs.nixlore.dev>
-References: <469405@nixpkgs.nixlore.dev>
+Message-ID: <469441.merged.1765323070@nixpkgs.nixlore.dev>
+In-Reply-To: <469441@nixpkgs.nixlore.dev>
+References: <469441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469441
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 092b65f47a05b19a406174f48aebb6453a431d8f.
+Merged into master as 14637f82195ca6e4d98e8aff2cd1b78edde97f01.
