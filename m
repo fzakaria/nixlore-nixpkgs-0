@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
-Date: Tue, 09 Dec 2025 11:58:45 +0000
-Message-ID: <469004.c3631883716@nixpkgs.nixlore.dev>
-In-Reply-To: <469004@nixpkgs.nixlore.dev>
-References: <469004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] io: fix build for cmake4
+Date: Tue, 09 Dec 2025 11:59:13 +0000
+Message-ID: <468981.merged.1765281553@nixpkgs.nixlore.dev>
+In-Reply-To: <468981@nixpkgs.nixlore.dev>
+References: <468981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469004#issuecomment-3631883716
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468981
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I left out the backport labels on purpose, because we don't want to change the default docker version in 25.11 and 25.05 (yet?).
+Merged into release-25.11 as c1834090e9fa5e21a6bc64988c7b955c5dd402b2.
