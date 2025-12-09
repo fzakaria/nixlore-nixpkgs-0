@@ -1,72 +1,39 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] argc: use finalAttrs
-Date: Tue, 09 Dec 2025 02:31:42 +0000
-Message-ID: <469152.patch.509003c7163c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] argc: add nix-update-script
+Date: Tue, 09 Dec 2025 02:31:43 +0000
+Message-ID: <469152.patch.13f1defdd939@nixpkgs.nixlore.dev>
 In-Reply-To: <469152@nixpkgs.nixlore.dev>
 References: <469152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469152/commits/509003c7163c8efe4649ac6771317b8328dddd36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469152/commits/13f1defdd939f1133ee15e6327eba67162c5f3b6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a235ebf76f85f7eb4b8987b3388a5686ac4497d)
+(cherry picked from commit 78a846953082d8fe4bc80d80fcc016273e8e0a44)
 ---
- pkgs/by-name/ar/argc/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/ar/argc/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ar/argc/package.nix b/pkgs/by-name/ar/argc/package.nix
-index 2a5b0cf715ad..b354e1230765 100644
+index b354e1230765..87eb027d78b5 100644
 --- a/pkgs/by-name/ar/argc/package.nix
 +++ b/pkgs/by-name/ar/argc/package.nix
-@@ -7,19 +7,20 @@
-   glibcLocales,
+@@ -8,6 +8,7 @@
    fetchFromGitHub,
    installShellFiles,
-+  versionCheckHook,
+   versionCheckHook,
++  nix-update-script,
  }:
  
  let
-   canExecuteHost = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- in
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "argc";
-   version = "1.23.0";
+@@ -51,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--argc-version";
  
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = "argc";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-in2ymxiSZbs3wZwo/aKfu11x8SLx4OHOoa/tVxr3FyM=";
-   };
- 
-@@ -45,6 +46,10 @@ rustPlatform.buildRustPackage rec {
-     LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
-   };
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--argc-version";
-+
    passthru = {
++    update-script = nix-update-script { };
      tests = {
        cross =
-@@ -63,7 +68,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Command-line options, arguments and sub-commands parser for bash";
-     mainProgram = "argc";
-     homepage = "https://github.com/sigoden/argc";
--    changelog = "https://github.com/sigoden/argc/releases/tag/v${version}";
-+    changelog = "https://github.com/sigoden/argc/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       mit
-       # or
-@@ -71,4 +76,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     maintainers = [ lib.maintainers.progrm_jarvis ];
-   };
--}
-+})
+         (
