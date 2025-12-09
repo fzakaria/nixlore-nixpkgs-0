@@ -1,31 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.62.10 -> 2.65.5
-Date: Tue, 09 Dec 2025 10:01:40 +0000
-Message-ID: <469237.c3631363574@nixpkgs.nixlore.dev>
-In-Reply-To: <469237@nixpkgs.nixlore.dev>
-References: <469237@nixpkgs.nixlore.dev>
+Subject: Re: wechat: incorrect source hash
+Date: Tue, 09 Dec 2025 10:03:14 +0000
+Message-ID: <469208.c3631369857@nixpkgs.nixlore.dev>
+In-Reply-To: <469208@nixpkgs.nixlore.dev>
+References: <469208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469237#issuecomment-3631363574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469208#issuecomment-3631369857
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
+@alemonmk I don't have `nix hash coonvert` subcommand:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
+```
+❯ nix-prefetch-url https://web.archive.org/web/20251106024910/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage
+path is '/nix/store/7833845hlhpsn1q1fpp53j8lhcd41vk7-WeChatLinux_arm64.AppImage'
+1p1mii2k45bxdbz2d2pwgxalhfp164j0b9gls4jds6c8rsn5rppx
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+↕️  1 ~/Downloads via  took 54s 
+❯ nix hash convert --hash-algo sha256 --from nix32 1p1mii2k45bxdbz2d2pwgxalhfp164j0b9gls4jds6c8rsn5rppx
+error: 'convert' is not a recognised command
+Try 'nix --help' for more information.
+```
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+I use Lix 2.93.3 but it is not mentioned in the regular Nix's man as well.
