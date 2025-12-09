@@ -1,32 +1,47 @@
-From: "Timothy Klim" <git@timothyklim.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_21: 21.1.2 -> 21.1.7
-Date: Tue, 09 Dec 2025 14:19:10 +0000
-Message-ID: <469302.patch.40bd4fdc2904@nixpkgs.nixlore.dev>
-In-Reply-To: <469302@nixpkgs.nixlore.dev>
-References: <469302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] flake-checker: 0.2.8 -> 0.2.10
+Date: Tue, 09 Dec 2025 14:19:32 +0000
+Message-ID: <469286.r3557704314@nixpkgs.nixlore.dev>
+In-Reply-To: <469286@nixpkgs.nixlore.dev>
+References: <469286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469302/commits/40bd4fdc290479317bc596632c503eeba02c5fdc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469286#pullrequestreview-3557704314
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80757542e46207b8b51e2522526e8c1aea4f626a)
----
- pkgs/development/compilers/llvm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 15c1126cb496..a1c803d9a72e 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -25,7 +25,7 @@ let
-     "18.1.8".officialRelease.sha256 = "sha256-iiZKMRo/WxJaBXct9GdAcAT3cz9d9pnAcO1mmR6oPNE=";
-     "19.1.7".officialRelease.sha256 = "sha256-cZAB5vZjeTsXt9QHbP5xluWNQnAHByHtHnAhVDV0E6I=";
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
--    "21.1.2".officialRelease.sha256 = "sha256-SgZdBL0ivfv6/4EqmPQ+I57qT2t6i/rqnm20+T1BsFY=";
-+    "21.1.7".officialRelease.sha256 = "sha256-SaRJ7+iZMhhBdcUDuJpMAY4REQVhrvYMqI2aq3Kz08o=";
-     "22.0.0-git".gitRelease = {
-       rev = "25c2cc4b98092e8dccc8ff46162bea65e9a63bbc";
-       rev-version = "22.0.0-unstable-2025-11-23";
+> **Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+At the moment, [the “Changes acceptable for releases” section of `CONTRIBUTING.md` says:](https://github.com/NixOS/nixpkgs/blob/bc1e15f507023f15e932d9dfa607cef3e5c9ecd9/CONTRIBUTING.md#changes-acceptable-for-releases)
+
+> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
+> Here are some examples of changes that are okay to backport:
+> - ✔️ New packages, modules and functions
+> - ✔️ Security fixes
+> - ✔️ Package version updates
+>   - ✔️ Patch versions with fixes
+>   - ✔️ Minor versions with new functionality, but no breaking changes
+
+Looking through the patch notes for [version 0.2.9](https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.9) and [version 0.2.10](https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.10) of Nix Flake Checker, it looks like this is a minor package update with some new functionality (i.e., support for Nixpkgs’s 25.11 branches) and no breaking changes. Therefore, I think that this backport is acceptable for release.
+
+I tested this pull request out on NixOS 25.05, and everything seemed to work fine. `flake-checker` succeeded when I expected it to, and it gave errors when I expected it to.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469286`
+Commit: `66076f5511632192460320bbb19dd328a7fc1120`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flake-checker
+
+Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
