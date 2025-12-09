@@ -1,19 +1,15 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optnix: fetch from sr.ht
-Date: Tue, 09 Dec 2025 02:03:30 +0000
-Message-ID: <469144.r3554930550@nixpkgs.nixlore.dev>
-In-Reply-To: <469144@nixpkgs.nixlore.dev>
-References: <469144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.libsysdecode: fix build for FreeBSD 15.0-RELEASE
+Date: Tue, 09 Dec 2025 02:04:31 +0000
+Message-ID: <469139.c3629866201@nixpkgs.nixlore.dev>
+In-Reply-To: <469139@nixpkgs.nixlore.dev>
+References: <469139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469144#pullrequestreview-3554930550
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469139#issuecomment-3629866201
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the redirect! Forgot to do this while I was moving everything over.
-
-Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
+Create a new team in https://github.com/orgs/NixOS/new-team, invite others to your team, and add the team to https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix and https://github.com/NixOS/nixpkgs/blob/master/ci/OWNERS
