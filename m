@@ -1,20 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchFromGitHub: converge arguments that determines `useFetchGit`
-Date: Tue, 09 Dec 2025 14:51:05 +0000
-Message-ID: <456226.c3632671613@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 14:56:31 +0000
+Message-ID: <456226.r3557898871@nixpkgs.nixlore.dev>
 In-Reply-To: <456226@nixpkgs.nixlore.dev>
 References: <456226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#issuecomment-3632671613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#pullrequestreview-3557898871
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It's a bit complicated, but I think this works. The convergence is needed.
 
-Command: `nixpkgs-review pr 456226`
-Commit: `cd58ed0ab6e94624acd1757c5241d2c4cf4568ad`
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
