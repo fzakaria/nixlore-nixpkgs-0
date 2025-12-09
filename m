@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-check: 2.6.0 -> 2.6.2
-Date: Tue, 09 Dec 2025 23:49:21 +0000
-Message-ID: <467179.merged.1765324161@nixpkgs.nixlore.dev>
-In-Reply-To: <467179@nixpkgs.nixlore.dev>
-References: <467179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers: drop inactive committers
+Date: Tue, 09 Dec 2025 23:50:07 +0000
+Message-ID: <467259.rc2604720954@nixpkgs.nixlore.dev>
+In-Reply-To: <467259.rc2604687232@nixpkgs.nixlore.dev>
+References: <467259@nixpkgs.nixlore.dev> <467259.rc2604687232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467179
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259#discussion_r2604720954
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46b34b9a48f7198bd6ec7f265fda8858032183c7.
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -180,7 +180,6 @@ in
+>    # > that I made in
+>    # > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=815006
+>    # >
+> -  # > @garbas shared with me the list of patches applied for the Nix package.
+
+https://github.com/NixOS/nixpkgs/pull/469444
