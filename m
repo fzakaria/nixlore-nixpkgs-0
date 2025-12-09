@@ -1,85 +1,73 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yubico-pam: drop
-Date: Tue, 09 Dec 2025 09:36:22 +0000
-Message-ID: <469246.patch.1edaa6f7897c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libykclient: drop
+Date: Tue, 09 Dec 2025 09:36:23 +0000
+Message-ID: <469246.patch.48a1c082f84d@nixpkgs.nixlore.dev>
 In-Reply-To: <469246@nixpkgs.nixlore.dev>
 References: <469246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469246/commits/1edaa6f7897c37f10aced6da86fc1b78becd26fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469246/commits/48a1c082f84d83139dfcd2975b10bc956e5e5001
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yu/yubico-pam/package.nix | 47 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 47 deletions(-)
- delete mode 100644 pkgs/by-name/yu/yubico-pam/package.nix
+ pkgs/by-name/li/libykclient/package.nix | 35 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ 2 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libykclient/package.nix
 
-diff --git a/pkgs/by-name/yu/yubico-pam/package.nix b/pkgs/by-name/yu/yubico-pam/package.nix
+diff --git a/pkgs/by-name/li/libykclient/package.nix b/pkgs/by-name/li/libykclient/package.nix
 deleted file mode 100644
-index 482b27fdebe9..000000000000
---- a/pkgs/by-name/yu/yubico-pam/package.nix
+index a35a5a92a490..000000000000
+--- a/pkgs/by-name/li/libykclient/package.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
 -  autoreconfHook,
 -  pkg-config,
--  asciidoc,
--  libxslt,
--  docbook_xsl,
--  pam,
--  yubikey-personalization,
--  libyubikey,
--  libykclient,
+-  help2man,
+-  curl,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "yubico-pam";
--  version = "2.27";
+-stdenv.mkDerivation {
+-  pname = "libykclient";
+-  version = "unstable-2019-03-18";
 -  src = fetchFromGitHub {
 -    owner = "Yubico";
--    repo = "yubico-pam";
--    rev = version;
--    sha256 = "0hb773zlf11xz4bwmsqv2mq5d4aq2g0crdr5cp9xwc4ivi5gd4kg";
+-    repo = "yubico-c-client";
+-    rev = "ad9eda6aac4c3f81784607c30b971f4a050b5c2e";
+-    sha256 = "01b19jgv2lypih6lhw9yjjsfl8q1ahl955vhr2ai8ccshh0050yj";
 -  };
 -
 -  nativeBuildInputs = [
 -    autoreconfHook
 -    pkg-config
--    asciidoc
--    libxslt
--    docbook_xsl
+-    help2man
 -  ];
--  buildInputs = [
--    pam
--    yubikey-personalization
--    libyubikey
--    libykclient
--  ];
+-  buildInputs = [ curl ];
 -
 -  meta = with lib; {
--    description = "Yubico PAM module";
--    mainProgram = "ykpamcfg";
--    homepage = "https://developers.yubico.com/yubico-pam";
+-    description = "Yubikey C client library";
+-    mainProgram = "ykclient";
+-    homepage = "https://developers.yubico.com/yubico-c-client";
 -    license = licenses.bsd2;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 62fd46aed46c..8b865d81c1aa 100644
+index 8b865d81c1aa..22f91540ac9c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1708,6 +1708,7 @@ mapAliases {
-   yaml-cpp_0_3 = throw "yaml-cpp_0_3 has been removed, as it was unused"; # Added 2025-09-16
-   yamlpath = throw "'yamlpath' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
-   yeahwm = throw "'yeahwm' has been removed, as it was broken and unmaintained upstream."; # Added 2025-06-12
-+  yubico-pam = throw "'yubico-pam' has been removed as it has been deprecated by Yubico. Consider using 'pam_u2f' instead."; # Added 2025-12-09
-   yubikey-manager-qt = throw "'yubikey-manager-qt' has been removed due to being archived upstream. Consider using 'yubioath-flutter' instead."; # Added 2025-06-07
-   yubikey-personalization-gui = throw "'yubikey-personalization-gui' has been removed due to being archived upstream. Consider using 'yubioath-flutter' instead."; # Added 2025-06-07
-   zandronum-alpha = throw "'zandronum-alpha' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
+@@ -867,6 +867,7 @@ mapAliases {
+   libuinputplus = throw "'libuinputplus' has been removed, as it was unmaintained upstream since 2021, no longer builds, and is no longer used by anything"; # Added 2025-11-02
+   libviper = throw "'libviper' was removed as it is broken and not maintained upstream"; # Added 2025-05-17
+   libwnck3 = throw "'libwnck3' has been renamed to/replaced by 'libwnck'"; # Converted to throw 2025-10-27
++  libykclient = throw "'libykclient' has been removed as it has been deprecated by Yubico."; # Added 2025-12-09
+   lightdm_gtk_greeter = throw "'lightdm_gtk_greeter' has been renamed to/replaced by 'lightdm-gtk-greeter'"; # Converted to throw 2025-10-27
+   lightly-boehs = throw "'lightly-boehs' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   lightly-qt = throw "'lightly-qt' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
