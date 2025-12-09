@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2_ieee1275: init at 2.12
-Date: Sun, 07 Dec 2025 22:26:59 +0000
-Message-ID: <442701.c3623602929@nixpkgs.nixlore.dev>
-In-Reply-To: <442701@nixpkgs.nixlore.dev>
-References: <442701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: clean up 'meta = with' pattern
+Date: Tue, 09 Dec 2025 11:29:36 +0000
+Message-ID: <443046.c3631764234@nixpkgs.nixlore.dev>
+In-Reply-To: <443046@nixpkgs.nixlore.dev>
+References: <443046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442701#issuecomment-3623602929
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443046#issuecomment-3631764234
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6143
+Not quite at the top of my list, yet, but it's getting there. I certainly have not forgotten and would like to finish it off soon.
