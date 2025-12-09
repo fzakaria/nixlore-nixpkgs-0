@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.20.1 -> 0.21.0
-Date: Tue, 09 Dec 2025 00:03:19 +0000
-Message-ID: <467297.c3629569179@nixpkgs.nixlore.dev>
-In-Reply-To: <467297@nixpkgs.nixlore.dev>
-References: <467297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
+Date: Tue, 09 Dec 2025 00:05:43 +0000
+Message-ID: <467398.r3554590387@nixpkgs.nixlore.dev>
+In-Reply-To: <467398@nixpkgs.nixlore.dev>
+References: <467398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467297#issuecomment-3629569179
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#pullrequestreview-3554590387
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio FYI: you can merge this yourself using the merge bot, if you would like to.
+Just FYI, I did something similar recently for K3s/RKE2 in #447847. Not sure whether how I structured the modules is better or not, just something to be aware of.
