@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 12.4.4 -> 12.5.1
-Date: Tue, 09 Dec 2025 14:19:16 +0000
-Message-ID: <468738.merged.1765289956@nixpkgs.nixlore.dev>
-In-Reply-To: <468738@nixpkgs.nixlore.dev>
-References: <468738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2025.2.1 -> 2025.3.2
+Date: Tue, 09 Dec 2025 14:20:16 +0000
+Message-ID: <469024.c3632507831@nixpkgs.nixlore.dev>
+In-Reply-To: <469024@nixpkgs.nixlore.dev>
+References: <469024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468738
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469024#issuecomment-3632507831
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3770a0fcf2fde5156235979061a208bac1bb984f.
+Tested this PR with JBR updates (#469104).
