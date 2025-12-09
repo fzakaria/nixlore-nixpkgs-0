@@ -1,28 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-about: 0.8.3 -> 0.8.4
-Date: Tue, 09 Dec 2025 09:36:36 +0000
-Message-ID: <469171.c3631252486@nixpkgs.nixlore.dev>
-In-Reply-To: <469171@nixpkgs.nixlore.dev>
-References: <469171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.20.1 -> 0.22.1
+Date: Tue, 09 Dec 2025 09:36:37 +0000
+Message-ID: <469158.c3631252569@nixpkgs.nixlore.dev>
+In-Reply-To: <469158@nixpkgs.nixlore.dev>
+References: <469158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469171#issuecomment-3631252486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469158#issuecomment-3631252569
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+@x123 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+- :white_check_mark: x123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: x123 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
