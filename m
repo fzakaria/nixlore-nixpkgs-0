@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fosrl-pangolin: mark insecure
-Date: Tue, 09 Dec 2025 13:09:19 +0000
-Message-ID: <469284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fosrl-pangolin: mark insecure
+Date: Tue, 09 Dec 2025 13:09:20 +0000
+Message-ID: <469284.patch.5e3131824bae@nixpkgs.nixlore.dev>
+In-Reply-To: <469284@nixpkgs.nixlore.dev>
+References: <469284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469284/commits/5e3131824baed9e780b472528ceb6e8e463484c9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469275.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cc78fd575abac5e9f6461bf5d82cf19ff2ae8187)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469284
-base-commit: 112b2c2acdba3b22ef71e0755e28133fb692eccc
+ pkgs/by-name/fo/fosrl-pangolin/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+index 4bcef84d11e2..5268e3ce2a5e 100644
+--- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
++++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+@@ -168,5 +168,9 @@ buildNpmPackage (finalAttrs: {
+     ];
+     platforms = lib.platforms.linux;
+     mainProgram = "pangolin";
++    insecure = true;
++    knownVulnerabilities = [
++      "CVE-2025-55182"
++    ];
+   };
+ })
