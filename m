@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: Fix build with clang >= 21
-Date: Tue, 09 Dec 2025 02:12:25 +0000
-Message-ID: <468560.r3554962385@nixpkgs.nixlore.dev>
-In-Reply-To: <468560@nixpkgs.nixlore.dev>
-References: <468560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.pulseaudio-tcp: init
+Date: Tue, 09 Dec 2025 02:12:50 +0000
+Message-ID: <468655.merged.1765246370@nixpkgs.nixlore.dev>
+In-Reply-To: <468655@nixpkgs.nixlore.dev>
+References: <468655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468560#pullrequestreview-3554962385
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468655
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Eh I have no energy to try the assertion tricks myself.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into master as 0a1c55dae968342f739d99bb411efc41d808d2b0.
