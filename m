@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.20.1 -> 0.22.1
-Date: Tue, 09 Dec 2025 09:36:37 +0000
-Message-ID: <469158.c3631252569@nixpkgs.nixlore.dev>
-In-Reply-To: <469158@nixpkgs.nixlore.dev>
-References: <469158@nixpkgs.nixlore.dev>
+Subject: Re: wechat: incorrect source hash
+Date: Tue, 09 Dec 2025 09:36:45 +0000
+Message-ID: <469208.c3631253168@nixpkgs.nixlore.dev>
+In-Reply-To: <469208@nixpkgs.nixlore.dev>
+References: <469208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469158#issuecomment-3631252569
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469208#issuecomment-3631253168
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@x123 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: x123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: x123 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Looks like hash mismatch is reproducible on my side. Can you try [this PR](https://github.com/NixOS/nixpkgs/pull/469245) and check if it works for you
