@@ -1,38 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/chrony: add pool support
-Date: Tue, 09 Dec 2025 06:15:16 +0000
-Message-ID: <469195.rc2601244136@nixpkgs.nixlore.dev>
-In-Reply-To: <469195.patch.5d9d6e777000@nixpkgs.nixlore.dev>
-References: <469195@nixpkgs.nixlore.dev> <469195.patch.5d9d6e777000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sysdig.sysdig-vscode-ext: 0.2.12 -> 0.2.14
+Date: Tue, 09 Dec 2025 06:15:19 +0000
+Message-ID: <469160.c3630526327@nixpkgs.nixlore.dev>
+In-Reply-To: <469160@nixpkgs.nixlore.dev>
+References: <469160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469195#discussion_r2601244136
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469160#issuecomment-3630526327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-> @@ -84,6 +96,20 @@ in
-> [...]
-> +          "iburst"
-> +          "offline"
-> +        ];
-> +        description = ''
-> +          Set option for pool directives.
-> +
-> +          Default is the same as server option. Use `iburst` to rapidly poll on
-> +          startup. Use `offline` to prevent polling on startup.
+@tembleking wants to merge this PR.
 
-[nitpick] The description for `poolOption` lacks the helpful recommendations that `serverOption` provides. Consider adding similar guidance, such as:
-- Recommended use case for "iburst" (e.g., "Recommended if your machine is consistently online")
-- Recommended use case for "offline" (e.g., "Recommended if your machine boots offline or is otherwise frequently offline")
-```suggestion
-          Use "iburst" to rapidly poll on startup. Recommended if your machine
-          is consistently online.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tembleking is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-          Use "offline" to prevent polling on startup. Recommended if your
-          machine boots offline or is otherwise frequently offline.
-
-          Default is the same as server option.
-```
+:x: Pull Request could not be merged (#305350)
