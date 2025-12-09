@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libblake3: fix cygwin build
-Date: Tue, 09 Dec 2025 17:23:19 +0000
-Message-ID: <468273.rc2603604385@nixpkgs.nixlore.dev>
-In-Reply-To: <468273.rc2595632062@nixpkgs.nixlore.dev>
-References: <468273@nixpkgs.nixlore.dev> <468273.rc2595632062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nebula: test IPv6 connectivity
+Date: Tue, 09 Dec 2025 17:48:13 +0000
+Message-ID: <468305.c3633502547@nixpkgs.nixlore.dev>
+In-Reply-To: <468305@nixpkgs.nixlore.dev>
+References: <468305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468273#discussion_r2603604385
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468305#issuecomment-3633502547
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-> @@ -40,6 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isCygwin ''
-> +    substituteInPlace \
-> +      blake3_impl.h \
-> +      blake3_dispatch.c \
-> +      --replace-fail 'defined(_WIN32)' '(defined(_WIN32) || defined(__CYGWIN__))'
-> +  '';
-
-It is a bad idea, and this is documented in pkgs/README.md.  GitHub sometimes GCs old PR commits except those that were on the PR when it was merged or closed.
+I think the separate PR (#469058) for those changes is good. It's something which can and probably should be backported.
