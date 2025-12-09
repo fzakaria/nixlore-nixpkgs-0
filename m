@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake-checker: 0.2.8 -> 0.2.10
-Date: Tue, 09 Dec 2025 13:15:55 +0000
-Message-ID: <469287.patch.b2c2c9e1f1b1@nixpkgs.nixlore.dev>
-In-Reply-To: <469287@nixpkgs.nixlore.dev>
-References: <469287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.parso: 0.8.4 -> 0.8.5
+Date: Tue, 09 Dec 2025 13:17:14 +0000
+Message-ID: <469273.c3632223974@nixpkgs.nixlore.dev>
+In-Reply-To: <469273@nixpkgs.nixlore.dev>
+References: <469273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469287/commits/b2c2c9e1f1b1d18a797c97b7ac3dee51fe7bba3c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469273#issuecomment-3632223974
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be983ab4b689115c2f64857aae5bd27ff51b4814)
----
- pkgs/by-name/fl/flake-checker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
-index 2c5fd85acacb..6d1d12177c3d 100644
---- a/pkgs/by-name/fl/flake-checker/package.nix
-+++ b/pkgs/by-name/fl/flake-checker/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "flake-checker";
--  version = "0.2.8";
-+  version = "0.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "DeterminateSystems";
-     repo = "flake-checker";
-     rev = "v${version}";
--    hash = "sha256-elHpiMGwJ2KnN75EOTjsjpziYfXiRyTeixhY4rd85m0=";
-+    hash = "sha256-/hwcRsaVdLvjKnCjFzy4T/zdvWjWAMBtfgJX/cNpmOc=";
-   };
- 
--  cargoHash = "sha256-QS38tAJ1V0Avd7N+Mhexv23oh+kxtmr/qvQZLRwP9zA=";
-+  cargoHash = "sha256-5pK0l84L4cEhw5d8n8j6JWEXEbsmWHmHJxB5ZMrnAU0=";
- 
-   meta = with lib; {
-     description = "Health checks for your Nix flakes";
+Nevermind, 0.8.5 is already on `staging` via 0222a22c641ec00cab01855cdc7aaf08bf8304cc.
