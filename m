@@ -1,53 +1,48 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.selectolax: 0.4.4 -> 0.4.6
-Date: Tue, 09 Dec 2025 21:43:22 +0000
-Message-ID: <469412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lexbor: 2.6.0 -> 2.6.0-unstable-2025-11-24
+Date: Tue, 09 Dec 2025 21:43:23 +0000
+Message-ID: <469412.patch.bc3f3b74ff9b@nixpkgs.nixlore.dev>
+In-Reply-To: <469412@nixpkgs.nixlore.dev>
+References: <469412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469412/commits/bc3f3b74ff9b69956a3b9e2a9aa98c897a01a875
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/le/lexbor/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469412
-base-commit: af32f66eb882108b0db2c9f653b97443a6b2c198
+diff --git a/pkgs/by-name/le/lexbor/package.nix b/pkgs/by-name/le/lexbor/package.nix
+index 132e21fac9ba..ff67447363f2 100644
+--- a/pkgs/by-name/le/lexbor/package.nix
++++ b/pkgs/by-name/le/lexbor/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lexbor";
+-  version = "2.6.0";
++  version = "2.6.0-unstable-2025-11-24";
+ 
+   src = fetchFromGitHub {
+     owner = "lexbor";
+     repo = "lexbor";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-l+pIUjHqt+pOyEUKoPQm0i9soQUkxLzLMQDStIiycAw=";
++    rev = "7d726f1bed2f489e79751496c584304e6859ee1b";
++    hash = "sha256-vLP/YJWu1Z2kiT0sFLcMPjzMJHJe457oyPTIsxafTfc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Open source HTML Renderer library";
+     homepage = "https://github.com/lexbor/lexbor";
+-    changelog = "https://github.com/lexbor/lexbor/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/lexbor/lexbor/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+     mainProgram = "lexbor";
