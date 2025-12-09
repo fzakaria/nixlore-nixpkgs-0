@@ -1,54 +1,185 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] minimal-bootstrap.tinycc-{bootstrappable,mes}: Support x86_64-linux
-Date: Tue, 09 Dec 2025 13:53:16 +0000
-Message-ID: <469294.patch.42d26b098407@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] minimal-bootstrap.musl: Support x86_64-linux
+Date: Tue, 09 Dec 2025 13:53:17 +0000
+Message-ID: <469294.patch.60cbef83e025@nixpkgs.nixlore.dev>
 In-Reply-To: <469294@nixpkgs.nixlore.dev>
 References: <469294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294/commits/42d26b098407663afaa820f52d8221281668cddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294/commits/60cbef83e025a167470f66fae093dc9f261cb8fc
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because common.nix is shared across these packages, they are upgraded together.
-This patch applies various x86_64-specific bugfixes to tinycc-bootstrappable
-and upgrades tinycc-mes to the latest "mob" version.
+We now build tinycc-musl through an intermediate stage.
+BEFORE:
+tinycc-mes (links to mes-libc) -> musl -> tinycc-musl (links to musl)
+NOW:
+tinycc-mes (links to mes-libc) -> musl-intermediate
+  -> tinycc-musl-intermediate -> musl -> tinycc-musl
 
-The build scripts are updated to support 64-bit targets. The runtime library
-"libtcc1.c" is changed to include va_list.c for tinycc-bootstrappable, which is
-required to support variadic args on x86_64. On the other hand, we add alloca
-support to libtcc1.c on tinycc-mes.
+This fixes some issues with handling floating-point numbers:
+certain float routines are not implemented are not implemented in mes-libc,
+which would cause a miscompiled musl in the old approach.
+
+Certain unnecessary musl patches are dropped. It is especially important to
+remove the weak symbol patch, which in fact breaks the build.
+
+tinycc-musl is upgraded to the latest "mob" version, with a couple bugfixes.
 ---
- .../tinycc/bootstrappable.nix                 | 76 ++++++++++++++++---
- .../linux/minimal-bootstrap/tinycc/common.nix | 50 +++++++++---
- .../linux/minimal-bootstrap/tinycc/mes.nix    | 37 +++++++--
- 3 files changed, 136 insertions(+), 27 deletions(-)
+ .../linux/minimal-bootstrap/default.nix       | 17 +++++++-
+ .../linux/minimal-bootstrap/musl/1.1.nix      | 18 +++------
+ .../musl/avoid_pthread_x86_64.patch           | 16 ++++++++
+ .../linux/minimal-bootstrap/tinycc/musl.nix   | 40 +++++++++++++------
+ 4 files changed, 64 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
-index 64236471a6c5..ceda1c11b9c6 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
-@@ -9,6 +9,7 @@
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 4c4b461f2f13..7a3ed2181345 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -75,7 +75,7 @@ lib.makeScope
  
- {
-   lib,
-+  buildPlatform,
-   callPackage,
-   fetchurl,
-   kaem,
-@@ -21,6 +22,20 @@ let
-   version = "unstable-2024-07-07";
-   rev = "ea3900f6d5e71776c5cfabcabee317652e3a19ee";
+       gawk-mes = callPackage ./gawk/mes.nix {
+         bash = bash_2_05;
+-        tinycc = tinycc-bootstrappable;
++        tinycc = tinycc-mes;
+         gnused = gnused-mes;
+       };
  
-+  arch =
-+    {
-+      i686-linux = "x86";
-+      x86_64-linux = "x86_64";
-+    }
-+    .${buildPlatform.system};
+@@ -183,11 +183,16 @@ lib.makeScope
+       mes = callPackage ./mes { };
+       mes-libc = callPackage ./mes/libc.nix { };
+ 
+-      musl11 = callPackage ./musl/1.1.nix {
++      musl11-intermediate = callPackage ./musl/1.1.nix {
+         bash = bash_2_05;
+         tinycc = tinycc-mes;
+         gnused = gnused-mes;
+       };
++      musl11 = callPackage ./musl/1.1.nix {
++        bash = bash_2_05;
++        tinycc = tinycc-musl-intermediate;
++        gnused = gnused-mes;
++      };
+ 
+       musl = callPackage ./musl {
+         gcc = gcc46;
+@@ -205,10 +210,18 @@ lib.makeScope
+ 
+       tinycc-bootstrappable = lib.recurseIntoAttrs (callPackage ./tinycc/bootstrappable.nix { });
+       tinycc-mes = lib.recurseIntoAttrs (callPackage ./tinycc/mes.nix { });
++      tinycc-musl-intermediate = lib.recurseIntoAttrs (
++        callPackage ./tinycc/musl.nix {
++          bash = bash_2_05;
++          musl = musl11-intermediate;
++          tinycc = tinycc-mes;
++        }
++      );
+       tinycc-musl = lib.recurseIntoAttrs (
+         callPackage ./tinycc/musl.nix {
+           bash = bash_2_05;
+           musl = musl11;
++          tinycc = tinycc-musl-intermediate;
+         }
+       );
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
+index b14082365652..6a072f100ec1 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
+@@ -34,18 +34,6 @@ let
+       url = "${liveBootstrap}/patches/avoid_sys_clone.patch";
+       hash = "sha256-/ZmH64J57MmbxdfQ4RNjamAiBdkImMTlHsHdgV4gMj4=";
+     })
+-    (fetchurl {
+-      url = "${liveBootstrap}/patches/fenv.patch";
+-      hash = "sha256-vMVGjoN4deAJW5gsSqA207SJqAbvhrnOsGK49DdEiTI=";
+-    })
+-    (fetchurl {
+-      url = "${liveBootstrap}/patches/makefile.patch";
+-      hash = "sha256-03iYBAUnsrEdLIIhhhq5mM6BGnPn2EfUmIHu51opxbw=";
+-    })
+-    (fetchurl {
+-      url = "${liveBootstrap}/patches/musl_weak_symbols.patch";
+-      hash = "sha256-/d9a2eUkpe9uyi1ye6T4CiYc9MR3FZ9na0Gb90+g4v0=";
+-    })
+     (fetchurl {
+       url = "${liveBootstrap}/patches/set_thread_area.patch";
+       hash = "sha256-RIZYqbbRSx4X/0iFUhriwwBRmoXVR295GNBUjf2UrM0=";
+@@ -58,6 +46,7 @@ let
+     # to avoid `error: implicit declaration of function '__stdio_exit'`
+     # Required to fix buffered stdout being truncated on exit
+     ./stdio_flush_on_exit.patch
++    ./avoid_pthread_x86_64.patch
+     (fetchurl {
+       url = "${liveBootstrap}/patches/va_list.patch";
+       hash = "sha256-UmcMIl+YCi3wIeVvjbsCyqFlkyYsM4ECNwTfXP+s7vg=";
+@@ -99,6 +88,11 @@ bash.runCommand "${pname}-${version}"
+     sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
+       src/misc/wordexp.c
+ 
++    # @PLT specifier is not supported by tinycc.
++    # Calls do go through PLT regardless.
++    sed -i 's|@PLT||' src/math/x86_64/expl.s
++    sed -i 's|@PLT||' src/signal/x86_64/sigsetjmp.s
 +
+     # Configure
+     bash ./configure \
+       --prefix=$out \
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch b/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
+new file mode 100644
+index 000000000000..b2aa1e004ab0
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
+@@ -0,0 +1,16 @@
++diff --git arch/x86_64/pthread_arch.h arch/x86_64/pthread_arch.h
++index 65e880c..91b4a63 100644
++--- arch/x86_64/pthread_arch.h
+++++ arch/x86_64/pthread_arch.h
++@@ -1,8 +1,8 @@
+++extern pthread_t g_pthread;
+++
++ static inline struct pthread *__pthread_self()
++ {
++-	struct pthread *self;
++-	__asm__ ("mov %%fs:0,%0" : "=r" (self) );
++-	return self;
+++	return g_pthread;
++ }
++ 
++ #define TP_ADJ(p) (p)
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
+index 62f69fe1c24f..4fceaf33471d 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
+@@ -2,26 +2,31 @@
+   lib,
+   fetchurl,
+   bash,
+-  tinycc-bootstrappable,
++  tinycc,
+   musl,
+   gnupatch,
+   gnutar,
+   gzip,
++  buildPlatform,
+ }:
+ let
+   pname = "tinycc-musl";
+-  # next commit introduces use of realpath (unsupported in mes-libc)
+-  version = "unstable-2023-07-31";
+-  rev = "fd6d2180c5c801bb0b4c5dde27d61503059fc97d";
++  version = "unstable-2025-12-03";
++  rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
+ 
+   src = fetchurl {
+     url = "https://repo.or.cz/tinycc.git/snapshot/${rev}.tar.gz";
+-    hash = "sha256-R81SNbEmh4s9FNQxCWZwUiMCYRkkwOHAdRf0aMnnRiA=";
++    hash = "sha256-MRuqq3TKcfIahtUWdhAcYhqDiGPkAjS8UTMsDE+/jGU=";
+   };
+ 
 +  tccTarget =
 +    {
 +      i686-linux = "I386";
@@ -56,300 +187,13 @@ index 64236471a6c5..ceda1c11b9c6 100644
 +    }
 +    .${buildPlatform.system};
 +
-   tarball = fetchurl {
-     url = "https://gitlab.com/janneke/tinycc/-/archive/${rev}/tinycc-${rev}.tar.gz";
-     sha256 = "sha256-16JBGJATAWP+lPylOi3+lojpdv0SR5pqyxOV2PiVx0A=";
-@@ -34,8 +49,39 @@ let
- 
-       # Patch
-       cd tinycc-${rev}
-+
-+      cp ${mes-libc}/lib/libtcc1.c lib/libtcc1.c
-+
-       # Static link by default
-       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
-+
-+      # TODO: may not need following patches for mes 0.28.
-+      # Or maybe we don't need tinycc-bootstrappable for mes 0.28?
-+
-+      # mes-libc depends on max_align_t in stddef.h, which is not provided by tinycc-boot
-+      replace --file include/stddef.h --output include/stddef.h --match-on "void *alloca" --replace-with "
-+        typedef union { long double ld; long long ll; } max_align_t;
-+        void *alloca
-+      "
-+      # VLA is broken in mescc 0.27.1. alloca is not available either. Let's just use malloc and leak on x86_64.
-+      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "char _onstack[nb_args], *onstack = _onstack;" --replace-with "char *onstack = tcc_malloc(nb_args);"
-+
-+      # Abort is not provided by mescc
-+      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "abort();" --replace-with "/* abort(); */"
-+
-+      # Work around bug in mescc.
-+      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "g(vtop->c.i & (ll ? 63 : 31));" --replace-with "if (ll) g(vtop->c.i & 63); else g(vtop->c.i & 31);"
-+
-+      # Normally tinycc only performs relocations on the PLT when creating a dynamically-linked executable.
-+      # This is fine for most targets because a PLT is not generated. But on x86_64 we do generate a PLT and hence
-+      # we must assure plt->got references are appropriately relocated.
-+      # This patch is applied even if we aren't targeting x86_64. Because there's no PLT outside x86_64, it's basically a no-op.
-+      replace --file tccelf.c --output tccelf.c --match-on "fill_got(s1);" --replace-with "
-+      {
-+        fill_got(s1);
-+        relocate_plt(s1);
-+      }
-+      "
-     '')
-     + "/tinycc-${rev}";
- 
-@@ -44,7 +90,10 @@ let
-     homepage = "https://gitlab.com/janneke/tinycc";
-     license = lib.licenses.lgpl21Only;
-     teams = [ lib.teams.minimal-bootstrap ];
--    platforms = [ "i686-linux" ];
-+    platforms = [
-+      "i686-linux"
-+      "x86_64-linux"
-+    ];
-   };
- 
-   pname = "tinycc-boot-mes";
-@@ -67,23 +116,24 @@ let
-             -o tcc.s \
-             -I . \
-             -D BOOTSTRAP=1 \
--            -D HAVE_LONG_LONG=0 \
-+            -D HAVE_LONG_LONG=${if buildPlatform.is64bit then "1" else "0"} \
-             -I ${src} \
--            -D TCC_TARGET_I386=1 \
-+            -D TCC_TARGET_${tccTarget}=1 \
-             -D inline= \
-             -D CONFIG_TCCDIR=\"\" \
-             -D CONFIG_SYSROOT=\"\" \
-             -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
-             -D CONFIG_TCC_ELFINTERP=\"/mes/loader\" \
-             -D CONFIG_TCC_LIBPATHS=\"{B}\" \
--            -D CONFIG_TCC_SYSINCLUDEPATHS=\"${mes-libc}/include\" \
--            -D TCC_LIBGCC=\"${mes-libc}/lib/x86-mes/libc.a\" \
-+            -D CONFIG_TCC_SYSINCLUDEPATHS=\"${src}/include:${mes-libc}/include\" \
-+            -D TCC_LIBGCC=\"libc.a\" \
-+            -D TCC_LIBTCC1=\"libtcc1.a\" \
-             -D CONFIG_TCC_LIBTCC1_MES=0 \
-             -D CONFIG_TCCBOOT=1 \
-             -D CONFIG_TCC_STATIC=1 \
-             -D CONFIG_USE_LIBGCC=1 \
-             -D TCC_MES_LIBC=1 \
--            -D TCC_VERSION=\"${version}\" \
-+            -D TCC_VERSION=\"0.9.28-${version}\" \
-             -D ONE_SOURCE=1 \
-             ${src}/tcc.c
-           mkdir -p ''${out}/bin
-@@ -95,10 +145,9 @@ let
-         '';
- 
-     libs = recompileLibc {
--      inherit pname version;
-+      inherit pname version src;
-       tcc = compiler;
--      src = mes-libc;
--      libtccOptions = mes-libc.CFLAGS;
-+      libtccOptions = mes-libc.CFLAGS + " -DTCC_TARGET_${tccTarget}=1";
-     };
-   };
- 
-@@ -110,11 +159,12 @@ let
-     inherit src version meta;
-     prev = tinycc-boot-mes;
-     buildOptions = [
--      "-D HAVE_LONG_LONG_STUB=1"
-+      "-D HAVE_LONG_LONG=1"
-       "-D HAVE_SETJMP=1"
-     ];
-     libtccBuildOptions = [
--      "-D HAVE_LONG_LONG_STUB=1"
-+      "-D HAVE_LONG_LONG=1"
-+      "-DTCC_TARGET_${tccTarget}=1"
-     ];
-   };
- 
-@@ -129,6 +179,7 @@ let
-     ];
-     libtccBuildOptions = [
-       "-D HAVE_LONG_LONG=1"
-+      "-DTCC_TARGET_${tccTarget}=1"
-     ];
-   };
- 
-@@ -145,6 +196,7 @@ let
-     libtccBuildOptions = [
-       "-D HAVE_FLOAT_STUB=1"
-       "-D HAVE_LONG_LONG=1"
-+      "-DTCC_TARGET_${tccTarget}=1"
-     ];
-   };
- 
-@@ -161,6 +213,7 @@ let
-     libtccBuildOptions = [
-       "-D HAVE_FLOAT=1"
-       "-D HAVE_LONG_LONG=1"
-+      "-DTCC_TARGET_${tccTarget}=1"
-     ];
-   };
- in
-@@ -177,5 +230,6 @@ buildTinyccMes {
-   libtccBuildOptions = [
-     "-D HAVE_FLOAT=1"
-     "-D HAVE_LONG_LONG=1"
-+    "-DTCC_TARGET_${tccTarget}=1"
+   patches = [
+-    ./ignore-duplicate-symbols.patch
+-    ./ignore-static-inside-array.patch
+     ./static-link.patch
    ];
- }
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix
-index 4b77c2a40f8b..fc3895280bce 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix
-@@ -2,6 +2,7 @@
-   lib,
-   kaem,
-   mes-libc,
-+  buildPlatform,
- }:
  
- rec {
-@@ -14,6 +15,14 @@ rec {
-       version,
-       src,
-       libtccOptions,
-+      libtccSources ? [
-+        "${src}/lib/libtcc1.c"
-+        "${src}/lib/va_list.c"
-+      ],
-+      libtccObjects ? [
-+        "libtcc1.o"
-+        "va_list.o"
-+      ],
-     }:
-     let
- 
-@@ -25,15 +34,18 @@ rec {
-       '';
- 
-       library =
--        lib: options: source:
--        kaem.runCommand "${lib}.a" { } ''
--          ${tcc}/bin/tcc ${options} -c -o ${lib}.o ${source}
--          ${tcc}/bin/tcc -ar cr ''${out} ${lib}.o
-+        let
-+          compileCmd = options: source: "${tcc}/bin/tcc ${options} -c ${source}";
-+        in
-+        libName: options: sources: objs:
-+        kaem.runCommand "${libName}.a" { } ''
-+          ${lib.strings.concatMapStringsSep "\n" (compileCmd options) sources}
-+          ${tcc}/bin/tcc -ar cr ''${out} ${lib.strings.concatStringsSep " " objs}
-         '';
- 
--      libtcc1 = library "libtcc1" libtccOptions "${src}/lib/libtcc1.c";
--      libc = library "libc" mes-libc.CFLAGS "${mes-libc}/lib/libc.c";
--      libgetopt = library "libgetopt" mes-libc.CFLAGS "${mes-libc}/lib/libgetopt.c";
-+      libtcc1 = library "libtcc1" libtccOptions libtccSources libtccObjects;
-+      libc = library "libc" mes-libc.CFLAGS [ "${mes-libc}/lib/libc.c" ] [ "libc.o" ];
-+      libgetopt = library "libgetopt" mes-libc.CFLAGS [ "${mes-libc}/lib/libgetopt.c" ] [ "libgetopt.o" ];
-     in
-     kaem.runCommand "${pname}-libs-${version}" { } ''
-       mkdir -p ''${out}/lib
-@@ -52,16 +64,30 @@ rec {
-       src,
-       prev,
-       buildOptions,
-+      libtccSources ? [
-+        "${src}/lib/libtcc1.c"
-+        "${src}/lib/va_list.c"
-+      ],
-+      libtccObjects ? [
-+        "libtcc1.o"
-+        "va_list.o"
-+      ],
-       libtccBuildOptions,
-       meta,
-     }:
-     let
-+      tccTarget =
-+        {
-+          i686-linux = "I386";
-+          x86_64-linux = "X86_64";
-+        }
-+        .${buildPlatform.system};
-       options = lib.strings.concatStringsSep " " buildOptions;
-       libtccOptions = lib.strings.concatStringsSep " " (
-         [
-           "-c"
-           "-D"
--          "TCC_TARGET_I386=1"
-+          "TCC_TARGET_${tccTarget}=1"
-         ]
-         ++ libtccBuildOptions
-       );
-@@ -97,20 +123,20 @@ rec {
-               ${options} \
-               -I . \
-               -I ${src} \
--              -D TCC_TARGET_I386=1 \
-+              -D TCC_TARGET_${tccTarget}=1 \
-               -D CONFIG_TCCDIR=\"\" \
-               -D CONFIG_SYSROOT=\"\" \
-               -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
-               -D CONFIG_TCC_ELFINTERP=\"\" \
-               -D CONFIG_TCC_LIBPATHS=\"{B}\" \
--              -D CONFIG_TCC_SYSINCLUDEPATHS=\"${mes-libc}/include\" \
-+              -D CONFIG_TCC_SYSINCLUDEPATHS=\"${src}/include:${mes-libc}/include\" \
-               -D TCC_LIBGCC=\"libc.a\" \
-               -D TCC_LIBTCC1=\"libtcc1.a\" \
-               -D CONFIG_TCCBOOT=1 \
-               -D CONFIG_TCC_STATIC=1 \
-               -D CONFIG_USE_LIBGCC=1 \
-               -D TCC_MES_LIBC=1 \
--              -D TCC_VERSION=\"${version}\" \
-+              -D TCC_VERSION=\"0.9.28-${version}\" \
-               -D ONE_SOURCE=1 \
-               ${src}/tcc.c
-           '';
-@@ -120,6 +146,8 @@ rec {
-           version
-           src
-           libtccOptions
-+          libtccSources
-+          libtccObjects
-           ;
-         tcc = compiler;
-       };
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
-index 3cd2e35de7ef..6cfe73252671 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
-@@ -14,12 +14,12 @@
- let
-   inherit (callPackage ./common.nix { }) buildTinyccMes;
- 
--  version = "unstable-2023-04-20";
--  rev = "86f3d8e33105435946383aee52487b5ddf918140";
-+  version = "unstable-2025-12-03";
-+  rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
- 
-   tarball = fetchurl {
-     url = "https://repo.or.cz/tinycc.git/snapshot/${rev}.tar.gz";
--    sha256 = "11idrvbwfgj1d03crv994mpbbbyg63j1k64lw1gjy7mkiifw2xap";
-+    hash = "sha256-MRuqq3TKcfIahtUWdhAcYhqDiGPkAjS8UTMsDE+/jGU=";
-   };
-   src =
-     (kaem.runCommand "tinycc-${version}-source" { } ''
-@@ -32,6 +32,10 @@ let
-       cd tinycc-${builtins.substring 0 7 rev}
-       # Static link by default
-       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
-+      replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
-+
-+      # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
-+      replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
-     '')
-     + "/tinycc-${builtins.substring 0 7 rev}";
- 
-@@ -40,9 +44,15 @@ let
+@@ -30,7 +35,10 @@ let
      homepage = "https://repo.or.cz/w/tinycc.git";
      license = lib.licenses.lgpl21Only;
      teams = [ lib.teams.minimal-bootstrap ];
@@ -360,49 +204,70 @@ index 3cd2e35de7ef..6cfe73252671 100644
 +    ];
    };
  
-+  config_h = builtins.toFile "config_tccdefs.h" ''
-+    "#include <mes/config.h>\n"
-+  '';
-   tccdefs = kaem.runCommand "tccdefs-${version}" { } ''
-     mkdir ''${out}
-     ${tinycc-bootstrappable.compiler}/bin/tcc \
-@@ -50,7 +60,8 @@ let
-       -DC2STR \
-       -o c2str \
-       ${src}/conftest.c
--    ./c2str ${src}/include/tccdefs.h ''${out}/tccdefs_.h
-+    ./c2str ${src}/include/tccdefs.h tccdefs_.h
-+    catm ''${out}/tccdefs_.h tccdefs_.h ${config_h}
-   '';
+   tinycc-musl =
+@@ -39,7 +47,7 @@ let
+         inherit pname version meta;
  
-   tinycc-mes-boot = buildTinyccMes {
-@@ -66,6 +77,14 @@ let
-       "-I ${tccdefs}"
-       "-D CONFIG_TCC_SEMLOCK=0"
-     ];
-+    libtccSources = [
-+      "${src}/lib/libtcc1.c"
-+      "${src}/lib/alloca.S"
-+    ];
-+    libtccObjects = [
-+      "libtcc1.o"
-+      "alloca.o"
-+    ];
-     libtccBuildOptions = [
-       "-D HAVE_FLOAT=1"
-       "-D HAVE_LONG_LONG=1"
-@@ -89,6 +108,14 @@ buildTinyccMes {
-     "-I ${tccdefs}"
-     "-D CONFIG_TCC_SEMLOCK=0"
-   ];
-+  libtccSources = [
-+    "${src}/lib/libtcc1.c"
-+    "${src}/lib/alloca.S"
-+  ];
-+  libtccObjects = [
-+    "libtcc1.o"
-+    "alloca.o"
-+  ];
-   libtccBuildOptions = [
-     "-D HAVE_FLOAT=1"
-     "-D HAVE_LONG_LONG=1"
+         nativeBuildInputs = [
+-          tinycc-bootstrappable.compiler
++          tinycc.compiler
+           gnupatch
+           gnutar
+           gzip
+@@ -52,6 +60,10 @@ let
+ 
+         # Patch
+         ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
++        replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
++
++        # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
++        replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
+ 
+         # Configure
+         touch config.h
+@@ -62,7 +74,7 @@ let
+         ln -s ${musl}/lib/libtcc1.a ./libtcc1.a
+ 
+         tcc \
+-          -B ${tinycc-bootstrappable.libs}/lib \
++          -B ${tinycc.libs}/lib \
+           -DC2STR \
+           -o c2str \
+           conftest.c
+@@ -71,7 +83,7 @@ let
+         tcc -v \
+           -static \
+           -o tcc-musl \
+-          -D TCC_TARGET_I386=1 \
++          -D TCC_TARGET_${tccTarget}=1 \
+           -D CONFIG_TCCDIR=\"\" \
+           -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
+           -D CONFIG_TCC_ELFINTERP=\"/musl/loader\" \
+@@ -86,8 +98,9 @@ let
+           -D TCC_MUSL=1 \
+           -D CONFIG_TCC_PREDEFS=1 \
+           -D CONFIG_TCC_SEMLOCK=0 \
++          -D CONFIG_TCC_BACKTRACE=0 \
+           -B . \
+-          -B ${tinycc-bootstrappable.libs}/lib \
++          -B ${tinycc.libs}/lib \
+           tcc.c
+         # libtcc1.a
+         rm -f libtcc1.a
+@@ -99,7 +112,7 @@ let
+           -v \
+           -static \
+           -o tcc-musl \
+-          -D TCC_TARGET_I386=1 \
++          -D TCC_TARGET_${tccTarget}=1 \
+           -D CONFIG_TCCDIR=\"\" \
+           -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
+           -D CONFIG_TCC_ELFINTERP=\"/musl/loader\" \
+@@ -114,6 +127,7 @@ let
+           -D TCC_MUSL=1 \
+           -D CONFIG_TCC_PREDEFS=1 \
+           -D CONFIG_TCC_SEMLOCK=0 \
++          -D CONFIG_TCC_BACKTRACE=0 \
+           -B . \
+           -B ${musl}/lib \
+           tcc.c
