@@ -1,109 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/vaultwarden: add configureNginx option
-Date: Tue, 09 Dec 2025 00:34:46 +0000
-Message-ID: <469132.patch.16270a08a89e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/vaultwarden: add configurePostgres option
+Date: Tue, 09 Dec 2025 00:34:47 +0000
+Message-ID: <469132.patch.25729b3bfd18@nixpkgs.nixlore.dev>
 In-Reply-To: <469132@nixpkgs.nixlore.dev>
 References: <469132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469132/commits/16270a08a89ed762b5029f9190b4fe684f33b141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469132/commits/25729b3bfd189b4b2894efcf1e56689be008841f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/security/vaultwarden/default.nix | 64 ++++++++++++++-----
- 1 file changed, 49 insertions(+), 15 deletions(-)
+ .../services/security/vaultwarden/default.nix | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-index c2778b535d13..9b67ec506580 100644
+index 9b67ec506580..d8b19dfb282d 100644
 --- a/nixos/modules/services/security/vaultwarden/default.nix
 +++ b/nixos/modules/services/security/vaultwarden/default.nix
-@@ -115,21 +115,7 @@ in
-           DOMAIN = "https://bitwarden.example.com";
-           SIGNUPS_ALLOWED = false;
+@@ -7,6 +7,7 @@
  
--          # Vaultwarden currently recommends running behind a reverse proxy
--          # (nginx or similar) for TLS termination, see
--          # https://github.com/dani-garcia/vaultwarden/wiki/Hardening-Guide#reverse-proxying
--          # > you should avoid enabling HTTPS via vaultwarden's built-in Rocket TLS support,
--          # > especially if your instance is publicly accessible.
--          #
--          # A suitable NixOS nginx reverse proxy example config might be:
--          #
--          #     services.nginx.virtualHosts."bitwarden.example.com" = {
--          #       enableACME = true;
--          #       forceSSL = true;
--          #       locations."/" = {
--          #         proxyPass = "http://127.0.0.1:''${toString config.services.vaultwarden.config.ROCKET_PORT}";
--          #       };
--          #     };
-+          # Vaultwarden recommends running behind a reverse proxy, the configureNginx option can be used for that.
-           ROCKET_ADDRESS = "127.0.0.1";
-           ROCKET_PORT = 8222;
+ let
+   cfg = config.services.vaultwarden;
++
+   user = config.users.users.vaultwarden.name;
+   group = config.users.groups.vaultwarden.name;
  
-@@ -171,6 +157,18 @@ in
-       '';
+@@ -163,6 +164,12 @@ in
+       description = "Whether to configure nginx to serve VaultWarden.";
      };
  
-+    configureNginx = lib.mkOption {
++    configurePostgres = lib.mkOption {
 +      type = lib.types.bool;
 +      default = false;
-+      description = "Whether to configure nginx to serve VaultWarden.";
++      description = "Whether to configure a local PostgreSQL server.";
 +    };
 +
-+    domain = lib.mkOption {
-+      type = with lib.types; nullOr str;
-+      default = null;
-+      description = "The domain under which VaultWarden will be reachable.";
-+    };
-+
-     environmentFile = lib.mkOption {
-       type = with lib.types; coercedTo path lib.singleton (listOf path);
-       default = [ ];
-@@ -210,8 +208,44 @@ in
-         assertion = cfg.backupDir != null -> !(lib.hasPrefix dataDir cfg.backupDir);
-         message = "Backup directory can not be in ${dataDir}";
-       }
-+      {
-+        assertion = cfg.configureNginx -> cfg.domain != null;
-+        message = "Setting services.vaultwarden.configureNginx to true requires configuring services.vaultwarden.domain!";
-+      }
-     ];
+     domain = lib.mkOption {
+       type = with lib.types; nullOr str;
+       default = null;
+@@ -234,8 +241,20 @@ in
+         };
+       };
  
-+    services = {
-+      nginx = lib.mkIf cfg.configureNginx {
++      postgresql = lib.mkIf cfg.configurePostgres {
 +        enable = true;
-+        upstreams.vaultwarden.servers."127.0.0.1:${toString cfg.config.ROCKET_PORT}" = { };
-+        virtualHosts.${cfg.domain} = {
-+          forceSSL = true;
-+          locations = {
-+            "/".proxyPass = "http://vaultwarden";
-+            "= /notifications/anonymous-hub" = {
-+              proxyPass = "http://vaultwarden";
-+              proxyWebsockets = true;
-+            };
-+            "= /notifications/hub" = {
-+              proxyPass = "http://vaultwarden";
-+              proxyWebsockets = true;
-+            };
-+          };
-+        };
++        ensureDatabases = [ "vaultwarden" ];
++        ensureUsers = [
++          {
++            name = "vaultwarden";
++            ensureDBOwnership = true;
++          }
++        ];
 +      };
 +
-+      vaultwarden.config = lib.mkMerge [
-+        {
-+          DOMAIN = lib.mkIf (cfg.domain != null) "https://${cfg.domain}";
-+        }
-+        (lib.mkIf cfg.configureNginx {
-+          ENABLE_WEBSOCKET = true;
-+          ROCKET_ADDRESS = "127.0.0.1";
-+          ROCKET_PORT = lib.mkDefault 8222;
-+        })
-+      ];
-+    };
-+
+       vaultwarden.config = lib.mkMerge [
+         {
++          DATABASE_URL = lib.mkIf cfg.configurePostgres "postgresql:///vaultwarden?host=/run/postgresql";
+           DOMAIN = lib.mkIf (cfg.domain != null) "https://${cfg.domain}";
+         }
+         (lib.mkIf cfg.configureNginx {
+@@ -248,7 +267,8 @@ in
+ 
      systemd = {
        services.vaultwarden = {
-         after = [ "network-online.target" ];
+-        after = [ "network-online.target" ];
++        after = [ "network-online.target" ] ++ lib.optional cfg.configurePostgres "postgresql.target";
++        requires = lib.mkIf cfg.configurePostgres [ "postgresql.target" ];
+         wants = [ "network-online.target" ];
+         path = with pkgs; [ openssl ];
+         serviceConfig = {
