@@ -1,40 +1,46 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nps: set updateScript
-Date: Tue, 09 Dec 2025 16:11:50 +0000
-Message-ID: <469328.patch.914abfbca450@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nps: 0.2.9 -> 0.2.12
+Date: Tue, 09 Dec 2025 16:11:51 +0000
+Message-ID: <469328.patch.5770084e5c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <469328@nixpkgs.nixlore.dev>
 References: <469328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469328/commits/914abfbca45049b1bec213723e4bd2952c13bfb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469328/commits/5770084e5c9e082d11287a0adec4c82a55c583ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc9005d756caf730d12c76c2a9d4fb5769d6c729)
+Diff: https://github.com/OleMussmann/nps/compare/v0.2.9...v0.2.12
+
+Changelog: https://github.com/OleMussmann/nps/releases/tag/v0.2.12
+(cherry picked from commit cfdead038ff77623aa04bb8b276b1a7724ccae48)
 ---
- pkgs/by-name/np/nps/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/np/nps/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/np/nps/package.nix b/pkgs/by-name/np/nps/package.nix
-index 60d1a09a52fd..a2dda54bc07c 100644
+index a2dda54bc07c..df9afac22584 100644
 --- a/pkgs/by-name/np/nps/package.nix
 +++ b/pkgs/by-name/np/nps/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   nix,
-+  nix-update-script,
-   fetchFromGitHub,
-   rustPlatform,
- }:
-@@ -20,6 +21,8 @@ rustPlatform.buildRustPackage rec {
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nps";
+-  version = "0.2.9";
++  version = "0.2.12";
+ 
+   src = fetchFromGitHub {
+     owner = "OleMussmann";
+     repo = "nps";
+     tag = "v${version}";
+-    hash = "sha256-q/PkigsNAI7MCmeDFBMGuZJFXVL95pQCNOVhNvBH9dc=";
++    hash = "sha256-kOVpn13lJYeO/99e39c0wbe7qcKHyMj5v4prBtZ3N7s=";
+   };
+ 
+-  cargoHash = "sha256-MThyvhzZXRM4l0K8csLDldMVKiDxKZ5EIFATGVpGpVc=";
++  cargoHash = "sha256-dJA9fOU06txPAx5kMl7aGoFeKo7UXqB7X+viUfJqG/M=";
  
    nativeCheckInputs = [ nix ];
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Cache the nix package list, query and sort results by relevance";
-     longDescription = ''
