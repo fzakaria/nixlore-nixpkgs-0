@@ -1,15 +1,15 @@
-From: "minksd" <minksd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/tuned - Add declarative default profile
-Date: Tue, 09 Dec 2025 14:04:58 +0000
-Message-ID: <468985.c3632438980@nixpkgs.nixlore.dev>
-In-Reply-To: <468985@nixpkgs.nixlore.dev>
-References: <468985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-bongocat: 1.2.5 -> 1.3.2
+Date: Tue, 09 Dec 2025 14:10:02 +0000
+Message-ID: <468693.merged.1765289402@nixpkgs.nixlore.dev>
+In-Reply-To: <468693@nixpkgs.nixlore.dev>
+References: <468693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468985#issuecomment-3632438980
-X-GitHub-Login: minksd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468693
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like PR [#463443](https://github.com/NixOS/nixpkgs/pull/463443) technically fixes this, however, I feel that a defaultProfile option as an abstraction may still be nice. Maybe just append a match all ${defaultProfile} = {} to the end of the new recommend section?
+Merged into master as 9cb67b8661a370f46d1430cfe28636573521aa55.
