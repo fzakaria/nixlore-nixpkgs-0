@@ -1,65 +1,28 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.frama-c-lannotate: init at 0.2.4
-Date: Tue, 09 Dec 2025 14:37:02 +0000
-Message-ID: <467858.c3632591703@nixpkgs.nixlore.dev>
-In-Reply-To: <467858@nixpkgs.nixlore.dev>
-References: <467858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chromium: implementing chromium browser/prefs via options
+Date: Tue, 09 Dec 2025 15:06:58 +0000
+Message-ID: <467869.r3557954225@nixpkgs.nixlore.dev>
+In-Reply-To: <467869@nixpkgs.nixlore.dev>
+References: <467869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467858#issuecomment-3632591703
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467869#pullrequestreview-3557954225
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did a change but I am not fully sure this is what you meant.
+Changes requested.
 
-not quite, what we want here is to override the entire ocaml package set for framac
+> Given that i am no good at nix but im willing to learn/contribute and make this better for everyone so here's a fresh start from my side.
 
-you can either:
+This is great to hear, but please note that this might not be the greatest experience to start contributiing to nixpkgs. I don't want to discourage you, but I won't be the fastest to respond here and this is a particularly messy module, as mentioned before.
+Contributing to nixpkgs by doing a few easy version bumps, adding yourself as maintainer to packages you care about, and maybe even touching some other modules will surely be less frustrating with likely significantly better feedback loop cycles.
 
-```nix
-...
-let
-  framac' = pkgs.framac.override {
-    inherit ocamlPackages; # use the auto populated ocamlPackages (refers to self at callsite not pkgs.ocamlPackages)
-  };
-in
-...
-```
+To quote my review/comment from <https://github.com/NixOS/nixpkgs/pull/394028#pullrequestreview-3512175918>:
 
-or override at call site (and get rid of the override in pkgs/development/ocaml-modules/frama-c/default.nix):
+> We should focus on implementing #268834 for `brave` first, and then arguably do the same for `google-chrome`. There will be breaking changes, for sure. But moving `brave` and potentially `google-chrome` out of `programs.chromium` and into their own `programs.brave` and `programs.google-chrome` or whatever, is needed to solve on of the fundamental issues this module has.
 
-```nix
-...
-# i like this one better ;)
-         frama-c = callPackage ../development/ocaml-modules/frama-c {
-           framac = pkgs.framac.override { ocamlPackages = self; };
-         }
-...
-```
+Can we please work towards implementing #268834 first?
 
-you can test it out with smth like
-
-```console
-$ nom-build -A ocaml-ng.ocamlPackages_5_2.frama-c-lannotate
-$ nom-build -A ocaml-ng.ocamlPackages_5_3.frama-c-lannotate
-$ nom-build -A ocaml-ng.ocamlPackages_5_4.frama-c-lannotate
-```
-
-btw pkgs/by-name/fr/framac/package.nix is missing camlzip in build inputs, i'm getting
-
-```nix
-       > File "src/dune", line 53, characters 122-125:
-       > 53 |   (libraries frama-c.init fpath str unix zarith ocamlgraph dynlink yaml.unix yojson menhirLib dune-site dune-site.plugins zip)
-       >                                                                                                                                ^^^
-       > Error: Library "zip" not found.
-       > -> required by library "frama-c.kernel" in _build/default/src
-       > -> required by executable empty_file in src/init/boot/dune:45
-       > -> required by _build/default/src/init/boot/empty_file.exe
-       > -> required by _build/install/default/bin/frama-c
-       > -> required by _build/default/frama-c.install
-       > -> required by alias install
-```
-
-when trying to build with a non default ocaml version
+Marking as draft until then.
