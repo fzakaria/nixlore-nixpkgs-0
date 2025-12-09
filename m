@@ -1,55 +1,53 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "Sarun Intaralawan" <sarunint@sarunint.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] musescore: 4.6.3 -> 4.6.4
-Date: Tue, 09 Dec 2025 16:00:15 +0000
-Message-ID: <469322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] musescore: 4.6.3 -> 4.6.4
+Date: Tue, 09 Dec 2025 16:00:16 +0000
+Message-ID: <469322.patch.15672ae5cd90@nixpkgs.nixlore.dev>
+In-Reply-To: <469322@nixpkgs.nixlore.dev>
+References: <469322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469322/commits/15672ae5cd900c86c658cd1084edfd4d1914fcb3
 X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Musescore 4.6.4 now includes the 2 patches needed for 4.6.3 to be built, so they're removed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mu/musescore/package.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469322
-base-commit: 2ea1de4b90a9fdfa7b8e2845067972a48956df11
+diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
+index 1edd568c179c..f4b4f8268529 100644
+--- a/pkgs/by-name/mu/musescore/package.nix
++++ b/pkgs/by-name/mu/musescore/package.nix
+@@ -28,28 +28,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "musescore";
+-  version = "4.6.3";
++  version = "4.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "musescore";
+     repo = "MuseScore";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WLzt/Ox6GrfWD0/l8/Ksc2ptg5LZSOXXnlsSnenfZtI=";
++    hash = "sha256-fBkokokyCJcwYRgdrtWQEqW1rcdlmVQu1OrMJeKA8Sc=";
+   };
+ 
+-  patches = [
+-    # https://github.com/musescore/MuseScore/pull/30422
+-    (fetchpatch {
+-      url = "https://github.com/musescore/MuseScore/commit/bda5eac091bca1db15fbe9546b2d71b7e8a126c8.patch";
+-      hash = "sha256-MTSFxmwBWaOXipeUqIFKP4Oek087oqW2MQvltV9vAgA=";
+-    })
+-    # https://github.com/musescore/MuseScore/pull/30691
+-    (fetchpatch {
+-      url = "https://github.com/musescore/MuseScore/commit/840f8b7ded19cdc5d2dc78d32e396494aaf8c4c0.patch";
+-      hash = "sha256-MfHLFQbgvgNTd5G3mxCMlS7bF8LrNWMLZUQ+A21l/RM=";
+-    })
+-  ];
+-
+   cmakeFlags = [
+     "-DMUSE_APP_BUILD_MODE=release"
+     # Disable the build and usage of the `/bin/crashpad_handler` utility - it's
