@@ -1,18 +1,27 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.51.0 -> 4.53.0
-Date: Tue, 09 Dec 2025 17:51:20 +0000
-Message-ID: <468546.c3633515758@nixpkgs.nixlore.dev>
-In-Reply-To: <468546@nixpkgs.nixlore.dev>
-References: <468546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libblake3: fix cygwin build
+Date: Tue, 09 Dec 2025 18:34:07 +0000
+Message-ID: <468273.rc2603854272@nixpkgs.nixlore.dev>
+In-Reply-To: <468273.rc2595632062@nixpkgs.nixlore.dev>
+References: <468273@nixpkgs.nixlore.dev> <468273.rc2595632062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468546#issuecomment-3633515758
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468273#discussion_r2603854272
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ezrizhu 
-Hi
-I think the build is failing: https://hydra.nixos.org/build/316088684
-Is it just because of the closure size or is it actually failing?
+> diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
+> @@ -40,6 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isCygwin ''
+> +    substituteInPlace \
+> +      blake3_impl.h \
+> +      blake3_dispatch.c \
+> +      --replace-fail 'defined(_WIN32)' '(defined(_WIN32) || defined(__CYGWIN__))'
+> +  '';
+
+Oops, sorry! OK let's vendor and leave a comment to the upstream PR then.
