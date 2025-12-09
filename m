@@ -1,15 +1,15 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "arthurrump" <arthurrump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dnscrypt-proxy: Add `-check` test before building module
-Date: Tue, 09 Dec 2025 19:39:15 +0000
-Message-ID: <469372.c3633963480@nixpkgs.nixlore.dev>
-In-Reply-To: <469372@nixpkgs.nixlore.dev>
-References: <469372@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hardware.opentabletdriver: Stuck on "Connecting to OpenTabletDriver Daemon" after upgrade to 25.11
+Date: Tue, 09 Dec 2025 19:39:55 +0000
+Message-ID: <469340.c3633966435@nixpkgs.nixlore.dev>
+In-Reply-To: <469340@nixpkgs.nixlore.dev>
+References: <469340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469372#issuecomment-3633963480
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469340#issuecomment-3633966435
+X-GitHub-Login: arthurrump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebooting + updating fixed the config I ran into, but I think still it'd be valuable to test the config while building the new system to avoid jumping into a broken system.
+This is reproducible after a reboot; I did not try the upgrade without restarting. I'm not comfortable sharing my full configuration publicly, but I'll have a go at finding a more minimal config that gives the same issue. The fact that things are working fine for you suggests there is something in my configuration that causes the issue, so that gives me some motivation to find where that is.
