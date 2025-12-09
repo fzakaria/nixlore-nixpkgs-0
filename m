@@ -1,17 +1,15 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2025.2.1 -> 2025.3.2
-Date: Tue, 09 Dec 2025 14:20:23 +0000
-Message-ID: <469024.r3557708210@nixpkgs.nixlore.dev>
-In-Reply-To: <469024@nixpkgs.nixlore.dev>
-References: <469024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.ingress: init at 1.2.9
+Date: Tue, 09 Dec 2025 14:22:33 +0000
+Message-ID: <468963.merged.1765290153@nixpkgs.nixlore.dev>
+In-Reply-To: <468963@nixpkgs.nixlore.dev>
+References: <468963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469024#pullrequestreview-3557708210
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468963
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aoli-al <aoli-al@users.noreply.github.com>
+Merged into master as 6245271782ab76b188d069fc5dd7cecdf9628c18.
