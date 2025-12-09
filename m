@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20251205 -> 1.0.2.20251209
-Date: Tue, 09 Dec 2025 21:11:32 +0000
-Message-ID: <469201.r3559743068@nixpkgs.nixlore.dev>
-In-Reply-To: <469201@nixpkgs.nixlore.dev>
-References: <469201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.264.0 -> 0.266.0
+Date: Tue, 09 Dec 2025 21:11:54 +0000
+Message-ID: <469263.merged.1765314714@nixpkgs.nixlore.dev>
+In-Reply-To: <469263@nixpkgs.nixlore.dev>
+References: <469263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469201#pullrequestreview-3559743068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469263
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d26fba2c6b4432980e752870bedde944d436c13d.
