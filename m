@@ -1,58 +1,85 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python313Packages.voxelmorph: init at 0.3-unstable-2025-12-08
-Date: Tue, 09 Dec 2025 17:11:09 +0000
-Message-ID: <469354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python313Packages.pystrum: init at 0.4-unstable-2025-01-16
+Date: Tue, 09 Dec 2025 17:11:10 +0000
+Message-ID: <469354.patch.aa973682e866@nixpkgs.nixlore.dev>
+In-Reply-To: <469354@nixpkgs.nixlore.dev>
+References: <469354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469354/commits/aa973682e866064a193d20d3989563dfec3873d4
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python313Packages.neurite: init at 0.3-unstable-2025-12-09
-python313Packages.pystrum: init at 0.4-unstable-2025-01-16
-
-Init [python313Packages.voxelmorph](https://github.com/voxelmorph/voxelmorph), a Python framework for medical image registration via unsupervised learning, and its dependencies.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pystrum/default.nix        | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pystrum/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469354
-base-commit: 00d44f20900426be4df9edc33d0f2fc39eadd7d7
+diff --git a/pkgs/development/python-modules/pystrum/default.nix b/pkgs/development/python-modules/pystrum/default.nix
+new file mode 100644
+index 000000000000..d98a9f4557e0
+--- /dev/null
++++ b/pkgs/development/python-modules/pystrum/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++  matplotlib,
++  numpy,
++  scipy,
++  six,
++}:
++
++buildPythonPackage {
++  pname = "pystrum";
++  version = "0.4-unstable-2025-01-16";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "adalca";
++    repo = "pystrum";
++    rev = "d83bd99ce25e3c79789f6891c174c39ec7f5209b";
++    hash = "sha256-wzdfxQVSr4A2saSW25wjXzs99I3lTxbxboqrj9A/jJQ=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    numpy
++    matplotlib
++    scipy
++    six
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++  doCheck = false; # no tests in repo
++
++  pythonImportsCheck = [ "pystrum" ];
++
++  meta = {
++    description = "Imaging focused utility library";
++    homepage = "https://github.com/adalca/pystrum";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a7b1dbe7b84e..c10b4e255961 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14654,6 +14654,8 @@ self: super: with self; {
+ 
+   pystray = callPackage ../development/python-modules/pystray { };
+ 
++  pystrum = callPackage ../development/python-modules/pystrum { };
++
+   pysubs2 = callPackage ../development/python-modules/pysubs2 { };
+ 
+   pysuezv2 = callPackage ../development/python-modules/pysuezv2 { };
