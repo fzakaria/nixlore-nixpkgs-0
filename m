@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runme: 3.16.1 -> 3.16.4
-Date: Tue, 09 Dec 2025 21:21:09 +0000
-Message-ID: <469404.patch.725d75d64288@nixpkgs.nixlore.dev>
-In-Reply-To: <469404@nixpkgs.nixlore.dev>
-References: <469404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fselect: 0.9.1 -> 0.9.2
+Date: Tue, 09 Dec 2025 21:21:11 +0000
+Message-ID: <469390.c3634329896@nixpkgs.nixlore.dev>
+In-Reply-To: <469390@nixpkgs.nixlore.dev>
+References: <469390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469404/commits/725d75d64288073eaf446de7bce70abaa250fe2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469390#issuecomment-3634329896
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/runme/package.nix b/pkgs/by-name/ru/runme/package.nix
-index c4db2753e748..0b58f28124cd 100644
---- a/pkgs/by-name/ru/runme/package.nix
-+++ b/pkgs/by-name/ru/runme/package.nix
-@@ -13,16 +13,16 @@
- 
- buildGoModule rec {
-   pname = "runme";
--  version = "3.16.1";
-+  version = "3.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "runmedev";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-cIlX2RvZ5jIdh7+EvjIb8KC4b/3rhkinUsomkJIBYMw=";
-+    hash = "sha256-2uJl7lfYS3b4SgiXLYmf6UcNnYDQMaVkfkhlLDqCukE=";
-   };
- 
--  vendorHash = "sha256-cGoeRjUB5py8yMvWrw2NaRaVb0kcYxXC1eD4cJNsqz8=";
-+  vendorHash = "sha256-msRPjX3oYRLRwK4j7WDtERYh+6b67QQEw/EDS3+bY8k=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+@NixOS/nixpkgs-merge-bot merge
