@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.62.10 -> 2.65.5
-Date: Tue, 09 Dec 2025 10:06:36 +0000
-Message-ID: <469237.merged.1765274796@nixpkgs.nixlore.dev>
-In-Reply-To: <469237@nixpkgs.nixlore.dev>
-References: <469237@nixpkgs.nixlore.dev>
+Subject: Re: wechat: incorrect source hash
+Date: Tue, 09 Dec 2025 10:08:58 +0000
+Message-ID: <469208.c3631393827@nixpkgs.nixlore.dev>
+In-Reply-To: <469208@nixpkgs.nixlore.dev>
+References: <469208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469208#issuecomment-3631393827
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13feefd8e3673d7691e768db2db7381b14bfa654.
+@RadxaYuntian `1p1mii2k45bxdbz2d2pwgxalhfp164j0b9gls4jds6c8rsn5rppx` = `sha256-/d5crM6IGd0k0fSlBSQx4TpIVX/8iib+an0VMkWMNdw=`
+
+Therefore no hash mismatch, I'm not sure why your side got error.
