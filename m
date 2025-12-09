@@ -1,15 +1,15 @@
-From: "Dillonb" <Dillonb@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_bicep_0.36.177_=E2=86=92_0.38.33?=
-Date: Mon, 08 Dec 2025 18:01:17 +0000
-Message-ID: <455286.c3628337035@nixpkgs.nixlore.dev>
-In-Reply-To: <455286@nixpkgs.nixlore.dev>
-References: <455286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.29.1 -> 2.29.7
+Date: Tue, 09 Dec 2025 21:09:24 +0000
+Message-ID: <455379.c3634293653@nixpkgs.nixlore.dev>
+In-Reply-To: <455379@nixpkgs.nixlore.dev>
+References: <455379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455286#issuecomment-3628337035
-X-GitHub-Login: Dillonb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455379#issuecomment-3634293653
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on this, I fixed one of the issues but am still getting the tests to run properly. I'll update here as I make progress.
+Superseded by https://github.com/NixOS/nixpkgs/pull/464505
