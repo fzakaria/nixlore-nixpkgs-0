@@ -1,47 +1,28 @@
-From: "confus" <con-f-use@gmx.net>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mackup: 0.9.5 -> 0.10.1
-Date: Tue, 09 Dec 2025 10:26:31 +0000
-Message-ID: <469253.patch.266a44fc1faa@nixpkgs.nixlore.dev>
-In-Reply-To: <469253@nixpkgs.nixlore.dev>
-References: <469253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsv: 10.0.0 -> 11.0.2
+Date: Tue, 09 Dec 2025 10:28:19 +0000
+Message-ID: <469080.c3631479080@nixpkgs.nixlore.dev>
+In-Reply-To: <469080@nixpkgs.nixlore.dev>
+References: <469080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469253/commits/266a44fc1faace8ea936b098d162ba8ec27fa44b
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469080#issuecomment-3631479080
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump mackup version
+## `nixpkgs-review` result
 
-upsteam changeset: https://github.com/lra/mackup/compare/0.9.5...0.10.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469080`
+Commit: `9ebe54c8c3946dc31f713df60ecd085ff2ccd3c9`
+
 ---
- pkgs/by-name/ma/mackup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
-index 07db1071d379..b7bc0058abd2 100644
---- a/pkgs/by-name/ma/mackup/package.nix
-+++ b/pkgs/by-name/ma/mackup/package.nix
-@@ -7,18 +7,18 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "mackup";
--  version = "0.9.5";
-+  version = "0.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lra";
-     repo = "mackup";
-     rev = "${version}";
--    hash = "sha256-10Q0lb2wiDjD4v2yFBvG3tvy9r+/T/ni4QhHUPyxFO0=";
-+    hash = "sha256-tFuIpR8EsTbiuHCb5RS9QPQ3YpnvYOWOBEOI5J9jaSM=";
-   };
- 
-   postPatch = ''
--    substituteInPlace mackup/utils.py \
-+    substituteInPlace src/mackup/utils.py \
-       --replace-fail '"/usr/bin/pgrep"' '"${lib.getExe' procps "pgrep"}"' \
-   '';
- 
+  :white_check_mark: 2 packages built:
+
+- qsv
+- qsvlite
