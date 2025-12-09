@@ -1,23 +1,27 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: move out of ocamlPackages
-Date: Tue, 09 Dec 2025 15:21:35 +0000
-Message-ID: <468883.rc2603122006@nixpkgs.nixlore.dev>
-In-Reply-To: <468883.patch.72b918494c69@nixpkgs.nixlore.dev>
-References: <468883@nixpkgs.nixlore.dev> <468883.patch.72b918494c69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distroshelf: 1.0.15 -> 1.3.0
+Date: Tue, 09 Dec 2025 15:22:22 +0000
+Message-ID: <468565.rc2603125007@nixpkgs.nixlore.dev>
+In-Reply-To: <468565.patch.b8bc6eed2bf8@nixpkgs.nixlore.dev>
+References: <468565@nixpkgs.nixlore.dev> <468565.patch.b8bc6eed2bf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468883#discussion_r2603122006
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468565#discussion_r2603125007
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1898,7 +1898,13 @@ with pkgs;
+> diff --git a/pkgs/by-name/di/distroshelf/package.nix b/pkgs/by-name/di/distroshelf/package.nix
+> @@ -1,52 +1,83 @@
+> [...]
+> +    glib
+> +    gsettings-desktop-schemas
+> +    gtk4
+> +    pango
+> +    vte-gtk4
+>    ];
 >  
->    inherit (ocamlPackages) dot-merlin-reader;
->  
-> -  inherit (ocamlPackages) dune_2 dune_3 dune-release;
-> +  inherit (ocamlPackages) dune-release;
+> +  preFixup = ''
 
-could we also alias `dune` in `ocamlPackages`?
+use gappsWrapperArgs
