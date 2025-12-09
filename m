@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] Firefox: 145.0.2 -> 146.0; 140.5.0esr -> 140.6.0esr
-Date: Tue, 09 Dec 2025 00:36:30 +0000
-Message-ID: <469047.merged.1765240590@nixpkgs.nixlore.dev>
-In-Reply-To: <469047@nixpkgs.nixlore.dev>
-References: <469047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ygege: init at 0.7.1
+Date: Tue, 09 Dec 2025 01:06:38 +0000
+Message-ID: <469008.rc2600690477@nixpkgs.nixlore.dev>
+In-Reply-To: <469008.patch.ceb47dacc43e@nixpkgs.nixlore.dev>
+References: <469008@nixpkgs.nixlore.dev> <469008.patch.ceb47dacc43e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469047
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469008#discussion_r2600690477
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 18982440f876f2b880351ebfa2568592c08cc0f5.
+> diff --git a/nixos/modules/services/web-apps/ygege.nix b/nixos/modules/services/web-apps/ygege.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  config,
+> +  pkgs,
+> +  lib,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.services.ygege;
+> +  settingsFormat = pkgs.formats.json { };
+
+This seems to be unused?
