@@ -1,51 +1,43 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] akkoma: 3.15.2 -> 3.17.0
-Date: Tue, 09 Dec 2025 13:56:59 +0000
-Message-ID: <469295.patch.3315ef205dfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] akkoma-fe: 3.15.0 -> 3.12.0
+Date: Tue, 09 Dec 2025 13:57:00 +0000
+Message-ID: <469295.patch.8aeafd4e793b@nixpkgs.nixlore.dev>
 In-Reply-To: <469295@nixpkgs.nixlore.dev>
 References: <469295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469295/commits/3315ef205dfa8a173e90227bebcc89b7e47ba8de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469295/commits/8aeafd4e793b2275fa9aad08baa279afa22a1c8e
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Despite the lower version number, 3.12.0 is more recent than 3.15.0.
 ---
- pkgs/by-name/ak/akkoma/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/ak/akkoma-fe/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
-index 24b91973a4ed..02f4e56fcd2c 100644
---- a/pkgs/by-name/ak/akkoma/package.nix
-+++ b/pkgs/by-name/ak/akkoma/package.nix
-@@ -10,14 +10,17 @@
+diff --git a/pkgs/by-name/ak/akkoma-fe/package.nix b/pkgs/by-name/ak/akkoma-fe/package.nix
+index ce282974eac4..ef526ffe4a51 100644
+--- a/pkgs/by-name/ak/akkoma-fe/package.nix
++++ b/pkgs/by-name/ak/akkoma-fe/package.nix
+@@ -15,14 +15,17 @@
  
- beamPackages.mixRelease rec {
-   pname = "akkoma";
--  version = "3.15.2";
-+  version = "3.17.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "akkoma-fe";
+-  version = "3.15.0";
++  version = "3.12.0";
  
    src = fetchFromGitea {
      domain = "akkoma.dev";
      owner = "AkkomaGang";
-     repo = "akkoma";
-     tag = "v${version}";
--    hash = "sha256-GW86OyO/XPIrCS+cPKQ8LG8PdhhfA2rNH1FXFiuL6vM=";
-+    hash = "sha256-RXKqeaS+cvOGQNMU/g2lbAk/V1JbkU2XXqITqv1U/wU=";
+     repo = "akkoma-fe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VKYeJwAc4pMpF1dWBnx5D39ffNk7eGpJI2es+GAxdow=";
++    hash = "sha256-DK+KLAcT/10qhwmB+GoHN/7nOKJEJ32zSao8/fjgW7E=";
 +
 +    # upstream repository archive fetching is broken
 +    forceFetchGit = true;
    };
  
-   nativeBuildInputs = [ cmake ];
-@@ -36,7 +39,7 @@ beamPackages.mixRelease rec {
-   mixFodDeps = beamPackages.fetchMixDeps {
-     pname = "mix-deps-${pname}";
-     inherit src version;
--    hash = "sha256-ygRj0s9J2/nBXR5s9CE7eMRBxsRhKlV/IZrkwPpco14=";
-+    hash = "sha256-DqSeMjom9UjgGjjfJomWCr7jQhXEkqVrDCvW3+pDtcQ=";
- 
-     postInstall = ''
-       substituteInPlace "$out/http_signatures/mix.exs" \
+   offlineCache = fetchYarnDeps {
