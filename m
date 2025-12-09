@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] fblog: 4.16.0 -> 4.17.0
-Date: Tue, 09 Dec 2025 16:38:52 +0000
-Message-ID: <469341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fblog: add progrm_jarvis to maintainers
+Date: Tue, 09 Dec 2025 16:38:53 +0000
+Message-ID: <469341.patch.372901bdcfb1@nixpkgs.nixlore.dev>
+In-Reply-To: <469341@nixpkgs.nixlore.dev>
+References: <469341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469341/commits/372901bdcfb1e2bf7d0bcd8f6786467ec22b8b11
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467889.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 38331062de08cd1fa47e6f30fd8187e25f909fe9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469341
-base-commit: a21f77b1876ce8c43e47d852b2978488a3c5f4a0
+ pkgs/by-name/fb/fblog/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fb/fblog/package.nix b/pkgs/by-name/fb/fblog/package.nix
+index 90893c9e6987..b2c0b8e8daaa 100644
+--- a/pkgs/by-name/fb/fblog/package.nix
++++ b/pkgs/by-name/fb/fblog/package.nix
+@@ -22,6 +22,6 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "fblog";
+     homepage = "https://github.com/brocode/fblog";
+     license = licenses.wtfpl;
+-    maintainers = [ ];
++    maintainers = [ maintainers.progrm_jarvis ];
+   };
+ }
