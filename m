@@ -1,15 +1,27 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nixVersions.nix_2_31: Add patch for SRI hash formatting fix
-Date: Tue, 09 Dec 2025 08:28:41 +0000
-Message-ID: <468221.c3630982101@nixpkgs.nixlore.dev>
-In-Reply-To: <468221@nixpkgs.nixlore.dev>
-References: <468221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zk: 0.15.1 -> 0.15.3
+Date: Tue, 09 Dec 2025 10:08:10 +0000
+Message-ID: <468441.c3631390554@nixpkgs.nixlore.dev>
+In-Reply-To: <468441@nixpkgs.nixlore.dev>
+References: <468441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468221#issuecomment-3630982101
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468441#issuecomment-3631390554
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the issues this has caused, perhaps we should just wait for Nix 2.31.3? I'll mark it as draft for now - I don't think this an unimportant patch, but it's clearly harder than expected to make this appendPatches thing work.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468441`
+Commit: `5764a40a5324348f0d14b9d9188443461ee522d0`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- zk
