@@ -1,60 +1,19 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monado: 25.0.0 -> 25.1.0
-Date: Tue, 09 Dec 2025 23:14:14 +0000
-Message-ID: <469440.patch.6d98774959a4@nixpkgs.nixlore.dev>
-In-Reply-To: <469440@nixpkgs.nixlore.dev>
-References: <469440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.15 -> 2.6.17
+Date: Tue, 09 Dec 2025 23:15:37 +0000
+Message-ID: <469438.r3560111394@nixpkgs.nixlore.dev>
+In-Reply-To: <469438@nixpkgs.nixlore.dev>
+References: <469438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469440/commits/6d98774959a43b54a1cc3a0619b610cfd4940b9e
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469438#pullrequestreview-3560111394
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/monado/monado/-/releases/v25.1.0
+Approved.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/mo/monado/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Only patch release with no breaking changes
 
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index bcdcd92a7a3d..8aa4ad3ce5f8 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
--  fetchpatch2,
-   writeText,
-   bluez,
-   cjson,
-@@ -65,24 +64,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monado";
--  version = "25.0.0";
-+  version = "25.1.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "monado";
-     repo = "monado";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VxTxvw+ftqlh3qF5qWxpK1OJsRowkRXu0xEH2bDckUA=";
-+    hash = "sha256-hUSm76PV+FhvzhiYMUbGcNDQMK1TZCPYh1PNADJmdSU=";
-   };
- 
--  patches = [
--    # Remove with v26
--    (fetchpatch2 {
--      url = "https://gitlab.freedesktop.org/monado/monado/-/commit/2a6932d46dad9aa957205e8a47ec2baa33041076.patch";
--      hash = "sha256-CZMbGgx7mEDcjcoRJHDZ5P6BecFW8CB4fpzxQ9bpAvE=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     doxygen
+Reviewed-by: HarisDotParis <HarisDotParis@users.noreply.github.com>
