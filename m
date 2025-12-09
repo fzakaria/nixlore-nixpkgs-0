@@ -1,17 +1,27 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Tombert" <Tombert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] commandbox: init at 6.2.1
-Date: Tue, 09 Dec 2025 01:42:25 +0000
-Message-ID: <468885.r3554851412@nixpkgs.nixlore.dev>
-In-Reply-To: <468885@nixpkgs.nixlore.dev>
-References: <468885@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 01:50:38 +0000
+Message-ID: <468885.rc2600763077@nixpkgs.nixlore.dev>
+In-Reply-To: <468885.rc2600736489@nixpkgs.nixlore.dev>
+References: <468885@nixpkgs.nixlore.dev> <468885.rc2600736489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468885#pullrequestreview-3554851412
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468885#discussion_r2600763077
+X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/co/commandbox/package.nix b/pkgs/by-name/co/commandbox/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  pname = "commandbox";
+> +  inherit version;
+> +
+> +  src = fetchzip {
+> +    url = "https://downloads.ortussolutions.com/ortussolutions/commandbox/${version}/commandbox-bin-${version}.zip";
+> +    sha256 = "sha256-2+KvhdKhP2u1YqLN28AA2n4cdPQp4wgaOrpgqS7JFp8=";
+> +    stripRoot = false;
+> +  };
 
-All commits should also be squashed into `commandbox: init at 6.2.1`, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Changed to the hash keyword, but I think you're right, building from Github makes more sense.  Shouldn't be too hard.  Incoming.
