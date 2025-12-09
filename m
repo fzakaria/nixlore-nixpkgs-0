@@ -1,17 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiosql: 13.4 -> 14.1
-Date: Tue, 09 Dec 2025 14:00:48 +0000
-Message-ID: <469261.r3557620852@nixpkgs.nixlore.dev>
-In-Reply-To: <469261@nixpkgs.nixlore.dev>
-References: <469261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.27.2 -> 0.27.3
+Date: Tue, 09 Dec 2025 14:02:30 +0000
+Message-ID: <469107.c3632428439@nixpkgs.nixlore.dev>
+In-Reply-To: <469107@nixpkgs.nixlore.dev>
+References: <469107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469261#pullrequestreview-3557620852
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469107#issuecomment-3632428439
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: KAction <KAction@users.noreply.github.com>
+https://github.com/user-attachments/assets/8169d331-6e5e-4bdf-abc8-99b4865d5090
