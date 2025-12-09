@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: reconfigure build system
-Date: Tue, 09 Dec 2025 17:46:06 +0000
-Message-ID: <469356.closed.1765302366@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 17:46:08 +0000
+Message-ID: <469356.reopened.1765302368@nixpkgs.nixlore.dev>
 In-Reply-To: <469356@nixpkgs.nixlore.dev>
 References: <469356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
