@@ -1,61 +1,146 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] digitalbitbox: modernise
-Date: Tue, 09 Dec 2025 03:32:35 +0000
-Message-ID: <469165.patch.5d55c6115e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] pe-bear: move to pkgs/by-name
+Date: Tue, 09 Dec 2025 03:32:36 +0000
+Message-ID: <469165.patch.92b8b7f10c12@nixpkgs.nixlore.dev>
 In-Reply-To: <469165@nixpkgs.nixlore.dev>
 References: <469165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/5d55c6115e2b0ec82c0a2eacdd55a2c4ad7c4963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/92b8b7f10c12fcf0aadcb1743dea80e3c0cef261
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/digitalbitbox/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/pe-bear/default.nix | 50 ----------------------
+ pkgs/by-name/pe/pe-bear/package.nix        | 49 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 49 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/applications/misc/pe-bear/default.nix
+ create mode 100644 pkgs/by-name/pe/pe-bear/package.nix
 
-diff --git a/pkgs/by-name/di/digitalbitbox/package.nix b/pkgs/by-name/di/digitalbitbox/package.nix
-index f9115ec59ba9..c07c6f8df244 100644
---- a/pkgs/by-name/di/digitalbitbox/package.nix
-+++ b/pkgs/by-name/di/digitalbitbox/package.nix
-@@ -46,15 +46,15 @@
- let
-   copyUdevRuleToOutput = name: rule: "cp ${writeText name rule} $out/etc/udev/rules.d/${name}";
- in
+diff --git a/pkgs/applications/misc/pe-bear/default.nix b/pkgs/applications/misc/pe-bear/default.nix
+deleted file mode 100644
+index 16fc1b48f442..000000000000
+--- a/pkgs/applications/misc/pe-bear/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  qtbase,
+-  wrapQtAppsHook,
+-}:
+-
 -stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "digitalbitbox";
-   version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "digitalbitbox";
-     repo = "dbb-app";
+-  pname = "pe-bear";
+-  version = "0.7.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "hasherezade";
+-    repo = "pe-bear";
 -    rev = "v${version}";
--    sha256 = "ig3+TdYv277D9GVnkRSX6nc6D6qruUOw/IQdQCK6FoA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ig3+TdYv277D9GVnkRSX6nc6D6qruUOw/IQdQCK6FoA=";
-   };
- 
-   # configure.ac:23: error: AC_CONFIG_MACRO_DIR can only be used once
-@@ -127,7 +127,7 @@ stdenv.mkDerivation rec {
- 
-   doInstallCheck = true;
- 
+-    hash = "sha256-jWRO0vO601IijFo7nu0SMF8inEXWLzv+Ni1nlJfGqhQ=";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-  ];
+-
 -  meta = with lib; {
-+  meta = {
-     description = "QT based application for the Digital Bitbox hardware wallet";
-     longDescription = ''
-       Digital Bitbox provides dbb-app, a GUI tool, and dbb-cli, a CLI tool, to manage Digital Bitbox devices.
-@@ -146,7 +146,7 @@ stdenv.mkDerivation rec {
-       to the configuration which installs the package and enables the hardware module.
-     '';
-     homepage = "https://digitalbitbox.com/";
--    license = licenses.mit;
+-    description = "Portable Executable reversing tool with a friendly GUI";
+-    mainProgram = "PE-bear";
+-    homepage = "https://hshrzd.wordpress.com/pe-bear/";
+-
+-    license = [
+-      # PE-Bear
+-      licenses.gpl2Only
+-
+-      # Vendored capstone
+-      licenses.bsd3
+-
+-      # Vendored bearparser
+-      licenses.bsd2
+-    ];
+-
+-    maintainers = with maintainers; [ blitz ];
 -    platforms = platforms.linux;
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-   };
+-  };
 -}
-+})
+diff --git a/pkgs/by-name/pe/pe-bear/package.nix b/pkgs/by-name/pe/pe-bear/package.nix
+new file mode 100644
+index 000000000000..7a4c51b8a3da
+--- /dev/null
++++ b/pkgs/by-name/pe/pe-bear/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  libsForQt5,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pe-bear";
++  version = "0.7.1";
++
++  src = fetchFromGitHub {
++    owner = "hasherezade";
++    repo = "pe-bear";
++    rev = "v${version}";
++    hash = "sha256-jWRO0vO601IijFo7nu0SMF8inEXWLzv+Ni1nlJfGqhQ=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    libsForQt5.qtbase
++  ];
++
++  meta = with lib; {
++    description = "Portable Executable reversing tool with a friendly GUI";
++    mainProgram = "PE-bear";
++    homepage = "https://hshrzd.wordpress.com/pe-bear/";
++
++    license = [
++      # PE-Bear
++      licenses.gpl2Only
++
++      # Vendored capstone
++      licenses.bsd3
++
++      # Vendored bearparser
++      licenses.bsd2
++    ];
++
++    maintainers = with maintainers; [ blitz ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90710a5cb6ad..6397d4daa346 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -504,8 +504,6 @@ with pkgs;
+ 
+   prefer-remote-fetch = import ../build-support/prefer-remote-fetch;
+ 
+-  pe-bear = libsForQt5.callPackage ../applications/misc/pe-bear { };
+-
+   magika = with python3Packages; toPythonApplication magika;
+ 
+   mysql-shell = mysql-shell_8;
