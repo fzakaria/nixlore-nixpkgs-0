@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cppad: 20250000.2 -> 20250000.3
-Date: Tue, 09 Dec 2025 14:03:10 +0000
-Message-ID: <469299.patch.497b186ebfa4@nixpkgs.nixlore.dev>
-In-Reply-To: <469299@nixpkgs.nixlore.dev>
-References: <469299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] flake-checker: 0.2.8 -> 0.2.10
+Date: Tue, 09 Dec 2025 14:04:45 +0000
+Message-ID: <469287.r3557637366@nixpkgs.nixlore.dev>
+In-Reply-To: <469287@nixpkgs.nixlore.dev>
+References: <469287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469299/commits/497b186ebfa4f7e702101c63d3e767d0a9df5da3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469287#pullrequestreview-3557637366
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cppad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cp/cppad/package.nix b/pkgs/by-name/cp/cppad/package.nix
-index 49f97e0a0f4a..f95fe75ac763 100644
---- a/pkgs/by-name/cp/cppad/package.nix
-+++ b/pkgs/by-name/cp/cppad/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cppad";
--  version = "20250000.2";
-+  version = "20250000.3";
- 
-   src = fetchFromGitHub {
-     owner = "coin-or";
-     repo = "CppAD";
-     tag = finalAttrs.version;
--    hash = "sha256-rAKD/PAjepDchvrJp7iLYw5doNq8Af1oVh61gfMcNYI=";
-+    hash = "sha256-nxndrOAgmEbMSVLz66E3X/r35NSgiOvNJnF9BY/IOd0=";
-   };
- 
-   nativeBuildInputs = [
+> **Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+At the moment, [the “Changes acceptable for releases” section of `CONTRIBUTING.md` says:](https://github.com/NixOS/nixpkgs/blob/bc1e15f507023f15e932d9dfa607cef3e5c9ecd9/CONTRIBUTING.md#changes-acceptable-for-releases)
+
+> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
+> Here are some examples of changes that are okay to backport:
+> - ✔️ New packages, modules and functions
+> - ✔️ Security fixes
+> - ✔️ Package version updates
+>   - ✔️ Patch versions with fixes
+>   - ✔️ Minor versions with new functionality, but no breaking changes
+
+Looking through the patch notes for [version 0.2.9](https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.9) and [version 0.2.10](https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.10) of Nix Flake Checker, it looks like this is a minor package update with some new functionality (i.e., support for Nixpkgs’s 25.11 branches) and no breaking changes. Therefore, I think that this backport is acceptable for release.
+
+I tested this pull request out on NixOS 25.05, and everything seemed to work fine. `flake-checker` succeeded when I expected it to, and it gave errors when I expected it to.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469287`
+Commit: `b2c2c9e1f1b1d18a797c97b7ac3dee51fe7bba3c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flake-checker
+
+Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
