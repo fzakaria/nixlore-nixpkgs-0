@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] cbmc: fix compilation error on darwin
-Date: Tue, 09 Dec 2025 02:23:12 +0000
-Message-ID: <469151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbmc: fix compilation error on darwin
+Date: Tue, 09 Dec 2025 02:23:13 +0000
+Message-ID: <469151.patch.49e6e97f9f46@nixpkgs.nixlore.dev>
+In-Reply-To: <469151@nixpkgs.nixlore.dev>
+References: <469151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469151/commits/49e6e97f9f4681c8e875541fecee2acbcb0bedc4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468965.
+Fixed #468915.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 825ed2a5f270eaeb2facbcea9968f5d89023ba4e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469151
-base-commit: e95a7cd6773c8c5a182c8bf0113373b4ea187efc
+ pkgs/by-name/cb/cbmc/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/cb/cbmc/package.nix b/pkgs/by-name/cb/cbmc/package.nix
+index bee94b36009f..91e5bcf21edb 100644
+--- a/pkgs/by-name/cb/cbmc/package.nix
++++ b/pkgs/by-name/cb/cbmc/package.nix
+@@ -91,6 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
+       "-Wno-error=unused-but-set-variable"
+       # fix "passing no argument for the '...' parameter of a variadic macro is a C++20 extension"
+       "-Wno-error=c++20-extensions"
++      # fix "first argument in call to 'memset' is a pointer to non-trivially copyable type"
++      "-Wno-error=nontrivial-memcall"
+     ]
+   );
+ 
