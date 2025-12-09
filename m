@@ -1,17 +1,27 @@
-From: "archcorsair" <archcorsair@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=9A=A8_URGENT:_Your_Sentry_key_is_having_a_public_mel?= =?utf-8?q?tdown!_=F0=9F=8E=AD?=
-Date: Tue, 09 Dec 2025 22:56:00 +0000
-Message-ID: <469414.c3634629802@nixpkgs.nixlore.dev>
-In-Reply-To: <469414@nixpkgs.nixlore.dev>
-References: <469414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.10.8 -> 1.11.1
+Date: Tue, 09 Dec 2025 23:00:07 +0000
+Message-ID: <469428.rc2604638540@nixpkgs.nixlore.dev>
+In-Reply-To: <469428.patch.35f532c9d797@nixpkgs.nixlore.dev>
+References: <469428@nixpkgs.nixlore.dev> <469428.patch.35f532c9d797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469414#issuecomment-3634629802
-X-GitHub-Login: archcorsair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469428#discussion_r2604638540
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TSCarterJr 
+> diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+> @@ -15,27 +16,25 @@
+> [...]
+>        "-X"
+>        "github.com/opentofu/opentofu/version.dev=no"
+>      ];
+>  
+> -    postConfigure = ''
+> -      # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
+> -      substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
+> -        --replace-fail "/bin/stty" "${coreutils}/bin/stty"
 
-On behalf of everyone here, please don't waste time with issues like this, the sentry key detected that you're **asking for donations** for is public information and not a sensitive secret.
+Shall we wrap the binary with coreutils in PATH now that the substitution is gone?
