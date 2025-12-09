@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyportainer: 1.0.14 -> 1.0.15
-Date: Tue, 09 Dec 2025 21:49:38 +0000
-Message-ID: <469415.patch.966b55a12681@nixpkgs.nixlore.dev>
-In-Reply-To: <469415@nixpkgs.nixlore.dev>
-References: <469415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.2.19 -> 0.2.20
+Date: Tue, 09 Dec 2025 21:50:48 +0000
+Message-ID: <469100.c3634431902@nixpkgs.nixlore.dev>
+In-Reply-To: <469100@nixpkgs.nixlore.dev>
+References: <469100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469415/commits/966b55a12681c00e78e2eba10ad4ba2910e46427
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469100#issuecomment-3634431902
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyportainer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyportainer/default.nix b/pkgs/development/python-modules/pyportainer/default.nix
-index a3d20498dd38..77df3c0bdf02 100644
---- a/pkgs/development/python-modules/pyportainer/default.nix
-+++ b/pkgs/development/python-modules/pyportainer/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyportainer";
--  version = "1.0.14";
-+  version = "1.0.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "erwindouna";
-     repo = "pyportainer";
-     tag = "v${version}";
--    hash = "sha256-5ARTHT5NmRBMOMVRPWAICdScAGUbkebtLyJqUW195Mw=";
-+    hash = "sha256-Lp2bX5+lsfSPEuc0q+tD8tBrMdKq7GZC+tG0cuieNOQ=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469100`
+Commit: `ec1b5152903efcb69d2994acfe6a7bf5599c0e72`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- prek
