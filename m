@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cterence" <cterence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaidan: 0.13.0-unstable-2025-12-03 -> 0.13.0-unstable-2025-12-09
-Date: Tue, 09 Dec 2025 11:07:16 +0000
-Message-ID: <469259.patch.8e25458130c2@nixpkgs.nixlore.dev>
-In-Reply-To: <469259@nixpkgs.nixlore.dev>
-References: <469259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: init at 0.8.3
+Date: Tue, 09 Dec 2025 11:10:13 +0000
+Message-ID: <469257.c3631668052@nixpkgs.nixlore.dev>
+In-Reply-To: <469257@nixpkgs.nixlore.dev>
+References: <469257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469259/commits/8e25458130c2b78b83a2643c3be2dfc0aff99d96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469257#issuecomment-3631668052
+X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaidan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kaidan/package.nix b/pkgs/by-name/ka/kaidan/package.nix
-index db66a12f88a8..c00b4a851efb 100644
---- a/pkgs/by-name/ka/kaidan/package.nix
-+++ b/pkgs/by-name/ka/kaidan/package.nix
-@@ -15,14 +15,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kaidan";
--  version = "0.13.0-unstable-2025-12-03";
-+  version = "0.13.0-unstable-2025-12-09";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "network";
-     repo = "kaidan";
--    rev = "f9d9d236aa0fc584771524c1078ab899a9cd5822";
--    hash = "sha256-O3L3VEB7HsPYF0FyJtma98SlxgFIADZd/uhfJyEucGQ=";
-+    rev = "d160f34ce1fecb39f4c71530cf2d4ba57bfbd6f4";
-+    hash = "sha256-/Nt6XjauaVKdLSZglk3qfd0wxW/VpwzMnVwuF/jGP0s=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469257`
+Commit: `74a2b930a5054bc059366f590c35f442124fc598`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- betteralign
