@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/open-webui: fix env configuration url
-Date: Sun, 07 Dec 2025 12:45:00 +0000
-Message-ID: <426351.c3621985707@nixpkgs.nixlore.dev>
-In-Reply-To: <426351@nixpkgs.nixlore.dev>
-References: <426351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
+Date: Tue, 09 Dec 2025 19:37:12 +0000
+Message-ID: <426306.c3633956518@nixpkgs.nixlore.dev>
+In-Reply-To: <426306@nixpkgs.nixlore.dev>
+References: <426306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426351#issuecomment-3621985707
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3633956518
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #468665
+I won't block such a change. :)
