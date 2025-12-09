@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] imagemagick: 7.1.2-9 -> 7.1.2-10
-Date: Tue, 09 Dec 2025 20:45:18 +0000
-Message-ID: <469342.merged.1765313118@nixpkgs.nixlore.dev>
-In-Reply-To: <469342@nixpkgs.nixlore.dev>
-References: <469342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphql-client: 0.13.0 -> 0.15.0
+Date: Tue, 09 Dec 2025 20:46:11 +0000
+Message-ID: <469124.r3559638300@nixpkgs.nixlore.dev>
+In-Reply-To: <469124@nixpkgs.nixlore.dev>
+References: <469124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469342
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469124#pullrequestreview-3559638300
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as baddd91d38b06b6e07056c17bb6ad5ea8f26a1f4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
