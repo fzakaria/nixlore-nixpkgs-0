@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 6981 -> 7268
-Date: Tue, 09 Dec 2025 14:30:36 +0000
-Message-ID: <463817.c3632558338@nixpkgs.nixlore.dev>
-In-Reply-To: <463817@nixpkgs.nixlore.dev>
-References: <463817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] reposilite: 3.5.24 -> 3.5.26
+Date: Tue, 09 Dec 2025 16:03:06 +0000
+Message-ID: <463810.closed.1765296186@nixpkgs.nixlore.dev>
+In-Reply-To: <463810@nixpkgs.nixlore.dev>
+References: <463810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463817#issuecomment-3632558338
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463810
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent. Glad to wait for that change.
+Closed without merging.
