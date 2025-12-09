@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Erwyn" <Erwyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scons: 4.10.0 -> 4.10.1
-Date: Tue, 09 Dec 2025 18:43:21 +0000
-Message-ID: <466136.merged.1765305801@nixpkgs.nixlore.dev>
-In-Reply-To: <466136@nixpkgs.nixlore.dev>
-References: <466136@nixpkgs.nixlore.dev>
+Subject: Re: changedetection-io: Exception: No module named 'playwright'
+Date: Tue, 09 Dec 2025 23:26:00 +0000
+Message-ID: <466066.c3634711181@nixpkgs.nixlore.dev>
+In-Reply-To: <466066@nixpkgs.nixlore.dev>
+References: <466066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466136
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466066#issuecomment-3634711181
+X-GitHub-Login: Erwyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3c6c764295629116bc4ce30e330dc29fd975f172.
+From what I’m seeing, it seems that the packaging of Changedetection does have the selenium python pachage but not the playwright one. Could be coming from this: https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/ch/changedetection-io/package.nix#L72
