@@ -1,55 +1,53 @@
-From: "Alexander Nabokikh" <alexander.nabokikh@olx.pl>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kde-rounded-corners: 0.8.5 -> 0.8.6
-Date: Tue, 09 Dec 2025 08:02:27 +0000
-Message-ID: <469225.patch.73fabe0b60b6@nixpkgs.nixlore.dev>
-In-Reply-To: <469225@nixpkgs.nixlore.dev>
-References: <469225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.65.0 -> 0.66.0
+Date: Tue, 09 Dec 2025 08:07:22 +0000
+Message-ID: <469226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469225/commits/73fabe0b60b68b13c05f69de47b98e80cdc4acad
-X-GitHub-Login: AlexNabokikh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469226
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kd/kde-rounded-corners/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/kd/kde-rounded-corners/package.nix b/pkgs/by-name/kd/kde-rounded-corners/package.nix
-index 51849df7a489..4b258c03bfee 100644
---- a/pkgs/by-name/kd/kde-rounded-corners/package.nix
-+++ b/pkgs/by-name/kd/kde-rounded-corners/package.nix
-@@ -1,7 +1,6 @@
- {
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   cmake,
-   kdePackages,
-   libepoxy,
-@@ -11,22 +10,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kde-rounded-corners";
--  version = "0.8.5";
-+  version = "0.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "matinlotfali";
-     repo = "KDE-Rounded-Corners";
-     rev = "v${version}";
--    hash = "sha256-ef63PVG0JOHY4zyq5M5oAAcxtfhm1XOvpsxgSeXvgDo=";
-+    hash = "sha256-v/kobtUoWBbYP4iMiUqWNnpIYyu5CBmYHnwxfN4eoQ0=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/matinlotfali/KDE-Rounded-Corners/commit/5d63212e65ed06ca65a2a7f0ad2436045b839ddd.patch";
--      hash = "sha256-wfjxMKRmJu3gflldNvWLghw5oFyyxY2ml1lsl/TVzxI=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     kdePackages.extra-cmake-modules
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469226
+base-commit: 67e26173dfd8752cc33425a0beda31f7b68c66d3
