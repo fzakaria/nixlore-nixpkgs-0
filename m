@@ -1,87 +1,47 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] minimal-bootstrap.mes: Support x86_64-linux
-Date: Tue, 09 Dec 2025 13:53:15 +0000
-Message-ID: <469294.patch.839e2de5d856@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] minimal-bootstrap.tinycc-{bootstrappable,mes}: Support x86_64-linux
+Date: Tue, 09 Dec 2025 13:53:16 +0000
+Message-ID: <469294.patch.42d26b098407@nixpkgs.nixlore.dev>
 In-Reply-To: <469294@nixpkgs.nixlore.dev>
 References: <469294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294/commits/839e2de5d85649c01cd99f6da861747385e4feab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294/commits/42d26b098407663afaa820f52d8221281668cddb
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some changes made here are specific to x86_64, while others are applied
-only to support an upgraded tinycc version later on.
+Because common.nix is shared across these packages, they are upgraded together.
+This patch applies various x86_64-specific bugfixes to tinycc-bootstrappable
+and upgrades tinycc-mes to the latest "mob" version.
 
-x86_64-related:
-- We use ${arch} over "x86" in various places.
-- gen-sources.sh changed to support x86_64; sources.nix regenerated.
-- nyacc was downgraded. Newer nyacc introduces a known regression that
-  causes incompatibility with mes, specifically on x86_64.
-  This is honestly a mes bug, but it is hard to patch.
-- The x86_64 longjmp/setjmp infrastructure from mes-libc is replaced with a
-  custom implementation. The original implementation handles stack-related
-  registers incorrectly, and it's hard to fix without resorting to asm.
-- Assorted bugfixes for mes-libc; see mes/default.nix for explanation.
-
-To upgrade tinycc:
-- We download an implementation of ldexpl from an upstream development version.
+The build scripts are updated to support 64-bit targets. The runtime library
+"libtcc1.c" is changed to include va_list.c for tinycc-bootstrappable, which is
+required to support variadic args on x86_64. On the other hand, we add alloca
+support to libtcc1.c on tinycc-mes.
 ---
- .../linux/minimal-bootstrap/mes/default.nix   |  153 ++-
- .../minimal-bootstrap/mes/gen-sources.sh      |    2 +-
- .../linux/minimal-bootstrap/mes/libc.nix      |   33 +-
- .../linux/minimal-bootstrap/mes/nyacc.nix     |    9 +-
- .../minimal-bootstrap/mes/setjmp_x86_64.c     |   48 +
- .../linux/minimal-bootstrap/mes/sources.nix   | 1152 +++++++++++++++++
- 6 files changed, 1366 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/mes/setjmp_x86_64.c
+ .../tinycc/bootstrappable.nix                 | 76 ++++++++++++++++---
+ .../linux/minimal-bootstrap/tinycc/common.nix | 50 +++++++++---
+ .../linux/minimal-bootstrap/tinycc/mes.nix    | 37 +++++++--
+ 3 files changed, 136 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-index fe507e985aa7..7d461d9fc4c7 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-@@ -4,6 +4,7 @@
-   callPackage,
-   kaem,
-   mescc-tools,
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
+index 64236471a6c5..ceda1c11b9c6 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
+@@ -9,6 +9,7 @@
+ 
+ {
+   lib,
 +  buildPlatform,
- }:
+   callPackage,
+   fetchurl,
+   kaem,
+@@ -21,6 +22,20 @@ let
+   version = "unstable-2024-07-07";
+   rev = "ea3900f6d5e71776c5cfabcabee317652e3a19ee";
  
- # Maintenance note:
-@@ -22,12 +23,41 @@ let
- 
-   nyacc = callPackage ./nyacc.nix { inherit nyacc; };
- 
-+  intptr =
-+    {
-+      i686-linux = "int";
-+      x86_64-linux = "long";
-+    }
-+    .${buildPlatform.system};
-+  uintptr = "unsigned ${intptr}";
-+
-   config_h = builtins.toFile "config.h" ''
-+    #ifndef _MES_CONFIG_H
-     #undef SYSTEM_LIBC
-     #define MES_VERSION "${version}"
-+    #ifndef __M2__
-+    typedef ${uintptr} uintptr_t;
-+    typedef ${uintptr} size_t;
-+    typedef ${intptr} ssize_t;
-+    typedef ${intptr} intptr_t;
-+    typedef ${intptr} ptrdiff_t;
-+    #define __MES_SIZE_T
-+    #define __MES_SSIZE_T
-+    #define __MES_INTPTR_T
-+    #define __MES_UINTPTR_T
-+    #define __MES_PTRDIFF_T
-+    #endif
-+    #endif
-   '';
- 
--  sources = (import ./sources.nix).x86.linux.mescc;
 +  arch =
 +    {
 +      i686-linux = "x86";
@@ -89,1533 +49,360 @@ index fe507e985aa7..7d461d9fc4c7 100644
 +    }
 +    .${buildPlatform.system};
 +
-+  sources = (import ./sources.nix).${arch}.linux.mescc;
++  tccTarget =
++    {
++      i686-linux = "I386";
++      x86_64-linux = "X86_64";
++    }
++    .${buildPlatform.system};
++
+   tarball = fetchurl {
+     url = "https://gitlab.com/janneke/tinycc/-/archive/${rev}/tinycc-${rev}.tar.gz";
+     sha256 = "sha256-16JBGJATAWP+lPylOi3+lojpdv0SR5pqyxOV2PiVx0A=";
+@@ -34,8 +49,39 @@ let
  
-   inherit (sources)
-     libc_mini_SOURCES
-@@ -38,6 +68,7 @@ let
+       # Patch
+       cd tinycc-${rev}
++
++      cp ${mes-libc}/lib/libtcc1.c lib/libtcc1.c
++
+       # Static link by default
+       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
++
++      # TODO: may not need following patches for mes 0.28.
++      # Or maybe we don't need tinycc-bootstrappable for mes 0.28?
++
++      # mes-libc depends on max_align_t in stddef.h, which is not provided by tinycc-boot
++      replace --file include/stddef.h --output include/stddef.h --match-on "void *alloca" --replace-with "
++        typedef union { long double ld; long long ll; } max_align_t;
++        void *alloca
++      "
++      # VLA is broken in mescc 0.27.1. alloca is not available either. Let's just use malloc and leak on x86_64.
++      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "char _onstack[nb_args], *onstack = _onstack;" --replace-with "char *onstack = tcc_malloc(nb_args);"
++
++      # Abort is not provided by mescc
++      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "abort();" --replace-with "/* abort(); */"
++
++      # Work around bug in mescc.
++      replace --file x86_64-gen.c --output x86_64-gen.c --match-on "g(vtop->c.i & (ll ? 63 : 31));" --replace-with "if (ll) g(vtop->c.i & 63); else g(vtop->c.i & 31);"
++
++      # Normally tinycc only performs relocations on the PLT when creating a dynamically-linked executable.
++      # This is fine for most targets because a PLT is not generated. But on x86_64 we do generate a PLT and hence
++      # we must assure plt->got references are appropriately relocated.
++      # This patch is applied even if we aren't targeting x86_64. Because there's no PLT outside x86_64, it's basically a no-op.
++      replace --file tccelf.c --output tccelf.c --match-on "fill_got(s1);" --replace-with "
++      {
++        fill_got(s1);
++        relocate_plt(s1);
++      }
++      "
+     '')
+     + "/tinycc-${rev}";
  
-   # add symlink() to libc+tcc so we can use it in ln-boot
-   libc_tcc_SOURCES = sources.libc_tcc_SOURCES ++ [ "lib/linux/symlink.c" ];
-+  setjmp_x86_64 = ./setjmp_x86_64.c;
- 
-   meta = {
-     description = "Scheme interpreter and C compiler for bootstrapping";
-@@ -46,6 +77,7 @@ let
+@@ -44,7 +90,10 @@ let
+     homepage = "https://gitlab.com/janneke/tinycc";
+     license = lib.licenses.lgpl21Only;
      teams = [ lib.teams.minimal-bootstrap ];
-     platforms = [
-       "i686-linux"
+-    platforms = [ "i686-linux" ];
++    platforms = [
++      "i686-linux"
 +      "x86_64-linux"
++    ];
+   };
+ 
+   pname = "tinycc-boot-mes";
+@@ -67,23 +116,24 @@ let
+             -o tcc.s \
+             -I . \
+             -D BOOTSTRAP=1 \
+-            -D HAVE_LONG_LONG=0 \
++            -D HAVE_LONG_LONG=${if buildPlatform.is64bit then "1" else "0"} \
+             -I ${src} \
+-            -D TCC_TARGET_I386=1 \
++            -D TCC_TARGET_${tccTarget}=1 \
+             -D inline= \
+             -D CONFIG_TCCDIR=\"\" \
+             -D CONFIG_SYSROOT=\"\" \
+             -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
+             -D CONFIG_TCC_ELFINTERP=\"/mes/loader\" \
+             -D CONFIG_TCC_LIBPATHS=\"{B}\" \
+-            -D CONFIG_TCC_SYSINCLUDEPATHS=\"${mes-libc}/include\" \
+-            -D TCC_LIBGCC=\"${mes-libc}/lib/x86-mes/libc.a\" \
++            -D CONFIG_TCC_SYSINCLUDEPATHS=\"${src}/include:${mes-libc}/include\" \
++            -D TCC_LIBGCC=\"libc.a\" \
++            -D TCC_LIBTCC1=\"libtcc1.a\" \
+             -D CONFIG_TCC_LIBTCC1_MES=0 \
+             -D CONFIG_TCCBOOT=1 \
+             -D CONFIG_TCC_STATIC=1 \
+             -D CONFIG_USE_LIBGCC=1 \
+             -D TCC_MES_LIBC=1 \
+-            -D TCC_VERSION=\"${version}\" \
++            -D TCC_VERSION=\"0.9.28-${version}\" \
+             -D ONE_SOURCE=1 \
+             ${src}/tcc.c
+           mkdir -p ''${out}/bin
+@@ -95,10 +145,9 @@ let
+         '';
+ 
+     libs = recompileLibc {
+-      inherit pname version;
++      inherit pname version src;
+       tcc = compiler;
+-      src = mes-libc;
+-      libtccOptions = mes-libc.CFLAGS;
++      libtccOptions = mes-libc.CFLAGS + " -DTCC_TARGET_${tccTarget}=1";
+     };
+   };
+ 
+@@ -110,11 +159,12 @@ let
+     inherit src version meta;
+     prev = tinycc-boot-mes;
+     buildOptions = [
+-      "-D HAVE_LONG_LONG_STUB=1"
++      "-D HAVE_LONG_LONG=1"
+       "-D HAVE_SETJMP=1"
+     ];
+     libtccBuildOptions = [
+-      "-D HAVE_LONG_LONG_STUB=1"
++      "-D HAVE_LONG_LONG=1"
++      "-DTCC_TARGET_${tccTarget}=1"
      ];
    };
  
-@@ -71,10 +103,91 @@ let
+@@ -129,6 +179,7 @@ let
+     ];
+     libtccBuildOptions = [
+       "-D HAVE_LONG_LONG=1"
++      "-DTCC_TARGET_${tccTarget}=1"
+     ];
+   };
  
-         cp ${config_h} include/mes/config.h
+@@ -145,6 +196,7 @@ let
+     libtccBuildOptions = [
+       "-D HAVE_FLOAT_STUB=1"
+       "-D HAVE_LONG_LONG=1"
++      "-DTCC_TARGET_${tccTarget}=1"
+     ];
+   };
  
-+        # rax is used to indicate the syscall; we need to inform the assembler that rax should not be used to
-+        # pass the exit code as it would be overwritten
-+        exit_c=lib/linux/x86_64-mes-gcc/_exit.c
-+        replace --file ''${exit_c} --output ''${exit_c} --match-on "(code)" --replace-with "(code) : \"rax\", \"rdi\""
-+
-+        # Replace broken implementation of setjmp & longjmp with asm.
-+        cp ${setjmp_x86_64} lib/x86_64-mes-gcc/setjmp.c
-+
-+        # wrong number of arguments for linkat() syscall
-+        link_c=lib/linux/link.c
-+        replace --file ''${link_c} --output ''${link_c} --match-on "_sys_call4" --replace-with "_sys_call5"
-+        replace --file ''${link_c} --output ''${link_c} --match-on "AT_FDCWD, (long) new_name" --replace-with "AT_FDCWD, (long) new_name, 0"
-+
-+        # wrong syscall number used for nanosleep.
-+        amd64_syscall_h=include/linux/x86_64/syscall.h
-+        replace --file ''${amd64_syscall_h} --output ''${amd64_syscall_h} --match-on "SYS_nanosleep 0x33" --replace-with "SYS_nanosleep 0x23"
-+
-+        # strpbrk should return NULL when there is no match.
-+        # The order of these `replace` commands is significant.
-+        strpbrk_c=lib/string/strpbrk.c
-+        replace --file ''${strpbrk_c} --output ''${strpbrk_c} --match-on "return p;" --replace-with "return 0;"
-+        replace --file ''${strpbrk_c} --output ''${strpbrk_c} --match-on "break;" --replace-with "return p;"
-+
-+        # Wrong type used; fix.
-+        # ntoab.c:  __measbi_uldiv should use unsigned long as per "ul", not size_t
-+        # ioctl3.c: unsigned long used to align with ioctl.c
-+        # lib.h:    change ioctl3 signature, per above
-+        ntoab=lib/mes/ntoab.c
-+        replace --file ''${ntoab} --output ''${ntoab} --match-on "size_t" --replace-with "unsigned long"
-+        ioctl=lib/linux/ioctl3.c
-+        replace --file ''${ioctl} --output ''${ioctl} --match-on "size_t" --replace-with "unsigned long"
-+        lib_h=include/mes/lib.h
-+        replace --file ''${lib_h} --output ''${lib_h} --match-on "size_t command" --replace-with "unsigned long command"
-+
-+        # vfprintf assumes %d arguments can be accessed as `long`. This
-+        # is true on sign-extending platforms like RV64, but not on i686 or x86_64.
-+        # Let's use the caller-specified width for better portability. Also account for
-+        # potential need to zero-extend.
-+        vfprintf_c=lib/stdio/vfprintf.c
-+        replace --file ''${vfprintf_c} --output ''${vfprintf_c} --match-on "int count = 0;" --replace-with "int count = 0; int has_l = 0;"
-+        replace --file ''${vfprintf_c} --output ''${vfprintf_c} --match-on "long d = va_arg (ap, long);" --replace-with "
-+          long d;
-+          if (has_l) {
-+            has_l = 0;
-+            d = va_arg (ap, long);
-+          } else if (c != 'd' && c != 'i') {
-+            d = (long) (va_arg (ap, unsigned int));
-+          } else {
-+            d = (long) (va_arg (ap, int));
-+          }
-+        "
-+        replace --file ''${vfprintf_c} --output ''${vfprintf_c} --match-on "if (c == 'l')" --replace-with "
-+          if (c == 'l') {
-+            /* this is annoying to patch... */
-+            has_l = 1;
-+            c = *++p;
-+          } else if (0)"
-+        # Also, get rid of va_arg8
-+        replace --file ''${vfprintf_c} --output ''${vfprintf_c} --match-on "va_arg8" --replace-with "va_arg"
-+        # Same thing for vsnprintf.
-+        vsnprintf_c=lib/stdio/vsnprintf.c
-+        replace --file ''${vsnprintf_c} --output ''${vsnprintf_c} --match-on "int count = 0;" --replace-with "int count = 0; int has_l = 0;"
-+        replace --file ''${vsnprintf_c} --output ''${vsnprintf_c} --match-on "long d = va_arg (ap, long);" --replace-with "
-+          long d;
-+          if (has_l) {
-+            has_l = 0;
-+            d = va_arg (ap, long);
-+          } else if (c != 'd' && c != 'i') {
-+            d = (long) (va_arg (ap, unsigned int));
-+          } else {
-+            d = (long) (va_arg (ap, int));
-+          }
-+        "
-+        replace --file ''${vsnprintf_c} --output ''${vsnprintf_c} --match-on "if (c == 'l')" --replace-with "
-+          if (c == 'l') {
-+            /* this is annoying to patch... */
-+            has_l = 1;
-+            c = *++p;
-+          } else if (0)"
-+        replace --file ''${vsnprintf_c} --output ''${vsnprintf_c} --match-on "va_arg8" --replace-with "va_arg"
-+
-         mkdir include/arch
--        cp include/linux/x86/kernel-stat.h include/arch/kernel-stat.h
--        cp include/linux/x86/signal.h include/arch/signal.h
--        cp include/linux/x86/syscall.h include/arch/syscall.h
-+        cp include/linux/${arch}/kernel-stat.h include/arch/kernel-stat.h
-+        cp include/linux/${arch}/signal.h include/arch/signal.h
-+        cp include/linux/${arch}/syscall.h include/arch/syscall.h
- 
-         # Remove pregenerated files
-         rm mes/module/mes/psyntax.pp mes/module/mes/psyntax.pp.header
-@@ -113,13 +226,13 @@ let
-         replace --file ''${mescc_in} --output ''${mescc_in} --match-on "(getenv \"libdir\")" --replace-with "\"''${MES_PREFIX}/lib\""
-         replace --file ''${mescc_in} --output ''${mescc_in} --match-on @prefix@ --replace-with ''${MES_PREFIX}
-         replace --file ''${mescc_in} --output ''${mescc_in} --match-on @VERSION@ --replace-with ${version}
--        replace --file ''${mescc_in} --output ''${mescc_in} --match-on @mes_cpu@ --replace-with x86
-+        replace --file ''${mescc_in} --output ''${mescc_in} --match-on @mes_cpu@ --replace-with ${arch}
-         replace --file ''${mescc_in} --output ''${mescc_in} --match-on @mes_kernel@ --replace-with linux
-         mkdir -p ''${bin}/bin
-         cp ''${mescc_in} ''${bin}/bin/mescc.scm
- 
-         # Build mes-m2
--        kaem --verbose --strict --file kaem.x86
-+        kaem --verbose --strict --file kaem.${arch}
-         cp bin/mes-m2 ''${bin}/bin/mes-m2
-         chmod 555 ''${bin}/bin/mes-m2
-       '';
-@@ -136,7 +249,7 @@ let
-     "-I"
-     "${srcPrefix}/include"
-     "-I"
--    "${srcPrefix}/include/linux/x86"
-+    "${srcPrefix}/include/linux/${arch}"
-   ];
- 
-   CC = toString ([ cc ] ++ ccArgs);
-@@ -151,7 +264,7 @@ let
-       ${CC} -c ${srcPrefix}/${source}
-     '';
- 
--  crt1 = compile "/lib/linux/x86-mes-mescc/crt1.c";
-+  crt1 = compile "/lib/linux/${arch}-mes-mescc/crt1.c";
- 
-   getRes = suffix: res: "${res}/${res.name}${suffix}";
- 
-@@ -200,27 +313,27 @@ let
-         LIBDIR=''${out}/lib
-         mkdir -p ''${out} ''${LIBDIR}
- 
--        mkdir -p ''${LIBDIR}/x86-mes
-+        mkdir -p ''${LIBDIR}/${arch}-mes
- 
-         # crt1.o
--        cp ${crt1}/crt1.o ''${LIBDIR}/x86-mes
--        cp ${crt1}/crt1.s ''${LIBDIR}/x86-mes
-+        cp ${crt1}/crt1.o ''${LIBDIR}/${arch}-mes
-+        cp ${crt1}/crt1.s ''${LIBDIR}/${arch}-mes
- 
-         # libc-mini.a
--        cp ${libc-mini}/lib/libc-mini.a ''${LIBDIR}/x86-mes
--        cp ${libc-mini}/lib/libc-mini.s ''${LIBDIR}/x86-mes
-+        cp ${libc-mini}/lib/libc-mini.a ''${LIBDIR}/${arch}-mes
-+        cp ${libc-mini}/lib/libc-mini.s ''${LIBDIR}/${arch}-mes
- 
-         # libmescc.a
--        cp ${libmescc}/lib/libmescc.a ''${LIBDIR}/x86-mes
--        cp ${libmescc}/lib/libmescc.s ''${LIBDIR}/x86-mes
-+        cp ${libmescc}/lib/libmescc.a ''${LIBDIR}/${arch}-mes
-+        cp ${libmescc}/lib/libmescc.s ''${LIBDIR}/${arch}-mes
- 
-         # libc.a
--        cp ${libc}/lib/libc.a ''${LIBDIR}/x86-mes
--        cp ${libc}/lib/libc.s ''${LIBDIR}/x86-mes
-+        cp ${libc}/lib/libc.a ''${LIBDIR}/${arch}-mes
-+        cp ${libc}/lib/libc.s ''${LIBDIR}/${arch}-mes
- 
-         # libc+tcc.a
--        cp ${libc_tcc}/lib/libc+tcc.a ''${LIBDIR}/x86-mes
--        cp ${libc_tcc}/lib/libc+tcc.s ''${LIBDIR}/x86-mes
-+        cp ${libc_tcc}/lib/libc+tcc.a ''${LIBDIR}/${arch}-mes
-+        cp ${libc_tcc}/lib/libc+tcc.s ''${LIBDIR}/${arch}-mes
-       '';
- 
-   # Build mes itself
-@@ -248,7 +361,7 @@ let
-           -lmescc \
-           -nostdlib \
-           -o ''${out}/bin/mes \
--          ${libs}/lib/x86-mes/crt1.o \
-+          ${libs}/lib/${arch}-mes/crt1.o \
-           ${lib.concatMapStringsSep " " (getRes ".o") (map compile mes_SOURCES)}
-       '';
+@@ -161,6 +213,7 @@ let
+     libtccBuildOptions = [
+       "-D HAVE_FLOAT=1"
+       "-D HAVE_LONG_LONG=1"
++      "-DTCC_TARGET_${tccTarget}=1"
+     ];
+   };
  in
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/gen-sources.sh b/pkgs/os-specific/linux/minimal-bootstrap/mes/gen-sources.sh
-index d86e5764e065..fa34d17492ec 100755
---- a/pkgs/os-specific/linux/minimal-bootstrap/mes/gen-sources.sh
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/gen-sources.sh
-@@ -13,7 +13,7 @@
- set -eu
- 
- # Supported platforms
--ARCHS="x86"
-+ARCHS="x86 x86_64"
- KERNELS="linux"
- COMPILERS="mescc gcc"
- 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix
-index 505baafed201..0f9ca28912d1 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix
-@@ -4,21 +4,35 @@
-   ln-boot,
-   mes,
+@@ -177,5 +230,6 @@ buildTinyccMes {
+   libtccBuildOptions = [
+     "-D HAVE_FLOAT=1"
+     "-D HAVE_LONG_LONG=1"
++    "-DTCC_TARGET_${tccTarget}=1"
+   ];
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix
+index 4b77c2a40f8b..fc3895280bce 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix
+@@ -2,6 +2,7 @@
+   lib,
+   kaem,
    mes-libc,
 +  buildPlatform,
-+  fetchurl,
  }:
+ 
+ rec {
+@@ -14,6 +15,14 @@ rec {
+       version,
+       src,
+       libtccOptions,
++      libtccSources ? [
++        "${src}/lib/libtcc1.c"
++        "${src}/lib/va_list.c"
++      ],
++      libtccObjects ? [
++        "libtcc1.o"
++        "va_list.o"
++      ],
+     }:
+     let
+ 
+@@ -25,15 +34,18 @@ rec {
+       '';
+ 
+       library =
+-        lib: options: source:
+-        kaem.runCommand "${lib}.a" { } ''
+-          ${tcc}/bin/tcc ${options} -c -o ${lib}.o ${source}
+-          ${tcc}/bin/tcc -ar cr ''${out} ${lib}.o
++        let
++          compileCmd = options: source: "${tcc}/bin/tcc ${options} -c ${source}";
++        in
++        libName: options: sources: objs:
++        kaem.runCommand "${libName}.a" { } ''
++          ${lib.strings.concatMapStringsSep "\n" (compileCmd options) sources}
++          ${tcc}/bin/tcc -ar cr ''${out} ${lib.strings.concatStringsSep " " objs}
+         '';
+ 
+-      libtcc1 = library "libtcc1" libtccOptions "${src}/lib/libtcc1.c";
+-      libc = library "libc" mes-libc.CFLAGS "${mes-libc}/lib/libc.c";
+-      libgetopt = library "libgetopt" mes-libc.CFLAGS "${mes-libc}/lib/libgetopt.c";
++      libtcc1 = library "libtcc1" libtccOptions libtccSources libtccObjects;
++      libc = library "libc" mes-libc.CFLAGS [ "${mes-libc}/lib/libc.c" ] [ "libc.o" ];
++      libgetopt = library "libgetopt" mes-libc.CFLAGS [ "${mes-libc}/lib/libgetopt.c" ] [ "libgetopt.o" ];
+     in
+     kaem.runCommand "${pname}-libs-${version}" { } ''
+       mkdir -p ''${out}/lib
+@@ -52,16 +64,30 @@ rec {
+       src,
+       prev,
+       buildOptions,
++      libtccSources ? [
++        "${src}/lib/libtcc1.c"
++        "${src}/lib/va_list.c"
++      ],
++      libtccObjects ? [
++        "libtcc1.o"
++        "va_list.o"
++      ],
+       libtccBuildOptions,
+       meta,
+     }:
+     let
++      tccTarget =
++        {
++          i686-linux = "I386";
++          x86_64-linux = "X86_64";
++        }
++        .${buildPlatform.system};
+       options = lib.strings.concatStringsSep " " buildOptions;
+       libtccOptions = lib.strings.concatStringsSep " " (
+         [
+           "-c"
+           "-D"
+-          "TCC_TARGET_I386=1"
++          "TCC_TARGET_${tccTarget}=1"
+         ]
+         ++ libtccBuildOptions
+       );
+@@ -97,20 +123,20 @@ rec {
+               ${options} \
+               -I . \
+               -I ${src} \
+-              -D TCC_TARGET_I386=1 \
++              -D TCC_TARGET_${tccTarget}=1 \
+               -D CONFIG_TCCDIR=\"\" \
+               -D CONFIG_SYSROOT=\"\" \
+               -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
+               -D CONFIG_TCC_ELFINTERP=\"\" \
+               -D CONFIG_TCC_LIBPATHS=\"{B}\" \
+-              -D CONFIG_TCC_SYSINCLUDEPATHS=\"${mes-libc}/include\" \
++              -D CONFIG_TCC_SYSINCLUDEPATHS=\"${src}/include:${mes-libc}/include\" \
+               -D TCC_LIBGCC=\"libc.a\" \
+               -D TCC_LIBTCC1=\"libtcc1.a\" \
+               -D CONFIG_TCCBOOT=1 \
+               -D CONFIG_TCC_STATIC=1 \
+               -D CONFIG_USE_LIBGCC=1 \
+               -D TCC_MES_LIBC=1 \
+-              -D TCC_VERSION=\"${version}\" \
++              -D TCC_VERSION=\"0.9.28-${version}\" \
+               -D ONE_SOURCE=1 \
+               ${src}/tcc.c
+           '';
+@@ -120,6 +146,8 @@ rec {
+           version
+           src
+           libtccOptions
++          libtccSources
++          libtccObjects
+           ;
+         tcc = compiler;
+       };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
+index 3cd2e35de7ef..6cfe73252671 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
+@@ -14,12 +14,12 @@
  let
-   pname = "mes-libc";
-   inherit (mes.compiler) version;
+   inherit (callPackage ./common.nix { }) buildTinyccMes;
  
--  sources = (import ./sources.nix).x86.linux.gcc;
-+  arch =
-+    {
-+      i686-linux = "x86";
-+      x86_64-linux = "x86_64";
-+    }
-+    .${buildPlatform.system};
-+
-+  sources = (import ./sources.nix).${arch}.linux.gcc;
-   inherit (sources) libtcc1_SOURCES libc_gnu_SOURCES;
+-  version = "unstable-2023-04-20";
+-  rev = "86f3d8e33105435946383aee52487b5ddf918140";
++  version = "unstable-2025-12-03";
++  rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
  
-+  ldexpl = fetchurl {
-+    url = "https://gitlab.com/janneke/mes/-/raw/c837abed8edb341d4e56913729fbe9803b4de47c/lib/math/ldexpl.c";
-+    hash = "sha256-3QoFZZIqVmlMUosEqOdYIMEHzYgQ7GJ7Hz0Bf/1iIig=";
-+  };
-+
-   # Concatenate all source files into a convenient bundle
-   # "gcc" variants of source files (eg. "lib/linux/x86-mes-gcc") can also be
-   # compiled by tinycc
-   #
-   # Passing this many arguments is too much for kaem so we need to split
-   # the operation in two
--  firstLibc = lib.take 100 libc_gnu_SOURCES;
-+  firstLibc = (lib.take 100 libc_gnu_SOURCES) ++ [ ldexpl ];
-   lastLibc = lib.drop 100 libc_gnu_SOURCES;
- in
- kaem.runCommand "${pname}-${version}"
-@@ -27,30 +41,33 @@ kaem.runCommand "${pname}-${version}"
- 
-     nativeBuildInputs = [ ln-boot ];
- 
--    passthru.CFLAGS = "-DHAVE_CONFIG_H=1 -I${mes-libc}/include -I${mes-libc}/include/linux/x86";
-+    passthru.CFLAGS = "-std=c11";
- 
-     meta = {
-       description = "Mes C Library";
-       homepage = "https://www.gnu.org/software/mes";
-       license = lib.licenses.gpl3Plus;
-       teams = [ lib.teams.minimal-bootstrap ];
--      platforms = [ "i686-linux" ];
-+      platforms = [
-+        "i686-linux"
-+        "x86_64-linux"
-+      ];
-     };
-   }
-   ''
-     cd ${mes.srcPrefix}
- 
-     # mescc compiled libc.a
--    mkdir -p ''${out}/lib/x86-mes
-+    mkdir -p ''${out}/lib/${arch}-mes
- 
-     # libc.c
-     catm ''${TMPDIR}/first.c ${lib.concatStringsSep " " firstLibc}
-     catm ''${out}/lib/libc.c ''${TMPDIR}/first.c ${lib.concatStringsSep " " lastLibc}
- 
-     # crt{1,n,i}.c
--    cp lib/linux/x86-mes-gcc/crt1.c ''${out}/lib
--    cp lib/linux/x86-mes-gcc/crtn.c ''${out}/lib
--    cp lib/linux/x86-mes-gcc/crti.c ''${out}/lib
-+    cp lib/linux/${arch}-mes-gcc/crt1.c ''${out}/lib
-+    cp lib/linux/${arch}-mes-gcc/crtn.c ''${out}/lib
-+    cp lib/linux/${arch}-mes-gcc/crti.c ''${out}/lib
- 
-     # libtcc1.c
-     catm ''${out}/lib/libtcc1.c ${lib.concatStringsSep " " libtcc1_SOURCES}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
-index 69ce93995b82..6c2844071d1d 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
-@@ -9,11 +9,16 @@ let
-   # NYACC is a tightly coupled dependency of mes. This version is known to work
-   # with mes 0.27.1.
-   # https://git.savannah.gnu.org/cgit/mes.git/tree/INSTALL?h=v0.27.1#n31
--  version = "2.02.2";
-+  #
-+  # Note: mes has issues with NYACC 1.09.2 and up. The mes interpreter cannot
-+  # parse block comments outside top level. This seems to be fixed in development
-+  # versions of mes.
-+  # https://gitlab.com/janneke/commencement.scm/-/blob/fdc718f050171f12da58524f60c4d52c03e83df3/gcc-bootstrap.scm#L621
-+  version = "1.09.1";
- 
-   src = fetchurl {
-     url = "mirror://savannah/nyacc/nyacc-${version}.tar.gz";
--    hash = "sha256-aRpTcKU6c6Lc+onZL4EbPlZIOmf5IZnNAGGUTQRLAgU=";
-+    hash = "sha256-DsmuU34NlReBpQ3jx5KayXqFwdS16F5dUVQuN1ECJxc=";
+   tarball = fetchurl {
+     url = "https://repo.or.cz/tinycc.git/snapshot/${rev}.tar.gz";
+-    sha256 = "11idrvbwfgj1d03crv994mpbbbyg63j1k64lw1gjy7mkiifw2xap";
++    hash = "sha256-MRuqq3TKcfIahtUWdhAcYhqDiGPkAjS8UTMsDE+/jGU=";
    };
- in
- kaem.runCommand "${pname}-${version}"
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/setjmp_x86_64.c b/pkgs/os-specific/linux/minimal-bootstrap/mes/setjmp_x86_64.c
-new file mode 100644
-index 000000000000..6a525ac33603
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/setjmp_x86_64.c
-@@ -0,0 +1,48 @@
-+/*
-+ * setjmp() & longjmp() implementation for x86_64.
-+ * Replaces a buggy C implementation.
-+ */
+   src =
+     (kaem.runCommand "tinycc-${version}-source" { } ''
+@@ -32,6 +32,10 @@ let
+       cd tinycc-${builtins.substring 0 7 rev}
+       # Static link by default
+       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
++      replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
 +
-+#include <setjmp.h>
-+#include <stdlib.h>
-+
-+asm (".global __longjmp\n\t"
-+     ".global _longjmp\n\t"
-+     ".global longjmp\n\t"
-+     ".type __longjmp, %function\n\t"
-+     ".type _longjmp,  %function\n\t"
-+     ".type longjmp,   %function\n\t"
-+     "__longjmp:\n\t"
-+     "_longjmp:\n\t"
-+     "longjmp:\n\t"
-+
-+     /* ensure return value is non-zero */
-+     "mov    %rsi,     %rax\n\t"
-+     "test   %rax,     %rax\n\t"
-+     "sete   %bl\n\t"
-+     "movsbq %bl,      %rbx\n\t"
-+     "add    %rbx,     %rax\n\t"
-+
-+     "movq 0x00(%rdi), %rbp\n\t" /* rbp = env->__bp */
-+     "movq 0x10(%rdi), %rsp\n\t" /* rsp = env->__sp */
-+     "movq 0x08(%rdi), %rbx\n\t" /* rbx = env->__pc */
-+     "jmp  *%rbx\n\t"
-+);
-+
-+asm (".global __setjmp\n\t"
-+     ".global _setjmp \n\t"
-+     ".global setjmp\n\t"
-+     ".type __setjmp, %function\n\t"
-+     ".type _setjmp,  %function\n\t"
-+     ".type setjmp,   %function\n\t"
-+     "__setjmp:\n\t"
-+     "_setjmp:\n\t"
-+     "setjmp:\n\t"
-+     "movq %rbp,   0x00(%rdi)\n\t" /* env->__bp = base pointer from caller */
-+     "movq (%rsp), %rax\n\t"       /* rax = return address to caller */
-+     "movq %rax,   0x08(%rdi)\n\t" /* env->__pc = retaddr */
-+     "movq %rsp,   %rax\n\t"       /* rax = stack pointer */
-+     "add  $8,     %rax\n\t"       /* offset sp to skip return addr */
-+     "movq %rax,   0x10(%rdi)\n\t" /* env->__sp = sp before call */
-+     "movq $0,     %rax\n\t"
-+     "ret\n\t");
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/sources.nix
-index c9220a69c67c..197ae41244ab 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/mes/sources.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/sources.nix
-@@ -1153,4 +1153,1156 @@
-       "src/vector.c"
++      # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
++      replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
+     '')
+     + "/tinycc-${builtins.substring 0 7 rev}";
+ 
+@@ -40,9 +44,15 @@ let
+     homepage = "https://repo.or.cz/w/tinycc.git";
+     license = lib.licenses.lgpl21Only;
+     teams = [ lib.teams.minimal-bootstrap ];
+-    platforms = [ "i686-linux" ];
++    platforms = [
++      "i686-linux"
++      "x86_64-linux"
++    ];
+   };
+ 
++  config_h = builtins.toFile "config_tccdefs.h" ''
++    "#include <mes/config.h>\n"
++  '';
+   tccdefs = kaem.runCommand "tccdefs-${version}" { } ''
+     mkdir ''${out}
+     ${tinycc-bootstrappable.compiler}/bin/tcc \
+@@ -50,7 +60,8 @@ let
+       -DC2STR \
+       -o c2str \
+       ${src}/conftest.c
+-    ./c2str ${src}/include/tccdefs.h ''${out}/tccdefs_.h
++    ./c2str ${src}/include/tccdefs.h tccdefs_.h
++    catm ''${out}/tccdefs_.h tccdefs_.h ${config_h}
+   '';
+ 
+   tinycc-mes-boot = buildTinyccMes {
+@@ -66,6 +77,14 @@ let
+       "-I ${tccdefs}"
+       "-D CONFIG_TCC_SEMLOCK=0"
      ];
-   };
-+  x86_64.linux.mescc = {
-+    libc_mini_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-mescc/_exit.c"
-+      "lib/linux/x86_64-mes-mescc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/mes/write.c"
++    libtccSources = [
++      "${src}/lib/libtcc1.c"
++      "${src}/lib/alloca.S"
 +    ];
-+    libmescc_SOURCES = [
-+      "lib/mes/globals.c"
-+      "lib/linux/x86_64-mes-mescc/syscall-internal.c"
++    libtccObjects = [
++      "libtcc1.o"
++      "alloca.o"
 +    ];
-+    libtcc1_SOURCES = [
-+      "lib/libtcc1.c"
-+    ];
-+    libc_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-mescc/_exit.c"
-+      "lib/linux/x86_64-mes-mescc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/ctype/isnumber.c"
-+      "lib/mes/abtol.c"
-+      "lib/mes/cast.c"
-+      "lib/mes/eputc.c"
-+      "lib/mes/fdgetc.c"
-+      "lib/mes/fdputc.c"
-+      "lib/mes/fdputs.c"
-+      "lib/mes/fdungetc.c"
-+      "lib/mes/itoa.c"
-+      "lib/mes/ltoa.c"
-+      "lib/mes/ltoab.c"
-+      "lib/mes/mes_open.c"
-+      "lib/mes/ntoab.c"
-+      "lib/mes/oputc.c"
-+      "lib/mes/ultoa.c"
-+      "lib/mes/utoa.c"
-+      "lib/stub/__raise.c"
-+      "lib/ctype/isdigit.c"
-+      "lib/ctype/isspace.c"
-+      "lib/ctype/isxdigit.c"
-+      "lib/mes/assert_msg.c"
-+      "lib/posix/write.c"
-+      "lib/stdlib/atoi.c"
-+      "lib/linux/lseek.c"
-+      "lib/dirent/__getdirentries.c"
-+      "lib/dirent/closedir.c"
-+      "lib/dirent/opendir.c"
-+      "lib/mes/__assert_fail.c"
-+      "lib/mes/__buffered_read.c"
-+      "lib/mes/__mes_debug.c"
-+      "lib/posix/execv.c"
-+      "lib/posix/getcwd.c"
-+      "lib/posix/getenv.c"
-+      "lib/posix/isatty.c"
-+      "lib/posix/open.c"
-+      "lib/posix/buffered-read.c"
-+      "lib/posix/setenv.c"
-+      "lib/posix/wait.c"
-+      "lib/stdio/fgetc.c"
-+      "lib/stdio/fputc.c"
-+      "lib/stdio/fputs.c"
-+      "lib/stdio/getc.c"
-+      "lib/stdio/getchar.c"
-+      "lib/stdio/putc.c"
-+      "lib/stdio/putchar.c"
-+      "lib/stdio/ungetc.c"
-+      "lib/stdlib/calloc.c"
-+      "lib/stdlib/free.c"
-+      "lib/stdlib/realloc.c"
-+      "lib/string/memchr.c"
-+      "lib/string/memcmp.c"
-+      "lib/string/memcpy.c"
-+      "lib/string/memmove.c"
-+      "lib/string/memset.c"
-+      "lib/string/strcmp.c"
-+      "lib/string/strcpy.c"
-+      "lib/string/strncmp.c"
-+      "lib/posix/raise.c"
-+      "lib/linux/access.c"
-+      "lib/linux/brk.c"
-+      "lib/linux/chdir.c"
-+      "lib/linux/chmod.c"
-+      "lib/linux/clock_gettime.c"
-+      "lib/linux/close.c"
-+      "lib/linux/dup.c"
-+      "lib/linux/dup2.c"
-+      "lib/linux/execve.c"
-+      "lib/linux/fcntl.c"
-+      "lib/linux/fork.c"
-+      "lib/linux/fstat.c"
-+      "lib/linux/fsync.c"
-+      "lib/linux/_getcwd.c"
-+      "lib/linux/getdents.c"
-+      "lib/linux/gettimeofday.c"
-+      "lib/linux/ioctl3.c"
-+      "lib/linux/link.c"
-+      "lib/linux/lstat.c"
-+      "lib/linux/_open3.c"
-+      "lib/linux/malloc.c"
-+      "lib/linux/mkdir.c"
-+      "lib/linux/nanosleep.c"
-+      "lib/linux/pipe.c"
-+      "lib/linux/_read.c"
-+      "lib/linux/readdir.c"
-+      "lib/linux/rename.c"
-+      "lib/linux/rmdir.c"
-+      "lib/linux/stat.c"
-+      "lib/linux/symlink.c"
-+      "lib/linux/time.c"
-+      "lib/linux/umask.c"
-+      "lib/linux/uname.c"
-+      "lib/linux/unlink.c"
-+      "lib/linux/utimensat.c"
-+      "lib/linux/wait4.c"
-+      "lib/linux/waitpid.c"
-+      "lib/linux/x86_64-mes-mescc/syscall.c"
-+      "lib/linux/getpid.c"
-+      "lib/linux/kill.c"
-+    ];
-+    libc_tcc_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-mescc/_exit.c"
-+      "lib/linux/x86_64-mes-mescc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/ctype/isnumber.c"
-+      "lib/mes/abtol.c"
-+      "lib/mes/cast.c"
-+      "lib/mes/eputc.c"
-+      "lib/mes/fdgetc.c"
-+      "lib/mes/fdputc.c"
-+      "lib/mes/fdputs.c"
-+      "lib/mes/fdungetc.c"
-+      "lib/mes/itoa.c"
-+      "lib/mes/ltoa.c"
-+      "lib/mes/ltoab.c"
-+      "lib/mes/mes_open.c"
-+      "lib/mes/ntoab.c"
-+      "lib/mes/oputc.c"
-+      "lib/mes/ultoa.c"
-+      "lib/mes/utoa.c"
-+      "lib/stub/__raise.c"
-+      "lib/ctype/isdigit.c"
-+      "lib/ctype/isspace.c"
-+      "lib/ctype/isxdigit.c"
-+      "lib/mes/assert_msg.c"
-+      "lib/posix/write.c"
-+      "lib/stdlib/atoi.c"
-+      "lib/linux/lseek.c"
-+      "lib/dirent/__getdirentries.c"
-+      "lib/dirent/closedir.c"
-+      "lib/dirent/opendir.c"
-+      "lib/mes/__assert_fail.c"
-+      "lib/mes/__buffered_read.c"
-+      "lib/mes/__mes_debug.c"
-+      "lib/posix/execv.c"
-+      "lib/posix/getcwd.c"
-+      "lib/posix/getenv.c"
-+      "lib/posix/isatty.c"
-+      "lib/posix/open.c"
-+      "lib/posix/buffered-read.c"
-+      "lib/posix/setenv.c"
-+      "lib/posix/wait.c"
-+      "lib/stdio/fgetc.c"
-+      "lib/stdio/fputc.c"
-+      "lib/stdio/fputs.c"
-+      "lib/stdio/getc.c"
-+      "lib/stdio/getchar.c"
-+      "lib/stdio/putc.c"
-+      "lib/stdio/putchar.c"
-+      "lib/stdio/ungetc.c"
-+      "lib/stdlib/calloc.c"
-+      "lib/stdlib/free.c"
-+      "lib/stdlib/realloc.c"
-+      "lib/string/memchr.c"
-+      "lib/string/memcmp.c"
-+      "lib/string/memcpy.c"
-+      "lib/string/memmove.c"
-+      "lib/string/memset.c"
-+      "lib/string/strcmp.c"
-+      "lib/string/strcpy.c"
-+      "lib/string/strncmp.c"
-+      "lib/posix/raise.c"
-+      "lib/linux/access.c"
-+      "lib/linux/brk.c"
-+      "lib/linux/chdir.c"
-+      "lib/linux/chmod.c"
-+      "lib/linux/clock_gettime.c"
-+      "lib/linux/close.c"
-+      "lib/linux/dup.c"
-+      "lib/linux/dup2.c"
-+      "lib/linux/execve.c"
-+      "lib/linux/fcntl.c"
-+      "lib/linux/fork.c"
-+      "lib/linux/fstat.c"
-+      "lib/linux/fsync.c"
-+      "lib/linux/_getcwd.c"
-+      "lib/linux/getdents.c"
-+      "lib/linux/gettimeofday.c"
-+      "lib/linux/ioctl3.c"
-+      "lib/linux/link.c"
-+      "lib/linux/lstat.c"
-+      "lib/linux/_open3.c"
-+      "lib/linux/malloc.c"
-+      "lib/linux/mkdir.c"
-+      "lib/linux/nanosleep.c"
-+      "lib/linux/pipe.c"
-+      "lib/linux/_read.c"
-+      "lib/linux/readdir.c"
-+      "lib/linux/rename.c"
-+      "lib/linux/rmdir.c"
-+      "lib/linux/stat.c"
-+      "lib/linux/symlink.c"
-+      "lib/linux/time.c"
-+      "lib/linux/umask.c"
-+      "lib/linux/uname.c"
-+      "lib/linux/unlink.c"
-+      "lib/linux/utimensat.c"
-+      "lib/linux/wait4.c"
-+      "lib/linux/waitpid.c"
-+      "lib/linux/x86_64-mes-mescc/syscall.c"
-+      "lib/linux/getpid.c"
-+      "lib/linux/kill.c"
-+      "lib/ctype/islower.c"
-+      "lib/ctype/isupper.c"
-+      "lib/ctype/tolower.c"
-+      "lib/ctype/toupper.c"
-+      "lib/mes/abtod.c"
-+      "lib/mes/dtoab.c"
-+      "lib/mes/search-path.c"
-+      "lib/posix/execvp.c"
-+      "lib/stdio/fclose.c"
-+      "lib/stdio/fdopen.c"
-+      "lib/stdio/ferror.c"
-+      "lib/stdio/fflush.c"
-+      "lib/stdio/fopen.c"
-+      "lib/stdio/fprintf.c"
-+      "lib/stdio/fread.c"
-+      "lib/stdio/fseek.c"
-+      "lib/stdio/ftell.c"
-+      "lib/stdio/fwrite.c"
-+      "lib/stdio/printf.c"
-+      "lib/stdio/remove.c"
-+      "lib/stdio/snprintf.c"
-+      "lib/stdio/sprintf.c"
-+      "lib/stdio/sscanf.c"
-+      "lib/stdio/vfprintf.c"
-+      "lib/stdio/vprintf.c"
-+      "lib/stdio/vsnprintf.c"
-+      "lib/stdio/vsprintf.c"
-+      "lib/stdio/vsscanf.c"
-+      "lib/stdlib/qsort.c"
-+      "lib/stdlib/strtod.c"
-+      "lib/stdlib/strtof.c"
-+      "lib/stdlib/strtol.c"
-+      "lib/stdlib/strtold.c"
-+      "lib/stdlib/strtoll.c"
-+      "lib/stdlib/strtoul.c"
-+      "lib/stdlib/strtoull.c"
-+      "lib/string/memmem.c"
-+      "lib/string/strcat.c"
-+      "lib/string/strchr.c"
-+      "lib/string/strlwr.c"
-+      "lib/string/strncpy.c"
-+      "lib/string/strrchr.c"
-+      "lib/string/strstr.c"
-+      "lib/string/strupr.c"
-+      "lib/stub/sigaction.c"
-+      "lib/stub/ldexp.c"
-+      "lib/stub/mprotect.c"
-+      "lib/stub/localtime.c"
-+      "lib/stub/putenv.c"
-+      "lib/stub/realpath.c"
-+      "lib/stub/sigemptyset.c"
-+      "lib/x86_64-mes-mescc/setjmp.c"
-+    ];
-+    libc_gnu_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-mescc/_exit.c"
-+      "lib/linux/x86_64-mes-mescc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/ctype/isnumber.c"
-+      "lib/mes/abtol.c"
-+      "lib/mes/cast.c"
-+      "lib/mes/eputc.c"
-+      "lib/mes/fdgetc.c"
-+      "lib/mes/fdputc.c"
-+      "lib/mes/fdputs.c"
-+      "lib/mes/fdungetc.c"
-+      "lib/mes/itoa.c"
-+      "lib/mes/ltoa.c"
-+      "lib/mes/ltoab.c"
-+      "lib/mes/mes_open.c"
-+      "lib/mes/ntoab.c"
-+      "lib/mes/oputc.c"
-+      "lib/mes/ultoa.c"
-+      "lib/mes/utoa.c"
-+      "lib/stub/__raise.c"
-+      "lib/ctype/isdigit.c"
-+      "lib/ctype/isspace.c"
-+      "lib/ctype/isxdigit.c"
-+      "lib/mes/assert_msg.c"
-+      "lib/posix/write.c"
-+      "lib/stdlib/atoi.c"
-+      "lib/linux/lseek.c"
-+      "lib/dirent/__getdirentries.c"
-+      "lib/dirent/closedir.c"
-+      "lib/dirent/opendir.c"
-+      "lib/mes/__assert_fail.c"
-+      "lib/mes/__buffered_read.c"
-+      "lib/mes/__mes_debug.c"
-+      "lib/posix/execv.c"
-+      "lib/posix/getcwd.c"
-+      "lib/posix/getenv.c"
-+      "lib/posix/isatty.c"
-+      "lib/posix/open.c"
-+      "lib/posix/buffered-read.c"
-+      "lib/posix/setenv.c"
-+      "lib/posix/wait.c"
-+      "lib/stdio/fgetc.c"
-+      "lib/stdio/fputc.c"
-+      "lib/stdio/fputs.c"
-+      "lib/stdio/getc.c"
-+      "lib/stdio/getchar.c"
-+      "lib/stdio/putc.c"
-+      "lib/stdio/putchar.c"
-+      "lib/stdio/ungetc.c"
-+      "lib/stdlib/calloc.c"
-+      "lib/stdlib/free.c"
-+      "lib/stdlib/realloc.c"
-+      "lib/string/memchr.c"
-+      "lib/string/memcmp.c"
-+      "lib/string/memcpy.c"
-+      "lib/string/memmove.c"
-+      "lib/string/memset.c"
-+      "lib/string/strcmp.c"
-+      "lib/string/strcpy.c"
-+      "lib/string/strncmp.c"
-+      "lib/posix/raise.c"
-+      "lib/linux/access.c"
-+      "lib/linux/brk.c"
-+      "lib/linux/chdir.c"
-+      "lib/linux/chmod.c"
-+      "lib/linux/clock_gettime.c"
-+      "lib/linux/close.c"
-+      "lib/linux/dup.c"
-+      "lib/linux/dup2.c"
-+      "lib/linux/execve.c"
-+      "lib/linux/fcntl.c"
-+      "lib/linux/fork.c"
-+      "lib/linux/fstat.c"
-+      "lib/linux/fsync.c"
-+      "lib/linux/_getcwd.c"
-+      "lib/linux/getdents.c"
-+      "lib/linux/gettimeofday.c"
-+      "lib/linux/ioctl3.c"
-+      "lib/linux/link.c"
-+      "lib/linux/lstat.c"
-+      "lib/linux/_open3.c"
-+      "lib/linux/malloc.c"
-+      "lib/linux/mkdir.c"
-+      "lib/linux/nanosleep.c"
-+      "lib/linux/pipe.c"
-+      "lib/linux/_read.c"
-+      "lib/linux/readdir.c"
-+      "lib/linux/rename.c"
-+      "lib/linux/rmdir.c"
-+      "lib/linux/stat.c"
-+      "lib/linux/symlink.c"
-+      "lib/linux/time.c"
-+      "lib/linux/umask.c"
-+      "lib/linux/uname.c"
-+      "lib/linux/unlink.c"
-+      "lib/linux/utimensat.c"
-+      "lib/linux/wait4.c"
-+      "lib/linux/waitpid.c"
-+      "lib/linux/x86_64-mes-mescc/syscall.c"
-+      "lib/linux/getpid.c"
-+      "lib/linux/kill.c"
-+      "lib/ctype/islower.c"
-+      "lib/ctype/isupper.c"
-+      "lib/ctype/tolower.c"
-+      "lib/ctype/toupper.c"
-+      "lib/mes/abtod.c"
-+      "lib/mes/dtoab.c"
-+      "lib/mes/search-path.c"
-+      "lib/posix/execvp.c"
-+      "lib/stdio/fclose.c"
-+      "lib/stdio/fdopen.c"
-+      "lib/stdio/ferror.c"
-+      "lib/stdio/fflush.c"
-+      "lib/stdio/fopen.c"
-+      "lib/stdio/fprintf.c"
-+      "lib/stdio/fread.c"
-+      "lib/stdio/fseek.c"
-+      "lib/stdio/ftell.c"
-+      "lib/stdio/fwrite.c"
-+      "lib/stdio/printf.c"
-+      "lib/stdio/remove.c"
-+      "lib/stdio/snprintf.c"
-+      "lib/stdio/sprintf.c"
-+      "lib/stdio/sscanf.c"
-+      "lib/stdio/vfprintf.c"
-+      "lib/stdio/vprintf.c"
-+      "lib/stdio/vsnprintf.c"
-+      "lib/stdio/vsprintf.c"
-+      "lib/stdio/vsscanf.c"
-+      "lib/stdlib/qsort.c"
-+      "lib/stdlib/strtod.c"
-+      "lib/stdlib/strtof.c"
-+      "lib/stdlib/strtol.c"
-+      "lib/stdlib/strtold.c"
-+      "lib/stdlib/strtoll.c"
-+      "lib/stdlib/strtoul.c"
-+      "lib/stdlib/strtoull.c"
-+      "lib/string/memmem.c"
-+      "lib/string/strcat.c"
-+      "lib/string/strchr.c"
-+      "lib/string/strlwr.c"
-+      "lib/string/strncpy.c"
-+      "lib/string/strrchr.c"
-+      "lib/string/strstr.c"
-+      "lib/string/strupr.c"
-+      "lib/stub/sigaction.c"
-+      "lib/stub/ldexp.c"
-+      "lib/stub/mprotect.c"
-+      "lib/stub/localtime.c"
-+      "lib/stub/putenv.c"
-+      "lib/stub/realpath.c"
-+      "lib/stub/sigemptyset.c"
-+      "lib/x86_64-mes-mescc/setjmp.c"
-+      "lib/ctype/isalnum.c"
-+      "lib/ctype/isalpha.c"
-+      "lib/ctype/isascii.c"
-+      "lib/ctype/iscntrl.c"
-+      "lib/ctype/isgraph.c"
-+      "lib/ctype/isprint.c"
-+      "lib/ctype/ispunct.c"
-+      "lib/math/ceil.c"
-+      "lib/math/fabs.c"
-+      "lib/math/floor.c"
-+      "lib/mes/fdgets.c"
-+      "lib/posix/alarm.c"
-+      "lib/posix/execl.c"
-+      "lib/posix/execlp.c"
-+      "lib/posix/mktemp.c"
-+      "lib/posix/pathconf.c"
-+      "lib/posix/sbrk.c"
-+      "lib/posix/sleep.c"
-+      "lib/posix/unsetenv.c"
-+      "lib/stdio/clearerr.c"
-+      "lib/stdio/feof.c"
-+      "lib/stdio/fgets.c"
-+      "lib/stdio/fileno.c"
-+      "lib/stdio/freopen.c"
-+      "lib/stdio/fscanf.c"
-+      "lib/stdio/perror.c"
-+      "lib/stdio/vfscanf.c"
-+      "lib/stdlib/__exit.c"
-+      "lib/stdlib/abort.c"
-+      "lib/stdlib/abs.c"
-+      "lib/stdlib/alloca.c"
-+      "lib/stdlib/atexit.c"
-+      "lib/stdlib/atof.c"
-+      "lib/stdlib/atol.c"
-+      "lib/stdlib/mbstowcs.c"
-+      "lib/string/bcmp.c"
-+      "lib/string/bcopy.c"
-+      "lib/string/bzero.c"
-+      "lib/string/index.c"
-+      "lib/string/rindex.c"
-+      "lib/string/strcspn.c"
-+      "lib/string/strdup.c"
-+      "lib/string/strerror.c"
-+      "lib/string/strncat.c"
-+      "lib/string/strpbrk.c"
-+      "lib/string/strspn.c"
-+      "lib/stub/__cleanup.c"
-+      "lib/stub/atan2.c"
-+      "lib/stub/bsearch.c"
-+      "lib/stub/chown.c"
-+      "lib/stub/cos.c"
-+      "lib/stub/ctime.c"
-+      "lib/stub/exp.c"
-+      "lib/stub/fpurge.c"
-+      "lib/stub/freadahead.c"
-+      "lib/stub/frexp.c"
-+      "lib/stub/getgrgid.c"
-+      "lib/stub/getgrnam.c"
-+      "lib/stub/getlogin.c"
-+      "lib/stub/getpgid.c"
-+      "lib/stub/getpgrp.c"
-+      "lib/stub/getpwnam.c"
-+      "lib/stub/getpwuid.c"
-+      "lib/stub/gmtime.c"
-+      "lib/stub/log.c"
-+      "lib/stub/mktime.c"
-+      "lib/stub/modf.c"
-+      "lib/stub/pclose.c"
-+      "lib/stub/popen.c"
-+      "lib/stub/pow.c"
-+      "lib/stub/rand.c"
-+      "lib/stub/rewind.c"
-+      "lib/stub/setbuf.c"
-+      "lib/stub/setgrent.c"
-+      "lib/stub/setlocale.c"
-+      "lib/stub/setvbuf.c"
-+      "lib/stub/sigaddset.c"
-+      "lib/stub/sigblock.c"
-+      "lib/stub/sigdelset.c"
-+      "lib/stub/sigsetmask.c"
-+      "lib/stub/sin.c"
-+      "lib/stub/sqrt.c"
-+      "lib/stub/strftime.c"
-+      "lib/stub/sys_siglist.c"
-+      "lib/stub/system.c"
-+      "lib/stub/times.c"
-+      "lib/stub/ttyname.c"
-+      "lib/stub/utime.c"
-+      "lib/linux/getegid.c"
-+      "lib/linux/geteuid.c"
-+      "lib/linux/getgid.c"
-+      "lib/linux/getppid.c"
-+      "lib/linux/getrusage.c"
-+      "lib/linux/getuid.c"
-+      "lib/linux/ioctl.c"
-+      "lib/linux/mknod.c"
-+      "lib/linux/readlink.c"
-+      "lib/linux/setgid.c"
-+      "lib/linux/settimer.c"
-+      "lib/linux/setuid.c"
-+      "lib/linux/signal.c"
-+      "lib/linux/sigprogmask.c"
-+    ];
-+    mes_SOURCES = [
-+      "src/builtins.c"
-+      "src/cc.c"
-+      "src/core.c"
-+      "src/display.c"
-+      "src/eval-apply.c"
-+      "src/gc.c"
-+      "src/globals.c"
-+      "src/hash.c"
-+      "src/lib.c"
-+      "src/math.c"
-+      "src/mes.c"
-+      "src/module.c"
-+      "src/posix.c"
-+      "src/reader.c"
-+      "src/stack.c"
-+      "src/string.c"
-+      "src/struct.c"
-+      "src/symbol.c"
-+      "src/variable.c"
-+      "src/vector.c"
-+    ];
-+  };
-+  x86_64.linux.gcc = {
-+    libc_mini_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-gcc/_exit.c"
-+      "lib/linux/x86_64-mes-gcc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/mes/write.c"
-+    ];
-+    libmescc_SOURCES = [
-+      "lib/mes/globals.c"
-+      "lib/linux/x86_64-mes-gcc/syscall-internal.c"
-+    ];
-+    libtcc1_SOURCES = [
-+      "lib/libtcc1.c"
-+    ];
-+    libc_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-gcc/_exit.c"
-+      "lib/linux/x86_64-mes-gcc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/ctype/isnumber.c"
-+      "lib/mes/abtol.c"
-+      "lib/mes/cast.c"
-+      "lib/mes/eputc.c"
-+      "lib/mes/fdgetc.c"
-+      "lib/mes/fdputc.c"
-+      "lib/mes/fdputs.c"
-+      "lib/mes/fdungetc.c"
-+      "lib/mes/itoa.c"
-+      "lib/mes/ltoa.c"
-+      "lib/mes/ltoab.c"
-+      "lib/mes/mes_open.c"
-+      "lib/mes/ntoab.c"
-+      "lib/mes/oputc.c"
-+      "lib/mes/ultoa.c"
-+      "lib/mes/utoa.c"
-+      "lib/stub/__raise.c"
-+      "lib/ctype/isdigit.c"
-+      "lib/ctype/isspace.c"
-+      "lib/ctype/isxdigit.c"
-+      "lib/mes/assert_msg.c"
-+      "lib/posix/write.c"
-+      "lib/stdlib/atoi.c"
-+      "lib/linux/lseek.c"
-+      "lib/dirent/__getdirentries.c"
-+      "lib/dirent/closedir.c"
-+      "lib/dirent/opendir.c"
-+      "lib/mes/__assert_fail.c"
-+      "lib/mes/__buffered_read.c"
-+      "lib/mes/__mes_debug.c"
-+      "lib/posix/execv.c"
-+      "lib/posix/getcwd.c"
-+      "lib/posix/getenv.c"
-+      "lib/posix/isatty.c"
-+      "lib/posix/open.c"
-+      "lib/posix/buffered-read.c"
-+      "lib/posix/setenv.c"
-+      "lib/posix/wait.c"
-+      "lib/stdio/fgetc.c"
-+      "lib/stdio/fputc.c"
-+      "lib/stdio/fputs.c"
-+      "lib/stdio/getc.c"
-+      "lib/stdio/getchar.c"
-+      "lib/stdio/putc.c"
-+      "lib/stdio/putchar.c"
-+      "lib/stdio/ungetc.c"
-+      "lib/stdlib/calloc.c"
-+      "lib/stdlib/free.c"
-+      "lib/stdlib/realloc.c"
-+      "lib/string/memchr.c"
-+      "lib/string/memcmp.c"
-+      "lib/string/memcpy.c"
-+      "lib/string/memmove.c"
-+      "lib/string/memset.c"
-+      "lib/string/strcmp.c"
-+      "lib/string/strcpy.c"
-+      "lib/string/strncmp.c"
-+      "lib/posix/raise.c"
-+      "lib/linux/access.c"
-+      "lib/linux/brk.c"
-+      "lib/linux/chdir.c"
-+      "lib/linux/chmod.c"
-+      "lib/linux/clock_gettime.c"
-+      "lib/linux/close.c"
-+      "lib/linux/dup.c"
-+      "lib/linux/dup2.c"
-+      "lib/linux/execve.c"
-+      "lib/linux/fcntl.c"
-+      "lib/linux/fork.c"
-+      "lib/linux/fstat.c"
-+      "lib/linux/fsync.c"
-+      "lib/linux/_getcwd.c"
-+      "lib/linux/getdents.c"
-+      "lib/linux/gettimeofday.c"
-+      "lib/linux/ioctl3.c"
-+      "lib/linux/link.c"
-+      "lib/linux/lstat.c"
-+      "lib/linux/_open3.c"
-+      "lib/linux/malloc.c"
-+      "lib/linux/mkdir.c"
-+      "lib/linux/nanosleep.c"
-+      "lib/linux/pipe.c"
-+      "lib/linux/_read.c"
-+      "lib/linux/readdir.c"
-+      "lib/linux/rename.c"
-+      "lib/linux/rmdir.c"
-+      "lib/linux/stat.c"
-+      "lib/linux/symlink.c"
-+      "lib/linux/time.c"
-+      "lib/linux/umask.c"
-+      "lib/linux/uname.c"
-+      "lib/linux/unlink.c"
-+      "lib/linux/utimensat.c"
-+      "lib/linux/wait4.c"
-+      "lib/linux/waitpid.c"
-+      "lib/linux/x86_64-mes-gcc/syscall.c"
-+      "lib/linux/getpid.c"
-+      "lib/linux/kill.c"
-+    ];
-+    libc_tcc_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-gcc/_exit.c"
-+      "lib/linux/x86_64-mes-gcc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/ctype/isnumber.c"
-+      "lib/mes/abtol.c"
-+      "lib/mes/cast.c"
-+      "lib/mes/eputc.c"
-+      "lib/mes/fdgetc.c"
-+      "lib/mes/fdputc.c"
-+      "lib/mes/fdputs.c"
-+      "lib/mes/fdungetc.c"
-+      "lib/mes/itoa.c"
-+      "lib/mes/ltoa.c"
-+      "lib/mes/ltoab.c"
-+      "lib/mes/mes_open.c"
-+      "lib/mes/ntoab.c"
-+      "lib/mes/oputc.c"
-+      "lib/mes/ultoa.c"
-+      "lib/mes/utoa.c"
-+      "lib/stub/__raise.c"
-+      "lib/ctype/isdigit.c"
-+      "lib/ctype/isspace.c"
-+      "lib/ctype/isxdigit.c"
-+      "lib/mes/assert_msg.c"
-+      "lib/posix/write.c"
-+      "lib/stdlib/atoi.c"
-+      "lib/linux/lseek.c"
-+      "lib/dirent/__getdirentries.c"
-+      "lib/dirent/closedir.c"
-+      "lib/dirent/opendir.c"
-+      "lib/mes/__assert_fail.c"
-+      "lib/mes/__buffered_read.c"
-+      "lib/mes/__mes_debug.c"
-+      "lib/posix/execv.c"
-+      "lib/posix/getcwd.c"
-+      "lib/posix/getenv.c"
-+      "lib/posix/isatty.c"
-+      "lib/posix/open.c"
-+      "lib/posix/buffered-read.c"
-+      "lib/posix/setenv.c"
-+      "lib/posix/wait.c"
-+      "lib/stdio/fgetc.c"
-+      "lib/stdio/fputc.c"
-+      "lib/stdio/fputs.c"
-+      "lib/stdio/getc.c"
-+      "lib/stdio/getchar.c"
-+      "lib/stdio/putc.c"
-+      "lib/stdio/putchar.c"
-+      "lib/stdio/ungetc.c"
-+      "lib/stdlib/calloc.c"
-+      "lib/stdlib/free.c"
-+      "lib/stdlib/realloc.c"
-+      "lib/string/memchr.c"
-+      "lib/string/memcmp.c"
-+      "lib/string/memcpy.c"
-+      "lib/string/memmove.c"
-+      "lib/string/memset.c"
-+      "lib/string/strcmp.c"
-+      "lib/string/strcpy.c"
-+      "lib/string/strncmp.c"
-+      "lib/posix/raise.c"
-+      "lib/linux/access.c"
-+      "lib/linux/brk.c"
-+      "lib/linux/chdir.c"
-+      "lib/linux/chmod.c"
-+      "lib/linux/clock_gettime.c"
-+      "lib/linux/close.c"
-+      "lib/linux/dup.c"
-+      "lib/linux/dup2.c"
-+      "lib/linux/execve.c"
-+      "lib/linux/fcntl.c"
-+      "lib/linux/fork.c"
-+      "lib/linux/fstat.c"
-+      "lib/linux/fsync.c"
-+      "lib/linux/_getcwd.c"
-+      "lib/linux/getdents.c"
-+      "lib/linux/gettimeofday.c"
-+      "lib/linux/ioctl3.c"
-+      "lib/linux/link.c"
-+      "lib/linux/lstat.c"
-+      "lib/linux/_open3.c"
-+      "lib/linux/malloc.c"
-+      "lib/linux/mkdir.c"
-+      "lib/linux/nanosleep.c"
-+      "lib/linux/pipe.c"
-+      "lib/linux/_read.c"
-+      "lib/linux/readdir.c"
-+      "lib/linux/rename.c"
-+      "lib/linux/rmdir.c"
-+      "lib/linux/stat.c"
-+      "lib/linux/symlink.c"
-+      "lib/linux/time.c"
-+      "lib/linux/umask.c"
-+      "lib/linux/uname.c"
-+      "lib/linux/unlink.c"
-+      "lib/linux/utimensat.c"
-+      "lib/linux/wait4.c"
-+      "lib/linux/waitpid.c"
-+      "lib/linux/x86_64-mes-gcc/syscall.c"
-+      "lib/linux/getpid.c"
-+      "lib/linux/kill.c"
-+      "lib/ctype/islower.c"
-+      "lib/ctype/isupper.c"
-+      "lib/ctype/tolower.c"
-+      "lib/ctype/toupper.c"
-+      "lib/mes/abtod.c"
-+      "lib/mes/dtoab.c"
-+      "lib/mes/search-path.c"
-+      "lib/posix/execvp.c"
-+      "lib/stdio/fclose.c"
-+      "lib/stdio/fdopen.c"
-+      "lib/stdio/ferror.c"
-+      "lib/stdio/fflush.c"
-+      "lib/stdio/fopen.c"
-+      "lib/stdio/fprintf.c"
-+      "lib/stdio/fread.c"
-+      "lib/stdio/fseek.c"
-+      "lib/stdio/ftell.c"
-+      "lib/stdio/fwrite.c"
-+      "lib/stdio/printf.c"
-+      "lib/stdio/remove.c"
-+      "lib/stdio/snprintf.c"
-+      "lib/stdio/sprintf.c"
-+      "lib/stdio/sscanf.c"
-+      "lib/stdio/vfprintf.c"
-+      "lib/stdio/vprintf.c"
-+      "lib/stdio/vsnprintf.c"
-+      "lib/stdio/vsprintf.c"
-+      "lib/stdio/vsscanf.c"
-+      "lib/stdlib/qsort.c"
-+      "lib/stdlib/strtod.c"
-+      "lib/stdlib/strtof.c"
-+      "lib/stdlib/strtol.c"
-+      "lib/stdlib/strtold.c"
-+      "lib/stdlib/strtoll.c"
-+      "lib/stdlib/strtoul.c"
-+      "lib/stdlib/strtoull.c"
-+      "lib/string/memmem.c"
-+      "lib/string/strcat.c"
-+      "lib/string/strchr.c"
-+      "lib/string/strlwr.c"
-+      "lib/string/strncpy.c"
-+      "lib/string/strrchr.c"
-+      "lib/string/strstr.c"
-+      "lib/string/strupr.c"
-+      "lib/stub/sigaction.c"
-+      "lib/stub/ldexp.c"
-+      "lib/stub/mprotect.c"
-+      "lib/stub/localtime.c"
-+      "lib/stub/putenv.c"
-+      "lib/stub/realpath.c"
-+      "lib/stub/sigemptyset.c"
-+      "lib/x86_64-mes-gcc/setjmp.c"
-+    ];
-+    libc_gnu_SOURCES = [
-+      "lib/mes/__init_io.c"
-+      "lib/mes/eputs.c"
-+      "lib/mes/oputs.c"
-+      "lib/mes/globals.c"
-+      "lib/stdlib/exit.c"
-+      "lib/linux/x86_64-mes-gcc/_exit.c"
-+      "lib/linux/x86_64-mes-gcc/_write.c"
-+      "lib/stdlib/puts.c"
-+      "lib/string/strlen.c"
-+      "lib/ctype/isnumber.c"
-+      "lib/mes/abtol.c"
-+      "lib/mes/cast.c"
-+      "lib/mes/eputc.c"
-+      "lib/mes/fdgetc.c"
-+      "lib/mes/fdputc.c"
-+      "lib/mes/fdputs.c"
-+      "lib/mes/fdungetc.c"
-+      "lib/mes/itoa.c"
-+      "lib/mes/ltoa.c"
-+      "lib/mes/ltoab.c"
-+      "lib/mes/mes_open.c"
-+      "lib/mes/ntoab.c"
-+      "lib/mes/oputc.c"
-+      "lib/mes/ultoa.c"
-+      "lib/mes/utoa.c"
-+      "lib/stub/__raise.c"
-+      "lib/ctype/isdigit.c"
-+      "lib/ctype/isspace.c"
-+      "lib/ctype/isxdigit.c"
-+      "lib/mes/assert_msg.c"
-+      "lib/posix/write.c"
-+      "lib/stdlib/atoi.c"
-+      "lib/linux/lseek.c"
-+      "lib/dirent/__getdirentries.c"
-+      "lib/dirent/closedir.c"
-+      "lib/dirent/opendir.c"
-+      "lib/mes/__assert_fail.c"
-+      "lib/mes/__buffered_read.c"
-+      "lib/mes/__mes_debug.c"
-+      "lib/posix/execv.c"
-+      "lib/posix/getcwd.c"
-+      "lib/posix/getenv.c"
-+      "lib/posix/isatty.c"
-+      "lib/posix/open.c"
-+      "lib/posix/buffered-read.c"
-+      "lib/posix/setenv.c"
-+      "lib/posix/wait.c"
-+      "lib/stdio/fgetc.c"
-+      "lib/stdio/fputc.c"
-+      "lib/stdio/fputs.c"
-+      "lib/stdio/getc.c"
-+      "lib/stdio/getchar.c"
-+      "lib/stdio/putc.c"
-+      "lib/stdio/putchar.c"
-+      "lib/stdio/ungetc.c"
-+      "lib/stdlib/calloc.c"
-+      "lib/stdlib/free.c"
-+      "lib/stdlib/realloc.c"
-+      "lib/string/memchr.c"
-+      "lib/string/memcmp.c"
-+      "lib/string/memcpy.c"
-+      "lib/string/memmove.c"
-+      "lib/string/memset.c"
-+      "lib/string/strcmp.c"
-+      "lib/string/strcpy.c"
-+      "lib/string/strncmp.c"
-+      "lib/posix/raise.c"
-+      "lib/linux/access.c"
-+      "lib/linux/brk.c"
-+      "lib/linux/chdir.c"
-+      "lib/linux/chmod.c"
-+      "lib/linux/clock_gettime.c"
-+      "lib/linux/close.c"
-+      "lib/linux/dup.c"
-+      "lib/linux/dup2.c"
-+      "lib/linux/execve.c"
-+      "lib/linux/fcntl.c"
-+      "lib/linux/fork.c"
-+      "lib/linux/fstat.c"
-+      "lib/linux/fsync.c"
-+      "lib/linux/_getcwd.c"
-+      "lib/linux/getdents.c"
-+      "lib/linux/gettimeofday.c"
-+      "lib/linux/ioctl3.c"
-+      "lib/linux/link.c"
-+      "lib/linux/lstat.c"
-+      "lib/linux/_open3.c"
-+      "lib/linux/malloc.c"
-+      "lib/linux/mkdir.c"
-+      "lib/linux/nanosleep.c"
-+      "lib/linux/pipe.c"
-+      "lib/linux/_read.c"
-+      "lib/linux/readdir.c"
-+      "lib/linux/rename.c"
-+      "lib/linux/rmdir.c"
-+      "lib/linux/stat.c"
-+      "lib/linux/symlink.c"
-+      "lib/linux/time.c"
-+      "lib/linux/umask.c"
-+      "lib/linux/uname.c"
-+      "lib/linux/unlink.c"
-+      "lib/linux/utimensat.c"
-+      "lib/linux/wait4.c"
-+      "lib/linux/waitpid.c"
-+      "lib/linux/x86_64-mes-gcc/syscall.c"
-+      "lib/linux/getpid.c"
-+      "lib/linux/kill.c"
-+      "lib/ctype/islower.c"
-+      "lib/ctype/isupper.c"
-+      "lib/ctype/tolower.c"
-+      "lib/ctype/toupper.c"
-+      "lib/mes/abtod.c"
-+      "lib/mes/dtoab.c"
-+      "lib/mes/search-path.c"
-+      "lib/posix/execvp.c"
-+      "lib/stdio/fclose.c"
-+      "lib/stdio/fdopen.c"
-+      "lib/stdio/ferror.c"
-+      "lib/stdio/fflush.c"
-+      "lib/stdio/fopen.c"
-+      "lib/stdio/fprintf.c"
-+      "lib/stdio/fread.c"
-+      "lib/stdio/fseek.c"
-+      "lib/stdio/ftell.c"
-+      "lib/stdio/fwrite.c"
-+      "lib/stdio/printf.c"
-+      "lib/stdio/remove.c"
-+      "lib/stdio/snprintf.c"
-+      "lib/stdio/sprintf.c"
-+      "lib/stdio/sscanf.c"
-+      "lib/stdio/vfprintf.c"
-+      "lib/stdio/vprintf.c"
-+      "lib/stdio/vsnprintf.c"
-+      "lib/stdio/vsprintf.c"
-+      "lib/stdio/vsscanf.c"
-+      "lib/stdlib/qsort.c"
-+      "lib/stdlib/strtod.c"
-+      "lib/stdlib/strtof.c"
-+      "lib/stdlib/strtol.c"
-+      "lib/stdlib/strtold.c"
-+      "lib/stdlib/strtoll.c"
-+      "lib/stdlib/strtoul.c"
-+      "lib/stdlib/strtoull.c"
-+      "lib/string/memmem.c"
-+      "lib/string/strcat.c"
-+      "lib/string/strchr.c"
-+      "lib/string/strlwr.c"
-+      "lib/string/strncpy.c"
-+      "lib/string/strrchr.c"
-+      "lib/string/strstr.c"
-+      "lib/string/strupr.c"
-+      "lib/stub/sigaction.c"
-+      "lib/stub/ldexp.c"
-+      "lib/stub/mprotect.c"
-+      "lib/stub/localtime.c"
-+      "lib/stub/putenv.c"
-+      "lib/stub/realpath.c"
-+      "lib/stub/sigemptyset.c"
-+      "lib/x86_64-mes-gcc/setjmp.c"
-+      "lib/ctype/isalnum.c"
-+      "lib/ctype/isalpha.c"
-+      "lib/ctype/isascii.c"
-+      "lib/ctype/iscntrl.c"
-+      "lib/ctype/isgraph.c"
-+      "lib/ctype/isprint.c"
-+      "lib/ctype/ispunct.c"
-+      "lib/math/ceil.c"
-+      "lib/math/fabs.c"
-+      "lib/math/floor.c"
-+      "lib/mes/fdgets.c"
-+      "lib/posix/alarm.c"
-+      "lib/posix/execl.c"
-+      "lib/posix/execlp.c"
-+      "lib/posix/mktemp.c"
-+      "lib/posix/pathconf.c"
-+      "lib/posix/sbrk.c"
-+      "lib/posix/sleep.c"
-+      "lib/posix/unsetenv.c"
-+      "lib/stdio/clearerr.c"
-+      "lib/stdio/feof.c"
-+      "lib/stdio/fgets.c"
-+      "lib/stdio/fileno.c"
-+      "lib/stdio/freopen.c"
-+      "lib/stdio/fscanf.c"
-+      "lib/stdio/perror.c"
-+      "lib/stdio/vfscanf.c"
-+      "lib/stdlib/__exit.c"
-+      "lib/stdlib/abort.c"
-+      "lib/stdlib/abs.c"
-+      "lib/stdlib/alloca.c"
-+      "lib/stdlib/atexit.c"
-+      "lib/stdlib/atof.c"
-+      "lib/stdlib/atol.c"
-+      "lib/stdlib/mbstowcs.c"
-+      "lib/string/bcmp.c"
-+      "lib/string/bcopy.c"
-+      "lib/string/bzero.c"
-+      "lib/string/index.c"
-+      "lib/string/rindex.c"
-+      "lib/string/strcspn.c"
-+      "lib/string/strdup.c"
-+      "lib/string/strerror.c"
-+      "lib/string/strncat.c"
-+      "lib/string/strpbrk.c"
-+      "lib/string/strspn.c"
-+      "lib/stub/__cleanup.c"
-+      "lib/stub/atan2.c"
-+      "lib/stub/bsearch.c"
-+      "lib/stub/chown.c"
-+      "lib/stub/cos.c"
-+      "lib/stub/ctime.c"
-+      "lib/stub/exp.c"
-+      "lib/stub/fpurge.c"
-+      "lib/stub/freadahead.c"
-+      "lib/stub/frexp.c"
-+      "lib/stub/getgrgid.c"
-+      "lib/stub/getgrnam.c"
-+      "lib/stub/getlogin.c"
-+      "lib/stub/getpgid.c"
-+      "lib/stub/getpgrp.c"
-+      "lib/stub/getpwnam.c"
-+      "lib/stub/getpwuid.c"
-+      "lib/stub/gmtime.c"
-+      "lib/stub/log.c"
-+      "lib/stub/mktime.c"
-+      "lib/stub/modf.c"
-+      "lib/stub/pclose.c"
-+      "lib/stub/popen.c"
-+      "lib/stub/pow.c"
-+      "lib/stub/rand.c"
-+      "lib/stub/rewind.c"
-+      "lib/stub/setbuf.c"
-+      "lib/stub/setgrent.c"
-+      "lib/stub/setlocale.c"
-+      "lib/stub/setvbuf.c"
-+      "lib/stub/sigaddset.c"
-+      "lib/stub/sigblock.c"
-+      "lib/stub/sigdelset.c"
-+      "lib/stub/sigsetmask.c"
-+      "lib/stub/sin.c"
-+      "lib/stub/sqrt.c"
-+      "lib/stub/strftime.c"
-+      "lib/stub/sys_siglist.c"
-+      "lib/stub/system.c"
-+      "lib/stub/times.c"
-+      "lib/stub/ttyname.c"
-+      "lib/stub/utime.c"
-+      "lib/linux/getegid.c"
-+      "lib/linux/geteuid.c"
-+      "lib/linux/getgid.c"
-+      "lib/linux/getppid.c"
-+      "lib/linux/getrusage.c"
-+      "lib/linux/getuid.c"
-+      "lib/linux/ioctl.c"
-+      "lib/linux/mknod.c"
-+      "lib/linux/readlink.c"
-+      "lib/linux/setgid.c"
-+      "lib/linux/settimer.c"
-+      "lib/linux/setuid.c"
-+      "lib/linux/signal.c"
-+      "lib/linux/sigprogmask.c"
-+    ];
-+    mes_SOURCES = [
-+      "src/builtins.c"
-+      "src/cc.c"
-+      "src/core.c"
-+      "src/display.c"
-+      "src/eval-apply.c"
-+      "src/gc.c"
-+      "src/globals.c"
-+      "src/hash.c"
-+      "src/lib.c"
-+      "src/math.c"
-+      "src/mes.c"
-+      "src/module.c"
-+      "src/posix.c"
-+      "src/reader.c"
-+      "src/stack.c"
-+      "src/string.c"
-+      "src/struct.c"
-+      "src/symbol.c"
-+      "src/variable.c"
-+      "src/vector.c"
-+    ];
-+  };
- }
+     libtccBuildOptions = [
+       "-D HAVE_FLOAT=1"
+       "-D HAVE_LONG_LONG=1"
+@@ -89,6 +108,14 @@ buildTinyccMes {
+     "-I ${tccdefs}"
+     "-D CONFIG_TCC_SEMLOCK=0"
+   ];
++  libtccSources = [
++    "${src}/lib/libtcc1.c"
++    "${src}/lib/alloca.S"
++  ];
++  libtccObjects = [
++    "libtcc1.o"
++    "alloca.o"
++  ];
+   libtccBuildOptions = [
+     "-D HAVE_FLOAT=1"
+     "-D HAVE_LONG_LONG=1"
