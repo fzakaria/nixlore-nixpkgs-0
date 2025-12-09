@@ -1,36 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roccat-tools: 5.9.0 -> 5.9.1
-Date: Tue, 09 Dec 2025 13:37:06 +0000
-Message-ID: <469292.patch.c899f4aa4607@nixpkgs.nixlore.dev>
-In-Reply-To: <469292@nixpkgs.nixlore.dev>
-References: <469292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.27.2 -> 0.27.3
+Date: Tue, 09 Dec 2025 13:37:28 +0000
+Message-ID: <469107.c3632313394@nixpkgs.nixlore.dev>
+In-Reply-To: <469107@nixpkgs.nixlore.dev>
+References: <469107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469292/commits/c899f4aa46071957043c29cb09fe5e328fa87c4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469107#issuecomment-3632313394
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roccat-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/roccat-tools/package.nix b/pkgs/by-name/ro/roccat-tools/package.nix
-index 959637eff371..52490fd76c06 100644
---- a/pkgs/by-name/ro/roccat-tools/package.nix
-+++ b/pkgs/by-name/ro/roccat-tools/package.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roccat-tools";
--  version = "5.9.0";
-+  version = "5.9.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/roccat/${pname}-${version}.tar.bz2";
--    sha256 = "12j02rzbz3iqxprz8cj4kcfcdgnqlva142ci177axqmckcq6crvg";
-+    sha256 = "sha256-6bgyr5l7FF1HzPjT5aJSL7xickHJ9jZ73Ulrx3+tQ1o=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469107`
+Commit: `2ac5bc870c5db3a8d751774fcd1f1f845b9400c6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
