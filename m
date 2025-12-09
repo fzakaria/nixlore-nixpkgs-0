@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xiaomi-ble: 1.2.0 -> 1.3.0
-Date: Tue, 09 Dec 2025 21:11:54 +0000
-Message-ID: <469271.merged.1765314714@nixpkgs.nixlore.dev>
-In-Reply-To: <469271@nixpkgs.nixlore.dev>
-References: <469271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] imagemagick: 7.1.2-9 -> 7.1.2-10
+Date: Tue, 09 Dec 2025 21:12:01 +0000
+Message-ID: <469343.merged.1765314721@nixpkgs.nixlore.dev>
+In-Reply-To: <469343@nixpkgs.nixlore.dev>
+References: <469343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469271
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469343
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af4fc45ff69878f45d8fcdba5e6b8bb4ad572f26.
+Merged into staging-25.11 as a9081885f5bb242b00fc350924f2a85c27d542dc.
