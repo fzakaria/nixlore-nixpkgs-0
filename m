@@ -1,55 +1,73 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-ci-broker: 0.23.0 -> 0.24.0
-Date: Tue, 09 Dec 2025 17:48:18 +0000
-Message-ID: <469361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-ci-broker: 0.23.0 -> 0.24.0
+Date: Tue, 09 Dec 2025 17:48:19 +0000
+Message-ID: <469361.patch.b727a45e533b@nixpkgs.nixlore.dev>
+In-Reply-To: <469361@nixpkgs.nixlore.dev>
+References: <469361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469361/commits/b727a45e533b04520086a07fb009b9483df516c9
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:zwTxygwuz5LDGBq255RA2CbNGrz8/tree/NEWS.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ra/radicle-ci-broker/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469361
-base-commit: 09ecae25ff3978940a1a21d1e097778449ca7661
+diff --git a/pkgs/by-name/ra/radicle-ci-broker/package.nix b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+index 56c779ae0459..e9215823f40c 100644
+--- a/pkgs/by-name/ra/radicle-ci-broker/package.nix
++++ b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+@@ -7,20 +7,21 @@
+   gitMinimal,
+   sqlite,
+   radicle-node,
++  writableTmpDirAsHomeHook,
+   versionCheckHook,
+   nixosTests,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-ci-broker";
+-  version = "0.23.0";
++  version = "0.24.0";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.xyz";
+     repo = "zwTxygwuz5LDGBq255RA2CbNGrz8";
+     node = "z6MkgEMYod7Hxfy9qCvDv5hYHkZ4ciWmLFgfvm3Wn1b2w2FV";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JLsrn8a+lBH0PM8Wp7UmUcT+sd4NS/CJk/Bd70Hs9i8=";
++    hash = "sha256-E9i5EhzI+9PX2Sm2nNyB5SMi6F/EmjifeD0futPBi6k=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git_head
+@@ -28,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-F2OG4bV5q4k1bi4NFqxaDPw0UnAM15kNH2u2Qp/kauk=";
++  cargoHash = "sha256-RlqomX4XiKn/YuCdBh6H/y+8JFBwC06eDEAmhz71UXs=";
+ 
+   postPatch = ''
+     substituteInPlace build.rs \
+@@ -41,6 +42,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   preCheck = ''
+     ln -s "$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/$cargoBuildType" target/debug
++
++    rad auth --alias alice --stdin </dev/null
+   '';
+ 
+   nativeCheckInputs = [
+@@ -48,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     gitMinimal
+     sqlite
+     radicle-node
++    writableTmpDirAsHomeHook
+   ];
+ 
+   checkFlags = [ "--skip=acceptance_criteria_for_upgrades" ];
