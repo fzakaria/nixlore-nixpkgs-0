@@ -1,53 +1,53 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] asmjit: 0-unstable-2025-02-12 -> 1.18-unstable-2025-11-03 ; blend2d: 0.12 -> 0.21.2-unstable-2025-11-03; pdf4qt: 1.5.1.0 -> 1.5.2.0
-Date: Tue, 09 Dec 2025 06:18:08 +0000
-Message-ID: <469196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] asmjit: 0-unstable-2025-02-12 -> 1.18-unstable-2025-11-03
+Date: Tue, 09 Dec 2025 06:18:09 +0000
+Message-ID: <469196.patch.ed1ecb9df4c5@nixpkgs.nixlore.dev>
+In-Reply-To: <469196@nixpkgs.nixlore.dev>
+References: <469196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469196/commits/ed1ecb9df4c55f1e2affe7eed3e23aace4c9267b
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/as/asmjit/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469196
-base-commit: fe21dc532562a038547185b77a488f4d7c9cbbda
+diff --git a/pkgs/by-name/as/asmjit/package.nix b/pkgs/by-name/as/asmjit/package.nix
+index b00a9944c81d..007affbf0340 100644
+--- a/pkgs/by-name/as/asmjit/package.nix
++++ b/pkgs/by-name/as/asmjit/package.nix
+@@ -4,17 +4,18 @@
+   cmake,
+   ninja,
+   lib,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "asmjit";
+-  version = "0-unstable-2025-02-12";
++  version = "1.18-unstable-2025-11-03";
+ 
+   src = fetchFromGitHub {
+     owner = "asmjit";
+     repo = "asmjit";
+-    rev = "029075b84bf0161a761beb63e6eda519a29020db";
+-    hash = "sha256-/9F1rFNPwJUrVOVeK9sIA+Q7UrqQpQy8T6g4ywcoJc8=";
++    rev = "b56f4176cb9b0c0501da659ac54d4c5877862c7b";
++    hash = "sha256-fOYJak+DiGM3vazKwOffTGuqPuUi7p+I0phBmtfqzME=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,6 +25,8 @@ stdenv.mkDerivation {
+ 
+   strictDeps = true;
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
+   meta = with lib; {
+     description = "Machine code generation for C++";
+     longDescription = ''
