@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_33: 33.1 -> 33.2
-Date: Mon, 08 Dec 2025 23:43:34 +0000
-Message-ID: <468270.merged.1765237414@nixpkgs.nixlore.dev>
-In-Reply-To: <468270@nixpkgs.nixlore.dev>
-References: <468270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editline: fix cygwin build
+Date: Tue, 09 Dec 2025 02:29:20 +0000
+Message-ID: <468180.merged.1765247360@nixpkgs.nixlore.dev>
+In-Reply-To: <468180@nixpkgs.nixlore.dev>
+References: <468180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468270
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468180
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 959e1481a419b7c3c474e9566025d5e955f8c4ea.
+Merged into staging as 65cf5ad6090f01b965eea11951658ddedf9beabd.
