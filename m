@@ -1,48 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] optnix: fetch from sr.ht
-Date: Tue, 09 Dec 2025 01:54:41 +0000
-Message-ID: <469144.patch.f909e2b781d5@nixpkgs.nixlore.dev>
-In-Reply-To: <469144@nixpkgs.nixlore.dev>
-References: <469144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.21.0 -> 0.21.3
+Date: Tue, 09 Dec 2025 01:55:33 +0000
+Message-ID: <469145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469144/commits/f909e2b781d5dea2867c2920bbfbe31203ab9279
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469145
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the tags were deleted from GitHub, so only Sourcehut has tags now.
+Bot-based backport to `release-25.11`, triggered by a label in #469090.
 
-Verification: see https://github.com/water-sucks/optnix?tab=readme-ov-file#install:~:text=This%20repository%20is%20hosted%20on.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Then use the link at https://github.com/water-sucks/optnix?tab=readme-ov-file#install:~:text=While%20the%20official%20repository%20is%20located%20on,
-as the above link is broken.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/op/optnix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/optnix/package.nix b/pkgs/by-name/op/optnix/package.nix
-index 7a629c3dbb9e..7bb7cd1408a5 100644
---- a/pkgs/by-name/op/optnix/package.nix
-+++ b/pkgs/by-name/op/optnix/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchFromSourcehut,
-   buildGoModule,
-   installShellFiles,
-   nix-update-script,
-@@ -10,8 +10,8 @@
- buildGoModule (finalAttrs: {
-   pname = "optnix";
-   version = "0.3.0";
--  src = fetchFromGitHub {
--    owner = "water-sucks";
-+  src = fetchFromSourcehut {
-+    owner = "~watersucks";
-     repo = "optnix";
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-kPCRCnjuKZd6RE5pkQJMYWpexnMyhUy9jrBFSztkiLM=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/469145
+base-commit: f173e43102a2c25d79fbf07259507f54f46d1125
