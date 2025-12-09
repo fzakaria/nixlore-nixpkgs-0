@@ -1,17 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: unpin all dependencies
-Date: Tue, 09 Dec 2025 16:44:35 +0000
-Message-ID: <468577.c3633221720@nixpkgs.nixlore.dev>
-In-Reply-To: <468577@nixpkgs.nixlore.dev>
-References: <468577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caldav: 2.1.0 -> 2.2.1
+Date: Tue, 09 Dec 2025 16:59:05 +0000
+Message-ID: <468730.merged.1765299545@nixpkgs.nixlore.dev>
+In-Reply-To: <468730@nixpkgs.nixlore.dev>
+References: <468730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468577#issuecomment-3633221720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468730
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As promised, I merged https://github.com/NixOS/nixpkgs/pull/467622 without regard for paperless-ngx.
-
-EDIT: Looks like that failure was specific to aarch64-linux and not due to a pinned dependency.
+Merged into master as 00d44f20900426be4df9edc33d0f2fc39eadd7d7.
