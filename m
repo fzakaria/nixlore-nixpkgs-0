@@ -1,57 +1,54 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchdarcs: add {pre,post}Fetch hooks
-Date: Tue, 09 Dec 2025 07:23:26 +0000
-Message-ID: <469215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchdarcs: add {pre,post}Fetch hooks
+Date: Tue, 09 Dec 2025 07:23:27 +0000
+Message-ID: <469215.patch.dfa916a63b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <469215@nixpkgs.nixlore.dev>
+References: <469215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469215/commits/dfa916a63b0c3e100876347e7d5f20ac36394298
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/fetchdarcs/builder.sh | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469215
-base-commit: cc59cc8369ad84cca39449941895e192b666d4c6
+diff --git a/pkgs/build-support/fetchdarcs/builder.sh b/pkgs/build-support/fetchdarcs/builder.sh
+index bbcf59ae0885..85ac1eca108a 100644
+--- a/pkgs/build-support/fetchdarcs/builder.sh
++++ b/pkgs/build-support/fetchdarcs/builder.sh
+@@ -1,3 +1,5 @@
++runHook preFetch
++
+ tagtext=""
+ tagflags=""
+ # Darcs hashes are sha1 (120 bits, 40-character hex)
+@@ -15,16 +17,22 @@ fi
+ # Repository list may contain ?. No glob expansion for that.
+ set -o noglob
+ 
++success=
+ for repository in $repositories; do
+     echo "Trying to clone $repository $tagtext into $out …"
+     if darcs clone --lazy $tagflags "$repository" "$out"; then
+         # remove metadata, because it can change
+         rm -rf "$out/_darcs"
+-        exit 0
++        success=1
++        break
+     fi
+ done
+ 
+ set +o noglob
+ 
+-echo "Error: couldn’t clone repository from any mirror" 1>&2
+-exit 1
++if [ -z "$success" ]; then
++    echo "Error: couldn’t clone repository from any mirror" 1>&2
++    exit 1
++fi
++
++runHook postFetch
