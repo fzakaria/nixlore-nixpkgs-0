@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.diffsync: 2.2.0 -> 2.2.3
-Date: Tue, 09 Dec 2025 22:18:22 +0000
-Message-ID: <469426.patch.e74d98b24343@nixpkgs.nixlore.dev>
-In-Reply-To: <469426@nixpkgs.nixlore.dev>
-References: <469426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypi-eeprom: 2025.11.05-2712 -> 2025.12.08-2712
+Date: Tue, 09 Dec 2025 22:21:54 +0000
+Message-ID: <469332.merged.1765318914@nixpkgs.nixlore.dev>
+In-Reply-To: <469332@nixpkgs.nixlore.dev>
+References: <469332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469426/commits/e74d98b24343b137bc6f6862440be88f013e40f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469332
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diffsync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/diffsync/default.nix b/pkgs/development/python-modules/diffsync/default.nix
-index 23bd07f6bd74..802e324caaa4 100644
---- a/pkgs/development/python-modules/diffsync/default.nix
-+++ b/pkgs/development/python-modules/diffsync/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "diffsync";
--  version = "2.2.0";
-+  version = "2.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "networktocode";
-     repo = "diffsync";
-     tag = "v${version}";
--    hash = "sha256-NkISo4AmyxA0pQEkzajq+hpxoMefgSOHQTy70kOjDl8=";
-+    hash = "sha256-SFPWz1A0Dpy1dzKaPp2Hx/1Supy0/PFwztm/NK0psHQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 269a7b0741ef99515ebdcfcf198163fc357ac516.
