@@ -1,67 +1,53 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml_lwt: remove
-Date: Tue, 09 Dec 2025 15:52:16 +0000
-Message-ID: <469317.patch.f3f01b9c03c9@nixpkgs.nixlore.dev>
-In-Reply-To: <469317@nixpkgs.nixlore.dev>
-References: <469317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] seaweedfs: 3.97 -> 4.02
+Date: Tue, 09 Dec 2025 15:52:23 +0000
+Message-ID: <469318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469317/commits/f3f01b9c03c90d1e5fbebf2866b300ca370d90ab
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469318
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bdbad80498430804125f4989a10ddb7bb322db3f)
----
- pkgs/development/ocaml-modules/graphql/lwt.nix | 6 ++----
- pkgs/top-level/ocaml-packages.nix              | 3 +--
- 2 files changed, 3 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/ocaml-modules/graphql/lwt.nix b/pkgs/development/ocaml-modules/graphql/lwt.nix
-index 57df8a3f5232..cc458db986fa 100644
---- a/pkgs/development/ocaml-modules/graphql/lwt.nix
-+++ b/pkgs/development/ocaml-modules/graphql/lwt.nix
-@@ -2,7 +2,7 @@
-   buildDunePackage,
-   alcotest,
-   graphql,
--  ocaml_lwt,
-+  lwt,
- }:
- 
- buildDunePackage {
-@@ -10,11 +10,9 @@ buildDunePackage {
- 
-   inherit (graphql) version src;
- 
--  duneVersion = "3";
--
-   propagatedBuildInputs = [
-     graphql
--    ocaml_lwt
-+    lwt
-   ];
- 
-   checkInputs = [ alcotest ];
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f109780364a2..93523d746c51 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1394,8 +1394,6 @@ let
- 
-         ocaml-lua = callPackage ../development/ocaml-modules/ocaml-lua { };
- 
--        ocaml_lwt = lwt;
--
-         ocaml-migrate-parsetree = ocaml-migrate-parsetree-1-8;
- 
-         ocaml-migrate-parsetree-1-8 =
-@@ -2251,6 +2249,7 @@ let
-         chacha = throw "chacha has been removed because it has been marked as broken since at least November 2024. It is now vendored inside mirage-crypto, consider using that instead."; # Added 2025-10-11
-         gd4o = throw "ocamlPackages.gd4o is not maintained, use ocamlPackages.gd instead";
-         ocaml-vdom = throw "2023-10-09: ocamlPackages.ocaml-vdom was renamed to ocamlPackages.vdom";
-+        ocaml_lwt = throw "ocamlPackages.ocaml_lwt has been renamed to ocamlPackages.lwt"; # Added 2025-12-05
-       }
-     )).overrideScope
-       liftJaneStreet;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469318
+base-commit: 785198fe4917df255e2f37906f27e8fa178af10a
