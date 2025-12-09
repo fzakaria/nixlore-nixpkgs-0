@@ -1,27 +1,51 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libblake3: fix cygwin build
-Date: Tue, 09 Dec 2025 18:36:43 +0000
-Message-ID: <468273.rc2603866390@nixpkgs.nixlore.dev>
-In-Reply-To: <468273.rc2595632062@nixpkgs.nixlore.dev>
-References: <468273@nixpkgs.nixlore.dev> <468273.rc2595632062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.51.0 -> 4.53.0
+Date: Tue, 09 Dec 2025 19:22:37 +0000
+Message-ID: <468546.c3633905924@nixpkgs.nixlore.dev>
+In-Reply-To: <468546@nixpkgs.nixlore.dev>
+References: <468546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468273#discussion_r2603866390
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468546#issuecomment-3633905924
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-> @@ -40,6 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isCygwin ''
-> +    substituteInPlace \
-> +      blake3_impl.h \
-> +      blake3_dispatch.c \
-> +      --replace-fail 'defined(_WIN32)' '(defined(_WIN32) || defined(__CYGWIN__))'
-> +  '';
+## `nixpkgs-review` result for [#468546](https://github.com/NixOS/nixpkgs/pull/468546)
 
-(OTOH someone with commit bits just approved it, so maybe it will be merged soon. and then we can `fetchpatch` a stable commit.)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 468546`
+Commit: [`8c89c77735cd2dbcec28d3c6c7b396ec19fc9bfb`](https://github.com/NixOS/nixpkgs/commit/8c89c77735cd2dbcec28d3c6c7b396ec19fc9bfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c89c77735cd2dbcec28d3c6c7b396ec19fc9bfb..pull/468546/head))
+Merge: [`b81fde59a2e1cb88a516fcec622e00fbe174d3a3`](https://github.com/NixOS/nixpkgs/commit/b81fde59a2e1cb88a516fcec622e00fbe174d3a3)
+
+Logs: https://github.com/mksafavi/nixpkgs-review-gha/actions/runs/20073320786
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wrangler
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wrangler
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wrangler
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wrangler
