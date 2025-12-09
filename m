@@ -1,60 +1,114 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] rocmPackages.hiprt: 2.5.a21e075.3 -> 3.0.3.a1525e7
-Date: Tue, 09 Dec 2025 19:16:52 +0000
-Message-ID: <469378.patch.c01d90f75666@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] blender-hip: manual backport of hiprt 3 support
+Date: Tue, 09 Dec 2025 19:16:53 +0000
+Message-ID: <469378.patch.c23f22dd5b96@nixpkgs.nixlore.dev>
 In-Reply-To: <469378@nixpkgs.nixlore.dev>
 References: <469378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378/commits/c01d90f7566621f855bb67a7964036660d518f09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378/commits/c23f22dd5b96e2143de1b3ec5b15e6f9af629fa1
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR to drop encryption support was accepted upstream so we can simplify the build slightly.
-Changes from 2.5:
-
-- RDNA 4 support (compressed BVH8, triangle packets, intersectable instances, OBB)
-- new generic BVH2 import API
-- per-context logger
-- removed kernel encryption
-- various bug fixes for RDNA 2
-- ROCm 7 support
+Minimal backport that applies on current blender of
+https://projects.blender.org/blender/blender/pulls/144889
 ---
- pkgs/development/rocm-modules/hiprt/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/bl/blender/hiprt-3-compat.patch | 72 ++++++++++++++++++++
+ pkgs/by-name/bl/blender/package.nix          |  3 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/bl/blender/hiprt-3-compat.patch
 
-diff --git a/pkgs/development/rocm-modules/hiprt/default.nix b/pkgs/development/rocm-modules/hiprt/default.nix
-index d856477a01cc..bd2a9f6f11fd 100644
---- a/pkgs/development/rocm-modules/hiprt/default.nix
-+++ b/pkgs/development/rocm-modules/hiprt/default.nix
-@@ -9,17 +9,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hiprt";
--  version = "2.5.a21e075.3";
-+  version = "3.0.3.a1525e7";
- 
-   src = fetchFromGitHub {
-     owner = "GPUOpen-LibrariesAndSDKs";
-     repo = "HIPRT";
-     tag = finalAttrs.version;
--    sha256 = "sha256-3yGhwIsFHlFMCEzuYnXuXNzs99m7f2LTkYaTGs0GEcI=";
-+    hash = "sha256-7r7KO+WuXOeQQhYLYpJRrD4ZqVsBOqaD2NGD15CWnoo=";
+diff --git a/pkgs/by-name/bl/blender/hiprt-3-compat.patch b/pkgs/by-name/bl/blender/hiprt-3-compat.patch
+new file mode 100644
+index 000000000000..b3f410128507
+--- /dev/null
++++ b/pkgs/by-name/bl/blender/hiprt-3-compat.patch
+@@ -0,0 +1,72 @@
++diff --git a/extern/hipew/include/hiprtew.h b/extern/hipew/include/hiprtew.h
++index d245cb76..952ed805 100644
++--- a/extern/hipew/include/hiprtew.h
+++++ b/extern/hipew/include/hiprtew.h
++@@ -157,7 +157,7 @@ typedef hiprtError (thiprtDestroyGlobalStackBuffer)( hiprtContext context, hiprt
++ 
++ typedef hiprtError(thiprtDestroyFuncTable)(hiprtContext context,
++                                            hiprtFuncTable funcTable);
++-typedef void(thiprtSetLogLevel)( hiprtLogLevel level );
+++typedef hiprtError(thiprtSetLogLevel)( hiprtContext context, hiprtLogLevel level );
++ 
++ /* Function declarations. */
++ extern thiprtCreateContext *hiprtCreateContext;
++diff --git a/extern/hipew/src/hipew.c b/extern/hipew/src/hipew.c
++index e72ccde6..138e1efc 100644
++--- a/extern/hipew/src/hipew.c
+++++ b/extern/hipew/src/hipew.c
++@@ -241,13 +241,13 @@ static int hipewHipInit(void) {
++   /* ROCm 6 changes paths from /opt/rocm/hip/lib to /opt/rocm/lib, so
++    * search for libraries there. */
++ 
++-  const char* hip_paths[] = { "libamdhip64.so",
+++  const char* hip_paths[] = { "libamdhip64.so.7",
+++                            "/opt/rocm/lib/libamdhip64.so.7",
+++                            "/opt/rocm/hip/lib/libamdhip64.so.7",
++                             "libamdhip64.so.6",
++                             "/opt/rocm/lib/libamdhip64.so.6",
++                             "/opt/rocm/hip/lib/libamdhip64.so.6",
++-                            "libamdhip64.so.7",
++-                            "/opt/rocm/lib/libamdhip64.so.7",
++-                            "/opt/rocm/hip/lib/libamdhip64.so.7",
+++                            "libamdhip64.so",
++                              NULL };
++ #endif
++   static int initialized = 0;
++diff --git a/intern/cycles/device/hiprt/device_impl.cpp b/intern/cycles/device/hiprt/device_impl.cpp
++index c251a8d0..b54bc36c 100644
++--- a/intern/cycles/device/hiprt/device_impl.cpp
+++++ b/intern/cycles/device/hiprt/device_impl.cpp
++@@ -104,10 +104,10 @@ HIPRTDevice::HIPRTDevice(const DeviceInfo &info,
++   }
++ 
++   if (LOG_IS_ON(LOG_LEVEL_TRACE)) {
++-    hiprtSetLogLevel(hiprtLogLevelInfo | hiprtLogLevelWarn | hiprtLogLevelError);
+++    hiprtSetLogLevel(hiprt_context, hiprtLogLevelInfo | hiprtLogLevelWarn | hiprtLogLevelError);
++   }
++   else {
++-    hiprtSetLogLevel(hiprtLogLevelNone);
+++    hiprtSetLogLevel(hiprt_context, hiprtLogLevelNone);
++   }
++ }
++ 
++diff --git a/intern/cycles/kernel/CMakeLists.txt b/intern/cycles/kernel/CMakeLists.txt
++index bcaf4e16..aa6a3d17 100644
++--- a/intern/cycles/kernel/CMakeLists.txt
+++++ b/intern/cycles/kernel/CMakeLists.txt
++@@ -93,13 +93,13 @@ set(SRC_KERNEL_DEVICE_HIPRT_HEADERS
++ set(SRC_KERNEL_DEVICE_HIPRT_SDK
++   hiprt/impl/Aabb.h
++   hiprt/impl/BvhNode.h
++-  hiprt/impl/Geometry.h
+++  hiprt/impl/Header.h
++   hiprt/impl/hiprt_device_impl.h
++   hiprt/impl/hiprt_kernels_bitcode.h
++   hiprt/impl/Instance.h
+++  hiprt/impl/Obb.h
++   hiprt/impl/QrDecomposition.h
++   hiprt/impl/Quaternion.h
++-  hiprt/impl/Scene.h
++   hiprt/impl/Transform.h
++   hiprt/impl/Triangle.h
++ )
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index f4cec841f317..33630f2a2b26 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -126,6 +126,9 @@ stdenv'.mkDerivation (finalAttrs: {
+     hash = "sha256-fNnQRfGfNc7rbk8npkcYtoAqRjJc6MaV4mqtSJxd0EM=";
    };
  
-   postPatch = ''
--    rm -rf contrib/easy-encrypt # contains prebuilt easy-encrypt binaries, we disable encryption
-     substituteInPlace contrib/Orochi/contrib/hipew/src/hipew.cpp --replace-fail '"/opt/rocm/hip/lib/' '"${clr}/lib'
-     substituteInPlace hiprt/hiprt_libpath.h --replace-fail '"/opt/rocm/hip/lib/' '"${clr}/lib/'
-   '';
-@@ -40,8 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "PRECOMPILE" true)
-     # needs accelerator
-     (lib.cmakeBool "NO_UNITTEST" true)
--    # we have no need to support baking encrypted kernels into object files
--    (lib.cmakeBool "NO_ENCRYPT" true)
-     (lib.cmakeBool "FORCE_DISABLE_CUDA" true)
-   ];
- 
++  # Minimal backport of hiprt 3.x support from https://projects.blender.org/blender/blender/pulls/144889
++  patches = lib.optional rocmSupport ./hiprt-3-compat.patch;
++
+   postPatch =
+     (lib.optionalString stdenv.hostPlatform.isDarwin ''
+       : > build_files/cmake/platform/platform_apple_xcode.cmake
