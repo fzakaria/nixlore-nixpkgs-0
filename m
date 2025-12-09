@@ -1,54 +1,21 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchdarcs: add {pre,post}Fetch hooks
-Date: Tue, 09 Dec 2025 07:23:27 +0000
-Message-ID: <469215.patch.dfa916a63b0c@nixpkgs.nixlore.dev>
-In-Reply-To: <469215@nixpkgs.nixlore.dev>
-References: <469215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: mark insecure
+Date: Tue, 09 Dec 2025 07:25:22 +0000
+Message-ID: <469163.r3555873214@nixpkgs.nixlore.dev>
+In-Reply-To: <469163@nixpkgs.nixlore.dev>
+References: <469163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469215/commits/dfa916a63b0c3e100876347e7d5f20ac36394298
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469163#pullrequestreview-3555873214
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchdarcs/builder.sh | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/build-support/fetchdarcs/builder.sh b/pkgs/build-support/fetchdarcs/builder.sh
-index bbcf59ae0885..85ac1eca108a 100644
---- a/pkgs/build-support/fetchdarcs/builder.sh
-+++ b/pkgs/build-support/fetchdarcs/builder.sh
-@@ -1,3 +1,5 @@
-+runHook preFetch
-+
- tagtext=""
- tagflags=""
- # Darcs hashes are sha1 (120 bits, 40-character hex)
-@@ -15,16 +17,22 @@ fi
- # Repository list may contain ?. No glob expansion for that.
- set -o noglob
- 
-+success=
- for repository in $repositories; do
-     echo "Trying to clone $repository $tagtext into $out …"
-     if darcs clone --lazy $tagflags "$repository" "$out"; then
-         # remove metadata, because it can change
-         rm -rf "$out/_darcs"
--        exit 0
-+        success=1
-+        break
-     fi
- done
- 
- set +o noglob
- 
--echo "Error: couldn’t clone repository from any mirror" 1>&2
--exit 1
-+if [ -z "$success" ]; then
-+    echo "Error: couldn’t clone repository from any mirror" 1>&2
-+    exit 1
-+fi
-+
-+runHook postFetch
+From [NVD](https://nvd.nist.gov/vuln/detail/CVE-2025-65955):
+
+> This CVE has been marked Rejected in the CVE List. These CVEs are stored in the NVD, but do not show up in search results by default.
+
+So this should be closed.
