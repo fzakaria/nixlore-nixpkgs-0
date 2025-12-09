@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "oli-ver-d" <oli-ver-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.ingress: init at 1.2.9
-Date: Tue, 09 Dec 2025 14:22:33 +0000
-Message-ID: <468963.merged.1765290153@nixpkgs.nixlore.dev>
-In-Reply-To: <468963@nixpkgs.nixlore.dev>
-References: <468963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifyd: 0.4.1 -> 0.4.2
+Date: Tue, 09 Dec 2025 14:24:41 +0000
+Message-ID: <468968.closed.1765290281@nixpkgs.nixlore.dev>
+In-Reply-To: <468968@nixpkgs.nixlore.dev>
+References: <468968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468963
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468968
+X-GitHub-Login: oli-ver-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6245271782ab76b188d069fc5dd7cecdf9628c18.
+Closed without merging.
