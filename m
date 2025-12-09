@@ -1,17 +1,24 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] focuswriter: 1.8.11 -> 1.8.13
-Date: Tue, 09 Dec 2025 16:36:41 +0000
-Message-ID: <469331.c3633189280@nixpkgs.nixlore.dev>
-In-Reply-To: <469331@nixpkgs.nixlore.dev>
-References: <469331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] fblog: 4.16.0 -> 4.17.0
+Date: Tue, 09 Dec 2025 16:38:52 +0000
+Message-ID: <469341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469331#issuecomment-3633189280
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---------- Report for 'x86_64-linux' ---------
-1 package built:
-focuswriter
+Bot-based backport to `release-25.11`, triggered by a label in #467889.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469341
+base-commit: a21f77b1876ce8c43e47d852b2978488a3c5f4a0
