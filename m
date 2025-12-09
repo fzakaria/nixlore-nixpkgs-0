@@ -1,114 +1,140 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] blender-hip: manual backport of hiprt 3 support
-Date: Tue, 09 Dec 2025 19:16:53 +0000
-Message-ID: <469378.patch.c23f22dd5b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] opensplat: add ROCm support
+Date: Tue, 09 Dec 2025 19:16:54 +0000
+Message-ID: <469378.patch.cadf2c1f093f@nixpkgs.nixlore.dev>
 In-Reply-To: <469378@nixpkgs.nixlore.dev>
 References: <469378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378/commits/c23f22dd5b96e2143de1b3ec5b15e6f9af629fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378/commits/cadf2c1f093f6d1ad094f7236f7ebb05110f8411
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimal backport that applies on current blender of
-https://projects.blender.org/blender/blender/pulls/144889
 ---
- pkgs/by-name/bl/blender/hiprt-3-compat.patch | 72 ++++++++++++++++++++
- pkgs/by-name/bl/blender/package.nix          |  3 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/bl/blender/hiprt-3-compat.patch
+ pkgs/by-name/op/opensplat/package.nix | 57 +++++++++++++++++++++++++--
+ pkgs/top-level/all-packages.nix       |  1 +
+ 2 files changed, 54 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blender/hiprt-3-compat.patch b/pkgs/by-name/bl/blender/hiprt-3-compat.patch
-new file mode 100644
-index 000000000000..b3f410128507
---- /dev/null
-+++ b/pkgs/by-name/bl/blender/hiprt-3-compat.patch
-@@ -0,0 +1,72 @@
-+diff --git a/extern/hipew/include/hiprtew.h b/extern/hipew/include/hiprtew.h
-+index d245cb76..952ed805 100644
-+--- a/extern/hipew/include/hiprtew.h
-++++ b/extern/hipew/include/hiprtew.h
-+@@ -157,7 +157,7 @@ typedef hiprtError (thiprtDestroyGlobalStackBuffer)( hiprtContext context, hiprt
-+ 
-+ typedef hiprtError(thiprtDestroyFuncTable)(hiprtContext context,
-+                                            hiprtFuncTable funcTable);
-+-typedef void(thiprtSetLogLevel)( hiprtLogLevel level );
-++typedef hiprtError(thiprtSetLogLevel)( hiprtContext context, hiprtLogLevel level );
-+ 
-+ /* Function declarations. */
-+ extern thiprtCreateContext *hiprtCreateContext;
-+diff --git a/extern/hipew/src/hipew.c b/extern/hipew/src/hipew.c
-+index e72ccde6..138e1efc 100644
-+--- a/extern/hipew/src/hipew.c
-++++ b/extern/hipew/src/hipew.c
-+@@ -241,13 +241,13 @@ static int hipewHipInit(void) {
-+   /* ROCm 6 changes paths from /opt/rocm/hip/lib to /opt/rocm/lib, so
-+    * search for libraries there. */
-+ 
-+-  const char* hip_paths[] = { "libamdhip64.so",
-++  const char* hip_paths[] = { "libamdhip64.so.7",
-++                            "/opt/rocm/lib/libamdhip64.so.7",
-++                            "/opt/rocm/hip/lib/libamdhip64.so.7",
-+                             "libamdhip64.so.6",
-+                             "/opt/rocm/lib/libamdhip64.so.6",
-+                             "/opt/rocm/hip/lib/libamdhip64.so.6",
-+-                            "libamdhip64.so.7",
-+-                            "/opt/rocm/lib/libamdhip64.so.7",
-+-                            "/opt/rocm/hip/lib/libamdhip64.so.7",
-++                            "libamdhip64.so",
-+                              NULL };
-+ #endif
-+   static int initialized = 0;
-+diff --git a/intern/cycles/device/hiprt/device_impl.cpp b/intern/cycles/device/hiprt/device_impl.cpp
-+index c251a8d0..b54bc36c 100644
-+--- a/intern/cycles/device/hiprt/device_impl.cpp
-++++ b/intern/cycles/device/hiprt/device_impl.cpp
-+@@ -104,10 +104,10 @@ HIPRTDevice::HIPRTDevice(const DeviceInfo &info,
-+   }
-+ 
-+   if (LOG_IS_ON(LOG_LEVEL_TRACE)) {
-+-    hiprtSetLogLevel(hiprtLogLevelInfo | hiprtLogLevelWarn | hiprtLogLevelError);
-++    hiprtSetLogLevel(hiprt_context, hiprtLogLevelInfo | hiprtLogLevelWarn | hiprtLogLevelError);
-+   }
-+   else {
-+-    hiprtSetLogLevel(hiprtLogLevelNone);
-++    hiprtSetLogLevel(hiprt_context, hiprtLogLevelNone);
-+   }
-+ }
-+ 
-+diff --git a/intern/cycles/kernel/CMakeLists.txt b/intern/cycles/kernel/CMakeLists.txt
-+index bcaf4e16..aa6a3d17 100644
-+--- a/intern/cycles/kernel/CMakeLists.txt
-++++ b/intern/cycles/kernel/CMakeLists.txt
-+@@ -93,13 +93,13 @@ set(SRC_KERNEL_DEVICE_HIPRT_HEADERS
-+ set(SRC_KERNEL_DEVICE_HIPRT_SDK
-+   hiprt/impl/Aabb.h
-+   hiprt/impl/BvhNode.h
-+-  hiprt/impl/Geometry.h
-++  hiprt/impl/Header.h
-+   hiprt/impl/hiprt_device_impl.h
-+   hiprt/impl/hiprt_kernels_bitcode.h
-+   hiprt/impl/Instance.h
-++  hiprt/impl/Obb.h
-+   hiprt/impl/QrDecomposition.h
-+   hiprt/impl/Quaternion.h
-+-  hiprt/impl/Scene.h
-+   hiprt/impl/Transform.h
-+   hiprt/impl/Triangle.h
-+ )
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index f4cec841f317..33630f2a2b26 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -126,6 +126,9 @@ stdenv'.mkDerivation (finalAttrs: {
-     hash = "sha256-fNnQRfGfNc7rbk8npkcYtoAqRjJc6MaV4mqtSJxd0EM=";
-   };
+diff --git a/pkgs/by-name/op/opensplat/package.nix b/pkgs/by-name/op/opensplat/package.nix
+index 45791b230c1b..a4c417c9be8e 100644
+--- a/pkgs/by-name/op/opensplat/package.nix
++++ b/pkgs/by-name/op/opensplat/package.nix
+@@ -12,15 +12,16 @@
+   cxxopts,
+   nix-update-script,
+   config,
+-  # Upstream has rocm/hip support, too. anyone?
+   cudaSupport ? config.cudaSupport,
+   cudaPackages,
++  rocmSupport ? config.rocmSupport,
++  rocmPackages,
+   autoAddDriverRunpath,
+   fetchpatch2,
+ }:
+ let
+   version = "1.1.4";
+-  torch = python3.pkgs.torch.override { inherit cudaSupport; };
++  torch = python3.pkgs.torch.override { inherit cudaSupport rocmSupport; };
+   # Using a normal stdenv with cuda torch gives
+   # ld: /nix/store/k1l7y96gv0nc685cg7i3g43i4icmddzk-python3.11-torch-2.2.1-lib/lib/libc10.so: undefined reference to `std::ios_base_library_init()@GLIBCXX_3.4.32'
+   stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+@@ -43,10 +44,32 @@ stdenv'.mkDerivation {
+     })
+   ];
  
-+  # Minimal backport of hiprt 3.x support from https://projects.blender.org/blender/blender/pulls/144889
-+  patches = lib.optional rocmSupport ./hiprt-3-compat.patch;
++  postPatch = lib.optionalString rocmSupport ''
++        # ROCm CMake targets must be available before find_package(Torch)
++        # because Torch's Caffe2Targets.cmake references them in torch_hip_library
++        substituteInPlace CMakeLists.txt \
++          --replace-fail "find_package(Torch REQUIRED)" \
++            "find_package(hip REQUIRED)
++    find_package(hiprtc REQUIRED)
++    find_package(hipblas REQUIRED)
++    find_package(hipfft REQUIRED)
++    find_package(hiprand REQUIRED)
++    find_package(hipsparse REQUIRED)
++    find_package(hipsolver REQUIRED)
++    find_package(hipblaslt REQUIRED)
++    find_package(rocblas REQUIRED)
++    find_package(rocsolver REQUIRED)
++    find_package(miopen REQUIRED)
++    find_package(Torch REQUIRED)"
++  '';
 +
-   postPatch =
-     (lib.optionalString stdenv.hostPlatform.isDarwin ''
-       : > build_files/cmake/platform/platform_apple_xcode.cmake
+   nativeBuildInputs = [
+     cmake
+     ninja
+   ]
++  ++ lib.optionals rocmSupport [
++    rocmPackages.clr
++  ]
+   ++ lib.optionals cudaSupport [
+     cudaPackages.cuda_nvcc
+     autoAddDriverRunpath
+@@ -61,16 +84,39 @@ stdenv'.mkDerivation {
+     torch
+     opencv
+   ]
++  ++ lib.optionals rocmSupport [
++    rocmPackages.clr
++    rocmPackages.hipblas
++    rocmPackages.hipfft
++    rocmPackages.hiprand
++    rocmPackages.hipsparse
++    rocmPackages.hipsolver
++    rocmPackages.hipblaslt
++    rocmPackages.rocblas
++    rocmPackages.rocsolver
++    rocmPackages.rocsolver
++    rocmPackages.miopen
++  ]
+   ++ lib.optionals cudaSupport [
+     cudaPackages.cuda_cudart
+   ];
+ 
+-  env.TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" python3.pkgs.torch.cudaCapabilities}";
++  env =
++    lib.optionalAttrs cudaSupport {
++      TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" python3.pkgs.torch.cudaCapabilities}";
++      NIX_LDFLAGS = "-L${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs"; # fixes -lcuda not found
++    }
++    // lib.optionalAttrs rocmSupport {
++      HIPFLAGS = "-I${lib.getInclude rocmPackages.rocthrust}/include -I${lib.getInclude rocmPackages.rocprim}/include";
++    };
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "CMAKE_SKIP_RPATH" true)
+     (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
+   ]
++  ++ lib.optionals rocmSupport [
++    (lib.cmakeFeature "GPU_RUNTIME" "HIP")
++  ]
+   ++ lib.optionals cudaSupport [
+     (lib.cmakeFeature "GPU_RUNTIME" "CUDA")
+     (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${cudaPackages.cudatoolkit}/")
+@@ -87,7 +133,10 @@ stdenv'.mkDerivation {
+       # vendored+modified gsplat
+       lib.licenses.asl20
+     ];
+-    maintainers = [ lib.maintainers.jcaesar ];
++    maintainers = [
++      lib.maintainers.jcaesar
++      lib.maintainers.LunNova
++    ];
+     platforms = lib.platforms.linux ++ lib.optionals (!cudaSupport) lib.platforms.darwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b49fa2ec8d9..fc41a46d7d04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4104,6 +4104,7 @@ with pkgs;
+ 
+   colmapWithCuda = colmap.override { cudaSupport = true; };
+ 
++  opensplatWithRocm = opensplat.override { rocmSupport = true; };
+   opensplatWithCuda = opensplat.override { cudaSupport = true; };
+ 
+   chickenPackages_4 = recurseIntoAttrs (callPackage ../development/compilers/chicken/4 { });
