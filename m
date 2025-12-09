@@ -1,69 +1,83 @@
-From: "Yethal" <26117918+Yethal@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt-atlantis-config: init at 1.21.1
-Date: Tue, 09 Dec 2025 08:19:05 +0000
-Message-ID: <469229.patch.83ffe6a48aa1@nixpkgs.nixlore.dev>
-In-Reply-To: <469229@nixpkgs.nixlore.dev>
-References: <469229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalapack: fix build with gcc15
+Date: Tue, 09 Dec 2025 08:20:24 +0000
+Message-ID: <469221.c3630945821@nixpkgs.nixlore.dev>
+In-Reply-To: <469221@nixpkgs.nixlore.dev>
+References: <469221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469229/commits/83ffe6a48aa1d82abffb0edc4f71ea170b3970ed
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469221#issuecomment-3630945821
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../te/terragrunt-atlantis-config/package.nix | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/te/terragrunt-atlantis-config/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-new file mode 100644
-index 000000000000..2a6d6ae5e7c0
---- /dev/null
-+++ b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "terragrunt-atlantis-config";
-+  version = "1.21.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "transcend-io";
-+    repo = "terragrunt-atlantis-config";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lh5c5+Lj2jb9BrM3piG9ERUjluiN0f/sPYp4OyKzYBw=";
-+  };
-+
-+  vendorHash = "sha256-brTFOsO2tgWlli1z0W0DGh7114iSlTMHlSZWoFmGdAs=";
-+
-+  env.CGO_ENABLED = 0;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  doCheck = false; # requires network access
-+
-+  ldflags = [
-+    "-X main.VERSION=${finalAttrs.version}"
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    homepage = "https://github.com/transcend-io/terragrunt-atlantis-config";
-+    changelog = "https://github.com/transcend-io/terragrunt-atlantis-config/releases/tag/v${finalAttrs.version}";
-+    description = "Generate Atlantis Config for Terragrunt projects";
-+    mainProgram = "terragrunt-atlantis-config";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      yethal
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469221`
+Commit: `c6d0c913cde4514d20339cf60b7804b088e8521b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 57 packages built:
+
+- costa
+- cp2k
+- cp2k.dev
+- dolfinx
+- elpa
+- elpa.dev
+- elpa.doc
+- elpa.man
+- getdp
+- libmbd
+- mumps-mpi
+- nwchem
+- nwchem.dev
+- octopus
+- octopus.dev
+- octopus.testsuite
+- petsc
+- pflotran
+- precice
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.gpaw
+- python312Packages.gpaw.dist
+- python312Packages.petsc4py
+- python312Packages.petsctools
+- python312Packages.petsctools.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.sirius
+- python312Packages.sirius.dev
+- python312Packages.slepc4py
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.gpaw
+- python313Packages.gpaw.dist
+- python313Packages.petsc4py
+- python313Packages.petsctools
+- python313Packages.petsctools.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.sirius
+- python313Packages.sirius.dev
+- python313Packages.slepc4py
+- quantum-espresso
+- scalapack
+- scalapack-ilp64
+- scalapack-ilp64.dev
+- scalapack.dev
+- siesta
+- siesta-mpi
+- sirius
+- sirius.dev
+- slepc
