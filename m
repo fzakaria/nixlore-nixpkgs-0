@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Tombert" <Tombert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piliplus: 1.1.4.10 -> 1.1.5
-Date: Tue, 09 Dec 2025 01:51:54 +0000
-Message-ID: <468945.c3629840302@nixpkgs.nixlore.dev>
-In-Reply-To: <468945@nixpkgs.nixlore.dev>
-References: <468945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] commandbox: init at 6.2.1
+Date: Tue, 09 Dec 2025 01:53:08 +0000
+Message-ID: <468885.rc2600768579@nixpkgs.nixlore.dev>
+In-Reply-To: <468885.rc2600740814@nixpkgs.nixlore.dev>
+References: <468885@nixpkgs.nixlore.dev> <468885.rc2600740814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468945#issuecomment-3629840302
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468885#discussion_r2600768579
+X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, we need to move the version number to the nix file then.
+> diff --git a/pkgs/by-name/co/commandbox/package.nix b/pkgs/by-name/co/commandbox/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    wrapProgram $out/bin/box \
+> +      --prefix PATH : ${jdk11_headless}/bin
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "CommandBox CFML CLI, package manager, and embedded CFML server";
 
-Could you make the update? I have a headache reading the update script and I don't write ruby 🫠
+Done.
