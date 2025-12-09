@@ -1,21 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-k8s-go: 0.6.0 -> 0.6.1 and remove version check hook
-Date: Tue, 09 Dec 2025 08:51:44 +0000
-Message-ID: <465524.rc2601663600@nixpkgs.nixlore.dev>
-In-Reply-To: <465524.patch.9308c7b2449b@nixpkgs.nixlore.dev>
-References: <465524@nixpkgs.nixlore.dev> <465524.patch.9308c7b2449b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: make auto-deploy-charts test standalone
+Date: Tue, 09 Dec 2025 08:58:37 +0000
+Message-ID: <465406.merged.1765270717@nixpkgs.nixlore.dev>
+In-Reply-To: <465406@nixpkgs.nixlore.dev>
+References: <465406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465524#discussion_r2601663600
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465406
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-k8s-go/package.nix b/pkgs/by-name/mc/mcp-k8s-go/package.nix
-> @@ -26,12 +25,6 @@ buildGoModule (finalAttrs: {
->      "-X main.version=${finalAttrs.version}"
-
-Also remove this as it's dead code.
-
-I guess you can substitute this line: https://github.com/strowk/mcp-k8s-go/blob/v0.6.1/main.go#L47
+Merged into master as d960d804370080d9ba0d4d197c3269e7e001b0e3.
