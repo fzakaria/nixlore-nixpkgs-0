@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
-Date: Tue, 09 Dec 2025 12:00:27 +0000
-Message-ID: <469042.closed.1765281627@nixpkgs.nixlore.dev>
-In-Reply-To: <469042@nixpkgs.nixlore.dev>
-References: <469042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests/cosmic: test more GUI packages
+Date: Tue, 09 Dec 2025 12:09:51 +0000
+Message-ID: <468715.r3557082558@nixpkgs.nixlore.dev>
+In-Reply-To: <468715@nixpkgs.nixlore.dev>
+References: <468715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469042
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468715#pullrequestreview-3557082558
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
