@@ -1,32 +1,17 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "bloominstrong" <bloominstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-pangolin: mark insecure
-Date: Tue, 09 Dec 2025 12:41:28 +0000
-Message-ID: <469275.patch.cc78fd575aba@nixpkgs.nixlore.dev>
-In-Reply-To: <469275@nixpkgs.nixlore.dev>
-References: <469275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula-lighthouse-service: 2.0.0 -> 2.0.1
+Date: Tue, 09 Dec 2025 12:42:15 +0000
+Message-ID: <469197.r3557216387@nixpkgs.nixlore.dev>
+In-Reply-To: <469197@nixpkgs.nixlore.dev>
+References: <469197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469275/commits/cc78fd575abac5e9f6461bf5d82cf19ff2ae8187
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469197#pullrequestreview-3557216387
+X-GitHub-Login: bloominstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-pangolin/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-index 4bcef84d11e2..5268e3ce2a5e 100644
---- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
-+++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-@@ -168,5 +168,9 @@ buildNpmPackage (finalAttrs: {
-     ];
-     platforms = lib.platforms.linux;
-     mainProgram = "pangolin";
-+    insecure = true;
-+    knownVulnerabilities = [
-+      "CVE-2025-55182"
-+    ];
-   };
- })
+Reviewed-by: bloominstrong <bloominstrong@users.noreply.github.com>
