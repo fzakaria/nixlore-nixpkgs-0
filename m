@@ -1,53 +1,40 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] various: devendor publicsuffix-list
-Date: Tue, 09 Dec 2025 10:18:40 +0000
-Message-ID: <469252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python313Packages.publicsuffix2: devendor publicsuffix-list
+Date: Tue, 09 Dec 2025 10:18:41 +0000
+Message-ID: <469252.patch.2c6add1698cd@nixpkgs.nixlore.dev>
+In-Reply-To: <469252@nixpkgs.nixlore.dev>
+References: <469252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469252/commits/2c6add1698cdbbea0dd7966490ea7a17504b6359
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/publicsuffix2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469252
-base-commit: d18c68ef0a61abdd1cd0451d24840e38743a139b
+diff --git a/pkgs/development/python-modules/publicsuffix2/default.nix b/pkgs/development/python-modules/publicsuffix2/default.nix
+index c11880a620c3..cb845c249d50 100644
+--- a/pkgs/development/python-modules/publicsuffix2/default.nix
++++ b/pkgs/development/python-modules/publicsuffix2/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
++  publicsuffix-list,
+ }:
+ let
+   tagVersion = "2.2019-12-21";
+@@ -27,6 +28,9 @@ buildPythonPackage {
+     # only used to update the interal publicsuffix list
+     substituteInPlace setup.py \
+       --replace "'requests >= 2.7.0'," ""
++
++    rm src/publicsuffix2/public_suffix_list.dat
++    ln -s ${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat src/publicsuffix2/public_suffix_list.dat
+   '';
+ 
+   pythonImportsCheck = [ "publicsuffix2" ];
