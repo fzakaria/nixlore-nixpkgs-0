@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.yesod-csp: 0.2.7.0 -> 0.2.7.1
-Date: Tue, 09 Dec 2025 11:41:42 +0000
-Message-ID: <467509.rc2602287088@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 11:50:49 +0000
+Message-ID: <467509.rc2602314363@nixpkgs.nixlore.dev>
 In-Reply-To: <467509.rc2585615185@nixpkgs.nixlore.dev>
 References: <467509@nixpkgs.nixlore.dev> <467509.rc2585615185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467509#discussion_r2602287088
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467509#discussion_r2602314363
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      version = "0.2.7.1";
 > +      sha256 = "0m85kyh0nfn1c8cjrzanvikg1ihw5q15b8yic4b87chaw1za69dn";
 
-The update should now be in the target branch - can you rebase?
+I have rebased.
