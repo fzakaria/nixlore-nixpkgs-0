@@ -1,27 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.timetagger: 25.06.1 -> 25.12.1
-Date: Tue, 09 Dec 2025 09:02:30 +0000
-Message-ID: <469022.c3631114336@nixpkgs.nixlore.dev>
-In-Reply-To: <469022@nixpkgs.nixlore.dev>
-References: <469022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: do not install .bat files, even on WSL
+Date: Tue, 09 Dec 2025 09:11:45 +0000
+Message-ID: <468779.c3631150582@nixpkgs.nixlore.dev>
+In-Reply-To: <468779@nixpkgs.nixlore.dev>
+References: <468779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469022#issuecomment-3631114336
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779#issuecomment-3631150582
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Hello,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+I reviewed this PR and while I've learned something out of it (the undocumented `COMPOSER_BIN_COMPAT` environment variable!), I would say that this is not needed once #459254 has landed.
 
-:x: Pull Request could not be merged (#305350)
+Can you please focus on reviewing that PR instead?
+
+Thanks.
