@@ -1,40 +1,42 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.publicsuffix: devendor publicsuffix-list
-Date: Tue, 09 Dec 2025 10:18:42 +0000
-Message-ID: <469252.patch.d4bc14442b25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.publicsuffixlist: devendor publicsuffix-list
+Date: Tue, 09 Dec 2025 10:18:43 +0000
+Message-ID: <469252.patch.c006704f8cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <469252@nixpkgs.nixlore.dev>
 References: <469252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469252/commits/d4bc14442b251ff5006bb0142a50291f6cf2891c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469252/commits/c006704f8cfe55d3b6a252ce2b8500a2228600d6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/publicsuffix/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../development/python-modules/publicsuffixlist/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/publicsuffix/default.nix b/pkgs/development/python-modules/publicsuffix/default.nix
-index c0f0d87477ff..8f86b316a079 100644
---- a/pkgs/development/python-modules/publicsuffix/default.nix
-+++ b/pkgs/development/python-modules/publicsuffix/default.nix
-@@ -4,6 +4,7 @@
-   fetchPypi,
+diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
+index 9b8fa918ca65..324eb812d64d 100644
+--- a/pkgs/development/python-modules/publicsuffixlist/default.nix
++++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
+@@ -6,6 +6,7 @@
+   pytestCheckHook,
+   requests,
    setuptools,
-   pythonOlder,
 +  publicsuffix-list,
  }:
  
  buildPythonPackage rec {
-@@ -22,6 +23,9 @@ buildPythonPackage rec {
-   postPatch = ''
-     sed -i -e "/def test_fetch/i\\
-     \\t@unittest.skip('requires internet')" -e "/def additional_tests():/,+1d" tests.py
-+
-+    rm publicsuffix/public_suffix_list.dat
-+    ln -s ${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat publicsuffix/public_suffix_list.dat
-   '';
+@@ -18,6 +19,11 @@ buildPythonPackage rec {
+     hash = "sha256-RYvLtdaQV+XXbIuLYdXKocmYEE71eIuV2KJlVhaW+nY=";
+   };
  
++  postPatch = ''
++    rm publicsuffixlist/public_suffix_list.dat
++    ln -s ${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat publicsuffixlist/public_suffix_list.dat
++  '';
++
    build-system = [ setuptools ];
+ 
+   optional-dependencies = {
