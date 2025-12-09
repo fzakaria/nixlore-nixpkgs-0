@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.samplerate: 0.2.2 -> 0.2.3
-Date: Tue, 09 Dec 2025 22:49:32 +0000
-Message-ID: <469436.patch.2ba5beeb542b@nixpkgs.nixlore.dev>
-In-Reply-To: <469436@nixpkgs.nixlore.dev>
-References: <469436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.thewatchman: init at 0.7.0-beta.1
+Date: Tue, 09 Dec 2025 22:55:49 +0000
+Message-ID: <469133.rc2604630748@nixpkgs.nixlore.dev>
+In-Reply-To: <469133.rc2600648904@nixpkgs.nixlore.dev>
+References: <469133@nixpkgs.nixlore.dev> <469133.rc2600648904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469436/commits/2ba5beeb542bea12c9575d34a00b8f2f19f6b999
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469133#discussion_r2604630748
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/samplerate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix b/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  fetchFromGitHub,
+> +  prettytable,
+> +  pytest-homeassistant-custom-component,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildHomeAssistantComponent rec {
+> +  owner = "Watchman";
 
-diff --git a/pkgs/development/python-modules/samplerate/default.nix b/pkgs/development/python-modules/samplerate/default.nix
-index 8d565e97bd01..29b54fff729a 100644
---- a/pkgs/development/python-modules/samplerate/default.nix
-+++ b/pkgs/development/python-modules/samplerate/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "samplerate";
--  version = "0.2.2";
-+  version = "0.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tuxu";
-     repo = "python-samplerate";
-     tag = "v${version}";
--    hash = "sha256-aSlnPwFNZRffDsLqhYD1Pd5JOwvv9GcWyseZmeyrvt0=";
-+    hash = "sha256-7FAdIqsYCapmEAYiAuoS5m/jFExXZX3hn3kwxn9NWEc=";
-   };
- 
-   postPatch = ''
+Sadly this is what is written in the manifest.json
+
+https://github.com/dummylabs/thewatchman/blob/main/custom_components/watchman/manifest.json#L2-L3
