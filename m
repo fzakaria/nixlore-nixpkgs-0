@@ -1,25 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Emanuele 'Lele' Calo to maintainer list
-Date: Tue, 09 Dec 2025 09:48:48 +0000
-Message-ID: <469131.r3556440981@nixpkgs.nixlore.dev>
-In-Reply-To: <469131@nixpkgs.nixlore.dev>
-References: <469131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: 1.2.20 -> 1.2.22
+Date: Tue, 09 Dec 2025 09:50:07 +0000
+Message-ID: <469170.c3631314035@nixpkgs.nixlore.dev>
+In-Reply-To: <469170@nixpkgs.nixlore.dev>
+References: <469170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469131#pullrequestreview-3556440981
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469170#issuecomment-3631314035
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks for the PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Generally speaking, maintainers in Nixpkgs are expected to... maintain Nixpkgs. If you're solely adding your maintainer entry just to use it in a third-party project, you would be better served by adding your information to the third-party flake inline, like so:
+Command: `nixpkgs-review pr 469170`
+Commit: `3390388102c6697126d80615f48b626b62b60aa3`
 
-```nix
-stdenv.mkDerivation {
-  /* ... */
-  meta.maintainers = [ { email = "emanuele.lele.calo@gmail.com"; github = "eldios"; githubId = 483767; name = "Emanuele 'Lele' Calo"; } ];
-}
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ente-web
