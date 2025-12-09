@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-node-parser-docling: 0.4.1 -> 0.4.2
-Date: Tue, 09 Dec 2025 09:59:03 +0000
-Message-ID: <469250.patch.50b141b970d2@nixpkgs.nixlore.dev>
-In-Reply-To: <469250@nixpkgs.nixlore.dev>
-References: <469250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: Fix hash mismatch for aarch64
+Date: Tue, 09 Dec 2025 09:59:24 +0000
+Message-ID: <469245.rc2601914144@nixpkgs.nixlore.dev>
+In-Reply-To: <469245.patch.0d2f9b11c151@nixpkgs.nixlore.dev>
+References: <469245@nixpkgs.nixlore.dev> <469245.patch.0d2f9b11c151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469250/commits/50b141b970d2d2ef2e567990f679fe04022fa7a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469245#discussion_r2601914144
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-node-parser-docling/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+> @@ -47,8 +50,8 @@ let
+>        aarch64-linux = {
+>          version = "4.1.0.13";
+>          src = fetchurl {
+> -          url = "https://web.archive.org/web/20251106024910/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
+> -          hash = "sha256-/d5crM6IGd0k0fSlBSQx4TpIVX/8iib+an0VMkWMNdw=";
+> +          url = "https://web.archive.org/web/20251209092116/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
 
-diff --git a/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix b/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
-index 96d199750176..f12acad69449 100644
---- a/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
-+++ b/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-node-parser-docling";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_node_parser_docling";
-     inherit version;
--    hash = "sha256-1Nauru9zoHaUvDiAQ2ZPwGXjwLQj2ztBaCpEHsr3YfM=";
-+    hash = "sha256-CxrHPdNq+7bVfwEbtKzStiqXRGXlOChoeN0ADIjZ7kE=";
-   };
- 
-   build-system = [ hatchling ];
+If you bump the date are you sure the version is the same?
