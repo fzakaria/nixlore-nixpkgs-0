@@ -1,12 +1,12 @@
 From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.61-> 2.0.62
-Date: Tue, 09 Dec 2025 10:30:36 +0000
-Message-ID: <469209.r3556644568@nixpkgs.nixlore.dev>
-In-Reply-To: <469209@nixpkgs.nixlore.dev>
-References: <469209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.65.0 -> 0.66.0
+Date: Tue, 09 Dec 2025 10:31:29 +0000
+Message-ID: <469226.r3556648898@nixpkgs.nixlore.dev>
+In-Reply-To: <469226@nixpkgs.nixlore.dev>
+References: <469226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469209#pullrequestreview-3556644568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469226#pullrequestreview-3556648898
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
