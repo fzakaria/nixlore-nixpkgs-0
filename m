@@ -1,37 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-ares: 1.34.5 -> 1.34.6
-Date: Tue, 09 Dec 2025 02:12:00 +0000
-Message-ID: <469148.patch.2dcbbff76e63@nixpkgs.nixlore.dev>
-In-Reply-To: <469148@nixpkgs.nixlore.dev>
-References: <469148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] zita-convolver: update license
+Date: Tue, 09 Dec 2025 02:12:20 +0000
+Message-ID: <469149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469148/commits/2dcbbff76e637baaef6d072b71431166f3caf7fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469149
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/c-ares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Updated the license to GPLv3, reflecting the license stated on the website and the COPYING file provided with the software.
+- Used fetchzip so that the hash is based on the decompressed archive.
+- Made additional minor stylistic changes.
 
-diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
-index 926859f60b2d..9dfa4a1679ea 100644
---- a/pkgs/development/libraries/c-ares/default.nix
-+++ b/pkgs/development/libraries/c-ares/default.nix
-@@ -18,12 +18,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "c-ares";
--  version = "1.34.5";
-+  version = "1.34.6";
- 
-   src = fetchurl {
-     # Note: tag name varies in some versions, e.g. v1.30.0, c-ares-1_17_0.
-     url = "https://github.com/c-ares/c-ares/releases/download/v${version}/c-ares-${version}.tar.gz";
--    hash = "sha256-fZNXkOmvCBwlxJX9E8LPzaR5KYNBjpY1jvbnMg7gY0Y=";
-+    hash = "sha256-kS3XzDs+innFL9f7nA9Ozwqqc+Re/aiAJmotbia4TvU=";
-   };
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469149
+base-commit: 0a1c55dae968342f739d99bb411efc41d808d2b0
