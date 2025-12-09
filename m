@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtbase: use cmake lookup paths by default for finding other Qt bits
-Date: Tue, 09 Dec 2025 11:38:55 +0000
-Message-ID: <469256.merged.1765280335@nixpkgs.nixlore.dev>
-In-Reply-To: <469256@nixpkgs.nixlore.dev>
-References: <469256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: 2.0.3 -> 2.0.5
+Date: Tue, 09 Dec 2025 11:51:01 +0000
+Message-ID: <469235.merged.1765281061@nixpkgs.nixlore.dev>
+In-Reply-To: <469235@nixpkgs.nixlore.dev>
+References: <469235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469256
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469235
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 287dad6da241b65a7a0b80158f84fcb901513c76.
+Merged into master as 8aa0d8dcc93a14fa06019959379ee311142121ec.
