@@ -1,40 +1,28 @@
-From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] statix: add nix-update-script
-Date: Tue, 09 Dec 2025 01:59:27 +0000
-Message-ID: <469146.patch.b5141958c9bc@nixpkgs.nixlore.dev>
-In-Reply-To: <469146@nixpkgs.nixlore.dev>
-References: <469146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.21.0 -> 0.21.3
+Date: Tue, 09 Dec 2025 02:00:32 +0000
+Message-ID: <469145.c3629856999@nixpkgs.nixlore.dev>
+In-Reply-To: <469145@nixpkgs.nixlore.dev>
+References: <469145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469146/commits/b5141958c9bc622c1f0c7c5c94416ce3c9a43dfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469145#issuecomment-3629856999
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9ea6b19103996a6118ba547f1e6df559e35d0b69)
----
- pkgs/by-name/st/statix/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@otavio wants to merge this PR.
 
-diff --git a/pkgs/by-name/st/statix/package.nix b/pkgs/by-name/st/statix/package.nix
-index 1a68543c2586..5dc2d89a53cc 100644
---- a/pkgs/by-name/st/statix/package.nix
-+++ b/pkgs/by-name/st/statix/package.nix
-@@ -5,6 +5,7 @@
-   withJson ? true,
-   stdenv,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -32,6 +33,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
- 
-+  passthru.update-script = nix-update-script { };
-+
-   meta = {
-     description = "Lints and suggestions for the nix programming language";
-     homepage = "https://github.com/oppiliappan/statix";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: otavio is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
