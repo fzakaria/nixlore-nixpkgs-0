@@ -1,45 +1,28 @@
-From: "whispers" <dawnofmidnight@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-browser: 15.0.2 -> 15.0.3
-Date: Tue, 09 Dec 2025 20:18:35 +0000
-Message-ID: <469388.patch.44fddc16adba@nixpkgs.nixlore.dev>
-In-Reply-To: <469388@nixpkgs.nixlore.dev>
-References: <469388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.91.2 -> 3.92.1
+Date: Tue, 09 Dec 2025 20:19:02 +0000
+Message-ID: <469373.c3634102554@nixpkgs.nixlore.dev>
+In-Reply-To: <469373@nixpkgs.nixlore.dev>
+References: <469373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469388/commits/44fddc16adba2014af6edf26402d2eb440fbca5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469373#issuecomment-3634102554
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://github.com/mullvad/mullvad-browser/releases/tag/15.0.3
-Corresponding Firefox ESR: https://www.firefox.com/en-US/firefox/140.6.0/releasenotes/
-Fixed Firefox security vulnerabilites: https://www.mozilla.org/en-US/security/advisories/mfsa2025-94/
+@sarcasticadmin wants to merge this PR.
 
-(cherry picked from commit 17ce0894819cd42f27fe485eea50d3f90f0b6dc1)
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sarcasticadmin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarcasticadmin is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index b99df370bc72..4972aba704ca 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "15.0.2";
-+  version = "15.0.3";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-/bA3oVGVqrADLWPegdMCKsePczEqEHNLrFtJ242o1rI=";
-+      hash = "sha256-qrjKGaS4GYp8C4LzElbN9/+v5MYKsVRHaZDsBZe2Bcs=";
-     };
-   };
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
