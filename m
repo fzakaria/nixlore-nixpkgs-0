@@ -1,17 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.7.0 -> 12.8.3
-Date: Tue, 09 Dec 2025 11:59:49 +0000
-Message-ID: <468678.r3557043140@nixpkgs.nixlore.dev>
-In-Reply-To: <468678@nixpkgs.nixlore.dev>
-References: <468678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2, docker: default to docker_29
+Date: Tue, 09 Dec 2025 12:00:23 +0000
+Message-ID: <469042.c3631891021@nixpkgs.nixlore.dev>
+In-Reply-To: <469042@nixpkgs.nixlore.dev>
+References: <469042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468678#pullrequestreview-3557043140
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469042#issuecomment-3631891021
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/469266.
