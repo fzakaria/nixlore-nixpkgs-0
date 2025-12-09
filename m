@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
-Date: Mon, 08 Dec 2025 22:08:22 +0000
-Message-ID: <462319.c3629201726@nixpkgs.nixlore.dev>
-In-Reply-To: <462319@nixpkgs.nixlore.dev>
-References: <462319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlpage: 0.39.0 -> 0.40.0
+Date: Tue, 09 Dec 2025 09:11:20 +0000
+Message-ID: <462428.r3556268343@nixpkgs.nixlore.dev>
+In-Reply-To: <462428@nixpkgs.nixlore.dev>
+References: <462428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#issuecomment-3629201726
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462428#pullrequestreview-3556268343
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2686
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
