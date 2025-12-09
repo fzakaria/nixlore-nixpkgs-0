@@ -1,31 +1,23 @@
-From: "Alexandru Tocar" <alexandru.tocar@outlook.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: allow "runtime" as a valid value for dhcpServerConfig.PersistLeases
-Date: Tue, 09 Dec 2025 01:46:26 +0000
-Message-ID: <469143.patch.806f8a090c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <469143@nixpkgs.nixlore.dev>
-References: <469143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hddtemp: fix start script to work with strictShellChecks enabled
+Date: Tue, 09 Dec 2025 01:50:33 +0000
+Message-ID: <469112.rc2600762938@nixpkgs.nixlore.dev>
+In-Reply-To: <469112.patch.f95f5b2a4945@nixpkgs.nixlore.dev>
+References: <469112@nixpkgs.nixlore.dev> <469112.patch.f95f5b2a4945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469143/commits/806f8a090c6e6fe3439c9ac40a2c3e772ff2511d
-X-GitHub-Login: alexandrutocar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469112#discussion_r2600762938
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/networkd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/hddtemp.nix b/nixos/tests/hddtemp.nix
+> @@ -0,0 +1,25 @@
+> +{ pkgs, ... }:
+> +{
+> +  name = "hddtemp";
+> +  meta = with pkgs.lib.maintainers; {
+> +    maintainers = [ usovalx ];
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index ef037b816156..e2dafe2a1715 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -1281,7 +1281,7 @@ let
-         (assertValueOneOf "EmitRouter" boolValues)
-         (assertValueOneOf "EmitTimezone" boolValues)
-         (assertValueOneOf "BindToInterface" boolValues)
--        (assertValueOneOf "PersistLeases" boolValues)
-+        (assertValueOneOf "PersistLeases" boolValues ++ [ "runtime" ])
-       ];
- 
-       sectionIPv6SendRA = checkUnitConfig "IPv6SendRA" [
+I'd suggest that you also add @peterhoeg.
