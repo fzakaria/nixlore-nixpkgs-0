@@ -1,273 +1,206 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] minimal-bootstrap.musl: Support x86_64-linux
-Date: Tue, 09 Dec 2025 13:53:17 +0000
-Message-ID: <469294.patch.60cbef83e025@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] minimal-bootstrap: Finish x86_64-linux support
+Date: Tue, 09 Dec 2025 13:53:18 +0000
+Message-ID: <469294.patch.7296e7958dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <469294@nixpkgs.nixlore.dev>
 References: <469294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294/commits/60cbef83e025a167470f66fae093dc9f261cb8fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294/commits/7296e7958dd264a91d1e9e22c11faf5a0d53ab29
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now build tinycc-musl through an intermediate stage.
-BEFORE:
-tinycc-mes (links to mes-libc) -> musl -> tinycc-musl (links to musl)
-NOW:
-tinycc-mes (links to mes-libc) -> musl-intermediate
-  -> tinycc-musl-intermediate -> musl -> tinycc-musl
-
-This fixes some issues with handling floating-point numbers:
-certain float routines are not implemented are not implemented in mes-libc,
-which would cause a miscompiled musl in the old approach.
-
-Certain unnecessary musl patches are dropped. It is especially important to
-remove the weak symbol patch, which in fact breaks the build.
-
-tinycc-musl is upgraded to the latest "mob" version, with a couple bugfixes.
+- bash upgraded to 5.2.37, which fixes broken logic in the configure script
+  relating to strtoimax.
+- heirloom stubs fixed to be static, which removes linker issues
+- Fixed xz linker issues, stemming from configure script issues
+- gnugrep uses broken Makefile from live-bootstrap; vendor a fixed version
 ---
- .../linux/minimal-bootstrap/default.nix       | 17 +++++++-
- .../linux/minimal-bootstrap/musl/1.1.nix      | 18 +++------
- .../musl/avoid_pthread_x86_64.patch           | 16 ++++++++
- .../linux/minimal-bootstrap/tinycc/musl.nix   | 40 +++++++++++++------
- 4 files changed, 64 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
+ .../linux/minimal-bootstrap/bash/default.nix  |  4 +-
+ .../linux/minimal-bootstrap/default.nix       |  2 +-
+ .../minimal-bootstrap/gnugrep/default.nix     |  9 +----
+ .../linux/minimal-bootstrap/gnugrep/main.mk   | 39 +++++++++++++++++++
+ .../minimal-bootstrap/gnupatch/default.nix    |  1 +
+ .../linux/minimal-bootstrap/heirloom/stubs.h  | 19 +++++++--
+ .../linux/minimal-bootstrap/xz/default.nix    |  4 ++
+ 7 files changed, 63 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnugrep/main.mk
 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+index 758490eaf32c..5dc5bbcd8369 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+@@ -19,11 +19,11 @@
+ }:
+ let
+   pname = "bash";
+-  version = "5.2.15";
++  version = "5.2.37";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/bash/bash-${version}.tar.gz";
+-    sha256 = "132qng0jy600mv1fs95ylnlisx2wavkkgpb19c6kmz7lnmjhjwhk";
++    hash = "sha256-lZmyLs0dV4etfTt78MWfMSszltHigRdd0fikAU2mIf8=";
+   };
+ 
+   patches = [
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 4c4b461f2f13..7a3ed2181345 100644
+index 7a3ed2181345..cc469eb20c24 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -75,7 +75,7 @@ lib.makeScope
+@@ -171,7 +171,7 @@ lib.makeScope
  
-       gawk-mes = callPackage ./gawk/mes.nix {
+       heirloom = callPackage ./heirloom {
          bash = bash_2_05;
 -        tinycc = tinycc-bootstrappable;
 +        tinycc = tinycc-mes;
-         gnused = gnused-mes;
        };
  
-@@ -183,11 +183,16 @@ lib.makeScope
-       mes = callPackage ./mes { };
-       mes-libc = callPackage ./mes/libc.nix { };
- 
--      musl11 = callPackage ./musl/1.1.nix {
-+      musl11-intermediate = callPackage ./musl/1.1.nix {
-         bash = bash_2_05;
-         tinycc = tinycc-mes;
-         gnused = gnused-mes;
-       };
-+      musl11 = callPackage ./musl/1.1.nix {
-+        bash = bash_2_05;
-+        tinycc = tinycc-musl-intermediate;
-+        gnused = gnused-mes;
-+      };
- 
-       musl = callPackage ./musl {
-         gcc = gcc46;
-@@ -205,10 +210,18 @@ lib.makeScope
- 
-       tinycc-bootstrappable = lib.recurseIntoAttrs (callPackage ./tinycc/bootstrappable.nix { });
-       tinycc-mes = lib.recurseIntoAttrs (callPackage ./tinycc/mes.nix { });
-+      tinycc-musl-intermediate = lib.recurseIntoAttrs (
-+        callPackage ./tinycc/musl.nix {
-+          bash = bash_2_05;
-+          musl = musl11-intermediate;
-+          tinycc = tinycc-mes;
-+        }
-+      );
-       tinycc-musl = lib.recurseIntoAttrs (
-         callPackage ./tinycc/musl.nix {
-           bash = bash_2_05;
-           musl = musl11;
-+          tinycc = tinycc-musl-intermediate;
-         }
-       );
- 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
-index b14082365652..6a072f100ec1 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
-@@ -34,18 +34,6 @@ let
-       url = "${liveBootstrap}/patches/avoid_sys_clone.patch";
-       hash = "sha256-/ZmH64J57MmbxdfQ4RNjamAiBdkImMTlHsHdgV4gMj4=";
-     })
--    (fetchurl {
--      url = "${liveBootstrap}/patches/fenv.patch";
--      hash = "sha256-vMVGjoN4deAJW5gsSqA207SJqAbvhrnOsGK49DdEiTI=";
--    })
--    (fetchurl {
--      url = "${liveBootstrap}/patches/makefile.patch";
--      hash = "sha256-03iYBAUnsrEdLIIhhhq5mM6BGnPn2EfUmIHu51opxbw=";
--    })
--    (fetchurl {
--      url = "${liveBootstrap}/patches/musl_weak_symbols.patch";
--      hash = "sha256-/d9a2eUkpe9uyi1ye6T4CiYc9MR3FZ9na0Gb90+g4v0=";
--    })
-     (fetchurl {
-       url = "${liveBootstrap}/patches/set_thread_area.patch";
-       hash = "sha256-RIZYqbbRSx4X/0iFUhriwwBRmoXVR295GNBUjf2UrM0=";
-@@ -58,6 +46,7 @@ let
-     # to avoid `error: implicit declaration of function '__stdio_exit'`
-     # Required to fix buffered stdout being truncated on exit
-     ./stdio_flush_on_exit.patch
-+    ./avoid_pthread_x86_64.patch
-     (fetchurl {
-       url = "${liveBootstrap}/patches/va_list.patch";
-       hash = "sha256-UmcMIl+YCi3wIeVvjbsCyqFlkyYsM4ECNwTfXP+s7vg=";
-@@ -99,6 +88,11 @@ bash.runCommand "${pname}-${version}"
-     sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
-       src/misc/wordexp.c
- 
-+    # @PLT specifier is not supported by tinycc.
-+    # Calls do go through PLT regardless.
-+    sed -i 's|@PLT||' src/math/x86_64/expl.s
-+    sed -i 's|@PLT||' src/signal/x86_64/sigsetjmp.s
-+
-     # Configure
-     bash ./configure \
-       --prefix=$out \
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch b/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
-new file mode 100644
-index 000000000000..b2aa1e004ab0
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
-@@ -0,0 +1,16 @@
-+diff --git arch/x86_64/pthread_arch.h arch/x86_64/pthread_arch.h
-+index 65e880c..91b4a63 100644
-+--- arch/x86_64/pthread_arch.h
-++++ arch/x86_64/pthread_arch.h
-+@@ -1,8 +1,8 @@
-++extern pthread_t g_pthread;
-++
-+ static inline struct pthread *__pthread_self()
-+ {
-+-	struct pthread *self;
-+-	__asm__ ("mov %%fs:0,%0" : "=r" (self) );
-+-	return self;
-++	return g_pthread;
-+ }
-+ 
-+ #define TP_ADJ(p) (p)
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
-index 62f69fe1c24f..4fceaf33471d 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
-@@ -2,26 +2,31 @@
-   lib,
-   fetchurl,
-   bash,
--  tinycc-bootstrappable,
-+  tinycc,
-   musl,
-   gnupatch,
-   gnutar,
-   gzip,
-+  buildPlatform,
- }:
- let
-   pname = "tinycc-musl";
--  # next commit introduces use of realpath (unsupported in mes-libc)
--  version = "unstable-2023-07-31";
--  rev = "fd6d2180c5c801bb0b4c5dde27d61503059fc97d";
-+  version = "unstable-2025-12-03";
-+  rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
- 
-   src = fetchurl {
-     url = "https://repo.or.cz/tinycc.git/snapshot/${rev}.tar.gz";
--    hash = "sha256-R81SNbEmh4s9FNQxCWZwUiMCYRkkwOHAdRf0aMnnRiA=";
-+    hash = "sha256-MRuqq3TKcfIahtUWdhAcYhqDiGPkAjS8UTMsDE+/jGU=";
+       heirloom-devtools = callPackage ./heirloom-devtools { tinycc = tinycc-mes; };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix
+index 8485f078179c..944f11e4e639 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix
+@@ -13,13 +13,6 @@ let
+     url = "mirror://gnu/grep/grep-${version}.tar.gz";
+     sha256 = "05iayw5sfclc476vpviz67hdy03na0pz2kb5csa50232nfx34853";
    };
+-
+-  # Thanks to the live-bootstrap project!
+-  # See https://github.com/fosslinux/live-bootstrap/blob/1bc4296091c51f53a5598050c8956d16e945b0f5/sysa/grep-2.4
+-  makefile = fetchurl {
+-    url = "https://github.com/fosslinux/live-bootstrap/raw/1bc4296091c51f53a5598050c8956d16e945b0f5/sysa/grep-2.4/mk/main.mk";
+-    sha256 = "08an9ljlqry3p15w28hahm6swnd3jxizsd2188przvvsj093j91k";
+-  };
+ in
+ bash.runCommand "${pname}-${version}"
+   {
+@@ -54,7 +47,7 @@ bash.runCommand "${pname}-${version}"
+     cd grep-${version}
  
-+  tccTarget =
-+    {
-+      i686-linux = "I386";
-+      x86_64-linux = "X86_64";
-+    }
-+    .${buildPlatform.system};
+     # Configure
+-    cp ${makefile} Makefile
++    cp ${./main.mk} Makefile
+ 
+     # Build
+     make CC="tcc -B ${tinycc.libs}/lib"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/main.mk b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/main.mk
+new file mode 100644
+index 000000000000..30849303bab1
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/main.mk
+@@ -0,0 +1,39 @@
++# SPDX-FileCopyrightText: 2021 Andrius Štikonas <andrius@stikonas.eu>
++# SPDX-FileCopyrightText: 2022 Samuel Tyler <samuel@samuelt.me>
++#
++# SPDX-License-Identifier: GPL-3.0-or-later
 +
-   patches = [
--    ./ignore-duplicate-symbols.patch
--    ./ignore-static-inside-array.patch
-     ./static-link.patch
++PACKAGE=grep
++VERSION=2.4
++
++CC      = tcc
++LD      = tcc
++AR      = tcc -ar
++
++CFLAGS  = -DPACKAGE=\"$(PACKAGE)\" \
++          -DVERSION=\"$(VERSION)\" \
++          -DHAVE_DIRENT_H=1 \
++          -DHAVE_UNISTD_H=1 \
++          -DHAVE_STRERROR=1 \
++          -DSTDC_HEADERS=1
++
++.PHONY: all
++
++GREP_SRC = grep dfa kwset obstack regex stpcpy savedir getopt getopt1 search grepmat
++GREP_OBJECTS = $(addprefix src/, $(addsuffix .o, $(GREP_SRC)))
++
++all: grep egrep fgrep
++
++grep: $(GREP_OBJECTS)
++	$(CC) $(CFLAGS) $^ $(LDFLAGS) -o $@
++
++egrep: $(GREP_OBJECTS) src/egrepmat.c
++	$(CC) $(CFLAGS) $^ $(LDFLAGS) -o $@
++
++fgrep: $(GREP_OBJECTS) src/fgrepmat.c
++	$(CC) $(CFLAGS) $^ $(LDFLAGS) -o $@
++
++install: all
++	install -D grep $(DESTDIR)$(PREFIX)/bin/grep
++	install -D egrep $(DESTDIR)$(PREFIX)/bin/egrep
++	install -D fgrep $(DESTDIR)$(PREFIX)/bin/fgrep
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
+index d034ccbad4b1..c5d29cd76e5d 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
+@@ -38,6 +38,7 @@ let
+     "-DSTDC_HEADERS"
+     "-DHAVE_STRING_H"
+     "-DHAVE_STDLIB_H"
++    "-DHAVE_VPRINTF"
    ];
  
-@@ -30,7 +35,10 @@ let
-     homepage = "https://repo.or.cz/w/tinycc.git";
-     license = lib.licenses.lgpl21Only;
-     teams = [ lib.teams.minimal-bootstrap ];
--    platforms = [ "i686-linux" ];
-+    platforms = [
-+      "i686-linux"
-+      "x86_64-linux"
-+    ];
-   };
+   # Maintenance note: List of sources from Makefile.in
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/heirloom/stubs.h b/pkgs/os-specific/linux/minimal-bootstrap/heirloom/stubs.h
+index 002855eaa079..65055d690e18 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/heirloom/stubs.h
++++ b/pkgs/os-specific/linux/minimal-bootstrap/heirloom/stubs.h
+@@ -1,11 +1,11 @@
+ #include <getopt.h>
+ extern int optopt;
  
-   tinycc-musl =
-@@ -39,7 +47,7 @@ let
-         inherit pname version meta;
+-int ftruncate(int fd, int offset) {
++static int ftruncate(int fd, int offset) {
+   return -1;
+ }
  
-         nativeBuildInputs = [
--          tinycc-bootstrappable.compiler
-+          tinycc.compiler
-           gnupatch
-           gnutar
-           gzip
-@@ -52,6 +60,10 @@ let
+-int getsid (int pid) {
++static int getsid (int pid) {
+   return -1;
+ }
  
-         # Patch
-         ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
-+        replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
-+
-+        # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
-+        replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
+@@ -21,14 +21,25 @@ static int isblank(int c)
+ int lstat (char const *file_name, struct stat *statbuf);
  
-         # Configure
-         touch config.h
-@@ -62,7 +74,7 @@ let
-         ln -s ${musl}/lib/libtcc1.a ./libtcc1.a
+ #include <fcntl.h>
+-int mkstemp(char *t)
++static int mkstemp(char *t)
+ {
+   mktemp(t);
+   int fd = open(t, O_CREAT|O_RDWR|O_TRUNC, 0600);
+   return fd;
+ }
  
-         tcc \
--          -B ${tinycc-bootstrappable.libs}/lib \
-+          -B ${tinycc.libs}/lib \
-           -DC2STR \
-           -o c2str \
-           conftest.c
-@@ -71,7 +83,7 @@ let
-         tcc -v \
-           -static \
-           -o tcc-musl \
--          -D TCC_TARGET_I386=1 \
-+          -D TCC_TARGET_${tccTarget}=1 \
-           -D CONFIG_TCCDIR=\"\" \
-           -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
-           -D CONFIG_TCC_ELFINTERP=\"/musl/loader\" \
-@@ -86,8 +98,9 @@ let
-           -D TCC_MUSL=1 \
-           -D CONFIG_TCC_PREDEFS=1 \
-           -D CONFIG_TCC_SEMLOCK=0 \
-+          -D CONFIG_TCC_BACKTRACE=0 \
-           -B . \
--          -B ${tinycc-bootstrappable.libs}/lib \
-+          -B ${tinycc.libs}/lib \
-           tcc.c
-         # libtcc1.a
-         rm -f libtcc1.a
-@@ -99,7 +112,7 @@ let
-           -v \
-           -static \
-           -o tcc-musl \
--          -D TCC_TARGET_I386=1 \
-+          -D TCC_TARGET_${tccTarget}=1 \
-           -D CONFIG_TCCDIR=\"\" \
-           -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
-           -D CONFIG_TCC_ELFINTERP=\"/musl/loader\" \
-@@ -114,6 +127,7 @@ let
-           -D TCC_MUSL=1 \
-           -D CONFIG_TCC_PREDEFS=1 \
-           -D CONFIG_TCC_SEMLOCK=0 \
-+          -D CONFIG_TCC_BACKTRACE=0 \
-           -B . \
-           -B ${musl}/lib \
-           tcc.c
+-#define strncasecmp(a,b,n) strncmp(strupr(a),strupr(b),n)
++static int strncasecmp(char *a, char *b, size_t n) {
++  while (n > 0 && (*a || *b)) {
++      if (toupper(*a) < toupper(*b)) {
++          return -1;
++      }
++      if (toupper(*a) > toupper(*b)) {
++          return 1;
++      }
++      a++; b++; n--;
++  }
++  return 0;
++}
+ 
+ 
+ #define nlink_t unsigned long
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
+index d0c1e5eb6976..d1b5ddf62da0 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
+@@ -62,6 +62,10 @@ bash.runCommand "${pname}-${version}"
+     export CC="tcc -B ${tinycc.libs}/lib"
+     export AR="tcc -ar"
+     export LD=tcc
++    # With a lower max_cmd_len (which is mistakenly detected by the
++    # configure script), libtool invokes ar in append mode. This is not
++    # supported by tinycc.
++    export lt_cv_sys_max_cmd_len=32768
+     bash ./configure \
+       --prefix=$out \
+       --build=${buildPlatform.config} \
