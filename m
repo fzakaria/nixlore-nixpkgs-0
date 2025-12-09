@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.19 -> 0.2.20
-Date: Tue, 09 Dec 2025 22:08:38 +0000
-Message-ID: <469100.merged.1765318118@nixpkgs.nixlore.dev>
-In-Reply-To: <469100@nixpkgs.nixlore.dev>
-References: <469100@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hardware.opentabletdriver: Stuck on "Connecting to OpenTabletDriver Daemon" after upgrade to 25.11
+Date: Tue, 09 Dec 2025 22:09:04 +0000
+Message-ID: <469340.c3634493359@nixpkgs.nixlore.dev>
+In-Reply-To: <469340@nixpkgs.nixlore.dev>
+References: <469340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469340#issuecomment-3634493359
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a8caa6c12d9378733ffcbba2ab6238b7212013d.
+From your previous error message looks like this is https://github.com/OpenTabletDriver/OpenTabletDriver/issues/4349 or https://github.com/OpenTabletDriver/OpenTabletDriver/issues/3804.
+
+Can you try `rm /tmp/CoreFxPipe_OpenTabletDriver.Daemon` then `systemctl restart --user opentabletdriver`?
