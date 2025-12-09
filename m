@@ -1,40 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support google_weather component
-Date: Tue, 09 Dec 2025 07:35:03 +0000
-Message-ID: <469218.patch.934ca10f4ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <469218@nixpkgs.nixlore.dev>
-References: <469218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] flarum: run composer update
+Date: Tue, 09 Dec 2025 07:36:57 +0000
+Message-ID: <469219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469218/commits/934ca10f4ffbde00aafbeb7e46c7733ef6118a19
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468603.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index a4cee8911cc4..19e4da7a5cc0 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2168,7 +2168,8 @@
-       ];
-     "google_weather" =
-       ps: with ps; [
--      ]; # missing inputs: python-google-weather-api
-+        python-google-weather-api
-+      ];
-     "google_wifi" =
-       ps: with ps; [
-       ];
-@@ -7381,6 +7382,7 @@
-     "google_tasks"
-     "google_translate"
-     "google_travel_time"
-+    "google_weather"
-     "google_wifi"
-     "govee_ble"
-     "govee_light_local"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469219
+base-commit: bbd821e4cff37574311b3f37eecacbdf562aedb8
