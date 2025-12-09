@@ -1,60 +1,173 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] veikk-linux-driver-gui: modernise
-Date: Tue, 09 Dec 2025 03:32:40 +0000
-Message-ID: <469165.patch.e37d8ba012b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] cool-retro-term: migrate to pkgs/by-name
+Date: Tue, 09 Dec 2025 03:32:41 +0000
+Message-ID: <469165.patch.9ea93118de0a@nixpkgs.nixlore.dev>
 In-Reply-To: <469165@nixpkgs.nixlore.dev>
 References: <469165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/e37d8ba012b9e1952248af38010ac05a7075543d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469165/commits/9ea93118de0a583c70343c4be86fab55cec79b6f
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ve/veikk-linux-driver-gui/package.nix      | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../cool-retro-term/default.nix               | 64 -------------------
+ pkgs/by-name/co/cool-retro-term/package.nix   | 62 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 62 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/applications/terminal-emulators/cool-retro-term/default.nix
+ create mode 100644 pkgs/by-name/co/cool-retro-term/package.nix
 
-diff --git a/pkgs/by-name/ve/veikk-linux-driver-gui/package.nix b/pkgs/by-name/ve/veikk-linux-driver-gui/package.nix
-index 8e3673cabf71..2d93bbf90683 100644
---- a/pkgs/by-name/ve/veikk-linux-driver-gui/package.nix
-+++ b/pkgs/by-name/ve/veikk-linux-driver-gui/package.nix
-@@ -5,15 +5,15 @@
-   libsForQt5,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "veikk-linux-driver-gui";
-   version = "2.0";
- 
-   src = fetchFromGitHub {
-     owner = "jlam55555";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "02g1q79kwjlzg95w38a1d7nxvcry8xcsvhax2js4c7xqvzhkki5j";
-+    repo = "veikk-linux-driver-gui";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ssQ54d+4H0a0FF3BrVlHPrPd7WlBocFLep9KPtPB4Qk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,12 +30,12 @@ stdenv.mkDerivation rec {
-     cp veikk-linux-driver-gui $out/bin
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Configuration tool for the VEIKK Linux driver";
-     homepage = "https://github.com/jlam55555/veikk-linux-driver-gui/";
--    license = licenses.gpl2Only;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ nicbk ];
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.nicbk ];
-     mainProgram = "veikk-linux-driver-gui";
-   };
+diff --git a/pkgs/applications/terminal-emulators/cool-retro-term/default.nix b/pkgs/applications/terminal-emulators/cool-retro-term/default.nix
+deleted file mode 100644
+index 2e91884aa2d2..000000000000
+--- a/pkgs/applications/terminal-emulators/cool-retro-term/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  mkDerivation,
+-  qtbase,
+-  qmltermwidget,
+-  qtquickcontrols2,
+-  qtgraphicaleffects,
+-  qmake,
+-  nixosTests,
+-}:
+-
+-mkDerivation rec {
+-  version = "1.2.0";
+-  pname = "cool-retro-term";
+-
+-  src = fetchFromGitHub {
+-    owner = "Swordfish90";
+-    repo = "cool-retro-term";
+-    tag = version;
+-    hash = "sha256-PewHLVmo+RTBHIQ/y2FBkgXsIvujYd7u56JdFC10B4c=";
+-  };
+-
+-  patchPhase = ''
+-    sed -i -e '/qmltermwidget/d' cool-retro-term.pro
+-  '';
+-
+-  buildInputs = [
+-    qtbase
+-    qmltermwidget
+-    qtquickcontrols2
+-    qtgraphicaleffects
+-  ];
+-
+-  nativeBuildInputs = [ qmake ];
+-
+-  installFlags = [ "INSTALL_ROOT=$(out)" ];
+-
+-  preFixup = ''
+-    mv $out/usr/share $out/share
+-    mv $out/usr/bin $out/bin
+-    rmdir $out/usr
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    ln -s $out/bin/cool-retro-term.app/Contents/MacOS/cool-retro-term $out/bin/cool-retro-term
+-  '';
+-
+-  passthru.tests.test = nixosTests.terminal-emulators.cool-retro-term;
+-
+-  meta = {
+-    description = "Terminal emulator which mimics the old cathode display";
+-    longDescription = ''
+-      cool-retro-term is a terminal emulator which tries to mimic the look and
+-      feel of the old cathode tube screens. It has been designed to be
+-      eye-candy, customizable, and reasonably lightweight.
+-    '';
+-    homepage = "https://github.com/Swordfish90/cool-retro-term";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = with lib.platforms; linux ++ darwin;
+-    maintainers = [ ];
+-    mainProgram = "cool-retro-term";
+-  };
 -}
-+})
+diff --git a/pkgs/by-name/co/cool-retro-term/package.nix b/pkgs/by-name/co/cool-retro-term/package.nix
+new file mode 100644
+index 000000000000..233b7674108a
+--- /dev/null
++++ b/pkgs/by-name/co/cool-retro-term/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  libsForQt5,
++  nixosTests,
++}:
++
++stdenv.mkDerivation rec {
++  version = "1.2.0";
++  pname = "cool-retro-term";
++
++  src = fetchFromGitHub {
++    owner = "Swordfish90";
++    repo = "cool-retro-term";
++    tag = version;
++    hash = "sha256-PewHLVmo+RTBHIQ/y2FBkgXsIvujYd7u56JdFC10B4c=";
++  };
++
++  patchPhase = ''
++    sed -i -e '/qmltermwidget/d' cool-retro-term.pro
++  '';
++
++  buildInputs = [
++    libsForQt5.qtbase
++    libsForQt5.qmltermwidget
++    libsForQt5.qtquickcontrols2
++    libsForQt5.qtgraphicaleffects
++  ];
++
++  nativeBuildInputs = [
++    libsForQt5.qmake
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  installFlags = [ "INSTALL_ROOT=$(out)" ];
++
++  preFixup = ''
++    mv $out/usr/share $out/share
++    mv $out/usr/bin $out/bin
++    rmdir $out/usr
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    ln -s $out/bin/cool-retro-term.app/Contents/MacOS/cool-retro-term $out/bin/cool-retro-term
++  '';
++
++  passthru.tests.test = nixosTests.terminal-emulators.cool-retro-term;
++
++  meta = {
++    description = "Terminal emulator which mimics the old cathode display";
++    longDescription = ''
++      cool-retro-term is a terminal emulator which tries to mimic the look and
++      feel of the old cathode tube screens. It has been designed to be
++      eye-candy, customizable, and reasonably lightweight.
++    '';
++    homepage = "https://github.com/Swordfish90/cool-retro-term";
++    license = lib.licenses.gpl3Plus;
++    platforms = with lib.platforms; linux ++ darwin;
++    maintainers = [ ];
++    mainProgram = "cool-retro-term";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6f83727d2cb2..6f1d1d9381d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1414,8 +1414,6 @@ with pkgs;
+ 
+   ### APPLICATIONS/TERMINAL-EMULATORS
+ 
+-  cool-retro-term = libsForQt5.callPackage ../applications/terminal-emulators/cool-retro-term { };
+-
+   kitty = callPackage ../by-name/ki/kitty/package.nix {
+     inherit (darwin) autoSignDarwinBinariesHook;
+   };
