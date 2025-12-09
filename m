@@ -1,17 +1,30 @@
-From: "Faeranne" <Faeranne@users.noreply.github.com>
+From: "Suzu-lab" <Suzu-lab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: floorp
-Date: Tue, 09 Dec 2025 03:00:22 +0000
-Message-ID: <465600.c3630000955@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 04:40:50 +0000
+Message-ID: <465600.c3630279052@nixpkgs.nixlore.dev>
 In-Reply-To: <465600@nixpkgs.nixlore.dev>
 References: <465600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465600#issuecomment-3630000955
-X-GitHub-Login: Faeranne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465600#issuecomment-3630279052
+X-GitHub-Login: Suzu-lab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those recommending doing a flake update, remember that when it comes to `fetch` hashes, if it previously succeeded, it *won't* fail if the download file updates, as it won't attempt to download, instead using the previously cached version.  fixed-output derivations will use whatever is in the store under the hash if it already exists, even if it has never been used in that spot.
+Yes. I solved it temporarily by creating an overlay.
+It was a bit counterintuitive, since the package that needs to be overlayed is floorp-bin-unwrapped, and I was confused why I wasn't able to make it work with floorp or floorp-bin.
 
-As an aside, it seems that Floorp is fairly regularly replacing builds on old version releases.  12.7.0 has been replaced 3 times since release 2 weeks ago, with the newest being 3 days ago, and 12.8.0 got replaced shortly after 12.8.1 came out.  I don't think fetching from their releases is a reasonable option if it's gonna keep breaking on a whim, especially in a way that is not always intuitive.
+This is the code I used (probably good to go until they replace the build again later this week)
+```
+  nixpkgs.overlays = [
+     (final: prev: {
+    floorp-bin-unwrapped = prev.floorp-bin-unwrapped.overrideAttrs (old: {
+      src = final.fetchurl {
+        url = "https://github.com/Floorp-Projects/Floorp/releases/download/v12.7.0/floorp-linux-x86_64.tar.xz";
+        hash = "sha256-feIRCZuyB8xwUoI1FMWJQ6yupgC2aAavADQ9mrk0zMM=";
+      };
+    });
+  })
+  ];
+```
