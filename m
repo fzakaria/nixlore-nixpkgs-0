@@ -1,21 +1,19 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librepods: init at 0.1.0
-Date: Tue, 09 Dec 2025 08:51:39 +0000
-Message-ID: <466578.c3631072868@nixpkgs.nixlore.dev>
-In-Reply-To: <466578@nixpkgs.nixlore.dev>
-References: <466578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild: remove
+Date: Tue, 09 Dec 2025 09:55:59 +0000
+Message-ID: <466809.r3556479686@nixpkgs.nixlore.dev>
+In-Reply-To: <466809@nixpkgs.nixlore.dev>
+References: <466809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466578#issuecomment-3631072868
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466809#pullrequestreview-3556479686
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The upstream is kavishdevar/librepods. I don't know why cysgodi/librepods exists or why it even has 126 stars. It feels botted.
-> 
-> No mention of it in official project, https://github.com/search?q=repo%3Akavishdevar%2Flibrepods+cysgodi&type=code https://github.com/cysgodi/librepods/branches/all
+Approved.
 
-Sorry, what? I used kavishdevar/librepods.
+LGTM!
 
-edit: Oh, I see. I pasted the wrong link in the PR description. Sorry about that. Fixed. However, the PR is closed, so it does not really matter anymore. https://github.com/NixOS/nixpkgs/pull/444137 is much more advanced.
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
