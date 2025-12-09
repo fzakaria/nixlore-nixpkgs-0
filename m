@@ -1,15 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] rke2: update all packages
-Date: Tue, 09 Dec 2025 08:54:13 +0000
-Message-ID: <468795.merged.1765270453@nixpkgs.nixlore.dev>
-In-Reply-To: <468795@nixpkgs.nixlore.dev>
-References: <468795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.timetagger: 25.06.1 -> 25.12.1
+Date: Tue, 09 Dec 2025 09:02:30 +0000
+Message-ID: <469022.c3631114336@nixpkgs.nixlore.dev>
+In-Reply-To: <469022@nixpkgs.nixlore.dev>
+References: <469022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468795
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469022#issuecomment-3631114336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c8126da023399083cb80667ed30f6d82bb07b569.
+@matthiasbeyer wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
