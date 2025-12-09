@@ -1,64 +1,35 @@
-From: "MrSmoer" <MrSmoer@users.noreply.github.com>
+From: =?utf-8?q?MrSm=C3=B6r?= <66489839+MrSmoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.libdebug: init at 0.9.0
-Date: Tue, 09 Dec 2025 20:57:02 +0000
-Message-ID: <469398@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_maintainers:_add_MrSm=C3=B6r?=
+Date: Tue, 09 Dec 2025 20:57:03 +0000
+Message-ID: <469398.patch.f4ae8e467395@nixpkgs.nixlore.dev>
+In-Reply-To: <469398@nixpkgs.nixlore.dev>
+References: <469398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469398/commits/f4ae8e467395686a3bd0c1dec2c557dd48467317
 X-GitHub-Login: MrSmoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libdebug is "A Python library to debug binary executables, your own way."
-
-It is easlily scriptable, common in the CTF-community and also very handy for crude binary-patching.
-The README has a great overview:
-[https://github.com/libdebug/libdebug](https://github.com/libdebug/libdebug)
-
-I had to replace the pythonImportsCheckPhase, which is really not optimal, because during import it tries to create a history-log in `$HOME/libdebug/.cache` directory, which fails at `/homeless-shelter`.
-I could probably provide a patch to disable this feature during building (which doesn't sound like the way patches should work); I am not really sure about that.
-
-This is my first time opening a PR in nixpkgs, so I added myself to the maintainers-list.nix.
-I am not full sure on what exactly to do with the todo list down there, so any help with that would be appreciated.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469398
-base-commit: b1ada9cf306a2977d30eb836f1910fd36b0d347c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 856a3cfaa186..f8fcf86c0fce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17836,6 +17836,12 @@
+     githubId = 15896005;
+     name = "Vladyslav Burzakovskyy";
+   };
++  mrsmoer = {
++    email = "mrsmoer@protonmail.com";
++    github = "MrSmoer";
++    githubId = 66489839;
++    name = "MrSmör";
++  };
+   MrSom3body = {
+     email = "nix@sndh.dev";
+     matrix = "@mrsom3body:matrix.org";
