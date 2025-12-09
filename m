@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-simple-captcha: 0.6.2 -> 0.6.3
-Date: Tue, 09 Dec 2025 17:18:20 +0000
-Message-ID: <469355.patch.cf878db8b209@nixpkgs.nixlore.dev>
-In-Reply-To: <469355@nixpkgs.nixlore.dev>
-References: <469355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nebula: short-circuit connectivity checks
+Date: Tue, 09 Dec 2025 17:23:00 +0000
+Message-ID: <469058.rc2603602933@nixpkgs.nixlore.dev>
+In-Reply-To: <469058.patch.a4dd77bcfde7@nixpkgs.nixlore.dev>
+References: <469058@nixpkgs.nixlore.dev> <469058.patch.a4dd77bcfde7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469355/commits/cf878db8b20934b05d3ef46477cdd5fcab9f50b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469058#discussion_r2603602933
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-simple-captcha/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/nebula/reload.nix b/nixos/tests/nebula/reload.nix
+> @@ -72,7 +72,7 @@ in
+>  
+>        # Restart nebula to pick up the keys.
+>        lighthouse.systemctl("restart nebula@smoke.service")
+> -      lighthouse.succeed("ping -c5 10.0.100.1")
+> +      lighthouse.wait_until_succeeds("ping -c1 -W1 10.0.100.1")
 
-diff --git a/pkgs/development/python-modules/django-simple-captcha/default.nix b/pkgs/development/python-modules/django-simple-captcha/default.nix
-index a357a92ad576..0ca06217e42f 100644
---- a/pkgs/development/python-modules/django-simple-captcha/default.nix
-+++ b/pkgs/development/python-modules/django-simple-captcha/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-simple-captcha";
--  version = "0.6.2";
-+  version = "0.6.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mbi";
-     repo = "django-simple-captcha";
-     tag = "v${version}";
--    hash = "sha256-hOvZQCAAlMYaNpAN+junhfgWej92shto7ejhKUPqbX0=";
-+    hash = "sha256-Fee7YfIWGyKMsN7XQz10bjIhbjUYRuY7Oe4Q8n8ILz0=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+      lighthouse.wait_until_succeeds("ping -c1 -W1 10.0.100.1", timeout=10)
+```
+Probably an oversight? I don't think we need the default 900s timeout here if it was previously just 5 pings.
