@@ -1,42 +1,37 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libnet: move library to $out
-Date: Tue, 09 Dec 2025 16:31:45 +0000
-Message-ID: <469339.patch.e9d6223ec5db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sslsplit: make LIB*_BASE point to dev output
+Date: Tue, 09 Dec 2025 16:31:46 +0000
+Message-ID: <469339.patch.3d6f8e280110@nixpkgs.nixlore.dev>
 In-Reply-To: <469339@nixpkgs.nixlore.dev>
 References: <469339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469339/commits/e9d6223ec5dba5c651daee589af29cdf133bbcd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469339/commits/3d6f8e280110a2dd166991135827991c9f97a3d1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libnet/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ss/sslsplit/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libnet/package.nix b/pkgs/by-name/li/libnet/package.nix
-index c6d9ba2a8929..a152d0823744 100644
---- a/pkgs/by-name/li/libnet/package.nix
-+++ b/pkgs/by-name/li/libnet/package.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/ss/sslsplit/package.nix b/pkgs/by-name/ss/sslsplit/package.nix
+index 73ba386ae1cb..96101e75313e 100644
+--- a/pkgs/by-name/ss/sslsplit/package.nix
++++ b/pkgs/by-name/ss/sslsplit/package.nix
+@@ -39,10 +39,10 @@ stdenv.mkDerivation rec {
  
-   outputs = [
-     "out"
--    "lib"
-+    "dev"
+   makeFlags = [
+     "PREFIX=$(out)"
+-    "OPENSSL_BASE=${openssl.dev}"
+-    "LIBEVENT_BASE=${libevent.dev}"
+-    "LIBPCAP_BASE=${libpcap}"
+-    "LIBNET_BASE=${libnet}"
++    "OPENSSL_BASE=${lib.getDev openssl}"
++    "LIBEVENT_BASE=${lib.getDev libevent}"
++    "LIBPCAP_BASE=${lib.getDev libpcap}"
++    "LIBNET_BASE=${lib.getDev libnet}"
    ];
  
-   nativeBuildInputs = [
-@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = "./autogen.sh";
- 
-+  preFixup = ''
-+    moveToOutput bin/libnet-config "$dev"
-+  '';
-+
    meta = with lib; {
-     homepage = "https://github.com/sam-github/libnet";
-     description = "Portable framework for low-level network packet construction";
