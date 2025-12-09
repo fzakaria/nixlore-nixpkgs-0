@@ -1,17 +1,27 @@
-From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ratarmountcore: 1.1.2 -> 1.2.0; ratarmount: 1.1.2 -> 1.2.0
-Date: Mon, 08 Dec 2025 20:42:00 +0000
-Message-ID: <459393.r3553970572@nixpkgs.nixlore.dev>
-In-Reply-To: <459393@nixpkgs.nixlore.dev>
-References: <459393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
+Date: Tue, 09 Dec 2025 07:19:39 +0000
+Message-ID: <459254.rc2601400264@nixpkgs.nixlore.dev>
+In-Reply-To: <459254.rc2574324312@nixpkgs.nixlore.dev>
+References: <459254@nixpkgs.nixlore.dev> <459254.rc2574324312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459393#pullrequestreview-3553970572
-X-GitHub-Login: mxmlnkn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2601400264
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+> @@ -11,12 +11,11 @@ let
+> [...]
+> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
+> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
+> -      composerStrictValidation ? finalAttrs.composerStrictValidation or true,
+> +      composerLock ? null,
+> +      composerNoDev ? true,
+> +      composerNoPlugins ? true,
+> +      composerNoScripts ? true,
+> +      composerStrictValidation ? true,
 
-Reviewed-by: mxmlnkn <mxmlnkn@users.noreply.github.com>
+I undo the changes, please feel free to review this thing again.
