@@ -1,59 +1,51 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_akkoma:_3.15.2_=E2=86=92_3.17.0?=
-Date: Tue, 09 Dec 2025 13:56:58 +0000
-Message-ID: <469295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] akkoma: 3.15.2 -> 3.17.0
+Date: Tue, 09 Dec 2025 13:56:59 +0000
+Message-ID: <469295.patch.3315ef205dfa@nixpkgs.nixlore.dev>
+In-Reply-To: <469295@nixpkgs.nixlore.dev>
+References: <469295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469295/commits/3315ef205dfa8a173e90227bebcc89b7e47ba8de
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New upstream releases for akkoma and its frontends.
-
-Fetching archives from the upstream Gitea instance at https://akkoma.dev/ consistently results in HTTP 500 errors for the initial fetch attempts for every new release and then appears to resolve itself after a few days. Upstream has been reluctant to investigate as nixpkgs appears to be the only user, and this behaviour makes package updates tedious. Therefore pass `forceFetchGit = true` to `fetchFromGitea`.
-
-Reliance on `yarnConfigHook` leads to compilation of `node-sass` during `configurePhase` for `akkoma-admin-fe`. I’d prefer to keep the package simple, but if anybody objects I can re‐implement the workaround for `yarn-berry`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ak/akkoma/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469295
-base-commit: ae1f31e6108144e6fc643b56943a2b75e3573902
+diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
+index 24b91973a4ed..02f4e56fcd2c 100644
+--- a/pkgs/by-name/ak/akkoma/package.nix
++++ b/pkgs/by-name/ak/akkoma/package.nix
+@@ -10,14 +10,17 @@
+ 
+ beamPackages.mixRelease rec {
+   pname = "akkoma";
+-  version = "3.15.2";
++  version = "3.17.0";
+ 
+   src = fetchFromGitea {
+     domain = "akkoma.dev";
+     owner = "AkkomaGang";
+     repo = "akkoma";
+     tag = "v${version}";
+-    hash = "sha256-GW86OyO/XPIrCS+cPKQ8LG8PdhhfA2rNH1FXFiuL6vM=";
++    hash = "sha256-RXKqeaS+cvOGQNMU/g2lbAk/V1JbkU2XXqITqv1U/wU=";
++
++    # upstream repository archive fetching is broken
++    forceFetchGit = true;
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -36,7 +39,7 @@ beamPackages.mixRelease rec {
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-ygRj0s9J2/nBXR5s9CE7eMRBxsRhKlV/IZrkwPpco14=";
++    hash = "sha256-DqSeMjom9UjgGjjfJomWCr7jQhXEkqVrDCvW3+pDtcQ=";
+ 
+     postInstall = ''
+       substituteInPlace "$out/http_signatures/mix.exs" \
