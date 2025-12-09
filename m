@@ -1,28 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremotesf: 2.9.0 -> 2.9.1
-Date: Tue, 09 Dec 2025 08:28:21 +0000
-Message-ID: <469157.c3630980857@nixpkgs.nixlore.dev>
-In-Reply-To: <469157@nixpkgs.nixlore.dev>
-References: <469157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalapack: fix build with gcc15
+Date: Tue, 09 Dec 2025 08:32:28 +0000
+Message-ID: <469221.c3631000020@nixpkgs.nixlore.dev>
+In-Reply-To: <469221@nixpkgs.nixlore.dev>
+References: <469221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469157#issuecomment-3630980857
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469221#issuecomment-3631000020
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sochotnicky wants to merge this PR.
+Pushed without changes to recheck ofborg failure:
+https://logs.ofborg.org/?key=nixos/nixpkgs.469221&attempt_id=5627114e-88eb-454b-8505-00b1514e3f73
+```text
+unpacking source archive /nix/store/cd25j8i7484j515jjg5fi9kkbhmlkqvc-source
+error: Nix daemon disconnected unexpectedly (maybe it crashed?)
+```
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: sochotnicky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sochotnicky is a maintainer of all touched packages.
+---
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Push resolved it, but it probably won't build on current `staging` because of hash mismatch in `ucx`: https://github.com/NixOS/nixpkgs/pull/465698#issuecomment-3631194926
