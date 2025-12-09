@@ -1,74 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/diod: use upstream systemd unit
-Date: Tue, 09 Dec 2025 20:06:31 +0000
-Message-ID: <469384.patch.bc3fc179515a@nixpkgs.nixlore.dev>
-In-Reply-To: <469384@nixpkgs.nixlore.dev>
-References: <469384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Emanuele 'Lele' Calo to maintainer list
+Date: Tue, 09 Dec 2025 20:11:19 +0000
+Message-ID: <469131.c3634070560@nixpkgs.nixlore.dev>
+In-Reply-To: <469131@nixpkgs.nixlore.dev>
+References: <469131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469384/commits/bc3fc179515a5ae27e69768c16415a7a5bbc8ba8
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469131#issuecomment-3634070560
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/network-filesystems/diod.nix     | 39 ++++++++-----------
- 1 file changed, 17 insertions(+), 22 deletions(-)
-
-diff --git a/nixos/modules/services/network-filesystems/diod.nix b/nixos/modules/services/network-filesystems/diod.nix
-index 8ad0d6e53893..efc870ee29c5 100644
---- a/nixos/modules/services/network-filesystems/diod.nix
-+++ b/nixos/modules/services/network-filesystems/diod.nix
-@@ -9,20 +9,6 @@ let
- 
-   diodBool = b: if b then "1" else "0";
- 
--  diodConfig = pkgs.writeText "diod.conf" ''
--    allsquash = ${diodBool cfg.allsquash}
--    auth_required = ${diodBool cfg.authRequired}
--    exportall = ${diodBool cfg.exportall}
--    exportopts = "${lib.concatStringsSep "," cfg.exportopts}"
--    exports = { ${lib.concatStringsSep ", " (map (s: ''"${s}"'') cfg.exports)} }
--    listen = { ${lib.concatStringsSep ", " (map (s: ''"${s}"'') cfg.listen)} }
--    logdest = "${cfg.logdest}"
--    nwthreads = ${toString cfg.nwthreads}
--    squashuser = "${cfg.squashuser}"
--    statfs_passthru = ${diodBool cfg.statfsPassthru}
--    userdb = ${diodBool cfg.userdb}
--    ${cfg.extraConfig}
--  '';
- in
- {
-   options = {
-@@ -150,13 +136,22 @@ in
-   config = lib.mkIf config.services.diod.enable {
-     environment.systemPackages = [ pkgs.diod ];
- 
--    systemd.services.diod = {
--      description = "diod 9P file server";
--      wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
--      serviceConfig = {
--        ExecStart = "${pkgs.diod}/sbin/diod -f -c ${diodConfig}";
--      };
--    };
-+    environment.etc."diod.conf".text = ''
-+      allsquash = ${diodBool cfg.allsquash}
-+      auth_required = ${diodBool cfg.authRequired}
-+      exportall = ${diodBool cfg.exportall}
-+      exportopts = "${lib.concatStringsSep "," cfg.exportopts}"
-+      exports = { ${lib.concatStringsSep ", " (map (s: ''"${s}"'') cfg.exports)} }
-+      listen = { ${lib.concatStringsSep ", " (map (s: ''"${s}"'') cfg.listen)} }
-+      logdest = "${cfg.logdest}"
-+      nwthreads = ${toString cfg.nwthreads}
-+      squashuser = "${cfg.squashuser}"
-+      statfs_passthru = ${diodBool cfg.statfsPassthru}
-+      userdb = ${diodBool cfg.userdb}
-+      ${cfg.extraConfig}
-+    '';
-+
-+    systemd.packages = [ pkgs.diod ];
-+    systemd.services.diod.wantedBy = [ "multi-user.target" ];
-   };
- }
+I meant that a Nixpkgs maintainer entry is usually for maintainers of packages in Nixpkgs. You're maintaining an external flake, so there's no point in adding your maintainer entry here if you're not adding that package to Nixpkgs.
