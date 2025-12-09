@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "loispostula" <loispostula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
-Date: Tue, 09 Dec 2025 06:19:34 +0000
-Message-ID: <468536.c3630541202@nixpkgs.nixlore.dev>
-In-Reply-To: <468536@nixpkgs.nixlore.dev>
-References: <468536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 1.12.0 -> 1.14.2
+Date: Tue, 09 Dec 2025 07:30:09 +0000
+Message-ID: <468259.r3555891306@nixpkgs.nixlore.dev>
+In-Reply-To: <468259@nixpkgs.nixlore.dev>
+References: <468259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#issuecomment-3630541202
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468259#pullrequestreview-3555891306
+X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think multiarch fhsenvs are really supported on aarch64.
+Approved.
+
+Reviewed-by: loispostula <loispostula@users.noreply.github.com>
