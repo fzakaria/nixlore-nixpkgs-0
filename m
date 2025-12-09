@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-9 -> 7.1.2-10
-Date: Tue, 09 Dec 2025 16:40:29 +0000
-Message-ID: <469162.merged.1765298429@nixpkgs.nixlore.dev>
-In-Reply-To: <469162@nixpkgs.nixlore.dev>
-References: <469162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] imagemagick: 7.1.2-9 -> 7.1.2-10
+Date: Tue, 09 Dec 2025 16:41:05 +0000
+Message-ID: <469342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469162
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4f0f473252277d008ebe77ba5cd5b3aef1ea3add.
+Bot-based backport to `staging-25.05`, triggered by a label in #469162.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469342
+base-commit: ee744bd3fd643c2a4bd41aacca95b24fecf29d4f
