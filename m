@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scalapack: fix build with gcc15
-Date: Tue, 09 Dec 2025 08:20:59 +0000
-Message-ID: <469221.closed.1765268459@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 08:21:00 +0000
+Message-ID: <469221.reopened.1765268460@nixpkgs.nixlore.dev>
 In-Reply-To: <469221@nixpkgs.nixlore.dev>
 References: <469221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
