@@ -1,22 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "monke0192" <monke0192@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Tue, 09 Dec 2025 19:32:27 +0000
-Message-ID: <468378.rc2604061613@nixpkgs.nixlore.dev>
-In-Reply-To: <468378.rc2595362700@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev> <468378.rc2595362700@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
+Date: Tue, 09 Dec 2025 20:17:19 +0000
+Message-ID: <468536.c3634095881@nixpkgs.nixlore.dev>
+In-Reply-To: <468536@nixpkgs.nixlore.dev>
+References: <468536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2604061613
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#issuecomment-3634095881
+X-GitHub-Login: monke0192
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-> @@ -21,6 +21,7 @@ let
->          deprecated
->          redistributable
->          ;
-> +      type = "simple";
-
-Moved to `licenseType`
+Yeah, I tried that the other day and it allowed me to compile bazel packages again.
