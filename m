@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.pkgs-lib: expose the tests included in it
-Date: Tue, 09 Dec 2025 08:40:28 +0000
-Message-ID: <468941.c3631034247@nixpkgs.nixlore.dev>
-In-Reply-To: <468941@nixpkgs.nixlore.dev>
-References: <468941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-25 -> GE-Proton10-26
+Date: Tue, 09 Dec 2025 08:41:05 +0000
+Message-ID: <468849.merged.1765269665@nixpkgs.nixlore.dev>
+In-Reply-To: <468849@nixpkgs.nixlore.dev>
+References: <468849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468941#issuecomment-3631034247
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468849
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a fix for it in #469232
+Merged into master as 3ecc5f60bdfd96a568ae577e839e1a10fe4f5c64.
