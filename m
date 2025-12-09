@@ -1,19 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.timetagger: 25.06.1 -> 25.12.1
-Date: Tue, 09 Dec 2025 08:34:09 +0000
-Message-ID: <469022.r3556107243@nixpkgs.nixlore.dev>
-In-Reply-To: <469022@nixpkgs.nixlore.dev>
-References: <469022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: do not install .bat files, even on WSL
+Date: Tue, 09 Dec 2025 08:37:14 +0000
+Message-ID: <468779.c3631023499@nixpkgs.nixlore.dev>
+In-Reply-To: <468779@nixpkgs.nixlore.dev>
+References: <468779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469022#pullrequestreview-3556107243
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468779#issuecomment-3631023499
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Yeah, the rationale looks sound. Let's make a note in the nixpkgs release notes, then do it.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@philiptaron oh gosh I'm so sorry! There are two `build-support/php:` tabs right next to each other and I confused the two. My rationale applied to #468779 :facepalm: 
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I think the problem we try to solve her is also solved by https://github.com/NixOS/nixpkgs/pull/459254, no?
+There's explicitly no autoloader and bin code in the vendor dir with this change.
