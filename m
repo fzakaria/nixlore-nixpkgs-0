@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.133 -> 1.0.138
-Date: Tue, 09 Dec 2025 19:12:40 +0000
-Message-ID: <469368.merged.1765307560@nixpkgs.nixlore.dev>
-In-Reply-To: <469368@nixpkgs.nixlore.dev>
-References: <469368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] izrss: 0.2.0 -> 0.3.0
+Date: Tue, 09 Dec 2025 19:15:06 +0000
+Message-ID: <469075.r3559266614@nixpkgs.nixlore.dev>
+In-Reply-To: <469075@nixpkgs.nixlore.dev>
+References: <469075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469368
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469075#pullrequestreview-3559266614
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 009f8ff206e60a8c00d0119b9675ed64a6228a1f.
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
