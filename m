@@ -1,55 +1,96 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] docker_29: init at 29.1.2, docker_28: 28.5.1 -> 28.5.2
-Date: Tue, 09 Dec 2025 12:00:00 +0000
-Message-ID: <469266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docker_29: init at 29.1.2
+Date: Tue, 09 Dec 2025 12:00:01 +0000
+Message-ID: <469266.patch.c065a222bc38@nixpkgs.nixlore.dev>
+In-Reply-To: <469266@nixpkgs.nixlore.dev>
+References: <469266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469266/commits/c065a222bc3896cb84f8094281c36a9d19175635
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #469004, without changing the default docker version to `docker_29`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit e450bcf54075cf259a63f6b4b3e1a6ee06d0fcbd)
 ---
+ .../virtualization/docker/default.nix         | 27 +++++++++++++++++--
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 26 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469266
-base-commit: c1834090e9fa5e21a6bc64988c7b955c5dd402b2
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 8f46a0930a58..423b219e978e 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -39,6 +39,7 @@ let
+       docker-sbom,
+       docker-init,
+       iptables,
++      nftables,
+       e2fsprogs,
+       xz,
+       util-linuxMinimal,
+@@ -164,6 +165,7 @@ let
+           buildInputs = [
+             sqlite
+           ]
++          ++ lib.optionals (lib.versionAtLeast version "29.0.0") [ nftables ]
+           ++ lib.optionals withLvm [ lvm2 ]
+           ++ lib.optionals withBtrfs [ btrfs-progs ]
+           ++ lib.optionals withSystemd [ systemd ]
+@@ -191,7 +193,10 @@ let
+           );
+ 
+           postPatch = ''
+-            patchShebangs hack/make.sh hack/make/ hack/with-go-mod.sh
++            patchShebangs hack/make.sh hack/make/
++          ''
++          + lib.optionalString (lib.versionOlder version "29.0.0") ''
++            patchShebangs hack/with-go-mod.sh
+           '';
+ 
+           buildPhase = ''
+@@ -217,7 +222,7 @@ let
+               --prefix PATH : "$out/libexec/docker:$extraPath"
+ 
+             ln -s ${docker-containerd}/bin/containerd $out/libexec/docker/containerd
+-            ln -s ${docker-containerd}/bin/containerd-shim $out/libexec/docker/containerd-shim
++            ln -s ${docker-containerd}/bin/containerd-shim${lib.optionalString (lib.versionAtLeast version "29.0.0") ''-runc-v2''} $out/libexec/docker/containerd-shim${lib.optionalString (lib.versionAtLeast version "29.0.0") ''-runc-v2''}
+             ln -s ${docker-runc}/bin/runc $out/libexec/docker/runc
+             ln -s ${docker-tini}/bin/tini-static $out/libexec/docker/docker-init
+ 
+@@ -425,4 +430,22 @@ in
+       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
+     };
+ 
++  docker_29 =
++    let
++      version = "29.1.2";
++    in
++    callPackage dockerGen {
++      inherit version;
++      cliRev = "v${version}";
++      cliHash = "sha256-dmoCHxXOYalJCaqq32MdsAEJ+xq0aH/8fOpJHVnBxxU=";
++      mobyRev = "docker-v${version}";
++      mobyHash = "sha256-SRMaPAdg2nlWuKKQILZEGHZO6TGLh2Ci1UIWqcyo6IM=";
++      runcRev = "v1.3.4";
++      runcHash = "sha256-1IfY08sBoDpbLrwz1AKBRSTuCZyOgQzYPHTDUI6fOZ8=";
++      containerdRev = "v2.2.0";
++      containerdHash = "sha256-LXBGA03FTrrbxlH+DxPBFtp3/AYQf096YE2rpe6A+WM=";
++      tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
++      tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
++    };
++
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef6180d6249c..2e04486c894d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10773,6 +10773,7 @@ with pkgs;
+   inherit (callPackage ../applications/virtualization/docker { })
+     docker_25
+     docker_28
++    docker_29
+     ;
+ 
+   docker = docker_28;
