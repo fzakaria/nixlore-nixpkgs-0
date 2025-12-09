@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] nps: 0.2.9 -> 0.2.12; add mdaniels5757 as co-maintainer; set updateScript
-Date: Tue, 09 Dec 2025 16:11:48 +0000
-Message-ID: <469328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nps: add mdaniels5757 as co-maintainer
+Date: Tue, 09 Dec 2025 16:11:49 +0000
+Message-ID: <469328.patch.3f2cfaf8b66b@nixpkgs.nixlore.dev>
+In-Reply-To: <469328@nixpkgs.nixlore.dev>
+References: <469328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469328/commits/3f2cfaf8b66b0ec97828954b15c6285b07ae7861
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468748.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ed4ff714ad78dd2a41402e944d5b45e09cf0a973)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469328
-base-commit: 7f107864fdf6be6528e54a76940096d26e1b5185
+ pkgs/by-name/np/nps/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/np/nps/package.nix b/pkgs/by-name/np/nps/package.nix
+index 6b8b7f0a3579..60d1a09a52fd 100644
+--- a/pkgs/by-name/np/nps/package.nix
++++ b/pkgs/by-name/np/nps/package.nix
+@@ -38,7 +38,10 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/OleMussmann/nps";
+     license = lib.licenses.mit;
+     mainProgram = "nps";
+-    maintainers = with lib.maintainers; [ olemussmann ];
++    maintainers = with lib.maintainers; [
++      mdaniels5757
++      olemussmann
++    ];
+     platforms = lib.platforms.all;
+   };
+ }
