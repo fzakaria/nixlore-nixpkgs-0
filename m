@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnugrep: fix cygwin build
-Date: Tue, 09 Dec 2025 05:19:25 +0000
-Message-ID: <469010.merged.1765257565@nixpkgs.nixlore.dev>
-In-Reply-To: <469010@nixpkgs.nixlore.dev>
-References: <469010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ospd-openvas: 22.9.0 -> 22.9.1
+Date: Tue, 09 Dec 2025 05:20:31 +0000
+Message-ID: <468762.r3555506224@nixpkgs.nixlore.dev>
+In-Reply-To: <468762@nixpkgs.nixlore.dev>
+References: <468762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469010
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468762#pullrequestreview-3555506224
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 19ad8fc90a84376743e76884dc4bb89e80665ed7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
