@@ -1,11 +1,11 @@
-From: "djds" <djds@users.noreply.github.com>
+From: "LeoWehrle" <LeoWehrle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/auditd: line 2 of filter.conf exceeds 160 column hard limit
-Date: Tue, 09 Dec 2025 00:07:45 +0000
-Message-ID: <469127@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_basalt_0.9.0_=E2=86=92_0.11.1?=
+Date: Tue, 09 Dec 2025 00:08:19 +0000
+Message-ID: <469128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469127
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469128
+X-GitHub-Login: LeoWehrle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,43 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 - Unstable (26.05)
 
-### Describe the bug
+### Package name
 
-Line 2 of `/etc/audit/plugins.d/filter.conf` exceeds the hardcoded limit of 160 columns due to the absolute path in the Nix store.
+basalt
 
-https://github.com/NixOS/nixpkgs/blob/f61125a668a320878494449750330ca58b78c557/nixos/modules/security/auditd.nix#L166
+### Upstream version
 
-### Steps to reproduce
+0.11.1
 
-```
-Dec 05 14:49:19 ${hostname} systemd[1]: Starting Security Audit Logging Service...
-Dec 05 14:49:20 ${hostname} auditd[1680]: Skipping line 2 in filter.conf: too long
-Dec 05 14:49:20 ${hostname} auditd[1680]: No plugins found, not dispatching events
-Dec 05 14:49:20 ${hostname} auditd[1680]: Init complete, auditd 4.1.3 listening for events (startup state nochange)
-```
+### Nixpkgs version
 
-```sh
-awk 'NR==2 {print NR, $0}' /etc/audit/plugins.d/filter.conf
-2 args = allowlist /etc/audit/audisp-filter.conf /nix/store/8xqp548q4a2gqyf5xkmv5023blyd3wxz-audit-4.1.2-unstable-2025-09-06-bin/bin/audisp-syslog LOG_USER LOG_INFO interpret
-```
+0.9.0
 
-```man
-AUDITD.CONF(5)                              System Administration Utilities                             AUDITD.CONF(5)
+### Changelog
 
-NAME
-       auditd.conf - audit daemon configuration file
+https://github.com/erikjuhani/basalt/releases/tag/basalt%2Fv0.11.1
 
-DESCRIPTION
-       The  file  /etc/audit/auditd.conf  contains  configuration  information specific to the audit daemon. Each line
-       should contain one configuration keyword, an equal sign, and then followed by appropriate configuration  infor‐
-       mation.  All option names and values are case insensitive. The keywords recognized are listed and described be‐
-       low. Each line should be limited to 160 characters or the line will be skipped. You may  add  comments  to  the
-       file by starting the line with a '#' character.
-```
+### Additional context
 
-### Expected behaviour
+_No response_
 
-Default `filter.conf` works with Linux `auditd`
+### Notify maintainers
+
+@faukah 
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/469127
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/469128
