@@ -1,23 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon: use more `finalPackage`
-Date: Tue, 09 Dec 2025 14:35:25 +0000
-Message-ID: <469303.rc2602940820@nixpkgs.nixlore.dev>
-In-Reply-To: <469303.rc2602932837@nixpkgs.nixlore.dev>
-References: <469303@nixpkgs.nixlore.dev> <469303.rc2602932837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.image-occlusion-enhanced: init at version 1.4.0
+Date: Tue, 09 Dec 2025 14:37:23 +0000
+Message-ID: <469111.c3632593370@nixpkgs.nixlore.dev>
+In-Reply-To: <469111@nixpkgs.nixlore.dev>
+References: <469111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469303#discussion_r2602940820
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469111#issuecomment-3632593370
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-> @@ -183,7 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    # tests are run here in package tests, rather than enabling doCheck by
->    # default, to reduce the number of required dependencies.
-> -  passthru.tests.test = (muon.overrideAttrs { pname = "muon-tests"; }).override {
-> +  passthru.tests.test = (finalAttrs.finalPackage.overrideAttrs { pname = "muon-tests"; }).override {
-
-is this an undesirable feature btw?
+Just ran `nix fmt`. Everything should be fine now.
