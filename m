@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_webkitgtk=5F6=5F0:_2.5?= =?utf-8?q?0.2_=E2=86=92_2.50.3?=
-Date: Tue, 09 Dec 2025 15:08:14 +0000
-Message-ID: <468646.merged.1765292894@nixpkgs.nixlore.dev>
-In-Reply-To: <468646@nixpkgs.nixlore.dev>
-References: <468646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: move out of ocamlPackages
+Date: Tue, 09 Dec 2025 15:21:35 +0000
+Message-ID: <468883.rc2603122006@nixpkgs.nixlore.dev>
+In-Reply-To: <468883.patch.72b918494c69@nixpkgs.nixlore.dev>
+References: <468883@nixpkgs.nixlore.dev> <468883.patch.72b918494c69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468646
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468883#discussion_r2603122006
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9adea044bcedaf08cf2c8d7ee575ffbfb839618e.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1898,7 +1898,13 @@ with pkgs;
+>  
+>    inherit (ocamlPackages) dot-merlin-reader;
+>  
+> -  inherit (ocamlPackages) dune_2 dune_3 dune-release;
+> +  inherit (ocamlPackages) dune-release;
+
+could we also alias `dune` in `ocamlPackages`?
