@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 1.8.0 -> 1.9.0
-Date: Tue, 09 Dec 2025 15:58:01 +0000
-Message-ID: <469316.r3558264782@nixpkgs.nixlore.dev>
-In-Reply-To: <469316@nixpkgs.nixlore.dev>
-References: <469316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] letterpress: drop maintainership
+Date: Tue, 09 Dec 2025 16:00:15 +0000
+Message-ID: <469306.merged.1765296015@nixpkgs.nixlore.dev>
+In-Reply-To: <469306@nixpkgs.nixlore.dev>
+References: <469306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469316#pullrequestreview-3558264782
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469306
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Merged into master as 2ea1de4b90a9fdfa7b8e2845067972a48956df11.
