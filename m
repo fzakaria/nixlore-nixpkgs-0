@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] readest: 0.9.94 -> 0.9.95
-Date: Tue, 09 Dec 2025 18:48:12 +0000
-Message-ID: <469297.c3633758880@nixpkgs.nixlore.dev>
-In-Reply-To: <469297@nixpkgs.nixlore.dev>
-References: <469297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: reconfigure build system
+Date: Tue, 09 Dec 2025 18:48:13 +0000
+Message-ID: <469356.c3633759065@nixpkgs.nixlore.dev>
+In-Reply-To: <469356@nixpkgs.nixlore.dev>
+References: <469356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469297#issuecomment-3633758880
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469356#issuecomment-3633759065
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Yes that is true. There would be slightly more work checking autoconf versions and updating for each new GCC release. I know GCC14 needs autoconf269 but I haven't checked any other GCC release.
