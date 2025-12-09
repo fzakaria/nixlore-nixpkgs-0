@@ -1,15 +1,22 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.51.0 -> 4.53.0
-Date: Tue, 09 Dec 2025 19:29:07 +0000
-Message-ID: <468546.c3633928976@nixpkgs.nixlore.dev>
-In-Reply-To: <468546@nixpkgs.nixlore.dev>
-References: <468546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Tue, 09 Dec 2025 19:32:27 +0000
+Message-ID: <468378.rc2604061613@nixpkgs.nixlore.dev>
+In-Reply-To: <468378.rc2595362700@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev> <468378.rc2595362700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468546#issuecomment-3633928976
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2604061613
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-huhh odd, this seems to be a hydra issue..
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -21,6 +21,7 @@ let
+>          deprecated
+>          redistributable
+>          ;
+> +      type = "simple";
+
+Moved to `licenseType`
