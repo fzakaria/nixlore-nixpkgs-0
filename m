@@ -1,38 +1,40 @@
 From: "Summer Tea" <zestypurple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] rust-script: add updateScript
-Date: Tue, 09 Dec 2025 23:23:31 +0000
-Message-ID: <469442.patch.98590a54bd51@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] rust-script: add versionCheckHook
+Date: Tue, 09 Dec 2025 23:23:32 +0000
+Message-ID: <469442.patch.83b8cb602aae@nixpkgs.nixlore.dev>
 In-Reply-To: <469442@nixpkgs.nixlore.dev>
 References: <469442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469442/commits/98590a54bd511a70f73a0c8e6f9f5666629a0674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469442/commits/83b8cb602aae0ffd00c549bae7c9b0d20992d7e2
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rust-script/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ru/rust-script/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ru/rust-script/package.nix b/pkgs/by-name/ru/rust-script/package.nix
-index 735318d61908..4e3009708e9d 100644
+index 4e3009708e9d..3e4840439fae 100644
 --- a/pkgs/by-name/ru/rust-script/package.nix
 +++ b/pkgs/by-name/ru/rust-script/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
    pkgs,
-+  nix-update-script,
+   nix-update-script,
++  versionCheckHook,
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -25,6 +26,8 @@ rustPlatform.buildRustPackage rec {
-       --prefix PATH : ${lib.makeBinPath [ pkgs.cargo ]}
-   '';
+@@ -28,6 +29,10 @@ rustPlatform.buildRustPackage rec {
  
-+  passthru.updateScript = nix-update-script { };
+   passthru.updateScript = nix-update-script { };
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
 +
    # tests require network access
    doCheck = false;
