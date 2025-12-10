@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] nps: 0.2.9 -> 0.2.12; add mdaniels5757 as co-maintainer; set updateScript
-Date: Wed, 10 Dec 2025 00:40:23 +0000
-Message-ID: <469327.c3634872771@nixpkgs.nixlore.dev>
-In-Reply-To: <469327@nixpkgs.nixlore.dev>
-References: <469327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] nps: 0.2.9 -> 0.2.12; add mdaniels5757 as co-maintainer; set updateScript
+Date: Wed, 10 Dec 2025 00:41:35 +0000
+Message-ID: <469328.c3634875156@nixpkgs.nixlore.dev>
+In-Reply-To: <469328@nixpkgs.nixlore.dev>
+References: <469328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469327#issuecomment-3634872771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469328#issuecomment-3634875156
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,140 +16,78 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 469327`
-Commit: [`35c3b2bf587f6667c21c54c29fdea378974ae742`](https://github.com/NixOS/nixpkgs/commit/35c3b2bf587f6667c21c54c29fdea378974ae742) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35c3b2bf587f6667c21c54c29fdea378974ae742..pull/469327/head))
-Merge: [`f9846c7e31da6677371e6e479511524f83006b30`](https://github.com/NixOS/nixpkgs/commit/f9846c7e31da6677371e6e479511524f83006b30)
+Command: `nixpkgs-review pr 469328`
+Commit: [`5770084e5c9e082d11287a0adec4c82a55c583ba`](https://github.com/NixOS/nixpkgs/commit/5770084e5c9e082d11287a0adec4c82a55c583ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5770084e5c9e082d11287a0adec4c82a55c583ba..pull/469328/head))
+Merge: [`b034f3419aa0e78b3d3b5e023d7fb143b7de27d7`](https://github.com/NixOS/nixpkgs/commit/b034f3419aa0e78b3d3b5e023d7fb143b7de27d7)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20083016647
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20083020183
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-469328-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/wwns2hdxcmvniqgqqlwkny4mcfvy9xxg-nps-0.2.12
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-469328-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/0yrr3qr92cbhzg84rwqrdgzprwgrl218-nps-0.2.12
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-469328-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/af1bmx2q5a0r3gvs78gwz4xs57346d32-nps-0.2.12
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-469328-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/ih19zs2qzc8334qb47l3gz423gl8rw68-nps-0.2.12
+```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - nps
-
----
-
-Error logs: `x86_64-linux`
-
-nps
-<pre>Finished cargoSetupPostUnpackHook
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Executing cargoSetupPostPatchHook
-Validating consistency between /build/source/Cargo.lock and /build/nps-0.2.12-vendor/Cargo.lock
-Finished cargoSetupPostPatchHook
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing cargoBuildHook
-cargoBuildHook flags: -j 4 --target x86_64-unknown-linux-gnu --offline --profile release
-error: rustc 1.86.0 is not supported by the following package:
-  home@0.5.12 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - nps
-
----
-
-Error logs: `aarch64-linux`
-
-nps
-<pre>Finished cargoSetupPostUnpackHook
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Executing cargoSetupPostPatchHook
-Validating consistency between /build/source/Cargo.lock and /build/nps-0.2.12-vendor/Cargo.lock
-Finished cargoSetupPostPatchHook
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing cargoBuildHook
-cargoBuildHook flags: -j 4 --target aarch64-unknown-linux-gnu --offline --profile release
-error: rustc 1.86.0 is not supported by the following package:
-  home@0.5.12 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - nps
-
----
-
-Error logs: `x86_64-darwin`
-
-nps
-<pre>source root is source
-Executing cargoSetupPostUnpackHook
-Finished cargoSetupPostUnpackHook
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Executing cargoSetupPostPatchHook
-Validating consistency between /nix/build/nix-4678-1528703410/source/Cargo.lock and /nix/build/nix-4678-1528703410/nps-0.2.12-vendor/Cargo.lock
-Finished cargoSetupPostPatchHook
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing cargoBuildHook
-cargoBuildHook flags: -j 3 --target x86_64-apple-darwin --offline --profile release
-error: rustc 1.86.0 is not supported by the following package:
-  home@0.5.12 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - nps
-
----
-
-Error logs: `aarch64-darwin`
-
-nps
-<pre>Finished cargoSetupPostUnpackHook
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Executing cargoSetupPostPatchHook
-Validating consistency between /nix/build/nix-5900-1818892029/source/Cargo.lock and /nix/build/nix-5900-1818892029/nps-0.2.12-vendor/Cargo.lock
-Finished cargoSetupPostPatchHook
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing cargoBuildHook
-cargoBuildHook flags: -j 3 --target aarch64-apple-darwin --offline --profile release
-error: rustc 1.86.0 is not supported by the following package:
-  home@0.5.12 requires rustc 1.88
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.86.0
-</pre>
