@@ -1,19 +1,24 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix inputDerivation in case of __structuredAttrs
-Date: Wed, 10 Dec 2025 17:22:07 +0000
-Message-ID: <469652.c3638157760@nixpkgs.nixlore.dev>
-In-Reply-To: <469652@nixpkgs.nixlore.dev>
-References: <469652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tutanota-desktop: 315.251202.0 -> 315.251204.0
+Date: Wed, 10 Dec 2025 17:22:31 +0000
+Message-ID: <469656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652#issuecomment-3638157760
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469656
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would also be nice if this could get back-ported to 25.11.
+Bot-based backport to `release-25.05`, triggered by a label in #469621.
 
-Since 25.11, `separateDebugInfo = true;` and setting `{dis,}allowed{References,Requisites}` **requires** `__structuredAttrs = true;`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Which makes this bug much more likely to happen. (or at least, that's why we ran into it in `nix`)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469656
+base-commit: d2b1213bf5ec5e62d96b003ab4b5cbc42abfc0d0
