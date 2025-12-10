@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: use newer openssl gem to fix mail sending problems
-Date: Wed, 10 Dec 2025 16:39:14 +0000
-Message-ID: <469624.c3637979461@nixpkgs.nixlore.dev>
-In-Reply-To: <469624@nixpkgs.nixlore.dev>
-References: <469624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2025-09-18 -> 0-unstable-2025-12-06
+Date: Wed, 10 Dec 2025 16:39:23 +0000
+Message-ID: <469578.r3563490749@nixpkgs.nixlore.dev>
+In-Reply-To: <469578@nixpkgs.nixlore.dev>
+References: <469578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469624#issuecomment-3637979461
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469578#pullrequestreview-3563490749
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #469642
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
