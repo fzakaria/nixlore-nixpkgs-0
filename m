@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] strace: 6.17 -> 6.18
-Date: Wed, 10 Dec 2025 08:17:28 +0000
-Message-ID: <468989.merged.1765354648@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 08:17:59 +0000
+Message-ID: <468989.c3635899730@nixpkgs.nixlore.dev>
 In-Reply-To: <468989@nixpkgs.nixlore.dev>
 References: <468989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468989
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468989#issuecomment-3635899730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e0318a3f8ddf734c1dbd415f433fd2ab113ac93.
+Successfully created backport PR for `release-25.11`:
+- #469525
