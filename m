@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pyfa: 2.65.0 -> 2.65.1
-Date: Wed, 10 Dec 2025 22:24:06 +0000
-Message-ID: <469729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.65.0 -> 2.65.1
+Date: Wed, 10 Dec 2025 22:24:07 +0000
+Message-ID: <469615.c3639205768@nixpkgs.nixlore.dev>
+In-Reply-To: <469615@nixpkgs.nixlore.dev>
+References: <469615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469615#issuecomment-3639205768
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469615.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469729
-base-commit: e00369cd1a79a90904243e80fc6fb142821debd6
+Successfully created backport PR for `release-25.11`:
+- #469729
