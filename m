@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "shirok1" <shirok1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_105: init and fix tuliprox build
-Date: Wed, 10 Dec 2025 13:16:04 +0000
-Message-ID: <468094.c3637044881@nixpkgs.nixlore.dev>
-In-Reply-To: <468094@nixpkgs.nixlore.dev>
-References: <468094@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
+Date: Wed, 10 Dec 2025 13:28:41 +0000
+Message-ID: <468536.c3637092737@nixpkgs.nixlore.dev>
+In-Reply-To: <468536@nixpkgs.nixlore.dev>
+References: <468536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468094#issuecomment-3637044881
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#issuecomment-3637092737
+X-GitHub-Login: shirok1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6152
+Is there a workaround for package maintainer for the breakage of buildFHSEnv on aarch64-linux? btw I think the `throw` might should have been gated behind `multiArch`
