@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LaurenceJJones" <LaurenceJJones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psycopg: 3.3.1 -> 3.3.2
-Date: Wed, 10 Dec 2025 14:26:46 +0000
-Message-ID: <469348.merged.1765376806@nixpkgs.nixlore.dev>
-In-Reply-To: <469348@nixpkgs.nixlore.dev>
-References: <469348@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: cscli: no config file
+Date: Wed, 10 Dec 2025 14:30:28 +0000
+Message-ID: <469519.c3637362136@nixpkgs.nixlore.dev>
+In-Reply-To: <469519@nixpkgs.nixlore.dev>
+References: <469519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469348
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469519#issuecomment-3637362136
+X-GitHub-Login: LaurenceJJones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc566168d421a3f6472a2b4a35b10cc19043cf6.
+Not a maintainer but from CrowdSec just throwing some 2 cents in:
+
+The reason `cscli` throws that errors finding the file is because if the user doesnt provide a `-c` flag we default to finding it in our default location which is `/etc/crowdsec`. Unless they symlink that file to the actual store location this would be difficult to make magically happen, (my knowledge of nixos is quite slim) but if nixos builds the crowdsec binary upon installation we could provide a build flag override to switch the "default location"
+
+> Also a question: why is there prometheus enabled?
+
+Prometheus is enabled by default to allow the use of `cscli metrics` it where we expose metrics from crowdsec to be able to show you within that command. You can disable it if you dont care, but just note `cscli metrics` will not be usable.
