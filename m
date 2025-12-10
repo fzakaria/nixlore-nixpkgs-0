@@ -1,17 +1,17 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpipe: 19.4 -> 19.5
-Date: Wed, 10 Dec 2025 12:58:30 +0000
-Message-ID: <468266.r3562429696@nixpkgs.nixlore.dev>
-In-Reply-To: <468266@nixpkgs.nixlore.dev>
-References: <468266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_105: init and fix tuliprox build
+Date: Wed, 10 Dec 2025 13:16:04 +0000
+Message-ID: <468094.c3637044881@nixpkgs.nixlore.dev>
+In-Reply-To: <468094@nixpkgs.nixlore.dev>
+References: <468094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468266#pullrequestreview-3562429696
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468094#issuecomment-3637044881
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: crschnick <crschnick@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6152
