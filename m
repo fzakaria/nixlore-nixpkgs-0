@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apprise: 1.9.5 -> 1.9.6
-Date: Wed, 10 Dec 2025 20:58:50 +0000
-Message-ID: <469310.merged.1765400330@nixpkgs.nixlore.dev>
-In-Reply-To: <469310@nixpkgs.nixlore.dev>
-References: <469310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zita-convolver: update license
+Date: Wed, 10 Dec 2025 21:01:56 +0000
+Message-ID: <469149.r3564466356@nixpkgs.nixlore.dev>
+In-Reply-To: <469149@nixpkgs.nixlore.dev>
+References: <469149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469310
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469149#pullrequestreview-3564466356
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2982603e393e950292394392b12f1e5a6f5bee64.
+Approved.
+
+The build failure of IR.lv2:
+https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20093672281/job/57646766373#step:6:2927
+
+is due to:
+https://github.com/NixOS/nixpkgs/issues/463147
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
