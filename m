@@ -1,15 +1,15 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] micromamba: simplify by copying executable from mamba-cpp
-Date: Wed, 10 Dec 2025 11:30:19 +0000
-Message-ID: <469562.c3636642859@nixpkgs.nixlore.dev>
-In-Reply-To: <469562@nixpkgs.nixlore.dev>
-References: <469562@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgs.vscode-extensions.ms-python.python
+Date: Wed, 10 Dec 2025 11:34:22 +0000
+Message-ID: <469557.c3636657469@nixpkgs.nixlore.dev>
+In-Reply-To: <469557@nixpkgs.nixlore.dev>
+References: <469557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469562#issuecomment-3636642859
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469557#issuecomment-3636657469
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this backport is ok despite the new mayor release given that the old/current version fails to build.
+This is a problem with debugpy, not vscode-extensions.ms-python.python
