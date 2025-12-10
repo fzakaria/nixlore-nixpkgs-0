@@ -1,82 +1,57 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] python3Packages.pymongo-search-utils: init at 0.1.0
-Date: Wed, 10 Dec 2025 21:24:39 +0000
-Message-ID: <469718.patch.cb0a97298450@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] python312Packages.langchain-mongodb: 0.8.0 -> 0.9.0
+Date: Wed, 10 Dec 2025 21:24:40 +0000
+Message-ID: <469718.patch.cab625b6a550@nixpkgs.nixlore.dev>
 In-Reply-To: <469718@nixpkgs.nixlore.dev>
 References: <469718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/cb0a9729845082732ac39d295feae141e8ac09cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/cab625b6a5504798aa3b0c5f409b02dab2cfa55c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pymongo-search-utils/default.nix          | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymongo-search-utils/default.nix
+ .../python-modules/langchain-mongodb/default.nix           | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo-search-utils/default.nix b/pkgs/development/python-modules/pymongo-search-utils/default.nix
-new file mode 100644
-index 000000000000..5702d09294f0
---- /dev/null
-+++ b/pkgs/development/python-modules/pymongo-search-utils/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pymongo,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymongo-search-utils";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mongodb-labs";
-+    repo = "pymongo-search-utils";
-+    tag = version;
-+    hash = "sha256-R0GYfVeLc0zfzfEGBil/AHyt20Y0bEo+eQ9wtdNwJL8=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    pymongo
-+  ];
-+
-+  # tests require mongodb running in the background
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "pymongo_search_utils"
-+  ];
-+
-+  meta = {
-+    description = "Vector Search utilities for PyMongo";
-+    homepage = "https://github.com/mongodb-labs/pymongo-search-utils/";
-+    changelog = "https://github.com/mongodb-labs/pymongo-search-utils/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ sarahec ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39579445d6af..95968d6f4fc1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13828,6 +13828,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+index bf8e928a4ef9..ec1d410d2046 100644
+--- a/pkgs/development/python-modules/langchain-mongodb/default.nix
++++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
+@@ -14,7 +14,9 @@
+   lark,
+   numpy,
+   pymongo,
++  pymongo-search-utils,
  
-   pymongo-inmemory = callPackage ../development/python-modules/pymongo-inmemory { };
++  # test
+   freezegun,
+   httpx,
+   langchain-community,
+@@ -33,14 +35,14 @@
  
-+  pymongo-search-utils = callPackage ../development/python-modules/pymongo-search-utils { };
-+
-   pymonoprice = callPackage ../development/python-modules/pymonoprice { };
+ buildPythonPackage rec {
+   pname = "langchain-mongodb";
+-  version = "0.8.0";
++  version = "0.9.0";
+   pyproject = true;
  
-   pymoo = callPackage ../development/python-modules/pymoo { };
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain-mongodb";
+     tag = "libs/langchain-mongodb/v${version}";
+-    hash = "sha256-TpEiTQe4nZEhb7yWdm73oKaHGr58Ej3cNeD1sP5pAxA=";
++    hash = "sha256-g2FEowzGvP7a/zx/qn8EUxj5s6j/miMlzkRJEE64G0k=";
+   };
+ 
+   sourceRoot = "${src.name}/libs/langchain-mongodb";
+@@ -61,6 +63,7 @@ buildPythonPackage rec {
+     langchain-text-splitters
+     numpy
+     pymongo
++    pymongo-search-utils
+   ];
+ 
+   nativeCheckInputs = [
