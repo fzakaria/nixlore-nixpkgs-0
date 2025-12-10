@@ -1,31 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_8: 1.8.3 -> 1.8.4
-Date: Wed, 10 Dec 2025 15:10:48 +0000
-Message-ID: <469617.patch.8e9e326ed22d@nixpkgs.nixlore.dev>
-In-Reply-To: <469617@nixpkgs.nixlore.dev>
-References: <469617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop ebzzry
+Date: Wed, 10 Dec 2025 15:11:22 +0000
+Message-ID: <469618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469617/commits/8e9e326ed22d3f81e26d8ca482a9aadf8f066803
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469618
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/kanidm/1_8.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- his [last comment/review](https://github.com/NixOS/nixpkgs/issues?q=sort%3Aupdated-desc%20commenter%3Aebzzry) was in 2022
+- since 2019, he [opened](https://github.com/NixOS/nixpkgs/issues?q=sort%3Acreated-desc%20author%3Aebzzry) 2 PRs which were closed by deleting his fork of nixpkgs
+- he [didn't react](https://github.com/NixOS/nixpkgs/issues?q=sort%3Aupdated-desc%20is%3Apr%20involves%3Aebzzry%20-commenter%3Aebzzry%20-author%3Aebzzry%20-reviewed-by%3Aebzzry) to many review requests
 
-diff --git a/pkgs/servers/kanidm/1_8.nix b/pkgs/servers/kanidm/1_8.nix
-index 9c07ec416111..6e209851eacd 100644
---- a/pkgs/servers/kanidm/1_8.nix
-+++ b/pkgs/servers/kanidm/1_8.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  version = "1.8.3";
--  hash = "sha256-B4X5JtD1unfKUwMZVcZvFXfVcCjJ520YS79tVun8WrA=";
--  cargoHash = "sha256-PPAa1gH7MA8CHLCXF6k+tgMpfbVTyHGyKL7ZeR8nLpw=";
-+  version = "1.8.4";
-+  hash = "sha256-pTDpVYUnw4JJ0lRNS21fRikAvKmfr9RtmlojT/b89XQ=";
-+  cargoHash = "sha256-3X9ukrPo4bhMC9L7yjmcE8F684glYI/wd2kiH5kPFX8=";
- }
+These justify [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status).
+
+You have one week to repond if you want to stay, and you are welcome back any time.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469618
+base-commit: e0f251737a1bcd98dcd8a5714302de74bebc210e
