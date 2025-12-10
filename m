@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: 2.32pre20250919_07b96c1d -> 2.33pre20251107_479b6b73
-Date: Wed, 10 Dec 2025 18:08:20 +0000
-Message-ID: <459601.c3638347685@nixpkgs.nixlore.dev>
-In-Reply-To: <459601@nixpkgs.nixlore.dev>
-References: <459601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: add option to disable STEP compression.
+Date: Wed, 10 Dec 2025 20:35:52 +0000
+Message-ID: <460055.c3638864547@nixpkgs.nixlore.dev>
+In-Reply-To: <460055@nixpkgs.nixlore.dev>
+References: <460055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459601#issuecomment-3638347685
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460055#issuecomment-3638864547
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Totally possible, would you like to author one Niko? I'll gladly review it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2688
