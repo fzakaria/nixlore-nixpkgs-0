@@ -1,27 +1,29 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.{promtheus,-app}: 1.2 -> 1.3
-Date: Wed, 10 Dec 2025 03:28:57 +0000
-Message-ID: <469177.rc2605054626@nixpkgs.nixlore.dev>
-In-Reply-To: <469177.rc2603067577@nixpkgs.nixlore.dev>
-References: <469177@nixpkgs.nixlore.dev> <469177.rc2603067577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlax: init v2.2.0
+Date: Wed, 10 Dec 2025 03:41:33 +0000
+Message-ID: <469488.rc2605073027@nixpkgs.nixlore.dev>
+In-Reply-To: <469488.patch.04ea1f55ed96@nixpkgs.nixlore.dev>
+References: <469488@nixpkgs.nixlore.dev> <469488.patch.04ea1f55ed96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469177#discussion_r2605054626
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469488#discussion_r2605073027
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/prometheus/default.nix b/pkgs/development/ocaml-modules/prometheus/default.nix
-> @@ -4,32 +4,30 @@
+> diff --git a/pkgs/by-name/hy/hyprlax/package.nix b/pkgs/by-name/hy/hyprlax/package.nix
+> @@ -0,0 +1,73 @@
 > [...]
->  }:
->  
->  buildDunePackage rec {
->    pname = "prometheus";
-> -  version = "1.2";
-> +  version = "1.3";
->  
->    src = fetchurl {
+> +stdenv.mkDerivation rec {
+> +  pname = "hyprlax";
+> +  version = "2.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sandwichfarm";
+> +    repo = "hyprlax";
+> +    rev = "v${version}";
 
-switched to `fetchFromGitHub`
+```suggestion
+    tag = "v${version}";
+```
