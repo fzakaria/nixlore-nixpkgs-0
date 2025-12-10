@@ -1,39 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] python312Packages.langgraph-checkpoint-postgres: 3.0.1 -> 3.0.2
-Date: Wed, 10 Dec 2025 21:24:44 +0000
-Message-ID: <469718.patch.b6ecea53c8b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] python312Packages.langgraph-sdk: 0.2.12 -> 0.2.15
+Date: Wed, 10 Dec 2025 21:24:45 +0000
+Message-ID: <469718.patch.f37ddcd13694@nixpkgs.nixlore.dev>
 In-Reply-To: <469718@nixpkgs.nixlore.dev>
 References: <469718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/b6ecea53c8b708d050fa02777e07c616bf29664c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/f37ddcd136946da5fbaf0831e32f63394de7d0e4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langgraph-checkpoint-postgres/default.nix  | 4 ++--
+ pkgs/development/python-modules/langgraph-sdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-index 6abcb7699fed..931342884770 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+index 0353c586466f..9873caff5b34 100644
+--- a/pkgs/development/python-modules/langgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
-   pname = "langgraph-checkpoint-postgres";
--  version = "3.0.1";
-+  version = "3.0.2";
+   pname = "langgraph-sdk";
+-  version = "0.2.12";
++  version = "0.2.15";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
-     tag = "checkpointpostgres==${version}";
--    hash = "sha256-bEaBrCsYbBTguNYrY/CibVj1d3SXjFKNToF4iyTj7ZI=";
-+    hash = "sha256-V+S53ZYTCsaV7WMwuEMf+/NFyvy+8M6haO5oMf7o6wk=";
+     tag = "sdk==${version}";
+-    hash = "sha256-RD+P34ksvZj8cCv4GpTGB00mZUQK9sgIzzVZoTmDowk=";
++    hash = "sha256-+T7FBmsSAkteabmhDO475qO46bRJwyAammUBwX2Bo/g=";
    };
  
-   postgresqlTestSetupPost = ''
+   sourceRoot = "${src.name}/libs/sdk-py";
