@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
-Date: Wed, 10 Dec 2025 16:48:53 +0000
-Message-ID: <466509.rc2607444511@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 17:02:48 +0000
+Message-ID: <466509.rc2607489371@nixpkgs.nixlore.dev>
 In-Reply-To: <466509.rc2607427521@nixpkgs.nixlore.dev>
 References: <466509@nixpkgs.nixlore.dev> <466509.rc2607427521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2607444511
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2607489371
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://github.com/meshtastic/web/releases/download/v${finalAttrs.version}/build.tar";
 
-No I haven't, can I address this in a follow-up PR ? I'm not at ease with NodeJS stuff.
+> No I haven't, can I address this in a follow-up PR ? I'm not at ease with NodeJS stuff.
+
+It's `pnpm`, I'm working on it now.
