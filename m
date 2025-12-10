@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "johannwagner" <johannwagner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myks: 5.3.0 -> 5.4.0
-Date: Wed, 10 Dec 2025 10:15:54 +0000
-Message-ID: <469471.c3636345166@nixpkgs.nixlore.dev>
-In-Reply-To: <469471@nixpkgs.nixlore.dev>
-References: <469471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irrd: 4.5.0b1 -> 4.5.0b2
+Date: Wed, 10 Dec 2025 10:17:46 +0000
+Message-ID: <469540.r3561766691@nixpkgs.nixlore.dev>
+In-Reply-To: <469540@nixpkgs.nixlore.dev>
+References: <469540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469471#issuecomment-3636345166
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469540#pullrequestreview-3561766691
+X-GitHub-Login: johannwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zebradil wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Zebradil is a maintainer of all touched packages.
+Builds on x86-64 Linux, tests are also passing!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: johannwagner <johannwagner@users.noreply.github.com>
