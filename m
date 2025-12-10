@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.23.2 -> 2025.24
-Date: Wed, 10 Dec 2025 08:47:28 +0000
-Message-ID: <469461.merged.1765356448@nixpkgs.nixlore.dev>
-In-Reply-To: <469461@nixpkgs.nixlore.dev>
-References: <469461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netavark: 1.17.0 -> 1.17.1
+Date: Wed, 10 Dec 2025 08:52:41 +0000
+Message-ID: <469383.merged.1765356761@nixpkgs.nixlore.dev>
+In-Reply-To: <469383@nixpkgs.nixlore.dev>
+References: <469383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469461
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b628bfdf2c3fa4af39e4e101a5ffb2a06e94ad0.
+Merged into master as fb492c2e6f3a602e8a740496a60feaac6b40ffaf.
