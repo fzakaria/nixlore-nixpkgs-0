@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2025-09-17 -> 0-unstable-2025-12-04
-Date: Wed, 10 Dec 2025 16:48:32 +0000
-Message-ID: <469466.c3638028987@nixpkgs.nixlore.dev>
-In-Reply-To: <469466@nixpkgs.nixlore.dev>
-References: <469466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 3.0.6.2 -> 3.0.6.3
+Date: Wed, 10 Dec 2025 16:53:13 +0000
+Message-ID: <469484.merged.1765385593@nixpkgs.nixlore.dev>
+In-Reply-To: <469484@nixpkgs.nixlore.dev>
+References: <469484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469466#issuecomment-3638028987
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469484
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 5d688e804a0be07f36171d4db37ea157362e6c36.
