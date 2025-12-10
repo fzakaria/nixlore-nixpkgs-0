@@ -1,29 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diod: 1.0.24 -> 1.1.0
-Date: Wed, 10 Dec 2025 02:18:09 +0000
-Message-ID: <469384.rc2604951908@nixpkgs.nixlore.dev>
-In-Reply-To: <469384.patch.46114dbb0641@nixpkgs.nixlore.dev>
-References: <469384@nixpkgs.nixlore.dev> <469384.patch.46114dbb0641@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.molecule-plugins_23.5.3_?= =?utf-8?q?=E2=86=92_25.8.12?=
+Date: Wed, 10 Dec 2025 02:19:55 +0000
+Message-ID: <469255.c3635070616@nixpkgs.nixlore.dev>
+In-Reply-To: <469255@nixpkgs.nixlore.dev>
+References: <469255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469384#discussion_r2604951908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469255#issuecomment-3635070616
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/diod/default.nix b/pkgs/servers/diod/default.nix
-> @@ -11,18 +13,25 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/chaos/diod/releases/download/${version}/${pname}-${version}.tar.gz";
-> -    sha256 = "17wckwfsqj61yixz53nwkc35z66arb1x3napahpi64m7q68jn7gl";
-> +  src = fetchFromGitHub {
-> +    owner = "chaos";
-> +    repo = "diod";
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+@rad4day You can open a PR anyway and people will point out what else needs to be changed. For example, I suggest moving to `fetchFromGitHub` and using `pyproject = true`.
