@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchmail: 6.6.1 -> 6.6.2
-Date: Wed, 10 Dec 2025 12:11:56 +0000
-Message-ID: <469459.r3562257742@nixpkgs.nixlore.dev>
-In-Reply-To: <469459@nixpkgs.nixlore.dev>
-References: <469459@nixpkgs.nixlore.dev>
+Subject: Re: buildMozillaMach: build without local AI dependencies?
+Date: Wed, 10 Dec 2025 12:18:13 +0000
+Message-ID: <469501.c3636814859@nixpkgs.nixlore.dev>
+In-Reply-To: <469501@nixpkgs.nixlore.dev>
+References: <469501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469459#pullrequestreview-3562257742
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469501#issuecomment-3636814859
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `nix.settings.substituters` includes `"https://cuda-maintainers.cachix.org/" "https://nix-community.cachix.org/"`
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Cache moved: https://wiki.nixos.org/wiki/CUDA#Setting_up_CUDA_Binary_Cache
