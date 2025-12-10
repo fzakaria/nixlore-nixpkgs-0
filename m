@@ -1,32 +1,34 @@
-From: "abysssol" <abysssol@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] ollama: refactor
-Date: Wed, 10 Dec 2025 00:55:44 +0000
-Message-ID: <469452.patch.d59f90635da5@nixpkgs.nixlore.dev>
-In-Reply-To: <469452@nixpkgs.nixlore.dev>
-References: <469452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiosql: 13.4 -> 14.1
+Date: Wed, 10 Dec 2025 00:55:47 +0000
+Message-ID: <469261.c3634903849@nixpkgs.nixlore.dev>
+In-Reply-To: <469261@nixpkgs.nixlore.dev>
+References: <469261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/d59f90635da55acd68949c1f0cb7d45404dafd81
-X-GitHub-Login: lafoush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469261#issuecomment-3634903849
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b3074a5df8a4610ac109657510d496c4595faa84)
----
- pkgs/by-name/ol/ollama/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 4d489fd6ca69..f381d83230af 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -57,7 +57,7 @@ let
- 
-   rocmRequested = shouldEnable "rocm" config.rocmSupport;
-   cudaRequested = shouldEnable "cuda" config.cudaSupport;
--  vulkanRequested = shouldEnable "vulkan" false;
-+  vulkanRequested = acceleration == "vulkan";
- 
-   enableRocm = rocmRequested && stdenv.hostPlatform.isLinux;
-   enableCuda = cudaRequested && stdenv.hostPlatform.isLinux;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469261`
+Commit: `2a0daa500ba99cafd81caebd0bd2a25ee446c042`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- oterm
+- oterm.dist
+- python312Packages.aiosql
+- python312Packages.aiosql.dist
+- python312Packages.aiosql.doc
+- python313Packages.aiosql
+- python313Packages.aiosql.dist
+- python313Packages.aiosql.doc
