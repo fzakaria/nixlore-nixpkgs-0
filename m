@@ -1,52 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] google-chrome: 142.0.7444.175 -> 143.0.7499.40
-Date: Wed, 10 Dec 2025 00:55:14 +0000
-Message-ID: <469452.patch.0f9e9371ee70@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pyprland: add patch that fixes integration with hyprland
+Date: Wed, 10 Dec 2025 00:55:15 +0000
+Message-ID: <469452.patch.68f859fe7a7e@nixpkgs.nixlore.dev>
 In-Reply-To: <469452@nixpkgs.nixlore.dev>
 References: <469452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/0f9e9371ee70c340a7ca4e67832e988d800b57fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/68f859fe7a7e293d2bdc710de872852764a52929
 X-GitHub-Login: lafoush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f956dcb68566834eef75bfb8a0127e9eb470271)
+(cherry picked from commit c36c2cba513874e47341d555f507eab8b1f1ca1d)
 ---
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/py/pyprland/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index b0e10e8dfe6a..84dc14752409 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -170,11 +170,11 @@ let
+diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
+index 509225403b6b..2a7762fded35 100644
+--- a/pkgs/by-name/py/pyprland/package.nix
++++ b/pkgs/by-name/py/pyprland/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   python3Packages,
+   nix-update-script,
+ }:
+@@ -19,6 +20,16 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-rtAw6tdZY0BKb6Qjk/LHYYMB9nCPzkmw95wdjhJ191s=";
+   };
  
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "142.0.7444.175";
-+    version = "143.0.7499.40";
++  patches = [
++    # Remove this patch from versions higher than 2.4.7-17.
++    # Fixes integration with pyprland 0.52.0+.
++    (fetchpatch {
++      url = "https://github.com/hyprland-community/pyprland/commit/21c0479a52df41f15bb798e28f67daab8b1ad0e3.patch";
++      hash = "sha256-QwEGdraSZmz9goCBTKQLArqQse1TP8b188uiIISshWc=";
++      includes = [ "pyprland/plugins/pyprland.py" ];
++    })
++  ];
++
+   nativeBuildInputs = with python3Packages; [ poetry-core ];
  
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-jh1xtWvntfqM894lG8nW9OS2UAaXFC8PGpTFpexuLoU=";
-+      hash = "sha256-rx5yfN8fD4bs2SRASJ65YFijfq9xknUDwZiXdgAagIU=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -272,11 +272,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "142.0.7444.176";
-+    version = "143.0.7499.41";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/adwwopanah7ruvzdwqiygodsggsq_142.0.7444.176/GoogleChrome-142.0.7444.176.dmg";
--      hash = "sha256-sH/oPMJOxJNKw+znU2lX7BYtSN6vfcs0CyvxOXlPoFs=";
-+      url = "http://dl.google.com/release2/chrome/mn7icxthshss2p6fseuwaupjs4_143.0.7499.41/GoogleChrome-143.0.7499.41.dmg";
-+      hash = "sha256-L8Zl/hGDqWPQQ+dnaZw7QVifo+N81BCYNzawW+kcyDg=";
-     };
- 
-     dontPatch = true;
+   propagatedBuildInputs = with python3Packages; [ aiofiles ];
