@@ -1,27 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.10.8 -> 1.11.1
-Date: Tue, 09 Dec 2025 23:51:18 +0000
-Message-ID: <469428.rc2604722744@nixpkgs.nixlore.dev>
-In-Reply-To: <469428.rc2604638540@nixpkgs.nixlore.dev>
-References: <469428@nixpkgs.nixlore.dev> <469428.rc2604638540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: revert accidental deletions
+Date: Wed, 10 Dec 2025 00:00:16 +0000
+Message-ID: <469444.r3560184191@nixpkgs.nixlore.dev>
+In-Reply-To: <469444@nixpkgs.nixlore.dev>
+References: <469444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469428#discussion_r2604722744
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469444#pullrequestreview-3560184191
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-> @@ -15,27 +16,25 @@
-> [...]
->        "-X"
->        "github.com/opentofu/opentofu/version.dev=no"
->      ];
->  
-> -    postConfigure = ''
-> -      # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
-> -      substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
-> -        --replace-fail "/bin/stty" "${coreutils}/bin/stty"
+Approved.
 
-Maybe simpler to keep the substituteInPlace?
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
