@@ -1,45 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.django_5: 5.2.8 -> 5.2.9
-Date: Wed, 10 Dec 2025 00:54:06 +0000
-Message-ID: <469452.patch.064316ce22e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Revert "nixos/ifstate: remove netns so ifstate can identify interface"
+Date: Wed, 10 Dec 2025 00:54:07 +0000
+Message-ID: <469452.patch.634a6a2650cd@nixpkgs.nixlore.dev>
 In-Reply-To: <469452@nixpkgs.nixlore.dev>
 References: <469452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/064316ce22e8a674e3343e18a861d216137a3929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/634a6a2650cd61202a3ebf343b32149f936b03f7
 X-GitHub-Login: lafoush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.2/releases/5.2.9/
-https://www.djangoproject.com/weblog/2025/dec/02/security-releases/
+This reverts commit eade8e0bcd55db5568e3e547f57168ad1526fd93.
 
-Fixes: CVE-2025-13372, CVE-2025-64460
-(cherry picked from commit 17c7cd3fff9bf6b9aec76cd261fa2dc0e0cda393)
+(cherry picked from commit 7346179cb740b7452cc4cae541f865092bcaf848)
 ---
- pkgs/development/python-modules/django/5_2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/ifstate/initrd-wireguard.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/5_2.nix b/pkgs/development/python-modules/django/5_2.nix
-index 52a828a21e09..0ddc790adb0b 100644
---- a/pkgs/development/python-modules/django/5_2.nix
-+++ b/pkgs/development/python-modules/django/5_2.nix
-@@ -43,7 +43,7 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.2.8";
-+  version = "5.2.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -52,7 +52,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ruzQ3CUNqHa0RmxCDBVXbtetkMvz+G/D4/LB/2aBc8I=";
-+    hash = "sha256-9URe8hB15WP92AU1YgGGFfZhVxn59gfBRrORZ04L+F0=";
-   };
- 
-   patches = [
+diff --git a/nixos/tests/ifstate/initrd-wireguard.nix b/nixos/tests/ifstate/initrd-wireguard.nix
+index 6eb90c49a829..7fe99a5a2646 100644
+--- a/nixos/tests/ifstate/initrd-wireguard.nix
++++ b/nixos/tests/ifstate/initrd-wireguard.nix
+@@ -10,19 +10,20 @@ let
+     {
+       enable = true;
+       settings = {
+-        interfaces = {
+-          eth1 = {
+-            addresses = [ "2001:0db8:a::${builtins.toString id}/64" ];
+-            link = {
+-              state = "up";
+-              kind = "physical";
+-            };
++        namespaces.outside.interfaces.eth1 = {
++          addresses = [ "2001:0db8:a::${builtins.toString id}/64" ];
++          link = {
++            state = "up";
++            kind = "physical";
+           };
++        };
++        interfaces = {
+           wg0 = {
+             addresses = [ "2001:0db8:b::${builtins.toString id}/64" ];
+             link = {
+               state = "up";
+               kind = "wireguard";
++              bind_netns = "outside";
+             };
+             wireguard = {
+               private_key = "!include ${pkgs.writeText "wg_priv.key" wgPriv}";
