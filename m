@@ -1,13 +1,13 @@
-From: "AmethystNightshade" <AmethystNightshade@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Wed, 10 Dec 2025 14:08:49 +0000
-Message-ID: <446307.rc2606807743@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 14:10:02 +0000
+Message-ID: <446307.rc2606811895@nixpkgs.nixlore.dev>
+In-Reply-To: <446307.rc2606807743@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev> <446307.rc2606807743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2606807743
-X-GitHub-Login: AmethystNightshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2606811895
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            let
 > +              usesHub = config.services.crowdsec.settings.hub != { };
 
-actually should be:
-`usesHub = cfg.hub != { };`
-The .settings the issue all along. the `cfg.` shortening does work
+Applied :+1:
