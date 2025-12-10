@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprwire: 0.2.0 -> 0.2.1
-Date: Wed, 10 Dec 2025 13:49:12 +0000
-Message-ID: <469597.patch.6dc30fa808b0@nixpkgs.nixlore.dev>
-In-Reply-To: <469597@nixpkgs.nixlore.dev>
-References: <469597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] rke2_1_31: mark as vulnerable due to EOL
+Date: Wed, 10 Dec 2025 13:49:24 +0000
+Message-ID: <469588.rc2606737207@nixpkgs.nixlore.dev>
+In-Reply-To: <469588.patch.679c272e0657@nixpkgs.nixlore.dev>
+References: <469588@nixpkgs.nixlore.dev> <469588.patch.679c272e0657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469597/commits/6dc30fa808b0e7d460c6c59443d475486cc4031c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469588#discussion_r2606737207
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprwire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
+> @@ -5,15 +5,19 @@ let
+> [...]
+> +        updateScript = [
+> +          ./update-script.sh
+> +          "31"
+> +        ];
+> +      }
+> +    ) extraArgs).overrideAttrs
+> +      {
+> +        meta.knownVulnerabilities = [ "rke2_1_31 has reached end-of-life" ];
 
-diff --git a/pkgs/by-name/hy/hyprwire/package.nix b/pkgs/by-name/hy/hyprwire/package.nix
-index b4c7f61f4473..6e8f3ac5c692 100644
---- a/pkgs/by-name/hy/hyprwire/package.nix
-+++ b/pkgs/by-name/hy/hyprwire/package.nix
-@@ -11,13 +11,13 @@
- 
- gcc15Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprwire";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprwire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9UcCdwe7vPgEcJJ64JseBQL0ZJZoxp/2iFuvfRI+9zk=";
-+    hash = "sha256-INI9AVrQG5nJZFvGPSiUZ9FEUZJLfGdsqjF1QSak7Gc=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+        meta.knownVulnerabilities = [ "rke2_1_31 has reached end-of-life on 2025-11-11" ];
+```
+I think we should still include the date as with 1.30 and earlier, how long ago a release went EOL is pretty useful for determining how likely it is to be compromised
