@@ -1,17 +1,15 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "Warbo" <Warbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.44.2 -> 0.46.0
-Date: Wed, 10 Dec 2025 19:47:46 +0000
-Message-ID: <469349.rc2608007668@nixpkgs.nixlore.dev>
-In-Reply-To: <469349.patch.734f354d9dba@nixpkgs.nixlore.dev>
-References: <469349@nixpkgs.nixlore.dev> <469349.patch.734f354d9dba@nixpkgs.nixlore.dev>
+Subject: Re: red: metadata says BSD licence, but building fetches non-free Rebol 2 binary
+Date: Wed, 10 Dec 2025 19:51:18 +0000
+Message-ID: <469448.c3638709430@nixpkgs.nixlore.dev>
+In-Reply-To: <469448@nixpkgs.nixlore.dev>
+References: <469448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469349#discussion_r2608007668
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469448#issuecomment-3638709430
+X-GitHub-Login: Warbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-
-Forgot to `lib.getExe`
+@dotlambda I'm not an expert, but it seems like Rebol 3 is quite different to Rebol 2, and certainly not a drop-in replacement. It seems like Red's plan is to jump straight from Rebol 2 to self-hosting, but that's probably a long way off.
