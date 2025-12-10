@@ -1,51 +1,66 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-xet: init at 0.2.0
-Date: Wed, 10 Dec 2025 20:27:42 +0000
-Message-ID: <469690.c3638839452@nixpkgs.nixlore.dev>
-In-Reply-To: <469690@nixpkgs.nixlore.dev>
-References: <469690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/home-assistant: do not set server_host by default
+Date: Wed, 10 Dec 2025 20:28:36 +0000
+Message-ID: <469704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469690#issuecomment-3638839452
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469704
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The option `services.home-assistant.config.http.server_host' has been
+deprecated by home-assistant in version 2025.12  and will be removed with
+version 2026.06.
+See commit:
+https://github.com/home-assistant/core/commit/07c4c58ce45cd54e067ab01e7fcc6e163cdee0c7
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This commit removes the default value from the config and introduces a
+warning if set manually. It also addss an assert that prevents settings
+the option starting with HA version 2026.06
 
-Command: `nixpkgs-review pr 469690`
-Commit: [`02d113655481ade5db423bd93d7d875c53716ca8`](https://github.com/NixOS/nixpkgs/commit/02d113655481ade5db423bd93d7d875c53716ca8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02d113655481ade5db423bd93d7d875c53716ca8..pull/469690/head))
-Merge: [`2fc26558cb4c908116072801bfc28d363297e02c`](https://github.com/NixOS/nixpkgs/commit/2fc26558cb4c908116072801bfc28d363297e02c)
+This option can not be marked as removed with lib.mkRemovedOptionModule
+as `services.home-assistant.config` has the type yaml and is not a submodule
 
-Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/20111479650
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- git-xet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-xet
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- git-xet
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- git-xet
+GitHub: https://github.com/NixOS/nixpkgs/pull/469704
+base-commit: 307ed0891794d58ed3ed8734ed1ef1741319217d
