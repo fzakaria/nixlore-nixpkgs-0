@@ -1,45 +1,37 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "Overloader" <overloader@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] paraview: fix build against qt-6.10.1
-Date: Wed, 10 Dec 2025 00:54:38 +0000
-Message-ID: <469452.patch.22b0c2415654@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] maintainers: add overloader
+Date: Wed, 10 Dec 2025 00:54:39 +0000
+Message-ID: <469452.patch.83d90ae0d736@nixpkgs.nixlore.dev>
 In-Reply-To: <469452@nixpkgs.nixlore.dev>
 References: <469452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/22b0c2415654795d7495d558673cd1f0a7a488f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/83d90ae0d7367761e0dc5bddf026d74dd29f1801
 X-GitHub-Login: lafoush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ece0f4ee067dac992b7d455607e50e45b2831311)
+(cherry picked from commit ac3e8fa3258ca37a534122795a7b8e8de7896e7a)
 ---
- pkgs/by-name/pa/paraview/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/pa/paraview/package.nix b/pkgs/by-name/pa/paraview/package.nix
-index d63ab290d7b5..d777225a7143 100644
---- a/pkgs/by-name/pa/paraview/package.nix
-+++ b/pkgs/by-name/pa/paraview/package.nix
-@@ -31,12 +31,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-XlasevXpJbPP0/q4JHCTPLq8fo/ah+FK9k+ZXWBk6wY=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 74cd657e6148..4905284e0399 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19758,6 +19758,13 @@
+     githubId = 83010835;
+     keys = [ { fingerprint = "0181 FF89 4F34 7FCC EB06  5710 4C88 A185 FB89 301E"; } ];
    };
- 
--  # When building paraview with external vtk, we can not infer resource_dir
--  # from the path of vtk's libraries. Thus hardcoding the resource_dir.
--  # See https://gitlab.kitware.com/paraview/paraview/-/issues/23043.
-   postPatch = ''
-+    # When building paraview with external vtk, we can not infer resource_dir
-+    # from the path of vtk's libraries. Thus hardcoding the resource_dir.
-+    # See https://gitlab.kitware.com/paraview/paraview/-/issues/23043.
-     substituteInPlace Remoting/Core/vtkPVFileInformation.cxx \
-       --replace-fail "return resource_dir;" "return \"$out/share/paraview\";"
-+
-+    # fix build against qt-6.10.1
-+    substituteInPlace Qt/Core/{pqFlatTreeViewEventTranslator,pqQVTKWidgetEventTranslator}.cxx \
-+      ThirdParty/QtTesting/vtkqttesting/{pqAbstractItemViewEventTranslator,pqBasicWidgetEventTranslator}.cxx \
-+      --replace-fail "mouseEvent->buttons()" "static_cast<int>(mouseEvent->buttons())" \
-+      --replace-fail "mouseEvent->modifiers()" "static_cast<int>(mouseEvent->modifiers())"
-   '';
- 
-   nativeBuildInputs = [
++  overloader = {
++    name = "Overloader";
++    github = "Overloader6";
++    githubId = 22007229;
++    email = "overloader@tutanota.com";
++    keys = [ { fingerprint = "B96E 6D41 E47B 042C 64A2  1D9A 8B17 537A AF09 AF18"; } ];
++  };
+   ovlach = {
+     email = "ondrej@vlach.xyz";
+     name = "Ondrej Vlach";
