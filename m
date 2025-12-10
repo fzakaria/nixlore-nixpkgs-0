@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamma-launcher: 2.5 -> 2.6
-Date: Wed, 10 Dec 2025 21:57:45 +0000
-Message-ID: <469424.c3639129117@nixpkgs.nixlore.dev>
-In-Reply-To: <469424@nixpkgs.nixlore.dev>
-References: <469424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: 0.16.2 -> 0.16.3
+Date: Wed, 10 Dec 2025 22:01:57 +0000
+Message-ID: <469507.merged.1765404117@nixpkgs.nixlore.dev>
+In-Reply-To: <469507@nixpkgs.nixlore.dev>
+References: <469507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469424#issuecomment-3639129117
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469507
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it seems that the launcher is able to decompress RAR archives right now. I'm doing a clean install.
+Merged into master as 6f313d8e9be4d7db523962ecc3ce97c951bacb1f.
