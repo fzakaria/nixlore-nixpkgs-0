@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.17.9 -> 6.17.11
-Date: Wed, 10 Dec 2025 17:39:13 +0000
-Message-ID: <469661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.kernels.linux_lqx: 6.17.9 -> 6.17.11
+Date: Wed, 10 Dec 2025 17:39:14 +0000
+Message-ID: <469661.patch.caa39036c063@nixpkgs.nixlore.dev>
+In-Reply-To: <469661@nixpkgs.nixlore.dev>
+References: <469661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469661/commits/caa39036c063b31637b82f7cd9d98c660b1c4878
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #468882.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1c05c25f2637d1ae10fde407222208740c1e3277)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469661
-base-commit: d2b1213bf5ec5e62d96b003ab4b5cbc42abfc0d0
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 73ab1ca9d1c9..65c11233525a 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -23,9 +23,9 @@ let
+     };
+     # ./update-zen.py lqx
+     lqx = {
+-      version = "6.17.9"; # lqx
++      version = "6.17.11"; # lqx
+       suffix = "lqx1"; # lqx
+-      sha256 = "0c1b73yzj5g783qrz3pydq2ilk57bmb867y48spxr1jxncxml8dz"; # lqx
++      sha256 = "1dllgir1afk7va698sdv07sjisbb4x5p95y871m4y72zw3i71sa2"; # lqx
+       isLqx = true;
+     };
+   };
