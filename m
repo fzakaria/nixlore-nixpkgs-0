@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SkamDart" <SkamDart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-snipmate: fix eval
-Date: Wed, 10 Dec 2025 08:20:56 +0000
-Message-ID: <469441.c3635909769@nixpkgs.nixlore.dev>
-In-Reply-To: <469441@nixpkgs.nixlore.dev>
-References: <469441@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_buildkite-agent:_3.89.0_=E2=86=92_3.114.1?=
+Date: Wed, 10 Dec 2025 08:21:19 +0000
+Message-ID: <469524.c3635911022@nixpkgs.nixlore.dev>
+In-Reply-To: <469524@nixpkgs.nixlore.dev>
+References: <469524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469441#issuecomment-3635909769
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469524#issuecomment-3635911022
+X-GitHub-Login: SkamDart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for fixing what I broke. And yes, the immediate self-merge is more than warranted here.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469524`
+Commit: `7b6891b2853c9b000e077db2bc62d86fcd3dc360`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- buildkite-agent
