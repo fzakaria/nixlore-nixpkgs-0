@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25568.9 -> 5.3.0-2.25603.1
-Date: Wed, 10 Dec 2025 09:10:15 +0000
-Message-ID: <469445.c3636083347@nixpkgs.nixlore.dev>
-In-Reply-To: <469445@nixpkgs.nixlore.dev>
-References: <469445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-python-client: 0.27.1 -> 0.28.0
+Date: Wed, 10 Dec 2025 09:10:16 +0000
+Message-ID: <469474.c3636083399@nixpkgs.nixlore.dev>
+In-Reply-To: <469474@nixpkgs.nixlore.dev>
+References: <469474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469445#issuecomment-3636083347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469474#issuecomment-3636083399
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
