@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-image-renderer: 5.0.11 -> 5.0.13
-Date: Wed, 10 Dec 2025 02:01:33 +0000
-Message-ID: <469473.patch.a9256478f483@nixpkgs.nixlore.dev>
-In-Reply-To: <469473@nixpkgs.nixlore.dev>
-References: <469473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.23.2 -> 2025.24
+Date: Wed, 10 Dec 2025 02:01:39 +0000
+Message-ID: <469461.c3635031129@nixpkgs.nixlore.dev>
+In-Reply-To: <469461@nixpkgs.nixlore.dev>
+References: <469461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469473/commits/a9256478f4831da5a5f2e6b04879e9e878bf1b29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469461#issuecomment-3635031129
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-image-renderer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-index eff4607b5091..250c8c37c0e5 100644
---- a/pkgs/by-name/gr/grafana-image-renderer/package.nix
-+++ b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana-image-renderer";
--  version = "5.0.11";
-+  version = "5.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fHIxtIRCxxJVHUA3r1ddCpOAsJ8QCJoCbUWagFcj4+I=";
-+    hash = "sha256-MU536W7nR8mWm8E3awAWH5pmGAr7fTFQDcEThBgAyJE=";
-   };
- 
-   vendorHash = "sha256-wA1XeLO2bYwq7HZOQ5UNcdqqJdEWRUxFoAQucXAj48k=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469461 --additional-package shader-slang.tests.hello`
+Commit: `569a7ce80b34a553808b61234a055d350690bde7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- shader-slang
+- shader-slang.debug
+- shader-slang.dev
+- shader-slang.doc
+- shader-slang.tests.hello
