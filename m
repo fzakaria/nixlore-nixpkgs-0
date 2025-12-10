@@ -1,55 +1,57 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] python312Packages.langchain-core: 1.1.0 -> 1.1.3
-Date: Wed, 10 Dec 2025 21:24:35 +0000
-Message-ID: <469718.patch.4a3166a45ae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] python312Packages.langchain-aws: 1.0.0 -> 1.1.0
+Date: Wed, 10 Dec 2025 21:24:36 +0000
+Message-ID: <469718.patch.39cfea125a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <469718@nixpkgs.nixlore.dev>
 References: <469718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/4a3166a45ae5308cec834fef7d1575eb06e0a69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/39cfea125a5fed65cc0b6c1f7bf2b0398781f8c0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-core/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langchain-aws/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index bb1ad47775be..6959d502dace 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -15,6 +15,7 @@
-   pyyaml,
-   tenacity,
-   typing-extensions,
-+  uuid-utils,
+diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+index 5b29a60e1384..f58818ba37b2 100644
+--- a/pkgs/development/python-modules/langchain-aws/default.nix
++++ b/pkgs/development/python-modules/langchain-aws/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
  
-   # tests
-   blockbuster,
-@@ -36,14 +37,14 @@
+   # build-system
+-  pdm-backend,
++  hatchling,
+ 
+   # dependencies
+   boto3,
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "1.1.0";
-+  version = "1.1.3";
+   pname = "langchain-aws";
+-  version = "1.0.0";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-core==${version}";
--    hash = "sha256-uDMex+2wvvNvdFSTHjShsrJeeMymOMKCmfS+AyMMH6c=";
-+    hash = "sha256-2wOe9vIqYIxPDh3gXnuHTqcXx1iOtBTCInFieWsL4Ow=";
+     repo = "langchain-aws";
+     tag = "langchain-aws==${version}";
+-    hash = "sha256-Y4r9a7EiyOACcU41+1Lo89jguu1QmijWsNeoNqKF3cY=";
++    hash = "sha256-vszpWFKuDZb7DvUhnCROgKJdbyA+slyIhCcIOEuPPhA=";
    };
  
-   sourceRoot = "${src.name}/libs/core";
-@@ -58,6 +59,7 @@ buildPythonPackage rec {
-     pyyaml
-     tenacity
-     typing-extensions
-+    uuid-utils
-   ];
+   postPatch = ''
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "langchain_core" ];
+   sourceRoot = "${src.name}/libs/aws";
+ 
+-  build-system = [ pdm-backend ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     boto3
