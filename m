@@ -1,26 +1,48 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] minimal-bootstrap: Support x86_64-linux
-Date: Wed, 10 Dec 2025 06:17:26 +0000
-Message-ID: <469294.r3560912501@nixpkgs.nixlore.dev>
-In-Reply-To: <469294@nixpkgs.nixlore.dev>
-References: <469294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: fix Backup plugin failing to creating archive redux
+Date: Wed, 10 Dec 2025 06:19:12 +0000
+Message-ID: <469510.c3635569011@nixpkgs.nixlore.dev>
+In-Reply-To: <469510@nixpkgs.nixlore.dev>
+References: <469510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#pullrequestreview-3560912501
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469510#issuecomment-3635569011
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks fine to me as well! I am very much hyped about this (series of) pull requests, thank you so much for your work!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For anyone following along, this can be tested by:
-```
-nix-build -I nixpkgs=https://github.com/Gskartwii/nixpkgs/archive/bootstrap-x86_64-linux.tar.gz "<nixpkgs>" -A make-minimal-bootstrap-sources
-nix-build -I nixpkgs=https://github.com/Gskartwii/nixpkgs/archive/bootstrap-x86_64-linux.tar.gz "<nixpkgs>" -A minimal-bootstrap.test
-```
-By using `-A minimal-bootstrap --check --keep-failed` I also verified reproducibility.
+Command: `nixpkgs-review pr 469510`
+Commit: `c37b9e8965a151d50ecf093a02787b3f93277867`
 
-Reviewed-by: iblech <iblech@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
