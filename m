@@ -1,21 +1,51 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamma-launcher: 2.5 -> 2.6
-Date: Wed, 10 Dec 2025 02:58:47 +0000
-Message-ID: <469424.r3560506124@nixpkgs.nixlore.dev>
-In-Reply-To: <469424@nixpkgs.nixlore.dev>
-References: <469424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.14 -> 1.39.15
+Date: Wed, 10 Dec 2025 03:04:41 +0000
+Message-ID: <469485.c3635159977@nixpkgs.nixlore.dev>
+In-Reply-To: <469485@nixpkgs.nixlore.dev>
+References: <469485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469424#pullrequestreview-3560506124
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469485#issuecomment-3635159977
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-It _does_ look like [upstream is using `7zz`](https://github.com/Mord3rca/gamma-launcher/blob/448d1a36b2547da523ac834aaec39f9a11b38a6e/easy-install/Makefile#L9-L10), not sure how to reproduce the error you were getting, does it still work if `p7zip` is swapped for `_7zz`?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Otherwise LGTM
+Command: `nixpkgs-review pr 469485`
+Commit: [`46771ebd8b53a90bcdf44d1714795e6f9d70f730`](https://github.com/NixOS/nixpkgs/commit/46771ebd8b53a90bcdf44d1714795e6f9d70f730) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46771ebd8b53a90bcdf44d1714795e6f9d70f730..pull/469485/head))
+Merge: [`3b06ce20aff53df6c843d1abfbbad9d5b6bbbde1`](https://github.com/NixOS/nixpkgs/commit/3b06ce20aff53df6c843d1abfbbad9d5b6bbbde1)
 
-Reviewed-by: DrymarchonShaun <DrymarchonShaun@users.noreply.github.com>
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/20085656872
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- omnisharp-roslyn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- omnisharp-roslyn
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- omnisharp-roslyn
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- omnisharp-roslyn
