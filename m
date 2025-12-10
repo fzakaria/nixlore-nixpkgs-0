@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "birkb" <birk@batchworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] drbd driver: 9.2.15 -> 9.2.16
-Date: Wed, 10 Dec 2025 21:02:22 +0000
-Message-ID: <469711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drbd driver: 9.2.15 -> 9.2.16
+Date: Wed, 10 Dec 2025 21:02:23 +0000
+Message-ID: <469711.patch.33deac1e7c29@nixpkgs.nixlore.dev>
+In-Reply-To: <469711@nixpkgs.nixlore.dev>
+References: <469711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469711/commits/33deac1e7c294596f316649d2ad81cffac7b086a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466211.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: birkb <birk@batchworks.de>
+(cherry picked from commit 813525c7deda41bc24eff02f5c43f18a21806388)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469711
-base-commit: 75cc85248adf7142189345cc0320e33bc91afa89
+ pkgs/os-specific/linux/drbd/driver.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/drbd/driver.nix b/pkgs/os-specific/linux/drbd/driver.nix
+index 1c6fe2cad896..04dfa1b51a10 100644
+--- a/pkgs/os-specific/linux/drbd/driver.nix
++++ b/pkgs/os-specific/linux/drbd/driver.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "drbd";
+-  version = "9.2.15";
++  version = "9.2.16";
+ 
+   src = fetchurl {
+     url = "https://pkg.linbit.com//downloads/drbd/9/drbd-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-bKaL7wtjlSbUkLRlMSrGYjab0jdS8lu5bgScTbfpllE=";
++    hash = "sha256-2ff9XtSlUnJG5y6qrRYGTgQiZdEnzywKaKR96ItF8Zw=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -57,6 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
+       DRBD is a software-based, shared-nothing, replicated storage solution
+       mirroring the content of block devices (hard disks, partitions, logical volumes, and so on) between hosts.
+     '';
+-    broken = kernel.kernelOlder "5.11" || kernel.kernelAtLeast "6.17";
++    broken = kernel.kernelOlder "5.11";
+   };
+ })
