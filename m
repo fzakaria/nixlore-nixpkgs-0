@@ -1,74 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysilero-vad: 2.1.1 -> 3.0.1
-Date: Wed, 10 Dec 2025 20:00:55 +0000
-Message-ID: <469693.patch.8c3055b0d784@nixpkgs.nixlore.dev>
-In-Reply-To: <469693@nixpkgs.nixlore.dev>
-References: <469693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neorg: add missing grammars
+Date: Wed, 10 Dec 2025 20:01:38 +0000
+Message-ID: <469629.c3638744016@nixpkgs.nixlore.dev>
+In-Reply-To: <469629@nixpkgs.nixlore.dev>
+References: <469629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469693/commits/8c3055b0d7846b3ce7e78164a285334a0724510f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469629#issuecomment-3638744016
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rhasspy/pysilero-vad/blob/v3.0.1/CHANGELOG.md
----
- .../python-modules/pysilero-vad/default.nix   | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pysilero-vad/default.nix b/pkgs/development/python-modules/pysilero-vad/default.nix
-index 8030df431d92..c7f2296bf646 100644
---- a/pkgs/development/python-modules/pysilero-vad/default.nix
-+++ b/pkgs/development/python-modules/pysilero-vad/default.nix
-@@ -7,42 +7,38 @@
-   # build-system
-   setuptools,
- 
--  # dependencies
--  numpy,
--  onnxruntime,
--
-   # tests
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "pysilero-vad";
--  version = "2.1.1";
-+  version = "3.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "pysilero-vad";
-     tag = "v${version}";
--    hash = "sha256-zxvYvPnL99yIVHrzbRbKmTazzlefOS+s2TAWLweRSYE=";
-+    hash = "sha256-DZjinW4jXsygJSUq3iNt82mbnVj7DN8hUxUDe1NkpHM=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [
--    numpy
--    onnxruntime
--  ];
--
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pysilero_vad" ];
- 
-   # aarch64-linux onnxruntime tries to get cpu information from /sys, which isn't available
-   # inside the nix build sandbox.
--  doCheck = stdenv.buildPlatform.system != "aarch64-linux";
-+  #doCheck = stdenv.buildPlatform.system != "aarch64-linux";
-   dontUsePythonImportsCheck = stdenv.buildPlatform.system == "aarch64-linux";
- 
-+  preCheck = ''
-+    # don't shadow the build result during tests
-+    rm -rf pysilero_vad
-+  '';
-+
-   meta = {
-     description = "Pre-packaged voice activity detector using silero-vad";
-     homepage = "https://github.com/rhasspy/pysilero-vad";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469629 --package vimPlugins.neorg`
+Commit: `2119f4ff47dfa4073288f8d8187a3ae3006eeb32`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neorg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neorg
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neorg
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.neorg
