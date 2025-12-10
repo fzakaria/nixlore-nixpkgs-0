@@ -1,33 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: init at 1.21.1
-Date: Wed, 10 Dec 2025 11:50:31 +0000
-Message-ID: <469229.rc2606357519@nixpkgs.nixlore.dev>
-In-Reply-To: <469229.patch.83ffe6a48aa1@nixpkgs.nixlore.dev>
-References: <469229@nixpkgs.nixlore.dev> <469229.patch.83ffe6a48aa1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_azurerm: 4.54.0 -> 4.55.0
+Date: Wed, 10 Dec 2025 11:57:25 +0000
+Message-ID: <469553.merged.1765367845@nixpkgs.nixlore.dev>
+In-Reply-To: <469553@nixpkgs.nixlore.dev>
+References: <469553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469229#discussion_r2606357519
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469553
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  doCheck = false; # requires network access
-> +
-> +  ldflags = [
-> +    "-X main.VERSION=${finalAttrs.version}"
-> +  ];
-> +
-> +  doInstallCheck = true;
-
-```suggestion
-
-  nativeInstallCheckInputs = [ versionCheckHook ];
-  versionCheckProgramArg = "version";
-  doInstallCheck = true;
-```
-These should be together for readability
+Merged into master as 054be21588d7f839d06c8b556c9a0287b73d1aae.
