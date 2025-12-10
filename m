@@ -1,27 +1,21 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcs: 5.41.1 -> 5.42.0
-Date: Wed, 10 Dec 2025 18:31:41 +0000
-Message-ID: <459068.c3638428295@nixpkgs.nixlore.dev>
-In-Reply-To: <459068@nixpkgs.nixlore.dev>
-References: <459068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
+Date: Wed, 10 Dec 2025 19:28:01 +0000
+Message-ID: <459254.c3638635906@nixpkgs.nixlore.dev>
+In-Reply-To: <459254@nixpkgs.nixlore.dev>
+References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459068#issuecomment-3638428295
-X-GitHub-Login: eldritch-cookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#issuecomment-3638635906
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459068`
-Commit: `71d45c2aac561b4c3054a4a3f7080b79348797ef`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gcs
+I have 1 failure on local:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/dm8nakg9nvf9jirjd1dxlg8qm4hgfmz2-bookstack-composer-vendor-25.11.6.drv':
+         specified: sha256-7T2pdzjqkT0bRw1d7IVVFHjJ22qKNj4czf5q8Xbs/aw=
+            got:    sha256-tuVei2GRTrYyJQtX7Y7A4pgCjqhS+xjaH1FoCwjrHUg=
+error: 1 dependencies of derivation '/nix/store/w5rfnhh7b7c6kykp2nnym7ggjg3bx528-bookstack-25.11.6.drv' failed to build
+```
