@@ -1,15 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: proton fails to start
-Date: Wed, 10 Dec 2025 16:02:54 +0000
-Message-ID: <468504.c3637805971@nixpkgs.nixlore.dev>
-In-Reply-To: <468504@nixpkgs.nixlore.dev>
-References: <468504@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-fhsenv-bubblewrap:_fix_/usr/lib_to_point_?= =?utf-8?q?to_/usr/lib32_on_i686-=E2=80=A6?=
+Date: Wed, 10 Dec 2025 20:12:16 +0000
+Message-ID: <468536.c3638790849@nixpkgs.nixlore.dev>
+In-Reply-To: <468536@nixpkgs.nixlore.dev>
+References: <468536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468504#issuecomment-3637805971
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468536#issuecomment-3638790849
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try to repro using software rasterisers. (On your real system first of course.)
+Proposed `aarch64-linux` addition as:
+- https://github.com/NixOS/nixpkgs/pull/469697.
