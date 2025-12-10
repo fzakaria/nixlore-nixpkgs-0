@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "derjohn" <derjohn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-credential-email: 5.5.2 -> 5.5.3
-Date: Wed, 10 Dec 2025 14:15:30 +0000
-Message-ID: <469609.patch.be6eec44d601@nixpkgs.nixlore.dev>
-In-Reply-To: <469609@nixpkgs.nixlore.dev>
-References: <469609@nixpkgs.nixlore.dev>
+Subject: Re: jameica: Migration Issues with plugin "hibiscus" from 2.10 to 2.12
+Date: Wed, 10 Dec 2025 14:21:01 +0000
+Message-ID: <469580.c3637317917@nixpkgs.nixlore.dev>
+In-Reply-To: <469580@nixpkgs.nixlore.dev>
+References: <469580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469609/commits/be6eec44d601a7a722345c8d88f28ce66e03fc0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469580#issuecomment-3637317917
+X-GitHub-Login: derjohn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-credential-email/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As we say in Germany: "Das crazy". I assume you are on H2 DB (file), too (no mysql or so?)
+I used unstable , because I am still on 25.05. I will retry later, maybe only the migration is broken and I will upgrade to 25.11.....
 
-diff --git a/pkgs/by-name/gi/git-credential-email/package.nix b/pkgs/by-name/gi/git-credential-email/package.nix
-index 0e853cd058d0..bb0d86a24b44 100644
---- a/pkgs/by-name/gi/git-credential-email/package.nix
-+++ b/pkgs/by-name/gi/git-credential-email/package.nix
-@@ -26,13 +26,13 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   inherit pname;
--  version = "5.5.2";
-+  version = "5.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "AdityaGarg8";
-     repo = "git-credential-email";
-     tag = "v${version}";
--    hash = "sha256-N4w339MvIOronA4MKS4ipLpQt+0xo+JVbgKWFYP2zP0=";
-+    hash = "sha256-wMXU0KMzeuiZMwS8zQ8cbua0CHmbyIdzcpiEEB8WtuY=";
-   };
- 
-   dependencies =
+BTW: It's not an issue with a single bank but with the hibiscus plugin itself. It's stuck saying "Cant find the VERSION in the DB ...." (because the DB service couldnt be started).
