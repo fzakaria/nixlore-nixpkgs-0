@@ -1,41 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-shear: 1.7.1 -> 1.7.2
-Date: Wed, 10 Dec 2025 11:19:41 +0000
-Message-ID: <469559.patch.b61a19ecd1ea@nixpkgs.nixlore.dev>
-In-Reply-To: <469559@nixpkgs.nixlore.dev>
-References: <469559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factor-lang: 0.100 -> 0.101
+Date: Wed, 10 Dec 2025 11:23:03 +0000
+Message-ID: <469560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469559/commits/b61a19ecd1ea7636998d0ca00c53d734bf1788f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469560
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-shear/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #469242
+Closes #474869
 
-diff --git a/pkgs/by-name/ca/cargo-shear/package.nix b/pkgs/by-name/ca/cargo-shear/package.nix
-index dc68a76e794c..7a7e4205232f 100644
---- a/pkgs/by-name/ca/cargo-shear/package.nix
-+++ b/pkgs/by-name/ca/cargo-shear/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-shear";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchCrate {
-     pname = "cargo-shear";
-     version = finalAttrs.version;
--    hash = "sha256-GvkIXk0Ry3bm5A+PwdH4zrDtxzfJt4pd8gF/PPGsyDs=";
-+    hash = "sha256-hZrqEbBcSSmvMRBn1V1L5Ow/drN1lAO5owu2reXrruA=";
-   };
- 
--  cargoHash = "sha256-3PIdxoLoe9cgjr53lu7X1cGNT9wHgIG0E4jld7TK3b4=";
-+  cargoHash = "sha256-UD0J6fofx24gqHVF/1X3RDChOSGpqfQ+37KZprZ8cIM=";
- 
-   env = {
-     # https://github.com/Boshen/cargo-shear/blob/v1.6.2/src/lib.rs#L51-L54
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469560
+base-commit: 6d5d4a359f9c82dd4f795a382a191eea9f6e8b1f
