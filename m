@@ -1,40 +1,24 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/50] cosmic-session: 1.0.0-beta.9 -> 1.0.0
+Subject: [PATCH 0/1] [Backport release-25.11] listmonk: fix missing altcha
 Date: Wed, 10 Dec 2025 23:45:06 +0000
-Message-ID: <469745.patch.992c9c97144f@nixpkgs.nixlore.dev>
-In-Reply-To: <469745@nixpkgs.nixlore.dev>
-References: <469745@nixpkgs.nixlore.dev>
+Message-ID: <469746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/992c9c97144fc47e084336fbbcfe394ec0b2d167
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-session/compare/epoch-1.0.0-beta.9...epoch-1.0.0
----
- pkgs/by-name/co/cosmic-session/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #457182.
 
-diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
-index eb1a96b23e34..292f37fb031c 100644
---- a/pkgs/by-name/co/cosmic-session/package.nix
-+++ b/pkgs/by-name/co/cosmic-session/package.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-session";
--  version = "1.0.0-beta.9";
-+  version = "1.0.0";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-session";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-ZmZxah5mRY14LeUTGBTljlUP7MaGxwguiwTzL1rhMHY=";
-+    hash = "sha256-0yGg0uW+lBBFYjl0ivqwiZ4slfgL5GRvqOvrv3Q8JOY=";
-   };
- 
-   cargoHash = "sha256-bo46A7hS1U0cOsa/T4oMTKUTjxVCaGuFdN2qCjVHxhg=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469746
+base-commit: 64f8ab902f9a196c79517b5a795c4e451cab5a02
