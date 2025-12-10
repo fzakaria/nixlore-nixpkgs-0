@@ -1,24 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drbd driver: 9.2.15 -> 9.2.16
-Date: Wed, 10 Dec 2025 16:37:33 +0000
-Message-ID: <466211.rc2607399593@nixpkgs.nixlore.dev>
-In-Reply-To: <466211.patch.813525c7deda@nixpkgs.nixlore.dev>
-References: <466211@nixpkgs.nixlore.dev> <466211.patch.813525c7deda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
+Date: Wed, 10 Dec 2025 16:42:00 +0000
+Message-ID: <466509.rc2607419842@nixpkgs.nixlore.dev>
+In-Reply-To: <466509.patch.016fb4b0180e@nixpkgs.nixlore.dev>
+References: <466509@nixpkgs.nixlore.dev> <466509.patch.016fb4b0180e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466211#discussion_r2607399593
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2607419842
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/drbd/driver.nix b/pkgs/os-specific/linux/drbd/driver.nix
-> @@ -57,6 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
->        DRBD is a software-based, shared-nothing, replicated storage solution
->        mirroring the content of block devices (hard disks, partitions, logical volumes, and so on) between hosts.
->      '';
-> -    broken = kernel.kernelOlder "5.11" || kernel.kernelAtLeast "6.17";
+> diff --git a/nixos/tests/networking/meshtasticd.nix b/nixos/tests/networking/meshtasticd.nix
+> @@ -0,0 +1,45 @@
+> +{
 
-```suggestion
-    broken = kernel.kernelOlder "5.11";
+I'd add this in a separate commit, and also add to `meshtasticd` package:
+
+```nix
+  passthru.tests = {
+    inherit (nixosTests) meshtasticd;
+  };
 ```
