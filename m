@@ -1,30 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm_1_8: 1.8.3 -> 1.8.4
-Date: Wed, 10 Dec 2025 15:54:02 +0000
-Message-ID: <469617.c3637764891@nixpkgs.nixlore.dev>
-In-Reply-To: <469617@nixpkgs.nixlore.dev>
-References: <469617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lasuite-docs: 4.0.0 -> 4.1.0; python3Packages.django-lasuite: 0.0.18 -> 0.0.22
+Date: Wed, 10 Dec 2025 15:55:41 +0000
+Message-ID: <469628.c3637772437@nixpkgs.nixlore.dev>
+In-Reply-To: <469628@nixpkgs.nixlore.dev>
+References: <469628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469617#issuecomment-3637764891
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469628#issuecomment-3637772437
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not sure how https://github.com/suitenumerique/docs/commit/54fe70d66244fbb35b37425736b60c8d66725da5 maps into our nginx config since we don't have the default location.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469617 --additional-package kanidm_1_8.tests`
-Commit: `8e9e326ed22d3f81e26d8ca482a9aadf8f066803`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kanidmWithSecretProvisioning_1_8
-- kanidm_1_8
-- kanidm_1_8.tests.kanidm
-- kanidm_1_8.tests.kanidm-provisioning
+cc @soyouzpanda
