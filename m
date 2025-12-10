@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.12.0 -> 7.13.0
-Date: Wed, 10 Dec 2025 20:16:10 +0000
-Message-ID: <469430.c3638803059@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 20:27:02 +0000
+Message-ID: <469430.c3638837436@nixpkgs.nixlore.dev>
 In-Reply-To: <469430@nixpkgs.nixlore.dev>
 References: <469430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469430#issuecomment-3638803059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469430#issuecomment-3638837436
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,19 +22,13 @@ Commit: `b5e8c45b51cf214c8f575d6e617cca435453fbbe`
 ---
 ### `x86_64-linux`
 
-  :x: 9 packages failed to build:
+  :x: 3 packages failed to build:
 
 - python312Packages.galario
-- python312Packages.syne-tune
-- python312Packages.syne-tune.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
 - snowflake-cli
 - snowflake-cli.dist
 
-  :white_check_mark: 287 packages built:
+  :white_check_mark: 293 packages built:
 
 - asn1editor
 - asn1editor.dist
@@ -188,6 +182,8 @@ Commit: `b5e8c45b51cf214c8f575d6e617cca435453fbbe`
 - python312Packages.sumo.dist
 - python312Packages.sunpy
 - python312Packages.sunpy.dist
+- python312Packages.syne-tune
+- python312Packages.syne-tune.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
 - python312Packages.wacz
@@ -208,6 +204,8 @@ Commit: `b5e8c45b51cf214c8f575d6e617cca435453fbbe`
 - python313Packages.autograd-gamma
 - python313Packages.autograd-gamma.dist
 - python313Packages.autograd.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
 - python313Packages.bokeh-sampledata
 - python313Packages.bokeh-sampledata.dist
 - python313Packages.colcon-coveragepy-result
@@ -311,6 +309,8 @@ Commit: `b5e8c45b51cf214c8f575d6e617cca435453fbbe`
 - python313Packages.sunpy.dist
 - python313Packages.syne-tune
 - python313Packages.syne-tune.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
 - python313Packages.ziafont
 - python313Packages.ziafont.dist
 - python313Packages.ziamath
@@ -334,61 +334,39 @@ E   ImportError: cannot import name &#x27;quadrature&#x27; from &#x27;scipy.inte
 =========================== short test summary info ============================
 ERROR ../python_package/tests/test_galario.py
 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 1.91s ===============================
+=============================== 1 error in 1.32s ===============================
 
 67% tests passed, 1 tests failed out of 3
 
 Label Time Summary:
-pytest    =   3.12 sec*proc (1 test)
-python    =   3.12 sec*proc (1 test)
+pytest    =   1.96 sec*proc (1 test)
+python    =   1.96 sec*proc (1 test)
 
-Total Test time (real) =   3.13 sec
+Total Test time (real) =   1.97 sec
 
 The following tests FAILED:
           3 - galario (Failed)                                  pytest python
 Errors while running CTest
 make: *** [Makefile:71: test] Error 8</pre>
 
-python312Packages.syne-tune
-<pre>  /build/source/tst/schedulers/test_botorch_transfer.py:44: DeprecationWarning: Bitwise inversion &#x27;~&#x27; on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the &#x27;not&#x27; operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
-    return ((encoding &gt;= 0) &amp; (encoding &lt;= 1) &amp; ~pd.isna(encoding)).all()
-
-tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[False-task_id_list0]
-tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[False-task_id_list1]
-tst/schedulers/test_botorch_transfer.py::test_transfer_samples_added_and_encoding[True-task_id_list2]
-  /build/source/tst/schedulers/test_botorch_transfer.py:95: DeprecationWarning: __array__ implementation doesn&#x27;t accept a copy keyword, so passing copy=False failed. __array__ must implement &#x27;dtype&#x27; and &#x27;copy&#x27; keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
-    for encoding in np.array(scheduler.searcher._config_to_feature_matrix(old_confs)):
-
-tst/test_config_space.py::test_convert_config_space
-tst/test_config_space.py::test_convert_config_space
-  /nix/store/diqj07qa37rkkg8ykdl97y11ysaywkii-python3.12-ray-2.52.1/lib/python3.12/site-packages/ray/tune/search/sample.py:178: RayDeprecationWarning: The `base` argument is deprecated. Please remove it as it is not actually needed in this method.
-    _warn_for_base()
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tst/experiments/test_plotting.py::test_filter_final_row_per_trial - Failed: Timeout (&gt;1.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_ei.py::test_optimization_improves - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-FAILED tst/schedulers/bayesopt/test_bayesopt_eipu.py::test_value_same_as_with_gradient - Failed: Timeout (&gt;10.0s) from pytest-timeout.
-= 3 failed, 551 passed, 87 skipped, 4 deselected, 20 warnings in 187.93s (0:03:07) =</pre>
-
 snowflake-cli
-<pre>FAILED tests/auth/test_auth.py::test_setup_create_output_directory_with_proper_privileges - AssertionError: assert [+ received] == [- snapshot]
-    &#x27;&#x27;&#x27;
-    ...
-    Enter key length [2048]: 4096
-  - Enter private key passphrase []:
-  + Enter private key passphrase:
-    Setup completed.
-    ...
-    &#x27;&#x27;&#x27;
-FAILED tests/auth/test_auth.py::test_rotate_create_output_directory_with_proper_privileges - AssertionError: assert [+ received] == [- snapshot]
-    &#x27;&#x27;&#x27;
-    Enter key length [2048]: 4096
-  - Enter private key passphrase []:
-  + Enter private key passphrase:
-    Rotate completed.
-    ...
-    &#x27;&#x27;&#x27;
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 17 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+<pre>
+assert 1 == 0
+ +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+FAILED tests/test_connection.py::test_new_connection_with_jwt_auth - AssertionError: Enter password:
+
+  Aborted.
+
+assert 1 == 0
+ +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+FAILED tests/test_init.py::test_rename_project - AssertionError: optional_int [4]:Aborted.
+
+assert 1 == 0
+ +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+FAILED tests/test_init.py::test_variables_flags - AssertionError: Testing prompt of a string [default value for string]:Aborted.
+
+assert 1 == 0
+ +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 24 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!! xdist.dsession.Interrupted: stopping after 10 failures !!!!!!!!!!!!
-= 17 failed, 2126 passed, 3 skipped, 1 xfailed, 75435 warnings in 190.39s (0:03:10) =</pre>
+= 24 failed, 3778 passed, 22 skipped, 1 xfailed, 74517 warnings in 81.56s (0:01:21) =</pre>
