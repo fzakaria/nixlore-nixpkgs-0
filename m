@@ -1,34 +1,31 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/50] cosmic-greeter: update `updateScript`
-Date: Wed, 10 Dec 2025 23:45:20 +0000
-Message-ID: <469745.patch.a14e4af9acf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/50] cosmic-icons: update `updateScript`
+Date: Wed, 10 Dec 2025 23:45:21 +0000
+Message-ID: <469745.patch.7d0d8136ee1d@nixpkgs.nixlore.dev>
 In-Reply-To: <469745@nixpkgs.nixlore.dev>
 References: <469745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/a14e4af9acf62beee999cf96e4c3d109882f8fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/7d0d8136ee1dc6aa5bab0a41c9177a8acc101106
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-greeter/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-icons/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-index 0135b8ac8b1c..87644804f6c5 100644
---- a/pkgs/by-name/co/cosmic-greeter/package.nix
-+++ b/pkgs/by-name/co/cosmic-greeter/package.nix
-@@ -87,10 +87,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         cosmic-autologin-noxwayland
-         ;
-     };
-+
-     updateScript = nix-update-script {
-       extraArgs = [
--        "--version"
--        "unstable"
-         "--version-regex"
-         "epoch-(.*)"
-       ];
+diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
+index 0b0c98dc5da7..4a6f057e2cfc 100644
+--- a/pkgs/by-name/co/cosmic-icons/package.nix
++++ b/pkgs/by-name/co/cosmic-icons/package.nix
+@@ -36,8 +36,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+-      "--version"
+-      "unstable"
+       "--version-regex"
+       "epoch-(.*)"
+     ];
