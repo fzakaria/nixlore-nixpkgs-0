@@ -1,27 +1,55 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve IPv6 support
-Date: Wed, 10 Dec 2025 21:24:15 +0000
-Message-ID: <469709.rc2608256302@nixpkgs.nixlore.dev>
-In-Reply-To: <469709@nixpkgs.nixlore.dev>
-References: <469709@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] python3Packages.{langchain,langgraph,langsmith}*: update
+Date: Wed, 10 Dec 2025 21:24:31 +0000
+Message-ID: <469718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469709#discussion_r2608256302
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/utils.py
-> @@ -99,3 +100,19 @@ def format_row(row: Mapping[str, Any]) -> str:
-> [...]
-> +    It returns an SSH-compatible host string if the host is using an
-> +    IPv6 address, otherwise it returns the passed host string unmodified.
-> +    """
-> +    try:
-> +        host_split = host.split("@")
-> +        host_fixed = host_split[-1].strip("[]").replace("%25", "%")
-> +        IPv6Address(host_fixed)
-> +        host = host_split[0] + "@" + host_fixed
+Bulk update (via update.nix) of langchain, langgraph, and langsmith. Added two new packages -- `python3Packages.uuid-utils` and `python3Packages.pymongo-search-utils` -- as they are newly required dependencies and not yet in nixpkgs.
 
-This might need further testing. I haven't checked the case where no user is passed. I will test it once I have time.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469718
+base-commit: 2fcfffe1489258348918e6747509699fd7069553
