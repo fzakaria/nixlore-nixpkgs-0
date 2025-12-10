@@ -1,22 +1,26 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers: drop inactive committers
-Date: Tue, 09 Dec 2025 23:50:07 +0000
-Message-ID: <467259.rc2604720954@nixpkgs.nixlore.dev>
-In-Reply-To: <467259.rc2604687232@nixpkgs.nixlore.dev>
-References: <467259@nixpkgs.nixlore.dev> <467259.rc2604687232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
+Date: Wed, 10 Dec 2025 00:17:28 +0000
+Message-ID: <467398.rc2604760881@nixpkgs.nixlore.dev>
+In-Reply-To: <467398.patch.9085e0f99a45@nixpkgs.nixlore.dev>
+References: <467398@nixpkgs.nixlore.dev> <467398.patch.9085e0f99a45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467259#discussion_r2604720954
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#discussion_r2604760881
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-> @@ -180,7 +180,6 @@ in
->    # > that I made in
->    # > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=815006
->    # >
-> -  # > @garbas shared with me the list of patches applied for the Nix package.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -210,7 +210,7 @@
+>    ./programs/extra-container.nix
+>    ./programs/fcast-receiver.nix
+>    ./programs/feedbackd.nix
+> -  ./programs/firefox.nix
+> +  ./programs/firefox
 
-https://github.com/NixOS/nixpkgs/pull/469444
+```suggestion
+  ./programs/firefox/default.nix
+```
+AFAIK `default.nix` is usually specified explicitly even though it isn't technically needed
