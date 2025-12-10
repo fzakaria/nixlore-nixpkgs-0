@@ -1,19 +1,19 @@
-From: "Amronos" <Amronos@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.osrf-pycommon: init at 2.1.7
-Date: Wed, 10 Dec 2025 09:15:03 +0000
-Message-ID: <432464.r3561490813@nixpkgs.nixlore.dev>
-In-Reply-To: <432464@nixpkgs.nixlore.dev>
-References: <432464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: add automated update script
+Date: Wed, 10 Dec 2025 12:03:55 +0000
+Message-ID: <432316.r3562222509@nixpkgs.nixlore.dev>
+In-Reply-To: <432316@nixpkgs.nixlore.dev>
+References: <432316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432464#pullrequestreview-3561490813
-X-GitHub-Login: Amronos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432316#pullrequestreview-3562222509
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Tested the update script and it works, thanks!
 
-Reviewed-by: Amronos <Amronos@users.noreply.github.com>
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
