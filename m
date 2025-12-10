@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD: FreeCAD 1.0.2 crashes when opening any file dialog
-Date: Wed, 10 Dec 2025 10:44:35 +0000
-Message-ID: <467783.reopened.1765363475@nixpkgs.nixlore.dev>
-In-Reply-To: <467783@nixpkgs.nixlore.dev>
-References: <467783@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xpad-noone
+Date: Wed, 10 Dec 2025 12:34:36 +0000
+Message-ID: <467803.c3636893930@nixpkgs.nixlore.dev>
+In-Reply-To: <467803@nixpkgs.nixlore.dev>
+References: <467803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467783
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467803#issuecomment-3636893930
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+A fix PR opened upstream: https://github.com/medusalix/xpad-noone/pull/9 
+
+Does this fork look good enough? https://github.com/forkymcforkface/xpad-noone
