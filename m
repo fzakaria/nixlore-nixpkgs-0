@@ -1,31 +1,40 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.29.3 -> 1.29.4
-Date: Wed, 10 Dec 2025 17:56:41 +0000
-Message-ID: <469666.patch.f826df47fa7f@nixpkgs.nixlore.dev>
-In-Reply-To: <469666@nixpkgs.nixlore.dev>
-References: <469666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-admin: 1.6.1 -> 2.0.2
+Date: Wed, 10 Dec 2025 17:59:39 +0000
+Message-ID: <469660.c3638315555@nixpkgs.nixlore.dev>
+In-Reply-To: <469660@nixpkgs.nixlore.dev>
+References: <469660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469666/commits/f826df47fa7f20d8a997c1ca4562959c937c56ea
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469660#issuecomment-3638315555
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 160921fca63d..4de3f6c527c4 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.29.3";
--  hash = "sha256-m+/M7RLuCcL04Thdfo4hyR8aWmOxlvePiXwtBEuMkxI=";
-+  version = "1.29.4";
-+  hash = "sha256-Wn037uUFhm+6tYEPqfeCR9bV2RV6WVxOenIEMUHdqyU=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469660`
+Commit: `843286ed3ee66c56bdd7b655d2a93d852e395291`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.flask-admin
+- python312Packages.flask-admin.dist
+- python313Packages.flask-admin
+- python313Packages.flask-admin.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.flask-admin
+- python312Packages.flask-admin.dist
+- python313Packages.flask-admin
+- python313Packages.flask-admin.dist
