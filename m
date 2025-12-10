@@ -1,21 +1,24 @@
-From: "lambda-crime" <lambda-crime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Boot image on nixos.org appears to be broken
-Date: Wed, 10 Dec 2025 13:56:42 +0000
-Message-ID: <469598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] adminneo: 5.2.0 -> 5.2.1
+Date: Wed, 10 Dec 2025 13:57:56 +0000
+Message-ID: <469599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469598
-X-GitHub-Login: lambda-crime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to install NixOS on a ThinkPad T14 Gen 2 (AMD) using the GUI installer, but when trying to boot into the image on the device the screen only turns black for a moment and returns me to the boot menu.
+Bot-based backport to `release-25.11`, triggered by a label in #469550.
 
-Using other installers like the one from the Debian project works fine.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Potentially related issues?:
-- #459766
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/469598
+GitHub: https://github.com/NixOS/nixpkgs/pull/469599
+base-commit: 4e93224d71fa043a5d76c049963a0253b05a5705
