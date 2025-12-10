@@ -1,19 +1,26 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "mcsimw" <mcsimw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.108.0 -> 0.109.1
-Date: Wed, 10 Dec 2025 21:28:07 +0000
-Message-ID: <467152.r3564557829@nixpkgs.nixlore.dev>
-In-Reply-To: <467152@nixpkgs.nixlore.dev>
-References: <467152@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fooyin
+Date: Wed, 10 Dec 2025 23:31:45 +0000
+Message-ID: <467288.c3639371109@nixpkgs.nixlore.dev>
+In-Reply-To: <467288@nixpkgs.nixlore.dev>
+References: <467288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467152#pullrequestreview-3564557829
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467288#issuecomment-3639371109
+X-GitHub-Login: mcsimw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should be a fine temporary fix
 
-LGTM, waiting for the merge
-
-Reviewed-by: linuxmobile <linuxmobile@users.noreply.github.com>
+```nix
+environment.systemPackages = [
+  (pkgs.fooyin.overrideAttrs {
+    postPatch = ''
+      substituteInPlace src/utils/starrating.cpp \
+        --replace-fail '.arg(alignment);' '.arg(alignment.toInt());'
+    '';
+  })
+];
+```
