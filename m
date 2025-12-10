@@ -1,27 +1,30 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/50] cosmic-initial-setup: update `updateScript`
-Date: Wed, 10 Dec 2025 23:45:23 +0000
-Message-ID: <469745.patch.ec8a58373cb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/50] cosmic-launcher: update `updateScript`
+Date: Wed, 10 Dec 2025 23:45:24 +0000
+Message-ID: <469745.patch.64c171affce8@nixpkgs.nixlore.dev>
 In-Reply-To: <469745@nixpkgs.nixlore.dev>
 References: <469745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/ec8a58373cb19879e1715dbe5bf13bc61b939c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/64c171affce88932e92910686c3187d8e6793ee2
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-initial-setup/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/co/cosmic-launcher/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-index 9a605b48c608..f539637b7c69 100644
---- a/pkgs/by-name/co/cosmic-initial-setup/package.nix
-+++ b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-@@ -86,8 +86,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
+diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
+index ccfe83fe4850..cb21ce50a89e 100644
+--- a/pkgs/by-name/co/cosmic-launcher/package.nix
++++ b/pkgs/by-name/co/cosmic-launcher/package.nix
+@@ -51,10 +51,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         cosmic-autologin-noxwayland
+         ;
+     };
++
      updateScript = nix-update-script {
        extraArgs = [
 -        "--version"
