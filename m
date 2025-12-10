@@ -1,111 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lasuite-meet: adjust dependencies
-Date: Wed, 10 Dec 2025 15:52:12 +0000
-Message-ID: <469628.patch.8ba7d9e5b45c@nixpkgs.nixlore.dev>
-In-Reply-To: <469628@nixpkgs.nixlore.dev>
-References: <469628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_8: 1.8.3 -> 1.8.4
+Date: Wed, 10 Dec 2025 15:54:02 +0000
+Message-ID: <469617.c3637764891@nixpkgs.nixlore.dev>
+In-Reply-To: <469617@nixpkgs.nixlore.dev>
+References: <469617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469628/commits/8ba7d9e5b45ca4ac9a7d61d6d31f535c5f2737dc
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469617#issuecomment-3637764891
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package extras have been missing up until now.
----
- pkgs/by-name/la/lasuite-meet/package.nix | 81 +++++++++++++-----------
- 1 file changed, 43 insertions(+), 38 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
-index cd0cab878064..020f75f210f0 100644
---- a/pkgs/by-name/la/lasuite-meet/package.nix
-+++ b/pkgs/by-name/la/lasuite-meet/package.nix
-@@ -32,44 +32,49 @@ python.pkgs.buildPythonApplication rec {
- 
-   build-system = with python.pkgs; [ setuptools ];
- 
--  dependencies = with python.pkgs; [
--    aiohttp
--    boto3
--    brevo-python
--    brotli
--    celery
--    django
--    django-configurations
--    django-cors-headers
--    django-countries
--    django-extensions
--    django-lasuite
--    django-parler
--    django-redis
--    django-storages
--    django-timezone-field
--    djangorestframework
--    dockerflow
--    drf-spectacular
--    drf-spectacular-sidecar
--    easy-thumbnails
--    factory-boy
--    gunicorn
--    jsonschema
--    june-analytics-python
--    livekit-api
--    markdown
--    mozilla-django-oidc
--    nested-multipart-parser
--    psycopg
--    pyjwt
--    pyopenssl
--    python-frontmatter
--    redis
--    requests
--    sentry-sdk
--    whitenoise
--  ];
-+  dependencies =
-+    with python.pkgs;
-+    [
-+      aiohttp
-+      boto3
-+      brevo-python
-+      brotli
-+      celery
-+      django
-+      django-configurations
-+      django-cors-headers
-+      django-countries
-+      django-extensions
-+      django-lasuite
-+      django-parler
-+      django-redis
-+      django-storages
-+      django-timezone-field
-+      djangorestframework
-+      dockerflow
-+      drf-spectacular
-+      drf-spectacular-sidecar
-+      easy-thumbnails
-+      factory-boy
-+      gunicorn
-+      jsonschema
-+      june-analytics-python
-+      livekit-api
-+      markdown
-+      mozilla-django-oidc
-+      nested-multipart-parser
-+      psycopg
-+      pyjwt
-+      pyopenssl
-+      python-frontmatter
-+      redis
-+      requests
-+      sentry-sdk
-+      whitenoise
-+    ]
-+    ++ celery.optional-dependencies.redis
-+    ++ django-lasuite.optional-dependencies.all
-+    ++ django-storages.optional-dependencies.s3;
- 
-   pythonRelaxDeps = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469617 --additional-package kanidm_1_8.tests`
+Commit: `8e9e326ed22d3f81e26d8ca482a9aadf8f066803`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kanidmWithSecretProvisioning_1_8
+- kanidm_1_8
+- kanidm_1_8.tests.kanidm
+- kanidm_1_8.tests.kanidm-provisioning
