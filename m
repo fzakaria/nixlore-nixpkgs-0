@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qwen-code: 0.3.0 -> 0.4.0
-Date: Wed, 10 Dec 2025 00:20:11 +0000
-Message-ID: <469446.patch.9440a3cd53e4@nixpkgs.nixlore.dev>
-In-Reply-To: <469446@nixpkgs.nixlore.dev>
-References: <469446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] naja: 0.2.13 -> 0.3.0
+Date: Wed, 10 Dec 2025 00:23:26 +0000
+Message-ID: <469447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469446/commits/9440a3cd53e44dc5154128a150e7422aadd8021f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qw/qwen-code/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468368.
 
-diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-index 0ea919ff1d63..53f9d474bc31 100644
---- a/pkgs/by-name/qw/qwen-code/package.nix
-+++ b/pkgs/by-name/qw/qwen-code/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "qwen-code";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "QwenLM";
-     repo = "qwen-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VUI7Br3k3g87tQW1AEccTTojOKNO0HA4jwA7PvYrlN8=";
-+    hash = "sha256-B7dL0pWSCPwPKwwTHycgC3/qHB66AUWZc62sen7U/7c=";
-   };
- 
--  npmDepsHash = "sha256-Fv3Tca0LlVwpKOoDyG8wiojn0pip8IH79lxqxISd8O0=";
-+  npmDepsHash = "sha256-SPb+TSi4MCiAr9ruS1Idg3KfTbX6gtMK7f/+vdnabt8=";
- 
-   nativeBuildInputs = [
-     jq
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469447
+base-commit: 3e3c28340b712002552bdfd73f9d9bba0bfe00a3
