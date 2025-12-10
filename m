@@ -1,15 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] {osu-lazer,-bin}: 2025.1205.0 -> 2025.1209.0
-Date: Wed, 10 Dec 2025 10:23:43 +0000
-Message-ID: <469549.merged.1765362223@nixpkgs.nixlore.dev>
-In-Reply-To: <469549@nixpkgs.nixlore.dev>
-References: <469549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] irrd: 4.5.0b1 -> 4.5.0b2
+Date: Wed, 10 Dec 2025 10:24:15 +0000
+Message-ID: <469551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469549
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c8469b1a82eeb2fc6c35a9a56dd4730b9472556e.
+Bot-based backport to `release-25.11`, triggered by a label in #469540.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469551
+base-commit: c8469b1a82eeb2fc6c35a9a56dd4730b9472556e
