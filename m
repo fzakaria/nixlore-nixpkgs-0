@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] adminneo: 5.2.0 -> 5.2.1
-Date: Wed, 10 Dec 2025 13:57:56 +0000
-Message-ID: <469599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adminneo: 5.2.0 -> 5.2.1
+Date: Wed, 10 Dec 2025 13:57:57 +0000
+Message-ID: <469599.patch.78cd70778f17@nixpkgs.nixlore.dev>
+In-Reply-To: <469599@nixpkgs.nixlore.dev>
+References: <469599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469599/commits/78cd70778f1723c406e4b88d44bfdd78d12ced37
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469550.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 91a2c9d2deef157229392e70e2114c2f79972f40)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469599
-base-commit: 4e93224d71fa043a5d76c049963a0253b05a5705
+ pkgs/by-name/ad/adminneo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adminneo/package.nix b/pkgs/by-name/ad/adminneo/package.nix
+index 33cf4825cb9e..286d5377912d 100644
+--- a/pkgs/by-name/ad/adminneo/package.nix
++++ b/pkgs/by-name/ad/adminneo/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "adminneo";
+-  version = "5.2.0";
++  version = "5.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "adminneo-org";
+     repo = "adminneo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-x92APmqRbH9XxMJjQASwHAgD0SWTK63MMYwkbiEq7U8=";
++    hash = "sha256-NCQqjIJsAiz1At/oYsuuUejr5A7PVLyzROI5Ev3zxlM=";
+   };
+ 
+   nativeBuildInputs = [
