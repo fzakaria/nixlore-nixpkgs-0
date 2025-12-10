@@ -1,108 +1,59 @@
-From: "Taeer Bar-Yam" <taeer@bar-yam.me>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stdenv: add tests for inputDerivation with allowedReferences, etc.
-Date: Wed, 10 Dec 2025 17:07:50 +0000
-Message-ID: <469652.patch.97c3645990b8@nixpkgs.nixlore.dev>
-In-Reply-To: <469652@nixpkgs.nixlore.dev>
-References: <469652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rke2: extend documentation on package maintenance
+Date: Wed, 10 Dec 2025 17:08:25 +0000
+Message-ID: <469653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652/commits/97c3645990b8183ccec92aa6e5e550dde645fd12
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469653
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: infinisil <github@infinisil.com>
+## Things done
 
-!fixup every test needs a meta field?
+The previous RKE2 releases were messy at times, this documentation should help to remember all steps in the future.
 
-!fixup refactor inputDerivation tests
+Please take a look if this makes sense to you as a general guideline.
 
-!fixup fix tests
+@zimbatm @stefan-bordei @azey7f
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/test/stdenv/default.nix | 65 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
 
-diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-index 3032b5d13b2b..c11f93df0f5b 100644
---- a/pkgs/test/stdenv/default.nix
-+++ b/pkgs/test/stdenv/default.nix
-@@ -216,6 +216,22 @@ let
-         touch $out
-       '';
-     };
-+
-+  testInputDerivationDep = stdenv.mkDerivation {
-+    name = "test-input-derivation-dependency";
-+    buildCommand = "touch $out";
-+  };
-+  testInputDerivation =
-+    attrs:
-+    (stdenv.mkDerivation (
-+      attrs
-+      // {
-+        buildInputs = [ testInputDerivationDep ];
-+      }
-+    )).inputDerivation
-+    // {
-+      meta = { };
-+    };
- in
- 
- {
-@@ -356,6 +372,55 @@ in
-         touch $out
-       '';
- 
-+  test-inputDerivation-structured = testInputDerivation {
-+    name = "test-inDrv-structured";
-+    __structuredAttrs = true;
-+  };
-+
-+  test-inputDerivation-allowedReferences = testInputDerivation {
-+    name = "test-inDrv-allowedReferences";
-+    allowedReferences = [ ];
-+  };
-+
-+  test-inputDerivation-disallowedReferences = testInputDerivation {
-+    name = "test-inDrv-disallowedReferences";
-+    disallowedReferences = [ "${testInputDerivationDep}" ];
-+  };
-+
-+  test-inputDerivation-allowedRequisites = testInputDerivation {
-+    name = "test-inDrv-allowedRequisites";
-+    allowedRequisites = [ ];
-+  };
-+
-+  test-inputDerivation-disallowedRequisites = testInputDerivation {
-+    name = "test-inDrv-disallowedRequisites";
-+    disallowedRequisites = [ "${testInputDerivationDep}" ];
-+  };
-+
-+  test-inputDerivation-structured-allowedReferences = testInputDerivation {
-+    name = "test-inDrv-structured-allowedReferences";
-+    __structuredAttrs = true;
-+    outputChecks.out.allowedReferences = [ ];
-+  };
-+
-+  test-inputDerivation-structured-disallowedReferences = testInputDerivation {
-+    name = "test-inDrv-structured-disallowedReferences";
-+    __structuredAttrs = true;
-+    outputChecks.out.disallowedReferences = [ "${testInputDerivationDep}" ];
-+  };
-+
-+  test-inputDerivation-structured-allowedRequisites = testInputDerivation {
-+    name = "test-inDrv-structured-allowedRequisites";
-+    __structuredAttrs = true;
-+    outputChecks.out.allowedRequisites = [ ];
-+  };
-+
-+  test-inputDerivation-structured-disallowedRequisites = testInputDerivation {
-+    name = "test-inDrv-structured-disallowedRequisites";
-+    __structuredAttrs = true;
-+    outputChecks.out.disallowedRequisites = [ "${testInputDerivationDep}" ];
-+  };
-+
-   test-prepend-append-to-var = testPrependAndAppendToVar {
-     name = "test-prepend-append-to-var";
-     stdenv' = bootStdenv;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469653
+base-commit: bbcc0345219c0a025c7c35a4508fb10f34f6bd41
