@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thedesk: 24.2.1 -> 25.2.2
-Date: Tue, 09 Dec 2025 01:15:35 +0000
-Message-ID: <441743.merged.1765242935@nixpkgs.nixlore.dev>
-In-Reply-To: <441743@nixpkgs.nixlore.dev>
-References: <441743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.makeOverridable: propagate .override
+Date: Wed, 10 Dec 2025 20:14:11 +0000
+Message-ID: <441853.closed.1765397651@nixpkgs.nixlore.dev>
+In-Reply-To: <441853@nixpkgs.nixlore.dev>
+References: <441853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441743
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441853
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deab3241e7a28bd6c9a0f06e238fa99202260f67.
+Closed without merging.
