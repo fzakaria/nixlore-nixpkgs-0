@@ -1,21 +1,28 @@
-From: "LaurenceJJones" <LaurenceJJones@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: cscli: no config file
-Date: Wed, 10 Dec 2025 14:30:28 +0000
-Message-ID: <469519.c3637362136@nixpkgs.nixlore.dev>
-In-Reply-To: <469519@nixpkgs.nixlore.dev>
-References: <469519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtnbdbackup: 2.39 -> 2.40
+Date: Wed, 10 Dec 2025 14:32:35 +0000
+Message-ID: <469400.c3637371728@nixpkgs.nixlore.dev>
+In-Reply-To: <469400@nixpkgs.nixlore.dev>
+References: <469400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469519#issuecomment-3637362136
-X-GitHub-Login: LaurenceJJones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469400#issuecomment-3637371728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a maintainer but from CrowdSec just throwing some 2 cents in:
+@genga898 wants to merge this PR.
 
-The reason `cscli` throws that errors finding the file is because if the user doesnt provide a `-c` flag we default to finding it in our default location which is `/etc/crowdsec`. Unless they symlink that file to the actual store location this would be difficult to make magically happen, (my knowledge of nixos is quite slim) but if nixos builds the crowdsec binary upon installation we could provide a build flag override to switch the "default location"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages.
 
-> Also a question: why is there prometheus enabled?
-
-Prometheus is enabled by default to allow the use of `cscli metrics` it where we expose metrics from crowdsec to be able to show you within that command. You can disable it if you dont care, but just note `cscli metrics` will not be usable.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
