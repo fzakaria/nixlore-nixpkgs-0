@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rwpspread: 0.4.0 -> 0.5.0
-Date: Wed, 10 Dec 2025 00:45:07 +0000
-Message-ID: <457993.merged.1765327507@nixpkgs.nixlore.dev>
-In-Reply-To: <457993@nixpkgs.nixlore.dev>
-References: <457993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate-ff: drop
+Date: Wed, 10 Dec 2025 03:14:45 +0000
+Message-ID: <457684.c3635178532@nixpkgs.nixlore.dev>
+In-Reply-To: <457684@nixpkgs.nixlore.dev>
+References: <457684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457993
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457684#issuecomment-3635178532
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1517705ef87ef84103ce3276c361e88ac001f231.
+Please rebase to get rid of the merge commit. Should we mark the package as insecure on 25.05 and 25.11?
