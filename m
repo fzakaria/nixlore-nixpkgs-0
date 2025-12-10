@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle-unwrapped: 8.14.3 -> 9.2.1
-Date: Wed, 10 Dec 2025 13:49:03 +0000
-Message-ID: <464335.c3637181833@nixpkgs.nixlore.dev>
-In-Reply-To: <464335@nixpkgs.nixlore.dev>
-References: <464335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl, fetchgit: use `__structuredAttrs = true` and pass `curlOptsList` and `sparseCheckout` as lists
+Date: Wed, 10 Dec 2025 16:04:19 +0000
+Message-ID: <464475.r3563319646@nixpkgs.nixlore.dev>
+In-Reply-To: <464475@nixpkgs.nixlore.dev>
+References: <464475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464335#issuecomment-3637181833
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475#pullrequestreview-3563319646
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should update `gradle_9`, not `gradle_8`.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
