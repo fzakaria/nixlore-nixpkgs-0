@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] meshtasticd: build from source, nixos/meshtastic: init
-Date: Wed, 10 Dec 2025 17:33:18 +0000
-Message-ID: <466509.rc2607602114@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 17:36:47 +0000
+Message-ID: <466509.rc2607612106@nixpkgs.nixlore.dev>
 In-Reply-To: <466509.rc2607419842@nixpkgs.nixlore.dev>
 References: <466509@nixpkgs.nixlore.dev> <466509.rc2607419842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2607602114
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466509#discussion_r2607612106
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,45 @@
 > +{
 
-Done.
+I don't want to be too nitpicky, but to be fully correct it should be `nixosTests.meshtasticd: add to passthru of meshtasticd`.
