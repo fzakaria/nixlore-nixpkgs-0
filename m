@@ -1,30 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_8: 1.8.3 -> 1.8.4
-Date: Wed, 10 Dec 2025 16:46:03 +0000
-Message-ID: <469636.c3638019036@nixpkgs.nixlore.dev>
-In-Reply-To: <469636@nixpkgs.nixlore.dev>
-References: <469636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2025-09-18 -> 0-unstable-2025-12-06
+Date: Wed, 10 Dec 2025 16:48:36 +0000
+Message-ID: <469578.c3638029238@nixpkgs.nixlore.dev>
+In-Reply-To: <469578@nixpkgs.nixlore.dev>
+References: <469578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469636#issuecomment-3638019036
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469578#issuecomment-3638029238
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@marcin-serwin wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 469636 --additional-package kanidm_1_8.tests`
-Commit: `f317a3def3b09fd0353d35652a8f5baa233821f1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kanidmWithSecretProvisioning_1_8
-- kanidm_1_8
-- kanidm_1_8.tests.kanidm
-- kanidm_1_8.tests.kanidm-provisioning
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
