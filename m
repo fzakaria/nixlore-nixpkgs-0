@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: 1.4.3 -> 1.4.4
-Date: Wed, 10 Dec 2025 01:18:55 +0000
-Message-ID: <467750.merged.1765329535@nixpkgs.nixlore.dev>
-In-Reply-To: <467750@nixpkgs.nixlore.dev>
-References: <467750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rtl88x2bu: unstable-2025-05-29 -> unstable-2025-12-4
+Date: Wed, 10 Dec 2025 02:29:02 +0000
+Message-ID: <467938.c3635086739@nixpkgs.nixlore.dev>
+In-Reply-To: <467938@nixpkgs.nixlore.dev>
+References: <467938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467750
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467938#issuecomment-3635086739
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18acddc6d39027f729d1cb7e2cf63f18abb63ccd.
+> im so confused, when i install the package from the repo it has a build error
+
+What is your build error?
