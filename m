@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix: Add option to auto vacuum the Nix DB
-Date: Wed, 10 Dec 2025 14:03:28 +0000
-Message-ID: <435438.rc2606788615@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 14:04:56 +0000
+Message-ID: <435438.rc2606794030@nixpkgs.nixlore.dev>
 In-Reply-To: <435438.patch.6ac37e1994aa@nixpkgs.nixlore.dev>
 References: <435438@nixpkgs.nixlore.dev> <435438.patch.6ac37e1994aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435438#discussion_r2606788615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435438#discussion_r2606794030
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,11 +18,11 @@ Content-Transfer-Encoding: 8bit
 >        };
 >  
 > +      vacuumDB = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = false;
-> +        description = ''
-> +          Vacuum /nix/var/nix/db/db.sqlite before starting the Nix daemon.
+
+IMO the name should somehow indicate that it's happening pre-start. Maybe `vacuumDBpreStart`?
+
+Or even better, to keep a door open for making it timer-based as well:
 
 ```suggestion
-          Run [VACUUM](https://sqlite.org/lang_vacuum.html) on the SQLite [Nix database](https://nixos.org/manual/nix/stable/glossary.html#gloss-nix-database) before starting the Nix daemon.
+      vacuumDB.preStart = lib.mkOption {
 ```
