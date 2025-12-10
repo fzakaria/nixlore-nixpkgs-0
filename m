@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mcsimw" <mcsimw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dashscope: 1.25.2 -> 1.25.3
-Date: Wed, 10 Dec 2025 23:24:05 +0000
-Message-ID: <469742.patch.84de7a58d70f@nixpkgs.nixlore.dev>
-In-Reply-To: <469742@nixpkgs.nixlore.dev>
-References: <469742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: add patch for Qt 6.10.1 compatibility
+Date: Wed, 10 Dec 2025 23:25:30 +0000
+Message-ID: <469724.c3639358894@nixpkgs.nixlore.dev>
+In-Reply-To: <469724@nixpkgs.nixlore.dev>
+References: <469724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469742/commits/84de7a58d70f56b9144f9c7ab51eb32eba480fe6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469724#issuecomment-3639358894
+X-GitHub-Login: mcsimw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dashscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> please add `fixes #467288` to your PR desc
+> 
+> also a `Todo: remove`-type comment above the patch would be helpful.
 
-diff --git a/pkgs/development/python-modules/dashscope/default.nix b/pkgs/development/python-modules/dashscope/default.nix
-index d7909359bf3d..3e289e1b38da 100644
---- a/pkgs/development/python-modules/dashscope/default.nix
-+++ b/pkgs/development/python-modules/dashscope/default.nix
-@@ -18,14 +18,14 @@
+ There is a comment on top of both patches
  
- buildPythonPackage rec {
-   pname = "dashscope";
--  version = "1.25.2";
-+  version = "1.25.3";
-   pyproject = true;
+ "Remove after next release"
  
-   src = fetchFromGitHub {
-     owner = "dashscope";
-     repo = "dashscope-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-vjZY88S8zDI9gyHcx8YDfhAnQInQisCDK+IDviKp0Ew=";
-+    hash = "sha256-5+DcqKhKJhLllOY352M+ZnMSUhJpA/b6RrnDXPZCtHY=";
-   };
- 
-   build-system = [ setuptools ];
+ is that not sufficient ?
